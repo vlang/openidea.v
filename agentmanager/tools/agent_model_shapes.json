@@ -1,0 +1,2532 @@
+[
+  {
+    "kind": "enum",
+    "name": "AgentAttentionReason",
+    "variants": [
+      "Finished",
+      "Input",
+      "Failed"
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AgentStatus",
+    "variants": [
+      "Starting",
+      "Running",
+      "NeedsInput",
+      "Ready",
+      "Failed",
+      "Limited",
+      "Archived"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentCapabilities",
+    "fields": [
+      [
+        "images",
+        "bool"
+      ],
+      [
+        "fork",
+        "bool"
+      ],
+      [
+        "rollback",
+        "bool"
+      ],
+      [
+        "steer",
+        "bool"
+      ],
+      [
+        "background_tasks",
+        "bool"
+      ],
+      [
+        "context_usage",
+        "bool"
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AgentShutdownReason",
+    "variants": [
+      "WindowClose",
+      "Quit",
+      "Restart",
+      "BackendUpgrade",
+      "BackendStop"
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "InterruptionReason",
+    "variants": [
+      "WindowClose",
+      "Quit",
+      "Restart",
+      "BackendUpgrade",
+      "BackendStop",
+      "UnexpectedExit",
+      "NetworkTimeout"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentInterrupted",
+    "fields": [
+      [
+        "reason",
+        "InterruptionReason"
+      ],
+      [
+        "at_ms",
+        "f64"
+      ],
+      [
+        "was_waiting_for_input",
+        "bool"
+      ],
+      [
+        "approval_mode",
+        "?string"
+      ],
+      [
+        "auto_resume_once",
+        "bool"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentRecoveryReport",
+    "fields": [
+      [
+        "instance_id",
+        "string"
+      ],
+      [
+        "first_reconcile",
+        "bool"
+      ],
+      [
+        "auto_resumed",
+        "[]string"
+      ],
+      [
+        "interrupted",
+        "[]string"
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "Isolation",
+    "variants": [
+      "Worktree",
+      "Local"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentTask",
+    "fields": [
+      [
+        "project_root",
+        "?string"
+      ],
+      [
+        "id",
+        "string"
+      ],
+      [
+        "title",
+        "string"
+      ],
+      [
+        "provider",
+        "string"
+      ],
+      [
+        "model",
+        "?string"
+      ],
+      [
+        "status",
+        "AgentStatus"
+      ],
+      [
+        "isolation",
+        "Isolation"
+      ],
+      [
+        "cwd",
+        "string"
+      ],
+      [
+        "branch",
+        "?string"
+      ],
+      [
+        "base",
+        "?string"
+      ],
+      [
+        "base_commit",
+        "?string"
+      ],
+      [
+        "error",
+        "?string"
+      ],
+      [
+        "created_ms",
+        "f64"
+      ],
+      [
+        "updated_ms",
+        "f64"
+      ],
+      [
+        "config",
+        "[]AgentConfigOption"
+      ],
+      [
+        "commands",
+        "[]AgentCommand"
+      ],
+      [
+        "usage",
+        "?AgentUsage"
+      ],
+      [
+        "queue",
+        "[]AgentQueued"
+      ],
+      [
+        "capabilities",
+        "AgentCapabilities"
+      ],
+      [
+        "resets_ms",
+        "?f64"
+      ],
+      [
+        "retry",
+        "?AgentRetry"
+      ],
+      [
+        "background",
+        "[]AgentBackgroundTask"
+      ],
+      [
+        "mcp_overrides",
+        "map[string]bool"
+      ],
+      [
+        "skill_overrides",
+        "map[string]AgentSkillMode"
+      ],
+      [
+        "memory_overrides",
+        "?AgentMemoryOverrides"
+      ],
+      [
+        "stats",
+        "AgentSessionStats"
+      ],
+      [
+        "interrupted",
+        "?AgentInterrupted"
+      ],
+      [
+        "unread",
+        "bool"
+      ],
+      [
+        "recovery_window_mins",
+        "?u32"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentSessionStats",
+    "fields": [
+      [
+        "tokens",
+        "?AgentTokens"
+      ],
+      [
+        "compressions",
+        "u32"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentTokens",
+    "fields": [
+      [
+        "input",
+        "u32"
+      ],
+      [
+        "cached",
+        "u32"
+      ],
+      [
+        "output",
+        "u32"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentBackgroundTask",
+    "fields": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "kind",
+        "string"
+      ],
+      [
+        "description",
+        "string"
+      ],
+      [
+        "started_ms",
+        "f64"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentRetry",
+    "fields": [
+      [
+        "attempt",
+        "u32"
+      ],
+      [
+        "max_retries",
+        "?u32"
+      ],
+      [
+        "retry_at_ms",
+        "f64"
+      ],
+      [
+        "error",
+        "?string"
+      ],
+      [
+        "deadline_ms",
+        "?f64"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentTokenPricing",
+    "fields": [
+      [
+        "input",
+        "f64"
+      ],
+      [
+        "output",
+        "f64"
+      ],
+      [
+        "cache_read",
+        "?f64"
+      ],
+      [
+        "cache_write",
+        "?f64"
+      ],
+      [
+        "context_tokens",
+        "?u32"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentModelPricing",
+    "fields": [
+      [
+        "cost_tier",
+        "?string"
+      ],
+      [
+        "multiplier",
+        "?f64"
+      ],
+      [
+        "tiers",
+        "map[string]AgentTokenPricing"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentConfigValue",
+    "fields": [
+      [
+        "value",
+        "string"
+      ],
+      [
+        "name",
+        "string"
+      ],
+      [
+        "description",
+        "?string"
+      ],
+      [
+        "cost_category",
+        "?string"
+      ],
+      [
+        "usage_multiplier",
+        "?string"
+      ],
+      [
+        "pricing",
+        "?AgentModelPricing"
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AgentConfigVia",
+    "variants": [
+      "Option",
+      "Mode",
+      "Model"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentConfigOption",
+    "fields": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "name",
+        "string"
+      ],
+      [
+        "description",
+        "?string"
+      ],
+      [
+        "category",
+        "?string"
+      ],
+      [
+        "current",
+        "?string"
+      ],
+      [
+        "default_value",
+        "?string"
+      ],
+      [
+        "values",
+        "[]AgentConfigValue"
+      ],
+      [
+        "via",
+        "AgentConfigVia"
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AgentCommandSource",
+    "variants": [
+      "Command",
+      "Skill"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentCommandChoice",
+    "fields": [
+      [
+        "name",
+        "string"
+      ],
+      [
+        "description",
+        "string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentCommand",
+    "fields": [
+      [
+        "name",
+        "string"
+      ],
+      [
+        "description",
+        "string"
+      ],
+      [
+        "hint",
+        "?string"
+      ],
+      [
+        "source",
+        "AgentCommandSource"
+      ],
+      [
+        "choices",
+        "[]AgentCommandChoice"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentUsage",
+    "fields": [
+      [
+        "used",
+        "u32"
+      ],
+      [
+        "size",
+        "u32"
+      ],
+      [
+        "cost",
+        "?AgentCost"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentContextUsage",
+    "fields": [
+      [
+        "categories",
+        "[]AgentContextCategory"
+      ],
+      [
+        "total_tokens",
+        "u32"
+      ],
+      [
+        "max_tokens",
+        "u32"
+      ],
+      [
+        "model",
+        "string"
+      ],
+      [
+        "is_auto_compact_enabled",
+        "?bool"
+      ],
+      [
+        "auto_compact_threshold",
+        "?u32"
+      ],
+      [
+        "reserved_tokens",
+        "?u32"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentContextCategory",
+    "fields": [
+      [
+        "name",
+        "string"
+      ],
+      [
+        "tokens",
+        "u32"
+      ],
+      [
+        "kind",
+        "?string"
+      ],
+      [
+        "group",
+        "?string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentCost",
+    "fields": [
+      [
+        "amount",
+        "f64"
+      ],
+      [
+        "currency",
+        "string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentLimit",
+    "fields": [
+      [
+        "window",
+        "string"
+      ],
+      [
+        "used_percent",
+        "f64"
+      ],
+      [
+        "resets_ms",
+        "?f64"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentImage",
+    "fields": [
+      [
+        "mime_type",
+        "string"
+      ],
+      [
+        "data",
+        "string"
+      ],
+      [
+        "name",
+        "?string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentPrompt",
+    "fields": [
+      [
+        "text",
+        "string"
+      ],
+      [
+        "files",
+        "[]string"
+      ],
+      [
+        "images",
+        "[]AgentImage"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentQueued",
+    "fields": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "prompt",
+        "AgentPrompt"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentConfigChoice",
+    "fields": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "value",
+        "string"
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AgentToolStatus",
+    "variants": [
+      "Pending",
+      "Running",
+      "Completed",
+      "Failed"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentToolDiff",
+    "fields": [
+      [
+        "path",
+        "string"
+      ],
+      [
+        "added",
+        "u32"
+      ],
+      [
+        "removed",
+        "u32"
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AgentSubagentStatus",
+    "variants": [
+      "Running",
+      "NeedsInput",
+      "Done",
+      "Cancelled",
+      "Failed"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentPlanItem",
+    "fields": [
+      [
+        "content",
+        "string"
+      ],
+      [
+        "status",
+        "string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentPermissionOption",
+    "fields": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "name",
+        "string"
+      ],
+      [
+        "kind",
+        "string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentQuestion",
+    "fields": [
+      [
+        "answer_key",
+        "?string"
+      ],
+      [
+        "header",
+        "string"
+      ],
+      [
+        "question",
+        "string"
+      ],
+      [
+        "multi_select",
+        "bool"
+      ],
+      [
+        "options",
+        "[]AgentQuestionOption"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentQuestionOption",
+    "fields": [
+      [
+        "label",
+        "string"
+      ],
+      [
+        "description",
+        "string"
+      ],
+      [
+        "preview",
+        "?string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentForm",
+    "fields": [
+      [
+        "fields",
+        "[]AgentFormField"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentFormField",
+    "fields": [
+      [
+        "name",
+        "string"
+      ],
+      [
+        "title",
+        "string"
+      ],
+      [
+        "description",
+        "string"
+      ],
+      [
+        "required",
+        "bool"
+      ],
+      [
+        "kind",
+        "AgentFormFieldKind"
+      ],
+      [
+        "options",
+        "[]AgentFormOption"
+      ],
+      [
+        "default",
+        "[]string"
+      ],
+      [
+        "min",
+        "?f64"
+      ],
+      [
+        "max",
+        "?f64"
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AgentFormFieldKind",
+    "variants": [
+      "Text",
+      "Number",
+      "Integer",
+      "Boolean",
+      "Choice",
+      "Choices"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentFormOption",
+    "fields": [
+      [
+        "value",
+        "string"
+      ],
+      [
+        "label",
+        "string"
+      ],
+      [
+        "description",
+        "string"
+      ]
+    ]
+  },
+  {
+    "kind": "sum",
+    "name": "AgentEntry",
+    "variants": [
+      [
+        "User",
+        [
+          [
+            "text",
+            "string"
+          ],
+          [
+            "attachments",
+            "[]string"
+          ],
+          [
+            "images",
+            "[]AgentImage"
+          ],
+          [
+            "sent_ms",
+            "?f64"
+          ],
+          [
+            "done_ms",
+            "?f64"
+          ],
+          [
+            "steered",
+            "bool"
+          ],
+          [
+            "recovery",
+            "?InterruptionReason"
+          ]
+        ]
+      ],
+      [
+        "Agent",
+        [
+          [
+            "text",
+            "string"
+          ]
+        ]
+      ],
+      [
+        "Question",
+        [
+          [
+            "id",
+            "string"
+          ],
+          [
+            "title",
+            "string"
+          ],
+          [
+            "questions",
+            "[]AgentQuestion"
+          ],
+          [
+            "chosen",
+            "?string"
+          ]
+        ]
+      ],
+      [
+        "Thought",
+        [
+          [
+            "text",
+            "string"
+          ],
+          [
+            "started_ms",
+            "?f64"
+          ]
+        ]
+      ],
+      [
+        "Tool",
+        [
+          [
+            "id",
+            "string"
+          ],
+          [
+            "title",
+            "string"
+          ],
+          [
+            "kind",
+            "string"
+          ],
+          [
+            "status",
+            "AgentToolStatus"
+          ],
+          [
+            "locations",
+            "[]string"
+          ],
+          [
+            "images",
+            "[]AgentImage"
+          ],
+          [
+            "output",
+            "?string"
+          ],
+          [
+            "diffs",
+            "[]AgentToolDiff"
+          ],
+          [
+            "started_ms",
+            "?f64"
+          ],
+          [
+            "ended_ms",
+            "?f64"
+          ],
+          [
+            "command",
+            "?string"
+          ]
+        ]
+      ],
+      [
+        "Plan",
+        [
+          [
+            "items",
+            "[]AgentPlanItem"
+          ]
+        ]
+      ],
+      [
+        "Subagent",
+        [
+          [
+            "id",
+            "string"
+          ],
+          [
+            "title",
+            "?string"
+          ],
+          [
+            "description",
+            "?string"
+          ],
+          [
+            "status",
+            "AgentSubagentStatus"
+          ],
+          [
+            "error",
+            "?string"
+          ],
+          [
+            "prompt",
+            "?string"
+          ],
+          [
+            "reply",
+            "?string"
+          ],
+          [
+            "tools",
+            "u32"
+          ],
+          [
+            "activity",
+            "?string"
+          ],
+          [
+            "started_ms",
+            "f64"
+          ],
+          [
+            "ended_ms",
+            "?f64"
+          ],
+          [
+            "cancellable",
+            "bool"
+          ]
+        ]
+      ],
+      [
+        "Message",
+        [
+          [
+            "incoming",
+            "bool"
+          ],
+          [
+            "text",
+            "string"
+          ]
+        ]
+      ],
+      [
+        "Permission",
+        [
+          [
+            "id",
+            "u32"
+          ],
+          [
+            "title",
+            "string"
+          ],
+          [
+            "command",
+            "?string"
+          ],
+          [
+            "options",
+            "[]AgentPermissionOption"
+          ],
+          [
+            "questions",
+            "[]AgentQuestion"
+          ],
+          [
+            "form",
+            "?AgentForm"
+          ],
+          [
+            "chosen",
+            "?string"
+          ]
+        ]
+      ],
+      [
+        "Error",
+        [
+          [
+            "message",
+            "string"
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentProvider",
+    "fields": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "name",
+        "string"
+      ],
+      [
+        "command",
+        "string"
+      ],
+      [
+        "program",
+        "string"
+      ],
+      [
+        "args",
+        "[]string"
+      ],
+      [
+        "additional_args",
+        "?[]string"
+      ],
+      [
+        "default_program",
+        "?string"
+      ],
+      [
+        "default_args",
+        "[]string"
+      ],
+      [
+        "login_hint",
+        "?string"
+      ],
+      [
+        "command_overridden",
+        "bool"
+      ],
+      [
+        "command_editable",
+        "bool"
+      ],
+      [
+        "command_read_only_reason",
+        "?AgentCommandReadOnlyReason"
+      ],
+      [
+        "installed",
+        "bool"
+      ],
+      [
+        "can_sign_in",
+        "bool"
+      ],
+      [
+        "can_check_cli_update",
+        "bool"
+      ],
+      [
+        "env",
+        "map[string]string"
+      ],
+      [
+        "config",
+        "[]AgentConfigOption"
+      ],
+      [
+        "thought_levels",
+        "map[string][]AgentConfigOption"
+      ],
+      [
+        "commands",
+        "[]AgentCommand"
+      ],
+      [
+        "source",
+        "AgentSource"
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AgentCommandReadOnlyReason",
+    "variants": [
+      "PackageRunner",
+      "Registry",
+      "CustomAgent"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "GhAuthAccount",
+    "fields": [
+      [
+        "login",
+        "string"
+      ],
+      [
+        "active",
+        "bool"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "CopilotAuthStatus",
+    "fields": [
+      [
+        "authenticated",
+        "bool"
+      ],
+      [
+        "login",
+        "?string"
+      ],
+      [
+        "auth_type",
+        "?string"
+      ],
+      [
+        "status_message",
+        "?string"
+      ],
+      [
+        "gh_installed",
+        "bool"
+      ],
+      [
+        "gh_accounts",
+        "[]GhAuthAccount"
+      ]
+    ]
+  },
+  {
+    "kind": "sum",
+    "name": "AgentLoginEvent",
+    "variants": [
+      [
+        "Output",
+        [
+          [
+            "data",
+            "string"
+          ]
+        ]
+      ],
+      [
+        "Exited",
+        [
+          [
+            "code",
+            "?int"
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "kind": "sum",
+    "name": "AgentSource",
+    "variants": [
+      [
+        "Builtin",
+        []
+      ],
+      [
+        "Custom",
+        []
+      ],
+      [
+        "Registry",
+        [
+          [
+            "version",
+            "string"
+          ],
+          [
+            "update",
+            "?string"
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentProbe",
+    "fields": [
+      [
+        "provider",
+        "string"
+      ],
+      [
+        "name",
+        "?string"
+      ],
+      [
+        "version",
+        "?string"
+      ],
+      [
+        "protocol",
+        "string"
+      ],
+      [
+        "capabilities",
+        "AgentCapabilities"
+      ],
+      [
+        "auth_methods",
+        "[]string"
+      ],
+      [
+        "error",
+        "?string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "NewAgentTask",
+    "fields": [
+      [
+        "project_root",
+        "?string"
+      ],
+      [
+        "prompt",
+        "AgentPrompt"
+      ],
+      [
+        "provider",
+        "string"
+      ],
+      [
+        "config",
+        "[]AgentConfigChoice"
+      ],
+      [
+        "isolation",
+        "Isolation"
+      ],
+      [
+        "base",
+        "?string"
+      ],
+      [
+        "mcp_overrides",
+        "map[string]bool"
+      ],
+      [
+        "skill_overrides",
+        "map[string]AgentSkillMode"
+      ],
+      [
+        "memory_overrides",
+        "?AgentMemoryOverrides"
+      ],
+      [
+        "idle",
+        "bool"
+      ],
+      [
+        "ephemeral",
+        "bool"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentChange",
+    "fields": [
+      [
+        "path",
+        "string"
+      ],
+      [
+        "rel_path",
+        "string"
+      ],
+      [
+        "kind",
+        "ChangeKind"
+      ],
+      [
+        "added",
+        "u32"
+      ],
+      [
+        "removed",
+        "u32"
+      ],
+      [
+        "old_path",
+        "?string"
+      ],
+      [
+        "repo",
+        "?string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentCommit",
+    "fields": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "short_id",
+        "string"
+      ],
+      [
+        "summary",
+        "string"
+      ],
+      [
+        "message",
+        "string"
+      ],
+      [
+        "time_ms",
+        "f64"
+      ],
+      [
+        "parent",
+        "?string"
+      ],
+      [
+        "files",
+        "[]AgentChange"
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AgentChangesView",
+    "variants": [
+      "SinceStart",
+      "Group",
+      "LastTurn"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentChanges",
+    "fields": [
+      [
+        "uncommitted",
+        "[]AgentChange"
+      ],
+      [
+        "commits",
+        "[]AgentCommit"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentModelCatalog",
+    "fields": [
+      [
+        "provider",
+        "string"
+      ],
+      [
+        "config",
+        "[]AgentConfigOption"
+      ],
+      [
+        "thought_levels",
+        "map[string][]AgentConfigOption"
+      ],
+      [
+        "refreshing",
+        "bool"
+      ],
+      [
+        "refreshed_at_ms",
+        "?f64"
+      ],
+      [
+        "retry_at_ms",
+        "?f64"
+      ],
+      [
+        "error",
+        "?string"
+      ]
+    ]
+  },
+  {
+    "kind": "sum",
+    "name": "AgentEvent",
+    "variants": [
+      [
+        "Task",
+        [
+          [
+            "task",
+            "AgentTask"
+          ]
+        ]
+      ],
+      [
+        "Removed",
+        [
+          [
+            "id",
+            "string"
+          ]
+        ]
+      ],
+      [
+        "Truncated",
+        [
+          [
+            "task",
+            "string"
+          ],
+          [
+            "length",
+            "u32"
+          ]
+        ]
+      ],
+      [
+        "Entry",
+        [
+          [
+            "task",
+            "string"
+          ],
+          [
+            "subagent",
+            "?string"
+          ],
+          [
+            "index",
+            "u32"
+          ],
+          [
+            "entry",
+            "AgentEntry"
+          ]
+        ]
+      ],
+      [
+        "Append",
+        [
+          [
+            "task",
+            "string"
+          ],
+          [
+            "subagent",
+            "?string"
+          ],
+          [
+            "index",
+            "u32"
+          ],
+          [
+            "from",
+            "u32"
+          ],
+          [
+            "text",
+            "string"
+          ]
+        ]
+      ],
+      [
+        "ToolOutput",
+        [
+          [
+            "task",
+            "string"
+          ],
+          [
+            "subagent",
+            "?string"
+          ],
+          [
+            "index",
+            "u32"
+          ],
+          [
+            "from",
+            "u32"
+          ],
+          [
+            "text",
+            "string"
+          ]
+        ]
+      ],
+      [
+        "Limits",
+        [
+          [
+            "provider",
+            "string"
+          ],
+          [
+            "limits",
+            "[]AgentLimit"
+          ]
+        ]
+      ],
+      [
+        "ModelCatalog",
+        [
+          [
+            "catalog",
+            "AgentModelCatalog"
+          ]
+        ]
+      ],
+      [
+        "Providers",
+        []
+      ],
+      [
+        "Attention",
+        [
+          [
+            "task",
+            "string"
+          ],
+          [
+            "event_id",
+            "string"
+          ],
+          [
+            "reason",
+            "AgentAttentionReason"
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "McpScope",
+    "variants": [
+      "User",
+      "Workspace"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "McpKeyValue",
+    "fields": [
+      [
+        "name",
+        "string"
+      ],
+      [
+        "value",
+        "string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "McpServer",
+    "fields": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "name",
+        "string"
+      ],
+      [
+        "scope",
+        "McpScope"
+      ],
+      [
+        "transport",
+        "McpTransport"
+      ],
+      [
+        "enabled",
+        "bool"
+      ],
+      [
+        "command",
+        "?string"
+      ],
+      [
+        "args",
+        "[]string"
+      ],
+      [
+        "env",
+        "[]McpKeyValue"
+      ],
+      [
+        "url",
+        "?string"
+      ],
+      [
+        "headers",
+        "[]McpKeyValue"
+      ],
+      [
+        "agents",
+        "[]string"
+      ],
+      [
+        "unapproved",
+        "bool"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "McpServerInput",
+    "fields": [
+      [
+        "id",
+        "?string"
+      ],
+      [
+        "name",
+        "string"
+      ],
+      [
+        "scope",
+        "McpScope"
+      ],
+      [
+        "transport",
+        "McpTransport"
+      ],
+      [
+        "enabled",
+        "bool"
+      ],
+      [
+        "command",
+        "?string"
+      ],
+      [
+        "args",
+        "[]string"
+      ],
+      [
+        "env",
+        "[]McpKeyValue"
+      ],
+      [
+        "url",
+        "?string"
+      ],
+      [
+        "headers",
+        "[]McpKeyValue"
+      ],
+      [
+        "agents",
+        "[]string"
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AgentMemoryKind",
+    "variants": [
+      "Instruction",
+      "Rule",
+      "AutoNote"
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AgentMemorySource",
+    "variants": [
+      "Workspace",
+      "ClaudeWorkspace",
+      "ClaudeUser",
+      "ClaudeAuto",
+      "GithubWorkspace",
+      "CopilotUser",
+      "CodexUser",
+      "CodexAuto",
+      "CursorWorkspace",
+      "GeminiWorkspace",
+      "GeminiUser",
+      "HermesAuto"
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AgentMemoryOrigin",
+    "variants": [
+      "None",
+      "Session",
+      "Workspace",
+      "User",
+      "Trust"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentMemoryEntry",
+    "fields": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "title",
+        "string"
+      ],
+      [
+        "description",
+        "string"
+      ],
+      [
+        "kind",
+        "AgentMemoryKind"
+      ],
+      [
+        "source",
+        "AgentMemorySource"
+      ],
+      [
+        "also_in",
+        "[]AgentMemorySource"
+      ],
+      [
+        "path",
+        "string"
+      ],
+      [
+        "paths",
+        "[]string"
+      ],
+      [
+        "category",
+        "?string"
+      ],
+      [
+        "approx_tokens",
+        "u32"
+      ],
+      [
+        "line_count",
+        "u32"
+      ],
+      [
+        "byte_len",
+        "u64"
+      ],
+      [
+        "modified_ms",
+        "?f64"
+      ],
+      [
+        "writable",
+        "bool"
+      ],
+      [
+        "valid",
+        "bool"
+      ],
+      [
+        "warnings",
+        "[]string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentMemoryState",
+    "fields": [
+      [
+        "entry",
+        "AgentMemoryEntry"
+      ],
+      [
+        "mode",
+        "AgentMemoryMode"
+      ],
+      [
+        "agents",
+        "[]string"
+      ],
+      [
+        "origin",
+        "AgentMemoryOrigin"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentAutoMemoryStatus",
+    "fields": [
+      [
+        "provider",
+        "string"
+      ],
+      [
+        "label",
+        "string"
+      ],
+      [
+        "mode",
+        "AutoMemoryMode"
+      ],
+      [
+        "origin",
+        "AgentMemoryOrigin"
+      ],
+      [
+        "note_count",
+        "u32"
+      ],
+      [
+        "rollout_count",
+        "u32"
+      ],
+      [
+        "approx_tokens",
+        "u32"
+      ],
+      [
+        "storage_path",
+        "?string"
+      ],
+      [
+        "supports_auto_control",
+        "bool"
+      ],
+      [
+        "supports_file_exclusion",
+        "bool"
+      ],
+      [
+        "supports_reset",
+        "bool"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentMemoryCatalog",
+    "fields": [
+      [
+        "entries",
+        "[]AgentMemoryState"
+      ],
+      [
+        "providers",
+        "[]AgentAutoMemoryStatus"
+      ],
+      [
+        "auto_memory",
+        "AutoMemoryMode"
+      ],
+      [
+        "auto_memory_origin",
+        "AgentMemoryOrigin"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentMemoryOverrides",
+    "fields": [
+      [
+        "auto_memory",
+        "?AutoMemoryMode"
+      ],
+      [
+        "entries",
+        "map[string]AgentMemoryMode"
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AgentMemoryCreateTarget",
+    "variants": [
+      "AgentsMd",
+      "ClaudeRule",
+      "CopilotInstruction",
+      "CursorRule"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "CreateAgentMemoryInput",
+    "fields": [
+      [
+        "scope",
+        "McpScope"
+      ],
+      [
+        "target",
+        "AgentMemoryCreateTarget"
+      ],
+      [
+        "name",
+        "string"
+      ],
+      [
+        "description",
+        "?string"
+      ],
+      [
+        "paths",
+        "[]string"
+      ],
+      [
+        "content",
+        "string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "PromoteAgentMemoryInput",
+    "fields": [
+      [
+        "source_id",
+        "string"
+      ],
+      [
+        "heading",
+        "?string"
+      ],
+      [
+        "remove_source",
+        "bool"
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AgentSkillSource",
+    "variants": [
+      "Workspace",
+      "User",
+      "Plugin",
+      "ClaudeWorkspace",
+      "ClaudeUser",
+      "GithubWorkspace",
+      "CopilotUser",
+      "CodexWorkspace",
+      "CodexUser",
+      "CursorWorkspace",
+      "CursorUser"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentSkill",
+    "fields": [
+      [
+        "name",
+        "string"
+      ],
+      [
+        "description",
+        "string"
+      ],
+      [
+        "hint",
+        "?string"
+      ],
+      [
+        "path",
+        "string"
+      ],
+      [
+        "source",
+        "AgentSkillSource"
+      ],
+      [
+        "also_in",
+        "[]AgentSkillSource"
+      ],
+      [
+        "user_invocable",
+        "bool"
+      ],
+      [
+        "disable_model_invocation",
+        "bool"
+      ],
+      [
+        "context_fork",
+        "bool"
+      ],
+      [
+        "paths",
+        "[]string"
+      ],
+      [
+        "valid",
+        "bool"
+      ],
+      [
+        "warnings",
+        "[]string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentSkillState",
+    "fields": [
+      [
+        "skill",
+        "AgentSkill"
+      ],
+      [
+        "mode",
+        "AgentSkillMode"
+      ],
+      [
+        "origin",
+        "AgentSkillOrigin"
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AgentSkillOrigin",
+    "variants": [
+      "None",
+      "Session",
+      "Workspace",
+      "User",
+      "Trust"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "McpExternalSource",
+    "fields": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "label",
+        "string"
+      ],
+      [
+        "path",
+        "string"
+      ],
+      [
+        "suggested_scope",
+        "McpScope"
+      ],
+      [
+        "native_provider",
+        "?string"
+      ],
+      [
+        "servers",
+        "[]McpDiscoveredServer"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "McpDiscoveredServer",
+    "fields": [
+      [
+        "name",
+        "string"
+      ],
+      [
+        "transport",
+        "McpTransport"
+      ],
+      [
+        "enabled",
+        "bool"
+      ],
+      [
+        "command",
+        "?string"
+      ],
+      [
+        "args",
+        "[]string"
+      ],
+      [
+        "url",
+        "?string"
+      ],
+      [
+        "env_keys",
+        "[]string"
+      ],
+      [
+        "header_keys",
+        "[]string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "McpImportSelection",
+    "fields": [
+      [
+        "source_id",
+        "string"
+      ],
+      [
+        "name",
+        "string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "McpToolSummary",
+    "fields": [
+      [
+        "name",
+        "string"
+      ],
+      [
+        "description",
+        "?string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "McpProbeResult",
+    "fields": [
+      [
+        "ok",
+        "bool"
+      ],
+      [
+        "server_name",
+        "?string"
+      ],
+      [
+        "server_version",
+        "?string"
+      ],
+      [
+        "protocol_version",
+        "?string"
+      ],
+      [
+        "tools",
+        "[]McpToolSummary"
+      ],
+      [
+        "duration_ms",
+        "u32"
+      ],
+      [
+        "error",
+        "?string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "CustomAgentInput",
+    "fields": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "name",
+        "string"
+      ],
+      [
+        "command",
+        "string"
+      ],
+      [
+        "args",
+        "[]string"
+      ],
+      [
+        "env",
+        "map[string]string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AcpImportOutcome",
+    "fields": [
+      [
+        "name",
+        "string"
+      ],
+      [
+        "id",
+        "string"
+      ],
+      [
+        "saved",
+        "bool"
+      ],
+      [
+        "reason",
+        "string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentAcceptOutcome",
+    "fields": [
+      [
+        "accepted",
+        "[]string"
+      ],
+      [
+        "skipped",
+        "[]AgentAcceptSkipped"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentAcceptSkipped",
+    "fields": [
+      [
+        "path",
+        "string"
+      ],
+      [
+        "reason",
+        "string"
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "McpTransport",
+    "variants": [
+      "Stdio",
+      "Http",
+      "Sse"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentMcpServer",
+    "fields": [
+      [
+        "transport",
+        "McpTransport"
+      ],
+      [
+        "enabled",
+        "bool"
+      ],
+      [
+        "command",
+        "?string"
+      ],
+      [
+        "args",
+        "[]string"
+      ],
+      [
+        "env",
+        "map[string]string"
+      ],
+      [
+        "url",
+        "?string"
+      ],
+      [
+        "headers",
+        "map[string]string"
+      ],
+      [
+        "agents",
+        "[]string"
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AgentSkillMode",
+    "variants": [
+      "Auto",
+      "SlashOnly",
+      "Off"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentSkillPolicy",
+    "fields": [
+      [
+        "mode",
+        "AgentSkillMode"
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AgentMemoryMode",
+    "variants": [
+      "Auto",
+      "Always",
+      "Off"
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AutoMemoryMode",
+    "variants": [
+      "Inherit",
+      "ReadWrite",
+      "ReadOnly",
+      "Off"
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentMemoryEntryPolicy",
+    "fields": [
+      [
+        "mode",
+        "AgentMemoryMode"
+      ],
+      [
+        "agents",
+        "[]string"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentProviderMemoryPolicy",
+    "fields": [
+      [
+        "auto_memory",
+        "AutoMemoryMode"
+      ]
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "AgentMemorySettings",
+    "fields": [
+      [
+        "auto_memory",
+        "AutoMemoryMode"
+      ],
+      [
+        "providers",
+        "map[string]AgentProviderMemoryPolicy"
+      ],
+      [
+        "entries",
+        "map[string]AgentMemoryEntryPolicy"
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "NewTaskApprovals",
+    "variants": [
+      "Bypass",
+      "Ask"
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "NetworkRetryWindow",
+    "variants": [
+      "Off",
+      "Minutes15",
+      "Hour1",
+      "Hours4",
+      "Hours24"
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "ResumeInterruptedPolicy",
+    "variants": [
+      "Ask",
+      "Restart",
+      "Window",
+      "Off"
+    ]
+  }
+]

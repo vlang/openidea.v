@@ -3,9 +3,9 @@ NODE ?= node
 PYTHON ?= python3
 VFLAGS ?=
 
-.PHONY: all build check check-all test ownership-check audit generate ui ui-check clean
+.PHONY: all build check check-all test ownership-check audit generate ui ui-check clean rust-build rust-check rust-test rust-ownership-check rust-audit
 
-all: build
+all: build rust-build
 
 build:
 	mkdir -p bin
@@ -29,6 +29,22 @@ ownership-check:
 
 audit:
 	$(NODE) scripts/audit_translation.cjs
+	$(PYTHON) scripts/audit_rust_ports.py
+
+rust-build:
+	$(PYTHON) scripts/check_rust_ports.py --v "$(V)" --vflags="$(VFLAGS)" --mode build
+
+rust-check:
+	$(PYTHON) scripts/check_rust_ports.py --v "$(V)" --vflags="$(VFLAGS)" --mode check
+
+rust-test:
+	$(PYTHON) scripts/check_rust_ports.py --v "$(V)" --vflags="$(VFLAGS)" --mode test
+
+rust-ownership-check:
+	$(PYTHON) scripts/check_rust_ports.py --v "$(V)" --vflags="$(VFLAGS)" --mode ownership
+
+rust-audit:
+	$(PYTHON) scripts/audit_rust_ports.py
 
 generate:
 	$(NODE) scripts/generate_bindings.cjs

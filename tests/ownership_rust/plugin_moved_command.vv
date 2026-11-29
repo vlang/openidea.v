@@ -1,0 +1,8 @@
+module main
+import pluginapi
+fn main() {
+	api := pluginapi.new_api(pluginapi.Package{manifest: pluginapi.Manifest{id:'test',api_minor:18}}, pluginapi.new_shared())
+	command := pluginapi.ProcessCommand{program:'tool'.to_owned(),args:['arg'.to_owned()]}
+	_ = api.start_process(command, &pluginapi.Scope{}, &pluginapi.Scope{}) or { u64(0) }
+	println(command.program)
+}

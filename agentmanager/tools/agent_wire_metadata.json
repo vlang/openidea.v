@@ -1,0 +1,7088 @@
+{
+  "AgentCapabilities": {
+    "images": {
+      "wire": "images",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "fork": {
+      "wire": "fork",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "rollback": {
+      "wire": "rollback",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "steer": {
+      "wire": "steer",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "background_tasks": {
+      "wire": "backgroundTasks",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "context_usage": {
+      "wire": "contextUsage",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentInterrupted": {
+    "reason": {
+      "wire": "reason",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "at_ms": {
+      "wire": "atMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "was_waiting_for_input": {
+      "wire": "wasWaitingForInput",
+      "default": true,
+      "skip": false,
+      "skip_if": "is_false"
+    },
+    "approval_mode": {
+      "wire": "approvalMode",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "auto_resume_once": {
+      "wire": "autoResumeOnce",
+      "default": true,
+      "skip": false,
+      "skip_if": "is_false"
+    }
+  },
+  "AgentRecoveryReport": {
+    "instance_id": {
+      "wire": "instanceId",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "first_reconcile": {
+      "wire": "firstReconcile",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "auto_resumed": {
+      "wire": "autoResumed",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "interrupted": {
+      "wire": "interrupted",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentTask": {
+    "project_root": {
+      "wire": "projectRoot",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "title": {
+      "wire": "title",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "provider": {
+      "wire": "provider",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "model": {
+      "wire": "model",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "status": {
+      "wire": "status",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "isolation": {
+      "wire": "isolation",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "cwd": {
+      "wire": "cwd",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "branch": {
+      "wire": "branch",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "base": {
+      "wire": "base",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "base_commit": {
+      "wire": "baseCommit",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "error": {
+      "wire": "error",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "created_ms": {
+      "wire": "createdMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "updated_ms": {
+      "wire": "updatedMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "config": {
+      "wire": "config",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "commands": {
+      "wire": "commands",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "usage": {
+      "wire": "usage",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "queue": {
+      "wire": "queue",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "capabilities": {
+      "wire": "capabilities",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "resets_ms": {
+      "wire": "resetsMs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "retry": {
+      "wire": "retry",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "background": {
+      "wire": "background",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "mcp_overrides": {
+      "wire": "mcpOverrides",
+      "default": true,
+      "skip": false,
+      "skip_if": "BTreeMap::is_empty"
+    },
+    "skill_overrides": {
+      "wire": "skillOverrides",
+      "default": true,
+      "skip": false,
+      "skip_if": "BTreeMap::is_empty"
+    },
+    "memory_overrides": {
+      "wire": "memoryOverrides",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "stats": {
+      "wire": "stats",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "interrupted": {
+      "wire": "interrupted",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "unread": {
+      "wire": "unread",
+      "default": true,
+      "skip": false,
+      "skip_if": "is_false"
+    },
+    "recovery_window_mins": {
+      "wire": "recoveryWindowMins",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    }
+  },
+  "AgentSessionStats": {
+    "tokens": {
+      "wire": "tokens",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "compressions": {
+      "wire": "compressions",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentTokens": {
+    "input": {
+      "wire": "input",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "cached": {
+      "wire": "cached",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "output": {
+      "wire": "output",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentBackgroundTask": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "kind": {
+      "wire": "kind",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "description": {
+      "wire": "description",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "started_ms": {
+      "wire": "startedMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentRetry": {
+    "attempt": {
+      "wire": "attempt",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "max_retries": {
+      "wire": "maxRetries",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "retry_at_ms": {
+      "wire": "retryAtMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "error": {
+      "wire": "error",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "deadline_ms": {
+      "wire": "deadlineMs",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    }
+  },
+  "AgentTokenPricing": {
+    "input": {
+      "wire": "input",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "output": {
+      "wire": "output",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "cache_read": {
+      "wire": "cacheRead",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "cache_write": {
+      "wire": "cacheWrite",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "context_tokens": {
+      "wire": "contextTokens",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentModelPricing": {
+    "cost_tier": {
+      "wire": "costTier",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "multiplier": {
+      "wire": "multiplier",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "tiers": {
+      "wire": "tiers",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentConfigValue": {
+    "value": {
+      "wire": "value",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "description": {
+      "wire": "description",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "cost_category": {
+      "wire": "costCategory",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "usage_multiplier": {
+      "wire": "usageMultiplier",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "pricing": {
+      "wire": "pricing",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentConfigOption": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "description": {
+      "wire": "description",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "category": {
+      "wire": "category",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "current": {
+      "wire": "current",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "default_value": {
+      "wire": "defaultValue",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "values": {
+      "wire": "values",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "via": {
+      "wire": "via",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentCommandChoice": {
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "description": {
+      "wire": "description",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentCommand": {
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "description": {
+      "wire": "description",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "hint": {
+      "wire": "hint",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "source": {
+      "wire": "source",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "choices": {
+      "wire": "choices",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentUsage": {
+    "used": {
+      "wire": "used",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "size": {
+      "wire": "size",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "cost": {
+      "wire": "cost",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentContextUsage": {
+    "categories": {
+      "wire": "categories",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "total_tokens": {
+      "wire": "totalTokens",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "max_tokens": {
+      "wire": "maxTokens",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "model": {
+      "wire": "model",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "is_auto_compact_enabled": {
+      "wire": "isAutoCompactEnabled",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "auto_compact_threshold": {
+      "wire": "autoCompactThreshold",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "reserved_tokens": {
+      "wire": "reservedTokens",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentContextCategory": {
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "tokens": {
+      "wire": "tokens",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "kind": {
+      "wire": "kind",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "group": {
+      "wire": "group",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentCost": {
+    "amount": {
+      "wire": "amount",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "currency": {
+      "wire": "currency",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentLimit": {
+    "window": {
+      "wire": "window",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "used_percent": {
+      "wire": "usedPercent",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "resets_ms": {
+      "wire": "resetsMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentImage": {
+    "mime_type": {
+      "wire": "mimeType",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "data": {
+      "wire": "data",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentPrompt": {
+    "text": {
+      "wire": "text",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "files": {
+      "wire": "files",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "images": {
+      "wire": "images",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentQueued": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "prompt": {
+      "wire": "prompt",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentConfigChoice": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "value": {
+      "wire": "value",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentToolDiff": {
+    "path": {
+      "wire": "path",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "added": {
+      "wire": "added",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "removed": {
+      "wire": "removed",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentPlanItem": {
+    "content": {
+      "wire": "content",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "status": {
+      "wire": "status",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentPermissionOption": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "kind": {
+      "wire": "kind",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentQuestion": {
+    "answer_key": {
+      "wire": "answerKey",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "header": {
+      "wire": "header",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "question": {
+      "wire": "question",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "multi_select": {
+      "wire": "multiSelect",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "options": {
+      "wire": "options",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentQuestionOption": {
+    "label": {
+      "wire": "label",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "description": {
+      "wire": "description",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "preview": {
+      "wire": "preview",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentForm": {
+    "fields": {
+      "wire": "fields",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentFormField": {
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "title": {
+      "wire": "title",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "description": {
+      "wire": "description",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "required": {
+      "wire": "required",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "kind": {
+      "wire": "kind",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "options": {
+      "wire": "options",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "default": {
+      "wire": "default",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "min": {
+      "wire": "min",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "max": {
+      "wire": "max",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentFormOption": {
+    "value": {
+      "wire": "value",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "label": {
+      "wire": "label",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "description": {
+      "wire": "description",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEntryUser": {
+    "text": {
+      "wire": "text",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "attachments": {
+      "wire": "attachments",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "images": {
+      "wire": "images",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "sent_ms": {
+      "wire": "sentMs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "done_ms": {
+      "wire": "doneMs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "steered": {
+      "wire": "steered",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "recovery": {
+      "wire": "recovery",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEntryAgent": {
+    "text": {
+      "wire": "text",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEntryQuestion": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "title": {
+      "wire": "title",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "questions": {
+      "wire": "questions",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "chosen": {
+      "wire": "chosen",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEntryThought": {
+    "text": {
+      "wire": "text",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "started_ms": {
+      "wire": "startedMs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEntryTool": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "title": {
+      "wire": "title",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "kind": {
+      "wire": "kind",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "status": {
+      "wire": "status",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "locations": {
+      "wire": "locations",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "images": {
+      "wire": "images",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "output": {
+      "wire": "output",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "diffs": {
+      "wire": "diffs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "started_ms": {
+      "wire": "startedMs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "ended_ms": {
+      "wire": "endedMs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "command": {
+      "wire": "command",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEntryPlan": {
+    "items": {
+      "wire": "items",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEntrySubagent": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "title": {
+      "wire": "title",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "description": {
+      "wire": "description",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "status": {
+      "wire": "status",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "error": {
+      "wire": "error",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "prompt": {
+      "wire": "prompt",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "reply": {
+      "wire": "reply",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "tools": {
+      "wire": "tools",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "activity": {
+      "wire": "activity",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "started_ms": {
+      "wire": "startedMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "ended_ms": {
+      "wire": "endedMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "cancellable": {
+      "wire": "cancellable",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEntryMessage": {
+    "incoming": {
+      "wire": "incoming",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "text": {
+      "wire": "text",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEntryPermission": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "title": {
+      "wire": "title",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "command": {
+      "wire": "command",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "options": {
+      "wire": "options",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "questions": {
+      "wire": "questions",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "form": {
+      "wire": "form",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "chosen": {
+      "wire": "chosen",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEntryError": {
+    "message": {
+      "wire": "message",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentProvider": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "command": {
+      "wire": "command",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "program": {
+      "wire": "program",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "args": {
+      "wire": "args",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "additional_args": {
+      "wire": "additionalArgs",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "default_program": {
+      "wire": "defaultProgram",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "default_args": {
+      "wire": "defaultArgs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "login_hint": {
+      "wire": "loginHint",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "command_overridden": {
+      "wire": "commandOverridden",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "command_editable": {
+      "wire": "commandEditable",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "command_read_only_reason": {
+      "wire": "commandReadOnlyReason",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "installed": {
+      "wire": "installed",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "can_sign_in": {
+      "wire": "canSignIn",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "can_check_cli_update": {
+      "wire": "canCheckCliUpdate",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "env": {
+      "wire": "env",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "config": {
+      "wire": "config",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "thought_levels": {
+      "wire": "thoughtLevels",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "commands": {
+      "wire": "commands",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "source": {
+      "wire": "source",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "GhAuthAccount": {
+    "login": {
+      "wire": "login",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "active": {
+      "wire": "active",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "CopilotAuthStatus": {
+    "authenticated": {
+      "wire": "authenticated",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "login": {
+      "wire": "login",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "auth_type": {
+      "wire": "authType",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "status_message": {
+      "wire": "statusMessage",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "gh_installed": {
+      "wire": "ghInstalled",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "gh_accounts": {
+      "wire": "ghAccounts",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentLoginEventOutput": {
+    "data": {
+      "wire": "data",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentLoginEventExited": {
+    "code": {
+      "wire": "code",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentSourceRegistry": {
+    "version": {
+      "wire": "version",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "update": {
+      "wire": "update",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentProbe": {
+    "provider": {
+      "wire": "provider",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "version": {
+      "wire": "version",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "protocol": {
+      "wire": "protocol",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "capabilities": {
+      "wire": "capabilities",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "auth_methods": {
+      "wire": "authMethods",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "error": {
+      "wire": "error",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "NewAgentTask": {
+    "project_root": {
+      "wire": "projectRoot",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "prompt": {
+      "wire": "prompt",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "provider": {
+      "wire": "provider",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "config": {
+      "wire": "config",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "isolation": {
+      "wire": "isolation",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "base": {
+      "wire": "base",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "mcp_overrides": {
+      "wire": "mcpOverrides",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "skill_overrides": {
+      "wire": "skillOverrides",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "memory_overrides": {
+      "wire": "memoryOverrides",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "idle": {
+      "wire": "idle",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "ephemeral": {
+      "wire": "ephemeral",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentChange": {
+    "path": {
+      "wire": "path",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "rel_path": {
+      "wire": "relPath",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "kind": {
+      "wire": "kind",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "added": {
+      "wire": "added",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "removed": {
+      "wire": "removed",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "old_path": {
+      "wire": "oldPath",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "repo": {
+      "wire": "repo",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentCommit": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "short_id": {
+      "wire": "shortId",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "summary": {
+      "wire": "summary",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "message": {
+      "wire": "message",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "time_ms": {
+      "wire": "timeMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "parent": {
+      "wire": "parent",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "files": {
+      "wire": "files",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentChanges": {
+    "uncommitted": {
+      "wire": "uncommitted",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "commits": {
+      "wire": "commits",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentModelCatalog": {
+    "provider": {
+      "wire": "provider",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "config": {
+      "wire": "config",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "thought_levels": {
+      "wire": "thoughtLevels",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "refreshing": {
+      "wire": "refreshing",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "refreshed_at_ms": {
+      "wire": "refreshedAtMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "retry_at_ms": {
+      "wire": "retryAtMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "error": {
+      "wire": "error",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEventTask": {
+    "task": {
+      "wire": "task",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEventRemoved": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEventTruncated": {
+    "task": {
+      "wire": "task",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "length": {
+      "wire": "length",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEventEntry": {
+    "task": {
+      "wire": "task",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "subagent": {
+      "wire": "subagent",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "index": {
+      "wire": "index",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "entry": {
+      "wire": "entry",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEventAppend": {
+    "task": {
+      "wire": "task",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "subagent": {
+      "wire": "subagent",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "index": {
+      "wire": "index",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "from": {
+      "wire": "from",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "text": {
+      "wire": "text",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEventToolOutput": {
+    "task": {
+      "wire": "task",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "subagent": {
+      "wire": "subagent",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "index": {
+      "wire": "index",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "from": {
+      "wire": "from",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "text": {
+      "wire": "text",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEventLimits": {
+    "provider": {
+      "wire": "provider",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "limits": {
+      "wire": "limits",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEventModelCatalog": {
+    "catalog": {
+      "wire": "catalog",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentEventAttention": {
+    "task": {
+      "wire": "task",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "event_id": {
+      "wire": "eventId",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "reason": {
+      "wire": "reason",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "McpKeyValue": {
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "value": {
+      "wire": "value",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "McpServer": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "scope": {
+      "wire": "scope",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "transport": {
+      "wire": "transport",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "enabled": {
+      "wire": "enabled",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "command": {
+      "wire": "command",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "args": {
+      "wire": "args",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "env": {
+      "wire": "env",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "url": {
+      "wire": "url",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "headers": {
+      "wire": "headers",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "agents": {
+      "wire": "agents",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "unapproved": {
+      "wire": "unapproved",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "McpServerInput": {
+    "id": {
+      "wire": "id",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "scope": {
+      "wire": "scope",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "transport": {
+      "wire": "transport",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "enabled": {
+      "wire": "enabled",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "command": {
+      "wire": "command",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "args": {
+      "wire": "args",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "env": {
+      "wire": "env",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "url": {
+      "wire": "url",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "headers": {
+      "wire": "headers",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "agents": {
+      "wire": "agents",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentMemoryEntry": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "title": {
+      "wire": "title",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "description": {
+      "wire": "description",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "kind": {
+      "wire": "kind",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "source": {
+      "wire": "source",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "also_in": {
+      "wire": "alsoIn",
+      "default": true,
+      "skip": false,
+      "skip_if": "Vec::is_empty"
+    },
+    "path": {
+      "wire": "path",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "paths": {
+      "wire": "paths",
+      "default": true,
+      "skip": false,
+      "skip_if": "Vec::is_empty"
+    },
+    "category": {
+      "wire": "category",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "approx_tokens": {
+      "wire": "approxTokens",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "line_count": {
+      "wire": "lineCount",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "byte_len": {
+      "wire": "byteLen",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "modified_ms": {
+      "wire": "modifiedMs",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "writable": {
+      "wire": "writable",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "valid": {
+      "wire": "valid",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "warnings": {
+      "wire": "warnings",
+      "default": true,
+      "skip": false,
+      "skip_if": "Vec::is_empty"
+    }
+  },
+  "AgentMemoryState": {
+    "entry": {
+      "wire": "entry",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "mode": {
+      "wire": "mode",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "agents": {
+      "wire": "agents",
+      "default": true,
+      "skip": false,
+      "skip_if": "Vec::is_empty"
+    },
+    "origin": {
+      "wire": "origin",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentAutoMemoryStatus": {
+    "provider": {
+      "wire": "provider",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "label": {
+      "wire": "label",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "mode": {
+      "wire": "mode",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "origin": {
+      "wire": "origin",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "note_count": {
+      "wire": "noteCount",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "rollout_count": {
+      "wire": "rolloutCount",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "approx_tokens": {
+      "wire": "approxTokens",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "storage_path": {
+      "wire": "storagePath",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "supports_auto_control": {
+      "wire": "supportsAutoControl",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "supports_file_exclusion": {
+      "wire": "supportsFileExclusion",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "supports_reset": {
+      "wire": "supportsReset",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentMemoryCatalog": {
+    "entries": {
+      "wire": "entries",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "providers": {
+      "wire": "providers",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "auto_memory": {
+      "wire": "autoMemory",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "auto_memory_origin": {
+      "wire": "autoMemoryOrigin",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentMemoryOverrides": {
+    "auto_memory": {
+      "wire": "autoMemory",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "entries": {
+      "wire": "entries",
+      "default": true,
+      "skip": false,
+      "skip_if": "BTreeMap::is_empty"
+    }
+  },
+  "CreateAgentMemoryInput": {
+    "scope": {
+      "wire": "scope",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "target": {
+      "wire": "target",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "name": {
+      "wire": "name",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "description": {
+      "wire": "description",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "paths": {
+      "wire": "paths",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "content": {
+      "wire": "content",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "PromoteAgentMemoryInput": {
+    "source_id": {
+      "wire": "sourceId",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "heading": {
+      "wire": "heading",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "remove_source": {
+      "wire": "removeSource",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentSkill": {
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "description": {
+      "wire": "description",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "hint": {
+      "wire": "hint",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "path": {
+      "wire": "path",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "source": {
+      "wire": "source",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "also_in": {
+      "wire": "alsoIn",
+      "default": true,
+      "skip": false,
+      "skip_if": "Vec::is_empty"
+    },
+    "user_invocable": {
+      "wire": "userInvocable",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "disable_model_invocation": {
+      "wire": "disableModelInvocation",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "context_fork": {
+      "wire": "contextFork",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "paths": {
+      "wire": "paths",
+      "default": true,
+      "skip": false,
+      "skip_if": "Vec::is_empty"
+    },
+    "valid": {
+      "wire": "valid",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "warnings": {
+      "wire": "warnings",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentSkillState": {
+    "skill": {
+      "wire": "skill",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "mode": {
+      "wire": "mode",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "origin": {
+      "wire": "origin",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "McpExternalSource": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "label": {
+      "wire": "label",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "path": {
+      "wire": "path",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "suggested_scope": {
+      "wire": "suggestedScope",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "native_provider": {
+      "wire": "nativeProvider",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "servers": {
+      "wire": "servers",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "McpDiscoveredServer": {
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "transport": {
+      "wire": "transport",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "enabled": {
+      "wire": "enabled",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "command": {
+      "wire": "command",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "args": {
+      "wire": "args",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "url": {
+      "wire": "url",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "env_keys": {
+      "wire": "envKeys",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "header_keys": {
+      "wire": "headerKeys",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "McpImportSelection": {
+    "source_id": {
+      "wire": "sourceId",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "McpToolSummary": {
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "description": {
+      "wire": "description",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "McpProbeResult": {
+    "ok": {
+      "wire": "ok",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "server_name": {
+      "wire": "serverName",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "server_version": {
+      "wire": "serverVersion",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "protocol_version": {
+      "wire": "protocolVersion",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "tools": {
+      "wire": "tools",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "duration_ms": {
+      "wire": "durationMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "error": {
+      "wire": "error",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "CustomAgentInput": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "command": {
+      "wire": "command",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "args": {
+      "wire": "args",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "env": {
+      "wire": "env",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AcpImportOutcome": {
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "saved": {
+      "wire": "saved",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "reason": {
+      "wire": "reason",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentAcceptOutcome": {
+    "accepted": {
+      "wire": "accepted",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "skipped": {
+      "wire": "skipped",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentAcceptSkipped": {
+    "path": {
+      "wire": "path",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "reason": {
+      "wire": "reason",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "Settings": {
+    "general": {
+      "wire": "general",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "appearance": {
+      "wire": "appearance",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "editor": {
+      "wire": "editor",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "keymap": {
+      "wire": "keymap",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "files": {
+      "wire": "files",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "keymap_overrides": {
+      "wire": "keymapOverrides",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "custom_keymaps": {
+      "wire": "customKeymaps",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "notifications": {
+      "wire": "notifications",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "proxy": {
+      "wire": "proxy",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "languages": {
+      "wire": "languages",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "project_structure": {
+      "wire": "projectStructure",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "vcs": {
+      "wire": "vcs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "build": {
+      "wire": "build",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "console": {
+      "wire": "console",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "debugger": {
+      "wire": "debugger",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "run": {
+      "wire": "run",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "terminal": {
+      "wire": "terminal",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "actions_on_save": {
+      "wire": "actionsOnSave",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "external_tools": {
+      "wire": "externalTools",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "external_diff": {
+      "wire": "externalDiff",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "tools": {
+      "wire": "tools",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "language_servers": {
+      "wire": "languageServers",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "json_schemas": {
+      "wire": "jsonSchemas",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "tool_downloads": {
+      "wire": "toolDownloads",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "inspections": {
+      "wire": "inspections",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "spelling": {
+      "wire": "spelling",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "ssh": {
+      "wire": "ssh",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "remote_development": {
+      "wire": "remoteDevelopment",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "deployment": {
+      "wire": "deployment",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "run_targets": {
+      "wire": "runTargets",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "cmake": {
+      "wire": "cmake",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "agents": {
+      "wire": "agents",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "mcp_server": {
+      "wire": "mcpServer",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "agent_security": {
+      "wire": "agentSecurity",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "scopes": {
+      "wire": "scopes",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "file_colors": {
+      "wire": "fileColors",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "database": {
+      "wire": "database",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "settings_sync": {
+      "wire": "settingsSync",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "plugins": {
+      "wire": "plugins",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentSettings": {
+    "show_context_usage": {
+      "wire": "showContextUsage",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "show_work_time": {
+      "wire": "showWorkTime",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "show_usage_limits": {
+      "wire": "showUsageLimits",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "show_cost": {
+      "wire": "showCost",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "smooth_text": {
+      "wire": "smoothText",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "fit_window_width": {
+      "wire": "fitWindowWidth",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "chat_use_ui_font": {
+      "wire": "chatUseUiFont",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "chat_font_family": {
+      "wire": "chatFontFamily",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "chat_font_fallback": {
+      "wire": "chatFontFallback",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "chat_font_size": {
+      "wire": "chatFontSize",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "code_use_default_font": {
+      "wire": "codeUseDefaultFont",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "code_font_family": {
+      "wire": "codeFontFamily",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "code_font_fallback": {
+      "wire": "codeFontFallback",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "code_font_size": {
+      "wire": "codeFontSize",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "thinking": {
+      "wire": "thinking",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "tool_calls": {
+      "wire": "toolCalls",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "expand_tool_output": {
+      "wire": "expandToolOutput",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "send_with": {
+      "wire": "sendWith",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "while_running": {
+      "wire": "whileRunning",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "new_task_approvals": {
+      "wire": "newTaskApprovals",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "network_retry_window": {
+      "wire": "networkRetryWindow",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "resume_interrupted": {
+      "wire": "resumeInterrupted",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "confirm_terminate_on_close": {
+      "wire": "confirmTerminateOnClose",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "defaults": {
+      "wire": "defaults",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "mcp_servers": {
+      "wire": "mcpServers",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "skills": {
+      "wire": "skills",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "memory": {
+      "wire": "memory",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentMcpServer": {
+    "transport": {
+      "wire": "transport",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "enabled": {
+      "wire": "enabled",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "command": {
+      "wire": "command",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "args": {
+      "wire": "args",
+      "default": true,
+      "skip": false,
+      "skip_if": "Vec::is_empty"
+    },
+    "env": {
+      "wire": "env",
+      "default": true,
+      "skip": false,
+      "skip_if": "BTreeMap::is_empty"
+    },
+    "url": {
+      "wire": "url",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "headers": {
+      "wire": "headers",
+      "default": true,
+      "skip": false,
+      "skip_if": "BTreeMap::is_empty"
+    },
+    "agents": {
+      "wire": "agents",
+      "default": true,
+      "skip": false,
+      "skip_if": "Vec::is_empty"
+    }
+  },
+  "AgentSkillPolicy": {
+    "mode": {
+      "wire": "mode",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentMemoryEntryPolicy": {
+    "mode": {
+      "wire": "mode",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "agents": {
+      "wire": "agents",
+      "default": true,
+      "skip": false,
+      "skip_if": "Vec::is_empty"
+    }
+  },
+  "AgentProviderMemoryPolicy": {
+    "auto_memory": {
+      "wire": "autoMemory",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentMemorySettings": {
+    "auto_memory": {
+      "wire": "autoMemory",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "providers": {
+      "wire": "providers",
+      "default": true,
+      "skip": false,
+      "skip_if": "BTreeMap::is_empty"
+    },
+    "entries": {
+      "wire": "entries",
+      "default": true,
+      "skip": false,
+      "skip_if": "BTreeMap::is_empty"
+    }
+  },
+  "McpServerSettings": {
+    "enabled": {
+      "wire": "enabled",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "run_without_confirmation": {
+      "wire": "runWithoutConfirmation",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "agent_tab_limit": {
+      "wire": "agentTabLimit",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "agent_archive_limit": {
+      "wire": "agentArchiveLimit",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "address": {
+      "wire": "address",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "fixed_port": {
+      "wire": "fixedPort",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "port": {
+      "wire": "port",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "fixed_token": {
+      "wire": "fixedToken",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "background_projects": {
+      "wire": "backgroundProjects",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "background_project_paths": {
+      "wire": "backgroundProjectPaths",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "background_idle_minutes": {
+      "wire": "backgroundIdleMinutes",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "background_project_limit": {
+      "wire": "backgroundProjectLimit",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "ToolDownloadSettings": {
+    "github_mirror": {
+      "wire": "githubMirror",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "configured_registries_only": {
+      "wire": "configuredRegistriesOnly",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "SettingsSyncSettings": {
+    "repository": {
+      "wire": "repository",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "auto": {
+      "wire": "auto",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "appearance": {
+      "wire": "appearance",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "editor": {
+      "wire": "editor",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "keymaps": {
+      "wire": "keymaps",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "other": {
+      "wire": "other",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "templates": {
+      "wire": "templates",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "macros": {
+      "wire": "macros",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "ui": {
+      "wire": "ui",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "plugins": {
+      "wire": "plugins",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "CMakeSettings": {
+    "profiles": {
+      "wire": "profiles",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    }
+  },
+  "CMakeProfile": {
+    "name": {
+      "wire": "name",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "build_type": {
+      "wire": "buildType",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "generator": {
+      "wire": "generator",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "cmake_args": {
+      "wire": "cmakeArgs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "build_dir": {
+      "wire": "buildDir",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "build_args": {
+      "wire": "buildArgs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "env": {
+      "wire": "env",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "ToolSettings": {
+    "path": {
+      "wire": "path",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "LanguageServerSettings": {
+    "enabled": {
+      "wire": "enabled",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "command": {
+      "wire": "command",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "args": {
+      "wire": "args",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "env": {
+      "wire": "env",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "initialization_options": {
+      "wire": "initializationOptions",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "settings": {
+      "wire": "settings",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "languages": {
+      "wire": "languages",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "root_markers": {
+      "wire": "rootMarkers",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "features": {
+      "wire": "features",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "code_action_kinds": {
+      "wire": "codeActionKinds",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    }
+  },
+  "NamedScope": {
+    "name": {
+      "wire": "name",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "pattern": {
+      "wire": "pattern",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "JsonSchemaMapping": {
+    "name": {
+      "wire": "name",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "schema": {
+      "wire": "schema",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "files": {
+      "wire": "files",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "FileColorSettings": {
+    "enabled": {
+      "wire": "enabled",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "editor_tabs": {
+      "wire": "editorTabs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "project_view": {
+      "wire": "projectView",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "colors": {
+      "wire": "colors",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "FileColor": {
+    "scope": {
+      "wire": "scope",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "color": {
+      "wire": "color",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "CustomKeymap": {
+    "name": {
+      "wire": "name",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "parent": {
+      "wire": "parent",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "overrides": {
+      "wire": "overrides",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "GeneralSettings": {
+    "reopen_last_project": {
+      "wire": "reopenLastProject",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "confirm_exit": {
+      "wire": "confirmExit",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "close_without_welcome": {
+      "wire": "closeWithoutWelcome",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "close_tabs_with_window": {
+      "wire": "closeTabsWithWindow",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "open_project_in": {
+      "wire": "openProjectIn",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "default_project_directory": {
+      "wire": "defaultProjectDirectory",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "save_on_idle": {
+      "wire": "saveOnIdle",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "idle_seconds": {
+      "wire": "idleSeconds",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "date_format": {
+      "wire": "dateFormat",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "power_save_mode": {
+      "wire": "powerSaveMode",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "project_name": {
+      "wire": "projectName",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "update_source": {
+      "wire": "updateSource",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "auto_check_updates": {
+      "wire": "autoCheckUpdates",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "show_whats_new_after_update": {
+      "wire": "showWhatsNewAfterUpdate",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "last_run_version": {
+      "wire": "lastRunVersion",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "DateFormatSettings": {
+    "override_system": {
+      "wire": "overrideSystem",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "pattern": {
+      "wire": "pattern",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "use24_hour": {
+      "wire": "use24Hour",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "pretty": {
+      "wire": "pretty",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "NotificationSettings": {
+    "balloons": {
+      "wire": "balloons",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "sound": {
+      "wire": "sound",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "system_notifications": {
+      "wire": "systemNotifications",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "terminal_completion": {
+      "wire": "terminalCompletion",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "terminal_threshold_seconds": {
+      "wire": "terminalThresholdSeconds",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "groups": {
+      "wire": "groups",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "NotificationGroupSettings": {
+    "display": {
+      "wire": "display",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "log": {
+      "wire": "log",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AppearanceSettings": {
+    "theme": {
+      "wire": "theme",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "accent": {
+      "wire": "accent",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "ui_font_size": {
+      "wire": "uiFontSize",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "locale": {
+      "wire": "locale",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "sync_with_os": {
+      "wire": "syncWithOs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "preferred_light_theme": {
+      "wire": "preferredLightTheme",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "preferred_dark_theme": {
+      "wire": "preferredDarkTheme",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "file_icon_theme": {
+      "wire": "fileIconTheme",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "file_icon_theme_options": {
+      "wire": "fileIconThemeOptions",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "zoom": {
+      "wire": "zoom",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "use_custom_font": {
+      "wire": "useCustomFont",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "ui_font_family": {
+      "wire": "uiFontFamily",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "ui_font_fallback": {
+      "wire": "uiFontFallback",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "contrast_scrollbars": {
+      "wire": "contrastScrollbars",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "red_green_vision": {
+      "wire": "redGreenVision",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "reduce_motion": {
+      "wire": "reduceMotion",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "different_tool_window_background": {
+      "wire": "differentToolWindowBackground",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "compact_mode": {
+      "wire": "compactMode",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "small_tree_indents": {
+      "wire": "smallTreeIndents",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "smooth_scrolling": {
+      "wire": "smoothScrolling",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "full_path_in_title": {
+      "wire": "fullPathInTitle",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "project_colors_in_toolbar": {
+      "wire": "projectColorsInToolbar",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "project_color_strength": {
+      "wire": "projectColorStrength",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "dnd_with_alt_only": {
+      "wire": "dndWithAltOnly",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "menu_icons": {
+      "wire": "menuIcons",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "main_menu_style": {
+      "wire": "mainMenuStyle",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "main_menu_alt": {
+      "wire": "mainMenuAlt",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "settings_in_separate_window": {
+      "wire": "settingsInSeparateWindow",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "ide_antialiasing": {
+      "wire": "ideAntialiasing",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "editor_antialiasing": {
+      "wire": "editorAntialiasing",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "show_tool_window_bars": {
+      "wire": "showToolWindowBars",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "show_tool_window_names": {
+      "wire": "showToolWindowNames",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "show_tool_window_badges": {
+      "wire": "showToolWindowBadges",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "widescreen_tool_windows": {
+      "wire": "widescreenToolWindows",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "remember_tool_window_sizes": {
+      "wire": "rememberToolWindowSizes",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "toggle_tool_windows_on_shortcut": {
+      "wire": "toggleToolWindowsOnShortcut",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "show_main_toolbar": {
+      "wire": "showMainToolbar",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "show_status_bar": {
+      "wire": "showStatusBar",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "navigation_bar": {
+      "wire": "navigationBar",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "status_bar_widgets": {
+      "wire": "statusBarWidgets",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "main_toolbar": {
+      "wire": "mainToolbar",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "background_image": {
+      "wire": "backgroundImage",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "presentation_assistant": {
+      "wire": "presentationAssistant",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "PresentationAssistantSettings": {
+    "enabled": {
+      "wire": "enabled",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "size": {
+      "wire": "size",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "duration_seconds": {
+      "wire": "durationSeconds",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "position": {
+      "wire": "position",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "alternate_keymap": {
+      "wire": "alternateKeymap",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "BackgroundImageSettings": {
+    "path": {
+      "wire": "path",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "opacity": {
+      "wire": "opacity",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "fill": {
+      "wire": "fill",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "anchor": {
+      "wire": "anchor",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "FileIconThemeOptions": {
+    "groups": {
+      "wire": "groups",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "choices": {
+      "wire": "choices",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "hide_files": {
+      "wire": "hideFiles",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "hide_folders": {
+      "wire": "hideFolders",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "hollow_folders": {
+      "wire": "hollowFolders",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "hide_ui_icons": {
+      "wire": "hideUiIcons",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "hide_psi_icons": {
+      "wire": "hidePsiIcons",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "monochrome": {
+      "wire": "monochrome",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "saturation": {
+      "wire": "saturation",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "opacity": {
+      "wire": "opacity",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "icon_size": {
+      "wire": "iconSize",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "row_height": {
+      "wire": "rowHeight",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "accent": {
+      "wire": "accent",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "MainToolbarSettings": {
+    "left": {
+      "wire": "left",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "center": {
+      "wire": "center",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "right": {
+      "wire": "right",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "hidden": {
+      "wire": "hidden",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "CustomColorScheme": {
+    "name": {
+      "wire": "name",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "parent": {
+      "wire": "parent",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "attributes": {
+      "wire": "attributes",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "EditorSettings": {
+    "font_family": {
+      "wire": "fontFamily",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "font_size": {
+      "wire": "fontSize",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "line_height": {
+      "wire": "lineHeight",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "tab_size": {
+      "wire": "tabSize",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "insert_spaces": {
+      "wire": "insertSpaces",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "soft_wrap": {
+      "wire": "softWrap",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "show_whitespace": {
+      "wire": "showWhitespace",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "inlay_hints": {
+      "wire": "inlayHints",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "sticky_scroll": {
+      "wire": "stickyScroll",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "format_on_save": {
+      "wire": "formatOnSave",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "color_scheme": {
+      "wire": "colorScheme",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "custom_schemes": {
+      "wire": "customSchemes",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "color_overrides": {
+      "wire": "colorOverrides",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "semantic_highlighting": {
+      "wire": "semanticHighlighting",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "docstring_format": {
+      "wire": "docstringFormat",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "rainbow_brackets": {
+      "wire": "rainbowBrackets",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "rainbow_bracket_kinds": {
+      "wire": "rainbowBracketKinds",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "rainbow_bracket_colors": {
+      "wire": "rainbowBracketColors",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "ligatures": {
+      "wire": "ligatures",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "only_monospaced_fonts": {
+      "wire": "onlyMonospacedFonts",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "fallback_font": {
+      "wire": "fallbackFont",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "font_weight": {
+      "wire": "fontWeight",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "bold_font_weight": {
+      "wire": "boldFontWeight",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "general": {
+      "wire": "general",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "appearance": {
+      "wire": "appearance",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "breadcrumbs": {
+      "wire": "breadcrumbs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "completion": {
+      "wire": "completion",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "auto_import": {
+      "wire": "autoImport",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "folding": {
+      "wire": "folding",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "tabs": {
+      "wire": "tabs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "smart_keys": {
+      "wire": "smartKeys",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "code_editing": {
+      "wire": "codeEditing",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "inlay": {
+      "wire": "inlay",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "inline_completion": {
+      "wire": "inlineCompletion",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "gutter_icons_disabled": {
+      "wire": "gutterIconsDisabled",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "show_gutter_icons": {
+      "wire": "showGutterIcons",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "code_style": {
+      "wire": "codeStyle",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "encodings": {
+      "wire": "encodings",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "RainbowBracketKinds": {
+    "round": {
+      "wire": "round",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "square": {
+      "wire": "square",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "curly": {
+      "wire": "curly",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "angle": {
+      "wire": "angle",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "FileSettings": {
+    "auto_save": {
+      "wire": "autoSave",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "sync_on_focus": {
+      "wire": "syncOnFocus",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "exclude": {
+      "wire": "exclude",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "ignored_names": {
+      "wire": "ignoredNames",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "trim_trailing_whitespace": {
+      "wire": "trimTrailingWhitespace",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "ensure_final_newline": {
+      "wire": "ensureFinalNewline",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "local_history_days": {
+      "wire": "localHistoryDays",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "local_history_max_mb": {
+      "wire": "localHistoryMaxMb",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "file_types": {
+      "wire": "fileTypes",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "file_type_overrides": {
+      "wire": "fileTypeOverrides",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "associated_applications": {
+      "wire": "associatedApplications",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "compose_file_overrides": {
+      "wire": "composeFileOverrides",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "FileTypeAssociation": {
+    "patterns": {
+      "wire": "patterns",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "removed_patterns": {
+      "wire": "removedPatterns",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "hashbangs": {
+      "wire": "hashbangs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "LanguagesSettings": {
+    "plugin_formatters": {
+      "wire": "pluginFormatters",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "python": {
+      "wire": "python",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "node": {
+      "wire": "node",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "php": {
+      "wire": "php",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "rust": {
+      "wire": "rust",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "go": {
+      "wire": "go",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "typescript": {
+      "wire": "typescript",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "prettier": {
+      "wire": "prettier",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "oxfmt": {
+      "wire": "oxfmt",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "biome": {
+      "wire": "biome",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "dprint": {
+      "wire": "dprint",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "ruff": {
+      "wire": "ruff",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "black": {
+      "wire": "black",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "java": {
+      "wire": "java",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "ruby": {
+      "wire": "ruby",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "markdown": {
+      "wire": "markdown",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "arduino": {
+      "wire": "arduino",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "zig": {
+      "wire": "zig",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "flutter": {
+      "wire": "flutter",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "ArduinoSettings": {
+    "cli": {
+      "wire": "cli",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "clangd": {
+      "wire": "clangd",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "language_server": {
+      "wire": "languageServer",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "cli_config": {
+      "wire": "cliConfig",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "fqbn": {
+      "wire": "fqbn",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "MarkdownSettings": {
+    "preview_layout": {
+      "wire": "previewLayout",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "preview_font_size": {
+      "wire": "previewFontSize",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "run_commands": {
+      "wire": "runCommands",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "command_directory": {
+      "wire": "commandDirectory",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "ExternalFormatterSettings": {
+    "path": {
+      "wire": "path",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "configuration_directory": {
+      "wire": "configurationDirectory",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "languages": {
+      "wire": "languages",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "prefer": {
+      "wire": "prefer",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "run_on_save": {
+      "wire": "runOnSave",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "fix_on_save": {
+      "wire": "fixOnSave",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "PythonSettings": {
+    "interpreter": {
+      "wire": "interpreter",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "activate_virtualenv": {
+      "wire": "activateVirtualenv",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "interpreters": {
+      "wire": "interpreters",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "hidden_interpreters": {
+      "wire": "hiddenInterpreters",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "hide_other_project_interpreters": {
+      "wire": "hideOtherProjectInterpreters",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "show_interpreter_paths": {
+      "wire": "showInterpreterPaths",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "interpreter_paths": {
+      "wire": "interpreterPaths",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "test_runner": {
+      "wire": "testRunner",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "profiler": {
+      "wire": "profiler",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "show_plots_in_tool_window": {
+      "wire": "showPlotsInToolWindow",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "PhpSettings": {
+    "interpreter": {
+      "wire": "interpreter",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "run_target": {
+      "wire": "runTarget",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "language_level": {
+      "wire": "languageLevel",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "include_paths": {
+      "wire": "includePaths",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "stubs": {
+      "wire": "stubs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "phpstan_config": {
+      "wire": "phpstanConfig",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "RubySettings": {
+    "interpreter": {
+      "wire": "interpreter",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "NodeSettings": {
+    "interpreter": {
+      "wire": "interpreter",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "run_target": {
+      "wire": "runTarget",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "package_manager": {
+      "wire": "packageManager",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "runtime": {
+      "wire": "runtime",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "RustSettings": {
+    "toolchain": {
+      "wire": "toolchain",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "stdlib": {
+      "wire": "stdlib",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "check_on_save": {
+      "wire": "checkOnSave",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "check_command": {
+      "wire": "checkCommand",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "rustfmt_args": {
+      "wire": "rustfmtArgs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "ZigSettings": {
+    "zig": {
+      "wire": "zig",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "FlutterSettings": {
+    "sdk": {
+      "wire": "sdk",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "GoSettings": {
+    "goroot": {
+      "wire": "goroot",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "gopath": {
+      "wire": "gopath",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "gofumpt": {
+      "wire": "gofumpt",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "build_tags": {
+      "wire": "buildTags",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "modules": {
+      "wire": "modules",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "GoModules": {
+    "env": {
+      "wire": "env",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "auto_vendor": {
+      "wire": "autoVendor",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "GoBuildTags": {
+    "os": {
+      "wire": "os",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "arch": {
+      "wire": "arch",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "version": {
+      "wire": "version",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "compiler": {
+      "wire": "compiler",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "cgo": {
+      "wire": "cgo",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "custom": {
+      "wire": "custom",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "experiments": {
+      "wire": "experiments",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "JavaSettings": {
+    "jdk": {
+      "wire": "jdk",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "language_level": {
+      "wire": "languageLevel",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "jdtls_jdk": {
+      "wire": "jdtlsJdk",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "jdtls_vm_args": {
+      "wire": "jdtlsVmArgs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "jdtls_shared": {
+      "wire": "jdtlsShared",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "added_jdks": {
+      "wire": "addedJdks",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "maven": {
+      "wire": "maven",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "gradle": {
+      "wire": "gradle",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "GradleSettings": {
+    "linked_projects": {
+      "wire": "linkedProjects",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "jvm": {
+      "wire": "jvm",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "distribution": {
+      "wire": "distribution",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "home": {
+      "wire": "home",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "user_home": {
+      "wire": "userHome",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "run_using": {
+      "wire": "runUsing",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "MavenSettings": {
+    "runner_jre": {
+      "wire": "runnerJre",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "unlinked_projects": {
+      "wire": "unlinkedProjects",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "linked_projects": {
+      "wire": "linkedProjects",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "home": {
+      "wire": "home",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "user_settings": {
+      "wire": "userSettings",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "toolchains": {
+      "wire": "toolchains",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "local_repository": {
+      "wire": "localRepository",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "daemon": {
+      "wire": "daemon",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "mvnd_home": {
+      "wire": "mvndHome",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "threads": {
+      "wire": "threads",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "active_profiles": {
+      "wire": "activeProfiles",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "delegate_build": {
+      "wire": "delegateBuild",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "download_sources": {
+      "wire": "downloadSources",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "update_snapshots": {
+      "wire": "updateSnapshots",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "run_tests_using": {
+      "wire": "runTestsUsing",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "TypeScriptSettings": {
+    "version": {
+      "wire": "version",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "tsserver_max_memory": {
+      "wire": "tsserverMaxMemory",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "watch_problems": {
+      "wire": "watchProblems",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "ProjectLibrary": {
+    "name": {
+      "wire": "name",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "classes": {
+      "wire": "classes",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "sources": {
+      "wire": "sources",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "javadocs": {
+      "wire": "javadocs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "scope": {
+      "wire": "scope",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "ModuleDependency": {
+    "kind": {
+      "wire": "kind",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "target": {
+      "wire": "target",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "scope": {
+      "wire": "scope",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "exported": {
+      "wire": "exported",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "ModuleStructureSettings": {
+    "jdk": {
+      "wire": "jdk",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "language_level": {
+      "wire": "languageLevel",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "compiler_output": {
+      "wire": "compilerOutput",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "test_compiler_output": {
+      "wire": "testCompilerOutput",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "dependencies": {
+      "wire": "dependencies",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "FacetConfig": {
+    "kind": {
+      "wire": "kind",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "module": {
+      "wire": "module",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "descriptor": {
+      "wire": "descriptor",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "web_root": {
+      "wire": "webRoot",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "ArtifactConfig": {
+    "name": {
+      "wire": "name",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "kind": {
+      "wire": "kind",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "module": {
+      "wire": "module",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "output_directory": {
+      "wire": "outputDirectory",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "main_class": {
+      "wire": "mainClass",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "include_libraries": {
+      "wire": "includeLibraries",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "ProjectStructureSettings": {
+    "source_roots": {
+      "wire": "sourceRoots",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "test_roots": {
+      "wire": "testRoots",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "resource_roots": {
+      "wire": "resourceRoots",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "test_resource_roots": {
+      "wire": "testResourceRoots",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "excluded": {
+      "wire": "excluded",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "unmarked": {
+      "wire": "unmarked",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "content_roots": {
+      "wire": "contentRoots",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "dependencies": {
+      "wire": "dependencies",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "member_dependencies": {
+      "wire": "memberDependencies",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "exclude_files": {
+      "wire": "excludeFiles",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "compiler_output": {
+      "wire": "compilerOutput",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "modules": {
+      "wire": "modules",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "libraries": {
+      "wire": "libraries",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "facets": {
+      "wire": "facets",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "artifacts": {
+      "wire": "artifacts",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentManager": {
+    "shared": {
+      "wire": "shared",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "tasks": {
+      "wire": "tasks",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "AgentPaths": {
+    "project_root": {
+      "wire": "projectRoot",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "store_dir": {
+      "wire": "storeDir",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "worktrees_dir": {
+      "wire": "worktreesDir",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "models_file": {
+      "wire": "modelsFile",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "catalogs": {
+      "wire": "catalogs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "custom_agents_dir": {
+      "wire": "customAgentsDir",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "home_dir": {
+      "wire": "homeDir",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "env_secrets": {
+      "wire": "envSecrets",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "SkillsPolicy": {
+    "user": {
+      "wire": "user",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "workspace": {
+      "wire": "workspace",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "workspace_trusted": {
+      "wire": "workspaceTrusted",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "workspace_roots": {
+      "wire": "workspaceRoots",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "plugin_dirs": {
+      "wire": "pluginDirs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "CopilotBinaryKey": {
+    "command": {
+      "wire": "command",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "github_account": {
+      "wire": "githubAccount",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "modified": {
+      "wire": "modified",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "len": {
+      "wire": "len",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "Shared": {
+    "paths": {
+      "wire": "paths",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "runtime": {
+      "wire": "runtime",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "connector": {
+      "wire": "connector",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "sinks": {
+      "wire": "sinks",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "security": {
+      "wire": "security",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "new_task_approvals": {
+      "wire": "newTaskApprovals",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "recovery_settings": {
+      "wire": "recoverySettings",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "network_probe_hook": {
+      "wire": "networkProbeHook",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "network_probe_initial_ms": {
+      "wire": "networkProbeInitialMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "network_probe_max_ms": {
+      "wire": "networkProbeMaxMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "instance_id": {
+      "wire": "instanceId",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "reconciled": {
+      "wire": "reconciled",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "workspace_roots": {
+      "wire": "workspaceRoots",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "git_executable": {
+      "wire": "gitExecutable",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "git_enabled": {
+      "wire": "gitEnabled",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "change_reads": {
+      "wire": "changeReads",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "known": {
+      "wire": "known",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "providers": {
+      "wire": "providers",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "probes": {
+      "wire": "probes",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "terminal_auth_args": {
+      "wire": "terminalAuthArgs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "copilot_acp_fallback": {
+      "wire": "copilotAcpFallback",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "idle_release_ms": {
+      "wire": "idleReleaseMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "mcp_servers_hook": {
+      "wire": "mcpServersHook",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "mcp_executable_hook": {
+      "wire": "mcpExecutableHook",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "skills_policy_hook": {
+      "wire": "skillsPolicyHook",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "memory_policy_hook": {
+      "wire": "memoryPolicyHook",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "attention_seq": {
+      "wire": "attentionSeq",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "shutdown_epoch": {
+      "wire": "shutdownEpoch",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "Known": {
+    "commands": {
+      "wire": "projectCommands",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "catalogs": {
+      "wire": "projectCatalogs",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "TaskFile": {
+    "task": {
+      "wire": "task",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "session_id": {
+      "wire": "sessionId",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "entries": {
+      "wire": "entries",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "wanted": {
+      "wire": "wanted",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "pending_model": {
+      "wire": "pendingModel",
+      "default": true,
+      "skip": true,
+      "skip_if": null
+    },
+    "pending_switch": {
+      "wire": "pendingSwitch",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "before": {
+      "wire": "before",
+      "default": true,
+      "skip": false,
+      "skip_if": "BTreeMap::is_empty"
+    },
+    "saved": {
+      "wire": "saved",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "touched": {
+      "wire": "touched",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "turn": {
+      "wire": "turn",
+      "default": true,
+      "skip": true,
+      "skip_if": null
+    },
+    "turns": {
+      "wire": "turns",
+      "default": true,
+      "skip": false,
+      "skip_if": "Vec::is_empty"
+    },
+    "subagents": {
+      "wire": "subagents",
+      "default": true,
+      "skip": false,
+      "skip_if": "Vec::is_empty"
+    },
+    "pending_rollback": {
+      "wire": "pendingRollback",
+      "default": true,
+      "skip": false,
+      "skip_if": "is_zero"
+    },
+    "title_renamed": {
+      "wire": "titleRenamed",
+      "default": true,
+      "skip": false,
+      "skip_if": "is_false"
+    },
+    "ephemeral": {
+      "wire": "ephemeral",
+      "default": true,
+      "skip": false,
+      "skip_if": "is_false"
+    },
+    "pending_native_fork": {
+      "wire": "pendingNativeFork",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    }
+  },
+  "SavedHead": {
+    "entries": {
+      "wire": "entries",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "_subagents": {
+      "wire": "subagents",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "_turn": {
+      "wire": "turn",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "_turns": {
+      "wire": "turns",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "rest": {
+      "wire": "rest",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "SavedBody": {
+    "entries": {
+      "wire": "entries",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "subagents": {
+      "wire": "subagents",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "turn": {
+      "wire": "turn",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "turns": {
+      "wire": "turns",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "ForkStart": {
+    "source": {
+      "wire": "source",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "target": {
+      "wire": "target",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    }
+  },
+  "PendingModel": {
+    "retained_service_tier": {
+      "wire": "retainedServiceTier",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "model": {
+      "wire": "model",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "candidate": {
+      "wire": "candidate",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "options": {
+      "wire": "options",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "choices": {
+      "wire": "choices",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "History": {
+    "conversation": {
+      "wire": "conversation",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "turns": {
+      "wire": "turns",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "unreadable": {
+      "wire": "unreadable",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "StoredHistory": {
+    "file": {
+      "wire": "file",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "history": {
+      "wire": "history",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "TaskState": {
+    "task": {
+      "wire": "task",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "session_id": {
+      "wire": "sessionId",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "history": {
+      "wire": "history",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "wanted": {
+      "wire": "wanted",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "pending_model": {
+      "wire": "pendingModel",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "model_choice": {
+      "wire": "modelChoice",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "discovering_model": {
+      "wire": "discoveringModel",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "before": {
+      "wire": "before",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "saved": {
+      "wire": "saved",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "touched": {
+      "wire": "touched",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "pending_rollback": {
+      "wire": "pendingRollback",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "title_renamed": {
+      "wire": "titleRenamed",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "ephemeral": {
+      "wire": "ephemeral",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "pending_native_fork": {
+      "wire": "pendingNativeFork",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "busy": {
+      "wire": "busy",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "pending_prompt": {
+      "wire": "pendingPrompt",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "background_tasks": {
+      "wire": "backgroundTasks",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "shell_context": {
+      "wire": "shellContext",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "Live": {
+    "provider": {
+      "wire": "provider",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "driver": {
+      "wire": "driver",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "sign_in_message": {
+      "wire": "signInMessage",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "peer": {
+      "wire": "peer",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "session": {
+      "wire": "session",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "capabilities": {
+      "wire": "capabilities",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "embedded": {
+      "wire": "embedded",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "resumable": {
+      "wire": "resumable",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "init": {
+      "wire": "init",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "Task": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "shared": {
+      "wire": "shared",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "state": {
+      "wire": "state",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "live": {
+      "wire": "live",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "connecting_peer": {
+      "wire": "connectingPeer",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "connecting": {
+      "wire": "connecting",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "answering_questions": {
+      "wire": "answeringQuestions",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "permissions": {
+      "wire": "permissions",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "next_permission": {
+      "wire": "nextPermission",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "replaying": {
+      "wire": "replaying",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "adopting_replay": {
+      "wire": "adoptingReplay",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "start_fresh": {
+      "wire": "startFresh",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "send_now": {
+      "wire": "sendNow",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "cancel_pending": {
+      "wire": "cancelPending",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "explicit_stop": {
+      "wire": "explicitStop",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "auto_resume_on_close": {
+      "wire": "autoResumeOnClose",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "force_resume_now": {
+      "wire": "forceResumeNow",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "network_poke": {
+      "wire": "networkPoke",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "auto_resume_times": {
+      "wire": "autoResumeTimes",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "turn_started": {
+      "wire": "turnStarted",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "turns": {
+      "wire": "turns",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "idle_epoch": {
+      "wire": "idleEpoch",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "mcp_reload_pending": {
+      "wire": "mcpReloadPending",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "skills_reload_pending": {
+      "wire": "skillsReloadPending",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "memory_reload_pending": {
+      "wire": "memoryReloadPending",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "config_sent": {
+      "wire": "configSent",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "dirty": {
+      "wire": "dirty",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "streamed": {
+      "wire": "streamed",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "flush_scheduled": {
+      "wire": "flushScheduled",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "stderr": {
+      "wire": "stderr",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "saves_asked": {
+      "wire": "savesAsked",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "save_scheduled": {
+      "wire": "saveScheduled",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "file": {
+      "wire": "file",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "SavedFile": {
+    "deleted": {
+      "wire": "deleted",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "saved": {
+      "wire": "saved",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "ReconcileCandidate": {
+    "handle": {
+      "wire": "handle",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "intr": {
+      "wire": "intr",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "isolation": {
+      "wire": "isolation",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "cwd": {
+      "wire": "cwd",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "override_mins": {
+      "wire": "overrideMins",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "safe_session": {
+      "wire": "safeSession",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "current_fp": {
+      "wire": "currentFp",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "Client": {
+    "task": {
+      "wire": "task",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "epoch": {
+      "wire": "epoch",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "opening_config": {
+      "wire": "openingConfig",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "OpeningConfig": {
+    "session": {
+      "wire": "session",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "options": {
+      "wire": "options",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "Failure": {
+    "message": {
+      "wire": "message",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "limit": {
+      "wire": "limit",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "network": {
+      "wire": "network",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "McpForSession": {
+    "servers": {
+      "wire": "servers",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "off": {
+      "wire": "off",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "Sent": {
+    "index": {
+      "wire": "index",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "bytes": {
+      "wire": "bytes",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "utf16": {
+      "wire": "utf16",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "hash": {
+      "wire": "hash",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "SentTool": {
+    "call": {
+      "wire": "call",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "output": {
+      "wire": "output",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "Streamed": {
+    "messages": {
+      "wire": "messages",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "tools": {
+      "wire": "tools",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "SessionOpenError": {
+    "message": {
+      "wire": "message",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "allow_acp_fallback": {
+      "wire": "allowAcpFallback",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "Created": {
+    "path": {
+      "wire": "path",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "branch": {
+      "wire": "branch",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "base": {
+      "wire": "base",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "base_commit": {
+      "wire": "baseCommit",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "TurnRepos": {
+    "base": {
+      "wire": "base",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "repos": {
+      "wire": "repos",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "nested": {
+      "wire": "nested",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "Confined": {
+    "root": {
+      "wire": "root",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "metadata": {
+      "wire": "metadata",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "TurnStart": {
+    "head": {
+      "wire": "head",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "heads": {
+      "wire": "heads",
+      "default": true,
+      "skip": false,
+      "skip_if": "BTreeMap::is_empty"
+    },
+    "before": {
+      "wire": "before",
+      "default": true,
+      "skip": false,
+      "skip_if": "BTreeMap::is_empty"
+    },
+    "saved": {
+      "wire": "saved",
+      "default": true,
+      "skip": false,
+      "skip_if": "BTreeSet::is_empty"
+    },
+    "changed": {
+      "wire": "changed",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "stamped": {
+      "wire": "stamped",
+      "default": true,
+      "skip": false,
+      "skip_if": "is_false"
+    }
+  },
+  "PutBack": {
+    "rel": {
+      "wire": "rel",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "path": {
+      "wire": "path",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "content": {
+      "wire": "content",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "Conversation": {
+    "main": {
+      "wire": "main",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "subagents": {
+      "wire": "subagents",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "Subagent": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "parent": {
+      "wire": "parent",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "timeline": {
+      "wire": "timeline",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "SavedSubagent": {
+    "id": {
+      "wire": "id",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "parent": {
+      "wire": "parent",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "entries": {
+      "wire": "entries",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "Frontmatter": {
+    "fields": {
+      "wire": "fields",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "lists": {
+      "wire": "lists",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "body": {
+      "wire": "body",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "SkillsDelivery": {
+    "claude_add_dir": {
+      "wire": "claudeAddDir",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "claude_settings": {
+      "wire": "claudeSettings",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "copilot_skill_directories": {
+      "wire": "copilotSkillDirectories",
+      "default": true,
+      "skip": false,
+      "skip_if": "Vec::is_empty"
+    },
+    "copilot_disabled_skills": {
+      "wire": "copilotDisabledSkills",
+      "default": true,
+      "skip": false,
+      "skip_if": "Vec::is_empty"
+    },
+    "codex_extra_roots": {
+      "wire": "codexExtraRoots",
+      "default": true,
+      "skip": false,
+      "skip_if": "Vec::is_empty"
+    },
+    "codex_off": {
+      "wire": "codexOff",
+      "default": true,
+      "skip": false,
+      "skip_if": "Vec::is_empty"
+    }
+  },
+  "MemoryPolicy": {
+    "user": {
+      "wire": "user",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "workspace": {
+      "wire": "workspace",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "workspace_trusted": {
+      "wire": "workspaceTrusted",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "workspace_roots": {
+      "wire": "workspaceRoots",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "MemoryDelivery": {
+    "auto_memory": {
+      "wire": "autoMemory",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "claude_auto_memory": {
+      "wire": "claudeAutoMemory",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "claude_md_excludes": {
+      "wire": "claudeMdExcludes",
+      "default": true,
+      "skip": false,
+      "skip_if": "Vec::is_empty"
+    },
+    "claude_instruction_files": {
+      "wire": "claudeInstructionFiles",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "claude_add_dir": {
+      "wire": "claudeAddDir",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "claude_additional_dirs_claude_md": {
+      "wire": "claudeAdditionalDirsClaudeMd",
+      "default": true,
+      "skip": false,
+      "skip_if": "is_false"
+    },
+    "codex_use_memories": {
+      "wire": "codexUseMemories",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "codex_generate_memories": {
+      "wire": "codexGenerateMemories",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "codex_developer_instructions": {
+      "wire": "codexDeveloperInstructions",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "copilot_exclude_store_memory": {
+      "wire": "copilotExcludeStoreMemory",
+      "default": true,
+      "skip": false,
+      "skip_if": "is_false"
+    },
+    "copilot_enable_memory": {
+      "wire": "copilotEnableMemory",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    },
+    "copilot_disable_custom_instructions": {
+      "wire": "copilotDisableCustomInstructions",
+      "default": true,
+      "skip": false,
+      "skip_if": "is_false"
+    },
+    "copilot_system_message": {
+      "wire": "copilotSystemMessage",
+      "default": true,
+      "skip": false,
+      "skip_if": "Option::is_none"
+    }
+  },
+  "AgentCatalogs": {
+    "state": {
+      "wire": "state",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "clock_ms": {
+      "wire": "clockMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "State": {
+    "stores": {
+      "wire": "stores",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "entries": {
+      "wire": "entries",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "subscribers": {
+      "wire": "subscribers",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "generation": {
+      "wire": "generation",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "Entry": {
+    "context": {
+      "wire": "context",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "generation": {
+      "wire": "generation",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "completed": {
+      "wire": "completed",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "successful": {
+      "wire": "successful",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "retry_at_ms": {
+      "wire": "retryAtMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "error": {
+      "wire": "error",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "flight": {
+      "wire": "flight",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "abort": {
+      "wire": "abort",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "flight_model": {
+      "wire": "flightModel",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "requested_model": {
+      "wire": "requestedModel",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "model_failures": {
+      "wire": "modelFailures",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "catalog": {
+      "wire": "catalog",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "ModelFailure": {
+    "completed": {
+      "wire": "completed",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "retry_at_ms": {
+      "wire": "retryAtMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "error": {
+      "wire": "error",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "CatalogData": {
+    "config": {
+      "wire": "config",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "thought_levels": {
+      "wire": "thoughtLevels",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "refreshed_at_ms": {
+      "wire": "refreshedAtMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "SavedCatalog": {
+    "fingerprint": {
+      "wire": "fingerprint",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "schema": {
+      "wire": "schema",
+      "default": true,
+      "skip": false,
+      "skip_if": null
+    },
+    "catalog": {
+      "wire": "catalog",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "config": {
+      "wire": "config",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "thought_levels": {
+      "wire": "thoughtLevels",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "refreshed_at_ms": {
+      "wire": "refreshedAtMs",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "LaunchContext": {
+    "spec": {
+      "wire": "spec",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "executable": {
+      "wire": "executable",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "modified": {
+      "wire": "modified",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "len": {
+      "wire": "len",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  },
+  "Discovered": {
+    "config": {
+      "wire": "config",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "commands": {
+      "wire": "commands",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    },
+    "levels": {
+      "wire": "levels",
+      "default": false,
+      "skip": false,
+      "skip_if": null
+    }
+  }
+}

@@ -1,0 +1,8 @@
+module main
+import agentmanager
+fn main() {
+	prompt := agentmanager.AgentPrompt{text: 'owned'.to_owned()}
+	view := &prompt
+	_ := agentmanager.clean(prompt) or { panic('empty') }
+	println(view.text)
+}

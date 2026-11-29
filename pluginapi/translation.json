@@ -1,0 +1,4936 @@
+{
+  "source": "crates/ide-host/src/plugins/api.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_counts": {
+    "functions": 354,
+    "function_bodies": 345,
+    "abstract_functions": 9,
+    "test_functions": 79,
+    "production_functions": 275,
+    "nested_functions": 6,
+    "comments": 310,
+    "declarations": {
+      "const": 17,
+      "enum": 3,
+      "mod": 3,
+      "static": 1,
+      "struct": 15,
+      "trait": 2,
+      "type": 5
+    }
+  },
+  "ownership": "Native Arc/Weak, exclusive owned channel state, lifetime-bound borrows, explicit clones and Drop/defer cleanup; requires v -ownership.",
+  "functions": [
+    {
+      "rust_id": "L44:database_host",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.database_host"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L49:run_configuration",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.run_configuration"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L54:open_editors",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.open_editors"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L58:search_text",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.search_text"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L69:problems",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.problems"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L74:fork_agent_session",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.fork_agent_session"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L85:projects",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_handle_d_ownership.v",
+          "symbol": "PluginWorkspace.projects"
+        }
+      ],
+      "status": "abstract",
+      "notes": "Native V interface preserves the abstract borrowed/owned method contract."
+    },
+    {
+      "rust_id": "L89:member_roots",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.member_roots"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L93:buffer_text",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_handle_d_ownership.v",
+          "symbol": "PluginWorkspace.buffer_text"
+        }
+      ],
+      "status": "abstract",
+      "notes": "Native V interface preserves the abstract borrowed/owned method contract."
+    },
+    {
+      "rust_id": "L95:buffer_text_in",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_handle_d_ownership.v",
+          "symbol": "workspace_default_buffer_text_in"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L99:document_in",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_handle_d_ownership.v",
+          "symbol": "workspace_default_document_in"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L104:buffer_dirty",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.buffer_dirty"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L109:indexed_files",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.indexed_files"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L115:lsp_request",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.lsp_request"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L129:build_graph",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.build_graph"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L133:symbols",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.symbols"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L144:document",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_handle_d_ownership.v",
+          "symbol": "PluginWorkspace.document"
+        }
+      ],
+      "status": "abstract",
+      "notes": "Native V interface preserves the abstract borrowed/owned method contract."
+    },
+    {
+      "rust_id": "L148:apply_edits",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_handle_d_ownership.v",
+          "symbol": "PluginWorkspace.apply_edits"
+        }
+      ],
+      "status": "abstract",
+      "notes": "Native V interface preserves the abstract borrowed/owned method contract."
+    },
+    {
+      "rust_id": "L150:trusted",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_handle_d_ownership.v",
+          "symbol": "PluginWorkspace.trusted"
+        }
+      ],
+      "status": "abstract",
+      "notes": "Native V interface preserves the abstract borrowed/owned method contract."
+    },
+    {
+      "rust_id": "L152:repositories",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.repositories"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L156:git_executable",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.git_executable"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L161:git_enabled",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.git_enabled"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L165:project_of",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_handle_d_ownership.v",
+          "symbol": "PluginWorkspace.project_of"
+        }
+      ],
+      "status": "abstract",
+      "notes": "Native V interface preserves the abstract borrowed/owned method contract."
+    },
+    {
+      "rust_id": "L167:project_windows",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.project_windows"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L171:publish_diagnostics",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_handle_d_ownership.v",
+          "symbol": "PluginWorkspace.publish_diagnostics"
+        }
+      ],
+      "status": "abstract",
+      "notes": "Native V interface preserves the abstract borrowed/owned method contract."
+    },
+    {
+      "rust_id": "L174:vcs_encoding",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.vcs_encoding"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L179:plugin_settings",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "WorkspaceDefaults.plugin_settings"
+        }
+      ],
+      "status": "translated",
+      "notes": "V interfaces have no inherited method bodies; this native default adapter preserves the Rust trait default."
+    },
+    {
+      "rust_id": "L187:get",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "SecretStore.get"
+        }
+      ],
+      "status": "abstract",
+      "notes": "Native V interface preserves the abstract borrowed/owned method contract."
+    },
+    {
+      "rust_id": "L189:set",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "SecretStore.set"
+        }
+      ],
+      "status": "abstract",
+      "notes": "Native V interface preserves the abstract borrowed/owned method contract."
+    },
+    {
+      "rust_id": "L198:file",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "FileSecretStore.file"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L202:load",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "FileSecretStore.load"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L208:get",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "FileSecretStore.get"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L212:set",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "FileSecretStore.set"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L237:new",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "new_credential_secret_store"
+        }
+      ],
+      "status": "translated",
+      "notes": "Construct the credential backend and owner-only fallback file store."
+    },
+    {
+      "rust_id": "L241:with_store",
+      "targets": [
+        {
+          "file": "pluginapi/secrets_d_ownership.v",
+          "symbol": "credential_secret_store_with_store"
+        }
+      ],
+      "status": "translated",
+      "notes": "The injected credential store is an Arc-owned CredentialVault interface."
+    },
+    {
+      "rust_id": "L245:key",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "credential_key"
+        }
+      ],
+      "status": "translated",
+      "notes": "The plugin/name credential key is built by a free native helper."
+    },
+    {
+      "rust_id": "L250:forget_fallback",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "CredentialSecretStore.forget_fallback"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L259:get",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "CredentialSecretStore.get"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L263:set",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "CredentialSecretStore.set"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L299:net_runtime",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "request_worker"
+        },
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "send_following_redirects"
+        },
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.response"
+        }
+      ],
+      "status": "inlined",
+      "notes": "V native worker threads and channels replace the Tokio runtime. The request worker owns the operation token and hands off one owned response; native send_following_redirects and response implement blocking/cancellation lifecycle."
+    },
+    {
+      "rust_id": "L314:fmt",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "RedirectDenied.msg"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native IError text replaces Rust Display formatting with the same capability message."
+    },
+    {
+      "rust_id": "L320:network_error",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "network_error"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L331:response_headers",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "response_headers"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L339:redirect_capability",
+      "targets": [
+        {
+          "file": "pluginapi/util_d_ownership.v",
+          "symbol": "redirect_capability"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L348:fill_secrets",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "fill_secrets"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L387:clipboard_content",
+      "targets": [
+        {
+          "file": "pluginapi/util_d_ownership.v",
+          "symbol": "clipboard_content"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L455:stop_overflowed",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "stop_overflowed"
+        }
+      ],
+      "status": "translated",
+      "notes": "V takes an exclusive mutable borrow of ProcState; the original method body closes stdin, kills and reaps."
+    },
+    {
+      "rust_id": "L475:read",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "Proc.read"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L571:reap",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "Proc.reap"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L588:kill",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "Proc.kill"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L604:chunk",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "Proc.chunk"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L620:take_text",
+      "targets": [
+        {
+          "file": "pluginapi/util_d_ownership.v",
+          "symbol": "take_text"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L660:try_wait_process",
+      "targets": [
+        {
+          "file": "pluginapi/process_native_d_ownership.c.v",
+          "symbol": "try_wait_process"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L684:env_name_eq",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "env_name_eq"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L700:append_process_env",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "append_process_env"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L810:setting_key",
+      "targets": [
+        {
+          "file": "pluginapi/util_d_ownership.v",
+          "symbol": "setting_key"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L820:setting_host",
+      "targets": [
+        {
+          "file": "pluginapi/util_d_ownership.v",
+          "symbol": "setting_host"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L837:new",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "shared_with_services"
+        }
+      ],
+      "status": "translated",
+      "notes": "Construct all shared state under Arc and exclusive channel state; Services supplies the external dependency boundaries."
+    },
+    {
+      "rust_id": "L895:project_generation",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.project_generation"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L904:bump_project_generation",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.bump_project_generation"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L913:close_project_generation",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.close_project"
+        }
+      ],
+      "status": "translated",
+      "notes": "Advance the project epoch and record closure in the guarded shared state."
+    },
+    {
+      "rust_id": "L917:workspace",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.workspace"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L921:project_of",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.project_of"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L927:publish_diagnostics",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.publish_diagnostics"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L950:status_items",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.status_items"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L954:changed_settings",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "Shared.changed_settings"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L981:status_snapshot",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.status_snapshot"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L998:context_keys",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.context_keys"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1016:forget_client",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.forget_client"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1051:finish_process_shutdowns",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.finish_process_shutdowns"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1059:reopen_client",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.reopen_client"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1064:log_tab",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.log_tab"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1071:forget_log_tabs",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.forget_log_tabs"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1077:client_closed",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.client_closed"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1083:clear_plugin",
+      "targets": [
+        {
+          "file": "pluginapi/lifecycle_d_ownership.v",
+          "symbol": "Shared.clear_plugin"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1174:kill_processes",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.kill_processes"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1186:cancel_task",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.cancel_task"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1196:withdraw_prompts",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.withdraw_prompts"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1213:block_prompts",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.block_prompts"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1218:allow_prompts",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.allow_prompts"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1225:waiting_elsewhere",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.waiting_elsewhere"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1230:answer_prompt",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.answer_prompt"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1240:answer_command",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.answer_command"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1251:answer_clipboard",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.answer_clipboard"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1261:answer_commit",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.answer_commit"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1270:end_task",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.end_task"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1278:storage_dir",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.storage_dir"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1283:storage_io",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "storage_io"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1287:replace_entry",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "replace_entry"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1297:entry_name",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "entry_name"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1302:decode_entry",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "decode_entry"
+        },
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "storage_entry_key"
+        },
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "storage_entry_value"
+        }
+      ],
+      "status": "translated",
+      "notes": "The Rust pair of string slices is represented by a direct ^a borrow of the validated byte buffer; storage_entry_key/value project its length-prefixed slices into owned strings only at API return boundaries."
+    },
+    {
+      "rust_id": "L1309:write_entry",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "write_entry"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1321:entries",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "entries"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1346:id",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "PluginApi.id"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1352:storage",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "PluginApi.storage"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1376:approved_program",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "PluginApi.approved_program"
+        }
+      ],
+      "status": "translated",
+      "notes": "The same approval lookup remains available to production and source test-context calls, preserving source cfg(test) helper semantics."
+    },
+    {
+      "rust_id": "L1382:http_request",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.http_request"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1421:approved_program_in_project",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "PluginApi.approved_program_in_project"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1444:stream_process",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "PluginApi.stream_process"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1524:read_lines",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "read_lines"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1558:kill_group",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "kill_group"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1567:ask_commit",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.ask_commit"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1616:spawn_dir",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "PluginApi.spawn_dir"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1623:process",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "PluginApi.process"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1634:commit_draft",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "commit_draft"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1677:failed",
+      "targets": [
+        {
+          "file": "pluginapi/errors_d_ownership.v",
+          "symbol": "failed"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1683:project_subdirectory",
+      "targets": [
+        {
+          "file": "pluginapi/util_d_ownership.v",
+          "symbol": "project_subdirectory"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1706:setting_value",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.setting_value"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1714:net_setting_hosts",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.net_setting_hosts"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1749:database_upsert",
+      "targets": [
+        {
+          "file": "pluginapi/execution_api_d_ownership.v",
+          "symbol": "PluginApi.database_upsert"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1762:database_remove",
+      "targets": [
+        {
+          "file": "pluginapi/execution_api_d_ownership.v",
+          "symbol": "PluginApi.database_remove"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1772:database_sources",
+      "targets": [
+        {
+          "file": "pluginapi/execution_api_d_ownership.v",
+          "symbol": "PluginApi.database_sources"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1776:database_credential",
+      "targets": [
+        {
+          "file": "pluginapi/execution_api_d_ownership.v",
+          "symbol": "PluginApi.database_credential"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1785:database_connect",
+      "targets": [
+        {
+          "file": "pluginapi/execution_api_d_ownership.v",
+          "symbol": "PluginApi.database_connect"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1795:mcp_stdio_command",
+      "targets": [
+        {
+          "file": "pluginapi/execution_api_d_ownership.v",
+          "symbol": "PluginApi.mcp_stdio_command"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1801:extension_contributions",
+      "targets": [
+        {
+          "file": "pluginapi/execution_api_d_ownership.v",
+          "symbol": "PluginApi.extension_contributions"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1816:register_run_target",
+      "targets": [
+        {
+          "file": "pluginapi/execution_api_d_ownership.v",
+          "symbol": "PluginApi.register_run_target"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1824:unregister_run_target",
+      "targets": [
+        {
+          "file": "pluginapi/execution_api_d_ownership.v",
+          "symbol": "PluginApi.unregister_run_target"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1828:start_run",
+      "targets": [
+        {
+          "file": "pluginapi/execution_api_d_ownership.v",
+          "symbol": "PluginApi.start_run"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1892:open_terminal_session",
+      "targets": [
+        {
+          "file": "pluginapi/execution_api_d_ownership.v",
+          "symbol": "PluginApi.open_terminal_session"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1953:write_terminal",
+      "targets": [
+        {
+          "file": "pluginapi/execution_api_d_ownership.v",
+          "symbol": "PluginApi.write_terminal"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1986:open_content_tab",
+      "targets": [
+        {
+          "file": "pluginapi/execution_api_d_ownership.v",
+          "symbol": "PluginApi.open_content_tab"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2012:open_diff",
+      "targets": [
+        {
+          "file": "pluginapi/execution_api_d_ownership.v",
+          "symbol": "PluginApi.open_diff"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2020:reply_content_tab",
+      "targets": [
+        {
+          "file": "pluginapi/execution_api_d_ownership.v",
+          "symbol": "PluginApi.reply_content_tab"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2037:owns_command",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.owns_command"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2043:open_editors",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.open_editors"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2046:editor_open",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.editor_open"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2050:editor_ranges",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.editor_ranges"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2072:search_text",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.search_text"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2104:problems",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.problems"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2107:decorations",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.decorations"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2110:file_decorations",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.file_decorations"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2118:file_icon_decorations",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.file_icon_decorations"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2121:fork_agent_session",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.fork_agent_session"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2127:console_rules",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.console_rules"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2139:vcs_log",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.vcs_log"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2177:vcs_blame",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.vcs_blame"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2206:vcs_diff",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.vcs_diff"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2221:execute_command",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.execute_command"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2272:output_write",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.output_write"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2304:output_reveal",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.output_reveal"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2319:require_api",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "PluginApi.require_api"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2323:notify",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.notify"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2337:notify_project",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.notify_project"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2356:copy_to_clipboard",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.copy_to_clipboard"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2362:read_clipboard",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.read_clipboard"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2405:open_url",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.open_url"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2411:open_project",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.open_project"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2419:ask",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.ask"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2460:pending_commit",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.pending_commit"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2480:set_commit_message",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.set_commit_message"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2491:reveal_view",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.reveal_view"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2506:open_settings",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.open_settings"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2531:status_item",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.status_item"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2559:check_status_menu",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.check_status_menu"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2576:window_status_item",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.window_status_item"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2602:set_context",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.set_context"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2633:projects",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.projects"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2637:member_roots",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.member_roots"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2641:buffer_text",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.buffer_text"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2645:document",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.document"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2649:apply_edits",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.apply_edits"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2661:storage_get",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "PluginApi.storage_get"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2670:storage_set",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "PluginApi.storage_set"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2692:storage_keys",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "PluginApi.storage_keys"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2705:vcs_status",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.vcs_status"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2721:vcs_remotes",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.vcs_remotes"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2729:vcs_roots",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.vcs_roots"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2740:vcs_repository_at",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.vcs_repository_at"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2762:vcs_fetch",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.vcs_fetch"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2777:symbols",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.symbols"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2797:lsp_request",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.lsp_request"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2826:build_dependencies",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.build_dependencies"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2840:find_files",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.find_files"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native control flow compiles one typed GlobMatcher, reuses it for the index and owned FileWalker, preserves hidden/.git/member rules, stops traversal at limits and sorts results. Full globset and ignore crate implementations are distinct external boundaries."
+    },
+    {
+      "rust_id": "L2889:publish_diagnostics",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.publish_diagnostics"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2893:fetch",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.fetch"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2919:fetch_stream",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.fetch_stream"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2939:http_stream_read",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.http_stream_read"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2949:http_stream_close",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.http_stream_close"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2953:websocket_connect",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.websocket_connect"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2984:websocket_send",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.websocket_send"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2988:websocket_drain",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.websocket_drain"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2992:websocket_close",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.websocket_close"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3000:net_ask",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.net_ask"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3090:secret_is_set",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.secret_is_set"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3094:secret_set",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.secret_set"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3100:begin_loopback",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.begin_loopback"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3108:wait_loopback",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.wait_loopback"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3116:close_loopback",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.close_loopback"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3119:ipc_connect",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.ipc_connect"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3122:ipc_write",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.ipc_write"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3131:ipc_read",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.ipc_read"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3140:ipc_close",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "PluginApi.ipc_close"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3143:run_process",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "PluginApi.run_process"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3154:run_process_with_options",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "PluginApi.run_process_with_options"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3260:subscribe",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.subscribe"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3266:subscribe_paths_with_options",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.subscribe_paths_with_options"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3284:subscribe_paths",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.subscribe_paths"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3288:project_generation",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.project_generation"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3292:watch_paths",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.watch_paths"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3296:unsubscribe",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.unsubscribe"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3301:start_process",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "PluginApi.start_process"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3305:start_process_stream",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "PluginApi.start_process_stream"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3391:poll_process",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "PluginApi.poll_process"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3397:write_process",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "PluginApi.write_process"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3443:close_process_stdin",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "PluginApi.close_process_stdin"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3454:release_process",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "PluginApi.release_process"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3461:kill_process",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "PluginApi.kill_process"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3466:wait_process",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "PluginApi.wait_process"
+        }
+      ],
+      "status": "translated",
+      "notes": "The native wait body preserves the waiters guard as defer cleanup, drain/backpressure, timeout and cancellation branches."
+    },
+    {
+      "rust_id": "L3478:drop",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "PluginApi.wait_process"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The Rust RAII guard is a V defer block that decrements waiters and wakes blocked readers on every return path."
+    },
+    {
+      "rust_id": "L3515:task_begin",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.task_begin"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3525:task_report",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.task_report"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3541:task_cancelled",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.task_cancelled"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3545:task_end",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.task_end"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3549:refresh_view",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.refresh_view"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3555:post_view_message",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.post_view_message"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3567:open_terminal",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.open_terminal"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3589:open_location",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.open_location"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3600:open_log_tab",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.open_log_tab"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3623:locale",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.locale"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3627:setting",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.setting"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3640:plugin_dir",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "PluginApi.plugin_dir"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3650:install_dir",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "PluginApi.install_dir"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3654:read_text_file",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "PluginApi.read_text_file"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3673:write_text_file",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "PluginApi.write_text_file"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3695:write_bytes_file",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "PluginApi.write_bytes_file"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3708:check_write_path",
+      "targets": [
+        {
+          "file": "pluginapi/util_d_ownership.v",
+          "symbol": "check_write_path"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3718:not_a_file",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "not_a_file"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3726:too_large",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "too_large"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3732:check_unsaved",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "check_unsaved"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3743:not_writable",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "not_writable"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3754:check_actions",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "check_actions"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3766:project_for",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.project_for"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3780:projects",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.project_snapshots"
+        }
+      ],
+      "status": "translated",
+      "notes": "The private projects helper snapshots owned Arc project data; public projects separately returns sorted roots."
+    },
+    {
+      "rust_id": "L3786:project_covering",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.project_covering"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3793:open_document",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.open_document"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3799:database_host",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.database_host"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3802:run_configuration",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.run_configuration"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3845:fork_agent_session",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.fork_agent_session"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3853:buffer_text_in",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.buffer_text_in"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3858:document_in",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.document_in"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3864:open_editors",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.open_editors"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3888:search_text",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.search_text"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3975:problems",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.problems"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3991:projects",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.projects"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4001:member_roots",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.member_roots"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4005:buffer_text",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.buffer_text"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4009:buffer_dirty",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.buffer_dirty"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4014:indexed_files",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.indexed_files"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4020:symbols",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.symbols"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4067:document",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.document"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4073:apply_edits",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.apply_edits"
+        }
+      ],
+      "status": "translated",
+      "notes": "The native document adapter validates versions and ranges, applies atomic edits, records one foreground undo/local change, and suppresses those records for background edits; empty edits keep the version."
+    },
+    {
+      "rust_id": "L4090:lsp_request",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.lsp_request"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4118:build_graph",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.build_graph"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4125:trusted",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.trusted"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4130:repositories",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.repositories"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4137:git_executable",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.git_executable"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4141:git_enabled",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.git_enabled"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4148:project_of",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.project_of"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4152:project_windows",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.project_windows"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4159:publish_diagnostics",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.publish_diagnostics"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4188:vcs_encoding",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.vcs_encoding"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4202:plugin_settings",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace.plugin_settings"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4222:terminal_directories_stay_inside_the_project",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_terminal_directories_stay_inside_the_project"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4244:api",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "fixture_api"
+        }
+      ],
+      "status": "translated",
+      "notes": "Shared test fixture constructs package, manifest, shared state and dependency fixtures; original event sender is the native Event queue."
+    },
+    {
+      "rust_id": "L4262:net_questions_are_exclusive_throttled_and_cancelled",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_net_questions_are_exclusive_throttled_and_cancelled"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4314:writes_recheck_approved_paths_after_symlink_substitution",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_writes_recheck_approved_paths_after_symlink_substitution"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4338:storage_and_secrets_do_not_write_through_temporary_symlinks",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_storage_and_secrets_do_not_write_through_temporary_symlinks"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4363:plugin_secrets_go_to_the_credential_store",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_plugin_secrets_go_to_the_credential_store"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4387:plugin_secrets_without_a_credential_store_stay_in_the_file",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_plugin_secrets_without_a_credential_store_stay_in_the_file"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4390:available",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "NoStore.available"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4393:get",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "NoStore.get"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4396:set",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "NoStore.set"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4399:delete",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "NoStore.delete"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4423:storage_and_secrets_refuse_symlinked_private_directories",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_storage_and_secrets_refuse_symlinked_private_directories"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4441:private_directory_matches_resolved_write_paths",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_private_directory_matches_resolved_write_paths"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4456:install_dir_is_the_canonical_package_directory",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_install_dir_is_the_canonical_package_directory"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4469:storage_moves_an_older_storage_json_to_one_file_per_key",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_storage_moves_an_older_storage_json_to_one_file_per_key"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4486:storage_keeps_multimegabyte_indexes_after_host_recreation",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_storage_keeps_multimegabyte_indexes_after_host_recreation"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4500:storage_quota_counts_utf8_keys_and_values_and_preserves_data_on_failure",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_storage_quota_counts_utf8_keys_and_values_and_preserves_data_on_failure"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4520:notification_actions_run_the_plugins_own_commands",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_notification_actions_run_the_plugins_own_commands"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4541:repository_and_search_paths_match_ipc_events",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_repository_and_search_paths_match_ipc_events"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4556:projects",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureIndexed.projects"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4559:buffer_text",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureIndexed.buffer_text"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4562:document",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureIndexed.document"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4565:apply_edits",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureIndexed.apply_edits"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4568:trusted",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureIndexed.trusted"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4571:project_of",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureIndexed.project_of"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4574:publish_diagnostics",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureIndexed.publish_diagnostics"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4577:indexed_files",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureIndexed.indexed_files"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4585:find_files_uses_the_project_index_when_there_is_one",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_find_files_uses_the_project_index_when_there_is_one"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4617:projects",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureMembers.projects"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4620:member_roots",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureMembers.member_roots"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4623:buffer_text",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureMembers.buffer_text"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4626:document",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureMembers.document"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4629:apply_edits",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureMembers.apply_edits"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4632:trusted",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureMembers.trusted"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4635:project_of",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureMembers.project_of"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4638:publish_diagnostics",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureMembers.publish_diagnostics"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4644:find_files_cover_workspace_members",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_find_files_cover_workspace_members"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4664:process_environment_only_adds_variables",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_process_environment_only_adds_variables"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4697:process_environment_uses_prepared_values_and_windows_key_rules",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_process_environment_uses_prepared_values_and_windows_key_rules"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4728:process_output_preserves_partial_utf8_and_bounds_replacement_text",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_process_output_preserves_partial_utf8_and_bounds_replacement_text"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4742:shell_api",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "shell_api"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4750:shell",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "shell"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4761:process_handles_are_bounded_scoped_and_released",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_process_handles_are_bounded_scoped_and_released"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4784:process_stdin_timeout_and_stop_do_not_deadlock",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_process_stdin_timeout_and_stop_do_not_deadlock"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4806:process_parent_exit_closes_descendant_pipes",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_process_parent_exit_closes_descendant_pipes"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4826:process_output_is_drained_and_retention_is_bounded",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_process_output_is_drained_and_retention_is_bounded"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4848:the_status_comes_with_the_last_of_the_output",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_the_status_comes_with_the_last_of_the_output"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4867:test_proc_api",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "fixture_proc_api"
+        },
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "ProcessFixture.command"
+        }
+      ],
+      "status": "translated",
+      "notes": "Return native PluginApi and ProcessFixture; ProcessFixture.command represents the returned platform-specific Rust closure."
+    },
+    {
+      "rust_id": "L4905:start_stream_lossless_backpressure_fast_producer",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_start_stream_lossless_backpressure_fast_producer"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4929:start_stream_dual_stream_concurrency",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_start_stream_dual_stream_concurrency"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4960:start_stream_total_limit_overflow",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_start_stream_total_limit_overflow"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4988:run_captured_configurable_limits",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_run_captured_configurable_limits"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5015:start_stream_wait_drains_producer_larger_than_buffer",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_start_stream_wait_drains_producer_larger_than_buffer"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5031:start_stream_cancellation_terminates_child",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_start_stream_cancellation_terminates_child"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5043:programs_run_only_as_approved",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_programs_run_only_as_approved"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5067:redirects_check_grants_before_connecting_and_downgrades_require_http",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_redirects_check_grants_before_connecting_and_downgrades_require_http"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5104:fetch_accepts_responses_up_to_16_mib_and_rejects_larger_bodies",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_fetch_accepts_responses_up_to_16_mib_and_rejects_larger_bodies"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5105:serve_bytes",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "fixture_serve_bytes"
+        },
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "fixture_http_send"
+        }
+      ],
+      "status": "translated",
+      "notes": "The byte-producing test server is the injectable one-hop HTTP transport fixture. It streams equal bounded chunks and obeys owned transport cancellation; no external networking is needed."
+    },
+    {
+      "rust_id": "L5170:output_ring_keeps_utf8_and_is_withdrawn_on_stop",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_output_ring_keeps_utf8_and_is_withdrawn_on_stop"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5188:from_window",
+      "targets": [
+        {
+          "file": "pluginapi/errors_d_ownership.v",
+          "symbol": "from_window"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5192:plugin_remotes",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "plugin_remotes"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5198:without_credentials",
+      "targets": [
+        {
+          "file": "pluginapi/util_d_ownership.v",
+          "symbol": "without_credentials"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5212:remote_urls_lose_their_credentials",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_remote_urls_lose_their_credentials"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5229:valid_range",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "valid_range"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5238:repo",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.repo"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5252:read_repo",
+      "targets": [
+        {
+          "file": "pluginapi/project_api_d_ownership.v",
+          "symbol": "PluginApi.read_repo"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5265:set_decorations",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.set_decorations"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5342:decoration_root",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.decoration_root"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5355:set_file_icon_decorations",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "PluginApi.set_file_icon_decorations"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5397:decoration_color",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "decoration_color"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5403:decoration_style",
+      "targets": [
+        {
+          "file": "pluginapi/ui_api_d_ownership.v",
+          "symbol": "decoration_style"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5422:decoration_sets",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.decoration_sets"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5425:console_rules",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared.console_rule_snapshot"
+        }
+      ],
+      "status": "translated",
+      "notes": "Return cloned console-rule snapshots; renamed to distinguish API installation from snapshots."
+    },
+    {
+      "rust_id": "L5439:projects",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureWorkspace.projects"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5442:buffer_text",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureWorkspace.buffer_text"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5445:document",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureWorkspace.document"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5448:apply_edits",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureWorkspace.apply_edits"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5451:trusted",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureWorkspace.trusted"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5454:project_of",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureWorkspace.project_of"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5457:publish_diagnostics",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureWorkspace.publish_diagnostics"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5460:open_editors",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureWorkspace.open_editors"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5473:api",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "fixture_api"
+        },
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "attach_workspace"
+        }
+      ],
+      "status": "translated",
+      "notes": "The common native test constructor initializes package/shared host state; attach_workspace supplies each workbench test workspace, equivalent to set_workspace."
+    },
+    {
+      "rust_id": "L5491:command_exemption_requires_a_declared_unambiguous_owner",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_command_exemption_requires_a_declared_unambiguous_owner"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5514:selections_validate_window_and_utf16_without_requiring_a_grant",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_selections_validate_window_and_utf16_without_requiring_a_grant"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5525:decoration_sets_validate_paths_limits_and_cleanup",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_decoration_sets_validate_paths_limits_and_cleanup"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5629:console_rules_replace_keep_the_last_valid_list_and_go_with_the_plugin",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_console_rules_replace_keep_the_last_valid_list_and_go_with_the_plugin"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5657:decoration_styles_keep_the_severity_palette_the_editor_renders",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_decoration_styles_keep_the_severity_palette_the_editor_renders"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5679:git",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "fixture_git"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native os.Process runs the fixture git command with explicit working directory and reports its stderr/status."
+    },
+    {
+      "rust_id": "L5684:vcs_reads_reuse_history_and_dirty_blame_and_require_trust",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_vcs_reads_reuse_history_and_dirty_blame_and_require_trust"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5725:vcs_status_runs_no_repository_program_in_restricted_mode",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_vcs_status_runs_no_repository_program_in_restricted_mode"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5754:vcs_reads_never_run_repository_configured_helpers",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "test_vcs_reads_never_run_repository_configured_helpers"
+        }
+      ],
+      "status": "translated"
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L26:MAX_STORAGE",
+      "targets": [
+        {
+          "file": "pluginapi/errors_d_ownership.v",
+          "symbol": "max_storage"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L27:MAX_KEY",
+      "targets": [
+        {
+          "file": "pluginapi/errors_d_ownership.v",
+          "symbol": "max_key"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L29:MAX_STATUS_ITEMS",
+      "targets": [
+        {
+          "file": "pluginapi/errors_d_ownership.v",
+          "symbol": "max_status_items"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L30:MAX_CONTEXT_KEYS",
+      "targets": [
+        {
+          "file": "pluginapi/errors_d_ownership.v",
+          "symbol": "max_context_keys"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L32:MAX_COMMIT_DIFF",
+      "targets": [
+        {
+          "file": "pluginapi/errors_d_ownership.v",
+          "symbol": "max_commit_diff"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L34:COMMIT_SELECTION_TIMEOUT",
+      "targets": [
+        {
+          "file": "pluginapi/constants_d_ownership.v",
+          "symbol": "commit_selection_timeout"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L35:COMMIT_MESSAGE_TIMEOUT",
+      "targets": [
+        {
+          "file": "pluginapi/constants_d_ownership.v",
+          "symbol": "commit_message_timeout"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L38:ContextKey",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "ContextEntry"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The original tuple key is encoded by compound; ContextEntry stores scope, plugin, key and bool value with explicit ownership."
+    },
+    {
+      "rust_id": "L42:PluginWorkspace",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_handle_d_ownership.v",
+          "symbol": "PluginWorkspace"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L186:SecretStore",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "SecretStore"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L193:FileSecretStore",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "FileSecretStore"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L230:CredentialSecretStore",
+      "targets": [
+        {
+          "file": "pluginapi/storage_d_ownership.v",
+          "symbol": "CredentialSecretStore"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L282:MAX_RESPONSE",
+      "targets": [
+        {
+          "file": "pluginapi/errors_d_ownership.v",
+          "symbol": "max_response"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L284:MAX_OUTPUT",
+      "targets": [
+        {
+          "file": "pluginapi/errors_d_ownership.v",
+          "symbol": "max_output"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L286:MAX_ALLOWED_OUTPUT",
+      "targets": [
+        {
+          "file": "pluginapi/errors_d_ownership.v",
+          "symbol": "max_allowed_output"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L288:DEFAULT_STREAM_BUFFER",
+      "targets": [
+        {
+          "file": "pluginapi/errors_d_ownership.v",
+          "symbol": "default_stream_buffer"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L290:DEFAULT_STREAM_MAX_TOTAL",
+      "targets": [
+        {
+          "file": "pluginapi/errors_d_ownership.v",
+          "symbol": "default_stream_max_total"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L292:MAX_PROCESSES",
+      "targets": [
+        {
+          "file": "pluginapi/errors_d_ownership.v",
+          "symbol": "max_processes"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L294:MAX_PENDING",
+      "targets": [
+        {
+          "file": "pluginapi/errors_d_ownership.v",
+          "symbol": "max_pending"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L296:MAX_WALK",
+      "targets": [
+        {
+          "file": "pluginapi/errors_d_ownership.v",
+          "symbol": "max_walk"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L300:RT",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "TransportAnswer"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The Tokio singleton executor is replaced by V native workers/channels; request_worker and response own completion/cancellation state."
+    },
+    {
+      "rust_id": "L312:RedirectDenied",
+      "targets": [
+        {
+          "file": "pluginapi/network_api_d_ownership.v",
+          "symbol": "RedirectDenied"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L365:TaskEntry",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "TaskEntry"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L372:PromptEntry",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "PromptEntry"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L378:Waiter",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "WaiterKind"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The Rust enum of typed senders is WaiterKind plus Answer and the owned PromptEntry channel."
+    },
+    {
+      "rust_id": "L415:StreamMode",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "StreamMode"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L423:Proc",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "Proc"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L429:ProcState",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "ProcState"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L466:Stream",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "Stream"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L730:ProjectPins",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "SharedState"
+        }
+      ],
+      "status": "inlined",
+      "notes": "SharedState.pins keys compound plugin/project identity and owns ProgramPin records, preserving the nested project pin map."
+    },
+    {
+      "rust_id": "L732:ContentRequests",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "ContentRequest"
+        }
+      ],
+      "status": "inlined",
+      "notes": "Native ContentRequest and SharedState.content_requests retain the plugin/tab/request ownership tuple."
+    },
+    {
+      "rust_id": "L734:SettingSnapshots",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "SettingSnapshot"
+        }
+      ],
+      "status": "inlined",
+      "notes": "Native SettingSnapshot contains scope/plugin/settings; SharedState owns the collection under its exclusive state guard."
+    },
+    {
+      "rust_id": "L737:Shared",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "Shared"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L807:LogTabs",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "LogTab"
+        }
+      ],
+      "status": "inlined",
+      "notes": "Native LogTab records preserve (plugin,channel) -> tab route and SharedState owns the keyed map."
+    },
+    {
+      "rust_id": "L834:MAX_LOG_TABS",
+      "targets": [
+        {
+          "file": "pluginapi/errors_d_ownership.v",
+          "symbol": "max_log_tabs"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1340:PluginApi",
+      "targets": [
+        {
+          "file": "pluginapi/shared_d_ownership.v",
+          "symbol": "PluginApi"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1520:MAX_OUTPUT_LINE",
+      "targets": [
+        {
+          "file": "pluginapi/errors_d_ownership.v",
+          "symbol": "max_output_line"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3476:WaitGuard",
+      "targets": [
+        {
+          "file": "pluginapi/process_d_ownership.v",
+          "symbol": "PluginApi.wait_process"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The struct RAII cleanup is represented by the V defer scope in wait_process."
+    },
+    {
+      "rust_id": "L3763:HostWorkspace",
+      "targets": [
+        {
+          "file": "pluginapi/workspace_d_ownership.v",
+          "symbol": "HostWorkspace"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4388:NoStore",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "NoStore"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4554:Indexed",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureIndexed"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native test workspace index fixture with the original eight methods."
+    },
+    {
+      "rust_id": "L4615:Members",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureMembers"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native test workspace-member fixture with the original eight methods."
+    },
+    {
+      "rust_id": "L5433:Workspace",
+      "targets": [
+        {
+          "file": "pluginapi/runtime_test.v",
+          "symbol": "FixtureWorkspace"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native workbench test fixture with the original eight methods."
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "plugins::database::settings",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_database_settings"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::database::remember_database_project",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_remember_database_project"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db::plugin_source",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_database_source"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db::disconnect_source / forget_plugin_source",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_database_disconnect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_ssh::secrets::get",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The unavailable credential lookup returns none; CredentialSecretStore falls back to the owner-only local store as the source requires.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_credential_get"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_ssh::secrets::set",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_credential_set"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_ssh::secrets::delete",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_credential_delete"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::loopback::begin",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_loopback_begin"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::loopback::wait",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_loopback_wait"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::loopback::close",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_loopback_close"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::loopback::forget_window",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_loopback_forget_window"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::loopback::clear",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_loopback_clear"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::connections::connect",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_ipc_connect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::connections::write",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_ipc_write"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::connections::read",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_ipc_read"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::connections::close",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_ipc_close"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::connections::clear",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_ipc_clear"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_http::client::send",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The adapter sends exactly one HTTP hop with automatic redirects disabled, observes the supplied cancellation token for connection/body IO and interruptible channel sends. Native send_following_redirects checks capabilities before every hop; response Drop cancels abandoned or overflowing bodies.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_http_send"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::http_streams::check",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_http_stream_check"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::http_streams::insert",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_http_stream_insert"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::http_streams::read",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_http_stream_read"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::http_streams::close",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_http_stream_close"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::http_streams::clear",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_http_stream_clear"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::websocket::connect",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_websocket_connect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::websocket::send",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_websocket_send"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::websocket::drain",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_websocket_drain"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::websocket::disconnect",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_websocket_close"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::websocket::disconnect_plugin",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_websocket_clear"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_extension::Ledger::save",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_ledger_save"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::execution::register_run_target",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_register_run_target"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::execution::unregister_run_target",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_unregister_run_target"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::execution::withdraw_run_targets",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_withdraw_run_targets"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::run_detectors::remove_plugin",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_run_configurations_clear"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::event_paths::set",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_watch_paths"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::event_paths::remove_plugin",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_watches_remove_plugin"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::event_paths::PathFilter::with_debounce",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_validate_path_filter"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_plugin::execution::validate_tab",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_validate_tab"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_plugin::execution::validate_reply",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_validate_reply"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_plugin::execution::validate_file_diff",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_validate_file_diff"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_console::normalize_plugin_rules",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_normalize_console_rules"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::execution::window_request",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_window_request"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Host::terminals::write",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_terminal_write"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::database::upsert",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_database_upsert"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::database::remove",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_database_remove"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db::plugin_sources",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_database_sources"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Host::database::set_password",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_database_credential"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::database::connect_database",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_database_connect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_mcp::stdio_command",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_mcp_stdio"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::discover",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_discover"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::branch_info",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_branch_info"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::status",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_status"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::remotes",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_remotes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::fetch",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_fetch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::log_cancellable",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_log"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::blame",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_blame"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::working_tree_patch",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_patch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::pending_changes",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_pending_changes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vfs::load_text",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_vfs_load_text"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vfs::encode",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_vfs_encode"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vfs::save_text",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_vfs_save_text"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_sdk::apply::apply_to_run_configs",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_apply_sdk"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Project::languages::debugger",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_debug_adapter"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Project::languages::detect",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_detect_language"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Project::agents::fork_session",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_fork_session"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::search::search_project",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_search_project"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_search::match_ranges",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_match_ranges"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_lsp::plugin_method_allowed",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_lsp_method_allowed"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Project::lsp::server_request",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_lsp_request"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::build::analyzed_dependencies",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_build_analyze"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::build_graph::dependency_nodes",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_dependency_nodes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vfs::write_atomic",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "A native host adapter must atomically replace normal project files, preserving normal permissions; private writes use native replace_entry.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_vfs_write_atomic"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ignore::WalkBuilder",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "An owned FileWalker iterator honors hidden=false, follow_links=false, git_ignore=true and excludes .git. Native find_files closes it promptly at limits; the default explicitly fails.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_walk_open"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_index::find_symbols_until",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The external project index supplies its bounded search with root/member filtering, deadline and cancellation. Native code retains output projection and final interruption checks.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_find_symbols_until"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "documents::load_file_bounded",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "Load at most the provided byte cap and report binary/too_large; native search favors unsaved documents and sets limit_hit on unavailable content.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_vfs_load_text_bounded"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "native Windows process adapter::supervised_stdio",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "POSIX supervised process IO is native and validated. A Windows child-stdio adapter is explicitly unavailable, so Windows launch returns an error before starting a child.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_windows_stdio"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "native ui2 event consumer::publish",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "This backend queues typed native events. A desktop ui2 consumer must render and answer them; default UI publication is unavailable and no web UI or browser adapter is provided.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_ui2_publish"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "globset::GlobBuilder::compile_matcher",
+      "reason": "Glob compilation/matching is implemented outside selected api.rs",
+      "behavior": "Compile once with literal_separator=true and provide full globset syntax, including braces, Unicode and class validation. Native find_files owns matching control flow; default explicitly reports missing dependency.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_glob_compile"
+        }
+      ]
+    }
+  ],
+  "comment_ledger": "pluginapi/source_comments.v"
+}

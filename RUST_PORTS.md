@@ -1,0 +1,197 @@
+# Rust implementation translations
+
+## Sources and scope
+
+The upstream checkout is the same depth-one snapshot used for the first port:
+[`l0ng-ai/openidea@37e2e250e935cbf0f8db9d00535bae027d5045f3`](https://github.com/l0ng-ai/openidea/commit/37e2e250e935cbf0f8db9d00535bae027d5045f3).
+The ranking and exclusion rules in `top100.txt` and `source.json` are unchanged.
+
+| Rank | Upstream source | Bytes | Lines | Native module |
+| --- | --- | ---: | ---: | --- |
+| 2 | `crates/ide-agent/src/lib.rs` | 290,104 | 6,716 | `agentmanager` |
+| 3 | `crates/ide-host/src/plugins/api.rs` | 252,503 | 5,788 | `pluginapi` |
+
+Exact source snapshots are committed as `reference/ide_agent_lib.rs` and
+`reference/ide_host_plugins_api.rs`. The implementation is V; these Rust files
+are provenance for review and do not participate in the build.
+
+## Agent manager
+
+The manager implementation covers task creation, queues, shell context,
+configuration changes, model selection, session loading/forking/rollback,
+permission requests, shutdown and interruption recovery, network retry windows,
+usage limits, persistence, streamed entry updates, and VCS orchestration.
+
+| Files | Responsibility |
+| --- | --- |
+| `models_d_ownership.v`, `state_types_d_ownership.v` | Native domain records, typed variants, shared task state and ownership |
+| `manager_*.v` | Public manager operations and their state transitions |
+| `task_state_d_ownership.v`, `task_run_d_ownership.v` | Task lifecycle, persistence scheduling, cancellation and recovery |
+| `task_session_d_ownership.v`, `client_session_d_ownership.v` | Session negotiation, client callbacks, replay, permissions and opening-peer cleanup |
+| `history_d_ownership.v`, `history_wire_d_ownership.v`, `codecs_d_ownership.v`, `json_wire_d_ownership.v` | Task history, persisted wire shapes, exact JSON numeric kinds and full-width timestamps |
+| `protocol_helpers_d_ownership.v`, `protocol_dependencies_d_ownership.v` | Shell-wrapper parsing, content blocks, capabilities, retries, titles and migrations |
+| `streaming_d_ownership.v` | Message/tool deltas, incremental SipHash-1-3 and UTF-16 offsets |
+| `network_probe_d_ownership.c.v` | Native three-second TCP connect probes with owned socket cleanup |
+| `external_boundaries_d_ownership.v`, `session_boundaries_d_ownership.v`, `config_boundary_d_ownership.v`, `conversation_boundary_d_ownership.v` | Named dependencies and the small native adapters used by the selected implementation |
+
+### Behavior preserved at difficult boundaries
+
+Owned task records and queued prompts transfer by value. Inspections borrow
+their input; retained data is cloned. Snapshot replacement uses fresh `Arc`
+values, so existing readers keep the old snapshot. `Weak` callback references
+avoid turning task callbacks into owning cycles.
+
+The opening connection is cleaned up on early return. Successful session
+establishment hands ownership to the live session while retaining the ordering
+needed for cancellation to find a peer during the handshake.
+
+Streaming offsets count UTF-16 code units, including two units for a non-BMP
+character. Tool output deltas are emitted only while the rest of the tool entry
+is unchanged. Identical tool updates are suppressed; completion or metadata
+changes produce a whole entry. Session cache keys distinguish the main session
+(`None`) from a named session whose name happens to be empty.
+
+Rate-limit handling retains all three states: no limit, a limit with an unknown
+reset, and a limit with a known reset. Authentication errors do not trigger the
+transient-network recovery path. TCP probes preserve proxy precedence, try at
+most three resolved addresses per target, and use a three-second connect limit.
+
+The JSON reader retains the distinction between unsigned integers, signed
+integers and floating-point tokens. This matters because the generic V
+`json2.Any` decoder prefers floating point for all numeric values; using it
+directly would change Rust's `as_u64` decisions and lose precision above 2^53.
+The reader validates JSON syntax, preserves full `u64`/`i64` precision, and
+returns owned values. It uses native V parsing and the standard string decoder.
+The matching native writer retains floating-point tokens such as `2.0` so that
+serializing and reparsing a value does not change its integer classification.
+
+History headers count entries without constructing their values. Body readers
+skip unrelated metadata and decode only history. Typed worktree timestamps keep
+all 128 bits and retain their original `null` or `[length,timestamp]` JSON shape.
+The header's separate generic-JSON path retains the upstream integer range
+checks. Regression tests exercise the maximum `u128`, overflow, duplicate fields,
+and values deliberately ignored by the source deserializers.
+
+VCS orchestration retains the source's ordering and attribution rules: a rename
+restores the new path before the old path, rollback restamps original user edits,
+rewind is limited to the dropped turns when those records are complete, and
+accept skips files that remain unchanged from the user's pre-task edits.
+
+## Plugin host API
+
+The plugin port implements workspace and editor operations, lifecycle cleanup,
+prompts and command dispatch, settings and output channels, decoration checks,
+storage and secret migration, process execution and bounded streaming, network
+request limits, and the source's VCS/build/console orchestration.
+
+| Files | Responsibility |
+| --- | --- |
+| `types_d_ownership.v`, `errors_d_ownership.v`, `constants_d_ownership.v` | Typed host API records, errors, constants and native clone operations |
+| `workspace_d_ownership.v` | Host ownership, weak workspace adapters, projects, editor state, search and edit translation |
+| `shared_d_ownership.v`, `lifecycle_d_ownership.v` | Shared registries, events, prompts, task/terminal cleanup and plugin lifecycle |
+| `storage_d_ownership.v`, `secrets_d_ownership.v` | Storage quotas, private replacement files, symlink checks, secret vault/fallback migration |
+| `process_d_ownership.v`, `process_native_d_ownership.c.v` | Owned subprocess resources, stdin, cancellation, deadlines, output limits and process-group cleanup |
+| `project_api_d_ownership.v`, `execution_api_d_ownership.v` | Project, VCS, build, debugger and console operations |
+| `network_api_d_ownership.v` | HTTP/WebSocket host policies, bounded bodies and permission questions |
+| `ui_api_d_ownership.v` | Native UI events, clipboard requests, prompts, command recursion and decorations |
+| `external_d_ownership.v`, `external_placeholders.json` | Explicit native adapters for unported imported engines |
+
+Mutable shared state lives in a capacity-one native channel owned through an
+`Arc`. Taking and returning the state serializes access without raw-pointer
+casts. Workspace adapters retain a `Weak` reference to their host. Subprocess
+workers own cloned `Arc` handles and release file descriptors and children
+through explicit cleanup. The code retains the distinction between tail
+capture and lossless streaming with backpressure.
+
+The supervised subprocess adapter is implemented and tested on POSIX systems.
+Windows child-stdio integration is a named unavailable dependency; attempting
+that launch reports an error before starting a child. HTTP redirects reapply
+the permission policy at every hop. Header/body timeouts and body overflow
+cancel their request-owned transport token without cancelling the caller's
+parent token.
+
+## Imported modules and UI
+
+The selected Rust files import substantial functionality from other source
+files. Those engines are represented by typed V dependency interfaces and
+named default placeholders. A caller supplies real implementations to connect
+providers/transports, catalogs, Git/worktrees, secret vaults, plugin security,
+HTTP/WebSockets, builds, debugging and consoles.
+
+Default placeholders report unavailability, empty discovery results, or no
+optional service, according to their documented contract. They do not claim
+that an external operation ran. The per-module `translation.json` files keep
+these boundaries separate from functions defined in the selected source files.
+
+These two selected files contain backend host APIs, not widget implementations.
+Their UI interfaces remain typed native event boundaries for the `ui2` consumer.
+The existing `cmd/openidea` demonstration uses the actual V `ui2` module. No web
+frontend, embedded browser, or HTML UI has been added. The previously documented
+upstream `ui2` ownership/build limitations apply to that optional demonstration,
+not to the two ownership-checked backend modules.
+
+## Auditing and validation
+
+The observed build, runtime and ownership results are recorded in
+[RUST_VALIDATION.md](RUST_VALIDATION.md).
+
+`rust_ports.json` contains 614 named functions: 601 bodies and 13 abstract trait
+methods. It also records declarations, signatures, source locations, body
+hashes, embedded-test context, and all 834 comments. Every source function has
+one mapping in its module's `translation.json`. Where V combines source helpers
+or changes a method name, the mapping identifies its actual native definitions
+and explains shared targets.
+
+The scanner independently inventories Rust syntax, including raw strings,
+lifetimes, nested comments, and nested functions. The audit checks source
+hashes, ranking, actual V definitions, declaration coverage, the full ordered
+comment ledger, and the separation of imported placeholders from selected-file
+logic. Inventory coverage is accompanied by native behavioral tests; it is not
+a proof of semantic equivalence by itself.
+
+```sh
+python3 scripts/audit_rust_ports.py
+python3 scripts/check_rust_ports.py --v /path/to/v --mode all
+```
+
+The concrete agent wire codecs can be regenerated without an upstream checkout:
+
+```sh
+python3 agentmanager/tools/generate_codecs.py
+```
+
+The committed field shapes and serde metadata are pinned to the source snapshot.
+`--upstream /path/to/openidea-upstream` refreshes that metadata when deliberately
+updating the source version. The handwritten typed timestamp reader/writer is
+kept separately so regeneration does not lose its full-width numeric handling.
+
+Builds enable `-ownership`; whole-module checks and native smoke builds also
+enable `-no-skip-unused`. The committed test driver builds test files directly
+because the validated compiler's generic `v test` bootstrap has unrelated
+ownership errors. Each test executable runs against the real translated module.
+The driver compiles sequentially and saves logs and JSON results under
+`bin/rust_ports`.
+
+Production source files use V's `_d_ownership` filename condition. Without that
+mode the module exposes its explicit compile-error guard, so borrowed-array
+syntax cannot obscure the required-mode diagnostic during parsing. Source
+comments and test names remain independently discoverable.
+
+Ownership contract fixtures cover value transfer, move-while-borrowed rejection,
+shared strong/weak lifetimes, cancellation propagation, borrowed window scopes,
+and owned storage results. A negative fixture succeeds only when the compiler
+reports its expected ownership diagnostic. Both modules reject imports without
+ownership mode.
+
+Two separate probes record a limitation in the pinned V checker: it accepts
+moving a window scope or storage byte array after a lifetime-bound borrow has
+been returned from a fallible function. These probes are reported as known
+compiler limitations, never as successful ownership rejections. The port keeps
+explicit lifetime signatures and keeps each owner alive throughout its actual
+borrowed use. Callers must do the same; see [OWNERSHIP.md](OWNERSHIP.md).
+
+The validated compiler is V 0.5.2 at
+`f8d1a90af9e56cb7b3bac851071e6b8845ef38ed`, without local compiler changes.
+Fallible owned values use explicit `or` handling to retain the move tracking
+described in [OWNERSHIP.md](OWNERSHIP.md). Native validation is performed on
+Linux; external production adapters still need their own integration testing.

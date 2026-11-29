@@ -1,0 +1,10 @@
+module main
+import pluginapi
+fn consume(scope pluginapi.Scope) {}
+fn main() {
+	scope := pluginapi.window_scope('main'.to_owned())
+	what := 'read'.to_owned()
+	window := pluginapi.from_window(&scope,&what) or { panic(err) }
+	consume(scope)
+	println(*window)
+}

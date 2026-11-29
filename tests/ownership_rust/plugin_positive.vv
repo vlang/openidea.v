@@ -1,0 +1,32 @@
+module main
+import pluginapi
+fn main() {
+	mut owner := pluginapi.new_host(pluginapi.Services{})
+	owner.add_project(pluginapi.Project{root: '/workspace'.to_owned(), trusted: true})
+	weak := owner.workspace()
+	mut second := owner.clone()
+	owner.drop()
+	assert weak.projects() == ['/workspace']
+	second.drop()
+	assert weak.projects().len == 0
+	shared := pluginapi.new_shared()
+	another := shared.clone()
+	shared.put('key'.to_owned(), 'value'.to_owned())
+	key := 'key'.to_owned()
+	assert another.value(&key) or { panic('missing') } == 'value'
+	scope := pluginapi.window_scope('main'.to_owned())
+	what := 'read a document'.to_owned()
+	window := pluginapi.from_window(&scope, &what) or { panic(err) }
+	assert *window == 'main'
+	assert scope.window == 'main'
+	cancel := pluginapi.new_cancellation_token()
+	child := cancel.child_token()
+	cancel.cancel()
+	assert child.is_cancelled()
+	bytes := [u8(3), 0, `k`, `e`, `y`, `v`]
+	entry := pluginapi.decode_entry(&bytes) or { panic('invalid') }
+	assert pluginapi.storage_entry_key(entry) == 'key'
+	assert pluginapi.storage_entry_value(entry) == 'v'
+	assert bytes.len == 6
+	println('pluginapi ownership contracts passed')
+}

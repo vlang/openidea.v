@@ -1,0 +1,1401 @@
+{
+  "schema": 2,
+  "policy": "Only functions from unported sibling/crate modules; no body from api.rs is an external placeholder. Defaults fail explicitly. UI events require a native ui2 consumer.",
+  "external_placeholders": [
+    {
+      "rust_symbol": "plugins::database::settings",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_database_settings"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::database::remember_database_project",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_remember_database_project"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db::plugin_source",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_database_source"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db::disconnect_source / forget_plugin_source",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_database_disconnect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_ssh::secrets::get",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The unavailable credential lookup returns none; CredentialSecretStore falls back to the owner-only local store as the source requires.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_credential_get"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_ssh::secrets::set",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_credential_set"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_ssh::secrets::delete",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_credential_delete"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::loopback::begin",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_loopback_begin"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::loopback::wait",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_loopback_wait"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::loopback::close",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_loopback_close"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::loopback::forget_window",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_loopback_forget_window"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::loopback::clear",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_loopback_clear"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::connections::connect",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_ipc_connect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::connections::write",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_ipc_write"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::connections::read",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_ipc_read"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::connections::close",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_ipc_close"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::connections::clear",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_ipc_clear"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_http::client::send",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The adapter sends exactly one HTTP hop with automatic redirects disabled, observes the supplied cancellation token for connection/body IO and interruptible channel sends. Native send_following_redirects checks capabilities before every hop; response Drop cancels abandoned or overflowing bodies.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_http_send"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::http_streams::check",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_http_stream_check"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::http_streams::insert",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_http_stream_insert"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::http_streams::read",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_http_stream_read"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::http_streams::close",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_http_stream_close"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::http_streams::clear",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_http_stream_clear"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::websocket::connect",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_websocket_connect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::websocket::send",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_websocket_send"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::websocket::drain",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_websocket_drain"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::websocket::disconnect",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_websocket_close"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::websocket::disconnect_plugin",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_websocket_clear"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_extension::Ledger::save",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_ledger_save"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::execution::register_run_target",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_register_run_target"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::execution::unregister_run_target",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_unregister_run_target"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::execution::withdraw_run_targets",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_withdraw_run_targets"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::run_detectors::remove_plugin",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_run_configurations_clear"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::event_paths::set",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_watch_paths"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::event_paths::remove_plugin",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_watches_remove_plugin"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::event_paths::PathFilter::with_debounce",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_validate_path_filter"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_plugin::execution::validate_tab",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_validate_tab"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_plugin::execution::validate_reply",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_validate_reply"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_plugin::execution::validate_file_diff",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_validate_file_diff"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_console::normalize_plugin_rules",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_normalize_console_rules"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::execution::window_request",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_window_request"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Host::terminals::write",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_terminal_write"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::database::upsert",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_database_upsert"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::database::remove",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_database_remove"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db::plugin_sources",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_database_sources"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Host::database::set_password",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_database_credential"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::database::connect_database",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_database_connect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_mcp::stdio_command",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_mcp_stdio"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::discover",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_discover"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::branch_info",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_branch_info"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::status",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_status"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::remotes",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_remotes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::fetch",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_fetch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::log_cancellable",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_log"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::blame",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_blame"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::working_tree_patch",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_patch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::pending_changes",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_repo_pending_changes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vfs::load_text",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_vfs_load_text"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vfs::encode",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_vfs_encode"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vfs::save_text",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_vfs_save_text"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_sdk::apply::apply_to_run_configs",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_apply_sdk"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Project::languages::debugger",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_debug_adapter"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Project::languages::detect",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_detect_language"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Project::agents::fork_session",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_fork_session"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::search::search_project",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_search_project"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_search::match_ranges",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_match_ranges"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_lsp::plugin_method_allowed",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_lsp_method_allowed"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Project::lsp::server_request",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_lsp_request"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::build::analyzed_dependencies",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_build_analyze"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::build_graph::dependency_nodes",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The typed Services callback defaults to an explicit missing external dependency HostError; host integration may inject the corresponding native module.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_dependency_nodes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vfs::write_atomic",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "A native host adapter must atomically replace normal project files, preserving normal permissions; private writes use native replace_entry.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_vfs_write_atomic"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ignore::WalkBuilder",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "An owned FileWalker iterator honors hidden=false, follow_links=false, git_ignore=true and excludes .git. Native find_files closes it promptly at limits; the default explicitly fails.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_walk_open"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_index::find_symbols_until",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The external project index supplies its bounded search with root/member filtering, deadline and cancellation. Native code retains output projection and final interruption checks.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_find_symbols_until"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "documents::load_file_bounded",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "Load at most the provided byte cap and report binary/too_large; native search favors unsaved documents and sets limit_hit on unavailable content.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_vfs_load_text_bounded"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "native Windows process adapter::supervised_stdio",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "POSIX supervised process IO is native and validated. A Windows child-stdio adapter is explicitly unavailable, so Windows launch returns an error before starting a child.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_windows_stdio"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "native ui2 event consumer::publish",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "This backend queues typed native events. A desktop ui2 consumer must render and answer them; default UI publication is unavailable and no web UI or browser adapter is provided.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_ui2_publish"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "globset::GlobBuilder::compile_matcher",
+      "reason": "Glob compilation/matching is implemented outside selected api.rs",
+      "behavior": "Compile once with literal_separator=true and provide full globset syntax, including braces, Unicode and class validation. Native find_files owns matching control flow; default explicitly reports missing dependency.",
+      "targets": [
+        {
+          "file": "pluginapi/external_d_ownership.v",
+          "symbol": "missing_glob_compile"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module": "plugins::database",
+      "function": "settings",
+      "v_callback": "Services.database_settings",
+      "default": "missing_database_settings",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::database",
+      "function": "remember_database_project",
+      "v_callback": "Services.remember_database_project",
+      "default": "missing_remember_database_project",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_db",
+      "function": "plugin_source",
+      "v_callback": "Services.database_source",
+      "default": "missing_database_source",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_db",
+      "function": "disconnect_source / forget_plugin_source",
+      "v_callback": "Services.database_disconnect",
+      "default": "missing_database_disconnect",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_ssh::secrets",
+      "function": "get",
+      "v_callback": "Services.credential_get",
+      "default": "missing_credential_get",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_ssh::secrets",
+      "function": "set",
+      "v_callback": "Services.credential_set",
+      "default": "missing_credential_set",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_ssh::secrets",
+      "function": "delete",
+      "v_callback": "Services.credential_delete",
+      "default": "missing_credential_delete",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::loopback",
+      "function": "begin",
+      "v_callback": "Services.loopback_begin",
+      "default": "missing_loopback_begin",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::loopback",
+      "function": "wait",
+      "v_callback": "Services.loopback_wait",
+      "default": "missing_loopback_wait",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::loopback",
+      "function": "close",
+      "v_callback": "Services.loopback_close",
+      "default": "missing_loopback_close",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::loopback",
+      "function": "forget_window",
+      "v_callback": "Services.loopback_forget_window",
+      "default": "missing_loopback_forget_window",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::loopback",
+      "function": "clear",
+      "v_callback": "Services.loopback_clear",
+      "default": "missing_loopback_clear",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::connections",
+      "function": "connect",
+      "v_callback": "Services.ipc_connect",
+      "default": "missing_ipc_connect",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::connections",
+      "function": "write",
+      "v_callback": "Services.ipc_write",
+      "default": "missing_ipc_write",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::connections",
+      "function": "read",
+      "v_callback": "Services.ipc_read",
+      "default": "missing_ipc_read",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::connections",
+      "function": "close",
+      "v_callback": "Services.ipc_close",
+      "default": "missing_ipc_close",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::connections",
+      "function": "clear",
+      "v_callback": "Services.ipc_clear",
+      "default": "missing_ipc_clear",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_http::client",
+      "function": "send",
+      "v_callback": "Services.http_send",
+      "default": "missing_http_send",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::http_streams",
+      "function": "check",
+      "v_callback": "Services.http_stream_check",
+      "default": "missing_http_stream_check",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::http_streams",
+      "function": "insert",
+      "v_callback": "Services.http_stream_insert",
+      "default": "missing_http_stream_insert",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::http_streams",
+      "function": "read",
+      "v_callback": "Services.http_stream_read",
+      "default": "missing_http_stream_read",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::http_streams",
+      "function": "close",
+      "v_callback": "Services.http_stream_close",
+      "default": "missing_http_stream_close",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::http_streams",
+      "function": "clear",
+      "v_callback": "Services.http_stream_clear",
+      "default": "missing_http_stream_clear",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::websocket",
+      "function": "connect",
+      "v_callback": "Services.websocket_connect",
+      "default": "missing_websocket_connect",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::websocket",
+      "function": "send",
+      "v_callback": "Services.websocket_send",
+      "default": "missing_websocket_send",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::websocket",
+      "function": "drain",
+      "v_callback": "Services.websocket_drain",
+      "default": "missing_websocket_drain",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::websocket",
+      "function": "disconnect",
+      "v_callback": "Services.websocket_close",
+      "default": "missing_websocket_close",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::websocket",
+      "function": "disconnect_plugin",
+      "v_callback": "Services.websocket_clear",
+      "default": "missing_websocket_clear",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_extension::Ledger",
+      "function": "save",
+      "v_callback": "Services.ledger_save",
+      "default": "missing_ledger_save",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::execution",
+      "function": "register_run_target",
+      "v_callback": "Services.register_run_target",
+      "default": "missing_register_run_target",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::execution",
+      "function": "unregister_run_target",
+      "v_callback": "Services.unregister_run_target",
+      "default": "missing_unregister_run_target",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::execution",
+      "function": "withdraw_run_targets",
+      "v_callback": "Services.withdraw_run_targets",
+      "default": "missing_withdraw_run_targets",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::run_detectors",
+      "function": "remove_plugin",
+      "v_callback": "Services.run_configurations_clear",
+      "default": "missing_run_configurations_clear",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::event_paths",
+      "function": "set",
+      "v_callback": "Services.watch_paths",
+      "default": "missing_watch_paths",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::event_paths",
+      "function": "remove_plugin",
+      "v_callback": "Services.watches_remove_plugin",
+      "default": "missing_watches_remove_plugin",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::event_paths",
+      "function": "PathFilter::with_debounce",
+      "v_callback": "Services.validate_path_filter",
+      "default": "missing_validate_path_filter",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_plugin::execution",
+      "function": "validate_tab",
+      "v_callback": "Services.validate_tab",
+      "default": "missing_validate_tab",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_plugin::execution",
+      "function": "validate_reply",
+      "v_callback": "Services.validate_reply",
+      "default": "missing_validate_reply",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_plugin::execution",
+      "function": "validate_file_diff",
+      "v_callback": "Services.validate_file_diff",
+      "default": "missing_validate_file_diff",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_console",
+      "function": "normalize_plugin_rules",
+      "v_callback": "Services.normalize_console_rules",
+      "default": "missing_normalize_console_rules",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::execution",
+      "function": "window_request",
+      "v_callback": "Services.window_request",
+      "default": "missing_window_request",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "Host::terminals",
+      "function": "write",
+      "v_callback": "Services.terminal_write",
+      "default": "missing_terminal_write",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::database",
+      "function": "upsert",
+      "v_callback": "Services.database_upsert",
+      "default": "missing_database_upsert",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::database",
+      "function": "remove",
+      "v_callback": "Services.database_remove",
+      "default": "missing_database_remove",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_db",
+      "function": "plugin_sources",
+      "v_callback": "Services.database_sources",
+      "default": "missing_database_sources",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "Host::database",
+      "function": "set_password",
+      "v_callback": "Services.database_credential",
+      "default": "missing_database_credential",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::database",
+      "function": "connect_database",
+      "v_callback": "Services.database_connect",
+      "default": "missing_database_connect",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_mcp",
+      "function": "stdio_command",
+      "v_callback": "Services.mcp_stdio",
+      "default": "missing_mcp_stdio",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_vcs::Repo",
+      "function": "discover",
+      "v_callback": "Services.repo_discover",
+      "default": "missing_repo_discover",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_vcs::Repo",
+      "function": "branch_info",
+      "v_callback": "Services.repo_branch_info",
+      "default": "missing_repo_branch_info",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_vcs::Repo",
+      "function": "status",
+      "v_callback": "Services.repo_status",
+      "default": "missing_repo_status",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_vcs::Repo",
+      "function": "remotes",
+      "v_callback": "Services.repo_remotes",
+      "default": "missing_repo_remotes",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_vcs::Repo",
+      "function": "fetch",
+      "v_callback": "Services.repo_fetch",
+      "default": "missing_repo_fetch",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_vcs::Repo",
+      "function": "log_cancellable",
+      "v_callback": "Services.repo_log",
+      "default": "missing_repo_log",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_vcs::Repo",
+      "function": "blame",
+      "v_callback": "Services.repo_blame",
+      "default": "missing_repo_blame",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_vcs::Repo",
+      "function": "working_tree_patch",
+      "v_callback": "Services.repo_patch",
+      "default": "missing_repo_patch",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_vcs::Repo",
+      "function": "pending_changes",
+      "v_callback": "Services.repo_pending_changes",
+      "default": "missing_repo_pending_changes",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_vfs",
+      "function": "load_text",
+      "v_callback": "Services.vfs_load_text",
+      "default": "missing_vfs_load_text",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_vfs",
+      "function": "encode",
+      "v_callback": "Services.vfs_encode",
+      "default": "missing_vfs_encode",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_vfs",
+      "function": "save_text",
+      "v_callback": "Services.vfs_save_text",
+      "default": "missing_vfs_save_text",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_sdk::apply",
+      "function": "apply_to_run_configs",
+      "v_callback": "Services.apply_sdk",
+      "default": "missing_apply_sdk",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "Project::languages",
+      "function": "debugger",
+      "v_callback": "Services.debug_adapter",
+      "default": "missing_debug_adapter",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "Project::languages",
+      "function": "detect",
+      "v_callback": "Services.detect_language",
+      "default": "missing_detect_language",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "Project::agents",
+      "function": "fork_session",
+      "v_callback": "Services.fork_session",
+      "default": "missing_fork_session",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ops::search",
+      "function": "search_project",
+      "v_callback": "Services.search_project",
+      "default": "missing_search_project",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_search",
+      "function": "match_ranges",
+      "v_callback": "Services.match_ranges",
+      "default": "missing_match_ranges",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_lsp",
+      "function": "plugin_method_allowed",
+      "v_callback": "Services.lsp_method_allowed",
+      "default": "missing_lsp_method_allowed",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "Project::lsp",
+      "function": "server_request",
+      "v_callback": "Services.lsp_request",
+      "default": "missing_lsp_request",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ops::build",
+      "function": "analyzed_dependencies",
+      "v_callback": "Services.build_analyze",
+      "default": "missing_build_analyze",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "plugins::build_graph",
+      "function": "dependency_nodes",
+      "v_callback": "Services.dependency_nodes",
+      "default": "missing_dependency_nodes",
+      "reason": "Implementation is outside selected api.rs"
+    },
+    {
+      "module": "ide_vfs",
+      "function": "write_atomic",
+      "v_callback": "missing_vfs_write_atomic",
+      "default": "missing_vfs_write_atomic",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "A native host adapter must atomically replace normal project files, preserving normal permissions; private writes use native replace_entry."
+    },
+    {
+      "module": "ignore",
+      "function": "WalkBuilder",
+      "v_callback": "missing_walk_open",
+      "default": "missing_walk_open",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "An owned FileWalker iterator honors hidden=false, follow_links=false, git_ignore=true and excludes .git. Native find_files closes it promptly at limits; the default explicitly fails."
+    },
+    {
+      "module": "ide_index",
+      "function": "find_symbols_until",
+      "v_callback": "missing_find_symbols_until",
+      "default": "missing_find_symbols_until",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "The external project index supplies its bounded search with root/member filtering, deadline and cancellation. Native code retains output projection and final interruption checks."
+    },
+    {
+      "module": "documents",
+      "function": "load_file_bounded",
+      "v_callback": "missing_vfs_load_text_bounded",
+      "default": "missing_vfs_load_text_bounded",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "Load at most the provided byte cap and report binary/too_large; native search favors unsaved documents and sets limit_hit on unavailable content."
+    },
+    {
+      "module": "native Windows process adapter",
+      "function": "supervised_stdio",
+      "v_callback": "missing_windows_stdio",
+      "default": "missing_windows_stdio",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "POSIX supervised process IO is native and validated. A Windows child-stdio adapter is explicitly unavailable, so Windows launch returns an error before starting a child."
+    },
+    {
+      "module": "native ui2 event consumer",
+      "function": "publish",
+      "v_callback": "missing_ui2_publish",
+      "default": "missing_ui2_publish",
+      "reason": "Implementation is outside selected api.rs",
+      "behavior": "This backend queues typed native events. A desktop ui2 consumer must render and answer them; default UI publication is unavailable and no web UI or browser adapter is provided."
+    },
+    {
+      "module": "globset",
+      "function": "GlobBuilder::compile_matcher",
+      "default": "missing_glob_compile",
+      "v_callback": "Services.glob_compile",
+      "reason": "Glob compilation/matching is implemented outside selected api.rs",
+      "behavior": "Compile once with literal_separator=true and provide full globset syntax, including braces, Unicode and class validation. Native find_files owns matching control flow; default explicitly reports missing dependency."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+module main
+import pluginapi
+fn main() {
+	api := pluginapi.new_api(pluginapi.Package{manifest: pluginapi.Manifest{id:'test',api_minor:18}}, pluginapi.new_shared())
+	text := 'payload'.to_owned()
+	api.copy_to_clipboard(&pluginapi.Scope{window:'main',present:true}, text) or { panic(err) }
+	println(text)
+}

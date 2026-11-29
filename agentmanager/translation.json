@@ -1,0 +1,4161 @@
+{
+  "source": "crates/ide-agent/src/lib.rs",
+  "source_sha256": "0d0b79500e8b64802a8a239566853d56da5cbb181768d147501121f8d3d5698d",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "functions": [
+    {
+      "rust_id": "L59:login_launch_without_project",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "login_launch_without_project"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L74:copilot_auth_status_with",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "copilot_auth_status_with"
+        },
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "auth_probe_job"
+        },
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "gh_accounts_job"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source body is split into native helpers for explicit ownership, worker lifetime, lock scope, or wire parsing; the listed targets together retain the source control flow."
+    },
+    {
+      "rust_id": "L194:get",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "EnvSecrets.get"
+        }
+      ],
+      "status": "abstract"
+    },
+    {
+      "rust_id": "L195:set",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "EnvSecrets.set"
+        }
+      ],
+      "status": "abstract"
+    },
+    {
+      "rust_id": "L196:delete",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "EnvSecrets.delete"
+        }
+      ],
+      "status": "abstract"
+    },
+    {
+      "rust_id": "L198:keys",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "EnvSecrets.keys"
+        }
+      ],
+      "status": "abstract"
+    },
+    {
+      "rust_id": "L229:default",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "SkillsPolicy"
+        }
+      ],
+      "status": "inlined",
+      "notes": "V field initializers provide empty owned maps/arrays and workspace_trusted=true; no runtime constructor body is required."
+    },
+    {
+      "rust_id": "L308:additional_directories",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.additional_directories"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L324:spec",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.spec"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L328:env_secrets",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.env_secrets"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L332:shutdown_epoch",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.shutdown_epoch"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L336:shut_down_since",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.shut_down_since"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L340:recovery_settings",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.recovery_settings"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L349:probe_network",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.probe_network"
+        },
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "network_probe_job"
+        }
+      ],
+      "status": "translated",
+      "notes": "The probe closure and provider are moved into a native worker thread; the project hook or default probe runs there and the caller joins its boolean result."
+    },
+    {
+      "rust_id": "L360:copilot_binary_key",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.copilot_binary_key"
+        },
+        {
+          "file": "agentmanager/binary_metadata_d_ownership.c.v",
+          "symbol": "native_binary_metadata"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source body is split into native helpers for explicit ownership, worker lifetime, lock scope, or wire parsing; the listed targets together retain the source control flow."
+    },
+    {
+      "rust_id": "L372:uses_copilot_acp_fallback",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.uses_copilot_acp_fallback"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L377:mark_copilot_acp_fallback",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.mark_copilot_acp_fallback"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L384:emit",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.emit"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L394:mcp_servers_for_session",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.mcp_servers_for_session"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L413:mcp_servers_off_for_session",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.mcp_servers_off_for_session"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L418:mcp_off",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.mcp_off"
+        },
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.mcp_off_configured"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source body is split into native helpers for explicit ownership, worker lifetime, lock scope, or wire parsing; the listed targets together retain the source control flow."
+    },
+    {
+      "rust_id": "L429:known_config",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.known_config"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L434:config_for_new_task",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.config_for_new_task"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L447:thought_levels_for_new_task",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.thought_levels_for_new_task"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L459:known_commands",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.known_commands"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L464:root_key",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.root_key"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L470:remember",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.remember"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L511:persist_known",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "Shared.persist_known"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L599:deserialize",
+      "targets": [
+        {
+          "file": "agentmanager/json_wire_d_ownership.v",
+          "symbol": "JsonWireParser.count_array"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The visitor is translated into the native selective JSON parser: require an array, skip each value without building a history DOM, and retain only its length."
+    },
+    {
+      "rust_id": "L604:expecting",
+      "targets": [
+        {
+          "file": "agentmanager/json_wire_d_ownership.v",
+          "symbol": "JsonWireParser.count_array"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The native array parser emits the equivalent expected-array validation error at the opening delimiter; this visitor description is inlined into that check."
+    },
+    {
+      "rust_id": "L608:visit_seq",
+      "targets": [
+        {
+          "file": "agentmanager/json_wire_d_ownership.v",
+          "symbol": "JsonWireParser.count_array"
+        },
+        {
+          "file": "agentmanager/json_wire_d_ownership.v",
+          "symbol": "JsonWireParser.skip_value"
+        }
+      ],
+      "status": "inlined",
+      "notes": "Count each array member and validate it with skip_value without constructing its JSON value. This is the same Counted visitor flow used by read_head."
+    },
+    {
+      "rust_id": "L622:read_head",
+      "targets": [
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "read_head"
+        },
+        {
+          "file": "agentmanager/json_wire_d_ownership.v",
+          "symbol": "j_decode_selected"
+        },
+        {
+          "file": "agentmanager/json_wire_d_ownership.v",
+          "symbol": "JsonWireParser.count_array"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source body is split into native helpers for explicit ownership, worker lifetime, lock scope, or wire parsing; the listed targets together retain the source control flow."
+    },
+    {
+      "rust_id": "L631:read_body",
+      "targets": [
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "read_body"
+        },
+        {
+          "file": "agentmanager/json_wire_d_ownership.v",
+          "symbol": "j_decode_selected"
+        },
+        {
+          "file": "agentmanager/history_wire_d_ownership.v",
+          "symbol": "decode_turn_start_text"
+        },
+        {
+          "file": "agentmanager/history_wire_d_ownership.v",
+          "symbol": "decode_turns_text"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source body is split into native helpers for explicit ownership, worker lifetime, lock scope, or wire parsing; the listed targets together retain the source control flow."
+    },
+    {
+      "rust_id": "L658:canonical_uuid",
+      "targets": [
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "canonical_uuid"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L681:apply",
+      "targets": [
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "PendingModel.apply"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L705:drop",
+      "targets": [
+        {
+          "file": "agentmanager/manager_history_d_ownership.v",
+          "symbol": "Task.release_busy"
+        },
+        {
+          "file": "agentmanager/manager_history_d_ownership.v",
+          "symbol": "AgentManager.rollback"
+        }
+      ],
+      "status": "inlined",
+      "notes": "A disarmable native defer guard releases busy exactly once on every rollback exit. The explicit release before persistence disarms the defer so it cannot clear a newer turn."
+    },
+    {
+      "rust_id": "L722:new",
+      "targets": [
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "history_new"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L742:read",
+      "targets": [
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "history_read"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L766:loaded",
+      "targets": [
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "stored_history_loaded"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L770:on_disk",
+      "targets": [
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "stored_history_on_disk"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L775:is_loaded",
+      "targets": [
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "StoredHistory.is_loaded"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L783:deref",
+      "targets": [
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "StoredHistory.ensure"
+        }
+      ],
+      "status": "inlined",
+      "notes": "Rust Deref/DerefMut share one lazy-load transition. V performs this through ensure while the caller owns the task-state lock, then borrows the loaded History."
+    },
+    {
+      "rust_id": "L789:deref_mut",
+      "targets": [
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "StoredHistory.ensure"
+        }
+      ],
+      "status": "inlined",
+      "notes": "Rust Deref/DerefMut share one lazy-load transition. V performs this through ensure while the caller owns the task-state lock, then mutably accesses the loaded History."
+    },
+    {
+      "rust_id": "L830:change_status",
+      "targets": [
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "TaskState.change_status"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L843:snapshot",
+      "targets": [
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "TaskState.snapshot"
+        },
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "apply_pending_snapshot"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source body is split into native helpers for explicit ownership, worker lifetime, lock scope, or wire parsing; the listed targets together retain the source control flow."
+    },
+    {
+      "rust_id": "L877:drop",
+      "targets": [
+        {
+          "file": "agentmanager/manager_config_d_ownership.v",
+          "symbol": "Task.clear_discovering"
+        },
+        {
+          "file": "agentmanager/manager_config_d_ownership.v",
+          "symbol": "Task.switch_discovered_model"
+        }
+      ],
+      "status": "inlined",
+      "notes": "A native defer invokes clear_discovering with the captured model-choice generation; it clears only the generation it owns on success, error, or supersession."
+    },
+    {
+      "rust_id": "L978:set_idle_release",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.set_idle_release"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L983:set_network_probe",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.set_network_probe"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L988:set_network_probe_delays",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.set_probe_delays"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L994:new",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "new_manager"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "default_connector"
+        }
+      ],
+      "status": "translated",
+      "notes": "The standard constructor and native driver dispatch preserve the selected source routing. Concrete ACP/Codex/Claude/Copilot transport modules are explicit imported boundaries."
+    },
+    {
+      "rust_id": "L1006:with_connector",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "new_manager_with_connector"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native Arc owns Shared, a registry lock owns Arc<Task> handles, and a Weak<Shared> catalog subscriber prevents an ownership cycle. V threads replace the supplied Tokio runtime."
+    },
+    {
+      "rust_id": "L1082:subscribe_as",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.subscribe_as"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1090:unsubscribe",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.unsubscribe"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1094:has_live_work",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.has_live_work"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1104:set_security_hook",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.set_security_hook"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1109:set_new_task_approvals_hook",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.set_new_task_approvals_hook"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1114:set_recovery_settings_hook",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.set_recovery_settings_hook"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1119:instance_id",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.instance_id"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1124:set_workspace_roots_hook",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.set_workspace_roots_hook"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1129:set_git_executable_hook",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.set_git_executable_hook"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1134:set_git_enabled_hook",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.set_git_enabled_hook"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1139:worktrees_dir",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.worktrees_dir"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1144:providers",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.providers"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1178:login_launch",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.login_launch"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1193:copilot_auth_status",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.copilot_auth_status"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1208:set_builtin_command",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.set_builtin_command"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1216:set_builtin_additional_args",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.set_builtin_additional_args"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1224:set_builtin_env",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.set_builtin_env"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1234:save_custom_agent",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.save_custom_agent"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1242:remove_custom_agent",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.remove_custom_agent"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1250:import_acp_agents",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.import_acp_agents"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1258:reload_providers",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.reload_providers"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1267:set_mcp_servers_hook",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.set_mcp_servers_hook"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1272:set_mcp_executable_hook",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.set_mcp_executable_hook"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1277:set_skills_policy_hook",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.set_skills_policy_hook"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1282:set_memory_policy_hook",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.set_memory_policy_hook"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1290:commands",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.commands"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1377:task_for_commands",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.task_for_commands"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1383:task",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "AgentManager.task"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1388:entries",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.entries"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1397:imported_session_ids",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.imported_session_ids"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1403:external_sessions",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.external_sessions"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1423:import_session",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.import_session"
+        },
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.imported_task"
+        },
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "AgentManager.insert_task_epoch"
+        }
+      ],
+      "status": "translated",
+      "notes": "Reviewed against Rust lines 1423-1495. This public wrapper calls imported_task with forked=false. The shared native body preserves the claude/codex restriction, provider lookup, duplicate-session rejection, project-scoped external-session lookup, absolute recorded-cwd/root fallback, known config/commands/probe capabilities, Ready/Local task construction, empty touched set, title_renamed, Task::restore, registry insertion, emit, and persistence. Source default-valued fields use matching native defaults. No background load is started for import, matching the source body despite its older doc comment. Imported history scanners and provider discovery remain separately declared omitted-module boundaries; task orchestration is native. The small wrapper warning does not describe the combined native body."
+    },
+    {
+      "rust_id": "L1500:fork_session",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.fork_session"
+        },
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.imported_task"
+        },
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "AgentManager.insert_task_epoch"
+        },
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "load_imported"
+        }
+      ],
+      "status": "translated",
+      "notes": "Reviewed against Rust lines 1500-1599. The wrapper selects imported_task(forked=true), which additionally validates the canonical UUID and absolute recorded cwd, compares canonical paths with the same fallback, chooses a host UUID only for Claude, and records ForkStart(source,target). insert_task_epoch captures the shutdown epoch while holding the same task-registry write lock as insertion. load_imported owns Arc<Task> across the native worker, opens/replays the session, and releases a successfully opened idle peer. Config/task defaults, emit and persist follow import_session. The native worker has the source lifecycle; provider session scanners and protocol adapters remain explicit external dependencies. Small wrapper size is due to shared construction, not a stub."
+    },
+    {
+      "rust_id": "L1601:create",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.create"
+        },
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "AgentManager.insert_task_epoch"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source body is split into native helpers for explicit ownership, worker lifetime, lock scope, or wire parsing; the listed targets together retain the source control flow."
+    },
+    {
+      "rust_id": "L1752:prompt",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.prompt"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1805:run_shell",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.run_shell"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1823:unqueue",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.unqueue"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1829:send_queued_now",
+      "targets": [
+        {
+          "file": "agentmanager/manager_api_d_ownership.v",
+          "symbol": "AgentManager.send_queued_now"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1868:set_config",
+      "targets": [
+        {
+          "file": "agentmanager/manager_config_d_ownership.v",
+          "symbol": "AgentManager.set_config"
+        },
+        {
+          "file": "agentmanager/manager_config_d_ownership.v",
+          "symbol": "restore_config_choice"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source body is split into native helpers for explicit ownership, worker lifetime, lock scope, or wire parsing; the listed targets together retain the source control flow."
+    },
+    {
+      "rust_id": "L2031:fork",
+      "targets": [
+        {
+          "file": "agentmanager/manager_history_d_ownership.v",
+          "symbol": "AgentManager.fork"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2134:rollback",
+      "targets": [
+        {
+          "file": "agentmanager/manager_history_d_ownership.v",
+          "symbol": "AgentManager.rollback"
+        },
+        {
+          "file": "agentmanager/manager_history_d_ownership.v",
+          "symbol": "Task.release_busy"
+        }
+      ],
+      "status": "translated",
+      "notes": "Reviewed against Rust lines 2134-2220. The native body retains the busy/turn-boundary checks and plans every file rewind before changing state. Its zero-turn branch kills the peer, writes rewind data, clears session/pending model and model-discovery generation, conversation/usage/pending rollback, and finishes/truncates history. The other branch checks rollback capability, sends the exact dropped-turn count, writes the planned files, and truncates at the original cut. Both release the busy guard exactly once before persistence, clear streamed state, emit Truncated/task events, and prune snapshots; only the nonzero branch releases an idle peer. The native defer is disarmed before explicit release, preventing it from clearing a later turn. VCS operations remain source-external typed ports inside the native plan/write helpers; the short release_busy target is only the extracted RAII action."
+    },
+    {
+      "rust_id": "L2222:probe",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.probe"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2282:probe_once",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.probe_once"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2320:cancel",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.cancel"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2335:resume",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.resume"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2398:resume_all_interrupted",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.resume_all_interrupted"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2422:dismiss_interrupted",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.dismiss_interrupted"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2438:mark_read",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.mark_read"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2453:set_recovery_window",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.set_recovery_window"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2479:set_auto_resume_once",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.set_auto_resume_once"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2503:poke_network",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.poke_network"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2513:reconcile_interrupted",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.reconcile_interrupted"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2632:context_usage",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.context_usage"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2645:stop_background",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.stop_background"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2660:respond",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.respond"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2673:answer_question",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.answer_question"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2721:archive",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.archive"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2731:unarchive",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.unarchive"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2751:rename",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.rename"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2773:delete",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.delete"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2813:changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/manager_vcs_d_ownership.v",
+          "symbol": "AgentManager.changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2822:grouped_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/manager_vcs_d_ownership.v",
+          "symbol": "AgentManager.grouped_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2836:turn_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/manager_vcs_d_ownership.v",
+          "symbol": "AgentManager.turn_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2851:base_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/manager_vcs_d_ownership.v",
+          "symbol": "AgentManager.base_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2873:plan_rewind",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/manager_vcs_d_ownership.v",
+          "symbol": "AgentManager.plan_rewind"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2931:write_rewind",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/manager_vcs_d_ownership.v",
+          "symbol": "AgentManager.write_rewind"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2947:finish_rewind",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/manager_vcs_d_ownership.v",
+          "symbol": "finish_rewind"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2956:prune_turn_copies",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/manager_vcs_d_ownership.v",
+          "symbol": "AgentManager.prune_turn_copies"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2967:rollback_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/manager_vcs_d_ownership.v",
+          "symbol": "AgentManager.rollback_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3034:rollback_turn",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/manager_vcs_d_ownership.v",
+          "symbol": "AgentManager.rollback_turn"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3077:accept_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/manager_vcs_d_ownership.v",
+          "symbol": "AgentManager.accept_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3112:set_mcp_overrides",
+      "targets": [
+        {
+          "file": "agentmanager/manager_overrides_d_ownership.v",
+          "symbol": "AgentManager.set_mcp_overrides"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3147:set_skill_overrides",
+      "targets": [
+        {
+          "file": "agentmanager/manager_overrides_d_ownership.v",
+          "symbol": "AgentManager.set_skill_overrides"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3180:set_memory_overrides",
+      "targets": [
+        {
+          "file": "agentmanager/manager_overrides_d_ownership.v",
+          "symbol": "AgentManager.set_memory_overrides"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3215:notify_mcp_servers_changed",
+      "targets": [
+        {
+          "file": "agentmanager/manager_overrides_d_ownership.v",
+          "symbol": "AgentManager.notify_mcp_servers_changed"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3234:detach_sinks",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.detach_sinks"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3239:shutdown",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.shutdown"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3244:shutdown_with",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.shutdown_with"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3261:skill_states",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.skill_states"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3293:stage_skills",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.stage_skills"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3318:stage_memory",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.stage_memory"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3356:restore",
+      "targets": [
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "task_restore"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3369:restore_saved",
+      "targets": [
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "task_restore_saved"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3375:assemble",
+      "targets": [
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "task_assemble"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3459:attribution",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.attribution"
+        },
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "TaskState.touched_owner"
+        }
+      ],
+      "status": "translated",
+      "notes": "Clone the before Arc and the optional touched Arc through a borrowed TaskState accessor. Each caller receives its own retained handles and repeated change reads cannot consume the task snapshot."
+    },
+    {
+      "rust_id": "L3465:turn_dir",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.turn_dir"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3470:last_turn",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.last_turn"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3477:checkout_before_turn",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.checkout_before_turn"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3512:record_turn_changes",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.record_turn_changes"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3538:base",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.base"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3549:emit_task",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.emit_task"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3555:take_queued",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.take_queued"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3573:set_retry",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.set_retry"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3586:set_background_tasks",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.set_background_tasks"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3610:clear_shown_background",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.clear_shown_background"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3617:set_status",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.set_status"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3625:finish_status_for_epoch",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.finish_status_for_epoch"
+        },
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.finish_change_status"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source body is split into native helpers for explicit ownership, worker lifetime, lock scope, or wire parsing; the listed targets together retain the source control flow."
+    },
+    {
+      "rust_id": "L3653:resume_running",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.resume_running"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3665:emit_attention",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.emit_attention"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3680:emit_attention_if_input_pending",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.emit_attention_if_input_pending"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3706:persist",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.persist"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3711:persist_for_epoch",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.persist_for_epoch"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3724:persist_soon",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.persist_soon"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3729:persist_soon_for_epoch",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.persist_soon_for_epoch"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3749:save",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.save"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3755:save_for_epoch",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.save_for_epoch"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3763:save_locked",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.save_locked"
+        },
+        {
+          "file": "agentmanager/history_wire_d_ownership.v",
+          "symbol": "task_file_json_text"
+        },
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "write_file"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source body is split into native helpers for explicit ownership, worker lifetime, lock scope, or wire parsing; the listed targets together retain the source control flow."
+    },
+    {
+      "rust_id": "L3807:finish_shutdown",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.finish_shutdown"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3872:mark_dirty",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.mark_dirty"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3884:flush",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.flush"
+        },
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.entries_for_flush"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source body is split into native helpers for explicit ownership, worker lifetime, lock scope, or wire parsing; the listed targets together retain the source control flow."
+    },
+    {
+      "rust_id": "L3903:apply_local",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.apply_local"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3908:shell",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.shell"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3930:take_entries",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.take_entries"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3942:push_entry",
+      "targets": [
+        {
+          "file": "agentmanager/task_state_d_ownership.v",
+          "symbol": "Task.push_entry"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3950:run",
+      "targets": [
+        {
+          "file": "agentmanager/task_run_d_ownership.v",
+          "symbol": "Task.run"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L3954:run_with_recovery",
+      "targets": [
+        {
+          "file": "agentmanager/task_run_d_ownership.v",
+          "symbol": "Task.run_with_recovery"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4096:effective_recovery_window_mins",
+      "targets": [
+        {
+          "file": "agentmanager/task_run_d_ownership.v",
+          "symbol": "Task.effective_recovery_window_mins"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4101:record_auto_resume_attempt",
+      "targets": [
+        {
+          "file": "agentmanager/task_run_d_ownership.v",
+          "symbol": "Task.record_auto_resume_attempt"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4113:wait_for_network",
+      "targets": [
+        {
+          "file": "agentmanager/task_run_d_ownership.v",
+          "symbol": "Task.wait_for_network"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4195:settle_network_timeout",
+      "targets": [
+        {
+          "file": "agentmanager/task_run_d_ownership.v",
+          "symbol": "Task.settle_network_timeout"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4232:recycle_resumable_session",
+      "targets": [
+        {
+          "file": "agentmanager/task_run_d_ownership.v",
+          "symbol": "Task.recycle_resumable_session"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4245:switch_discovered_model",
+      "targets": [
+        {
+          "file": "agentmanager/manager_config_d_ownership.v",
+          "symbol": "Task.switch_discovered_model"
+        }
+      ],
+      "status": "translated",
+      "notes": "Related source items share this native helper or declaration; the source-specific validation and control flow remain in the mapped entry points."
+    },
+    {
+      "rust_id": "L4388:release_when_idle",
+      "targets": [
+        {
+          "file": "agentmanager/task_run_d_ownership.v",
+          "symbol": "Task.release_when_idle"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4427:fail",
+      "targets": [
+        {
+          "file": "agentmanager/task_run_d_ownership.v",
+          "symbol": "Task.fail"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4468:steer",
+      "targets": [
+        {
+          "file": "agentmanager/task_run_d_ownership.v",
+          "symbol": "Task.steer"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4516:show_prompt",
+      "targets": [
+        {
+          "file": "agentmanager/task_run_d_ownership.v",
+          "symbol": "Task.show_prompt"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4553:turn",
+      "targets": [
+        {
+          "file": "agentmanager/task_run_d_ownership.v",
+          "symbol": "Task.turn"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4624:content",
+      "targets": [
+        {
+          "file": "agentmanager/task_run_d_ownership.v",
+          "symbol": "Task.content"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4635:failure",
+      "targets": [
+        {
+          "file": "agentmanager/task_run_d_ownership.v",
+          "symbol": "Task.failure"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4649:sign_in_error",
+      "targets": [
+        {
+          "file": "agentmanager/task_run_d_ownership.v",
+          "symbol": "Task.sign_in_error"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4664:request_with_auth",
+      "targets": [
+        {
+          "file": "agentmanager/task_run_d_ownership.v",
+          "symbol": "Task.request_with_auth"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L4687:ensure_session",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.ensure_session"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.clear_failed_pending"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source function is split into named native helpers to preserve asynchronous work ownership, lock scope, or configuration/permission substeps; no source algorithm is delegated to a placeholder."
+    },
+    {
+      "rust_id": "L4753:open_session",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.open_session"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "session_choice_priority"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "session_offers_choice"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "session_offers_per_model_choice"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "session_find_option"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "session_set_current"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.config_mark_sent"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "session_put_openidea"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "append_copilot_memory_args"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "session_insert_auth_args"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "task_stderr_callback"
+        }
+      ],
+      "status": "translated",
+      "notes": "Reviewed against Rust lines 4753-5185. Task.open_session retains launch resolution, Copilot MCP/memory arguments, stderr capture through Weak<Task>, Arc<Client> callbacks, OpeningPeer error cleanup, initialization/auth discovery, MCP/roots/skills/memory params, pending native fork or saved replay before new-session fallback, and pending rollback. It preserves replay-grace ordering, failure restoration, the explicit retry message after a lost load, stable model/general/per-model choice priority, current-value/service-tier rules, reported-choice validation, opening config notifications, and explicit-choice failures. Publication rechecks shutdown epoch and pending-model identity before writing config/capabilities/session, clearing one-shot intents/background state, ending opening capture, persisting, emitting, and handing off the peer. Listed helpers only extract parameter/config/borrow operations. Provider launch, protocol transport, config adapters and staging from omitted sibling modules remain declared external boundaries; they are not claimed as translated lib.rs bodies. The short session_find_option and session_insert_auth_args helpers trigger the size heuristic; the principal native body contains the state machine. Stderr callback upgrades use an explicit scoped Arc.drop, preserving the temporary strong-reference lifetime when the pinned compiler omits Drop for Option-unwrapped owners."
+    },
+    {
+      "rust_id": "L5189:apply_late_choices",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.apply_late_choices"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "run_late_choices"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source function is split into named native helpers to preserve asynchronous work ownership, lock scope, or configuration/permission substeps; no source algorithm is delegated to a placeholder."
+    },
+    {
+      "rust_id": "L5261:describe",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.describe"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5278:on_update",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.on_update"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source cfg(test) convenience path is retained as a private native function, forwarding the current shutdown epoch."
+    },
+    {
+      "rust_id": "L5282:on_update_for_epoch",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.on_update_for_epoch"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5432:adopts_replay",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.adopts_replay"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5437:adopt_user_chunk",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.adopt_user_chunk"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "append_session_image"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native helpers retain the source body while borrowing optional payloads through typed function parameters; no source algorithm is replaced by a placeholder."
+    },
+    {
+      "rust_id": "L5467:apply",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.apply"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5479:ask_permission",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.ask_permission"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.queue_permission"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "permission_options"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "permission_choice"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "permission_answer_text"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "parse_permission_answers"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "permission_answer_name"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "permission_outcome"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source function is split into named native helpers to preserve asynchronous work ownership, lock scope, or configuration/permission substeps; no source algorithm is delegated to a placeholder."
+    },
+    {
+      "rust_id": "L5641:labelled",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.labelled"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5651:elicit",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.elicit"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5701:settle",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.settle"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.settle_permission_state"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source function is split into named native helpers to preserve asynchronous work ownership, lock scope, or configuration/permission substeps; no source algorithm is delegated to a placeholder."
+    },
+    {
+      "rust_id": "L5728:approve_pending",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.approve_pending"
+        },
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.approve_permission_entries"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source function is split into named native helpers to preserve asynchronous work ownership, lock scope, or configuration/permission substeps; no source algorithm is delegated to a placeholder."
+    },
+    {
+      "rust_id": "L5747:cancel_permissions",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.cancel_permissions"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5753:cancel_explicit",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.cancel_explicit"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5760:cancel",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.cancel"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5773:kill",
+      "targets": [
+        {
+          "file": "agentmanager/task_session_d_ownership.v",
+          "symbol": "Task.kill"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5799:new",
+      "targets": [
+        {
+          "file": "agentmanager/client_session_d_ownership.v",
+          "symbol": "new_client"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5809:take_opening_config",
+      "targets": [
+        {
+          "file": "agentmanager/client_session_d_ownership.v",
+          "symbol": "Client.take_opening_config"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5815:on_notification",
+      "targets": [
+        {
+          "file": "agentmanager/client_session_d_ownership.v",
+          "symbol": "Client.on_notification"
+        }
+      ],
+      "status": "translated",
+      "notes": " Every Weak<Task> upgrade is held by a mutable Arc owner with a lexical defer calling idempotent Arc.drop, including stale-epoch, malformed update and error return paths. A native strong_count regression checks that repeated callbacks do not retain task references."
+    },
+    {
+      "rust_id": "L5844:on_request",
+      "targets": [
+        {
+          "file": "agentmanager/client_session_d_ownership.v",
+          "symbol": "Client.on_request"
+        }
+      ],
+      "status": "translated",
+      "notes": " Every Weak<Task> upgrade is held by a mutable Arc owner with a lexical defer calling idempotent Arc.drop, including stale-epoch, malformed update and error return paths. A native strong_count regression checks that repeated callbacks do not retain task references."
+    },
+    {
+      "rust_id": "L5853:on_request_raw",
+      "targets": [
+        {
+          "file": "agentmanager/client_session_d_ownership.v",
+          "symbol": "Client.on_request_raw"
+        }
+      ],
+      "status": "translated",
+      "notes": " Every Weak<Task> upgrade is held by a mutable Arc owner with a lexical defer calling idempotent Arc.drop, including stale-epoch, malformed update and error return paths. A native strong_count regression checks that repeated callbacks do not retain task references."
+    },
+    {
+      "rust_id": "L5863:clean",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "clean"
+        }
+      ]
+    },
+    {
+      "rust_id": "L5868:permission_title",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "permission_title"
+        }
+      ]
+    },
+    {
+      "rust_id": "L5889:shown_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "shown_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L5894:shell_script",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "shell_script"
+        }
+      ]
+    },
+    {
+      "rust_id": "L5936:asked_questions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "asked_questions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L5951:blocks",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "blocks"
+        }
+      ]
+    },
+    {
+      "rust_id": "L5970:embeddable",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "embeddable"
+        }
+      ]
+    },
+    {
+      "rust_id": "L5979:upgrade",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "upgrade"
+        }
+      ]
+    },
+    {
+      "rust_id": "L5998:upgrade_entry",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "upgrade_entry"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6023:from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "failure_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6030:is_transient_network_error",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "is_transient_network_error"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6045:is_transient_network_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "is_transient_network_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6079:default_network_probe",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/network_probe_d_ownership.c.v",
+          "symbol": "default_network_probe"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6096:tcp_reachable",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/network_probe_d_ownership.c.v",
+          "symbol": "tcp_reachable"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6108:proxy_host_port",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "proxy_host_port"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6122:continuation_prompt_for",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "continuation_prompt_for"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6143:usage_limit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "usage_limit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6157:with_details",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "with_details"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6173:client_info",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "client_info"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6178:shown_background",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "shown_background"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6194:steer_method",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "steer_method"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6205:capabilities_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "capabilities_of"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6219:turn_starts",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "turn_starts"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6236:stage_key",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_dependencies_d_ownership.v",
+          "symbol": "stage_key"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6249:session_params",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_dependencies_d_ownership.v",
+          "symbol": "session_params"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6283:mark_ephemeral",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "mark_ephemeral"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6290:is_false",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "is_false"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6294:is_zero",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "is_zero"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6299:retry_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "retry_of"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6310:restore_config_choice",
+      "targets": [
+        {
+          "file": "agentmanager/manager_config_d_ownership.v",
+          "symbol": "restore_config_choice"
+        }
+      ],
+      "status": "translated",
+      "notes": "Related source items share this native helper or declaration; the source-specific validation and control flow remain in the mapped entry points."
+    },
+    {
+      "rust_id": "L6340:model_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "model_of"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6345:builtin_commands",
+      "targets": [
+        {
+          "file": "agentmanager/manager_overrides_d_ownership.v",
+          "symbol": "builtin_commands"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L6362:file_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "file_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6367:file_uri",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "file_uri"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6383:title_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "title_of"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6408:now_ms",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "now_ms"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6413:home_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "home_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6421:write_file",
+      "targets": [
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "write_file"
+        },
+        {
+          "file": "agentmanager/write_counts_d_ownership.v",
+          "symbol": "record_file_write"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source body is split into native helpers for explicit ownership, worker lifetime, lock scope, or wire parsing; the listed targets together retain the source control flow."
+    },
+    {
+      "rust_id": "L6434:blocking",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "blocking"
+        },
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "blocking_job"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source body is split into native helpers for explicit ownership, worker lifetime, lock scope, or wire parsing; the listed targets together retain the source control flow."
+    },
+    {
+      "rust_id": "L6438:git_enabled",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "git_enabled"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L6444:vcs",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "vcs"
+        },
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "vcs_with_permit"
+        },
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "git_job"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source body is split into native helpers for explicit ownership, worker lifetime, lock scope, or wire parsing; the listed targets together retain the source control flow."
+    },
+    {
+      "rust_id": "L6452:read_changes",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "read_changes"
+        },
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "vcs_with_permit"
+        },
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "git_job"
+        },
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "ChangeReadPermit.release"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source body is split into native helpers for explicit ownership, worker lifetime, lock scope, or wire parsing; the listed targets together retain the source control flow."
+    },
+    {
+      "rust_id": "L6475:stdio_mcp_servers",
+      "targets": [
+        {
+          "file": "agentmanager/shared_d_ownership.v",
+          "symbol": "stdio_mcp_servers"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L6496:new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/streaming_d_ownership.v",
+          "symbol": "new_sent"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6500:digest",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/streaming_d_ownership.v",
+          "symbol": "sent_digest"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6507:extended",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/streaming_d_ownership.v",
+          "symbol": "Sent.extended"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6522:is",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/streaming_d_ownership.v",
+          "symbol": "Sent.matches_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6543:clear",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/streaming_d_ownership.v",
+          "symbol": "Streamed.clear"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6552:entry_event",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/streaming_d_ownership.v",
+          "symbol": "entry_event"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6590:tool_event",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/streaming_d_ownership.v",
+          "symbol": "tool_event"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6654:register",
+      "targets": [
+        {
+          "file": "agentmanager/client_session_d_ownership.v",
+          "symbol": "register_opening_peer"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L6667:hand_off",
+      "targets": [
+        {
+          "file": "agentmanager/client_session_d_ownership.v",
+          "symbol": "OpeningPeer.hand_off"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L6673:drop",
+      "targets": [
+        {
+          "file": "agentmanager/client_session_d_ownership.v",
+          "symbol": "OpeningPeer.drop"
+        },
+        {
+          "file": "agentmanager/client_session_d_ownership.v",
+          "symbol": "OpeningPeer.cleanup"
+        }
+      ],
+      "status": "translated",
+      "notes": "The native Drop hook and open_session lexical defer share idempotent owned-peer cleanup. The defer covers early Result exits for an Option-unwrapped guard that the pinned ownership compiler does not automatically drop in the runtime regression. hand_off clears the peer before either cleanup path runs on success; errors unregister and kill the peer exactly once."
+    },
+    {
+      "rust_id": "L6681:is_headless_protocol_error",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "is_headless_protocol_error"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6693:sync_usage_context_size",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "sync_usage_context_size"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L102:AgentSink",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "AgentSink"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L105:SecurityHook",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "SecurityHook"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L108:NewTaskApprovalsHook",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "NewTaskApprovalsHook"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L112:WorkspaceRootsHook",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "WorkspaceRootsHook"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L115:GitExecutableHook",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "GitExecutableHook"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L117:GitEnabledHook",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "GitEnabledHook"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L120:RecoverySettingsHook",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "RecoverySettingsHook"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L124:NetworkProbeFn",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "NetworkProbeFn"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L126:NETWORK_PROBE_INITIAL_MS",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "network_probe_initial_ms"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L127:NETWORK_PROBE_MAX_MS",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "network_probe_max_ms"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L128:MAX_NETWORK_RESUMES_PER_TURN",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "max_network_resumes_per_turn"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L129:MAX_AUTO_RESUMES_PER_WINDOW",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "max_auto_resumes_per_window"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L130:AUTO_RESUME_SLIDING_WINDOW_MS",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "auto_resume_sliding_window_ms"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L131:MAX_CONCURRENT_AUTO_RESUMES",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "max_concurrent_auto_resumes"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L134:FLUSH_DELAY",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "flush_delay_ms"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L136:SAVE_DELAY",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "save_delay_ms"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L138:REPLAY_GRACE",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "replay_grace_ms"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L141:TURN_GRACE",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "turn_grace_ms"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L142:STDERR_LINES",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "stderr_lines"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L145:IDLE_RELEASE",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "idle_release_ms"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L147:SESSION_STATE",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "session_state"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L150:RETRY_UPDATE",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "retry_update"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L152:LIMITS_UPDATE",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "limits_update"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L155:BACKGROUND_TASKS_UPDATE",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "background_tasks_update"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L157:WARNING_NOTIFICATION",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "warning_notification"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L159:MAX_EMBED",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "max_embed"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L161:PROBE_TIMEOUT",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "probe_timeout_ms"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L163:EXIT_WAIT",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "exit_wait_ms"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L165:MAX_CHANGE_READS",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "max_change_reads"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L168:AgentManager",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "AgentManager"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L173:AgentPaths",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "AgentPaths"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L193:EnvSecrets",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "EnvSecrets"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L202:Connector",
+      "targets": [
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "Connector"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L209:McpServersFn",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "McpServersFn"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L212:McpExecutableFn",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "McpExecutableFn"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L218:SkillsPolicy",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "SkillsPolicy"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L241:SkillsPolicyFn",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "SkillsPolicyFn"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L244:MemoryPolicyFn",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "MemoryPolicyFn"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L247:CopilotBinaryKey",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "CopilotBinaryKey"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L254:Shared",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "Shared"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L296:Known",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "Known"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L522:TaskFile",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "TaskFile"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L571:SavedHead",
+      "targets": [
+        {
+          "file": "agentmanager/json_wire_d_ownership.v",
+          "symbol": "JsonSelectedFields"
+        },
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "read_head"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The Rust-only wrapper/visitor/guard/local declaration is represented by these native owning records, parser state, or explicit scoped control flow."
+    },
+    {
+      "rust_id": "L585:SavedBody",
+      "targets": [
+        {
+          "file": "agentmanager/json_wire_d_ownership.v",
+          "symbol": "JsonSelectedFields"
+        },
+        {
+          "file": "agentmanager/history_d_ownership.v",
+          "symbol": "read_body"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The Rust-only wrapper/visitor/guard/local declaration is represented by these native owning records, parser state, or explicit scoped control flow."
+    },
+    {
+      "rust_id": "L596:Counted",
+      "targets": [
+        {
+          "file": "agentmanager/json_wire_d_ownership.v",
+          "symbol": "JsonSelectedFields"
+        },
+        {
+          "file": "agentmanager/json_wire_d_ownership.v",
+          "symbol": "JsonWireParser.count_array"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The Rust-only wrapper/visitor/guard/local declaration is represented by these native owning records, parser state, or explicit scoped control flow."
+    },
+    {
+      "rust_id": "L600:Visitor",
+      "targets": [
+        {
+          "file": "agentmanager/json_wire_d_ownership.v",
+          "symbol": "JsonWireParser.count_array"
+        },
+        {
+          "file": "agentmanager/json_wire_d_ownership.v",
+          "symbol": "JsonWireParser.skip_value"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The Rust-only wrapper/visitor/guard/local declaration is represented by these native owning records, parser state, or explicit scoped control flow."
+    },
+    {
+      "rust_id": "L602:Value",
+      "targets": [
+        {
+          "file": "agentmanager/json_wire_d_ownership.v",
+          "symbol": "JsonSelectedFields"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The Rust-only wrapper/visitor/guard/local declaration is represented by these native owning records, parser state, or explicit scoped control flow."
+    },
+    {
+      "rust_id": "L651:ForkStart",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "ForkStart"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L670:PendingModel",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "PendingModel"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L698:Snapshot",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "Snapshot"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L702:BusyGuard",
+      "targets": [
+        {
+          "file": "agentmanager/manager_history_d_ownership.v",
+          "symbol": "AgentManager.rollback"
+        },
+        {
+          "file": "agentmanager/manager_history_d_ownership.v",
+          "symbol": "Task.release_busy"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The Rust-only wrapper/visitor/guard/local declaration is represented by these native owning records, parser state, or explicit scoped control flow."
+    },
+    {
+      "rust_id": "L712:History",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "History"
+        }
+      ],
+      "status": "translated",
+      "notes": "Related source items share this native helper or declaration; the source-specific validation and control flow remain in the mapped entry points."
+    },
+    {
+      "rust_id": "L759:StoredHistory",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "StoredHistory"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L781:Target",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "History"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The Rust-only wrapper/visitor/guard/local declaration is represented by these native owning records, parser state, or explicit scoped control flow."
+    },
+    {
+      "rust_id": "L795:TaskState",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "TaskState"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L871:DiscoveringModel",
+      "targets": [
+        {
+          "file": "agentmanager/manager_config_d_ownership.v",
+          "symbol": "Task.switch_discovered_model"
+        },
+        {
+          "file": "agentmanager/manager_config_d_ownership.v",
+          "symbol": "Task.clear_discovering"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The Rust-only wrapper/visitor/guard/local declaration is represented by these native owning records, parser state, or explicit scoped control flow."
+    },
+    {
+      "rust_id": "L887:Live",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "Live"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L901:Task",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "Task"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L969:SavedFile",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "SavedFile"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2337:Action",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "AgentManager.resume"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The Rust-only wrapper/visitor/guard/local declaration is represented by these native owning records, parser state, or explicit scoped control flow."
+    },
+    {
+      "rust_id": "L2518:ReconcileCandidate",
+      "targets": [
+        {
+          "file": "agentmanager/manager_lifecycle_d_ownership.v",
+          "symbol": "ReconcileCandidate"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The Rust-only wrapper/visitor/guard/local declaration is represented by these native owning records, parser state, or explicit scoped control flow."
+    },
+    {
+      "rust_id": "L5786:Client",
+      "targets": [
+        {
+          "file": "agentmanager/client_session_d_ownership.v",
+          "symbol": "Client"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L5793:OpeningConfig",
+      "targets": [
+        {
+          "file": "agentmanager/client_session_d_ownership.v",
+          "symbol": "OpeningConfig"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L6006:NetworkWaitOutcome",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "NetworkWaitOutcome"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6014:Failure",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "Failure"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6229:McpForSession",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/protocol_helpers_d_ownership.v",
+          "symbol": "McpForSession"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6419:FILE_WRITES",
+      "targets": [
+        {
+          "file": "agentmanager/write_counts_d_ownership.v",
+          "symbol": "file_writes"
+        }
+      ],
+      "status": "translated",
+      "notes": "The test-only global is a native Arc owning a shared locked map; write_file increments it only after the rename succeeds."
+    },
+    {
+      "rust_id": "L6473:BUILTIN_SERVER",
+      "targets": [
+        {
+          "file": "agentmanager/state_types_d_ownership.v",
+          "symbol": "builtin_server"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L6488:Sent",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/streaming_d_ownership.v",
+          "symbol": "Sent"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6528:SentTool",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/streaming_d_ownership.v",
+          "symbol": "SentTool"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6535:Streamed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmanager/streaming_d_ownership.v",
+          "symbol": "Streamed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L6641:SessionOpenError",
+      "targets": [
+        {
+          "file": "agentmanager/client_session_d_ownership.v",
+          "symbol": "SessionOpenError"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L6648:OpeningPeer",
+      "targets": [
+        {
+          "file": "agentmanager/client_session_d_ownership.v",
+          "symbol": "OpeningPeer"
+        }
+      ],
+      "status": "translated"
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "provider::ProviderSpec::resolve_for_launch_with_copilot_env",
+      "reason": "The referenced sibling module is outside the selected lib.rs port; the host can inject its implementation through SessionPorts.",
+      "behavior": "Returns an explicit error until SessionPorts.resolve_launch is installed; no process is launched with an unresolved spec.",
+      "targets": [
+        {
+          "file": "agentmanager/session_boundaries_d_ownership.v",
+          "symbol": "session_missing_launch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "native::copilot::is_missing_binary_error",
+      "reason": "The referenced sibling module is outside the selected lib.rs port; the host can inject its implementation through SessionPorts.",
+      "behavior": "Default classifies known missing/permission-denied text; hosts can install typed OS-error classification.",
+      "targets": [
+        {
+          "file": "agentmanager/session_boundaries_d_ownership.v",
+          "symbol": "session_missing_binary"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "provider::ProviderSpec::sign_in_message",
+      "reason": "The referenced sibling module is outside the selected lib.rs port; the host can inject its implementation through SessionPorts.",
+      "behavior": "Uses the provider login_hint until an auth-method-specific guidance adapter is installed.",
+      "targets": [
+        {
+          "file": "agentmanager/session_boundaries_d_ownership.v",
+          "symbol": "session_sign_in_message"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "security::extract_command",
+      "reason": "The referenced sibling module is outside the selected lib.rs port; the host can inject its implementation through SessionPorts.",
+      "behavior": "Returns none by default; the sibling structured-command parser must be installed for policy matching.",
+      "targets": [
+        {
+          "file": "agentmanager/session_boundaries_d_ownership.v",
+          "symbol": "session_extract_command"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "security::widens_access",
+      "reason": "The referenced sibling module is outside the selected lib.rs port; the host can inject its implementation through SessionPorts.",
+      "behavior": "Returns true by default to prevent whitelist auto-approval at this unavailable boundary.",
+      "targets": [
+        {
+          "file": "agentmanager/session_boundaries_d_ownership.v",
+          "symbol": "session_widens_access"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "security::evaluate_command",
+      "reason": "The referenced sibling module is outside the selected lib.rs port; the host can inject its implementation through SessionPorts.",
+      "behavior": "Returns AskUser; blacklist/whitelist matching requires an installed security adapter.",
+      "targets": [
+        {
+          "file": "agentmanager/session_boundaries_d_ownership.v",
+          "symbol": "session_ask_command"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "elicitation::form_of",
+      "reason": "The referenced sibling module is outside the selected lib.rs port; the host can inject its implementation through SessionPorts.",
+      "behavior": "Returns an explicit unavailable-schema-parser error, converted to INVALID_PARAMS by Client.",
+      "targets": [
+        {
+          "file": "agentmanager/session_boundaries_d_ownership.v",
+          "symbol": "session_missing_form"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "elicitation::in_schema_order",
+      "reason": "The referenced sibling module is outside the selected lib.rs port; the host can inject its implementation through SessionPorts.",
+      "behavior": "No schema reordering by default; the raw-byte callback is retained for a host implementation.",
+      "targets": [
+        {
+          "file": "agentmanager/session_boundaries_d_ownership.v",
+          "symbol": "session_schema_order"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "elicitation::answer",
+      "reason": "The referenced sibling module is outside the selected lib.rs port; the host can inject its implementation through SessionPorts.",
+      "behavior": "Returns an explicit cancelled form response and Cancelled label until the form adapter is installed.",
+      "targets": [
+        {
+          "file": "agentmanager/session_boundaries_d_ownership.v",
+          "symbol": "session_cancel_form"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "elicitation::options",
+      "reason": "The referenced sibling module is outside the selected lib.rs port; the host can inject its implementation through SessionPorts.",
+      "behavior": "Provides typed Submit and Decline choices for a host-supplied form parser/answer handler.",
+      "targets": [
+        {
+          "file": "agentmanager/session_boundaries_d_ownership.v",
+          "symbol": "session_form_options"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "provider::{load,ProviderSpec,configuration,import_acp_agents,gh_authenticated_accounts}",
+      "reason": "Definition is imported from a sibling crate/module and is outside the selected source file.",
+      "behavior": "Provider metadata and external CLI installation/auth/configuration implementations live in sibling modules. Defaults return empty discovery/absent login and explicit unavailable errors for configuration changes or import; hosts install typed callbacks.",
+      "targets": [
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_provider_load"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_provider_describe"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_provider_login"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_set_command"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_set_args"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_set_env"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_save_custom"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_remove_custom"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_import_acp"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_copilot_probe"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_gh_accounts"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_provider_unlisted"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_can_sign_in"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "catalogs::AgentCatalogs",
+      "reason": "Definition is imported from a sibling crate/module and is outside the selected source file.",
+      "behavior": "Catalog persistence, probing and learned-model storage are outside this source. Defaults expose an empty catalog, fail requests/levels explicitly, and have no-op notification/eviction hooks.",
+      "targets": [
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_catalog_subscribe"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_catalog_cached"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_catalog_levels"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_catalog_listed_model"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_catalog_request"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_catalog_learn"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_catalog_evict"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "external::{claude_sessions,codex_sessions},native::claude::cli::config_dir",
+      "reason": "Definition is imported from a sibling crate/module and is outside the selected source file.",
+      "behavior": "External transcript scanners and Claude environment config lookup are sibling-module imports. Defaults return no sessions/config directory; the selected source still performs provider/home selection, filtering, sorting and limits natively.",
+      "targets": [
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_claude_config_dir"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_claude_sessions"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_codex_sessions"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "skills::{discover_skills_with_plugins,resolve,stage,menu_commands},hermes::commands,native::codex::commands",
+      "reason": "Definition is imported from a sibling crate/module and is outside the selected source file.",
+      "behavior": "Skill discovery, policy resolution and CLI farm writers are imported. Defaults expose no discovered skills, leave offered commands intact and fail staging explicitly. Native task logic supplies roots, trust, per-task policies, exact farm paths and cwd.",
+      "targets": [
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_hermes_commands"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_claude_commands"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_codex_commands"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_resolve_skills"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_stage_skills"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_menu_commands"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "memory::{discover_memories,resolve_entries,resolve_provider_auto_memory,stage}",
+      "reason": "Definition is imported from a sibling crate/module and is outside the selected source file.",
+      "behavior": "Memory discovery/resolution and provider-specific farm writing are imported. The typed callback receives the full policy, overrides, farm, provider, cwd and home; default reports unavailable, following the source session-without-farm error branch.",
+      "targets": [
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_stage_memory"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "mcp::{acp_mcp_servers,servers_off},ide_mcp::stdio_command",
+      "reason": "Definition is imported from a sibling crate/module and is outside the selected source file.",
+      "behavior": "Configured external MCP adapters return empty imported server lists by default. The selected source implements built-in stdio composition, environment, override filtering and name deduplication natively.",
+      "targets": [
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_mcp_servers"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_mcp_off"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_stdio_command"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "worktree::*,ide_vcs::{Repo,with_git_executable}",
+      "reason": "Definition is imported from a sibling crate/module and is outside the selected source file.",
+      "behavior": "Git/worktree operations are typed imported boundaries. Reads/writes with Results fail explicitly until installed, optional stat/copy reads return absence, and prune is inert. The host GitScope installs/restores the selected executable on the native worker thread. Selected-source batching, semaphore ownership, attribution, rewind planning, and restore orchestration remain native.",
+      "targets": [
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_git_scope"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_repo_exists"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_worktree_create"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_head"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_snapshot"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_save_before"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_start_turn"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_prune_turns"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_changed_in_turn"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_changes"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_grouped_changes"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_turn_changes"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_turn_text"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_revision"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_file_at"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_plan_restore"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_rewind"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_put_back"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_rename_sources"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_restore_file"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_restore_turn"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_stamp"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_saved_copy"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_accept"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_remove_worktree"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "shell::{run,Outcome},async_questions::answer",
+      "reason": "Definition is imported from a sibling crate/module and is outside the selected source file.",
+      "behavior": "Shell execution and structured-answer formatting originate in imported modules. Defaults produce an explicit unavailable shell outcome or error, so no shell command or guessed answer is executed.",
+      "targets": [
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_shell_run"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_answer_question"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_jsonrpc::Peer,native::{codex,claude,copilot}::connect",
+      "reason": "Definition is imported from a sibling crate/module and is outside the selected source file.",
+      "behavior": "Subprocess/stdio/native transport is a host-installed Connector/PeerHooks boundary. Defaults fail unavailable operations or unsupported client requests; Peer itself retains real Arc lifetime, synchronized closed state and kill-once behavior.",
+      "targets": [
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_ignore_notification"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_ignore_closed"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_unhandled_request_raw"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_unhandled_request"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_unavailable_request"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_unavailable_notify"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "external_exited"
+        },
+        {
+          "file": "agentmanager/external_boundaries_d_ownership.v",
+          "symbol": "missing_connector"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "conversation::{Conversation,SavedSubagent,Session},timeline::*",
+      "reason": "Definition is imported from a sibling crate/module and is outside the selected source file.",
+      "behavior": "Native typed conversation adapter supplies the history and timeline operations used by this source, including entry copying, restore/truncate, terminal settlement and supported notifications. Provider-specific timeline update shapes from sibling modules require extending this explicit imported boundary; they do not replace any selected lib.rs function body.",
+      "targets": [
+        {
+          "file": "agentmanager/conversation_boundary_d_ownership.v",
+          "symbol": "Timeline"
+        },
+        {
+          "file": "agentmanager/conversation_boundary_d_ownership.v",
+          "symbol": "Conversation"
+        },
+        {
+          "file": "agentmanager/conversation_boundary_d_ownership.v",
+          "symbol": "conversation_restore"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "config::*",
+      "reason": "Definition is imported from a sibling crate/module and is outside the selected source file.",
+      "behavior": "Native typed ACP configuration adapters cover the forms consumed by this manager. Provider-specific schemas/default catalog content remain external imported behavior, while model-switch generations, rollback and persisted choices are implemented in manager_config.",
+      "targets": [
+        {
+          "file": "agentmanager/config_boundary_d_ownership.v",
+          "symbol": "config_add_client_options"
+        },
+        {
+          "file": "agentmanager/config_boundary_d_ownership.v",
+          "symbol": "config_is_per_model_option"
+        },
+        {
+          "file": "agentmanager/config_boundary_d_ownership.v",
+          "symbol": "config_ask_for_approvals"
+        },
+        {
+          "file": "agentmanager/config_boundary_d_ownership.v",
+          "symbol": "config_apply_bypass"
+        },
+        {
+          "file": "agentmanager/config_boundary_d_ownership.v",
+          "symbol": "config_apply_model_defaults"
+        },
+        {
+          "file": "agentmanager/config_boundary_d_ownership.v",
+          "symbol": "config_merge_update"
+        },
+        {
+          "file": "agentmanager/config_boundary_d_ownership.v",
+          "symbol": "config_set_request"
+        }
+      ]
+    }
+  ],
+  "comment_ledger": "agentmanager/source_comments.v",
+  "ownership": {
+    "mode": "-ownership (mandatory)",
+    "arc": "Rust Arc/Weak handles map to sync.arc.Arc/Weak; owning transport callbacks capture Arc and backreferences use Weak.",
+    "locks": "Rust mutexes/atomics map to native shared locks; nested lock lifetime is expressed through borrowed receiver helpers.",
+    "workers": "Tokio tasks become native threads whose captured closures and results are owned; change-read permit remains with the worker until completion.",
+    "guards": "OpeningPeer uses Drop; busy and discovering-model guards use disarmable/native defer scopes."
+  },
+  "codec_generator": "agentmanager/tools/generate_codecs.py"
+}

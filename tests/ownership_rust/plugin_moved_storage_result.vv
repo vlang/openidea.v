@@ -1,0 +1,10 @@
+module main
+import pluginapi
+fn consume(result pluginapi.MaybeString) {}
+fn main() {
+	api := pluginapi.new_api(pluginapi.Package{manifest: pluginapi.Manifest{id:'test',api_minor:18}}, pluginapi.new_shared())
+	key := 'key'.to_owned()
+	result := api.storage_get(&key) or { panic(err) }
+	consume(result)
+	println(result.value)
+}

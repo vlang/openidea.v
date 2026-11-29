@@ -1,14 +1,16 @@
-# OpenIDEA in V — first source translation
+# OpenIDEA in V
 
-This repository translates the largest Rust/TypeScript source file in
+This repository translates the first three files in the size-ranked Rust/TypeScript sources of
 [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) at commit
 [`37e2e250e935cbf0f8db9d00535bae027d5045f3`](https://github.com/l0ng-ai/openidea/commit/37e2e250e935cbf0f8db9d00535bae027d5045f3)
 to native V. The source was cloned with `git clone --depth 1`.
 
-The selected file is **`src/bindings.ts`**, 792,845 bytes and 16,476 lines.
-It is the generated API binding layer, containing 963 commands and 1,304
-exported type declarations. It contains no UI implementation. This is the first
-file of the port, not a complete functioning IDE.
+The translated files are **`src/bindings.ts`**, **`crates/ide-agent/src/lib.rs`**,
+and **`crates/ide-host/src/plugins/api.rs`**. Together they contain 28,980 source
+lines. The native V modules are `bindings`, `agentmanager`, and `pluginapi`.
+All three require `v -ownership`. Imported modules that have not been ported
+have explicit native dependency interfaces and placeholders. A functioning full
+IDE still requires those integrations and the remaining source files.
 
 ## Source ranking
 
@@ -58,13 +60,50 @@ for repeatable generation and independent audits.
 | `translation.json` | Source-to-V type and command inventory |
 | `cmd/check_bindings` | Executable ownership-build smoke check |
 | `cmd/openidea` | Optional native demonstration using the real V `ui2` module |
+| `agentmanager/` | Agent task lifecycle, persistence, model/session management, recovery, permissions, streaming and VCS orchestration from rank 2 |
+| `pluginapi/` | Plugin host/workspace API, storage/secrets, process streaming, prompts, events and native UI boundaries from rank 3 |
+| `rust_ports.json` | Exact Rust function/declaration/comment inventory and source provenance |
+| `agentmanager/translation.json`, `pluginapi/translation.json` | Every Rust function mapped to actual V definitions, with external placeholders identified separately |
+| `cmd/check_agentmanager`, `cmd/check_pluginapi` | Native ownership build entry points |
 
-All source logic is represented: the 894 `typedError` command wrappers, the
+The binding port includes the 894 `typedError` command wrappers, the
 69 direct invocations, original command names, original argument keys, channel
 parameters, and the `typedError` success/rejection/native-failure distinction.
 Comments remain in English, as in the original; relevant comments also appear
 beside generated V declarations. The complete comment ledger includes upstream
 TypeScript generation directives as documentation, not executable V directives.
+
+### Rust implementation ports
+
+Rank 2 contains 260 named functions (256 bodies and four abstract trait methods);
+rank 3 contains 354 (345 bodies and nine abstract methods). Their complete V
+comment ledgers preserve all 524 and 310 source comments. Dedicated test files
+remain excluded from `top100.txt`; embedded tests inside the selected plugin
+implementation remain part of its translation and audit.
+
+The implementations use real `sync.arc.Arc`/`Weak`, locks or owned channel state,
+explicit borrows, and resource cleanup. Native subprocesses and socket probes
+do not depend on a Rust runtime. UI operations produce native typed events for
+the V `ui2` integration. No browser UI or HTML renderer is introduced.
+
+See [RUST_PORTS.md](RUST_PORTS.md) for the scope, dependency boundaries, source
+mapping, and regression checks, and [RUST_VALIDATION.md](RUST_VALIDATION.md) for
+the observed build, runtime and ownership results. To build and verify the new modules:
+
+```sh
+make rust-build V=/path/to/v
+make rust-test V=/path/to/v
+make rust-ownership-check V=/path/to/v
+make rust-audit
+```
+
+`rust-build` compiles **all** functions with `-ownership -no-skip-unused`, then
+runs both native smoke programs. `rust-test` discovers the native test files in
+both modules. `rust-ownership-check` requires positive fixtures to run and checks
+specific rejection diagnostics for ownership violations. The reports and native
+build logs are written to the ignored `bin/rust_ports` directory.
+Two returned-borrow inference probes are reported separately as known compiler
+limitations; see [OWNERSHIP.md](OWNERSHIP.md#returned-borrow-checker-limitation).
 
 ### Types and wire compatibility
 

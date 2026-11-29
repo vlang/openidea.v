@@ -1,6 +1,7 @@
 # Ownership in the V translation
 
-The bindings require **`v -ownership`**. The module contains
+The `bindings`, `agentmanager`, and `pluginapi` modules require **`v -ownership`**.
+Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
 a compile error when the ownership build option is absent. The ordinary core
 build, runtime tests, and whole-surface build all enable ownership checking.
@@ -15,7 +16,7 @@ that compiler and exercised by the committed contract checks.
 
 ## Concrete mapping
 
-The selected file, `src/bindings.ts`, is a generated API layer. It exposes Rust
+The first selected file, `src/bindings.ts`, is a generated API layer. It exposes Rust
 data and command signatures through TypeScript, but does not contain Rust
 implementation bodies or their internal lifetimes. The port preserves owned
 values and borrowing at the translated native boundary.
@@ -47,10 +48,55 @@ inference. Forcing ownership on scalar-only values would change their semantics.
 
 The translated interface does not return borrowed views into temporary inputs.
 Consequently, it does not need to invent explicit lifetime parameters for wire
-records. Rust implementation lifetimes and shared `Arc`/`Weak` state belong to
-the implementation modules when those modules are translated; the guide's
-explicit lifetimes and `sync.arc` are the relevant V mechanisms where that source
-behavior is present.
+records. The additional Rust implementation ports use the guide's explicit
+lifetimes and `sync.arc` where the source has shared or borrowed state.
+
+## Rust implementation ownership
+
+| Rust behavior | Native V implementation |
+| --- | --- |
+| `Arc<Task>` / `Arc<Shared>` and immutable snapshots | Real `sync.arc.Arc`; explicit `.clone()` retains shared ownership |
+| Weak callbacks and workspace ownership | Real `sync.arc.Weak`; upgrade can fail once the strong owner is gone |
+| Interior mutable task state | V `shared` state with `lock`/`rlock`, preserving critical-section order |
+| Serialized mutable plugin registries | An `Arc` owns a capacity-one channel; each operation takes and returns the owned state |
+| Borrowed strings and slices | `&string`, `&[]T`, borrowed records, and explicit lifetimes for returned window/identifier references |
+| `Drop` guards | Native owned guards release opening peers, sockets, process pipes and shared native resources |
+| One-shot permission replies | Native channels with cancellation and exactly one retained permission slot |
+| `Result<Option<T>>` | A result containing a typed optional-value record, because the pinned compiler cannot express `!?T` |
+| `Option<Option<f64>>` usage limit | `?UsageLimit` with `resets_ms ?f64`, retaining absent/unknown/known distinctions |
+| Owned variants and deep clone | Native tagged variants and typed clone dispatch; no JSON roundtrip for object cloning |
+
+The modules do not disable ownership checking or use raw pointers to bypass
+the checker. Narrow platform FFI calls implement native sockets/processes;
+their resource owners and control flow remain V. A borrowed reference is not
+kept alive by a temporary JSON value or a freed callback owner.
+
+Run the additional contracts with:
+
+```sh
+make rust-ownership-check V=/path/to/v
+```
+
+The positive fixtures run against the actual modules. The negative fixtures
+must produce the specific expected move/borrow diagnostic, and importing either
+module without `-ownership` must fail. See [RUST_PORTS.md](RUST_PORTS.md) for the
+complete backend scope and native runtime validation.
+
+### Returned-borrow checker limitation
+
+The pinned V compiler accepts two deliberately invalid probes: moving the
+window scope after `from_window` returns its borrowed name, and moving storage
+bytes after `decode_entry` returns their borrowed view. Both APIs retain explicit
+lifetimes. The limitation is the compiler's tracking of a returned borrow
+through fallible result extraction, not a disabled check in these modules.
+
+The test driver reports these two cases separately as known compiler
+limitations and recognizes the expected rejection if a future compiler fixes
+them. They are **not** counted as successful ownership rejections. The port's
+runtime paths keep the original scope or byte buffer alive until all returned
+views are finished. Callers must also keep those owners alive and avoid moving
+or replacing them while a returned view is still in use. The positive fixtures
+exercise this supported lifetime discipline.
 
 ## Ownership behavior, not just a compiler flag
 

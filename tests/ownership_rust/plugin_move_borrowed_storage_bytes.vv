@@ -1,0 +1,9 @@
+module main
+import pluginapi
+fn consume(bytes []u8) { _ = bytes }
+fn main() {
+ bytes := [u8(3), 0, `k`, `e`, `y`, `v`].clone()
+ entry := pluginapi.decode_entry(&bytes) or { panic('invalid') }
+ consume(bytes)
+ println(pluginapi.storage_entry_value(entry))
+}

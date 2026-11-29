@@ -1,0 +1,21 @@
+module main
+import agentmanager
+fn main() {
+	prompt := agentmanager.AgentPrompt{text: '  original  '.to_owned()}
+	copy := prompt.clone()
+	cleaned := agentmanager.clean(copy) or { panic('empty prompt') }
+	assert cleaned.text == 'original'
+	assert prompt.text == '  original  '
+	assert agentmanager.title_of(&prompt) == 'original'
+	assert agentmanager.title_of(&prompt) == 'original'
+	entry := agentmanager.AgentEntry(agentmanager.AgentEntryAgent{text: 'first'.to_owned()})
+	cloned := entry.clone()
+	assert cloned is agentmanager.AgentEntryAgent
+	assert entry is agentmanager.AgentEntryAgent
+	data := agentmanager.j_decode('{"id":18446744073709551615,"text":"retained"}') or { panic(err) }
+	for _ in 0 .. 2 {
+		value := agentmanager.j_get(&data, 'text') or { panic('missing text') }
+		assert (agentmanager.j_string(&value) or { '' }) == 'retained'
+	}
+	println('agentmanager ownership contracts passed')
+}
