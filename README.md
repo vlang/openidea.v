@@ -1,0 +1,190 @@
+# OpenIDEA in V — first source translation
+
+This repository translates the largest Rust/TypeScript source file in
+[l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) at commit
+[`37e2e250e935cbf0f8db9d00535bae027d5045f3`](https://github.com/l0ng-ai/openidea/commit/37e2e250e935cbf0f8db9d00535bae027d5045f3)
+to native V. The source was cloned with `git clone --depth 1`.
+
+The selected file is **`src/bindings.ts`**, 792,845 bytes and 16,476 lines.
+It is the generated API binding layer, containing 963 commands and 1,304
+exported type declarations. It contains no UI implementation. This is the first
+file of the port, not a complete functioning IDE.
+
+## Source ranking
+
+[`top100.txt`](top100.txt) contains exactly 100 tab-separated records:
+
+```text
+rank    bytes    lines    upstream-relative-path
+```
+
+Files are sorted by byte size descending, with path ascending to break ties.
+All Git-tracked `.rs`, `.ts`, `.tsx`, `.mts`, and `.cts` files are eligible,
+including generated files, declarations, and tests. The upstream checkout has
+5,041 eligible files. The first three are:
+
+| Rank | Bytes | Lines | Source |
+| --- | ---: | ---: | --- |
+| 1 | 792,845 | 16,476 | `src/bindings.ts` |
+| 2 | 425,446 | 8,802 | `crates/ide-lsp/tests/mock_server.rs` |
+| 3 | 387,453 | 8,118 | `crates/ide-host/tests/plugins.rs` |
+
+To regenerate the ranking from the same pinned checkout:
+
+```sh
+python3 scripts/rank_sources.py /path/to/openidea-upstream
+```
+
+[`source.json`](source.json) records the commit, file hash, size, and ranking
+rules. [`reference/bindings.ts`](reference/bindings.ts) is an unchanged snapshot
+for repeatable generation and independent audits.
+
+## What is translated
+
+| File | Responsibility |
+| --- | --- |
+| `bindings/commands.v` | All 963 typed native command methods and the error-envelope logic |
+| `bindings/types.v` | All 1,304 exported source types, plus named inline records and variants |
+| `bindings/types_codec.v` | Explicit JSON encoders and decoders for the exact wire shapes |
+| `bindings/runtime.v` | Native host interface, missing-module placeholder, ownership containers, typed event channels, and async scheduling |
+| `bindings/source_comments.v` | Every one of the 4,011 original comments, in source order |
+| `translation.json` | Source-to-V type and command inventory |
+| `cmd/check_bindings` | Executable ownership-build smoke check |
+| `cmd/openidea` | Optional native demonstration using the real V `ui2` module |
+
+All source logic is represented: the 894 `typedError` command wrappers, the
+69 direct invocations, original command names, original argument keys, channel
+parameters, and the `typedError` success/rejection/native-failure distinction.
+Comments remain in English, as in the original; relevant comments also appear
+beside generated V declarations. The complete comment ledger includes upstream
+TypeScript generation directives as documentation, not executable V directives.
+
+### Types and wire compatibility
+
+The port uses V structs, enums, sum types, aliases, arrays and maps. It does not
+replace the entire API with untyped JSON. Original `unknown` fields use
+`json2.Any`, where the source intentionally permits arbitrary JSON.
+
+The codecs preserve camelCase and quoted property names, string discriminants,
+heterogeneous tuples as JSON arrays, and serialize/deserialize distinctions.
+Optional `never` properties in Specta intersections become forbidden-property
+validation. Literal unions are checked, and invalid tuple lengths are rejected.
+Where union variants overlap, the decoder prefers an exact structural round
+trip and otherwise the variant retaining the most input structure.
+
+`NullableString`, for example, means explicit JSON null or a string.
+`OptionalNullableString` means an omitted property, explicit null, or a string.
+The generator emits concrete containers for each payload type. Their payloads
+are safely boxed in zero-or-one-element owned arrays, avoiding recursive DTO
+cycles and nested-generic code-generation defects in the current V compiler.
+Use the generated `make_nullable_string(value)` and
+`make_optional_nullable_string(value)` constructors; a populated container has
+`value.len == 1`. Other payload types have equivalent generated constructors.
+
+TypeScript `number` remains V `f64`, including numeric ID aliases, so the
+translation preserves the source's JavaScript number semantics instead of
+guessing underlying Rust integer widths.
+
+### Native host placeholders
+
+`Host.invoke` is the replacement boundary for the imported Tauri `invoke`.
+`MissingHost` implements that boundary and returns an explicit
+`native host command "…" is not translated yet` error for every command.
+The missing native modules are not silently simulated with successful defaults.
+Supply a `Host` implementation as each corresponding module is translated.
+
+An invocation can produce:
+
+1. `CallResult[T]{status: .ok, data: …}` for a successful wrapped command.
+2. `CallResult[T]{status: .error, error: …, raw_error: …}` for a typed IDE
+   rejection. The raw rejection is always retained, even if it is not a valid
+   `IdeError`, matching the source helper's `as any` behavior.
+3. A V `!` error for a native/transport failure, corresponding to a thrown
+   JavaScript `Error`.
+
+Direct commands return `!T` without a `CallResult` envelope. A rejected JSON
+value is retained in `RejectedValueError`.
+
+Commands use a synchronous native boundary. `spawn_call[T]` schedules a call on
+a V worker and returns `thread !T`; `.wait()!` retrieves its result. Transfer a
+worker's host/client into its closure and keep blocking work off the `ui2` event
+thread. No browser, JavaScript runtime, Promise polyfill or webview is used.
+
+`Channel[T]` retains the typed callback and serializes its original channel
+marker. Commands register their channels with `Commands.channels`; the native
+host delivers events with `dispatch(id, &json_value)`. Call `unregister(id)` when
+a subscription ends. Unknown or closed channels return an explicit error.
+
+## Build with ownership checking
+
+Use a current V compiler with `-ownership` and `json2`. Development was validated
+against V commit
+[`f8d1a90af9e56cb7b3bac851071e6b8845ef38ed`](https://github.com/vlang/v/commit/f8d1a90af9e56cb7b3bac851071e6b8845ef38ed)
+(`V 0.5.2 f8d1a90`). An older release may not support these APIs.
+
+```sh
+make build V=/path/to/v
+./bin/check_bindings
+make test V=/path/to/v
+make check-all V=/path/to/v VFLAGS="-cc gcc"  # emit and link all wrappers/codecs
+```
+
+Equivalent core build:
+
+```sh
+v -ownership -o bin/check_bindings cmd/check_bindings
+```
+
+The selected source is TypeScript generated from Rust interfaces. There are no
+Rust implementation bodies in this first file to translate. The V port still
+uses actual ownership checking: command arguments and replies own their data,
+codecs borrow through `&T`, copied JSON data is cloned explicitly, and registered
+callbacks own their endpoints. No ownership checks are disabled in the port.
+
+## Native ui2 demo
+
+The optional demo imports the real
+[`vlang/ui2`](https://github.com/vlang/ui2) module. It displays translation status
+using native labels, not HTML. Install ui2 and build separately:
+
+```sh
+git clone --depth 1 https://github.com/vlang/ui2 /path/to/ui2
+ln -s /path/to/ui2 ~/.vmodules/ui2
+make ui-check V=/path/to/v
+make ui V=/path/to/v
+./bin/openidea
+```
+
+At ui2 commit
+[`066b1e95295d9d72004bf7bdf9b95d35afe9b390`](https://github.com/vlang/ui2/commit/066b1e95295d9d72004bf7bdf9b95d35afe9b390),
+the native demo passes ordinary V type checking. Full native linking requires
+Linux X11/OpenGL/EGL development dependencies, which were absent in the build
+environment. The current upstream ui2 module also reports ownership errors;
+therefore it is excluded from the ownership-checked API build and uses a
+separate ordinary V build target. Neither ui2 nor the compiler was patched to
+hide these limitations.
+
+## Regenerate and audit
+
+Node and TypeScript are **development-only** dependencies for the translation
+generator and audit. They are not used by the compiled native code.
+
+```sh
+npm ci
+make generate V=/path/to/v
+make audit
+```
+
+The generator fails on unsupported TypeScript syntax. The independent auditor
+parses both source and generated declarations and checks all command signatures,
+wire names, argument keys and values, type coverage, source hash, ranking, and
+the complete comment inventory. Executable regression tests cover runtime and
+codec behavior; see [`VALIDATION.md`](VALIDATION.md) for the observed results.
+
+## License
+
+Apache-2.0, retaining the upstream [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+Generated V files prominently identify the translation and source commit.
+The upstream third-party notice inventory is retained in
+[`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md); the IDE's assets and
+third-party application dependencies are not bundled by this first-file port.
