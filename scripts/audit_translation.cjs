@@ -228,6 +228,7 @@ try {
   compareInventory(helperNames, ['typedError'], 'Runtime helper inventory');
 
   const metadata = JSON.parse(read('translation.json'));
+  check(JSON.stringify(metadata.source) === JSON.stringify(sourceInfo), 'Translation manifest source/ranking policy differs from source.json');
   requireCondition(Array.isArray(metadata.commands) && Array.isArray(metadata.types), 'translation.json must contain commands/types arrays');
   compareInventory(metadata.commands.map(command => command.name), expectedCommands.map(command => command.name), 'Command manifest');
   compareInventory(metadata.types.map(type => type.name), expectedTypes, 'Type manifest');
@@ -312,6 +313,32 @@ try {
     check(rawRejections === Number(!expected.typed_error), `${expected.name}: direct rejected payload handling mismatch`);
   }
 
+  // On the validated V compiler, explicit error branches retain ownership of
+  // fallible string/array/map payloads. Enforce that contract in the emitted
+  // code independently of the generator, including indirect decoder callbacks.
+  let checkedOwnedExtractions = 0;
+  for (const file of ['commands.v', 'types_codec.v', 'runtime.v']) {
+    const tokens = vTokens(read(generatedPath(file)));
+    for (let i = 0; i < tokens.length - 1; i++) {
+      if (tokens[i].string || !/^(decode(?:_\w+)?|require_string)$/.test(tokens[i].text)
+          || tokens[i + 1].text !== '(' || tokens[i - 1]?.text === 'fn') continue;
+      const last = endOfPair(tokens, i + 1);
+      // This one conditional binding returns an inferred-owning IdeError record.
+      const owningErrorRecord = file === 'commands.v' && /^decode_ide_error_\d+$/.test(tokens[i].text)
+        && tokenText(tokens.slice(i - 3, i)) === 'if decoded_error :=';
+      check(tokens[last + 1]?.text === 'or' || owningErrorRecord,
+        `${file}: ${tokens[i].text} must extract its owned result through an explicit or branch`);
+      if (tokens[last + 1]?.text === 'or') {
+        requireCondition(tokens[last + 2]?.text === '{', `${file}: missing decoder error branch`);
+        const branchEnd = endOfPair(tokens, last + 2);
+        const branch = tokenText(tokens.slice(last + 3, branchEnd));
+        check(branch === 'return err' || (file === 'types_codec.v' && branch === 'break'),
+          `${file}: ${tokens[i].text} must propagate its original error or skip a union candidate`);
+      }
+      checkedOwnedExtractions++;
+    }
+  }
+
   const typeTokens = vTokens(read(generatedPath('types.v')));
   const declarations = [];
   for (let i = 0; i < typeTokens.length - 2; i++) {
@@ -347,11 +374,28 @@ try {
   for (let i = 0; i < Math.min(translatedNormalized.length, originalNormalized.length); i++) check(translatedNormalized[i] === originalNormalized[i], `Original comment order/content mismatch at ${i + 1}`);
 
   const ranking = read('top100.txt').trimEnd().split('\n').map(line => line.split('\t'));
+  check(sourceInfo.ranking.tests_included === false, 'The ranking must exclude tests');
+  const exclusionPolicy = sourceInfo.ranking.test_exclusions;
+  requireCondition(exclusionPolicy && ['directory_segments', 'root_directories', 'filename_patterns', 'paths', 'production_exceptions']
+    .every(key => Array.isArray(exclusionPolicy[key])), 'Missing test-exclusion policy');
+  // Implement matching independently of the Python ranker. The policy uses
+  // basename globs with '*'; directory and full-path rules are exact matches.
+  const testNamePatterns = exclusionPolicy.filename_patterns.map(pattern => new RegExp('^' + pattern
+    .split('*').map(part => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$'));
+  const isTestSource = relativePath => {
+    if (exclusionPolicy.production_exceptions.includes(relativePath)) return false;
+    const parts = relativePath.split('/');
+    return exclusionPolicy.paths.includes(relativePath)
+      || exclusionPolicy.root_directories.includes(parts[0])
+      || parts.slice(0, -1).some(part => exclusionPolicy.directory_segments.includes(part))
+      || testNamePatterns.some(pattern => pattern.test(parts.at(-1)));
+  };
   check(ranking.length === 100, `Expected exactly 100 ranking records, got ${ranking.length}`);
   check(new Set(ranking.map(row => row[3])).size === ranking.length, 'Ranking contains duplicate paths');
   ranking.forEach((row, i) => {
     check(row.length === 4 && Number(row[0]) === i + 1, `Invalid ranking row ${i + 1}`);
     check(/\.(rs|ts|tsx|mts|cts)$/.test(row[3] || ''), `Non-Rust/TypeScript source in ranking row ${i + 1}`);
+    check(!isTestSource(row[3] || ''), `Test or test-support source in ranking row ${i + 1}: ${row[3]}`);
     if (i) check(Number(ranking[i - 1][1]) > Number(row[1]) || (Number(ranking[i - 1][1]) === Number(row[1]) && ranking[i - 1][3] <= row[3]), `Ranking is out of order at row ${i + 1}`);
   });
   check(ranking[0]?.[3] === sourceInfo.source && Number(ranking[0]?.[1]) === sourceBytes.length && Number(ranking[0]?.[2]) === sourceLines, 'First ranked file does not match the translated snapshot');
@@ -368,11 +412,13 @@ try {
       direct_wrappers: expectedCommands.filter(command => !command.typed_error).length,
       registered_channels: expectedCommands.flatMap(command => command.parameters).filter(parameter => /^Channel\s*</.test(parameter.source_type)).length,
       source_types: expectedTypes.length, preserved_comments: originalComments.length,
-      ranking_records: ranking.length,
+      ranking_records: ranking.length, tests_excluded: true,
+      ownership_safe_result_extractions: checkedOwnedExtractions,
       checks: ['snapshot provenance', 'independent TypeScript API inventory', 'original parameter/return types',
         'V declaration inventory and signatures', 'wire command IDs and argument keys',
         'typed/direct errors and native error propagation', 'typed channel registrations',
-        'exact normalized comment multiplicity and order', 'ranking shape and order'],
+        'ownership-preserving decoder result extraction',
+        'exact normalized comment multiplicity and order', 'ranking shape, order and test exclusions'],
     }, null, 2));
   }
 } catch (error) {

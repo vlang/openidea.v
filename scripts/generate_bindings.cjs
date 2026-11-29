@@ -51,7 +51,7 @@ const object = decl.declarationList.declarations.find(d => d.name.getText(sf) ==
 if (!ts.isObjectLiteralExpression(object)) throw new Error('Commands must be an object literal');
 
 const ideError = typegen.names.get('IdeError');
-output.push(`// typed_error preserves the three source outcomes: success, typed rejection,\n// and a propagated native error (returned by Host.invoke before this helper).\nfn typed_error[T](reply InvokeReply, decode fn (&json2.Any) !T) !CallResult[T] {\n\tif reply.rejected {\n\t\traw_error := clone_json(&reply.value)\n\t\tif decoded_error := ${ideError.decoderName}(&reply.value) {\n\t\t\treturn CallResult[T]{status: .error, error: decoded_error, raw_error: raw_error}\n\t\t}\n\t\treturn CallResult[T]{status: .error, raw_error: raw_error}\n\t}\n\tvalue := decode(&reply.value)!\n\treturn CallResult[T]{status: .ok, data: value}\n}\n`);
+output.push(`// typed_error preserves the three source outcomes: success, typed rejection,\n// and a propagated native error (returned by Host.invoke before this helper).\nfn typed_error[T](reply InvokeReply, decode fn (&json2.Any) !T) !CallResult[T] {\n\tif reply.rejected {\n\t\traw_error := clone_json(&reply.value)\n\t\tif decoded_error := ${ideError.decoderName}(&reply.value) {\n\t\t\treturn CallResult[T]{status: .error, error: decoded_error, raw_error: raw_error}\n\t\t}\n\t\treturn CallResult[T]{status: .error, raw_error: raw_error}\n\t}\n\tvalue := decode(&reply.value) or { return err }\n\treturn CallResult[T]{status: .ok, data: value}\n}\n`);
 
 for (const property of object.properties) {
   if (!ts.isPropertyAssignment(property) || !ts.isArrowFunction(property.initializer)) {

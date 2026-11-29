@@ -120,6 +120,24 @@ fn assert_json_value(actual &json2.Any, expected string) {
 	assert clone_json(actual) == wanted
 }
 
+fn test_string_union_owns_payload_after_repeated_decode_and_input_replacement() {
+	mut raw := json2.Any('owned union payload'.to_owned())
+	first := decode_argument_value_value_1514(&raw) or { panic(err) }
+	second := decode_argument_value_value_1514(&raw) or { panic(err) }
+	lsp := decode_lsp_edit_argument_value_value_3215(&raw) or { panic(err) }
+	assert_json_value(&raw, '"owned union payload"')
+
+	// A successful string candidate moves into its sum while input stays borrowed.
+	raw = json2.Any('replacement'.to_owned())
+	first_wire := encode_argument_value_value_1514(&first)
+	second_wire := encode_argument_value_value_1514(&second)
+	lsp_wire := encode_lsp_edit_argument_value_value_3215(&lsp)
+	assert_json_value(&first_wire, '"owned union payload"')
+	assert_json_value(&second_wire, '"owned union payload"')
+	assert_json_value(&lsp_wire, '"owned union payload"')
+	assert_json_value(&raw, '"replacement"')
+}
+
 fn test_typed_success_keeps_bool_result() {
 	mut client := new_commands(FixtureHost{ mode: .zoom })
 	result := client.window_toggle_zoom() or { panic(err) }
@@ -270,6 +288,15 @@ fn test_abort_union_and_heterogeneous_tuple_roundtrip() {
 	assert_json_value(&raw, '{"kind":"stuck","holders":[[12,"worker"],[27,"editor"]]}')
 	again := decode_abort_state_1(&raw) or { panic(err) }
 	assert again is AbortStateStuck
+	// An unknown property prevents an exact round trip, exercising the scored
+	// fallback path that decodes the winning variant after candidate inspection.
+	extra := json2.decode[json2.Any]('{"kind":"stuck","holders":[[12,"worker"]],"future":true}') or { panic(err) }
+	fallback := decode_abort_state_1(&extra) or { panic(err) }
+	fallback_again := decode_abort_state_1(&extra) or { panic(err) }
+	assert fallback_again is AbortStateStuck
+	fallback_wire := encode_abort_state_1(&fallback)
+	assert_json_value(&fallback_wire, '{"kind":"stuck","holders":[[12,"worker"]]}')
+	assert_json_value(&extra, '{"kind":"stuck","holders":[[12,"worker"]],"future":true}')
 	wire := encode_abort_state_1(&state)
 	assert_json_value(&wire, '{"kind":"stuck","holders":[[12,"worker"],[27,"editor"]]}')
 	if state is AbortStateStuck {
@@ -304,6 +331,17 @@ fn test_arbitrary_json_clone_outlives_replaced_source() {
 	retained := clone_json(&source)
 	source = json2.Any('replacement'.to_owned())
 	assert_json_value(&retained, '{"text":"π and \\u0000","nested":[null,true,42.5,{"key":["a","b"]}],"empty":{}}')
+	assert_json_value(&source, '"replacement"')
+}
+
+fn test_decoded_nested_map_owns_each_inserted_value() {
+	mut source := json2.decode[json2.Any]('{"first":{"key":"one"},"second":{"key":"two"}}') or { panic(err) }
+	decoded := decode_map_string_map_string_string_1465(&source) or { panic(err) }
+	assert_json_value(&source, '{"first":{"key":"one"},"second":{"key":"two"}}')
+	// Both map entries retain their owned descendants after the input is gone.
+	source = json2.Any('replacement'.to_owned())
+	encoded := encode_map_string_map_string_string_1465(&decoded)
+	assert_json_value(&encoded, '{"first":{"key":"one"},"second":{"key":"two"}}')
 	assert_json_value(&source, '"replacement"')
 }
 

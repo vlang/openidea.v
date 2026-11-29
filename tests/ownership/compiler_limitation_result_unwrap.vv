@@ -1,0 +1,15 @@
+// Known upstream checker limitation: primitive string ownership is lost at `!`.
+// Keep this probe separate from the required negative cases. Acceptance is
+// reported as a limitation, never as a successful ownership rejection.
+module main
+
+import bindings
+import json2
+
+fn main() {
+	raw := json2.decode[json2.Any]('"owned result"')!
+	decoded := bindings.decode_string_1313(&raw)!
+	container := bindings.make_nullable_string(decoded)
+	println(container.is_null)
+	println(decoded)
+}

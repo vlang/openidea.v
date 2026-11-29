@@ -16,7 +16,7 @@ fn typed_error[T](reply InvokeReply, decode fn (&json2.Any) !T) !CallResult[T] {
 		}
 		return CallResult[T]{ status: .error, raw_error: raw_error }
 	}
-	value := decode(&reply.value)!
+	value := decode(&reply.value) or { return err }
 	return CallResult[T]{ status: .ok, data: value }
 }
 
@@ -914,7 +914,7 @@ pub fn (mut client Commands) app_build_info() !BuildInfo {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_build_info_170(&(host_reply.value))!
+	return decode_build_info_170(&(host_reply.value)) or { return err }
 }
 
 // /**  A window vetoed the quit (user cancelled its unsaved-changes prompt). */
@@ -925,7 +925,7 @@ pub fn (mut client Commands) app_cancel_quit() !json2.Null {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // Upstream command: appCheckUpdate; wire: app_check_update; typedError invocation.
@@ -959,7 +959,7 @@ pub fn (mut client Commands) app_info() !AppInfo {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_app_info_122(&(host_reply.value))!
+	return decode_app_info_122(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -1004,7 +1004,7 @@ pub fn (mut client Commands) app_quit() !json2.Null {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -1034,7 +1034,7 @@ pub fn (mut client Commands) app_restart() !json2.Null {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // Upstream command: appUpdateAnnouncement; wire: app_update_announcement; typedError invocation.
@@ -1175,7 +1175,7 @@ pub fn (mut client Commands) cancel_request(id RequestId) !json2.Null {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -1190,7 +1190,7 @@ pub fn (mut client Commands) cancel_task(id TaskId) !bool {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_bool_1319(&(host_reply.value))!
+	return decode_bool_1319(&(host_reply.value)) or { return err }
 }
 
 // Upstream command: clearCaches; wire: clear_caches; typedError invocation.
@@ -1216,7 +1216,7 @@ pub fn (mut client Commands) clipboard_has_files() !bool {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_bool_1319(&(host_reply.value))!
+	return decode_bool_1319(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -1230,7 +1230,7 @@ pub fn (mut client Commands) clipboard_has_image() !bool {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_bool_1319(&(host_reply.value))!
+	return decode_bool_1319(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -1294,7 +1294,7 @@ pub fn (mut client Commands) close_project() !json2.Null {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**  Reads the report a coverage run left behind. */
@@ -3241,7 +3241,7 @@ pub fn (mut client Commands) file_dialog_needs_gtk() !bool {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_bool_1319(&(host_reply.value))!
+	return decode_bool_1319(&(host_reply.value)) or { return err }
 }
 
 // /**  Folders holding indexed files, for `@` references. */
@@ -3713,7 +3713,7 @@ pub fn (mut client Commands) git_credential_forget(key string) !json2.Null {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**  Settings › Git › Saved credentials: `scheme://host` of every saved entry. */
@@ -3724,7 +3724,7 @@ pub fn (mut client Commands) git_credentials() ![]string {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_string_1323(&(host_reply.value))!
+	return decode_string_1323(&(host_reply.value)) or { return err }
 }
 
 // /**  The resolved dependency tree of a Gradle project for one configuration (Dependency Analyzer). */
@@ -3910,7 +3910,7 @@ pub fn (mut client Commands) http_from_curl(command string) !NullableString {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_nullable_string_1321(&(host_reply.value))!
+	return decode_nullable_string_1321(&(host_reply.value)) or { return err }
 }
 
 // Upstream command: httpHistory; wire: http_history; typedError invocation.
@@ -3944,7 +3944,7 @@ pub fn (mut client Commands) http_requests(text string) ![]HttpRequestBlock {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_http_request_block_3199(&(host_reply.value))!
+	return decode_http_request_block_3199(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -4162,7 +4162,7 @@ pub fn (mut client Commands) jdk_download_vendors() ![]JdkVendor {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_jdk_vendor_3205(&(host_reply.value))!
+	return decode_jdk_vendor_3205(&(host_reply.value)) or { return err }
 }
 
 // /**  The Java version the window's jdtls needs; `None` while it isn't installed or doesn't tell. */
@@ -4217,7 +4217,7 @@ pub fn (mut client Commands) languages() ![]LanguageInfoSerialize {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_language_info_serialize_3208(&(host_reply.value))!
+	return decode_language_info_serialize_3208(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -4253,7 +4253,7 @@ pub fn (mut client Commands) log_frontend(level LogLevel, message string) !json2
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**  Resolves (if needed), applies the edit, then runs the command of a code action. */
@@ -5080,7 +5080,7 @@ pub fn (mut client Commands) menu_configure(config MenuConfig) !json2.Null {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**  The menu bar for a title bar drawn by the frontend (Windows). */
@@ -5091,7 +5091,7 @@ pub fn (mut client Commands) menu_model() ![]MenuNodeSerialize {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_menu_node_serialize_2401(&(host_reply.value))!
+	return decode_menu_node_serialize_2401(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -5105,7 +5105,7 @@ pub fn (mut client Commands) menu_refresh() !json2.Null {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -5120,7 +5120,7 @@ pub fn (mut client Commands) menu_set_disabled(ids []string) !json2.Null {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**  The Remote Development projects of the frontend's recent list, for Open Recent. */
@@ -5132,7 +5132,7 @@ pub fn (mut client Commands) menu_set_remote_recent(projects []RemoteRecent) !js
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -5459,7 +5459,7 @@ pub fn (mut client Commands) plugin_answer_commit(request_id string, answer Comm
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_bool_1319(&(host_reply.value))!
+	return decode_bool_1319(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -5475,7 +5475,7 @@ pub fn (mut client Commands) plugin_answer_prompt(prompt_id string, answer Nulla
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_bool_1319(&(host_reply.value))!
+	return decode_bool_1319(&(host_reply.value)) or { return err }
 }
 
 // Upstream command: pluginAnswerRunTarget; wire: plugin_answer_run_target; typedError invocation.
@@ -5521,7 +5521,7 @@ pub fn (mut client Commands) plugin_cancel_task(task_id string) !bool {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_bool_1319(&(host_reply.value))!
+	return decode_bool_1319(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -5579,7 +5579,7 @@ pub fn (mut client Commands) plugin_console_rules() !map[string][]ConsoleRule {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_map_string_console_rule_3270(&(host_reply.value))!
+	return decode_map_string_console_rule_3270(&(host_reply.value)) or { return err }
 }
 
 // /**  Dispatches a wasm content editor action through the owning plugin's event handler. */
@@ -5600,7 +5600,7 @@ pub fn (mut client Commands) plugin_context_keys() ![]PluginContextKey {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_plugin_context_key_3271(&(host_reply.value))!
+	return decode_plugin_context_key_3271(&(host_reply.value)) or { return err }
 }
 
 // /**  Waits for the process an `attach-child` plugin configuration's debugger attaches to. */
@@ -5621,7 +5621,7 @@ pub fn (mut client Commands) plugin_decoration_sets() !map[string][]DecorationSe
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_map_string_decoration_set_3272(&(host_reply.value))!
+	return decode_map_string_decoration_set_3272(&(host_reply.value)) or { return err }
 }
 
 // Upstream command: pluginEndpoints; wire: plugin_endpoints; typedError invocation.
@@ -5640,7 +5640,7 @@ pub fn (mut client Commands) plugin_event_kinds() ![]EventKind {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_event_kind_3274(&(host_reply.value))!
+	return decode_event_kind_3274(&(host_reply.value)) or { return err }
 }
 
 // /**  Reports exactly one completion from the operation's launching window. */
@@ -5787,7 +5787,7 @@ pub fn (mut client Commands) plugin_market_url() !NullableString {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_nullable_string_1321(&(host_reply.value))!
+	return decode_nullable_string_1321(&(host_reply.value)) or { return err }
 }
 
 // Upstream command: pluginNavigationFiles; wire: plugin_navigation_files; typedError invocation.
@@ -5865,7 +5865,7 @@ pub fn (mut client Commands) plugin_post_events(events []WorkbenchEvent, editor 
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**  Revalidates a plugin run's executable before debugging, including reruns. */
@@ -6072,7 +6072,7 @@ pub fn (mut client Commands) plugin_set_active_file(path NullableString, editor 
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**  Grants or revokes one declared capability. */
@@ -6104,7 +6104,7 @@ pub fn (mut client Commands) plugin_set_market_url(url NullableString) !json2.Nu
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -6170,7 +6170,7 @@ pub fn (mut client Commands) plugin_status_items() ![]PluginStatusItemSerialize 
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_plugin_status_item_serialize_3302(&(host_reply.value))!
+	return decode_plugin_status_item_serialize_3302(&(host_reply.value)) or { return err }
 }
 
 // /**  Routes this window's plugin events to `on_event` (replaces an earlier subscription). */
@@ -6183,7 +6183,7 @@ pub fn (mut client Commands) plugin_subscribe(on_event Channel[PluginEventDeseri
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**  Marks a keyed tab closed before ending its process. */
@@ -6357,7 +6357,7 @@ pub fn (mut client Commands) project_current() !NullableProjectCurrentResultValu
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_nullable_project_current_result_value_3311(&(host_reply.value))!
+	return decode_nullable_project_current_result_value_3311(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -6526,7 +6526,7 @@ pub fn (mut client Commands) recent_project_groups() ![]RecentProjectGroup {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_recent_project_group_3318(&(host_reply.value))!
+	return decode_recent_project_group_3318(&(host_reply.value)) or { return err }
 }
 
 // Upstream command: recentProjects; wire: recent_projects; direct invocation.
@@ -6536,7 +6536,7 @@ pub fn (mut client Commands) recent_projects() ![]RecentProject {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_recent_project_3319(&(host_reply.value))!
+	return decode_recent_project_3319(&(host_reply.value)) or { return err }
 }
 
 // Upstream command: redoWorkspaceEdit; wire: redo_workspace_edit; typedError invocation.
@@ -6640,7 +6640,7 @@ pub fn (mut client Commands) remote_current() !NullableRemoteCurrentResultValue 
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_nullable_remote_current_result_value_3323(&(host_reply.value))!
+	return decode_nullable_remote_current_result_value_3323(&(host_reply.value)) or { return err }
 }
 
 // Upstream command: remoteDelete; wire: remote_delete; typedError invocation.
@@ -6659,7 +6659,7 @@ pub fn (mut client Commands) remote_disconnect() !json2.Null {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // Upstream command: remoteDownloadInto; wire: remote_download_into; typedError invocation.
@@ -6710,7 +6710,7 @@ pub fn (mut client Commands) remote_forwarded_ports() ![]ForwardedPort {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_forwarded_port_3325(&(host_reply.value))!
+	return decode_forwarded_port_3325(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -6777,7 +6777,7 @@ pub fn (mut client Commands) remote_of(path IpcPath) !NullableRemoteOfResultValu
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_nullable_remote_of_result_value_3328(&(host_reply.value))!
+	return decode_nullable_remote_of_result_value_3328(&(host_reply.value)) or { return err }
 }
 
 // Upstream command: remoteOpen; wire: remote_open; typedError invocation.
@@ -7090,7 +7090,7 @@ pub fn (mut client Commands) run_list() ![]RunInfo {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_run_info_3335(&(host_reply.value))!
+	return decode_run_info_3335(&(host_reply.value)) or { return err }
 }
 
 // /**  Terminal size of a run started with "Emulate terminal in output console". */
@@ -7157,7 +7157,7 @@ pub fn (mut client Commands) run_system_env() !map[string]string {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_map_string_string_1422(&(host_reply.value))!
+	return decode_map_string_string_1422(&(host_reply.value)) or { return err }
 }
 
 // /**  Configuration templates: per-type defaults applied to new configurations. */
@@ -7258,7 +7258,7 @@ pub fn (mut client Commands) scaffold_catalog() ![]GeneratorInfo {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_generator_info_3341(&(host_reply.value))!
+	return decode_generator_info_3341(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -7614,7 +7614,7 @@ pub fn (mut client Commands) settings_get() !SettingsSerialize {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_settings_serialize_1110(&(host_reply.value))!
+	return decode_settings_serialize_1110(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -7628,7 +7628,7 @@ pub fn (mut client Commands) settings_get_global() !SettingsSerialize {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_settings_serialize_1110(&(host_reply.value))!
+	return decode_settings_serialize_1110(&(host_reply.value)) or { return err }
 }
 
 // /**  Import Settings…: replaces the global settings with the file's; every window re-reads them. */
@@ -7672,7 +7672,7 @@ pub fn (mut client Commands) settings_removed_theme() !NullableString {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_nullable_string_1321(&(host_reply.value))!
+	return decode_nullable_string_1321(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -7782,7 +7782,7 @@ pub fn (mut client Commands) ssh_askpass_answer(id f64, answer NullableString, r
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**  Ids of the configurations with an open connection. */
@@ -7793,7 +7793,7 @@ pub fn (mut client Commands) ssh_connected() ![]string {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_string_1323(&(host_reply.value))!
+	return decode_string_1323(&(host_reply.value)) or { return err }
 }
 
 // Upstream command: sshDisconnect; wire: ssh_disconnect; direct invocation.
@@ -7804,7 +7804,7 @@ pub fn (mut client Commands) ssh_disconnect(id string) !json2.Null {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**  `Some` means legacy credentials remain in plaintext on this host. */
@@ -7850,7 +7850,7 @@ pub fn (mut client Commands) ssh_password_saved(key string) !bool {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_bool_1319(&(host_reply.value))!
+	return decode_bool_1319(&(host_reply.value)) or { return err }
 }
 
 // /**  Remembers the password / passphrase of configuration `id` (`None` forgets it). */
@@ -7864,7 +7864,7 @@ pub fn (mut client Commands) ssh_set_secret(id string, secret NullableString, sa
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**  Test Connection: connects with `config` as edited (not necessarily saved). */
@@ -8068,7 +8068,7 @@ pub fn (mut client Commands) term_available_shells() ![]string {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_string_1323(&(host_reply.value))!
+	return decode_string_1323(&(host_reply.value)) or { return err }
 }
 
 // /**  Shell used when Settings › Terminal › Shell path is empty. */
@@ -8079,7 +8079,7 @@ pub fn (mut client Commands) term_default_shell() !string {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_string_1313(&(host_reply.value))!
+	return decode_string_1313(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -8110,7 +8110,7 @@ pub fn (mut client Commands) term_list() ![]TerminalSessionInfo {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_terminal_session_info_3373(&(host_reply.value))!
+	return decode_terminal_session_info_3373(&(host_reply.value)) or { return err }
 }
 
 // Upstream command: termResize; wire: term_resize; typedError invocation.
@@ -8628,7 +8628,7 @@ pub fn (mut client Commands) vcs_detected_git() !NullableString {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_nullable_string_1321(&(host_reply.value))!
+	return decode_nullable_string_1321(&(host_reply.value)) or { return err }
 }
 
 // /**  Directory Mappings: the repository roots detection finds, before any are excluded or added. */
@@ -8657,7 +8657,7 @@ pub fn (mut client Commands) vcs_diff_hunks(old_text string, new_text string) ![
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_line_hunk_3396(&(host_reply.value))!
+	return decode_line_hunk_3396(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -9762,7 +9762,7 @@ pub fn (mut client Commands) window_begin_prompt() !bool {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_bool_1319(&(host_reply.value))!
+	return decode_bool_1319(&(host_reply.value)) or { return err }
 }
 
 // Upstream command: windowCloseContext; wire: window_close_context; direct invocation.
@@ -9772,7 +9772,7 @@ pub fn (mut client Commands) window_close_context() !CloseContext {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_close_context_208(&(host_reply.value))!
+	return decode_close_context_208(&(host_reply.value)) or { return err }
 }
 
 // /**  Release the opening window's reservation after navigation or cancellation. */
@@ -9792,7 +9792,7 @@ pub fn (mut client Commands) window_cycle(forward bool) !json2.Null {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -9816,7 +9816,7 @@ pub fn (mut client Commands) window_end_prompt() !json2.Null {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -9841,7 +9841,7 @@ pub fn (mut client Commands) window_group_cancel_close() !json2.Null {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_json2_null_3091(&(host_reply.value))!
+	return decode_json2_null_3091(&(host_reply.value)) or { return err }
 }
 
 // Upstream command: windowGroupClose; wire: window_group_close; typedError invocation.
@@ -9927,7 +9927,7 @@ pub fn (mut client Commands) window_is_fullscreen() !bool {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_bool_1319(&(host_reply.value))!
+	return decode_bool_1319(&(host_reply.value)) or { return err }
 }
 
 // /**  Opens an empty (welcome) window; returns its label. */
@@ -10119,7 +10119,7 @@ pub fn (mut client Commands) window_ready_to_close() !bool {
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_bool_1319(&(host_reply.value))!
+	return decode_bool_1319(&(host_reply.value)) or { return err }
 }
 
 // /**  Appearance › Smooth scrolling for this window's web view (Linux only) */
@@ -10161,7 +10161,7 @@ pub fn (mut client Commands) window_take_launch() !NullableWindowTakeLaunchResul
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_nullable_window_take_launch_result_value_3451(&(host_reply.value))!
+	return decode_nullable_window_take_launch_result_value_3451(&(host_reply.value)) or { return err }
 }
 
 // /**
@@ -10175,7 +10175,7 @@ pub fn (mut client Commands) window_take_settings_init() !SettingsWindowInitSeri
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_settings_window_init_serialize_1108(&(host_reply.value))!
+	return decode_settings_window_init_serialize_1108(&(host_reply.value)) or { return err }
 }
 
 // Upstream command: windowToggleFullscreen; wire: window_toggle_fullscreen; typedError invocation.
@@ -10252,7 +10252,7 @@ pub fn (mut client Commands) wsl_resolve(path string) !NullableWslResolveResultV
 	if host_reply.rejected {
 		return RejectedValueError{ value: host_reply.value }
 	}
-	return decode_nullable_wsl_resolve_result_value_3453(&(host_reply.value))!
+	return decode_nullable_wsl_resolve_result_value_3453(&(host_reply.value)) or { return err }
 }
 
 // /**

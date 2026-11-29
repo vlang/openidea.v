@@ -3,7 +3,7 @@ NODE ?= node
 PYTHON ?= python3
 VFLAGS ?=
 
-.PHONY: all build check check-all test audit generate ui ui-check clean
+.PHONY: all build check check-all test ownership-check audit generate ui ui-check clean
 
 all: build
 
@@ -23,6 +23,9 @@ test:
 	mkdir -p bin
 	$(V) -nocache -ownership $(VFLAGS) -o bin/runtime_tests bindings/runtime_test.v
 	./bin/runtime_tests
+
+ownership-check:
+	$(PYTHON) scripts/check_ownership.py --v "$(V)"
 
 audit:
 	$(NODE) scripts/audit_translation.cjs

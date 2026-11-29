@@ -1,0 +1,95 @@
+// This fixture must compile and run with the real translated bindings.
+module main
+
+import bindings
+import json2
+
+struct OwnershipHost {
+mut:
+	calls int
+}
+
+fn (mut host OwnershipHost) invoke(command string, args map[string]json2.Any) !bindings.InvokeReply {
+	host.calls++
+	if command == 'term_default_shell' {
+		assert args.len == 0
+		return bindings.InvokeReply{
+			value: json2.Any('/bin/sh'.to_owned())
+		}
+	}
+	assert command in ['agent_archive', 'agent_answer_question', 'cancel_request']
+	assert args.len > 0
+	return bindings.InvokeReply{
+		value: json2.Null{}
+	}
+}
+
+fn main() {
+	$if ownership ? {
+	} $else {
+		$compile_error('the ownership contract requires -ownership')
+	}
+
+	mut client := bindings.new_commands(OwnershipHost{})
+	task := 'owned task'.to_owned()
+	// A clone is consumed; the original remains owned by this scope.
+	first := client.agent_archive(task.clone()) or { panic(err) }
+	assert first.status == .ok
+	assert task == 'owned task'
+	// A mutable receiver is borrowed for the call, so the client remains usable.
+	second := client.agent_archive(task.clone()) or { panic(err) }
+	assert second.status == .ok
+	assert task == 'owned task'
+
+	// Codec arguments borrow their source; two borrows and subsequent reuse work.
+	wire1 := bindings.encode_string_1313(&task)
+	wire2 := bindings.encode_string_1313(&task)
+	assert wire1 == wire2
+	assert task == 'owned task'
+
+	// For fallible owned results, use explicit `or` on the pinned compiler.
+	// A cloned decoded string can be transferred while the original stays owned.
+	mut string_raw := json2.decode[json2.Any]('"decoded text"') or { panic(err) }
+	decoded := bindings.decode_string_1313(&string_raw) or { panic(err) }
+	boxed_text := bindings.make_nullable_string(decoded.clone())
+	string_raw = json2.Any('new input'.to_owned())
+	assert boxed_text.value[0] == 'decoded text'
+	assert decoded == 'decoded text'
+	assert string_raw is string
+	assert string_raw == 'new input'
+	// Direct command string results use the same explicit error-handling pattern.
+	shell := client.term_default_shell() or { panic(err) }
+	boxed_shell := bindings.make_nullable_string(shell.clone())
+	assert boxed_shell.value[0] == '/bin/sh'
+	assert shell == '/bin/sh'
+
+	// Decoded values own their data and survive replacement of their input.
+	mut raw := json2.decode[json2.Any]('{"kind":"stuck","holders":[[12,"worker"]]}') or {
+		panic(err)
+	}
+	state := bindings.decode_abort_state_1(&raw) or { panic(err) }
+	state_wire := bindings.encode_abort_state_1(&state)
+	raw = json2.Any('replacement'.to_owned())
+	if state is bindings.AbortStateStuck {
+		assert state.holders[0].item0 == 12
+		assert state.holders[0].item1 == 'worker'
+	} else {
+		panic('wrong decoded variant')
+	}
+	assert raw is string
+	assert raw == 'replacement'
+	assert state_wire is map[string]json2.Any
+
+	// The populated aggregate is transferred into the command, not reused.
+	answer := bindings.make_nullable_string(task.clone())
+	result := client.agent_answer_question(task.clone(), 'question', answer) or { panic(err) }
+	assert result.status == .ok
+	assert task == 'owned task'
+
+	// Scalar-only aliases remain copyable, as required by the ownership guide.
+	request := bindings.RequestId(73)
+	client.cancel_request(request) or { panic(err) }
+	client.cancel_request(request) or { panic(err) }
+	assert request == 73
+	println('ownership contract positive fixture passed')
+}

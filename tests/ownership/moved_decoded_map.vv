@@ -1,0 +1,13 @@
+// Expected: explicitly handled result maps transfer to their consumer.
+module main
+
+import bindings
+import json2
+
+fn main() {
+	raw := json2.decode[json2.Any]('{"key":"owned value"}') or { panic(err) }
+	decoded := bindings.decode_map_string_string_1422(&raw) or { panic(err) }
+	container := bindings.make_optional_map_string(decoded)
+	println(container.is_set)
+	println(decoded)
+}

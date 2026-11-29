@@ -1,0 +1,12 @@
+// Expected: the generated command cannot consume an actively borrowed owner.
+module main
+
+import bindings
+
+fn main() {
+	mut client := bindings.new_commands(bindings.MissingHost{})
+	task := 'owned task'.to_owned()
+	borrowed := &task
+	client.agent_archive(task) or {}
+	println(*borrowed)
+}

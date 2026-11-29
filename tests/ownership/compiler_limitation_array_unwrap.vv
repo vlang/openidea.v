@@ -1,0 +1,14 @@
+// Known upstream checker limitation: array ownership is lost at `!`.
+// Acceptance is reported as a limitation, not an ownership rejection.
+module main
+
+import bindings
+import json2
+
+fn main() {
+	raw := json2.decode[json2.Any]('["owned item"]')!
+	decoded := bindings.decode_string_1323(&raw)!
+	container := bindings.make_optional_array_string(decoded)
+	println(container.is_set)
+	println(decoded)
+}

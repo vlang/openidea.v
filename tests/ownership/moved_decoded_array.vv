@@ -1,0 +1,13 @@
+// Expected: explicitly handled result arrays transfer to their consumer.
+module main
+
+import bindings
+import json2
+
+fn main() {
+	raw := json2.decode[json2.Any]('["owned item"]') or { panic(err) }
+	decoded := bindings.decode_string_1323(&raw) or { panic(err) }
+	container := bindings.make_optional_array_string(decoded)
+	println(container.is_set)
+	println(decoded)
+}

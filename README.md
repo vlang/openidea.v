@@ -19,15 +19,22 @@ rank    bytes    lines    upstream-relative-path
 ```
 
 Files are sorted by byte size descending, with path ascending to break ties.
-All Git-tracked `.rs`, `.ts`, `.tsx`, `.mts`, and `.cts` files are eligible,
-including generated files, declarations, and tests. The upstream checkout has
-5,041 eligible files. The first three are:
+Git-tracked `.rs`, `.ts`, `.tsx`, `.mts`, and `.cts` files are eligible,
+including generated files and declarations. **Tests are excluded**, together
+with test fixtures, mocks, doctest helpers, benchmarks, and evaluation/smoke
+harnesses. The pinned checkout has **2,886 eligible files** after excluding
+2,155 test/support files from the original 5,041 sources. The first three are:
 
 | Rank | Bytes | Lines | Source |
 | --- | ---: | ---: | --- |
 | 1 | 792,845 | 16,476 | `src/bindings.ts` |
-| 2 | 425,446 | 8,802 | `crates/ide-lsp/tests/mock_server.rs` |
-| 3 | 387,453 | 8,118 | `crates/ide-host/tests/plugins.rs` |
+| 2 | 290,104 | 6,716 | `crates/ide-agent/src/lib.rs` |
+| 3 | 252,503 | 5,788 | `crates/ide-host/src/plugins/api.rs` |
+
+The exclusion rules are recorded in `source.json` and enforced by both the
+ranker and the independent auditor. They use exact directory, filename, and
+helper-path rules. Production test-running features and files with embedded
+Rust unit tests remain eligible; the word `test` alone does not exclude a file.
 
 To regenerate the ranking from the same pinned checkout:
 
@@ -106,7 +113,8 @@ Direct commands return `!T` without a `CallResult` envelope. A rejected JSON
 value is retained in `RejectedValueError`.
 
 Commands use a synchronous native boundary. `spawn_call[T]` schedules a call on
-a V worker and returns `thread !T`; `.wait()!` retrieves its result. Transfer a
+a V worker and returns `thread !T`; `.wait() or { return err }` retrieves its
+result inside a fallible function while retaining ownership tracking. Transfer a
 worker's host/client into its closure and keep blocking work off the `ui2` event
 thread. No browser, JavaScript runtime, Promise polyfill or webview is used.
 
@@ -126,6 +134,7 @@ against V commit
 make build V=/path/to/v
 ./bin/check_bindings
 make test V=/path/to/v
+make ownership-check V=/path/to/v
 make check-all V=/path/to/v VFLAGS="-cc gcc"  # emit and link all wrappers/codecs
 ```
 
@@ -140,6 +149,22 @@ Rust implementation bodies in this first file to translate. The V port still
 uses actual ownership checking: command arguments and replies own their data,
 codecs borrow through `&T`, copied JSON data is cloned explicitly, and registered
 callbacks own their endpoints. No ownership checks are disabled in the port.
+
+Importing the bindings without ownership mode now fails at compile time. The
+[`ownership-check`](scripts/check_ownership.py) target checks the actual API:
+valid clones and borrows must compile and run; reusing moved command arguments,
+aggregates or decoded results, moving a borrowed value, and compiling without
+ownership mode must fail with the expected diagnostic.
+
+Generated decoders and channel delivery use explicit `or { return err }` error
+handling to retain move tracking for fallible strings, arrays and maps. Use an
+explicit `or { ... }` branch at calling sites too. The validated V revision's
+`!` shorthand has an upstream ownership-inference limitation; the contract suite
+keeps and reports three reproducers. The supported calling form and the
+limitation are documented in the ownership notes.
+
+See [`OWNERSHIP.md`](OWNERSHIP.md) for the concrete ownership mapping and its
+comparison with the [V ownership guide](https://github.com/vlang/v/blob/master/doc/ownership.md).
 
 ## Native ui2 demo
 

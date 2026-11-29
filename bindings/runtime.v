@@ -52,7 +52,8 @@ pub fn new_commands(host Host) Commands {
 }
 
 // spawn_call is the native equivalent of scheduling a Promise-producing call.
-// Move a host/client into the worker closure, then use .wait()! for its result.
+// Move a host/client into the worker closure. Receive an owning result with
+// .wait() or { return err } to preserve ownership in the pinned V checker.
 // ui2 callbacks should schedule blocking host work instead of waiting on it.
 pub fn spawn_call[T](work fn () !T) thread !T {
 	return spawn work()
@@ -109,7 +110,7 @@ struct TypedChannelHandler[T] {
 }
 
 fn (handler &TypedChannelHandler[T]) dispatch(value &json2.Any) ! {
-	decoded := handler.decode(value)!
+	decoded := handler.decode(value) or { return err }
 	handler.channel.deliver(decoded)!
 }
 

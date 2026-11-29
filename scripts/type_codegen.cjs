@@ -17,7 +17,9 @@ function createTypeGenerator(ts, sf) {
     d.encoderName = `encode_${snake(v).slice(0,180)}_${d.id}`;
     d.decoderName = `decode_${snake(v).slice(0,180)}_${d.id}`;
     d.encode = expr => `${d.encoderName}(&(${expr}))`;
-    d.decode = expr => `${d.decoderName}(&(${expr}))!`;
+    // Explicit error branches retain owned string/array/map results in the
+    // pinned V checker; postfix `!` currently loses that ownership information.
+    d.decode = expr => `${d.decoderName}(&(${expr})) or { return err }`;
     defs.push(d);
     return d;
   }
@@ -256,21 +258,21 @@ function createTypeGenerator(ts, sf) {
     }
   }
   function decBody(d) {
-    const child=(x,e)=>`${x.decoderName}(${e})!`;
+    const child=(x,e)=>`${x.decoderName}(${e}) or { return err }`;
     const result=expr=>`return ${cast(d,expr)}`;
     switch(d.kind){
-      case 'string':return result('require_string(raw)!');
-      case 'number':return result('require_number(raw)!');
-      case 'boolean':return result('require_boolean(raw)!');
+      case 'string':return result('require_string(raw) or { return err }');
+      case 'number':return result('require_number(raw) or { return err }');
+      case 'boolean':return result('require_boolean(raw) or { return err }');
       case 'null':return `if raw !is json2.Null { return error('expected null') }\n${result('json2.Null{}')}`;
       case 'json':return result('clone_json(raw)');
-      case 'enum':return `text := require_string(raw)!\nreturn match text {\n${d.values.map((s,i)=>`\t${quote(s)} { ${d.v}.${d.members[i]} }`).join('\n')}\n\telse { return error('invalid ${d.v}: \${text}') }\n}`;
+      case 'enum':return `text := require_string(raw) or { return err }\nreturn match text {\n${d.values.map((s,i)=>`\t${quote(s)} { ${d.v}.${d.members[i]} }`).join('\n')}\n\telse { return error('invalid ${d.v}: \${text}') }\n}`;
       case 'alias':return result(child(d.inner,'raw'));
       case 'nullable':return `if raw is json2.Null { return ${d.v}{is_null: true} }\nreturn ${d.v}{is_null: false, value: [${child(d.inner,'raw')}]}`;
       case 'optional':return `return ${d.v}{is_set: true, value: [${child(d.inner,'raw')}]}`;
-      case 'channel':return `text := require_string(raw)!\nif !text.starts_with('__CHANNEL__:') { return error('invalid channel token') }\nreturn ${d.v}{id: text.all_after('__CHANNEL__:').u64()}`;
-      case 'array':return `if raw !is []json2.Any { return error('expected array') }\nmut out := []${d.inner.v}{cap: raw.len}\nfor i in 0 .. raw.len { out << ${child(d.inner,'&raw[i]')} }\n${result('out')}`;
-      case 'map':return `if raw !is map[string]json2.Any { return error('expected object') }\nmut out := map[string]${d.inner.v}{}\nfor key, item in raw { out[key.clone()] = ${child(d.inner,'item')} }\n${result('out')}`;
+      case 'channel':return `text := require_string(raw) or { return err }\nif !text.starts_with('__CHANNEL__:') { return error('invalid channel token') }\nreturn ${d.v}{id: text.all_after('__CHANNEL__:').u64()}`;
+      case 'array':return `if raw !is []json2.Any { return error('expected array') }\nmut out := []${d.inner.v}{cap: raw.len}\nfor i in 0 .. raw.len {\n decoded := ${child(d.inner,'&raw[i]')}\n out << decoded\n}\n${result('out')}`;
+      case 'map':return `if raw !is map[string]json2.Any { return error('expected object') }\nmut out := map[string]${d.inner.v}{}\nfor key, item in raw {\n decoded := ${child(d.inner,'item')}\n insert_map_value_${d.id}(mut out, key.clone(), decoded)\n}\n${result('out')}`;
       case 'tuple':return `if raw !is []json2.Any { return error('expected tuple') }\nif raw.len != ${d.items.length} { return error('expected ${d.items.length}-element tuple') }\nreturn ${d.v}{\n${d.items.map((x,i)=>`\titem${i}: ${child(x,`&raw[${i}]`)}`).join('\n')}\n}`;
       case 'object':{
         const out=[`if raw !is map[string]json2.Any { return error('expected ${d.v} object') }`];
@@ -286,11 +288,16 @@ function createTypeGenerator(ts, sf) {
         }
         out.push(`return ${d.v}{`,...d.fields.map(f=>`\t${f.v}: field_${f.v}`),'}');return out.join('\n');
       }
-      case 'sum':return `// Overlapping Serialize/Deserialize shapes must retain the most input fields.\nmut best := ?${d.v}(none)\nmut best_score := -1\n`+d.variants.map(x=>`if decoded := ${x.decoderName}(raw) {\n encoded := ${x.encoderName}(&decoded)\n if wire_equal(raw, &encoded) { return ${d.v}(decoded) }\n score := retained_json_score(raw, &encoded)\n if score > best_score { best_score = score; best = ${d.v}(decoded) }\n}`).join('\n')+`\nreturn best or { return error('value does not match any ${d.v} variant') }`;
+      // Each single-attempt loop preserves ownership through an explicit `or`.
+      // Keep only the winning index across scopes: the pinned checker rejects
+      // an optional owning accumulator moved out after early-returning loops.
+      // Only a non-exact fallback winner needs one additional, pure decode.
+      case 'sum':return `// Overlapping Serialize/Deserialize shapes must retain the most input fields.\nmut best_variant := -1\nmut best_score := -1\n`+d.variants.map((x,i)=>`for {\n decoded := ${x.decoderName}(raw) or { break }\n encoded := ${x.encoderName}(&decoded)\n if wire_equal(raw, &encoded) { return ${d.v}(decoded) }\n score := retained_json_score(raw, &encoded)\n if score > best_score { best_score = score; best_variant = ${i} }\n break\n}`).join('\n')+`\nmatch best_variant {\n`+d.variants.map((x,i)=>` ${i} { return ${d.v}(${child(x,'raw')}) }`).join('\n')+`\n else { return error('value does not match any ${d.v} variant') }\n}`;
       default:throw new Error('No decoder '+d.kind);
     }
   }
   const runtime = `// Codec helpers borrow input trees and return independent owned storage.
+// Explicit error branches preserve ownership across fallible payload extraction.
 fn require_string(raw &json2.Any) !string {
  if raw is string { return raw.clone() }
  return error('expected string')
@@ -396,7 +403,11 @@ fn wire_equal(raw &json2.Any, encoded &json2.Any) bool {
   function render(){
     const header='// Translated from OpenIDEA src/bindings.ts; regenerate with scripts/generate_bindings.cjs.\n// Modified from the original TypeScript: native V types and owned JSON codecs.\nmodule bindings\n\nimport json2\n\n';
     const types=header+defs.map(def).filter(Boolean).join('\n\n')+'\n';
-    const codecs=header+runtime+'\n'+defs.map(d=>`pub fn ${d.encoderName}(value &${d.v}) json2.Any {\n${encBody(d).split('\n').map(x=>'\t'+x).join('\n')}\n}\n\npub fn ${d.decoderName}(raw &json2.Any) !${d.v} {\n${decBody(d).split('\n').map(x=>'\t'+x).join('\n')}\n}`).join('\n\n')+'\n';
+    // Concrete helpers borrow the destination map and consume its new key and
+    // value. This avoids nested dynamic-map return bookkeeping in the pinned
+    // checker without extra copies or generic alias specialization problems.
+    const insertionHelper=d=>d.kind==='map'?`// Borrow the destination and transfer the new key/value exactly once.\nfn insert_map_value_${d.id}(mut destination map[string]${d.inner.v}, key string, value ${d.inner.v}) {\n\tdestination[key] = value\n}\n\n`:'';
+    const codecs=header+runtime+'\n'+defs.map(d=>insertionHelper(d)+`pub fn ${d.encoderName}(value &${d.v}) json2.Any {\n${encBody(d).split('\n').map(x=>'\t'+x).join('\n')}\n}\n\npub fn ${d.decoderName}(raw &json2.Any) !${d.v} {\n${decBody(d).split('\n').map(x=>'\t'+x).join('\n')}\n}`).join('\n\n')+'\n';
     return {types,codecs,stats:{exported_types:aliases.length,native_types:defs.filter(x=>x.named).length,codec_pairs:defs.length},descriptors:defs};
   }
   return {type,render,names:top,types:defs,snake,ident,quote,canonicalGeneric};

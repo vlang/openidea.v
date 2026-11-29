@@ -1,0 +1,11 @@
+// Expected: the actual generated command consumes its owned string argument.
+module main
+
+import bindings
+
+fn main() {
+	mut client := bindings.new_commands(bindings.MissingHost{})
+	task := 'owned task'.to_owned()
+	client.agent_archive(task) or {}
+	println(task)
+}

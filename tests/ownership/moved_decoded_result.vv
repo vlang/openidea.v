@@ -1,0 +1,14 @@
+// Expected: the codec transfers an owned return value to its caller.
+module main
+
+import bindings
+import json2
+
+fn main() {
+	raw := json2.decode[json2.Any]('"owned result"') or { panic(err) }
+	// Explicit error handling preserves primitive result ownership in pinned V.
+	decoded := bindings.decode_string_1313(&raw) or { panic(err) }
+	container := bindings.make_nullable_string(decoded)
+	println(container.is_null)
+	println(decoded)
+}

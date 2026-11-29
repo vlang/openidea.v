@@ -30,14 +30,57 @@ inventory alone:
 | Exported source types | 1,304 |
 | Original comments, preserving order and multiplicity | 4,011 |
 | Ranked source records | 100 |
+| Decoder result extractions checked for ownership-preserving control flow | 10,221 |
 
 Checks include exact wire command identifiers, JSON argument keys **and the V
 parameter encoded for each key**, source and V signatures, error propagation,
 typed versus direct result handling, channel registration, and snapshot hashes.
+The audit also checks that fallible decoder extraction uses explicit `or`
+branches and preserves the original error or skips only a failed union candidate.
 All 100 ranking records were also independently compared with `git ls-tree`
-blob sizes and source line counts. There are 5,041 eligible upstream sources.
+blob sizes and source line counts. The revised ranking excludes tests, test
+fixtures, mocks, doctest helpers, benchmarks and evaluation/smoke harnesses:
+**2,886 eligible sources** remain from the original 5,041, with **2,155 excluded**.
+All 100 rows independently match the policy and pinned upstream contents.
+Exactly 23 entries from the earlier top 100 were replaced. The largest source
+remains `src/bindings.ts`.
 
 Reproduce the audit with `npm ci && make audit`.
+
+## Ownership follow-up
+
+The current official ownership guide was reviewed at revision
+`c23cc1e8421aef547fe555768709e7408c9e2eea`. The port uses its documented ownership
+rules for values, inferred owning aggregates, read-only borrows, mutable receiver
+borrows, explicit cloning and owned return values. See [`OWNERSHIP.md`](OWNERSHIP.md)
+for the mapping and corresponding Rust command signatures.
+
+The new module guard requires ownership mode for every importing program.
+`make ownership-check V=/path/to/v` runs an actual binding fixture and verifies
+eight expected compile failures for ownership violations or an absent ownership
+flag. The checker requires the expected diagnostic, so unrelated failures cannot
+produce false passes.
+
+Required ownership contracts: **passed**. The positive fixture compiled and
+ran natively; all eight misuse/missing-flag fixtures failed with their specific
+expected ownership diagnostics.
+
+Additional probes found a V compiler limitation for string, array and map results:
+`value := operation()!` can lose move tracking even if `operation` returns an
+explicitly owned payload. Actual binding decoders correctly reject reuse
+after a move when called with `or { panic(err) }`. The committed suite retains
+three shorthand reproducers and reports these known limitations separately. It does
+not weaken the strict ownership checks or treat unrelated compiler errors as
+successful checks. The relevant ownership-checker file is unchanged in the
+reviewed guide revision. See [`OWNERSHIP.md`](OWNERSHIP.md) for the supported
+calling pattern.
+
+The final ownership-suite report has status
+`passed_with_known_compiler_limitations`, one native positive case, eight required
+negative cases, all three shorthand limitations reproduced, and an empty
+`failures` list. The limitations are not counted as successful ownership
+rejections; a future compiler fix is reported when the corresponding probe starts
+rejecting the misuse.
 
 ## Ownership compilation
 
@@ -58,10 +101,11 @@ so the C backend must emit and link every translated wrapper and codec:
 make check-all V=/path/to/v
 ```
 
-Whole-surface result: **passed**, with zero compiler diagnostics. The checked
-command used `-cc gcc` and completed in approximately 204 seconds. The linked
-binary ran successfully. Native symbol inspection confirmed all **963 command
-methods**, **3,455 encoders**, and **3,455 decoders** in the executable, including
+Whole-surface follow-up result: **passed**, with zero compiler diagnostics. The
+final build used `-nocache -cc gcc` and ran separately after a concurrent attempt
+was killed. The newly linked executable ran successfully. Native symbol
+inspection confirmed all **963 command methods**, **3,455 encoders**, **3,455
+decoders**, and **42 map insertion helpers** in that executable, including
 functions that the smoke program does not call. The generated binary and
 intermediate C files are not committed.
 
@@ -70,7 +114,7 @@ owned string and then reading it fails with `use of moved value`. The positive
 counterpart borrows the original, clones deliberately, and consumes the clone.
 No ownership checks are disabled and the V compiler is unmodified.
 
-## Runtime regression tests — all 18 passed
+## Runtime regression tests — all 20 passed
 
 The test executable compiled under ownership with no diagnostics and completed
 with exit status 0. Reproduce with `make test V=/path/to/v`, which runs:
@@ -106,6 +150,11 @@ The suite covers:
 16. Asynchronous worker results and error propagation.
 17. Distinct serialize/deserialize wire keys, including hyphenated keys.
 18. Rejection of forbidden properties from source `?: never` constraints.
+19. Repeated string-union decoding with owned payloads surviving replacement of
+    the original input. The union/tuple regression also covers the scored fallback
+    path triggered by an additional unknown input property.
+20. Decoded nested maps retaining every inserted value after the original input
+    is replaced.
 
 The fixtures are in-memory hosts. They do not run real IDE backend commands or
 exercise modules that have not yet been translated.
@@ -126,6 +175,13 @@ pinned compiler:
   caller's input when a union decoder tries multiple alternatives.
 - Event dispatch invokes the stored interface projection directly, preserving
   the registered endpoint across repeated deliveries.
+- Fallible decoder payload extraction uses explicit `or` branches. Union
+  alternatives keep a copyable winner index and decode a non-exact fallback
+  winner once more, preserving selection semantics without retaining an owning
+  optional candidate across early-returning loops.
+- Concrete map insertion helpers borrow the destination and consume each key
+  and decoded value once. They avoid the pinned checker's nested-map return
+  bookkeeping issue without copying decoded payloads.
 
 These choices do not replace the API with untyped JSON or remove source fields.
 

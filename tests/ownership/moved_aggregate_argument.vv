@@ -1,0 +1,14 @@
+// Expected: ownership is inferred from aggregate fields, including literal data.
+module main
+
+import bindings
+
+fn main() {
+	mut client := bindings.new_commands(bindings.MissingHost{})
+	answer := bindings.NullableString{
+		is_null: false
+		value:   ['payload']
+	}
+	client.agent_answer_question('task', 'question', answer) or {}
+	println(answer.is_null)
+}

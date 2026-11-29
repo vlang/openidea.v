@@ -1,0 +1,12 @@
+// Expected: a direct command string result transfers to its consumer.
+module main
+
+import bindings
+
+fn main() {
+	mut client := bindings.new_commands(bindings.MissingHost{})
+	shell := client.term_default_shell() or { panic(err) }
+	container := bindings.make_nullable_string(shell)
+	println(container.is_null)
+	println(shell)
+}
