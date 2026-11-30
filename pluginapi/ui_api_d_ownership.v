@@ -183,12 +183,17 @@ pub fn (api &PluginApi) reveal_view(scope &Scope, view &string) ! {
 	api.shared.emit(scope, Event{ kind: .reveal_view, plugin: api.id().clone(), key: view.clone() })
 }
 
+fn settings_page_copy(target &OpenSettings) ?string {
+	if page := target.page { return page.clone() }
+	return none
+}
+
 pub fn (api &PluginApi) open_settings(scope &Scope, target OpenSettings) ! {
 	_ = from_window(scope, &literal_18fefe6531) or { return err }
 	if !target.permissions {
 		items := api.shared.ui_items(&literal_7c6ffffbc1, api.id())
 		if items.len == 0 { return not_found('the plugin declares no settings') }
-		if page := target.page {
+		if page := settings_page_copy(&target) {
 			if page !in items[0].pages {
 				return not_found('the plugin declares no settings page ${page}')
 			}

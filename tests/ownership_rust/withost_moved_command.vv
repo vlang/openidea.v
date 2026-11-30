@@ -1,0 +1,10 @@
+module main
+import withost
+import pluginapi
+fn main() {
+ api := pluginapi.new_api(pluginapi.Package{}, pluginapi.new_shared())
+ mut store := withost.new_store(api, withost.StoreConfig{granted:[pluginapi.Capability{kind:.process,key:'tool'.to_owned()}]})
+ command := pluginapi.ProcessCommand{program:'tool'.to_owned(),args:['one'.to_owned()]}
+ _ := store.command(command) or {panic(err)}
+ println(command.program)
+}

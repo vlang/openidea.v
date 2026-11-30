@@ -1,0 +1,15 @@
+module main
+import withost
+import pluginapi
+fn main() {
+ program := 'tool'.to_owned()
+ api := pluginapi.new_api(pluginapi.Package{}, pluginapi.new_shared())
+ mut store := withost.new_store(api, withost.StoreConfig{granted:[pluginapi.Capability{kind:.process,key:program.clone()}]})
+ command := pluginapi.ProcessCommand{program:program.clone(),args:['one'.to_owned()]}
+ retained := command.clone()
+ result := store.command(command) or {panic(err)}
+ assert result.program == program
+ assert retained.args == ['one']
+ resource := store.new_invocation() or {panic(err)}
+ store.drop_invocation(resource)
+}

@@ -1,7 +1,8 @@
 # Ownership in the V translation
 
 The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`,
-`pluginhost`, `windowmanager`, `sdkapply`, and `projecthost` modules require
+`pluginhost`, `windowmanager`, `sdkapply`, `projecthost`, `withost`, `hostlsp`,
+and `pluginruntime` modules require
 **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
@@ -133,6 +134,15 @@ The rank 7–9 fixtures additionally check launch snapshots, SDK configuration
 clones and shared project/host ownership. Required negative cases transfer an
 owned window launch, SDK run command and host configuration path, then verify
 that reuse is rejected. Every new module has its own missing-ownership guard.
+
+Ranks 10–12 add native plugin resource ownership, host language-request/session
+state and component call supervision. The runtime owns the actual WIT host
+store, so task handles, invocation data, cancellation and budgets are shared
+with host imports throughout each guest call. Owned request/response records
+cross the service boundaries explicitly; retained snapshots clone their data.
+Each module adds positive ownership fixtures, a moved-input rejection and its
+own missing-ownership guard. The native engine interface remains an external
+integration boundary and does not imply that Wasmtime has been translated.
 
 The LSP port uses owned result channels instead of arrays of `thread T` for
 owning result types: the pinned compiler emits invalid cleanup code for that
@@ -268,5 +278,5 @@ dependency.
 
 The optional native `ui2` demo is separate and does not import the bindings.
 Its previously documented upstream ownership and native-library limitations
-remain in effect. These do not disable ownership checking in any of the nine
+remain in effect. These do not disable ownership checking in any of the twelve
 translated modules or authorize introducing a browser UI.

@@ -1,5 +1,21 @@
 # Third-party licenses
 
+## Rust Unicode character properties
+
+`hostlsp/unicode_d_ownership.v` contains native V ranges derived from the
+`Alphabetic` and `General_Category=Number` tables in
+[Rust 1.96.0's Unicode data](https://github.com/rust-lang/rust/blob/1.96.0/library/core/src/unicode/unicode_data.rs).
+The data uses Unicode 17.0.0 and preserves Rust's `char::is_alphanumeric`
+classification for completion prefixes. The exact source Git blob is
+`f602cd5c5b6b3c829f9897abb98dbbd7deca83b3`; `hostlsp/generate_unicode.py`
+checks this identity before regenerating the ranges. Rust explicitly assigns
+this data file the Unicode-3.0 license in its
+[REUSE metadata](https://github.com/rust-lang/rust/blob/1.96.0/REUSE.toml).
+Copyright 1991-2024 Unicode, Inc. The complete license is retained in
+[hostlsp/UNICODE_LICENSE.txt](hostlsp/UNICODE_LICENSE.txt). The transformation
+unions the two properties with ASCII letters and digits into sorted half-open
+ranges and implements their lookup in V.
+
 ## Project type icons
 
 `src/ui/brands/*.svg` use the unmodified logo paths from

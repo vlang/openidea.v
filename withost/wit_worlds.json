@@ -1,0 +1,366 @@
+[
+  {
+    "module": "bindings",
+    "world": "plugin",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/workspace.project": "super::ProjectRes",
+      "openidea:plugin/editor.text-editor": "super::EditorRes",
+      "openidea:plugin/invocation.invocation": "super::InvocationRes",
+      "openidea:plugin/tasks.task": "super::TaskRes",
+      "openidea:plugin/process.child": "super::ChildRes",
+      "openidea:plugin/ipc.connection": "super::ConnectionRes",
+      "openidea:plugin/net.websocket": "super::WebSocketRes",
+      "openidea:plugin/net.response-stream": "super::ResponseStreamRes",
+      "openidea:plugin/auth.loopback": "super::LoopbackRes"
+    }
+  },
+  {
+    "module": "syntax_bindings",
+    "world": "plugin-syntax",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types",
+      "openidea:plugin/log": "super::bindings::openidea::plugin::log",
+      "openidea:plugin/ui": "super::bindings::openidea::plugin::ui",
+      "openidea:plugin/storage": "super::bindings::openidea::plugin::storage",
+      "openidea:plugin/workspace": "super::bindings::openidea::plugin::workspace",
+      "openidea:plugin/editor": "super::bindings::openidea::plugin::editor",
+      "openidea:plugin/decorations": "super::bindings::openidea::plugin::decorations",
+      "openidea:plugin/invocation": "super::bindings::openidea::plugin::invocation",
+      "openidea:plugin/vcs": "super::bindings::openidea::plugin::vcs",
+      "openidea:plugin/build": "super::bindings::openidea::plugin::build",
+      "openidea:plugin/commit": "super::bindings::openidea::plugin::commit",
+      "openidea:plugin/events": "super::bindings::openidea::plugin::events",
+      "openidea:plugin/tasks": "super::bindings::openidea::plugin::tasks",
+      "openidea:plugin/diagnostics": "super::bindings::openidea::plugin::diagnostics",
+      "openidea:plugin/net": "super::bindings::openidea::plugin::net",
+      "openidea:plugin/secrets": "super::bindings::openidea::plugin::secrets",
+      "openidea:plugin/run": "super::bindings::openidea::plugin::run",
+      "openidea:plugin/process": "super::bindings::openidea::plugin::process",
+      "openidea:plugin/output": "super::bindings::openidea::plugin::output",
+      "openidea:plugin/auth": "super::bindings::openidea::plugin::auth",
+      "openidea:plugin/command-runner": "super::bindings::openidea::plugin::command_runner",
+      "openidea:plugin/language-servers": "super::bindings::openidea::plugin::language_servers",
+      "openidea:plugin/ipc": "super::bindings::openidea::plugin::ipc",
+      "openidea:plugin/fs": "super::bindings::openidea::plugin::fs",
+      "openidea:plugin/views": "super::bindings::openidea::plugin::views",
+      "openidea:plugin/settings": "super::bindings::openidea::plugin::settings",
+      "openidea:plugin/database": "super::bindings::openidea::plugin::database",
+      "openidea:plugin/mcp": "super::bindings::openidea::plugin::mcp",
+      "openidea:plugin/extensions": "super::bindings::openidea::plugin::extensions"
+    }
+  },
+  {
+    "module": "hover_actions_bindings",
+    "world": "plugin-hover-actions",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types",
+      "openidea:plugin/log": "super::bindings::openidea::plugin::log",
+      "openidea:plugin/ui": "super::bindings::openidea::plugin::ui",
+      "openidea:plugin/storage": "super::bindings::openidea::plugin::storage",
+      "openidea:plugin/workspace": "super::bindings::openidea::plugin::workspace",
+      "openidea:plugin/editor": "super::bindings::openidea::plugin::editor",
+      "openidea:plugin/decorations": "super::bindings::openidea::plugin::decorations",
+      "openidea:plugin/invocation": "super::bindings::openidea::plugin::invocation",
+      "openidea:plugin/vcs": "super::bindings::openidea::plugin::vcs",
+      "openidea:plugin/build": "super::bindings::openidea::plugin::build",
+      "openidea:plugin/commit": "super::bindings::openidea::plugin::commit",
+      "openidea:plugin/events": "super::bindings::openidea::plugin::events",
+      "openidea:plugin/tasks": "super::bindings::openidea::plugin::tasks",
+      "openidea:plugin/diagnostics": "super::bindings::openidea::plugin::diagnostics",
+      "openidea:plugin/net": "super::bindings::openidea::plugin::net",
+      "openidea:plugin/secrets": "super::bindings::openidea::plugin::secrets",
+      "openidea:plugin/run": "super::bindings::openidea::plugin::run",
+      "openidea:plugin/process": "super::bindings::openidea::plugin::process",
+      "openidea:plugin/output": "super::bindings::openidea::plugin::output",
+      "openidea:plugin/auth": "super::bindings::openidea::plugin::auth",
+      "openidea:plugin/command-runner": "super::bindings::openidea::plugin::command_runner",
+      "openidea:plugin/language-servers": "super::bindings::openidea::plugin::language_servers",
+      "openidea:plugin/ipc": "super::bindings::openidea::plugin::ipc",
+      "openidea:plugin/fs": "super::bindings::openidea::plugin::fs",
+      "openidea:plugin/views": "super::bindings::openidea::plugin::views",
+      "openidea:plugin/settings": "super::bindings::openidea::plugin::settings",
+      "openidea:plugin/database": "super::bindings::openidea::plugin::database",
+      "openidea:plugin/mcp": "super::bindings::openidea::plugin::mcp",
+      "openidea:plugin/extensions": "super::bindings::openidea::plugin::extensions"
+    }
+  },
+  {
+    "module": "completion_list_bindings",
+    "world": "plugin-completion-list",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types",
+      "openidea:plugin/log": "super::bindings::openidea::plugin::log",
+      "openidea:plugin/ui": "super::bindings::openidea::plugin::ui",
+      "openidea:plugin/storage": "super::bindings::openidea::plugin::storage",
+      "openidea:plugin/workspace": "super::bindings::openidea::plugin::workspace",
+      "openidea:plugin/editor": "super::bindings::openidea::plugin::editor",
+      "openidea:plugin/decorations": "super::bindings::openidea::plugin::decorations",
+      "openidea:plugin/invocation": "super::bindings::openidea::plugin::invocation",
+      "openidea:plugin/vcs": "super::bindings::openidea::plugin::vcs",
+      "openidea:plugin/build": "super::bindings::openidea::plugin::build",
+      "openidea:plugin/commit": "super::bindings::openidea::plugin::commit",
+      "openidea:plugin/events": "super::bindings::openidea::plugin::events",
+      "openidea:plugin/tasks": "super::bindings::openidea::plugin::tasks",
+      "openidea:plugin/diagnostics": "super::bindings::openidea::plugin::diagnostics",
+      "openidea:plugin/net": "super::bindings::openidea::plugin::net",
+      "openidea:plugin/secrets": "super::bindings::openidea::plugin::secrets",
+      "openidea:plugin/run": "super::bindings::openidea::plugin::run",
+      "openidea:plugin/process": "super::bindings::openidea::plugin::process",
+      "openidea:plugin/output": "super::bindings::openidea::plugin::output",
+      "openidea:plugin/auth": "super::bindings::openidea::plugin::auth",
+      "openidea:plugin/command-runner": "super::bindings::openidea::plugin::command_runner",
+      "openidea:plugin/language-servers": "super::bindings::openidea::plugin::language_servers",
+      "openidea:plugin/ipc": "super::bindings::openidea::plugin::ipc",
+      "openidea:plugin/fs": "super::bindings::openidea::plugin::fs",
+      "openidea:plugin/views": "super::bindings::openidea::plugin::views",
+      "openidea:plugin/settings": "super::bindings::openidea::plugin::settings",
+      "openidea:plugin/database": "super::bindings::openidea::plugin::database",
+      "openidea:plugin/mcp": "super::bindings::openidea::plugin::mcp",
+      "openidea:plugin/extensions": "super::bindings::openidea::plugin::extensions"
+    }
+  },
+  {
+    "module": "providers_bindings",
+    "world": "plugin-providers",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types",
+      "openidea:plugin/log": "super::bindings::openidea::plugin::log",
+      "openidea:plugin/ui": "super::bindings::openidea::plugin::ui",
+      "openidea:plugin/storage": "super::bindings::openidea::plugin::storage",
+      "openidea:plugin/workspace": "super::bindings::openidea::plugin::workspace",
+      "openidea:plugin/editor": "super::bindings::openidea::plugin::editor",
+      "openidea:plugin/decorations": "super::bindings::openidea::plugin::decorations",
+      "openidea:plugin/invocation": "super::bindings::openidea::plugin::invocation",
+      "openidea:plugin/vcs": "super::bindings::openidea::plugin::vcs",
+      "openidea:plugin/build": "super::bindings::openidea::plugin::build",
+      "openidea:plugin/commit": "super::bindings::openidea::plugin::commit",
+      "openidea:plugin/events": "super::bindings::openidea::plugin::events",
+      "openidea:plugin/tasks": "super::bindings::openidea::plugin::tasks",
+      "openidea:plugin/diagnostics": "super::bindings::openidea::plugin::diagnostics",
+      "openidea:plugin/net": "super::bindings::openidea::plugin::net",
+      "openidea:plugin/secrets": "super::bindings::openidea::plugin::secrets",
+      "openidea:plugin/run": "super::bindings::openidea::plugin::run",
+      "openidea:plugin/process": "super::bindings::openidea::plugin::process",
+      "openidea:plugin/output": "super::bindings::openidea::plugin::output",
+      "openidea:plugin/auth": "super::bindings::openidea::plugin::auth",
+      "openidea:plugin/command-runner": "super::bindings::openidea::plugin::command_runner",
+      "openidea:plugin/language-servers": "super::bindings::openidea::plugin::language_servers",
+      "openidea:plugin/ipc": "super::bindings::openidea::plugin::ipc",
+      "openidea:plugin/fs": "super::bindings::openidea::plugin::fs",
+      "openidea:plugin/views": "super::bindings::openidea::plugin::views",
+      "openidea:plugin/settings": "super::bindings::openidea::plugin::settings",
+      "openidea:plugin/database": "super::bindings::openidea::plugin::database",
+      "openidea:plugin/mcp": "super::bindings::openidea::plugin::mcp",
+      "openidea:plugin/extensions": "super::bindings::openidea::plugin::extensions"
+    }
+  },
+  {
+    "module": "views_bindings",
+    "world": "plugin-views",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types",
+      "openidea:plugin/log": "super::bindings::openidea::plugin::log",
+      "openidea:plugin/ui": "super::bindings::openidea::plugin::ui",
+      "openidea:plugin/storage": "super::bindings::openidea::plugin::storage",
+      "openidea:plugin/workspace": "super::bindings::openidea::plugin::workspace",
+      "openidea:plugin/editor": "super::bindings::openidea::plugin::editor",
+      "openidea:plugin/decorations": "super::bindings::openidea::plugin::decorations",
+      "openidea:plugin/invocation": "super::bindings::openidea::plugin::invocation",
+      "openidea:plugin/vcs": "super::bindings::openidea::plugin::vcs",
+      "openidea:plugin/build": "super::bindings::openidea::plugin::build",
+      "openidea:plugin/commit": "super::bindings::openidea::plugin::commit",
+      "openidea:plugin/events": "super::bindings::openidea::plugin::events",
+      "openidea:plugin/tasks": "super::bindings::openidea::plugin::tasks",
+      "openidea:plugin/diagnostics": "super::bindings::openidea::plugin::diagnostics",
+      "openidea:plugin/net": "super::bindings::openidea::plugin::net",
+      "openidea:plugin/secrets": "super::bindings::openidea::plugin::secrets",
+      "openidea:plugin/run": "super::bindings::openidea::plugin::run",
+      "openidea:plugin/process": "super::bindings::openidea::plugin::process",
+      "openidea:plugin/output": "super::bindings::openidea::plugin::output",
+      "openidea:plugin/auth": "super::bindings::openidea::plugin::auth",
+      "openidea:plugin/command-runner": "super::bindings::openidea::plugin::command_runner",
+      "openidea:plugin/language-servers": "super::bindings::openidea::plugin::language_servers",
+      "openidea:plugin/ipc": "super::bindings::openidea::plugin::ipc",
+      "openidea:plugin/fs": "super::bindings::openidea::plugin::fs",
+      "openidea:plugin/views": "super::bindings::openidea::plugin::views",
+      "openidea:plugin/settings": "super::bindings::openidea::plugin::settings",
+      "openidea:plugin/database": "super::bindings::openidea::plugin::database",
+      "openidea:plugin/mcp": "super::bindings::openidea::plugin::mcp",
+      "openidea:plugin/extensions": "super::bindings::openidea::plugin::extensions"
+    }
+  },
+  {
+    "module": "indexing_bindings",
+    "world": "indexing",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types }"
+    }
+  },
+  {
+    "module": "details_bindings",
+    "world": "details",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types",
+      "openidea:plugin/workspace": "super::bindings::openidea::plugin::workspace",
+      "openidea:plugin/editor": "super::bindings::openidea::plugin::editor",
+      "openidea:plugin/invocation": "super::bindings::openidea::plugin::invocation"
+    }
+  },
+  {
+    "module": "commit_checks_bindings",
+    "world": "commit-checks",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types",
+      "openidea:plugin/workspace": "super::bindings::openidea::plugin::workspace",
+      "openidea:plugin/editor": "super::bindings::openidea::plugin::editor",
+      "openidea:plugin/invocation": "super::bindings::openidea::plugin::invocation",
+      "openidea:plugin/commit": "super::bindings::openidea::plugin::commit"
+    }
+  },
+  {
+    "module": "semantic_bindings",
+    "world": "semantic-tokens",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types }"
+    }
+  },
+  {
+    "module": "hover_bindings",
+    "world": "hover",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types }"
+    }
+  },
+  {
+    "module": "inlay_bindings",
+    "world": "inlay-hints",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types }"
+    }
+  },
+  {
+    "module": "endpoints_bindings",
+    "world": "endpoints",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types",
+      "openidea:plugin/workspace": "super::bindings::openidea::plugin::workspace",
+      "openidea:plugin/editor": "super::bindings::openidea::plugin::editor",
+      "openidea:plugin/invocation": "super::bindings::openidea::plugin::invocation"
+    }
+  },
+  {
+    "module": "search_bindings",
+    "world": "search",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types",
+      "openidea:plugin/workspace": "super::bindings::openidea::plugin::workspace",
+      "openidea:plugin/editor": "super::bindings::openidea::plugin::editor",
+      "openidea:plugin/invocation": "super::bindings::openidea::plugin::invocation"
+    }
+  },
+  {
+    "module": "file_actions_bindings",
+    "world": "file-actions-provider",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types }"
+    }
+  },
+  {
+    "module": "run_configurations_bindings",
+    "world": "configurations-provider",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {}
+  },
+  {
+    "module": "launch_configurations_bindings",
+    "world": "launch-configurations-provider",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types }"
+    }
+  },
+  {
+    "module": "execution_configurations_bindings",
+    "world": "execution-configurations-provider",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types",
+      "openidea:plugin/run": "super::bindings::openidea::plugin::run"
+    }
+  },
+  {
+    "module": "test_results_bindings",
+    "world": "test-results-provider",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types }"
+    }
+  },
+  {
+    "module": "diagnostics_bindings",
+    "world": "editor-diagnostics",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types",
+      "openidea:plugin/diagnostics": "super::bindings::openidea::plugin::diagnostics"
+    }
+  },
+  {
+    "module": "language_features_bindings",
+    "world": "editor-language-features",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types }"
+    }
+  },
+  {
+    "module": "injections_bindings",
+    "world": "language-injections",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types }"
+    }
+  },
+  {
+    "module": "mcp_bindings",
+    "world": "mcp-tools",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {
+      "openidea:plugin/types": "super::bindings::openidea::plugin::types",
+      "openidea:plugin/invocation": "super::bindings::openidea::plugin::invocation"
+    }
+  },
+  {
+    "module": "run_anything_bindings",
+    "world": "run-anything-exports",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {}
+  },
+  {
+    "module": "run_config_completion_bindings",
+    "world": "run-configuration-completion-exports",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {}
+  },
+  {
+    "module": "run_target_validation_bindings",
+    "world": "run-target-validator",
+    "native_boundary": "pluginruntime guest engine with withost.StoreData imports",
+    "shared_imports": {}
+  }
+]

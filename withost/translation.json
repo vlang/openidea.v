@@ -1,0 +1,3074 @@
+{
+  "source": "crates/ide-plugin/src/wit_host.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_counts": {
+    "functions": 232,
+    "function_bodies": 232,
+    "abstract_functions": 0,
+    "test_functions": 1,
+    "production_functions": 231,
+    "nested_functions": 0,
+    "comments": 119,
+    "declarations": {
+      "const": 24,
+      "mod": 27,
+      "struct": 9,
+      "type": 1
+    }
+  },
+  "ownership": "Mandatory v -ownership; StoreData owns PluginApi, native resources, invocation and cancellation state. pluginruntime holds this same StoreData throughout guest calls. All cleanup is explicit.",
+  "functions": [
+    {
+      "rust_id": "L262:drop",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "WebSocketRes.drop"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L277:drop",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "ResponseStreamRes.drop"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L283:drop",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "ChildRes.drop"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L323:to_wit",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "to_wit"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L334:notification_level",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "notification_level"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L344:from",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "guest_error"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L357:pos",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "pos"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L361:range_to_wit",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "range_to_wit"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L369:require",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "StoreData.require"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L377:granted_file",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "StoreData.granted_file"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L385:writable_file",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "StoreData.writable_file"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L395:builtin_read_roots",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "StoreData.builtin_read_roots"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L406:client",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "StoreData.client"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L410:push",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "StoreData.push"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L414:new_invocation",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "StoreData.new_invocation"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L418:drop_invocation",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "StoreData.drop_invocation"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L426:log",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.log"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L441:pick_path",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.pick_path"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L454:ask",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.ask"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L478:ask_net",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.ask_net"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L490:pick_prompt",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.pick_prompt"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L514:status_item_with_menu",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.status_item_with_menu"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L529:require_window",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "StoreData.require_window"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L538:require_interactive",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "StoreData.require_interactive"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L547:status_menu",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "status_menu"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L588:notification_actions",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "notification_actions"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L607:notify",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.notify"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L622:notify_project",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.notify_project"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L639:show_notification",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.show_notification"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L651:set_status_item",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.set_status_item"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L662:remove_status_item",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.remove_status_item"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L667:set_window_status_item",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.set_window_status_item"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L682:set_status_item_menu",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.set_status_item_menu"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L695:set_window_status_item_menu",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.set_window_status_item_menu"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L713:remove_window_status_item",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.remove_window_status_item"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L722:set_console_rules",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.set_console_rules"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L737:set_context",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.set_context"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L760:remove_context",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.remove_context"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L767:copy_to_clipboard",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.copy_to_clipboard"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L775:read_clipboard",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.read_clipboard"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L806:open_url",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.open_url"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L816:pick",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.pick"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L821:pick_directory",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.pick_directory"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L830:pick_file",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.pick_file"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L850:pick_many",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.pick_many"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L854:input",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.input"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L860:input_multiline",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.input_multiline"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L866:confirm",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.confirm"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L871:locale",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.locale"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L877:get",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.storage_get"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L884:set",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.storage_set"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L891:delete",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.storage_delete"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L898:keys",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.storage_keys"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L907:open_project",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.open_project"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L915:project_of",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.project_of"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L925:invoking_project",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.invoking_project"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L935:projects",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.projects"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L949:search_text",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.project_search_text"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L987:root",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.project_root_path"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L995:read_file",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.project_read_file"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1013:read_bytes",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.project_read_bytes"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1029:exists",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.project_exists"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1052:stat",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.project_stat"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1067:find_files",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.project_find_files"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1075:symbols",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.project_symbols"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1108:write_file",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.project_write_file"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1129:generation",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.project_generation"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1140:drop",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.project_drop"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1147:document_at",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.document_at"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1162:apply_edits_at",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.apply_edits_at"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1193:open_editors",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.open_editors"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1213:open",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.editor_open"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1225:core_range",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "core_range"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1234:resolve_in_project",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "StoreData.resolve_in_project"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1240:resolve_writable_in_project",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "StoreData.resolve_writable_in_project"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1248:resolve_background_document_in_project",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "StoreData.resolve_background_document_in_project"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1255:inside_project",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "StoreData.inside_project"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1259:decoration_path",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "StoreData.decoration_path"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1270:openable_path",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "StoreData.openable_path"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1287:set_selections",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.editor_set_selections"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1300:reveal",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.editor_reveal"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1308:path",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.editor_path"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1312:language",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.editor_language"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1316:document",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.editor_document"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1327:selections",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.editor_selections"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1334:apply_edits",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.editor_apply_edits"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1357:drop",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.editor_drop"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1366:project",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.invocation_project"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1376:editor",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.invocation_editor"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1383:selected_paths",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.invocation_selected_paths"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1387:drop",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "StoreData.invocation_drop"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1395:log",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.vcs_log"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1424:blame",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.vcs_blame"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1445:diff",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.vcs_diff"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1458:status",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.vcs_status"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1481:fetch",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.vcs_fetch"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1490:remotes",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.vcs_remotes"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1498:roots",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.vcs_roots"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1505:repository_at",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.vcs_repository_at"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1528:dependencies",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.build_dependencies"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1566:pending_commit",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.pending_commit"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1583:set_commit_message",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.set_commit_message"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1601:commit_draft_to_wit",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "commit_draft_to_wit"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1622:subscribe",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.subscribe"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1662:subscribe_paths",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.subscribe_paths"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1677:subscribe_paths_with_options",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.subscribe_paths_with_options"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1699:unsubscribe",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.unsubscribe"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1704:watch_paths",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.watch_paths"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1745:begin",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.task_begin"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1756:report",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.task_report"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1778:is_cancelled",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.task_is_cancelled"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1785:drop",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.task_drop"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1802:renew_background",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "StoreData.renew_background"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1814:remaining",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "StoreData.remaining"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1821:io_timeout",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "StoreData.io_timeout"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1829:grant_io_error_grace",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "StoreData.grant_io_error_grace"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1842:problems",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.problems"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1876:publish",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "StoreData.publish"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1888:net_request",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.net_request"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1926:fetch",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.net_fetch"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1945:fetch_stream",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.net_fetch_stream"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1967:websocket_connect",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.websocket_connect"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2002:id",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.websocket_id"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2006:send",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.websocket_send"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2011:drain",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.websocket_drain"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2020:close",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.websocket_close"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2026:drop",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.websocket_drop"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2033:status",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.response_status"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2037:headers",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.response_headers"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2046:read",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.response_read"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2057:close",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.response_close"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2063:drop",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.response_drop"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2070:set",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.secret_set"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2079:delete",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.secret_delete"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2085:is_set",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.secret_is_set"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2093:command",
+      "targets": [
+        {
+          "file": "withost/process_d_ownership.v",
+          "symbol": "StoreData.command"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2118:cwd_of",
+      "targets": [
+        {
+          "file": "withost/process_d_ownership.v",
+          "symbol": "StoreData.cwd_of"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2126:to_chunk",
+      "targets": [
+        {
+          "file": "withost/process_d_ownership.v",
+          "symbol": "to_chunk"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2130:to_output",
+      "targets": [
+        {
+          "file": "withost/process_d_ownership.v",
+          "symbol": "to_output"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2134:to_process_options",
+      "targets": [
+        {
+          "file": "withost/process_d_ownership.v",
+          "symbol": "to_process_options"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2139:run",
+      "targets": [
+        {
+          "file": "withost/process_d_ownership.v",
+          "symbol": "StoreData.process_run"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2160:run_command",
+      "targets": [
+        {
+          "file": "withost/process_d_ownership.v",
+          "symbol": "StoreData.process_run_command"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2180:start",
+      "targets": [
+        {
+          "file": "withost/process_d_ownership.v",
+          "symbol": "StoreData.process_start"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2193:run_captured",
+      "targets": [
+        {
+          "file": "withost/process_d_ownership.v",
+          "symbol": "StoreData.process_run_captured"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2215:start_stream",
+      "targets": [
+        {
+          "file": "withost/process_d_ownership.v",
+          "symbol": "StoreData.process_start_stream"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2236:poll",
+      "targets": [
+        {
+          "file": "withost/process_d_ownership.v",
+          "symbol": "StoreData.child_poll"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2242:wait",
+      "targets": [
+        {
+          "file": "withost/process_d_ownership.v",
+          "symbol": "StoreData.child_wait"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2249:write",
+      "targets": [
+        {
+          "file": "withost/process_d_ownership.v",
+          "symbol": "StoreData.child_write"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2257:close_stdin",
+      "targets": [
+        {
+          "file": "withost/process_d_ownership.v",
+          "symbol": "StoreData.child_close_stdin"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2262:kill",
+      "targets": [
+        {
+          "file": "withost/process_d_ownership.v",
+          "symbol": "StoreData.child_kill"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2267:drop",
+      "targets": [
+        {
+          "file": "withost/process_d_ownership.v",
+          "symbol": "StoreData.child_drop"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2274:open_keyed_terminal",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.open_keyed_terminal"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2304:open_terminal_session",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.open_terminal_session"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2307:open_terminal_session_in",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.open_terminal_session_in"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2319:write_terminal",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.write_terminal"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2337:open_content_tab",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.open_content_tab"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2351:open_diff",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.open_diff"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2358:open_file_diff",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.open_file_diff"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2364:reply_content_tab",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.reply_content_tab"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2374:refresh",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.refresh_view"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2379:reveal",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.reveal_view"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2387:post_message",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.post_message"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2394:open_terminal",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.open_terminal"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2407:open_log_tab",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.open_log_tab"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2430:open_location",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.open_location"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2453:get",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.setting_get"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2458:open",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.settings_open"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2462:open_permissions",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.settings_open_permissions"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2468:open_settings",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.open_settings"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2479:file_kind",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "file_kind"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2492:file_stat",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "file_stat"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2504:from",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "refusal_to_wit"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2515:plugin_dir",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.fs_plugin_dir"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2519:read_file",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.fs_read_file"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2527:read_bytes",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.fs_read_bytes"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2551:stat",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.fs_stat"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2555:read_dir",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.fs_read_dir"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2581:write_file",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.fs_write_file"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2588:write_bytes",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "StoreData.fs_write_bytes"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2597:check_log_tab",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "check_log_tab"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2617:too_much_to_write",
+      "targets": [
+        {
+          "file": "withost/workspace_d_ownership.v",
+          "symbol": "too_much_to_write"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2712:validate_ui_path",
+      "targets": [
+        {
+          "file": "withost/policy_d_ownership.v",
+          "symbol": "validate_ui_path"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2726:from",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "content_action_from_wit"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2732:from",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "content_tab_from_wit"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2746:from",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "content_diff_from_wit"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2752:from",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "file_diff_from_wit"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2758:from",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "content_reply_from_wit"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2771:register_plugin_run_target",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.register_plugin_run_target"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2789:register",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.run_target_register"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2815:register_with_overrides",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.run_target_register_with_overrides"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2841:unregister",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.run_target_unregister"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2849:start",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.run_start"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2857:start_with_options",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.run_start_with_options"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2916:validates_ui_paths_without_using_the_plugin_hosts_os",
+      "targets": [
+        {
+          "file": "withost/runtime_test.v",
+          "symbol": "test_validates_ui_paths_without_using_the_plugin_hosts_os"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2937:diagnostics_from_wit",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "diagnostics_from_wit"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2965:drop",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "ConnectionRes.drop"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2970:connect",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.ipc_connect"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2988:write",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.ipc_write"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2995:read",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.ipc_read"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3000:close",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.ipc_close"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3005:drop",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.ipc_drop"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3012:execute",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.execute_command"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3038:drop",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "LoopbackRes.drop"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3043:begin_loopback",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.begin_loopback"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3054:redirect_uri",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.loopback_redirect_uri"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3057:wait",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.loopback_wait"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3069:drop",
+      "targets": [
+        {
+          "file": "withost/network_d_ownership.v",
+          "symbol": "StoreData.loopback_drop"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3076:append",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.output_append"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3079:clear",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.output_clear"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3082:reveal",
+      "targets": [
+        {
+          "file": "withost/views_d_ownership.v",
+          "symbol": "StoreData.output_reveal"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3090:diagnostic_to_wit",
+      "targets": [
+        {
+          "file": "withost/projects_events_d_ownership.v",
+          "symbol": "diagnostic_to_wit"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3112:replace_decorations",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.replace_decorations"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3128:set",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.decorations_set"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3147:set_markdown",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.decorations_set_markdown"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3166:set_styled",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.decorations_set_styled"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3187:clear",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.decorations_clear"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3193:set_file",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.decorations_set_file"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3221:clear_file",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.decorations_clear_file"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3227:set_file_note",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.decorations_set_file_note"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3238:set_file_icon",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.decorations_set_file_icon"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3249:set_file_icons",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.decorations_set_file_icons"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3279:upsert_source",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.database_upsert_source"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3306:remove_source",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.database_remove_source"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3313:sources",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.database_sources"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3320:set_credential",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.database_set_credential"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3330:connect",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.database_connect"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3354:lsp_call",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.lsp_call"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3380:request",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.lsp_request"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3389:notify",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.lsp_notify"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3401:contributions",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.contributions"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3414:stdio_command",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.stdio_command"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3420:fork_session",
+      "targets": [
+        {
+          "file": "withost/features_d_ownership.v",
+          "symbol": "StoreData.fork_session"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native host-import control flow; equivalent domain records are shared with pluginapi, and imported engines retain explicit typed boundaries."
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L242:ProjectRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "ProjectRes"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L249:ChildRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "ChildRes"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L256:WebSocketRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "WebSocketRes"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L269:ResponseStreamRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "ResponseStreamRes"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L289:EditorRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "EditorRes"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L294:InvocationRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "InvocationRes"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L296:TaskRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "TaskRes"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L300:MAX_EDITS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_edits"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L301:MAX_DIAGNOSTICS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_diagnostics"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L302:MAX_REQUEST_BODY",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_request_body"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L304:WEBSOCKET_HANDSHAKE_TIMEOUT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "websocket_handshake_timeout"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L305:MAX_FIND",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_find"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L306:MAX_STATUS_TEXT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_status_text"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L307:MAX_PICK_ITEMS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_pick_items"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L308:MAX_PICK_KEY",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_pick_key"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L310:MAX_FILE_FILTERS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_file_filters"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L311:MAX_ARGS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_args"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L312:MAX_ARG_BYTES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_arg_bytes"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L313:MAX_ENV",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_env"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L314:MAX_ENV_NAME",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_env_name"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L315:MAX_ENV_VALUE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_env_value"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L317:MAX_CHUNK",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_chunk"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L319:MAX_STDIN_BYTES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_stdin_bytes"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L321:Fallible",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "Fallible"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L548:MAX_ENTRIES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_menu_entries"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L589:MAX_ACTIONS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_actions"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L1599:MAX_COMMIT_MESSAGE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_commit_message"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L1742:MAX_WATCHED_PATHS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_watched_paths"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L1796:HOST_IO_UNWIND_GRACE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "host_io_unwind_grace"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L2622:MAX_VIEW_MESSAGE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_view_message"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L2960:ConnectionRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "ConnectionRes"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L3032:LoopbackRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "LoopbackRes"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L3350:MAX_LSP_METHOD",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_lsp_method"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    },
+    {
+      "rust_id": "L3351:MAX_LSP_PARAMS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "max_lsp_params"
+        }
+      ],
+      "notes": "Native resource record, constant, or typed native error contract."
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "HostApi::editor_open",
+      "reason": "Imported implementation lies outside this selected source; full typed fields and refusal behavior must be supplied by the integration.",
+      "behavior": "Returns a named missing-dependency error; never silently succeeds or permits a path.",
+      "targets": [
+        {
+          "file": "withost/services_d_ownership.v",
+          "symbol": "missing_editor_open"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "sandbox::{resolve_granted,resolve_writable,resolve_in_root,resolve_in_roots,resolve_background_document_in_root}",
+      "reason": "Imported implementation lies outside this selected source; full typed fields and refusal behavior must be supplied by the integration.",
+      "behavior": "Returns a named missing-dependency error; never silently succeeds or permits a path.",
+      "targets": [
+        {
+          "file": "withost/services_d_ownership.v",
+          "symbol": "missing_resolver"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "sandbox::{inside_root,inside_roots}",
+      "reason": "Imported implementation lies outside this selected source; full typed fields and refusal behavior must be supplied by the integration.",
+      "behavior": "Returns a named missing-dependency error; never silently succeeds or permits a path.",
+      "targets": [
+        {
+          "file": "withost/services_d_ownership.v",
+          "symbol": "missing_inside"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "sandbox::read_text",
+      "reason": "Imported implementation lies outside this selected source; full typed fields and refusal behavior must be supplied by the integration.",
+      "behavior": "Returns a named missing-dependency error; never silently succeeds or permits a path.",
+      "targets": [
+        {
+          "file": "withost/services_d_ownership.v",
+          "symbol": "missing_read_text"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "sandbox::read_bytes",
+      "reason": "Imported implementation lies outside this selected source; full typed fields and refusal behavior must be supplied by the integration.",
+      "behavior": "Returns a named missing-dependency error; never silently succeeds or permits a path.",
+      "targets": [
+        {
+          "file": "withost/services_d_ownership.v",
+          "symbol": "missing_read_bytes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "HostApi::project_of",
+      "reason": "Imported implementation lies outside this selected source; full typed fields and refusal behavior must be supplied by the integration.",
+      "behavior": "Returns a named missing-dependency error; never silently succeeds or permits a path.",
+      "targets": [
+        {
+          "file": "withost/services_d_ownership.v",
+          "symbol": "missing_project_of"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "HostApi::problems",
+      "reason": "Imported implementation lies outside this selected source; full typed fields and refusal behavior must be supplied by the integration.",
+      "behavior": "Returns a named missing-dependency error; never silently succeeds or permits a path.",
+      "targets": [
+        {
+          "file": "withost/services_d_ownership.v",
+          "symbol": "missing_problems"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "HostApi::publish_diagnostics",
+      "reason": "Imported implementation lies outside this selected source; full typed fields and refusal behavior must be supplied by the integration.",
+      "behavior": "Returns a named missing-dependency error; never silently succeeds or permits a path.",
+      "targets": [
+        {
+          "file": "withost/services_d_ownership.v",
+          "symbol": "missing_publish"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "HostApi::build_dependencies",
+      "reason": "Imported implementation lies outside this selected source; full typed fields and refusal behavior must be supplied by the integration.",
+      "behavior": "Returns a named missing-dependency error; never silently succeeds or permits a path.",
+      "targets": [
+        {
+          "file": "withost/services_d_ownership.v",
+          "symbol": "missing_dependencies"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "HostApi::register_run_target",
+      "reason": "Imported implementation lies outside this selected source; full typed fields and refusal behavior must be supplied by the integration.",
+      "behavior": "Returns a named missing-dependency error; never silently succeeds or permits a path.",
+      "targets": [
+        {
+          "file": "withost/services_d_ownership.v",
+          "symbol": "missing_register_target"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "HostApi::database_upsert",
+      "reason": "Imported implementation lies outside this selected source; full typed fields and refusal behavior must be supplied by the integration.",
+      "behavior": "Returns a named missing-dependency error; never silently succeeds or permits a path.",
+      "targets": [
+        {
+          "file": "withost/services_d_ownership.v",
+          "symbol": "missing_database_upsert"
+        }
+      ]
+    }
+  ],
+  "comment_ledger": "withost/source_comments.v"
+}

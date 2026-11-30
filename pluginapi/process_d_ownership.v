@@ -330,10 +330,8 @@ pub fn (api &PluginApi) start_process(cmd ProcessCommand, cwd &Scope, client &Sc
 pub fn (api &PluginApi) start_process_stream(cmd ProcessCommand, cwd &Scope, client &Scope, options ?ProcessOptions) !u64 {
 	approval := if cwd.present {
 		cwd.clone()
-	} else if root := cmd.approval_root {
-		window_scope(root.clone())
 	} else {
-		Scope{}
+		process_approval_scope(&cmd)
 	}
 	binary := api.approved_program_in_project(&cmd.program, &approval) or { return err }
 	directory := api.spawn_dir(cwd)
@@ -522,6 +520,11 @@ pub fn (api &PluginApi) run_process(cmd ProcessCommand, cwd &Scope, stdin &Scope
 	return api.run_process_with_options(cmd, cwd, stdin, cancel, timeout, none)
 }
 
+fn process_approval_scope(cmd &ProcessCommand) Scope {
+	if root := cmd.approval_root { return window_scope(root.clone()) }
+	return Scope{}
+}
+
 pub fn (api &PluginApi) run_process_with_options(cmd ProcessCommand, cwd &Scope, stdin &Scope, cancel &CancellationToken, timeout time.Duration, options ?ProcessOptions) !ProcessOutput {
 	max := if opts := options {
 		if b := opts.max_output_bytes {
@@ -534,10 +537,8 @@ pub fn (api &PluginApi) run_process_with_options(cmd ProcessCommand, cwd &Scope,
 	}
 	approval := if cwd.present {
 		cwd.clone()
-	} else if root := cmd.approval_root {
-		window_scope(root.clone())
 	} else {
-		Scope{}
+		process_approval_scope(&cmd)
 	}
 	binary := api.approved_program_in_project(&cmd.program, &approval) or { return err }
 	directory := api.spawn_dir(cwd)

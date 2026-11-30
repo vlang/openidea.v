@@ -1682,3 +1682,27 @@ fn test_compiled_glob_adapter_is_shared_by_index_and_disk_walk() {
 	assert index == disk
 	_ = host
 }
+
+fn test_run_process_preserves_command_after_project_approval_selection() {
+	$if windows {
+		return
+	}
+	base := fixture_dir()
+	defer { os.rmdir_all(base.clone()) or {} }
+	api := fixture_api(&base)
+	program := 'sh'
+	binary := '/bin/sh'
+	pin := approve_program(&binary) or { panic(err) }
+	approval := window_scope(base.clone())
+	api.shared.approve_program(api.id(), &program, pin, &approval)
+	cancel := new_cancellation_token()
+	command := ProcessCommand{
+		program:       'sh'
+		args:          ['-c', 'printf scoped']
+		approval_root: base.clone()
+	}
+	out := api.run_process_with_options(command, &Scope{}, &Scope{}, &cancel, 5 * time.second, none) or { panic(err) }
+	assert out.status or { -1 } == 0
+	assert out.stdout == 'scoped'
+	assert out.stderr.len == 0
+}

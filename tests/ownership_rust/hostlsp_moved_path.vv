@@ -1,0 +1,10 @@
+module main
+
+import hostlsp
+
+fn main() {
+	path := '/p/owned'.to_owned()
+	host := hostlsp.new([hostlsp.Project{window: 'main', root: path, trusted: true}], hostlsp.Services{})
+	println(path)
+	assert host.request_count() == 0
+}

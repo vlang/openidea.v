@@ -7,31 +7,43 @@ fn test_net_setting_hosts_preserves_pending_and_approved_snapshots() {
 	shared := new_shared()
 	plugin := 'net.setting.test'.to_owned()
 	subject := 'installed:net.setting.test'.to_owned()
-	capability := Capability{kind: .net_setting, key: 'endpoint'.to_owned()}
+	capability := Capability{ kind: .net_setting, key: 'endpoint'.to_owned() }
 	cap := capability.name()
 	shared.add_ui(UiContribution{
-		plugin: plugin.clone()
-		point: 'settings'
-		key: 'main'
-		settings: [SettingSchema{key: 'endpoint', kind: .string, default_value: '"https://api.example"'}]
+		plugin:   plugin.clone()
+		point:    'settings'
+		key:      'main'
+		settings: [SettingSchema{ key: 'endpoint', kind: .string, default_value: '"https://api.example"' }]
 	})
-	api := new_api(Package{manifest: Manifest{id: plugin.clone(), capabilities: [capability.clone()]}}, shared.clone())
-	shared.set_grant(Grant{subject: subject.clone(), confirmed: true})
+	api := new_api(Package{ manifest: Manifest{ id: plugin.clone(), capabilities: [capability.clone()] } }, shared.clone())
+	shared.set_grant(Grant{ subject: subject.clone(), confirmed: true })
 	pending := api.net_setting_hosts(&subject)
 	assert pending.len == 1
 	assert pending[0].approved == none
 	assert pending[0].pending or { '' } == 'api.example'
-	shared.set_grant(Grant{subject: subject.clone(), confirmed: true, setting_hosts: {cap.clone(): 'api.example'.to_owned()}})
+	shared.set_grant(Grant{
+		subject:       subject.clone()
+		confirmed:     true
+		setting_hosts: {
+			cap.clone(): 'api.example'.to_owned()
+		}
+	})
 	approved := api.net_setting_hosts(&subject)
 	assert approved[0].approved or { '' } == 'api.example'
 	assert approved[0].pending == none
 	// An old approval must not cover a different endpoint, and neither field
 	// construction may consume the snapshot needed to decide the other field.
-	shared.set_grant(Grant{subject: subject.clone(), confirmed: true, setting_hosts: {cap.clone(): 'old.example'.to_owned()}})
+	shared.set_grant(Grant{
+		subject:       subject.clone()
+		confirmed:     true
+		setting_hosts: {
+			cap.clone(): 'old.example'.to_owned()
+		}
+	})
 	changed := api.net_setting_hosts(&subject)
 	assert changed[0].approved == none
 	assert changed[0].pending or { '' } == 'api.example'
-	shared.set_session_setting_host(&plugin, &cap, &Scope{present: true, window: 'api.example'.to_owned()})
+	shared.set_session_setting_host(&plugin, &cap, &Scope{ present: true, window: 'api.example'.to_owned() })
 	session := api.net_setting_hosts(&subject)
 	assert session[0].approved or { '' } == 'api.example'
 	assert session[0].pending == none
@@ -63,7 +75,7 @@ fn test_child_cancellation_survives_intermediate_owner_release() {
 fn test_host_locale_reaches_plugin_api_and_retains_owned_snapshots() {
 	shared := new_shared()
 	peer := shared.clone()
-	api := new_api(Package{manifest: Manifest{id: 'locale.test'}}, shared.clone())
+	api := new_api(Package{ manifest: Manifest{ id: 'locale.test' } }, shared.clone())
 	mut tag := 'fr-CA'.to_owned()
 	shared.set_locale(&tag)
 	first := api.locale()
@@ -78,7 +90,7 @@ fn test_host_locale_reaches_plugin_api_and_retains_owned_snapshots() {
 
 fn test_clearing_shared_workspace_releases_only_its_arc_owner() {
 	host := new_host(Services{})
-	host.add_project(Project{root: '/workspace'.to_owned(), trusted: true})
+	host.add_project(Project{ root: '/workspace'.to_owned(), trusted: true })
 	shared := new_shared()
 	peer := shared.clone()
 	shared.set_workspace(host.workspace())
@@ -98,9 +110,9 @@ fn test_host_replacement_and_revocation_do_not_affect_another_plugin() {
 	plugin := 'acme'.to_owned()
 	other := 'acme.extra'.to_owned()
 	point := 'settings'.to_owned()
-	shared.add_ui(UiContribution{plugin: plugin.clone(), point: point.clone(), key: 'old'})
-	shared.add_ui(UiContribution{plugin: other.clone(), point: point.clone(), key: 'other'})
-	peer.replace_plugin_ui(&plugin, [UiContribution{point: point.clone(), key: 'new'}])
+	shared.add_ui(UiContribution{ plugin: plugin.clone(), point: point.clone(), key: 'old' })
+	shared.add_ui(UiContribution{ plugin: other.clone(), point: point.clone(), key: 'other' })
+	peer.replace_plugin_ui(&plugin, [UiContribution{ point: point.clone(), key: 'new' }])
 	assert shared.ui_items(&point, &plugin).map(it.key) == ['new']
 	assert shared.ui_items(&point, &other).map(it.key) == ['other']
 	peer.replace_plugin_ui(&plugin, []UiContribution{})
@@ -109,9 +121,9 @@ fn test_host_replacement_and_revocation_do_not_affect_another_plugin() {
 	program := 'tool'.to_owned()
 	root := window_scope('/project'.to_owned())
 	for id in [plugin.clone(), other.clone()] {
-		shared.approve_program(&id, &program, ProgramPin{path: '/bin/tool', hash: 'hash'}, &Scope{})
-		shared.approve_program(&id, &program, ProgramPin{path: '/bin/tool', hash: 'hash'}, &root)
-		shared.set_grant(Grant{subject: id.clone(), confirmed: true})
+		shared.approve_program(&id, &program, ProgramPin{ path: '/bin/tool', hash: 'hash' }, &Scope{})
+		shared.approve_program(&id, &program, ProgramPin{ path: '/bin/tool', hash: 'hash' }, &root)
+		shared.set_grant(Grant{ subject: id.clone(), confirmed: true })
 	}
 	peer.clear_program_pins(&plugin)
 	peer.remove_grant(&plugin)
@@ -139,7 +151,7 @@ fn test_host_observes_plugin_api_subscription_and_grant_changes() {
 	shared := shared_with_services(''.to_owned(), Services{
 		validate_path_filter: host_subscription_validation
 	})
-	api := new_api(Package{manifest: Manifest{id: 'subscriber', api_minor: 18}}, shared.clone())
+	api := new_api(Package{ manifest: Manifest{ id: 'subscriber', api_minor: 18 } }, shared.clone())
 	api.subscribe(.file_opened)
 	initial := shared.subscription_kinds()
 	assert initial['subscriber'] == [.file_opened]
@@ -163,10 +175,26 @@ fn test_host_observes_plugin_api_subscription_and_grant_changes() {
 	assert 'subscriber' !in shared.file_debounces()
 	assert shared.subscription_kinds()['subscriber'] == [.file_opened]
 	subject := 'installed:subscriber'.to_owned()
-	shared.set_grant(Grant{subject: subject.clone(), confirmed: true, net_hosts: ['example.com'.to_owned()]})
+	shared.set_grant(Grant{ subject: subject.clone(), confirmed: true, net_hosts: ['example.com'.to_owned()] })
 	snapshot := shared.grant_snapshot(&subject) or { panic('missing grant') }
 	shared.remove_grant(&subject)
 	assert shared.grant_snapshot(&subject) == none
 	assert snapshot.confirmed
 	assert snapshot.net_hosts == ['example.com']
+}
+
+fn test_open_settings_retains_page_through_validation_and_emission() {
+	shared := new_shared()
+	api := new_api(Package{ manifest: Manifest{ id: 'settings.test' } }, shared.clone())
+	shared.add_ui(UiContribution{ plugin: 'settings.test', point: 'settings', key: 'main', pages: ['general'] })
+	scope := window_scope('main'.to_owned())
+	api.open_settings(&scope, OpenSettings{ page: 'general'.to_owned() }) or { panic(err) }
+	events := shared.drain_events()
+	assert events.len == 1
+	assert events[0].kind == .open_settings
+	assert events[0].text or { '' } == 'general'
+	if _ := api.open_settings(&scope, OpenSettings{ page: 'missing'.to_owned() }) {
+		assert false, 'unknown settings page was accepted'
+	}
+	assert shared.drain_events().len == 0
 }

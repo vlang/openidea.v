@@ -1,0 +1,1458 @@
+{
+  "schema": 1,
+  "source": "crates/ide-host/src/ops/lsp.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "module": "hostlsp",
+  "comment_ledger": "hostlsp/source_comments.v",
+  "functions": [
+    {
+      "rust_id": "L14:position_document",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/services_d_ownership.v",
+          "symbol": "position_document"
+        }
+      ]
+    },
+    {
+      "rust_id": "L20:begin_position_request",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/services_d_ownership.v",
+          "symbol": "begin_position_request"
+        }
+      ]
+    },
+    {
+      "rust_id": "L41:prepare_actions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/actions_d_ownership.v",
+          "symbol": "prepare_actions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L65:lsp_completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/completion_d_ownership.v",
+          "symbol": "lsp_completion"
+        }
+      ]
+    },
+    {
+      "rust_id": "L149:at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/text_paths_d_ownership.v",
+          "symbol": "completion_word_at"
+        }
+      ],
+      "notes": "UTF-16 caret traversal and Unicode identifier suffix determine completion-session identity; the V entry is named completion_word_at."
+    },
+    {
+      "rust_id": "L183:resumes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/text_paths_d_ownership.v",
+          "symbol": "CompletionSession.resumes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L189:plugin_providers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/services_d_ownership.v",
+          "symbol": "plugin_providers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L207:plugin_call",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/services_d_ownership.v",
+          "symbol": "plugin_call"
+        }
+      ],
+      "notes": "The native plugin worker owns cloned host/cancellation handles and is joined; unavailable/panicked Rust worker results correspond to absent adapter results. Native V panics are process failures and must not be used by adapters."
+    },
+    {
+      "rust_id": "L211:provider_server",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/services_d_ownership.v",
+          "symbol": "provider_server"
+        }
+      ],
+      "notes": "Answer carries a typed Reply or owned HostError so a server result survives the plugin call. Only NotFound/Unavailable become empty replies."
+    },
+    {
+      "rust_id": "L219:merge_language_locations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/navigation_d_ownership.v",
+          "symbol": "merge_language_locations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L229:merge_language_highlights",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/navigation_d_ownership.v",
+          "symbol": "merge_language_highlights"
+        }
+      ]
+    },
+    {
+      "rust_id": "L266:plugin_completion_kind",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/completion_d_ownership.v",
+          "symbol": "plugin_completion_kind"
+        }
+      ]
+    },
+    {
+      "rust_id": "L297:plugin_completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/completion_d_ownership.v",
+          "symbol": "plugin_completion"
+        }
+      ]
+    },
+    {
+      "rust_id": "L324:lsp_inline_completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/completion_d_ownership.v",
+          "symbol": "lsp_inline_completion"
+        }
+      ]
+    },
+    {
+      "rust_id": "L357:lsp_resolve_completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/completion_d_ownership.v",
+          "symbol": "lsp_resolve_completion"
+        }
+      ]
+    },
+    {
+      "rust_id": "L367:lsp_hover",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/completion_d_ownership.v",
+          "symbol": "lsp_hover"
+        }
+      ]
+    },
+    {
+      "rust_id": "L397:lsp_signature_help",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/completion_d_ownership.v",
+          "symbol": "lsp_signature_help"
+        }
+      ]
+    },
+    {
+      "rust_id": "L418:lsp_editable_arguments",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_editable_arguments"
+        }
+      ]
+    },
+    {
+      "rust_id": "L430:lsp_edit_argument",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_edit_argument"
+        }
+      ]
+    },
+    {
+      "rust_id": "L442:lsp_goto",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/navigation_d_ownership.v",
+          "symbol": "lsp_goto"
+        }
+      ]
+    },
+    {
+      "rust_id": "L504:on_declaration_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/text_paths_d_ownership.v",
+          "symbol": "on_declaration_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L520:is_declaration_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/text_paths_d_ownership.v",
+          "symbol": "is_declaration_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L527:in_string_literal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/text_paths_d_ownership.v",
+          "symbol": "in_string_literal"
+        }
+      ]
+    },
+    {
+      "rust_id": "L541:string_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/text_paths_d_ownership.v",
+          "symbol": "string_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L549:identifier_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/text_paths_d_ownership.v",
+          "symbol": "identifier_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L569:definition_targets",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/navigation_d_ownership.v",
+          "symbol": "definition_targets"
+        }
+      ]
+    },
+    {
+      "rust_id": "L588:without_generated_helpers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/navigation_d_ownership.v",
+          "symbol": "without_generated_helpers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L602:plugin_line_markers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/navigation_d_ownership.v",
+          "symbol": "plugin_line_markers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L626:lsp_file_references",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/navigation_d_ownership.v",
+          "symbol": "lsp_file_references"
+        }
+      ]
+    },
+    {
+      "rust_id": "L646:lsp_implementations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/navigation_d_ownership.v",
+          "symbol": "lsp_implementations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L716:lsp_implementation_locations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/navigation_d_ownership.v",
+          "symbol": "lsp_implementation_locations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L735:lsp_goto_implementation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/navigation_d_ownership.v",
+          "symbol": "lsp_goto_implementation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L762:lsp_virtual_document",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_virtual_document"
+        }
+      ]
+    },
+    {
+      "rust_id": "L770:lsp_can_download_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_can_download_sources"
+        }
+      ]
+    },
+    {
+      "rust_id": "L788:lsp_library_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_library_sources"
+        }
+      ]
+    },
+    {
+      "rust_id": "L848:lsp_resolve_class_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_resolve_class_file"
+        }
+      ]
+    },
+    {
+      "rust_id": "L862:lsp_references",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/navigation_d_ownership.v",
+          "symbol": "lsp_references"
+        }
+      ]
+    },
+    {
+      "rust_id": "L926:indexed_lsp_error",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/navigation_d_ownership.v",
+          "symbol": "indexed_lsp_error"
+        }
+      ]
+    },
+    {
+      "rust_id": "L934:indexed_symbol",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/navigation_d_ownership.v",
+          "symbol": "indexed_symbol"
+        }
+      ]
+    },
+    {
+      "rust_id": "L951:validate_indexed_symbol",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/navigation_d_ownership.v",
+          "symbol": "validate_indexed_symbol"
+        }
+      ]
+    },
+    {
+      "rust_id": "L998:merge_indexed_references",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/navigation_d_ownership.v",
+          "symbol": "merge_indexed_references"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1014:lsp_document_highlights",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/navigation_d_ownership.v",
+          "symbol": "lsp_document_highlights"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1025:lsp_workspace_symbols",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_workspace_symbols"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1039:lsp_code_actions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/actions_d_ownership.v",
+          "symbol": "lsp_code_actions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1080:with_ruff_organize_imports",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/actions_d_ownership.v",
+          "symbol": "with_ruff_organize_imports"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1108:organizes_imports",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/actions_d_ownership.v",
+          "symbol": "organizes_imports"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1114:ruff_organize_imports",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/actions_d_ownership.v",
+          "symbol": "ruff_organize_imports"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1147:plugin_edit_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/text_paths_d_ownership.v",
+          "symbol": "plugin_edit_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1152:plugin_code_action",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/actions_d_ownership.v",
+          "symbol": "plugin_code_action"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1156:plugin_code_action_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/actions_d_ownership.v",
+          "symbol": "plugin_code_action_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1188:plugin_file_edits",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/actions_d_ownership.v",
+          "symbol": "plugin_file_edits"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1235:resolve_action",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/actions_d_ownership.v",
+          "symbol": "resolve_action"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1264:lsp_code_action_query",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/actions_d_ownership.v",
+          "symbol": "lsp_code_action_query"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1294:lsp_resolve_code_action",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/actions_d_ownership.v",
+          "symbol": "lsp_resolve_code_action"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1312:lsp_apply_code_action",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/actions_d_ownership.v",
+          "symbol": "lsp_apply_code_action"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1346:plugin_action_open",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/actions_d_ownership.v",
+          "symbol": "plugin_action_open"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1355:open_plugin_action_target",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/actions_d_ownership.v",
+          "symbol": "open_plugin_action_target"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1366:is_client_follow_up",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/actions_d_ownership.v",
+          "symbol": "is_client_follow_up"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1380:lsp_prepare_rename",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/rename_d_ownership.v",
+          "symbol": "lsp_prepare_rename"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1400:lsp_exception_class_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_exception_class_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1416:lsp_hierarchy_members",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_hierarchy_members"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1434:lsp_hierarchy_refactor",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_hierarchy_refactor"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1467:lsp_signature_info",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_signature_info"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1484:lsp_change_signature",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_change_signature"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1517:json_argument",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "json_argument"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1521:json_strings",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "json_strings"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1526:lsp_java_move_destinations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_java_move_destinations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1545:lsp_java_source_types",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_java_source_types"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1562:lsp_java_move",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_java_move"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1588:lsp_extract_interface_info",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_extract_interface_info"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1605:lsp_extract_interface",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_extract_interface"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1635:lsp_rename",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/rename_d_ownership.v",
+          "symbol": "lsp_rename"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1716:indexed_code_identifier",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/navigation_d_ownership.v",
+          "symbol": "indexed_code_identifier"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1749:merge_indexed_rename",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/rename_d_ownership.v",
+          "symbol": "merge_indexed_rename"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1818:lsp_format",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_format"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1829:lsp_format_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_format_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1841:ruff_fix",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "ruff_fix"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1847:ruff_fix_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "ruff_fix_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1857:lsp_source_action_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_source_action_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1880:lsp_snapshot_diagnostics",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_snapshot_diagnostics"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1902:lsp_snapshot_completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_snapshot_completion"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1925:lsp_inlay_hints",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/visuals_d_ownership.v",
+          "symbol": "lsp_inlay_hints"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1945:lsp_semantic_tokens",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/visuals_d_ownership.v",
+          "symbol": "lsp_semantic_tokens"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1965:lsp_code_lens",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/visuals_d_ownership.v",
+          "symbol": "lsp_code_lens"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1985:lsp_document_links",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/visuals_d_ownership.v",
+          "symbol": "lsp_document_links"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2017:lsp_document_colors",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_document_colors"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2023:lsp_color_presentations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_color_presentations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2033:lsp_call_hierarchy",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_call_hierarchy"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2049:lsp_type_hierarchy",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_type_hierarchy"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2060:lsp_prepare_type_hierarchy",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_prepare_type_hierarchy"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2070:lsp_servers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/commands_d_ownership.v",
+          "symbol": "lsp_servers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2077:lsp_message_request_answer",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/commands_d_ownership.v",
+          "symbol": "lsp_message_request_answer"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2084:lsp_resend_diagnostics",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/commands_d_ownership.v",
+          "symbol": "lsp_resend_diagnostics"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2090:lsp_restart",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/commands_d_ownership.v",
+          "symbol": "lsp_restart"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2102:lsp_stop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_stop"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2108:lsp_restart_named",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/commands_d_ownership.v",
+          "symbol": "lsp_restart_named"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2130:apply_workspace_edit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/commands_d_ownership.v",
+          "symbol": "apply_workspace_edit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2141:apply_agent_workspace_edit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/commands_d_ownership.v",
+          "symbol": "apply_agent_workspace_edit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2151:record_before_multi_file_edit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/commands_d_ownership.v",
+          "symbol": "record_before_multi_file_edit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2166:prepare_workspace_edit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/commands_d_ownership.v",
+          "symbol": "prepare_workspace_edit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2176:undo_workspace_edit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/commands_d_ownership.v",
+          "symbol": "undo_workspace_edit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2182:redo_workspace_edit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/commands_d_ownership.v",
+          "symbol": "redo_workspace_edit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2190:lsp_execute_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/commands_d_ownership.v",
+          "symbol": "lsp_execute_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2228:run_plugin_server_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/commands_d_ownership.v",
+          "symbol": "run_plugin_server_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2261:lsp_resolve_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/wrappers_d_ownership.v",
+          "symbol": "lsp_resolve_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2279:lsp_execute_code_action",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/commands_d_ownership.v",
+          "symbol": "lsp_execute_code_action"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2337:plugin_language_visuals",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/visuals_d_ownership.v",
+          "symbol": "plugin_language_visuals"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2381:plugin_color_presentations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/visuals_d_ownership.v",
+          "symbol": "plugin_color_presentations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2406:plugin_formatters",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/visuals_d_ownership.v",
+          "symbol": "plugin_formatters"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2413:a_completion_word_is_its_line_and_what_precedes_it",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_a_completion_word_is_its_line_and_what_precedes_it"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2433:python_optimize_imports_without_a_server_runs_ruff_on_the_unsaved_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_python_optimize_imports_without_a_server_runs_ruff_on_the_unsaved_text"
+        }
+      ],
+      "notes": "The imported formatter is a typed fixture returning the unsaved-document edit; this test exercises the selected source fallback, disabled-action/cancellation and provider precedence, not the unported Ruff process adapter."
+    },
+    {
+      "rust_id": "L2527:action_stub",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "action_stub"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2543:language_features_merge_without_overwriting_lsp_ranges_or_masking_errors",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_language_features_merge_without_overwriting_lsp_ranges_or_masking_errors"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2571:indexed_names_survive_native_refusal_without_hiding_cancellation_or_staleness",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_indexed_names_survive_native_refusal_without_hiding_cancellation_or_staleness"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2586:indexed_results_merge_with_lsp_locations_edits_and_incompleteness",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_indexed_results_merge_with_lsp_locations_edits_and_incompleteness"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2697:indexed_edits_yield_to_native_intersections_but_keep_boundary_insertions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_indexed_edits_yield_to_native_intersections_but_keep_boundary_insertions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2759:a_plugin_action_with_data_and_no_edits_is_resolved_by_its_plugin",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_a_plugin_action_with_data_and_no_edits_is_resolved_by_its_plugin"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2782:plugin_definitions_own_strings_and_join_the_server_elsewhere",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_plugin_definitions_own_strings_and_join_the_server_elsewhere"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2817:declaration_names_are_told_apart_from_uses",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_declaration_names_are_told_apart_from_uses"
+        }
+      ],
+      "notes": "Fixtures supply tree-sitter NodeAt outputs at the imported StructureService boundary and exercise declaration-name predicates. The syntax parser is not replaced by text heuristics."
+    },
+    {
+      "rust_id": "L2835:positions_inside_string_literals_are_told_apart",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_positions_inside_string_literals_are_told_apart"
+        }
+      ],
+      "notes": "Fixtures provide string/escape/interpolation NodeAt outputs to verify selected-file classification; language grammars remain an imported dependency."
+    },
+    {
+      "rust_id": "L2853:indexed_names_on_code_identifiers_are_told_apart_from_strings_and_comments",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_indexed_names_on_code_identifiers_are_told_apart_from_strings_and_comments"
+        }
+      ],
+      "notes": "Fixtures exercise all identifier-kind predicates and representative negative AST kinds. The unported multi-language grammars are not claimed as a native implementation."
+    },
+    {
+      "rust_id": "L2923:generated_ide_helpers_give_way_to_real_declarations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_generated_ide_helpers_give_way_to_real_declarations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2944:plugins_file_actions_confine_content_writes_and_preserve_link_entries",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_plugins_file_actions_confine_content_writes_and_preserve_link_entries"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2992:a_plugin_action_maps_its_file_operations_before_its_edits_and_stays_in_the_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_a_plugin_action_maps_its_file_operations_before_its_edits_and_stays_in_the_project"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3072:a_plugin_edits_only_action_stays_in_the_project_and_off_git",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_a_plugin_edits_only_action_stays_in_the_project_and_off_git"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3106:a_plugin_action_reaches_the_content_roots_but_not_their_git",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_a_plugin_action_reaches_the_content_roots_but_not_their_git"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3146:a_plugin_action_cannot_change_or_open_git_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_a_plugin_action_cannot_change_or_open_git_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3241:every_completion_kind_the_plugin_api_documents_is_understood",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/runtime_test.v",
+          "symbol": "test_every_completion_kind_the_plugin_api_documents_is_understood"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L142:CompletionWord",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/types_d_ownership.v",
+          "symbol": "CompletionWord"
+        }
+      ]
+    },
+    {
+      "rust_id": "L173:CompletionSession",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/types_d_ownership.v",
+          "symbol": "CompletionSession"
+        }
+      ]
+    },
+    {
+      "rust_id": "L251:PLUGIN_SERVER",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/types_d_ownership.v",
+          "symbol": "plugin_server"
+        }
+      ]
+    },
+    {
+      "rust_id": "L255:PluginActionRef",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/types_d_ownership.v",
+          "symbol": "PluginActionRef"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1075:ORGANIZE_IMPORTS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/types_d_ownership.v",
+          "symbol": "organize_imports"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1076:RUFF_ORGANIZE_IMPORTS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/types_d_ownership.v",
+          "symbol": "ruff_organize_imports_kind"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2329:PluginLanguageVisuals",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "hostlsp/types_d_ownership.v",
+          "symbol": "PluginLanguageVisuals"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "crate::Host / Project imported engines",
+      "reason": "LSP engine, document preparation/application, formatter, Maven downloader and server administration are imported implementations.",
+      "behavior": "Typed Operation/Call/Reply boundary fails with an explicit Unavailable error until supplied. Selected-file ordering, merging, filtering, preparation and owner selection execute natively.",
+      "targets": [
+        {
+          "file": "hostlsp/services_d_ownership.v",
+          "symbol": "missing_run"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_workspace::Documents::snapshot",
+      "reason": "Open unsaved document registry",
+      "behavior": "Required snapshot lookup returns Unavailable; no synthetic document is substituted.",
+      "targets": [
+        {
+          "file": "hostlsp/services_d_ownership.v",
+          "symbol": "missing_snapshot"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_workspace::Documents::by_path",
+      "reason": "Open-document identity registry",
+      "behavior": "Absent until supplied; indexed validation then reads bounded disk text and compares its actual BLAKE3 hash.",
+      "targets": [
+        {
+          "file": "hostlsp/services_d_ownership.v",
+          "symbol": "no_document"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_syntax::StructureService::node_at",
+      "reason": "Tree-sitter grammars and incremental syntax snapshots",
+      "behavior": "Returns Unavailable. Selected-file best-effort syntax classification preserves the original false/absent fallback.",
+      "targets": [
+        {
+          "file": "hostlsp/services_d_ownership.v",
+          "symbol": "missing_node"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::plugins::PluginHost",
+      "reason": "Plugin actor execution, provider engines, navigation index and contributed commands",
+      "behavior": "Each required plugin operation fails explicitly. Optional provider wrappers preserve the Rust best-effort absent result.",
+      "targets": [
+        {
+          "file": "hostlsp/services_d_ownership.v",
+          "symbol": "missing_plugin"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::plugins::{merge_hover,merge_inlay_hints,merge_semantic_tokens}",
+      "reason": "Imported complex provider normalization and merging",
+      "behavior": "Fails explicitly when nonempty plugin output requires the imported merger; typed native simple location/highlight merging is implemented separately.",
+      "targets": [
+        {
+          "file": "hostlsp/services_d_ownership.v",
+          "symbol": "missing_merge"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::plugins::editor_plugin_host",
+      "reason": "Process-global plugin host registration",
+      "behavior": "Reports no plugin host until supplied by native integration.",
+      "targets": [
+        {
+          "file": "hostlsp/services_d_ownership.v",
+          "symbol": "no_plugins"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::plugins::editor_providers_for",
+      "reason": "Provider registry",
+      "behavior": "Reports no active provider until supplied.",
+      "targets": [
+        {
+          "file": "hostlsp/services_d_ownership.v",
+          "symbol": "no_provider"
+        }
+      ]
+    }
+  ]
+}

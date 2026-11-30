@@ -1,0 +1,19 @@
+module main
+
+import hostlsp
+
+fn main() {
+	path := '/p/owned'.to_owned()
+	host := hostlsp.new([hostlsp.Project{window: 'main', root: path.clone(), trusted: true}], hostlsp.Services{})
+	peer := host.clone()
+	project := peer.project('main') or { panic(err) }
+	assert project.root == path
+	location := hostlsp.Location{path: path.clone()}
+	copy := location.clone()
+	assert location.path == copy.path
+	cancel := host.begin_request(1)
+	peer.cancel_request(1)
+	assert cancel.is_cancelled()
+	host.end_request(1)
+	assert peer.request_count() == 0
+}

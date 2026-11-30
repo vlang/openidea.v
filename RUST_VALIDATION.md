@@ -1,4 +1,168 @@
-# Validation of ranked Rust sources 2–9
+# Validation of ranked Rust sources 2–12
+
+The rank 10–12 ports were implemented in parallel and integrated on Linux on
+**2026-11-30**. Validation uses the unmodified V compiler
+`f8d1a90af9e56cb7b3bac851071e6b8845ef38ed` (V 0.5.2), GCC, and **`-ownership`**.
+Production, runtime-test and positive-fixture native builds retain every
+production definition with **`-no-skip-unused`**. No compiler patch or disabled
+ownership check is used.
+
+The new source snapshots were read from a checkout of the exact ranking
+baseline, `37e2e250e935cbf0f8db9d00535bae027d5045f3`. Their byte counts, line
+counts and hashes match the committed inventory. `top100.txt` is unchanged.
+
+## Rank 10–12 source coverage
+
+| Rank | Module | Rust lines | Functions/signatures | Non-module declarations | Original comments |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 10 | `withost` | 3,454 | 232 / 232 | 34 / 34 | 119 / 119 |
+| 11 | `hostlsp` | 3,330 | 128 / 128 | 7 / 7 | 144 / 144 |
+| 12 | `pluginruntime` | 3,154 | 245 / 245 | 38 / 38 | 255 / 255 |
+| **Batch** | | **9,938** | **605 / 605** | **79 / 79** | **518 / 518** |
+
+The batch contains 491 function bodies and 114 abstract `HostApi` methods. The
+abstract signatures are preserved as a complete typed contract, separately from
+the executable bodies. No function or declaration in this batch is excluded.
+Embedded source tests/helpers remain in the mapping, with explicit native
+fixture differences for tests whose imported engines have not been translated.
+
+Across ranks 2–12, the inventory now contains **2,204 signatures** (2,077 bodies
+and 127 abstract methods), **373 non-module declarations**, and **3,408 original
+comments**. There are 2,192 native function/signature mappings and 369 native
+declaration mappings. The only exclusions remain the previously reviewed 12
+browser-only functions/tests and four browser-only declarations at rank 7.
+
+The source audit passes with zero errors. It verifies exact source identity,
+actual named V definitions, declarations, ordered comments, and explicit
+imported dependency boundaries. Thirteen short-target warnings are reviewed:
+the prior eleven retain their earlier explanation below; runtime task-import
+registration is accompanied by three complete native refill wrappers, while
+`test_event_from_wit` clones a unified native record that carries every source
+variant and field. Generated component ABI bindings perform the external type
+boundary conversion. Inventory coverage is not proof of semantic equivalence.
+
+## Current batch native results
+
+| Module | Complete production check/build and smoke | Native tests | Positive ownership fixture | Required negative cases |
+| --- | --- | ---: | --- | --- |
+| `withost` | Pass | **15 / 15** | Pass | **2 / 2** intended diagnostics |
+| `hostlsp` | Pass | **40 / 40** | Pass | **2 / 2** intended diagnostics |
+| `pluginruntime` | Pass | **15 / 15** | Pass | **2 / 2** intended diagnostics |
+| `pluginapi` integration | Pass | **60 / 60** | Pass | **4 / 4** intended diagnostics |
+
+The new negative cases cover moved commands, moved host paths and moved runtime
+text, plus each module's mandatory ownership guard. An unrelated parser or
+undefined-symbol error does not satisfy a negative case. Allocator double-free
+diagnostics fail the driver even when the executable exits zero.
+
+### Host import behavior
+
+The WIT host tests cover resource type/lifetime checks, capability semantics,
+command/environment validation, task progress and cleanup, prompt accounting,
+soft versus hard cancellation, one-shot I/O grace, input/output limits,
+notification and status conversion, complete diagnostics, bounded filesystem
+operations and explicit missing adapters. Resource traps remain distinct from
+guest-visible host errors. Rich imported records retain fields that the earlier
+plugin API subset does not represent.
+
+Native tests exposed duplicate cleanup emitted by the pinned compiler for
+owning values in nested early-return scopes. Single-scope helpers and explicit
+borrowed option inspection preserve the same behavior while avoiding duplicate
+cleanup. Tests retain optional menu/action, clipboard and request-body values
+through validation. Empty and bounded binary reads are covered as well. The complete content-diff
+record preserves required empty sides when converting into the broader host DTO.
+
+### Host LSP behavior
+
+The LSP suite has 30 orchestration tests and ten text/path regressions. It
+preserves the 18 embedded Rust tests and adds coverage for completion-session
+resumption, request cleanup, live cancellation, indexed snapshot hashes and
+versions, UTF-16 positions, refactoring JSON, code-action ordering, source
+selection, joined parallel implementation requests and workspace-edit merging.
+The merge regressions retain server edits while inspecting them, preserve
+same-entry insertion order and conflicting versions, and canonicalize paths
+only before resource operations.
+
+Completion uses native Unicode 17 property ranges derived from Rust 1.96's
+pinned tables, including alphabetic combining marks. The generator verifies
+its source Git blob. Independent review compared every Unicode codepoint with
+the pinned Rust lookup and found no mismatches; third-party provenance is
+recorded in `THIRD_PARTY_LICENSES.md`. Snapshot hashing and Document-style
+coordinate validation retain CRLF/lone-CR normalization.
+
+Path tests distinguish content writes from entry operations, resolve parent
+steps after directory links, apply Git metadata checks relative to a project
+root, reject absent roots, preserve ordinary missing paths with redundant
+separators, and avoid spending a symlink budget on missing parent components.
+Windows-specific runtime behavior remains unexecuted on Linux.
+
+### Runtime and integration behavior
+
+The runtime suite contains seven embedded source tests and eight additional
+regressions, plus the mapped source helper. A typed recording engine exercises
+API compatibility and strict `u64` semantic versions, metadata total ordering without duplicate cleanup of trimmed temporaries,
+cache fallback, foreign imports, optional exports, UTF-8 clipping, UTF-16 ranges,
+full-width event numbers, guest rejection, trap poisoning and stderr tails.
+
+Runtime initializers and later calls use the actual `withost.StoreData`, sharing
+invocation context, resources, cancellation tokens, deadlines, fuel and tasks.
+Native tests verify task fuel refill and cleanup on both successful calls and
+traps. The engine ticker is stopped and joined during destruction.
+
+The existing plugin API suite was rerun because the combined module build
+exposed optional-value ownership patterns in settings-page validation and
+process approval selection. Borrowed copy accessors preserve the settings page
+through event emission and preserve the complete command through approval and
+launch. Two added regressions bring the suite to 53 runtime and seven host
+integration tests. Runtime construction also adopts explicit independent
+owners before the pinned compiler releases a heap-promoted setup record.
+
+## Integration limits and earlier results
+
+Component compilation, generated ABI bindings and actual WebAssembly execution
+still require `EngineBackend`/`GuestInstance`; `MissingEngine` reports explicit
+unavailable errors. The sandbox resolver and full document, syntax, indexing,
+history and protocol engines are typed imported boundaries. Required missing
+operations fail; fixture adapters verify this batch's orchestration and policy,
+not the unported engine implementations. No browser renderer is introduced.
+Native workers join their results, but adapters must observe cancellation. A V
+panic remains a process failure rather than a recoverable Rust join error.
+
+The two existing plugin API returned-borrow probes still reproduce the pinned
+compiler limitation: moving an owner after a fallible lifetime-bound borrow is
+accepted. These are reported separately and are not successful rejection tests.
+No Windows/macOS native execution or whole-IDE completion is claimed.
+
+Unmodified older modules retain the evidence in the historical record below;
+their full suites were not rerun for this batch. The plugin API is the exception
+and has the current 60-case result above. The TypeScript record is unchanged.
+
+## Reproduce this batch
+
+```sh
+python3 scripts/audit_rust_ports.py
+python3 hostlsp/generate_mapping.py --check
+python3 pluginruntime/generate_mapping.py
+python3 scripts/check_rust_ports.py --v /path/to/v --vflags='-cc gcc' \
+  --mode all --modules withost hostlsp pluginruntime
+python3 scripts/check_rust_ports.py --v /path/to/v --vflags='-cc gcc' \
+  --mode all --modules pluginapi
+v fmt -verify withost/*.v hostlsp/*.v pluginruntime/*.v \
+  cmd/check_withost/main.v cmd/check_hostlsp/main.v cmd/check_pluginruntime/main.v
+```
+
+Configure `TMPDIR` and `VTMP` for the local environment when needed. Builds use
+`-nocache`, compile test files directly and write detailed logs and JSON reports
+to ignored `bin/rust_ports`. The generic `v test` bootstrap remains subject to
+the previously documented unrelated ownership failures. All eleven Rust
+modules are included when `--modules` is omitted.
+
+## Historical rank 7–9 validation record
+
+The following record is retained from commit
+`4e2d4da616e2223fff95a54bbb4538139a415508`. Its references to the current/new
+batch mean ranks 7–9, and its counts describe that earlier tree. The current
+rank 10–12 and plugin API results are recorded above.
 
 The rank 7–9 ports and their integration with the existing LSP and Maven modules
 were checked on Linux on **2026-11-30**. Validation uses the unmodified V compiler
@@ -13,7 +177,7 @@ identical at these revisions. The window source changed upstream, so its exact
 159,712-byte ranking-baseline snapshot is used. `top100.txt` and its ranking
 rules are unchanged.
 
-## Source and comment coverage
+### Source and comment coverage
 
 | Rank | Native module | Source functions/signatures | Native mappings | UI exclusions | Native declarations / source declarations | Comments preserved |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -49,7 +213,7 @@ The source-local closures in the large `open_project` function were
 also reviewed, including candidates, exclusions, server setup and agent hooks.
 Inventory coverage is provenance evidence, not proof of semantic equivalence.
 
-## Current native results
+### Current native results
 
 | Module | Whole production build and smoke | Runtime tests | Positive ownership fixture | Required negative cases |
 | --- | --- | ---: | --- | --- |
@@ -64,7 +228,7 @@ translated modules, not stand-in implementations of selected-source functions.
 Imported engine fixtures are explicit and retain their own integration limits.
 Allocator double-free messages fail the driver even if an executable exits zero.
 
-### Window behavior
+#### Window behavior
 
 The window suite contains 42 translated source tests and five additional
 regressions. It covers pending/opening snapshots, coordinated close and prompt
@@ -83,7 +247,7 @@ recorded suite uses ordinary GCC with ownership enabled. Explicit strong-count
 assertions check final app/context release; the sanitizer run is not a global
 leak scan.
 
-### SDK behavior
+#### SDK behavior
 
 The SDK suite contains all 27 executable source tests and 17 additional
 regressions. It tests toolchain/server selection, command and environment
@@ -98,7 +262,7 @@ the explicit owned Compose-schema insertion needed by the combined project
 build. The exact upstream Gradle init script is embedded as a native resource.
 No SDK sanitizer result is claimed.
 
-### Project and LSP integration
+#### Project and LSP integration
 
 The project suite contains 21 translated source tests and 17 added regressions.
 It exercises warm-project reuse, carried untitled buffers, malformed manifests
@@ -125,7 +289,7 @@ clearing, final owner release, callback self-clearing and destructor re-entry.
 Clearing restores and refreshes legacy watch callbacks. Nested configuration
 arrays/maps remain independent after cloning.
 
-## Ownership and compiler-specific implementation choices
+### Ownership and compiler-specific implementation choices
 
 All eight Rust modules have explicit guards against imports without ownership
 mode. The new negative fixtures consume an owned window launch, SDK run command
@@ -165,7 +329,7 @@ unrelated owner to conceal a leak. The strict owner-count assertions remain in
 the committed tests. See `OWNERSHIP.md` and the module READMEs for the complete
 supported lifetime discipline and the earlier thread-array/parser workarounds.
 
-## Earlier modules and known limitations
+### Earlier modules and known limitations
 
 The untouched agent manager, plugin API, Maven and plugin-host sources retain
 their earlier validation results; their full suites were **not rerun in this
@@ -197,7 +361,7 @@ previously documented upstream ownership/native-library limitations are
 separate from the compiled backend ports. Windows/macOS branches have not been
 executed on those operating systems in this Linux validation run.
 
-## Reproduce
+### Reproduce
 
 Use the pinned compiler and run from the repository root:
 

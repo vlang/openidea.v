@@ -13,6 +13,8 @@ ranking baseline. SDK apply and project lifecycle are byte-identical to its
 current commit; `src-tauri/src/windows.rs` has changed upstream, so its port
 uses the recorded 159,712-byte, 3,761-line baseline instead of silently changing
 the source being translated.
+Ranks 10–12 use a fresh checkout of the exact baseline commit. Their snapshots
+match the byte and line counts in `top100.txt`; the ranking is unchanged.
 
 | Rank | Upstream source | Bytes | Lines | Native module |
 | --- | --- | ---: | ---: | --- |
@@ -24,6 +26,9 @@ the source being translated.
 | 7 | `src-tauri/src/windows.rs` | 159,712 | 3,761 | `windowmanager` |
 | 8 | `crates/ide-sdk/src/apply.rs` | 158,693 | 3,291 | `sdkapply` |
 | 9 | `crates/ide-host/src/project.rs` | 143,150 | 3,044 | `projecthost` |
+| 10 | `crates/ide-plugin/src/wit_host.rs` | 140,911 | 3,454 | `withost` |
+| 11 | `crates/ide-host/src/ops/lsp.rs` | 136,988 | 3,330 | `hostlsp` |
+| 12 | `crates/ide-plugin/src/runtime.rs` | 136,203 | 3,154 | `pluginruntime` |
 
 Exact source snapshots are committed under `reference/` and identified by
 path and SHA-256 in `rust_ports.json`. The implementation is V; these Rust files
@@ -235,6 +240,68 @@ See [projecthost/README.md](projecthost/README.md) and
 [projecthost/translation.json](projecthost/translation.json) for all 125 source
 functions, 13 non-module declarations and 269 comments.
 
+## Component host imports (rank 10)
+
+`withost/` translates the host side of the plugin component interface: typed
+resource handles and cleanup, capability and invocation checks, project/editor
+operations, prompts, events, tasks, network/process/IPC handles, storage,
+diagnostics, file access, database operations and language-server requests.
+Compatible operations call the existing `pluginapi` implementation. Imported
+operations whose full data shape is not present in that earlier port retain
+complete native records and explicit service interfaces.
+
+Resource lookup errors remain distinct from guest-visible host errors. The
+host-call logic retains input limits, UTF-8 clipping, background task budgets,
+prompt wait accounting and the one-shot host-I/O unwind grace period. Generated
+WIT bindings and the Wasmtime resource table are replaced by native typed
+records; executing a WebAssembly component still requires the engine adapter
+described below.
+
+See [withost/README.md](withost/README.md) and
+[withost/translation.json](withost/translation.json) for all 232 source
+functions, 34 non-module declarations and 119 comments.
+
+## Host language operations (rank 11)
+
+`hostlsp/` translates host-facing completion, navigation, references, rename,
+formatting, code actions, refactoring and language-server lifecycle commands.
+It retains incomplete-plugin completion sessions, injected-document routing,
+server/plugin result precedence, cancellation cleanup, indexed-symbol
+freshness and UTF-16 validation, and version checks before preparing edits.
+Completion character classification retains Rust 1.96's Unicode 17 Alphabetic
+and Number properties, including alphabetic combining marks. The native range
+table has a source-hash-checked generator and recorded third-party provenance.
+Plugin file actions retain operation-before-edit ordering and the distinction
+between changing a symlink entry and writing through it.
+
+Host/document/syntax engines and protocol operations imported from other files
+are typed native service boundaries. Their default adapters report missing
+operations; regression adapters exercise the selected file's orchestration.
+
+See [hostlsp/README.md](hostlsp/README.md) and
+[hostlsp/translation.json](hostlsp/translation.json) for all 128 source
+functions, 7 non-module declarations and 144 comments.
+
+## Component runtime (rank 12)
+
+`pluginruntime/` translates component import/API checks, compile/cache policy,
+runtime export selection, call budgets and cancellation, task cleanup, stderr
+reporting, provider limits and typed result conversions. Its full `HostApi`
+contract includes the source's 114 abstract methods. The native engine
+interface carries component compilation, linking, execution, fuel and epoch
+operations; its missing implementation fails explicitly.
+
+The runtime owns the actual `withost.StoreData` used by host imports. Invocation
+state, cooperative cancellation, active fuel, deadlines and task resources are
+shared across guest-call supervision and host calls. Engine-specific state adds
+hard cancellation, stderr and the WASI policy. An adapter must enforce the
+requested memory/fuel/epoch limits and the absence of inherited environment,
+arguments, preopened directories or network access.
+
+See [pluginruntime/README.md](pluginruntime/README.md) and
+[pluginruntime/translation.json](pluginruntime/translation.json) for all 245
+source functions/signatures, 38 non-module declarations and 255 comments.
+
 ## Imported modules and UI
 
 The selected Rust files import substantial functionality from other source
@@ -254,18 +321,18 @@ explicitly excluded. UI interfaces are typed native event boundaries for `ui2`.
 The existing `cmd/openidea` demonstration uses the actual V `ui2` module. No web
 frontend, embedded browser, or HTML UI has been added. The previously documented
 upstream `ui2` ownership/build limitations apply to that optional demonstration,
-not to the eight ownership-checked backend modules.
+not to the eleven ownership-checked backend modules.
 
 ## Auditing and validation
 
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 1,599 named functions: 1,586 bodies and 13 abstract trait
+`rust_ports.json` contains 2,204 named functions: 2,077 bodies and 127 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 2,890 comments. Every source function has
+hashes, embedded-test context, and all 3,408 comments. Every source function has
 one mapping in its module's `translation.json`, including the 12 explicitly
-excluded browser-only functions/tests. Thus 1,587 functions/signatures require
+excluded browser-only functions/tests. Thus 2,192 functions/signatures require
 native targets. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.
@@ -309,7 +376,7 @@ comments and test names remain independently discoverable.
 Ownership contract fixtures cover value transfer, move-while-borrowed rejection,
 shared strong/weak lifetimes, cancellation propagation, borrowed window scopes,
 and owned storage results. A negative fixture succeeds only when the compiler
-reports its expected ownership diagnostic. All eight Rust modules reject imports without
+reports its expected ownership diagnostic. All eleven Rust modules reject imports without
 ownership mode.
 
 Two separate probes record a limitation in the pinned V checker: it accepts

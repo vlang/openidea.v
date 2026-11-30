@@ -1,0 +1,18 @@
+module main
+import pluginruntime
+fn main() {
+ input := 'a😀z'.to_owned()
+ clipped := pluginruntime.clip(input.clone(), 5)
+ assert clipped == 'a😀'
+ assert input == 'a😀z'
+ mut cancellation := pluginruntime.new_call_cancel()
+ observer := cancellation.clone()
+ token := cancellation.token()
+ observer.cancel_soft()
+ assert token.is_cancelled()
+ assert !cancellation.is_set()
+ cancellation.reset()
+ assert !cancellation.token().is_cancelled()
+ cancellation.drop()
+ println('pluginruntime positive ownership passed')
+}
