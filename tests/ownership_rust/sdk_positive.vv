@@ -1,0 +1,22 @@
+module main
+
+import sdkapply
+import x.json2
+
+fn main() {
+	mut settings := sdkapply.Settings{}
+	settings.set_text('languages.node.interpreter', '/original/node')
+	retained := settings.clone()
+	settings.set_text('languages.node.interpreter', '/replacement/node')
+	assert retained.text('languages.node.interpreter') == '/original/node'
+	mut run := sdkapply.RunConfig{kind:'node',command:'node',env:{'MODE':'original'}}
+	copy := run.clone()
+	run.env['MODE'] = 'replacement'
+	assert copy.env['MODE'] == 'original'
+	mut cfg := sdkapply.LanguageServerConfig{name:'vtsls'}
+	sdkapply.merge_init_options(mut cfg, json2.Any({'original':json2.Any(true)}))
+	snapshot := cfg.clone()
+	sdkapply.merge_init_options(mut cfg, json2.Any({'replacement':json2.Any(true)}))
+	assert sdkapply.j_get(&snapshot.initialization_options,'replacement') == none
+	assert sdkapply.j_get(&cfg.initialization_options,'original')? == json2.Any(true)
+}

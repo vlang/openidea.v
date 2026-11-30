@@ -8,6 +8,11 @@ The ranking and exclusion rules in `top100.txt` and `source.json` are unchanged.
 For ranks 4–6, a fresh `git clone --depth 1` fetched
 [`c0b5789dd6215e4fab9c0118f8ea5438d52417d8`](https://github.com/l0ng-ai/openidea/commit/c0b5789dd6215e4fab9c0118f8ea5438d52417d8).
 All three selected files are byte-identical to the recorded ranking baseline.
+Ranks 7–9 continue from that shallow source checkout and retain the same exact
+ranking baseline. SDK apply and project lifecycle are byte-identical to its
+current commit; `src-tauri/src/windows.rs` has changed upstream, so its port
+uses the recorded 159,712-byte, 3,761-line baseline instead of silently changing
+the source being translated.
 
 | Rank | Upstream source | Bytes | Lines | Native module |
 | --- | --- | ---: | ---: | --- |
@@ -16,6 +21,9 @@ All three selected files are byte-identical to the recorded ranking baseline.
 | 4 | `crates/ide-lsp/src/lib.rs` | 212,297 | 4,788 | `lspmanager` |
 | 5 | `crates/ide-build/src/maven.rs` | 198,141 | 4,518 | `maven` |
 | 6 | `crates/ide-host/src/plugins/mod.rs` | 170,331 | 4,027 | `pluginhost` |
+| 7 | `src-tauri/src/windows.rs` | 159,712 | 3,761 | `windowmanager` |
+| 8 | `crates/ide-sdk/src/apply.rs` | 158,693 | 3,291 | `sdkapply` |
+| 9 | `crates/ide-host/src/project.rs` | 143,150 | 3,044 | `projecthost` |
 
 Exact source snapshots are committed under `reference/` and identified by
 path and SHA-256 in `rust_ports.json`. The implementation is V; these Rust files
@@ -176,6 +184,57 @@ See [pluginhost/README.md](pluginhost/README.md) and
 [pluginhost/translation.json](pluginhost/translation.json) for all 171 source
 functions, 27 non-module declarations and 341 comments.
 
+## Native window management (rank 7)
+
+`windowmanager/` translates project and auxiliary-window identities, pending
+launches, file/caret routing, local versus remote projects, initial and later
+application launches, focus cycling, geometry and work-area constraints,
+appearance, settings-window decisions and coordinated close. Its native
+window-service boundary replaces Tauri's application/window handles. Rendering
+belongs to V `ui2`; no Tauri page or webview UI is ported.
+
+The source contains 203 functions and 55 non-module declarations. Twelve
+functions/tests exclusively configure WebView2 profiles, WKWebView creation or
+WebKit writing-tools behavior; four declarations exist only to support that
+code. They are explicitly marked `excluded_ui` under the user's native UI
+instruction. The other 191 functions and 51 declarations require native target
+definitions. All 341 comments, including comments for excluded UI glue, remain
+in source order. The audit permits only the exact reviewed exclusions and does
+not count them as translated implementations.
+
+See [windowmanager/README.md](windowmanager/README.md) and
+[windowmanager/translation.json](windowmanager/translation.json) for the
+implementation, native-host contract and precise UI exclusions.
+
+## SDK and toolchain application (rank 8)
+
+`sdkapply/` translates how selected interpreters and toolchains affect language
+servers, run configurations and terminal activation. Its policies cover
+Python/virtual environments, Ruby, Java/JDKs, Node/TypeScript, Rust, Go, PHP,
+Zig and other source branches, Maven/Gradle command and import configuration,
+language-server options/plugins, environment precedence and user overrides.
+Discovery and language-specific engines from other files are named service
+dependencies; their selected-file precedence and transformation logic remains
+in the V module.
+
+See [sdkapply/README.md](sdkapply/README.md) and
+[sdkapply/translation.json](sdkapply/translation.json) for all 142 source
+functions, 7 non-module declarations and 357 comments.
+
+## Project lifecycle and services (rank 9)
+
+`projecthost/` translates project and LightEdit construction, trust and close
+state, repository and external-log routing, content/navigation/language-server
+roots, workspace-member exclusions, index and filesystem-event coordination,
+encoding selection, local-history actions and document observers. Shared
+project lifetimes and callbacks retain the Rust ownership relationships;
+external document, index, build, VCS and watcher engines are explicit native
+service boundaries.
+
+See [projecthost/README.md](projecthost/README.md) and
+[projecthost/translation.json](projecthost/translation.json) for all 125 source
+functions, 13 non-module declarations and 269 comments.
+
 ## Imported modules and UI
 
 The selected Rust files import substantial functionality from other source
@@ -189,29 +248,32 @@ optional service, according to their documented contract. They do not claim
 that an external operation ran. The per-module `translation.json` files keep
 these boundaries separate from functions defined in the selected source files.
 
-The selected Rust files contain backend APIs and orchestration, not widget implementations.
-Their UI interfaces remain typed native event boundaries for the `ui2` consumer.
+The selected Rust logic is backend and native-window orchestration. Widget
+rendering remains outside this batch; browser-specific code in rank 7 is
+explicitly excluded. UI interfaces are typed native event boundaries for `ui2`.
 The existing `cmd/openidea` demonstration uses the actual V `ui2` module. No web
 frontend, embedded browser, or HTML UI has been added. The previously documented
 upstream `ui2` ownership/build limitations apply to that optional demonstration,
-not to the five ownership-checked backend modules.
+not to the eight ownership-checked backend modules.
 
 ## Auditing and validation
 
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 1,129 named functions: 1,116 bodies and 13 abstract trait
+`rust_ports.json` contains 1,599 named functions: 1,586 bodies and 13 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 1,923 comments. Every source function has
-one mapping in its module's `translation.json`. Where V combines source helpers
+hashes, embedded-test context, and all 2,890 comments. Every source function has
+one mapping in its module's `translation.json`, including the 12 explicitly
+excluded browser-only functions/tests. Thus 1,587 functions/signatures require
+native targets. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.
 
 The scanner independently inventories Rust syntax, including raw strings,
 lifetimes, nested comments, and nested functions. The audit checks source
 hashes, ranking, actual V definitions, declaration coverage, the full ordered
-comment ledger, and the separation of imported placeholders from selected-file
+comment ledger, reviewed UI exclusions, and the separation of imported placeholders from selected-file
 logic. Inventory coverage is accompanied by native behavioral tests; it is not
 a proof of semantic equivalence by itself.
 
@@ -231,8 +293,9 @@ The committed field shapes and serde metadata are pinned to the source snapshot.
 updating the source version. The handwritten typed timestamp reader/writer is
 kept separately so regeneration does not lose its full-width numeric handling.
 
-Builds enable `-ownership`; whole-module checks and native smoke builds also
-enable `-no-skip-unused`. The committed test driver builds test files directly
+Builds enable `-ownership`; production, runtime and positive-fixture native
+builds also enable `-no-skip-unused` so generic Arc cleanup retains its private
+custom Drop definitions. The committed test driver builds test files directly
 because the validated compiler's generic `v test` bootstrap has unrelated
 ownership errors. Each test executable runs against the real translated module.
 The driver compiles sequentially and saves logs and JSON results under
@@ -246,7 +309,7 @@ comments and test names remain independently discoverable.
 Ownership contract fixtures cover value transfer, move-while-borrowed rejection,
 shared strong/weak lifetimes, cancellation propagation, borrowed window scopes,
 and owned storage results. A negative fixture succeeds only when the compiler
-reports its expected ownership diagnostic. All five modules reject imports without
+reports its expected ownership diagnostic. All eight Rust modules reject imports without
 ownership mode.
 
 Two separate probes record a limitation in the pinned V checker: it accepts

@@ -30,8 +30,36 @@ SOURCES = (
     ("lspmanager", 4, "crates/ide-lsp/src/lib.rs", "reference/ide_lsp_lib.rs"),
     ("maven", 5, "crates/ide-build/src/maven.rs", "reference/ide_build_maven.rs"),
     ("pluginhost", 6, "crates/ide-host/src/plugins/mod.rs", "reference/ide_host_plugins_mod.rs"),
+    ("windowmanager", 7, "src-tauri/src/windows.rs", "reference/tauri_windows.rs"),
+    ("sdkapply", 8, "crates/ide-sdk/src/apply.rs", "reference/ide_sdk_apply.rs"),
+    ("projecthost", 9, "crates/ide-host/src/project.rs", "reference/ide_host_project.rs"),
 )
 MANIFEST = ROOT / "rust_ports.json"
+# The user explicitly excluded web UI and requested native ui2. These reviewed
+# items configure only WebView2/WKWebView and have no native-window behavior.
+# Exact source IDs prevent this exception becoming a blanket escape for logic.
+UI_FUNCTION_EXCLUSIONS = {
+    "windowmanager": {
+        "L2531:webview_profile",
+        "L2553:macos_webview_configuration",
+        "L2743:macos_webview_configuration",
+        "L2564:build_macos_webview_configuration",
+        "L2571:build_macos_webview_configuration_with",
+        "L2613:configure_macos_webview_configuration",
+        "L2653:disable_macos_text_input_selection_updates",
+        "L2692:suppress_window_writing_tools_affordance",
+        "L2703:suppress_webview_class_writing_tools_affordance",
+        "L2710:disallow_writing_tools_affordance",
+        "L2837:macos_webview_configuration_disables_writing_tools",
+        "L2915:macos_webview_configuration_handles_non_main_thread",
+    },
+}
+UI_DECLARATION_EXCLUSIONS = {
+    "windowmanager": {
+        "L2574:ON_MAIN_TIMEOUT", "L2576:SendConfig",
+        "L2709:AllowsAffordance", "L2904:AllowsAffordance",
+    },
+}
 RAW_STRING = re.compile(r'(?:b|c)?r(#{0,255})"')
 RUST_CHAR = re.compile(r"(?:b)?'(?:[^'\\\r\n]|\\(?:[nrt0\\'\"]|x[0-9a-fA-F]{2}|u\{[0-9a-fA-F_]+\}))'")
 IDENT = re.compile(r"(?:r#)?[A-Za-z_][A-Za-z_0-9]*")
@@ -580,6 +608,7 @@ def audit(manifest: dict) -> dict:
         by_source = {entry.get("rust_id"): entry for entry in function_mappings}
         shared_targets: dict[tuple[str, str], list[dict]] = {}
         translated = 0
+        excluded_functions: list[str] = []
         for function in port["functions"]:
             key = function["id"]
             if function_counts[key] != 1:
@@ -587,6 +616,13 @@ def audit(manifest: dict) -> dict:
                 continue
             entry = by_source[key]
             status = entry.get("status")
+            if status == "excluded_ui":
+                if key not in UI_FUNCTION_EXCLUSIONS.get(module, set()):
+                    errors.append(f"{module}:{key}: source body is not a reviewed browser-only UI exclusion")
+                if not entry.get("notes", "").strip() or entry.get("targets") != []:
+                    errors.append(f"{module}:{key}: UI exclusion requires an explicit reason and an empty target array")
+                excluded_functions.append(key)
+                continue
             if status not in {"translated", "inlined", "abstract"}:
                 errors.append(f"{module}:{key}: source logic cannot be counted as {status!r}")
             if status == "abstract" and function["has_body"]:
@@ -621,6 +657,8 @@ def audit(manifest: dict) -> dict:
         declarations = mapping.get("declarations", [])
         declaration_counts = Counter(entry.get("rust_id") for entry in declarations)
         declaration_by_id = {entry.get("rust_id"): entry for entry in declarations}
+        mapped_declarations = 0
+        excluded_declarations: list[str] = []
         for declaration in port["declarations"]:
             if declaration["kind"] == "mod": continue  # Module organization/imports need not mirror Rust files.
             key = declaration["id"]
@@ -628,11 +666,18 @@ def audit(manifest: dict) -> dict:
                 errors.append(f"{module}:{key}: expected one declaration mapping, found {declaration_counts[key]}")
                 continue
             entry = declaration_by_id[key]
+            if entry.get("status") == "excluded_ui":
+                if key not in UI_DECLARATION_EXCLUSIONS.get(module, set()):
+                    errors.append(f"{module}:{key}: declaration is not a reviewed browser-only UI exclusion")
+                if not entry.get("notes", "").strip() or entry.get("targets") != []:
+                    errors.append(f"{module}:{key}: UI exclusion requires an explicit reason and an empty target array")
+                excluded_declarations.append(key)
+                continue
             if entry.get("status") not in {"translated", "inlined"}:
                 errors.append(f"{module}:{key}: selected-file declaration cannot be an external placeholder")
             if entry.get("status") == "inlined" and not entry.get("notes", "").strip():
                 errors.append(f"{module}:{key}: inlined declaration needs a semantic explanation")
-            targets(entry, key)
+            mapped_declarations += bool(targets(entry, key))
 
         placeholders = mapping.get("external_placeholders", [])
         if not isinstance(placeholders, list):
@@ -651,9 +696,12 @@ def audit(manifest: dict) -> dict:
         except (OSError, AuditError) as error:
             errors.append(str(error))
         ports.append({"module": module, "source": port["summary"], "mapped_functions": translated,
+                      "excluded_ui_functions": excluded_functions,
+                      "mapped_declarations": mapped_declarations,
+                      "excluded_ui_declarations": excluded_declarations,
                       "external_placeholders": len(placeholders)})
     report = {"status": "failed" if errors else "passed", "commit": UPSTREAM_COMMIT,
-              "scope": "source identity, native declaration coverage, explicit dependency stubs and comment preservation; not semantic equivalence",
+              "scope": "source identity, native declaration coverage, explicit reviewed browser-only exclusions, dependency stubs and comment preservation; not semantic equivalence",
               "ports": ports, "errors": errors, "review_warnings": warnings}
     destination = ROOT / "bin" / "rust_port_audit.json"
     destination.parent.mkdir(exist_ok=True)

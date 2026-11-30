@@ -1,0 +1,11 @@
+module main
+
+import windowmanager
+
+fn main() {
+ label := 'main'
+ state := windowmanager.new_windows_state()
+ launch := windowmanager.Launch{files: ['/workspace/hello.v'.to_owned()]}
+ state.set_launch(label, launch)
+ println(launch.files)
+}

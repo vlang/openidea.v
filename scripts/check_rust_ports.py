@@ -5,6 +5,8 @@ Builds are sequential to keep whole-module C compilation within modest memory.
 Negative fixtures only pass for their specified ownership diagnostic; a parser,
 missing symbol, or unrelated compiler failure is never accepted as evidence.
 Known return-borrow inference probes are reported separately from rejections.
+Native runtime/positive builds retain all definitions: the pinned compiler can
+otherwise prune a private Drop method invoked only by a generic Arc destructor.
 Allocator double-free diagnostics fail the gate even if a process exits zero.
 """
 from __future__ import annotations
@@ -20,13 +22,17 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-MODULES = ("agentmanager", "pluginapi", "lspmanager", "maven", "pluginhost")
+MODULES = ("agentmanager", "pluginapi", "lspmanager", "maven", "pluginhost",
+           "windowmanager", "sdkapply", "projecthost")
 OWNERSHIP_PREFIXES = {
     "agentmanager": "agent",
     "pluginapi": "plugin",
     "lspmanager": "lsp",
     "maven": "maven",
     "pluginhost": "pluginhost",
+    "windowmanager": "window",
+    "sdkapply": "sdk",
+    "projecthost": "project",
 }
 NEGATIVE = {
     "agent_moved_prompt": ("use of moved value", "`prompt.text`"),
@@ -43,6 +49,12 @@ NEGATIVE = {
     "maven_moved_repository_result": ("use of moved value", "`projects`"),
     "pluginhost_without_ownership": ("pluginhost requires v -ownership",),
     "pluginhost_moved_dir": ("use of moved value", "`directory`"),
+    "window_without_ownership": ("windowmanager requires v -ownership",),
+    "window_moved_launch": ("use of moved value", "`launch`"),
+    "sdk_without_ownership": ("sdkapply requires v -ownership",),
+    "sdk_moved_run": ("use of moved value", "`run.command`"),
+    "project_without_ownership": ("projecthost requires v -ownership",),
+    "project_moved_host_path": ("use of moved value", "`directory`"),
 }
 LIMITATIONS = {
     "plugin_move_borrowed_window": ("borrowed",),
@@ -133,7 +145,7 @@ def main() -> int:
             for source in sorted((ROOT / module).glob("*_test.v")):
                 name = f"{module}_{source.stem}"
                 binary = output / name
-                built = run(name + "_build", [*common, "-o", str(binary), str(source)])
+                built = run(name + "_build", [*common, "-no-skip-unused", "-o", str(binary), str(source)])
                 success = built and success
                 if built:
                     success = run(name, [str(binary)]) and success
@@ -145,7 +157,7 @@ def main() -> int:
             source.parent.mkdir(parents=True, exist_ok=True)
             source.write_text((fixtures / f"{module}_positive.vv").read_text(encoding="utf-8"), encoding="utf-8")
             binary = output / f"{module}_positive"
-            built = run(f"{module}_positive_build", [*common, "-o", str(binary), str(source)])
+            built = run(f"{module}_positive_build", [*common, "-no-skip-unused", "-o", str(binary), str(source)])
             success = built and success
             if built:
                 success = run(f"{module}_positive", [str(binary)]) and success

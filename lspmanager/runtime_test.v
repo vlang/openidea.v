@@ -34,6 +34,36 @@ fn fixture_module(root string, name string) string {
 	return os.join_path(dir, 'main.go')
 }
 
+fn test_sdk_configuration_fields_survive_independent_snapshots() {
+	original := LanguageServerConfig{
+		name: 'vtsls'
+		command: 'vtsls'
+		requires_env: ['NODE_HOME']
+		max_java: u32(21)
+		display_name: 'Workspace TypeScript'
+		pinned: 'managed-vtsls'
+		resync_on_configuration: true
+		tsserver_project_extras: ProjectExtras{
+			extensions: ['.vue']
+			paths: {'@app/*': ['src/*']}
+		}
+	}
+	mut snapshot := original.clone()
+	assert snapshot.requires_env == ['NODE_HOME']
+	assert snapshot.max_java == ?u32(21)
+	assert snapshot.display_name == ?string('Workspace TypeScript')
+	assert snapshot.pinned == ?string('managed-vtsls')
+	assert snapshot.resync_on_configuration
+	snapshot.requires_env[0] = 'NEW_NODE_HOME'
+	snapshot.tsserver_project_extras.extensions[0] = '.svelte'
+	snapshot.tsserver_project_extras.paths['@app/*'][0] = 'changed/*'
+	snapshot.display_name = 'Updated TypeScript'
+	assert original.requires_env == ['NODE_HOME']
+	assert original.tsserver_project_extras.extensions == ['.vue']
+	assert original.tsserver_project_extras.paths['@app/*'] == ['src/*']
+	assert original.display_name == ?string('Workspace TypeScript')
+}
+
 fn test_source_kinds_skip_diagnostics() {
 	assert source_actions_only(['source.organizeImports'])
 	assert source_actions_only(['source', 'source.fixAll'])

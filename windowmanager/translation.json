@@ -1,0 +1,3063 @@
+{
+  "source": "src-tauri/src/windows.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_counts": {
+    "functions": 203,
+    "function_bodies": 203,
+    "abstract_functions": 0,
+    "test_functions": 51,
+    "production_functions": 152,
+    "nested_functions": 1,
+    "comments": 341,
+    "declarations": {
+      "const": 28,
+      "enum": 8,
+      "mod": 3,
+      "static": 2,
+      "struct": 15,
+      "type": 2
+    }
+  },
+  "ownership": "Mandatory v -ownership; Arc-owned serialized window state, independent launch snapshots, typed native messages and owned worker transfers.",
+  "functions": [
+    {
+      "rust_id": "L230:add_positions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "Launch.add_positions"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L247:wsl_launch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "wsl_launch"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L254:saved_remote",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "saved_remote"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L265:saved_project_launch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "saved_project_launch"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L273:same_saved_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "same_saved_project"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L286:window_project_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "window_project_path"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L296:reopen_saved_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "reopen_saved_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L385:close_requested",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.close_requested"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L395:close_settled",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.close_settled"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L409:pending_closes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.pending_closes"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L413:is_closing",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.is_closing"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L421:has_other_pending_closes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.has_other_pending_closes"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L426:in_tab_close_batch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.in_tab_close_batch"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L431:mark_ready",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.mark_ready"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L454:is_ready",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.is_ready"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L458:take_aborted",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.take_aborted"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L471:claim_hide",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.claim_hide"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L477:abort_batch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.abort_batch"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L492:abort_all_closing",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.abort_all_closing"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L513:try_acquire_prompt",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.try_acquire_prompt"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L526:release_prompt",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.release_prompt"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L541:has_prompt_holder",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.has_prompt_holder"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L545:set_launch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.set_launch"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L551:opens_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.opens_project"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L555:take_launch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.take_launch"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L570:complete_launch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.complete_launch"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L575:add_files_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.add_files_at"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L585:add_diff",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.add_diff"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L592:pending",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.pending"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L598:focused",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.focused"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L602:forget",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.forget"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L616:last_focused",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.last_focused"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L620:set_quitting",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.set_quitting"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L629:set_restart",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.set_restart"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L633:restart_requested",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.restart_requested"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L637:quitting",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState.quitting"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L668:name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "AuxKind.name"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L682:multiple",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "AuxKind.multiple"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L688:shares_documents",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "AuxKind.shares_documents"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L693:runs_menu_in_parent",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "AuxKind.runs_menu_in_parent"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L698:needs_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "AuxKind.needs_project"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L704:dialog",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "AuxKind.dialog"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L708:min_size",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "AuxKind.min_size"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L721:default_size",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "AuxKind.default_size"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L736:auxiliary",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "auxiliary"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L766:menu_destination",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "menu_destination"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L779:auxiliary_parent",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "auxiliary_parent"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L783:settings_label",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "settings_label"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L799:keeps_window_state",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "keeps_window_state"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L808:state_key",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "state_key"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L813:document_windows",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "document_windows"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L823:close_auxiliary_windows",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "close_auxiliary_windows"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L834:project_window_labels",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "project_window_labels"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L839:order_key",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "order_key"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L849:sorted_labels",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "sorted_labels"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L856:next_label",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "next_label"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L862:cycle_target",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "cycle_target"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L873:cli_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/cli_d_ownership.v",
+          "symbol": "cli_path"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L879:cli_launch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/cli_d_ownership.v",
+          "symbol": "cli_launch"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L920:position_launch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/cli_d_ownership.v",
+          "symbol": "position_launch"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L928:report_cli_error",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "report_cli_error"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L938:focus",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "focus"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L947:hide_windows",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "hide_windows"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L958:start_quit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "start_quit"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L988:continue_quit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "continue_quit"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1013:find_project_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "find_project_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1022:send_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "send_files"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1026:send_files_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "send_files_at"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1033:target_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "target_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1045:window_config",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "window_config"
+        }
+      ],
+      "notes": "Reads native WindowConfig values supplied by the application host; the source main/first/error selection is preserved."
+    },
+    {
+      "rust_id": "L1057:frame_color",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/geometry_d_ownership.v",
+          "symbol": "frame_color"
+        }
+      ],
+      "notes": "The complete five-theme frame-color data was verified against the ranking baseline tokens.css; native V selects theme, OS preference and fallback."
+    },
+    {
+      "rust_id": "L1070:hex_color",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/geometry_d_ownership.v",
+          "symbol": "hex_color"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1076:build_project_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "build_project_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1145:decorate_csd",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "decorate_csd"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1153:apply_zoom",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "apply_zoom"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1165:align_titlebar",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "align_titlebar"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1175:initial_titlebar_height",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/geometry_d_ownership.v",
+          "symbol": "initial_titlebar_height"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1191:create_main_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "create_main_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1196:create_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "create_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1201:create_window_with",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "create_window_with"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1214:create_restored_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "create_restored_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1218:create_window_for",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "create_window_for"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1273:spawn_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "spawn_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1277:spawn_window_with",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "spawn_window_with"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1283:open_launch_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "open_launch_window"
+        },
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "create_window_worker"
+        }
+      ],
+      "notes": "Waited requests create synchronously. Other requests transfer owned App/title/Launch values to a native worker."
+    },
+    {
+      "rust_id": "L1310:open_project_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "open_project_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1341:open_file_in_new_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "open_file_in_new_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1349:open_files_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "open_files_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1357:open_remote_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "open_remote_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1396:of_remote",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "holds_of_remote"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1403:is_wsl_folder",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "Holds.is_wsl_folder"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1414:holds",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "holds"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1425:pending_holds",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "pending_holds"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1461:plan_open",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "plan_open"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1544:path_launch_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "path_launch_of"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1555:plan_open_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "plan_open_files"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1574:resolve",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/cli_d_ownership.v",
+          "symbol": "resolve"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1593:open_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "open_paths"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1597:open_paths_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "open_paths_at"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1616:window_holds",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "window_holds"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1626:open_paths_at_launch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "open_paths_at_launch"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1631:run_open",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "run_open"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1638:run_open_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "run_open_at"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1683:opened_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/cli_d_ownership.v",
+          "symbol": "opened_paths"
+        },
+        {
+          "file": "windowmanager/cli_d_ownership.v",
+          "symbol": "url_file_path"
+        },
+        {
+          "file": "windowmanager/cli_d_ownership.v",
+          "symbol": "ascii_drive_letter"
+        }
+      ],
+      "notes": "Serialized URL conversion preserves exactly-once percent decoding, empty authority normalization, nonlocal-host rejection on Unix, and native UNC/drive prefixes with UTF-8 validation on Windows."
+    },
+    {
+      "rust_id": "L1688:path_launch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "path_launch"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1695:launch_for",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "launch_for"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1706:on_second_instance",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "on_second_instance"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1712:dispatch_cli",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "dispatch_cli"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1752:focus_any",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "focus_any"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1761:open_targets",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "open_targets"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1769:target_positions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/cli_d_ownership.v",
+          "symbol": "target_positions"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1788:open_diff_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "open_diff_files"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1794:open_diff_files_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "open_diff_files_at"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1814:plan_cli_launch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "plan_cli_launch"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1845:ready_for_cli",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "ready_for_cli"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1851:drain_cli",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "drain_cli"
+        },
+        {
+          "file": "windowmanager/windows_d_ownership.v",
+          "symbol": "drain_cli_worker"
+        }
+      ],
+      "notes": "An owned App clone transfers to a native worker; the serialized FIFO finishes each window creation before the next request routes."
+    },
+    {
+      "rust_id": "L1864:cycle",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "cycle"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1885:open_auxiliary_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "open_auxiliary_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1984:effective_appearance",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "effective_appearance"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L1995:default_aux_frame_color",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "default_aux_frame_color"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2007:settings_in_separate_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "settings_in_separate_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2011:menu_settings_launch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "menu_settings_launch"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2032:open_settings_from_menu",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "open_settings_from_menu"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2055:open_settings_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "open_settings_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2078:open_comparison_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "open_comparison_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2098:diff_window_id",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/hash_d_ownership.v",
+          "symbol": "diff_window_id"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2107:open_diff_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "open_diff_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2129:open_editor_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "open_editor_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2151:open_deployment_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "open_deployment_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2175:open_new_project_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "open_new_project_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2191:open_clone_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "open_clone_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2212:open_connect_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "open_connect_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2228:resolve_aux_geometry",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/geometry_d_ownership.v",
+          "symbol": "resolve_aux_geometry"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2242:aux_state_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "aux_state_path"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2247:load_aux_geometry_map",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "load_aux_geometry_map"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2255:aux_geometry_for",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "aux_geometry_for"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2268:flush_auxiliary_geometry",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "flush_auxiliary_geometry"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2282:same_cocoa_frame",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/geometry_d_ownership.v",
+          "symbol": "same_cocoa_frame"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2290:track_auxiliary_geometry",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "track_auxiliary_geometry"
+        },
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "record_auxiliary_geometry"
+        },
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "flush_auxiliary_geometry"
+        }
+      ],
+      "notes": "The native host registers a resize/close callback; record_auxiliary_geometry implements all visibility, main-thread, maximized and restored-size conditions, and flush_auxiliary_geometry writes the snapshot atomically."
+    },
+    {
+      "rust_id": "L2346:cocoa_fit_bounds",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/geometry_d_ownership.v",
+          "symbol": "cocoa_fit_bounds"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2361:fit_over_parent",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "fit_over_parent"
+        }
+      ],
+      "notes": "Native V computes Cocoa frame/minimum bounds. The ui2 application host must apply them on the UI thread and honor the 2-second synchronous timeout; the missing adapter reports unavailable."
+    },
+    {
+      "rust_id": "L2427:fit_new_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/geometry_d_ownership.v",
+          "symbol": "fit_new_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2439:place_over_parent",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/auxiliary_d_ownership.v",
+          "symbol": "place_over_parent"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2490:fit_bounds",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/geometry_d_ownership.v",
+          "symbol": "fit_bounds"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2509:centered",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/geometry_d_ownership.v",
+          "symbol": "centered"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2515:open_popup_in_browser",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "open_popup_in_browser"
+        }
+      ],
+      "notes": "HTTP(S) documentation links delegate to the system opener; all requests deny an embedded browser window. No web UI is created."
+    },
+    {
+      "rust_id": "L2531:webview_profile",
+      "status": "excluded_ui",
+      "targets": [],
+      "notes": "WebView2 browser profile storage has no role in native ui2 windows."
+    },
+    {
+      "rust_id": "L2553:macos_webview_configuration",
+      "status": "excluded_ui",
+      "targets": [],
+      "notes": "WKWebView builder configuration is excluded by the native ui2 requirement."
+    },
+    {
+      "rust_id": "L2564:build_macos_webview_configuration",
+      "status": "excluded_ui",
+      "targets": [],
+      "notes": "Creates a WKWebViewConfiguration, a browser-engine-only object."
+    },
+    {
+      "rust_id": "L2571:build_macos_webview_configuration_with",
+      "status": "excluded_ui",
+      "targets": [],
+      "notes": "Schedules browser-only WKWebViewConfiguration creation; native window scheduling is separate."
+    },
+    {
+      "rust_id": "L2613:configure_macos_webview_configuration",
+      "status": "excluded_ui",
+      "targets": [],
+      "notes": "Configures WebKit writing tools and browser user-font restrictions."
+    },
+    {
+      "rust_id": "L2653:disable_macos_text_input_selection_updates",
+      "status": "excluded_ui",
+      "targets": [],
+      "notes": "Patches a WebKit-only selection-update preference."
+    },
+    {
+      "rust_id": "L2692:suppress_window_writing_tools_affordance",
+      "status": "excluded_ui",
+      "targets": [],
+      "notes": "Accesses an embedded WKWebView to apply the WebKit workaround."
+    },
+    {
+      "rust_id": "L2703:suppress_webview_class_writing_tools_affordance",
+      "status": "excluded_ui",
+      "targets": [],
+      "notes": "Patches Objective-C WKWebView subclass behavior; no browser is instantiated."
+    },
+    {
+      "rust_id": "L2710:disallow_writing_tools_affordance",
+      "status": "excluded_ui",
+      "targets": [],
+      "notes": "Callback only for the excluded WKWebView Objective-C method patch."
+    },
+    {
+      "rust_id": "L2743:macos_webview_configuration",
+      "status": "excluded_ui",
+      "targets": [],
+      "notes": "Non-macOS identity wrapper for the excluded WebKit builder configuration."
+    },
+    {
+      "rust_id": "L2755:diff_window_identity_keeps_revisions_distinct_and_ignores_reveal_line",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_diff_window_identity_keeps_revisions_distinct_and_ignores_reveal_line"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2779:diff_window_keeps_file_and_selection_label_details",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_diff_window_keeps_file_and_selection_label_details"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2791:a_project_window_starts_with_the_header_its_page_draws",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_a_project_window_starts_with_the_header_its_page_draws"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2804:s",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "s"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2809:frame_color_follows_theme_and_os_mode",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_frame_color_follows_theme_and_os_mode"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2820:additional_palettes_keep_native_startup_and_os_preferences_in_sync",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_additional_palettes_keep_native_startup_and_os_preferences_in_sync"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2837:macos_webview_configuration_disables_writing_tools",
+      "status": "excluded_ui",
+      "targets": [],
+      "notes": "Test exclusively exercises excluded WebKit APIs and runtime method patches."
+    },
+    {
+      "rust_id": "L2915:macos_webview_configuration_handles_non_main_thread",
+      "status": "excluded_ui",
+      "targets": [],
+      "notes": "Test exclusively creates excluded WKWebViewConfiguration objects."
+    },
+    {
+      "rust_id": "L2965:frame_colours_from_the_ui_parse_as_hex",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_frame_colours_from_the_ui_parse_as_hex"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2978:labels_sort_main_first_then_numerically",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_labels_sort_main_first_then_numerically"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2986:next_label_fills_gaps",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_next_label_fills_gaps"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L2992:cycling_wraps_both_ways",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_cycling_wraps_both_ways"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3001:cli_path_skips_flags_and_resolves_relative",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_cli_path_skips_flags_and_resolves_relative"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3018:cli_launch_keeps_diff_pairs_and_single_file_fallback",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_cli_launch_keeps_diff_pairs_and_single_file_fallback"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3044:installed_command_positions_follow_canonical_file_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_installed_command_positions_follow_canonical_file_paths"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3073:diff_and_file_requests_keep_each_others_pending_data",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_diff_and_file_requests_keep_each_others_pending_data"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3104:a_launch_carries_the_positions_of_its_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_a_launch_carries_the_positions_of_its_files"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3124:later_positions_replace_an_unconsumed_cold_launch_position",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_later_positions_replace_an_unconsumed_cold_launch_position"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3141:windows_keep_independent_positions_for_the_same_external_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_windows_keep_independent_positions_for_the_same_external_file"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3168:external_open_has_an_explicit_project_and_validates_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_external_open_has_an_explicit_project_and_validates_paths"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3186:explicit_project_routes_external_files_to_the_requested_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_explicit_project_routes_external_files_to_the_requested_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3203:command_line_folders_open_as_projects_and_files_in_light_edit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_command_line_folders_open_as_projects_and_files_in_light_edit"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3212:first_launch_keeps_wsl_files_apart_from_wsl_folders",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_first_launch_keeps_wsl_files_apart_from_wsl_folders"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3223:a_saved_wsl_project_reopens_as_a_remote_launch_without_the_share",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_a_saved_wsl_project_reopens_as_a_remote_launch_without_the_share"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3252:p",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "p"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3256:w",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "w"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3261:opening_at_launch_gives_the_first_window_files_or_folder",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_opening_at_launch_gives_the_first_window_files_or_folder"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3282:files_opened_at_launch_join_files_from_the_command_line",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_files_opened_at_launch_join_files_from_the_command_line"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3296:files_inside_an_open_project_open_in_its_window_and_the_others_in_light_edit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_files_inside_an_open_project_open_in_its_window_and_the_others_in_light_edit"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3327:files_inside_a_folder_being_opened_open_in_its_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_files_inside_a_folder_being_opened_open_in_its_project"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3345:remote_projects_do_not_take_local_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_remote_projects_do_not_take_local_files"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3354:wsl_folders_open_as_wsl_projects",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_wsl_folders_open_as_wsl_projects"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3381:files_opened_from_a_window_go_to_their_project_window_else_light_edit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_files_opened_from_a_window_go_to_their_project_window_else_light_edit"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3420:files_opened_while_running_join_the_focused_window_else_a_free_one_else_a_new_one",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_files_opened_while_running_join_the_focused_window_else_a_free_one_else_a_new_one"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3440:folders_opened_while_running_focus_their_window_else_open_as_projects",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_folders_opened_while_running_focus_their_window_else_open_as_projects"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3451:launches_are_taken_once",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_launches_are_taken_once"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3459:editor_launch_survives_webview_reload_until_window_closes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_editor_launch_survives_webview_reload_until_window_closes"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3480:a_taken_launch_owns_its_window_until_completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_a_taken_launch_owns_its_window_until_completion"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3513:completing_a_launch_keeps_later_requests_and_forgetting_clears_both",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_completing_a_launch_keeps_later_requests_and_forgetting_clears_both"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3529:auxiliary_windows_map_to_their_parent",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_auxiliary_windows_map_to_their_parent"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3560:menu_items_chosen_in_settings_run_in_its_project_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_menu_items_chosen_in_settings_run_in_its_project_window"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3584:a_new_window_fits_the_work_area",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_a_new_window_fits_the_work_area"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3597:settings_bounds_fit_current_work_area",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_settings_bounds_fit_current_work_area"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3629:macos_auxiliary_windows_bypass_physical_window_state_and_clamp_cocoa_bounds",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_macos_auxiliary_windows_bypass_physical_window_state_and_clamp_cocoa_bounds"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3705:settings_window_is_centred_over_parent",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_settings_window_is_centred_over_parent"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3712:menu_settings_launch_routes_to_parent_and_respects_separate_window_and_pending_launch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_menu_settings_launch_routes_to_parent_and_respects_separate_window_and_pending_launch"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    },
+    {
+      "rust_id": "L3729:parallel_close_coordination_tracks_ready_prompt_and_abort",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/runtime_test.v",
+          "symbol": "test_parallel_close_coordination_tracks_ready_prompt_and_abort"
+        }
+      ],
+      "notes": "Native ownership-checked implementation; imported application and operating-system services are explicit typed boundaries."
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L35:LAUNCH_EVENT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "launch_event"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L36:MAIN",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "main_label"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L37:PREFIX",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "prefix"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L38:CASCADE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "cascade"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L39:SETTINGS_SIZE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "settings_size"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L40:SETTINGS_MIN_SIZE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "settings_min_size"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L41:COMPARISON_SIZE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "comparison_size"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L42:COMPARISON_MIN_SIZE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "comparison_min_size"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L43:DIFF_SIZE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "diff_size"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L44:DIFF_MIN_SIZE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "diff_min_size"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L45:EDITOR_SIZE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "editor_size"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L46:EDITOR_MIN_SIZE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "editor_min_size"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L47:DEPLOYMENT_SIZE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "deployment_size"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L48:DEPLOYMENT_MIN_SIZE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "deployment_min_size"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L49:NEW_PROJECT_SIZE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "new_project_size"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L50:NEW_PROJECT_MIN_SIZE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "new_project_min_size"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L51:CLONE_SIZE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "clone_size"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L52:CLONE_MIN_SIZE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "clone_min_size"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L53:CONNECT_SIZE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "connect_size"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L54:CONNECT_MIN_SIZE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "connect_min_size"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L59:Launch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "Launch"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L101:EditorLaunch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "EditorLaunch"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L119:DeploymentLaunch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "DeploymentLaunch"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L127:ComparisonRevision",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "ComparisonRevision"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L134:ComparisonScope",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "ComparisonScope"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L141:ComparisonLaunch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "ComparisonLaunch"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L151:DiffSide",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "DiffSide"
+        },
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "DiffKind"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L187:DiffLaunch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "DiffLaunch"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L207:DiffLineSide",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "DiffLineSide"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L215:DiffFilesLaunch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "DiffFilesLaunch"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L223:FilePosition",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "FilePosition"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L241:RemoteLaunch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "RemoteLaunch"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L321:WindowsState",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "WindowsState"
+        },
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "StateCell"
+        },
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "StateData"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L355:AUX_STATE_FILE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "aux_state_file"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L358:FIT_ON_MAIN_TIMEOUT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "fit_on_main_timeout_ms"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L362:AuxGeometry",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "AuxGeometry"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L370:CloseState",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "CloseState"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L644:AuxKind",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "AuxKind"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L656:ALL",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "all_aux_kinds"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L752:MenuDestination",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "MenuDestination"
+        },
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "MenuDestinationKind"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L762:PARENT_ACTIONS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "parent_actions"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L788:CREATING",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "AppCell"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L792:JOINING_GROUP",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/state_d_ownership.v",
+          "symbol": "StateData"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L1177:HEIGHT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "titlebar_height"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L1178:COMPACT_HEIGHT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "compact_height"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L1179:COMPACT_HEADER_HEIGHT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "compact_header_height"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L1299:OpenOutcome",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "OpenOutcome"
+        },
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "OpenOutcomeKind"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L1381:Holds",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "Holds"
+        },
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "HoldsKind"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L1436:OpenStep",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "OpenStep"
+        },
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "OpenStepKind"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L1450:ProjectTarget",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "ProjectTarget"
+        },
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "ProjectTargetKind"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L1873:AuxWindow",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "windowmanager/types_d_ownership.v",
+          "symbol": "AuxWindow"
+        }
+      ],
+      "notes": "Native V declaration; tagged records preserve the Rust variants and optional presence. Shared state and creation gates are owned by App/WindowsState rather than process globals."
+    },
+    {
+      "rust_id": "L2574:ON_MAIN_TIMEOUT",
+      "status": "excluded_ui",
+      "targets": [],
+      "notes": "Timeout local to browser-only WKWebViewConfiguration creation."
+    },
+    {
+      "rust_id": "L2576:SendConfig",
+      "status": "excluded_ui",
+      "targets": [],
+      "notes": "Ownership wrapper exclusively for WKWebViewConfiguration."
+    },
+    {
+      "rust_id": "L2709:AllowsAffordance",
+      "status": "excluded_ui",
+      "targets": [],
+      "notes": "Objective-C function-pointer alias exclusively for the WebKit affordance patch."
+    },
+    {
+      "rust_id": "L2904:AllowsAffordance",
+      "status": "excluded_ui",
+      "targets": [],
+      "notes": "Test-only alias for the excluded WebKit affordance patch."
+    }
+  ],
+  "comment_ledger": "windowmanager/source_comments.v",
+  "external_placeholders": [
+    {
+      "rust_symbol": "native ui2 window creation and registry",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "Reports unavailable until the application host creates native windows and publishes snapshots.",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "unavailable_create"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "native ui2 OS window operations",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "Reports the missing operation; the host supplies focus, position, frame, close, UI-thread scheduling and exit.",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "unavailable_operation"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "native ui2 event and dialog dispatch",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "Reports unavailable; events are native records and never JavaScript or HTML.",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "unavailable_emit"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "AppHandle window registry",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "Starts with no windows when a native registry has not been installed.",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "no_windows"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "AppState project lookup",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "No project is open until the application host supplies its project registry.",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "no_project"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "AppState remote development lookup",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "No remote connection exists until a remote host adapter is installed.",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "no_remote"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "SettingsStore appearance lookup",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "Returns explicit native default appearance until settings are supplied.",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "default_appearance"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins startup frame",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "No plugin theme is installed by default; built-in native colors remain active.",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "no_plugin_frame"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins reopen_client",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "No plugin client resources exist by default; integrated hosts supply reopen behavior.",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "no_client_resources"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "native primary-monitor query",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "An unavailable monitor is represented as absence; geometry helpers preserve source fallback rules.",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "no_monitor"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "linux_window_state::prepare",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "With no persisted native Linux geometry installed, retains supplied logical configuration.",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "unchanged_linux_geometry"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "linux_window_state::is_wayland",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "No GTK/Tauri compositor assumption is made by the ui2 host contract.",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "not_wayland"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "window_groups::select",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "Reports unavailable so the source fallback unminimize/show/focus path runs.",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "unavailable_group_select"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "macos::new_project_tab_target",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "No native tab-group target exists by default; a group host can supply one.",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "no_tab_target"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "window_groups::join",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "Reports unavailable rather than claim a group was joined.",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "unavailable_join_group"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "system external-URL opener",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "Reports unavailable until a native system opener is supplied.",
+      "targets": [
+        {
+          "file": "windowmanager/native_d_ownership.v",
+          "symbol": "unavailable_external_url"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "windows::cli::parse",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "Native argument adapter implements the imported parser, including positional/named paths and 1-based coordinates.",
+      "targets": [
+        {
+          "file": "windowmanager/cli_d_ownership.v",
+          "symbol": "parse_cli"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "windows::cli::diff_paths",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "Native argument adapter retains the diff subcommand and end-of-options behavior.",
+      "targets": [
+        {
+          "file": "windowmanager/cli_d_ownership.v",
+          "symbol": "cli_diff_paths"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "remote_dev URI encoding",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "Native encodeURIComponent-compatible byte encoding for saved remote locations.",
+      "targets": [
+        {
+          "file": "windowmanager/routing_d_ownership.v",
+          "symbol": "uri_component"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "theme_frame::builtin_frame",
+      "reason": "Imported source dependency or native ui2 host capability outside the selected file.",
+      "behavior": "Native constants preserve the five frame colors in the ranked source revision.",
+      "targets": [
+        {
+          "file": "windowmanager/geometry_d_ownership.v",
+          "symbol": "builtin_frame"
+        }
+      ]
+    }
+  ]
+}

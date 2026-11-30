@@ -76,9 +76,14 @@ fn (m &LspManager) run_instance(id u64, generation u64) {
 	if !m.cell.get().execution_allowed.load() || original.start_token.is_cancelled() { return }
 	mut state := <-m.cell.get().state
 	prepare := state.prepare_hook
+	mut context := state.hook_context.clone()
+	defer { context.drop() }
 	m.cell.get().state <- state
 	if m.cell.get().services.available(&config, original.root.clone()) {
-		if f := prepare {
+		if context.present() {
+			context.prepare(&config, original.root.clone(), &original.start_token)
+			config = m.configured(&original)
+		} else if f := prepare {
 			f(&config, original.root.clone(), &original.start_token)
 			config = m.configured(&original)
 		}

@@ -1,0 +1,11 @@
+module main
+
+import projecthost
+
+fn main() {
+	directory := '/tmp/openidea-owned-host'.to_owned()
+	host := projecthost.new_host(projecthost.HostConfig{config_dir: directory})
+	println(directory)
+	window := 'main'
+	assert host.project(&window) == none
+}

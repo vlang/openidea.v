@@ -1,0 +1,22 @@
+module main
+
+import windowmanager
+
+fn main() {
+ label := 'main'
+ path := '/workspace/hello.v'.to_owned()
+ state := windowmanager.new_windows_state()
+ peer := state.clone()
+ launch := windowmanager.Launch{files: [path], positions: [windowmanager.FilePosition{path: '/workspace/hello.v'.clone(), line: 7}]}
+ saved := launch.clone()
+ state.set_launch(label, launch)
+ taken := peer.take_launch(label) or { panic('missing launch') }
+ assert taken.files == saved.files
+ peer.complete_launch(label)
+ assert state.pending(label) == none
+ assert taken.positions[0].line == 7
+ first := windowmanager.plan_open([windowmanager.PathEntry{path: '/workspace'.clone(), is_dir: true}], [windowmanager.WindowHolds{label: 'main'}])
+ copy := first.clone()
+ assert (first[0].launch.project_path() or { '' }) == '/workspace'
+ assert copy[0].label == 'main'
+}

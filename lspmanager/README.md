@@ -30,6 +30,23 @@ The port uses result channels instead of arrays of `thread OwnedStruct` because
 the pinned compiler's ownership C generator emits incorrect destructors for
 the latter. Ownership checking stays enabled throughout.
 
+Project integration uses an explicitly owned `HookContext`. Its eight methods
+cover configuration, preparation, server selection, edits, shared workspaces,
+watch roots, reference candidates and project exclusions. A dispatch retains
+an Arc snapshot while the state gate is released, so a hook may re-enter or
+clear its registration. Replacing or clearing a context releases its last
+retired owner outside the state gate; context destructors may also re-enter.
+Clearing restores the legacy function hooks and refreshes their watch roots.
+Plain legacy callbacks remain supported; store owning callback environments
+in `HookContext` rather than implicit closure captures, which the pinned
+compiler does not reliably destroy.
+
+Concrete Arc-array cleanup and scoped dispatch cleanup are explicit because
+the pinned generator omits some inferred destructors for this interface-bearing
+generic payload. The tests require final strong counts to return to their
+original values. `-no-skip-unused` also prevents private custom Drop functions
+from being pruned while generic Arc cleanup still references them.
+
 ## Implemented behavior
 
 Server routing preserves workspace and content roots, shared JDT workspaces,
@@ -90,6 +107,13 @@ transport callbacks, a scope adapter returns `queryAgain`, `incomplete` and
 lease information from `scope::open_candidates`; the manager reruns its native
 query and releases the lease through `scope::close_transient`.
 
+The imported scope and external-project engines can call the manager's typed
+`candidates(query, cancel)` and `project_excludes()` entry points. They dispatch
+to the project's owned weak context; a cleared/expired project yields empty
+results. Candidate discovery receives the real borrowed cancellation token.
+Scope filtering, transient document IO and the external-project engine remain
+separate imported modules.
+
 Unimplemented optional language integrations are skipped where upstream has a
 fallback. Required conversion/IO operations return their dependency error.
 When requested scope expansion is unavailable, the in-scope answer carries an
@@ -100,9 +124,11 @@ standalone language-server transport or IDE.
 
 ```sh
 v -ownership -cc gcc -no-skip-unused -o bin/check_lspmanager cmd/check_lspmanager
-v -ownership -cc gcc -o bin/lspmanager_tests lspmanager/runtime_test.v
+v -ownership -cc gcc -no-skip-unused -o bin/lspmanager_tests lspmanager/runtime_test.v
+v -ownership -cc gcc -no-skip-unused -o bin/lspmanager_context_tests lspmanager/context_test.v
 ./bin/check_lspmanager
 ./bin/lspmanager_tests
+./bin/lspmanager_context_tests
 ```
 
 Tests include all upstream embedded tests, ownership transfer to native
@@ -111,5 +137,7 @@ outcome ordering, generation-aware document sync, stale retries, cache limits,
 watched-file deletion behavior, settings merge/source-path removal, retrying
 the widened rename query, Angular scope isolation, weak launch callbacks and
 the exit-code policy boundary, live settings reconfiguration versus source-path
-removal restarts, and startup ordering for JDT and Arduino capability hooks. Repository-level fixtures separately check
+removal restarts, startup ordering for JDT and Arduino capability hooks, lossless
+SDK configuration snapshots, and owned hook dispatch/replacement/re-entry/final
+release. The two native test files contain 25 tests. Repository-level fixtures separately check
 valid manager/config/token cloning and reject use of an owned root after move.

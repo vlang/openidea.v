@@ -1,7 +1,8 @@
 # Ownership in the V translation
 
-The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, and
-`pluginhost` modules require **`v -ownership`**.
+The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`,
+`pluginhost`, `windowmanager`, `sdkapply`, and `projecthost` modules require
+**`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
 a compile error when the ownership build option is absent. The ordinary core
@@ -69,11 +70,47 @@ lifetimes and `sync.arc` where the source has shared or borrowed state.
 | Concurrent LSP results | Native workers transfer owned results through ordered channels; retained manager and cancellation handles are explicit Arc clones |
 | Maven resolver and metadata caches | Owned `Cache` values are exclusively borrowed for updates; DTO clones retain independent arrays, maps, and strings |
 | Plugin actor and event ownership | The actor owns its runtime; accepted messages own their arguments and replies; event preparation runs when the serialized actor dequeues the message |
+| Native window/project callbacks | Owned context interfaces retain backing state; plain callbacks borrow it and project hooks upgrade explicit Weak owners only during a call |
 
 The modules do not disable ownership checking or use raw pointers to bypass
 the checker. Narrow platform FFI calls implement native sockets/processes;
 their resource owners and control flow remain V. A borrowed reference is not
 kept alive by a temporary JSON value or a freed callback owner.
+
+Native production, runtime-test and positive-fixture builds use
+`-no-skip-unused`. In the pinned compiler, ordinary reachability pruning can
+remove a private custom `Drop` method that generated generic `Arc` cleanup
+still calls. Retaining definitions fixes that native linking problem and also
+ensures the complete production surface participates in validation. It does
+not disable move checking or skip destructor execution.
+
+The project/SDK bridge retains complete owned language-server configurations.
+The LSP DTO includes required environment variables, Java constraints,
+TypeScript project extensions/path maps, resynchronization policy, display
+name and pin metadata. A native regression checks these fields survive cloning
+and that changes to nested arrays/maps in one snapshot do not alter another.
+
+The window service owns a concrete `NativeContext`; the LSP manager owns an
+Arc-backed `HookContext`. Owning data lives in those explicit fields instead
+of function-value capture environments, which the pinned compiler does not
+reliably destroy. Each LSP dispatch retains a context snapshot, returns the
+state gate, invokes the hook, then explicitly drops the snapshot. Replacement
+and clearing retain the retired context until the gate is returned, permitting
+destructor re-entry. Indexed Arc drops release the interface-bearing payload
+before its array storage is reset. Strict tests check owner counts after
+replacement, clearing, independent snapshots and final manager/app release;
+they do not compensate for leaked captures by manually decrementing a separate
+owner.
+
+Owned project handles extracted from optional lookups or weak upgrades use
+explicit scoped cleanup with the pinned compiler: `mut project := ... or { ... }`
+followed by `defer { project.drop() }`. The compiler otherwise omits some local
+destructors after optional extraction. Host lookup snapshots, opening gates and
+partial initialization use the same discipline. An outgoing handle is explicitly
+cloned before its local owner is released. Consumed worker parameters retain
+the native destructor that generated-C inspection confirmed already exists.
+Lifecycle regressions check reuse, close, failed creation, watcher release and
+expired weak handles in addition to callback strong counts.
 
 Run the additional contracts with:
 
@@ -91,6 +128,11 @@ shared manager and cancellation handles, repeatedly borrowed Maven XML inputs,
 deep Maven-model clones, and plugin-host shared ownership. Their required
 negative cases exercise actual owning entry points, including the LSP root,
 Maven parsed result, and plugin directory, as well as every module guard.
+
+The rank 7–9 fixtures additionally check launch snapshots, SDK configuration
+clones and shared project/host ownership. Required negative cases transfer an
+owned window launch, SDK run command and host configuration path, then verify
+that reuse is rejected. Every new module has its own missing-ownership guard.
 
 The LSP port uses owned result channels instead of arrays of `thread T` for
 owning result types: the pinned compiler emits invalid cleanup code for that
@@ -217,7 +259,14 @@ No compiler patch or disabled ownership check is used.
 
 ## Separate ui2 build
 
-The selected source has no UI implementation. The optional native `ui2` demo is
-separate and does not import the bindings. Its previously documented upstream
-ownership and native-library limitations remain in effect. The ownership guard
-applies to all programs that import the translated binding module.
+Widget rendering is outside the translated backend modules. Rank 7's project
+and auxiliary-window logic uses typed native ui2 application-host services;
+its WebView2/WKWebView-specific functions are explicitly excluded and audited
+separately. The pinned ui2 module provides main-window APIs, while a labeled
+multi-window application registry remains an explicit native integration
+dependency.
+
+The optional native `ui2` demo is separate and does not import the bindings.
+Its previously documented upstream ownership and native-library limitations
+remain in effect. These do not disable ownership checking in any of the nine
+translated modules or authorize introducing a browser UI.

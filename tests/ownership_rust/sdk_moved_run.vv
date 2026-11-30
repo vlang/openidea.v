@@ -1,0 +1,12 @@
+module main
+
+import sdkapply
+
+fn consume(run sdkapply.RunConfig) sdkapply.RunConfig { return run }
+
+fn main() {
+	run := sdkapply.RunConfig{kind:'python'.to_owned(),command:'python'.to_owned()}
+	moved := consume(run)
+	println(moved.command)
+	println(run.command)
+}

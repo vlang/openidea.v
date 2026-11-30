@@ -286,8 +286,10 @@ pub fn (m &LspManager) set_file_watch_roots_hook(hook WatchRootsFn) {
 pub fn (m &LspManager) file_watch_roots_changed() {
 	mut state := <-m.cell.get().state
 	callback := state.watch_hook
+	mut context := state.hook_context.clone()
+	defer { context.drop() }
 	m.cell.get().state <- state
-	hook := callback or { return }
+	if !context.present() && callback == none { return }
 	mut roots := []string{}
 	for server in m.all_servers() {
 		if !server.running() && server.status != .starting { continue }
@@ -302,5 +304,6 @@ pub fn (m &LspManager) file_watch_roots_changed() {
 	for root in roots {
 		if outer.len == 0 || !path_under(root, outer.last()) { outer << root.clone() }
 	}
-	hook(outer)
+	if context.present() { context.watch_roots(outer) }
+	else if hook := callback { hook(outer) }
 }

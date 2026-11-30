@@ -366,7 +366,9 @@ fn (m &LspManager) goto_in(snap &DocSnap, targets []Target, method string, pos P
 		m.note_locations(t.server.id, &locations)
 		m.side_effect('arduino::note_arduino_sources', locations_json(&locations))
 		locations = m.jdt_library_classes(snap, pos, locations.clone())
-		locations = merge_locations(first, locations)
+		// Retain the source array until the replacement is constructed. This
+		// also avoids an owning self-assignment in the pinned compiler.
+		locations = merge_locations(first, locations.clone())
 		if locations.len > 0 { return locations }
 		outcome.value = j_null()
 	}

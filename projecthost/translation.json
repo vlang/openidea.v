@@ -1,0 +1,1879 @@
+{
+  "schema": 1,
+  "source": "crates/ide-host/src/project.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "module": "projecthost",
+  "comment_ledger": "projecthost/source_comments.v",
+  "functions": [
+    {
+      "rust_id": "L100:open_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/lifecycle_d_ownership.v",
+          "symbol": "Host.open_project"
+        },
+        {
+          "file": "projecthost/server_hooks_d_ownership.v",
+          "symbol": "install_lsp_hooks"
+        },
+        {
+          "file": "projecthost/server_hooks_d_ownership.v",
+          "symbol": "Project.configure_server_hook"
+        },
+        {
+          "file": "projecthost/server_hooks_d_ownership.v",
+          "symbol": "Project.prepare_server_hook"
+        },
+        {
+          "file": "projecthost/watchers_d_ownership.v",
+          "symbol": "Project.project_files_changed"
+        },
+        {
+          "file": "projecthost/server_hooks_d_ownership.v",
+          "symbol": "ProjectHooks.configure"
+        },
+        {
+          "file": "projecthost/server_hooks_d_ownership.v",
+          "symbol": "ProjectHooks.prepare"
+        },
+        {
+          "file": "projecthost/server_hooks_d_ownership.v",
+          "symbol": "ProjectHooks.servers"
+        },
+        {
+          "file": "projecthost/server_hooks_d_ownership.v",
+          "symbol": "ProjectHooks.apply_edit"
+        },
+        {
+          "file": "projecthost/server_hooks_d_ownership.v",
+          "symbol": "ProjectHooks.shared_workspace"
+        },
+        {
+          "file": "projecthost/server_hooks_d_ownership.v",
+          "symbol": "ProjectHooks.watch_roots"
+        },
+        {
+          "file": "projecthost/server_hooks_d_ownership.v",
+          "symbol": "ProjectHooks.candidates"
+        },
+        {
+          "file": "projecthost/server_hooks_d_ownership.v",
+          "symbol": "ProjectHooks.project_excludes"
+        },
+        {
+          "file": "projecthost/lifecycle_d_ownership.v",
+          "symbol": "prune_history"
+        },
+        {
+          "file": "projecthost/lifecycle_d_ownership.v",
+          "symbol": "scan_repositories_owned"
+        },
+        {
+          "file": "projecthost/lifecycle_d_ownership.v",
+          "symbol": "github_auth"
+        },
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "ProjectHooks.agent_security"
+        },
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "ProjectHooks.workspace_roots"
+        },
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "ProjectHooks.git_executable"
+        },
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "ProjectHooks.git_enabled"
+        }
+      ],
+      "notes": "The native constructor preserves manifest-before-close, warm reuse, environment-before-children, per-window opening serialization, carried untitled buffers, native LSP initialization and startup order. Owning weak contexts replace the Rust closures; the complete config/prepare/server-selection/watch closure bodies are named helper targets. Imported operations have typed service adapters."
+    },
+    {
+      "rust_id": "L802:project_services",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/lifecycle_d_ownership.v",
+          "symbol": "Host.project_services"
+        },
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "ProjectHooks.new_task_approvals"
+        },
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "ProjectHooks.recovery_settings"
+        },
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "ProjectHooks.skills_policy"
+        },
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "ProjectHooks.memory_policy"
+        },
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "ProjectHooks.session_mcp_servers"
+        },
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "ProjectHooks.mcp_executable"
+        },
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "ProjectHooks.env_secrets"
+        }
+      ],
+      "notes": "Native paths and live project hook methods preserve per-project service configuration, workspace trust, approvals/recovery and skills/memory policy snapshots. Database/HTTP/agent engine creation is an external adapter receiving those paths and settings; available backend modules can be connected without replacing this orchestration."
+    },
+    {
+      "rust_id": "L909:open_light",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/lifecycle_d_ownership.v",
+          "symbol": "Host.open_light"
+        }
+      ]
+    },
+    {
+      "rust_id": "L922:open_light_empty",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/lifecycle_d_ownership.v",
+          "symbol": "Host.open_light_empty"
+        }
+      ]
+    },
+    {
+      "rust_id": "L927:open_light_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/lifecycle_d_ownership.v",
+          "symbol": "Host.open_light_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1038:is_trusted",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "Project.is_trusted"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1042:require_trust",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "Project.require_trust"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1051:watch_light_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/watchers_d_ownership.v",
+          "symbol": "Project.watch_light_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1069:documents",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/lifecycle_d_ownership.v",
+          "symbol": "documents"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1082:db_sources_watch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/watchers_d_ownership.v",
+          "symbol": "db_sources_watch"
+        },
+        {
+          "file": "projecthost/watchers_d_ownership.v",
+          "symbol": "ProjectHooks.db_sources_changed"
+        },
+        {
+          "file": "projecthost/watchers_d_ownership.v",
+          "symbol": "reconcile_db"
+        }
+      ],
+      "notes": "The backend owns a weak project callback; native reconciliation emits the source notification after the dependency completes."
+    },
+    {
+      "rust_id": "L1100:light_watcher",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/watchers_d_ownership.v",
+          "symbol": "light_watcher"
+        },
+        {
+          "file": "projecthost/watchers_d_ownership.v",
+          "symbol": "Project.light_files_changed"
+        }
+      ],
+      "notes": "The native flat-watcher registration and factored callback retain document-sync and local-history ordering."
+    },
+    {
+      "rust_id": "L1121:flutter_tool",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/server_hooks_d_ownership.v",
+          "symbol": "flutter_tool"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1128:scan_repositories",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "scan_repositories"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1154:discover_repositories",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "discover_repositories"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1169:detect_repositories",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "detect_repositories"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1191:detected_repository_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.detected_repository_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1196:refresh_repositories",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.refresh_repositories"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1209:git_enabled",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.git_enabled"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1218:git_executable",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.git_executable"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1224:repos",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.repos"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1238:with_repo_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.with_repo_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1254:open_external_log",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.open_external_log"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1268:with_log_repo_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.with_log_repo_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1284:with_log_repo_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.with_log_repo_of"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1300:with_repo_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.with_repo_of"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1308:with_backend_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.with_backend_of"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1312:run_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.run_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1325:with_backend_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.with_backend_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1330:with_log_backend_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.with_log_backend_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1339:with_log_backend_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.with_log_backend_of"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1344:with_backend_recorded",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.with_backend_recorded"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1354:with_repo",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.with_repo"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1358:with_disk_sync",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.with_disk_sync"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1369:with_repo_recorded",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.with_repo_recorded"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1389:history_label",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.history_label"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1396:record_before_refactoring",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.record_before_refactoring"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1410:roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "Project.roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1422:build_cache_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "Project.build_cache_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1429:search_excludes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "Project.search_excludes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1437:search_excludes_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "Project.search_excludes_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1445:search_masks",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "Project.search_masks"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1464:reference_candidates",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "Project.reference_candidates"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1496:exclude_globs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "Project.exclude_globs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1502:exclude_globs_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "Project.exclude_globs_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1508:attached_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "Project.attached_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1514:root_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "Project.root_of"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1522:content_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "Project.content_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1529:apply_file_types",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "Project.apply_file_types"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1539:refresh_index_scope",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/watchers_d_ownership.v",
+          "symbol": "Project.refresh_index_scope"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1584:vcs_encoding",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.vcs_encoding"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1589:staged_file_encoding",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.staged_file_encoding"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1594:vcs_text_encoding",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.vcs_text_encoding"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1603:file_encoding",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.file_encoding"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1621:text_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/repositories_d_ownership.v",
+          "symbol": "Project.text_of"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1635:ignored_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/watchers_d_ownership.v",
+          "symbol": "ignored_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1639:record_external_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/watchers_d_ownership.v",
+          "symbol": "record_external_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1652:history_retention",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "history_retention"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1660:index_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "index_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1678:member_excludes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "member_excludes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1700:root_globs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "root_globs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1713:nested_member_globs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "nested_member_globs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1728:workspace_member_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "workspace_member_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1742:content_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "content_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1770:language_server_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "language_server_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1790:navigation_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "navigation_roots"
+        }
+      ],
+      "notes": "Cache storage is owned per project, with the source's absent initial Option state. The selected Rust file never initializes its CACHE to Some; the V cache-enabled bit therefore also defaults false. TTL, capacity and insertion branches remain present without changing normal lookup freshness."
+    },
+    {
+      "rust_id": "L1813:navigation_roots_uncached",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "navigation_roots_uncached"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1843:member_dependencies_for",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "member_dependencies_for"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1853:python_dependency_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "python_dependency_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1874:extra_content_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "extra_content_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1902:watch_for_language_servers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/watchers_d_ownership.v",
+          "symbol": "Project.watch_for_language_servers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1925:content_root_watcher",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/watchers_d_ownership.v",
+          "symbol": "content_root_watcher"
+        },
+        {
+          "file": "projecthost/watchers_d_ownership.v",
+          "symbol": "Project.content_files_changed"
+        }
+      ],
+      "notes": "Registration owns a weak callback; the native content-root callback preserves index, PHP/TypeScript, documents, history and VCS routing."
+    },
+    {
+      "rust_id": "L1975:ts_config_changed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "ts_config_changed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1986:composer_changed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "composer_changed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1994:agent_worktrees_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "agent_worktrees_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2005:unlinked_maven_poms",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "unlinked_maven_poms"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2012:jdtls_maven_import",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "jdtls_maven_import"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2056:independent_eclipse_projects",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "independent_eclipse_projects"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2096:with_gradle_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "with_gradle_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2144:linked_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "linked_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2154:exclude_globs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "exclude_globs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2166:project_key",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "project_key"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2186:get",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "AgentEnvSecrets.get"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2190:set",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "AgentEnvSecrets.set"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2199:delete",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "AgentEnvSecrets.delete"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2203:keys",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "AgentEnvSecrets.keys"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2211:opened",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "LspObserver.opened"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2222:changed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "LspObserver.changed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2232:saved",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "LspObserver.saved"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2235:closed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "LspObserver.closed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2244:changed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "NotebookLspObserver.changed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2254:closed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "NotebookLspObserver.closed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2263:opened",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "SyntaxObserver.opened"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2268:edited",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "SyntaxObserver.edited"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2271:closed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "SyntaxObserver.closed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2283:new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "new_history_observer"
+        }
+      ],
+      "notes": "Named V constructor initializes the shared edited-document set and a weak project context for the external history engine."
+    },
+    {
+      "rust_id": "L2289:changed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "HistoryObserver.changed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2304:saved",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "HistoryObserver.saved"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2309:closed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "HistoryObserver.closed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2325:saved",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "DeployObserver.saved"
+        },
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "upload_saved"
+        }
+      ],
+      "notes": "The observer checks trust synchronously and transfers an owned project handle/path to the native upload worker."
+    },
+    {
+      "rust_id": "L2339:delete_deployed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "delete_deployed"
+        },
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "delete_worker"
+        }
+      ],
+      "notes": "The spawning wrapper transfers ownership to the native worker, which resolves the first removed path and reports only applicable failed transfers."
+    },
+    {
+      "rust_id": "L2356:notify_transfer",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "notify_transfer"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2373:explicit_gradle_links_preserve_independent_eclipse_projects",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_explicit_gradle_links_preserve_independent_eclipse_projects"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2404:jdtls_imports_the_linked_modules_and_the_gradle_build_once_a_reactor_module_is_unlinked",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_jdtls_imports_the_linked_modules_and_the_gradle_build_once_a_reactor_module_is_unlinked"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2425:external_maven_link_is_a_content_root_and_not_its_sibling_module",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_external_maven_link_is_a_content_root_and_not_its_sibling_module"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2445:unlinked_roots_remain_plain_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_unlinked_roots_remain_plain_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2493:git_metadata_watch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/watchers_d_ownership.v",
+          "symbol": "git_metadata_watch"
+        },
+        {
+          "file": "projecthost/watchers_d_ownership.v",
+          "symbol": "WatchCallback.changed"
+        }
+      ],
+      "notes": "The metadata callback uses the selected file's VCS suppression predicate and native notification routing; the OS metadata watcher is an imported dependency."
+    },
+    {
+      "rust_id": "L2508:vcs_path_changed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/roots_d_ownership.v",
+          "symbol": "vcs_path_changed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2518:gradle_sync_roots_keep_the_module_they_belong_to",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_gradle_sync_roots_keep_the_module_they_belong_to"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2560:gradle_sync_roots_win_and_reach_outside_the_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_gradle_sync_roots_win_and_reach_outside_the_project"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2597:gradle_sync_roots_keep_plain_gradle_for_ancestors_and_fs_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_gradle_sync_roots_keep_plain_gradle_for_ancestors_and_fs_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2649:gradle_sync_roots_canonicalize_symlinked_project_dirs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_gradle_sync_roots_canonicalize_symlinked_project_dirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2692:status_write_is_suppressed_but_external_index_and_refs_refresh",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_status_write_is_suppressed_but_external_index_and_refs_refresh"
+        }
+      ],
+      "notes": "Real Git staging changes the index. The imported own-index-write detector is injected with the identity of an acknowledged IDE write; native suppression is exercised twice and rejects subsequent external edits/deletion."
+    },
+    {
+      "rust_id": "L2729:status_write_in_a_linked_worktree_is_suppressed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_status_write_in_a_linked_worktree_is_suppressed"
+        }
+      ],
+      "notes": "Creates a real linked Git worktree, injects the imported index-write identity, and tests the selected native metadata predicate."
+    },
+    {
+      "rust_id": "L2769:rename_via_symlink_updates_the_open_document_once",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_rename_via_symlink_updates_the_open_document_once"
+        }
+      ],
+      "notes": "The actual native LSP apply-edit hook delegates to a document-engine fixture that canonicalizes aliases. Both paths read the single transformed file; the unported workspace document engine remains an explicit adapter."
+    },
+    {
+      "rust_id": "L2799:agent_worktrees_sit_next_to_the_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_agent_worktrees_sit_next_to_the_project"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2813:tsconfig_and_jsconfig_files_count_outside_node_modules",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_tsconfig_and_jsconfig_files_count_outside_node_modules"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2824:only_the_roots_own_composer_json_counts",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_only_the_roots_own_composer_json_counts"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2843:member_dependencies_match_hand_written_keys",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_member_dependencies_match_hand_written_keys"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2851:dependency_projects_join_the_content_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_dependency_projects_join_the_content_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2868:python_dependency_roots_use_project_dependencies_outside_a_workspace",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_python_dependency_roots_use_project_dependencies_outside_a_workspace"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2891:python_dependency_roots_use_the_members_own_picks_inside_a_workspace",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_python_dependency_roots_use_the_members_own_picks_inside_a_workspace"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2909:projects_attached_inside_the_root_get_their_own_language_server_root",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_projects_attached_inside_the_root_get_their_own_language_server_root"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2930:each_workspace_project_excludes_its_own_folders",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_each_workspace_project_excludes_its_own_folders"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2981:git",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "run_git"
+        }
+      ],
+      "notes": "The test helper uses a native process and argv; it never sends test arguments through a shell."
+    },
+    {
+      "rust_id": "L2994:external_commits_refresh_vcs_wherever_the_git_dir_lives",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/runtime_test.v",
+          "symbol": "test_external_commits_refresh_vcs_wherever_the_git_dir_lives"
+        }
+      ],
+      "notes": "Creates real repositories/worktrees and commits, then delivers their metadata paths through the registered native weak watch callback. OS event detection belongs to the external metadata-watch adapter and is not claimed by this test."
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L24:Project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "Project"
+        },
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "ProjectCell"
+        },
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "ProjectState"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1630:HISTORY_BATCH_LIMIT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/types_d_ownership.v",
+          "symbol": "history_batch_limit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1674:MemberExcludes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/types_d_ownership.v",
+          "symbol": "MemberExcludes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1788:NavigationRootsCache",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/types_d_ownership.v",
+          "symbol": "NavigationRootsCache"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1794:CACHE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/state_d_ownership.v",
+          "symbol": "ProjectState"
+        }
+      ],
+      "notes": "Owned per-project navigation_cache plus navigation_cache_enabled preserves the source's initially absent Option state and avoids a process-global mutable owner."
+    },
+    {
+      "rust_id": "L1795:TTL",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/types_d_ownership.v",
+          "symbol": "navigation_ttl"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1796:CAP",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/types_d_ownership.v",
+          "symbol": "navigation_capacity"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2179:AgentEnvSecrets",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/types_d_ownership.v",
+          "symbol": "AgentEnvSecrets"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2208:LspObserver",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "LspObserver"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2241:NotebookLspObserver",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "NotebookLspObserver"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2260:SyntaxObserver",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "SyntaxObserver"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2276:HistoryObserver",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "HistoryObserver"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2315:DeployObserver",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "projecthost/observers_d_ownership.v",
+          "symbol": "DeployObserver"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "ide_workspace::workspace::Workspace::load",
+      "reason": "Workspace manifest parser",
+      "behavior": "Returns an explicit unavailable error; project opening stops before replacing the existing project.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_workspace"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_workspace::SettingsStore",
+      "reason": "Settings-file parsing and effective layer resolution",
+      "behavior": "Returns the documented default settings snapshot until an adapter supplies settings; the full SDK JSON snapshot is retained.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "default_settings"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_core::trust",
+      "reason": "Persistent workspace trust store",
+      "behavior": "Projects remain restricted until an adapter establishes trust.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "restricted_trust"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_workspace::roots::detect",
+      "reason": "Build-file source-root detection",
+      "behavior": "No auto-detected roots are supplied; explicit roots and the selected root-scope logic still run.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_detect_roots"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_build::gradle_source_roots",
+      "reason": "Gradle sync source-set reader",
+      "behavior": "No reported roots until the adapter supplies its typed source sets.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_gradle_roots"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_build::gradle_external_roots",
+      "reason": "Gradle linked-build sync cache",
+      "behavior": "No Gradle external roots until the adapter supplies them.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_gradle_external"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_build::gradle::load_linked",
+      "reason": "Full imported Gradle model",
+      "behavior": "Native adapter honors explicit linked directories and the current root's build files; additional static/synced Gradle model discovery requires the full adapter.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "native_gradle_projects"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_index::walk_skips",
+      "reason": "Index ignored-directory engine",
+      "behavior": "No extra ignored nested members are reported by default; external members and configured dependencies still participate.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_walk_skips"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repos::discover_roots",
+      "reason": "Repository discovery engine and Unity/ignored-name skip policy",
+      "behavior": "Returns explicit unavailable; an adapter receives roots and complete effective settings.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_discover_repos"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::discover",
+      "reason": "Single repository discovery",
+      "behavior": "Returns explicit unavailable; external logs never pretend to open successfully.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_discover_repo"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::is_own_index_write",
+      "reason": "Index-write identity tracking",
+      "behavior": "Suppresses no events until a tracking adapter is installed.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "no_own_index_write"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Project imported engines",
+      "reason": "Documents, index, history, syntax, database, notebook, deployment configuration, plugin and host services defined outside project.rs",
+      "behavior": "Typed requests name the exact operation and owned inputs. Required initialization fails explicitly; best-effort operations emit a dependency warning.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_engine"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_search::files_with_word",
+      "reason": "Word-search engine with language and unsaved-buffer filters",
+      "behavior": "Returns explicit unavailable; the adapter borrows the project and real cancellation token and receives the selected root, full query, language filter, limit and native exclusions.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_search_candidates"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Imported project service hook setters",
+      "reason": "Agent/plugin/project service integration",
+      "behavior": "Reports unavailable until an adapter accepts the owned weak hook context; selected hook logic remains native.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_bind_hooks"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vfs::Watcher::start_with",
+      "reason": "Native OS filesystem watcher",
+      "behavior": "Fails explicitly; an installed backend owns a typed weak callback and returns a handle released on scope changes or final project drop.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_start_watch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::MetadataWatch::new",
+      "reason": "External Git-directory watcher",
+      "behavior": "Reports unavailable; native event routing is implemented separately.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_metadata_watch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db::DbManager::watch_sources",
+      "reason": "Database source watcher",
+      "behavior": "Reports unavailable; the native weak callback performs reconciliation and notification.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_db_watch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Unported language server configuration siblings",
+      "reason": "JSON schema/style/Java runtime/profile/storage/workspace-specific imported operations",
+      "behavior": "Returns an explicit unavailable error for the exact ServerStep. Implemented SDK operations use the real sdkapply module by default.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_server_step"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::java_runtime::prepare",
+      "reason": "Managed Java runtime preparation",
+      "behavior": "Reports unavailable; receives the actual borrowed cancellation token and resolved context.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_prepare_java"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_sdk::java bundle helpers",
+      "reason": "Managed Java extension bundle registry",
+      "behavior": "Supplies no optional bundles until an adapter is installed.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_java_bundles"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_sdk::java::jdtls_min_java",
+      "reason": "JDTLS installation minimum-Java inspection",
+      "behavior": "Fails explicitly; the native hook records launch_error.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_jdtls_min_java"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_sdk::java::jdtls_jdks",
+      "reason": "Installed-JDK scan",
+      "behavior": "Supplies no installed JDKs until an adapter is installed; explicit SDK selection still executes natively.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_java_jdks"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_sdk::lombok::lombok_agent",
+      "reason": "Lombok agent resolver",
+      "behavior": "Reports an unavailable warning and no agent; native hook ordering and problem reporting are preserved.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_lombok"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_remote::RemoteService",
+      "reason": "Saved-file upload and removed-file deployment",
+      "behavior": "Reports unavailable; failures use the native selected-file notification logic.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_deployment"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::agent_secrets::AgentSecrets::get",
+      "reason": "Native secure secret storage",
+      "behavior": "Returns absent until storage is supplied.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_secret_get"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::agent_secrets::AgentSecrets::set",
+      "reason": "Native secure secret storage",
+      "behavior": "Fails explicitly; it never claims persistence without a store.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_secret_set"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::agent_secrets::AgentSecrets::delete",
+      "reason": "Native secure secret storage",
+      "behavior": "No store exists by default; a configured adapter supplies deletion.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_secret_delete"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::agent_secrets::AgentSecrets::keys",
+      "reason": "Native secure secret storage",
+      "behavior": "Returns an empty key list without a configured store.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_secret_keys"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::mcp::trusted_attachments",
+      "reason": "Workspace trust-filtered attachments",
+      "behavior": "No extra trusted roots are exposed without an adapter.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_trusted_attachments"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::PluginHost::skill_dirs",
+      "reason": "Per-workspace plugin skill discovery",
+      "behavior": "No plugin skill directories are exposed without an adapter.",
+      "targets": [
+        {
+          "file": "projecthost/services_d_ownership.v",
+          "symbol": "missing_plugin_skill_dirs"
+        }
+      ]
+    }
+  ]
+}

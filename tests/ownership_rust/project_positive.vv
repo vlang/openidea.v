@@ -1,0 +1,20 @@
+module main
+
+import projecthost
+
+fn main() {
+	directory := '/tmp/openidea-project-ownership'.to_owned()
+	host := projecthost.new_host(projecthost.HostConfig{config_dir: directory.clone(), data_dir: directory.clone(), local_data_dir: directory.clone()})
+	peer := host.clone()
+	window := 'main'.to_owned()
+	assert host.project(&window) == none
+	assert peer.project(&window) == none
+	assert directory.ends_with('ownership')
+	empty := ''.to_owned()
+	assert projecthost.project_key(&empty) == 'cbf29ce484222325'
+	settings := projecthost.Settings{dependencies: ['/a'.to_owned()], member_dependencies: {'/p': ['/b'.to_owned()]}}
+	copy := settings.clone()
+	assert settings.dependencies == copy.dependencies
+	assert settings.member_dependencies['/p'] == ['/b']
+	assert projecthost.history_retention(&settings).max_bytes > 0
+}

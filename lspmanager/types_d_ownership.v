@@ -188,17 +188,44 @@ pub:
 	is_dir bool
 }
 
+// Native scope-engine boundary, shared with the project host's candidate hook.
+pub struct CandidateQuery implements IClone {
+pub:
+	root      string
+	word      string
+	languages []string
+	skip      []string
+	limit     int
+}
+
+pub struct CandidateFiles implements IClone {
+pub:
+	files     []string
+	limit_hit bool
+}
+
+// SDK configuration retains TypeScript project extras when it passes through
+// the LSP manager. The arrays and nested map values belong to this snapshot.
+pub struct ProjectExtras implements IClone {
+pub mut:
+	extensions []string
+	paths      map[string][]string
+}
+
 pub struct LanguageServerConfig implements IClone {
 pub mut:
 	name                   string
 	command                string
 	args                   []string
 	env                    map[string]string
+	requires_env           []string
 	root_markers           []string
 	fallback               bool
 	require_root_marker    bool
 	replaces               []string
 	tsserver_project       bool
+	tsserver_project_extras ProjectExtras
+	resync_on_configuration bool
 	settings               json2.Any = json2.Any(json2.Null{})
 	initialization_options json2.Any = json2.Any(json2.Null{})
 	features               []string
@@ -206,6 +233,9 @@ pub mut:
 	launch_error           ?string
 	install_hint           ?string
 	connect                ?string
+	max_java               ?u32
+	display_name           ?string
+	pinned                 ?string
 }
 
 pub struct LanguageDefinition implements IClone {

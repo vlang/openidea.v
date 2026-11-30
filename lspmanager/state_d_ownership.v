@@ -25,6 +25,7 @@ mut:
 	shared_hook     ?JdtlsSharedFn
 	watch_hook      ?WatchRootsFn
 	edit_hook       ?ApplyEditHook
+	hook_context    HookHandle
 	applied_edits   []AppliedEdit
 	shown_messages  map[string][]string
 	virtual_origins map[string]u64
@@ -33,6 +34,7 @@ mut:
 }
 
 struct ManagerCell implements Drop {
+mut:
 	state             chan ManagerState
 	reconfigure_gate  chan bool
 	document_gate     chan bool
@@ -73,9 +75,15 @@ fn (mut cell ManagerCell) drop() {
 			cell.services.kill(server.peer, server.name == 'jdtls' && server.pid != none) or {}
 		}
 	}
+	state.hook_context = HookHandle{}
 	cell.state.close()
+	cell.reconfigure_gate.close()
+	cell.document_gate.close()
 	cell.shutting_down.drop()
 	cell.execution_allowed.drop()
+	cell.project_root = ''
+	cell.languages = []LanguageDefinition{}
+	cell.services = Services{}
 }
 
 fn (m &LspManager) emit(event Event) { m.cell.get().services.event(event) }
@@ -217,8 +225,17 @@ pub fn (m &LspManager) apply_edit_hook() ?ApplyEditHook {
 }
 
 pub fn (m &LspManager) apply_edit(server u64, edit json2.Any) bool {
-	hook := m.apply_edit_hook() or { return false }
-	if !hook(j_clone(&edit)) { return false }
+	mut registered := <-m.cell.get().state
+	mut context := registered.hook_context.clone()
+	defer { context.drop() }
+	hook := registered.edit_hook
+	m.cell.get().state <- registered
+	accepted := if context.present() {
+		context.apply_edit(j_clone(&edit))
+	} else if callback := hook {
+		callback(j_clone(&edit))
+	} else { false }
+	if !accepted { return false }
 	mut state := <-m.cell.get().state
 	state.applied_edits << AppliedEdit{ server: server, edit: edit }
 	if state.applied_edits.len > 64 { state.applied_edits.delete(0) }
@@ -229,9 +246,11 @@ pub fn (m &LspManager) apply_edit(server u64, edit json2.Any) bool {
 fn (m &LspManager) desired_jdtls_workspace() (bool, []string) {
 	mut state := <-m.cell.get().state
 	hook := state.shared_hook
+	mut context := state.hook_context.clone()
+	defer { context.drop() }
 	content := state.content_roots.clone()
 	m.cell.get().state <- state
-	shared_workspace := if f := hook { f() } else { false }
+	shared_workspace := if context.present() { context.shared_workspace() } else if f := hook { f() } else { false }
 	mut roots := []string{}
 	if shared_workspace {
 		roots << m.project_root()
@@ -375,7 +394,10 @@ fn (m &LspManager) language_servers(language string) []LanguageServerConfig {
 	}
 	mut state := <-m.cell.get().state
 	hook := state.servers_hook
+	mut context := state.hook_context.clone()
+	defer { context.drop() }
 	m.cell.get().state <- state
+	if context.present() { return context.servers(language, servers) }
 	if f := hook { return f(language, servers) }
 	return servers
 }
@@ -423,8 +445,11 @@ fn (m &LspManager) configured(server &Server) LanguageServerConfig {
 	}
 	mut state := <-m.cell.get().state
 	hook := state.config_hook
+	mut context := state.hook_context.clone()
+	defer { context.drop() }
 	m.cell.get().state <- state
-	if f := hook { f(mut config, server.root.clone()) }
+	if context.present() { context.configure(mut config, server.root.clone()) }
+	else if f := hook { f(mut config, server.root.clone()) }
 	if config.name == 'yaml-language-server' {
 		value := m.external('compose::configure_yaml_compose_schemas', obj({
 			'settings': j_clone(&config.settings)
