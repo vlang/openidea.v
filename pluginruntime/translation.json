@@ -1,0 +1,3180 @@
+{
+  "schema": 1,
+  "source": "crates/ide-plugin/src/runtime.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "module": "pluginruntime",
+  "comment_ledger": "pluginruntime/source_comments.v",
+  "functions": [
+    {
+      "rust_id": "L91:database_upsert",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.database_upsert"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L93:database_remove",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.database_remove"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L95:database_sources",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.database_sources"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L97:database_credential",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.database_credential"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L99:database_connect",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.database_connect"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L111:lsp_request",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.lsp_request"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L124:build_dependencies",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.build_dependencies"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L126:mcp_stdio_command",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.mcp_stdio_command"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L129:extension_contributions",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.extension_contributions"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L132:register_run_target",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.register_run_target"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L139:unregister_run_target",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.unregister_run_target"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L142:start_run",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.start_run"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L154:open_terminal_session",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.open_terminal_session"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L165:write_terminal",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.write_terminal"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L174:open_content_tab",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.open_content_tab"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L182:open_diff",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.open_diff"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L184:reply_content_tab",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.reply_content_tab"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L186:open_editors",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.open_editors"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L188:editor_open",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.editor_open"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L190:editor_ranges",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.editor_ranges"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L198:search_text",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.search_text"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L208:problems",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.problems"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L210:decorations",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.decorations"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L212:file_decorations",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.file_decorations"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L219:file_icon_decorations",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.file_icon_decorations"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L222:fork_agent_session",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.fork_agent_session"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L224:vcs_log",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.vcs_log"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L232:vcs_blame",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.vcs_blame"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L234:vcs_diff",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.vcs_diff"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L243:notify",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.notify"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L253:notify_project",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.notify_project"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L261:copy_to_clipboard",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.copy_to_clipboard"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L264:read_clipboard",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.read_clipboard"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L265:open_url",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.open_url"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L266:open_project",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.open_project"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L271:ask",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.ask"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L278:reveal_view",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.reveal_view"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L281:open_settings",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.open_settings"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L283:owns_command",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.owns_command"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L285:execute_command",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.execute_command"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L294:output_write",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.output_write"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L296:output_reveal",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.output_reveal"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L298:require_api",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.require_api"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L300:status_item",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.status_item"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L302:check_status_menu",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.check_status_menu"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L304:window_status_item",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.window_status_item"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L306:console_rules",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.console_rules"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L309:set_context",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.set_context"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L311:projects",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.projects"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L315:member_roots",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.member_roots"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L317:project_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "host_project_of"
+        }
+      ],
+      "notes": "Default implementation chooses the innermost enclosing project using native path prefixes; concrete HostApi forwarding supports an overridden imported host implementation."
+    },
+    {
+      "rust_id": "L322:symbols",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.symbols"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L331:buffer_text",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.buffer_text"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L333:document",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.document"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L335:apply_edits",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.apply_edits"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L342:storage_get",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.storage_get"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L344:storage_set",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.storage_set"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L345:storage_keys",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.storage_keys"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L346:vcs_status",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.vcs_status"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L347:vcs_remotes",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.vcs_remotes"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L348:vcs_roots",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.vcs_roots"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L349:vcs_repository_at",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.vcs_repository_at"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L350:vcs_fetch",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.vcs_fetch"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L353:pending_commit",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.pending_commit"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L360:set_commit_message",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.set_commit_message"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L363:find_files",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.find_files"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L365:publish_diagnostics",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.publish_diagnostics"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L367:fetch",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.fetch"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L370:fetch_stream",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.fetch_stream"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L373:http_stream_read",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.http_stream_read"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L381:http_stream_close",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.http_stream_close"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L383:websocket_connect",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.websocket_connect"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L389:websocket_send",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.websocket_send"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L390:websocket_drain",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.websocket_drain"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L391:websocket_close",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.websocket_close"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L397:net_ask",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.net_ask"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L404:secret_is_set",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.secret_is_set"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L407:secret_set",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.secret_set"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L409:begin_loopback",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.begin_loopback"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L411:wait_loopback",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.wait_loopback"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L418:close_loopback",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.close_loopback"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L420:ipc_connect",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.ipc_connect"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L422:ipc_write",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.ipc_write"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L430:ipc_read",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.ipc_read"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L438:ipc_close",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.ipc_close"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L441:run_process",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.run_process"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L450:run_process_with_options",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.run_process_with_options"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L460:subscribe",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.subscribe"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L462:subscribe_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "host_subscribe_paths"
+        }
+      ],
+      "notes": "Default implementation forwards to subscribe_paths_with_options with no interval; concrete imported host implementations can override this method."
+    },
+    {
+      "rust_id": "L466:subscribe_paths_with_options",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.subscribe_paths_with_options"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L473:project_generation",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.project_generation"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L477:watch_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "host_watch_paths"
+        }
+      ],
+      "notes": "Preserves the source trait default unavailable error. This is a source body, not an invented success placeholder."
+    },
+    {
+      "rust_id": "L480:unsubscribe",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.unsubscribe"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L482:start_process",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.start_process"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L484:start_process_stream",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.start_process_stream"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L494:poll_process",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.poll_process"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L496:write_process",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.write_process"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L504:close_process_stdin",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.close_process_stdin"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L506:kill_process",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.kill_process"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L508:release_process",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.release_process"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L511:wait_process",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.wait_process"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L519:task_begin",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.task_begin"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L520:task_report",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.task_report"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L521:task_cancelled",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.task_cancelled"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L522:task_end",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.task_end"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L524:refresh_view",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.refresh_view"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L526:post_view_message",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.post_view_message"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L529:open_terminal",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.open_terminal"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L537:open_location",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.open_location"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L540:open_log_tab",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.open_log_tab"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L542:locale",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.locale"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L544:setting",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.setting"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L548:read_text_file",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.read_text_file"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L550:plugin_dir",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.plugin_dir"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L552:install_dir",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.install_dir"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L556:write_text_file",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.write_text_file"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L559:write_bytes_file",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi.write_bytes_file"
+        }
+      ],
+      "notes": "Precisely typed HostApi forwarding to the owned withost host callback record; missing imported implementations return explicit operation-specific errors."
+    },
+    {
+      "rust_id": "L569:new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "new_engine"
+        },
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "epoch_worker"
+        }
+      ],
+      "notes": "Native configuration, linking order, task-hook binding and weak 10 ms epoch worker; Wasmtime primitives use an explicitly owned EngineContext and borrowing callbacks."
+    },
+    {
+      "rust_id": "L595:compile",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "PluginEngine.compile"
+        }
+      ]
+    },
+    {
+      "rust_id": "L600:compile_bytes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "PluginEngine.compile_bytes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L607:compile_cached",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "PluginEngine.compile_cached"
+        }
+      ]
+    },
+    {
+      "rust_id": "L629:precompile",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "PluginEngine.precompile"
+        }
+      ]
+    },
+    {
+      "rust_id": "L640:cache_key",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "PluginEngine.cache_key"
+        }
+      ]
+    },
+    {
+      "rust_id": "L648:engine",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "PluginEngine.engine"
+        }
+      ]
+    },
+    {
+      "rust_id": "L659:check_component",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "PluginEngine.check_component"
+        }
+      ]
+    },
+    {
+      "rust_id": "L682:link_error",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "link_error"
+        }
+      ]
+    },
+    {
+      "rust_id": "L693:host_api",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/version_d_ownership.v",
+          "symbol": "host_api"
+        }
+      ]
+    },
+    {
+      "rust_id": "L700:component_api",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/version_d_ownership.v",
+          "symbol": "component_api"
+        }
+      ]
+    },
+    {
+      "rust_id": "L720:check_api",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/version_d_ownership.v",
+          "symbol": "check_api"
+        }
+      ]
+    },
+    {
+      "rust_id": "L735:store_precompiled",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "store_precompiled"
+        }
+      ]
+    },
+    {
+      "rust_id": "L758:cancel",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "CallCancel.cancel"
+        }
+      ]
+    },
+    {
+      "rust_id": "L765:cancel_soft",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "CallCancel.cancel_soft"
+        }
+      ]
+    },
+    {
+      "rust_id": "L769:token",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "CallCancel.token"
+        }
+      ]
+    },
+    {
+      "rust_id": "L773:is_set",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "CallCancel.is_set"
+        }
+      ]
+    },
+    {
+      "rust_id": "L777:reset",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "CallCancel.reset"
+        }
+      ]
+    },
+    {
+      "rust_id": "L818:ctx",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "StoreData.ctx"
+        }
+      ]
+    },
+    {
+      "rust_id": "L825:drain_stderr",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "StoreData.drain_stderr"
+        }
+      ]
+    },
+    {
+      "rust_id": "L833:clip",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "clip"
+        }
+      ]
+    },
+    {
+      "rust_id": "L855:missing_export",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/errors_d_ownership.v",
+          "symbol": "missing_export"
+        }
+      ]
+    },
+    {
+      "rust_id": "L861:fmt",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/errors_d_ownership.v",
+          "symbol": "CallError.str"
+        }
+      ]
+    },
+    {
+      "rust_id": "L885:is_failure",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/errors_d_ownership.v",
+          "symbol": "GuestError.is_failure"
+        }
+      ]
+    },
+    {
+      "rust_id": "L891:fmt",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/errors_d_ownership.v",
+          "symbol": "GuestError.str"
+        }
+      ]
+    },
+    {
+      "rust_id": "L904:from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/errors_d_ownership.v",
+          "symbol": "ide_error_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L972:event_to_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/views_d_ownership.v",
+          "symbol": "event_to_wit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1050:instantiate",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/instantiate_d_ownership.v",
+          "symbol": "instantiate"
+        },
+        {
+          "file": "pluginruntime/instantiate_d_ownership.v",
+          "symbol": "api_hint"
+        }
+      ],
+      "notes": "Native store limits, budget arming before guest start, required plugin probe, optional probe-error tolerance, exact load order, typed API error hints and deterministic failure cleanup. StoreData owns the actual withost.StoreData and its complete HostApi context."
+    },
+    {
+      "rust_id": "L1238:has_run_anything",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "Runtime.has_run_anything"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1243:run_anything_suggest",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.run_anything_suggest"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1269:run_anything_run",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.run_anything_run"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1285:run_configuration_complete",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.run_configuration_complete"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1316:has_run_target_validation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "Runtime.has_run_target_validation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1321:validate_run_target",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.validate_run_target"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1347:run_configurations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.run_configurations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1444:select_tests",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.select_tests"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1460:parse_test_results",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.parse_test_results"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1480:has_syntax",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "Runtime.has_syntax"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1484:syntax_highlights",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "Runtime.syntax_highlights"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1498:syntax_outline",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "Runtime.syntax_outline"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1521:syntax_folding",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "Runtime.syntax_folding"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1535:syntax_call",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "Runtime.syntax_call"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1546:index_document",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "Runtime.index_document"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1572:anchor",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "anchor"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1587:provider_call",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "Runtime.provider_call"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1598:provide_completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "Runtime.provide_completion"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1611:provide_completion_list",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "Runtime.provide_completion_list"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1658:provide_inline_completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "Runtime.provide_inline_completion"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1672:provide_code_actions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "Runtime.provide_code_actions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1698:resolve_code_action",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "Runtime.resolve_code_action"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1729:provide_definition",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "Runtime.provide_definition"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1740:provide_line_markers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "Runtime.provide_line_markers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1759:provide_semantic_tokens",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "Runtime.provide_semantic_tokens"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1787:provide_diagnostics",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "Runtime.provide_diagnostics"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1808:provide_hover",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "Runtime.provide_hover"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1831:provide_inlay_hints",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/providers_d_ownership.v",
+          "symbol": "Runtime.provide_inlay_hints"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1865:activate",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.activate"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1879:run_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.run_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1902:render_view",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.render_view"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1927:search",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.search"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1976:endpoints",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.endpoints"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2007:service_detail",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.service_detail"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2030:commit_check",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.commit_check"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2054:view_event",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.view_event"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2073:handle_events",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.handle_events"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2089:deactivate",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.deactivate"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2099:cancel_handle",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "Runtime.cancel_handle"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2103:call",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "Runtime.call"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2149:pos_to_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "pos_to_wit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2153:range_to_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "range_to_wit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2157:range_from_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "range_from_wit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2164:location_from_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "location_from_wit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2168:doc_to_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "doc_to_wit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2173:arm",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "arm"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2189:bind_task_fuel_refill",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "bind_task_fuel_refill"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2227:describe_trap",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/errors_d_ownership.v",
+          "symbol": "describe_trap"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2254:edit_from_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "edit_from_wit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2258:code_action_from_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "code_action_from_wit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2275:code_action_to_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "code_action_to_wit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2297:file_action_doc",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "file_action_doc"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2306:file_action_from_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "file_action_from_wit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2323:file_action_to_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "file_action_to_wit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2361:operation_from_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "operation_from_wit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2371:opt_clip",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "opt_clip"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2377:commit_problem_from_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "commit_problem_from_wit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2390:service_tab_from_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "service_tab_from_wit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2423:sortable_table_from_json",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/views_d_ownership.v",
+          "symbol": "sortable_table_from_json"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2457:view_from_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/views_d_ownership.v",
+          "symbol": "view_from_wit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2563:event_to_wit_view",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/views_d_ownership.v",
+          "symbol": "event_to_wit_view"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2592:test_event_from_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "test_event_from_wit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2625:parameter_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "parameter_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2631:signature_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "signature_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2638:signature_help_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "signature_help_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2645:highlight_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "highlight_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2648:document_link_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "document_link_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2654:code_lens_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "code_lens_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2662:fold_range_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "fold_range_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2669:color_info_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "color_info_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2678:document_symbol_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "document_symbol_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2688:gutter_action_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "gutter_action_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2697:hover_action_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "hover_action_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2710:parameter_label_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/conversions_d_ownership.v",
+          "symbol": "parameter_label_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2718:language_feature_call",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/language_d_ownership.v",
+          "symbol": "Runtime.language_feature_call"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2727:language_feature_call_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/language_d_ownership.v",
+          "symbol": "Runtime.language_feature_call_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2739:language_format",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/language_d_ownership.v",
+          "symbol": "Runtime.language_format"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2763:language_signature_help",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/language_d_ownership.v",
+          "symbol": "Runtime.language_signature_help"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2778:language_document_highlights",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/language_d_ownership.v",
+          "symbol": "Runtime.language_document_highlights"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2793:language_document_links",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/language_d_ownership.v",
+          "symbol": "Runtime.language_document_links"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2807:language_code_lenses",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/language_d_ownership.v",
+          "symbol": "Runtime.language_code_lenses"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2821:language_selection_ranges",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/language_d_ownership.v",
+          "symbol": "Runtime.language_selection_ranges"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2836:language_folding",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/language_d_ownership.v",
+          "symbol": "Runtime.language_folding"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2850:language_colors",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/language_d_ownership.v",
+          "symbol": "Runtime.language_colors"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2864:language_color_presentations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/language_d_ownership.v",
+          "symbol": "Runtime.language_color_presentations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2891:language_document_symbols",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/language_d_ownership.v",
+          "symbol": "Runtime.language_document_symbols"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2905:language_implementation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/language_d_ownership.v",
+          "symbol": "Runtime.language_implementation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2920:language_type_definition",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/language_d_ownership.v",
+          "symbol": "Runtime.language_type_definition"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2936:language_gutter_actions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/language_d_ownership.v",
+          "symbol": "Runtime.language_gutter_actions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2953:language_hover_actions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/language_d_ownership.v",
+          "symbol": "Runtime.language_hover_actions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2975:provide_injections",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/language_d_ownership.v",
+          "symbol": "Runtime.provide_injections"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3005:mcp_call",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/calls_d_ownership.v",
+          "symbol": "Runtime.mcp_call"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3033:readonly_field_extensions_are_parsed_and_unknown_or_malformed_fields_are_skipped",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/runtime_test.v",
+          "symbol": "test_readonly_field_extensions_are_parsed_and_unknown_or_malformed_fields_are_skipped"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3059:a_closed_dialog_leaves_as_an_other_event",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/runtime_test.v",
+          "symbol": "test_a_closed_dialog_leaves_as_an_other_event"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3065:table_row_events_leave_through_released_extension_case",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/runtime_test.v",
+          "symbol": "test_table_row_events_leave_through_released_extension_case"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3078:provider_and_resolved_action_paths_match_ipc_events",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/runtime_test.v",
+          "symbol": "test_provider_and_resolved_action_paths_match_ipc_events"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3100:ext",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/runtime_test.v",
+          "symbol": "ext"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3105:bodies_and_fields_of_a_newer_api_degrade",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/runtime_test.v",
+          "symbol": "test_bodies_and_fields_of_a_newer_api_degrade"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3119:a_sortable_table_arrives_through_other",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/runtime_test.v",
+          "symbol": "test_a_sortable_table_arrives_through_other"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3149:a_sort_click_leaves_as_an_other_extension",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/runtime_test.v",
+          "symbol": "test_a_sort_click_leaves_as_an_other_extension"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L67:API_VERSION",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "api_version"
+        }
+      ]
+    },
+    {
+      "rust_id": "L68:EPOCH_TICK",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "epoch_tick"
+        }
+      ]
+    },
+    {
+      "rust_id": "L69:MAX_TEXT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L71:MAX_CLIPBOARD_BYTES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_clipboard_bytes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L72:MAX_TITLE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_title"
+        }
+      ]
+    },
+    {
+      "rust_id": "L73:STDERR_CAPACITY",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "stderr_capacity"
+        }
+      ]
+    },
+    {
+      "rust_id": "L75:CANCELLED",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "cancelled"
+        }
+      ]
+    },
+    {
+      "rust_id": "L82:SettingsTarget",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "SettingsTarget"
+        }
+      ]
+    },
+    {
+      "rust_id": "L89:HostApi",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/host_api_d_ownership.v",
+          "symbol": "HostApi"
+        }
+      ]
+    },
+    {
+      "rust_id": "L563:PluginEngine",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "PluginEngine"
+        }
+      ]
+    },
+    {
+      "rust_id": "L690:PLUGIN_PACKAGE_PREFIX",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "plugin_package_prefix"
+        }
+      ]
+    },
+    {
+      "rust_id": "L742:WRITES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "EngineCell"
+        }
+      ],
+      "notes": "Engine-owned atomic writes counter plus process ID and engine identity replaces a mutable global counter; temporary cache writes are unique per configured engine and promoted by native rename."
+    },
+    {
+      "rust_id": "L752:CallCancel",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "CallCancel"
+        }
+      ]
+    },
+    {
+      "rust_id": "L783:StoreData",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "StoreData"
+        }
+      ]
+    },
+    {
+      "rust_id": "L847:CallError",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/errors_d_ownership.v",
+          "symbol": "CallError"
+        }
+      ]
+    },
+    {
+      "rust_id": "L871:GuestError",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/errors_d_ownership.v",
+          "symbol": "GuestError"
+        }
+      ]
+    },
+    {
+      "rust_id": "L918:RuntimeSetup",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "RuntimeSetup"
+        }
+      ]
+    },
+    {
+      "rust_id": "L930:Runtime",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "Runtime"
+        }
+      ]
+    },
+    {
+      "rust_id": "L938:Exports",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/state_d_ownership.v",
+          "symbol": "Exports"
+        }
+      ]
+    },
+    {
+      "rust_id": "L968:MAX_SYNTAX_ITEMS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_syntax_items"
+        }
+      ]
+    },
+    {
+      "rust_id": "L970:MAX_BATCH",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_batch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2144:MAX_PROVIDER_ITEMS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_provider_items"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2145:MAX_SEMANTIC_TOKENS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_semantic_tokens"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2146:MAX_TOKEN_MODIFIERS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_token_modifiers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2147:MAX_HOVER_BYTES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_hover_bytes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2245:MAX_TABLE_ROWS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_table_rows"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2247:MAX_VIEW_ITEMS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_view_items"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2248:MAX_CELL",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_cell"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2249:MAX_HTML",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_html"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2252:MAX_ADDITIONAL_EDITS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_additional_edits"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2295:MAX_FILE_OPERATIONS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_file_operations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2375:MAX_COMMIT_PROBLEMS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_commit_problems"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2385:MAX_SERVICE_TABS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_service_tabs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2386:MAX_LOG_TOGGLES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_log_toggles"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2387:MAX_LOG_ARGS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_log_args"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2388:MAX_LOG_ARG",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/constants_d_ownership.v",
+          "symbol": "max_log_arg"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2426:Json",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/views_d_ownership.v",
+          "symbol": "TableJson"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2511:ReadonlyText",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginruntime/views_d_ownership.v",
+          "symbol": "ReadonlyText"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "wasmtime::Engine::new",
+      "reason": "Native Wasm component engine",
+      "behavior": "Explicit unavailable error; no guest runs without an installed engine adapter.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "missing_create_engine"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "wasmtime_wasi::add_to_linker_sync",
+      "reason": "WASI import linker",
+      "behavior": "Explicit unavailable error before engine publication.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "missing_link_wasi"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "wit::Plugin::add_to_linker",
+      "reason": "Generated WIT linker",
+      "behavior": "Explicit unavailable error; the full native withost state is retained for installed ABI callbacks.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "missing_link_plugin"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "wasmtime::component::LinkerInstance::func_wrap",
+      "reason": "Generated tasks ABI wrappers",
+      "behavior": "Explicit unavailable error. Native code supplies the exact shadowed imports and the live StoreData.refill_task_fuel hook.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "missing_task_hooks"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "wasmtime::component::Component::new",
+      "reason": "Wasm component compiler",
+      "behavior": "Explicit unavailable; source-local byte loading, error context and caching run natively.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "missing_compile"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "wasmtime::component::Component::deserialize_file",
+      "reason": "Precompiled component reader",
+      "behavior": "Explicit error causes native cache eviction and fresh compilation.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "missing_deserialize"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "wasmtime::component::Component::serialize",
+      "reason": "Precompiled component serializer",
+      "behavior": "Explicit unavailable skips optional cache persistence.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "missing_serialize"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "wasmtime::component::Linker::instantiate_pre",
+      "reason": "Component linker preparation",
+      "behavior": "Explicit unavailable; native code owns version checks and required/optional interface selection.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "missing_prepare"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated WIT ExportIndices::new",
+      "reason": "Generated component export type checker",
+      "behavior": "Required plugin errors fail; optional probe errors are tolerated exactly where the source tolerates them.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "missing_probe"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "wasmtime::Store / WasiCtxBuilder",
+      "reason": "VM store and WASI construction",
+      "behavior": "Explicit unavailable; receives native limits, no inherited environment/network/preopens and the actual owned host state.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "missing_create_store"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "wasmtime::component::InstancePre::instantiate",
+      "reason": "VM instance construction/start",
+      "behavior": "Explicit unavailable; native code arms fuel and cancellation before this primitive.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "missing_instantiate"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated WIT ExportIndices::load",
+      "reason": "Generated typed export handles",
+      "behavior": "Explicit unavailable; native orchestration releases each allocated resource when a selected export fails to load.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "missing_load"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "wasmtime::Store::set_fuel",
+      "reason": "VM fuel counter",
+      "behavior": "Explicit unavailable; per-call and task-renewal budgets are computed from the live shared native host state.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "missing_set_fuel"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated WIT call_* exports",
+      "reason": "Canonical ABI guest invocation",
+      "behavior": "Returns a typed unavailable trap; request/result records are typed and all clipping, conversion, invocation state and cleanup policy stay native.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "missing_invoke"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "wasmtime::Engine::increment_epoch",
+      "reason": "VM epoch counter",
+      "behavior": "No default engine exists; a configured engine provides this primitive called by the weak native ticker.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "absent_epoch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "wasmtime::Store::set_epoch_deadline",
+      "reason": "VM epoch registration",
+      "behavior": "No default VM store exists; installed adapters register the native StoreData.epoch_check callback at the requested one-tick interval.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "absent_epoch_deadline"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Engine::precompile_compatibility_hash / DefaultHasher",
+      "reason": "Engine-compatible 64-bit compiled-artifact identity",
+      "behavior": "No default engine can compile; installed adapters supply the exact compatibility hash used by native BLAKE3 cache keys.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "absent_compatibility"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Wasmtime resource destructors",
+      "reason": "Native VM handles",
+      "behavior": "No-op only for the unconfigured engine, which cannot create handles; configured adapters must release engine/component/prepared/store/instance resources.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "absent_release"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "tracing",
+      "reason": "Application log sink",
+      "behavior": "Default discards diagnostics; stderr extraction and trap enrichment still run natively.",
+      "targets": [
+        {
+          "file": "pluginruntime/engine_d_ownership.v",
+          "symbol": "discard_log"
+        }
+      ]
+    }
+  ]
+}

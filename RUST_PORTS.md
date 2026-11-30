@@ -25,6 +25,7 @@ the source being translated.
 | 8 | `crates/ide-sdk/src/apply.rs` | 158,693 | 3,291 | `sdkapply` |
 | 9 | `crates/ide-host/src/project.rs` | 143,150 | 3,044 | `projecthost` |
 | 10 | `crates/ide-plugin/src/wit_host.rs` | 140,911 | 3,454 | `withost` |
+| 12 | `crates/ide-plugin/src/runtime.rs` | 136,203 | 3,154 | `pluginruntime` |
 
 The new rank 10–12 work uses the exact recorded baseline checkout.
 Only completed ports listed above are registered in the audit and build driver.
@@ -259,6 +260,28 @@ See [withost/README.md](withost/README.md) and
 232 source functions/signatures, 34 non-module declarations
 and 119 source comments.
 
+## Plugin component runtime (rank 12)
+
+The component runtime translates engine and component ownership, epoch
+interruption, compilation/cache policy, semantic-version checks, store setup,
+required and optional export probing, ordered loading, per-call budgets,
+cancellation, stderr/trap reporting, provider calls and native view data
+conversion. It uses the actual `withost.StoreData` for host imports, invocation
+resources, tasks, capability state and cancellation.
+
+Native code controls the source's prepare/probe/instantiate/load sequence and
+releases partially initialized resources on failure. Optional probe failures
+mean an interface is absent; failure to load a present interface is fatal.
+Engine callbacks borrow an explicit owned context. Wasmtime, WASI and generated
+component ABI execution remain typed external engine primitives; this port
+does not bundle a WebAssembly engine. Their default adapters report that the
+required dependency is unavailable.
+
+See [pluginruntime/README.md](pluginruntime/README.md) and
+[pluginruntime/translation.json](pluginruntime/translation.json) for all
+245 source functions/signatures, 38 non-module declarations
+and 255 source comments.
+
 ## Imported modules and UI
 
 The selected Rust files import substantial functionality from other source
@@ -278,18 +301,18 @@ explicitly excluded. UI interfaces are typed native event boundaries for `ui2`.
 The existing `cmd/openidea` demonstration uses the actual V `ui2` module. No web
 frontend, embedded browser, or HTML UI has been added. The previously documented
 upstream `ui2` ownership/build limitations apply to that optional demonstration,
-not to the nine ownership-checked backend modules.
+not to the ten ownership-checked backend modules.
 
 ## Auditing and validation
 
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 1,831 named functions: 1,818 bodies and 13 abstract trait
+`rust_ports.json` contains 2,076 named functions: 1,949 bodies and 127 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 3,009 comments. Every source function has
+hashes, embedded-test context, and all 3,264 comments. Every source function has
 one mapping in its module's `translation.json`, including the 12 explicitly
-excluded browser-only functions/tests. Thus 1,819 functions/signatures require
+excluded browser-only functions/tests. Thus 2,064 functions/signatures require
 native targets. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.
@@ -333,7 +356,7 @@ comments and test names remain independently discoverable.
 Ownership contract fixtures cover value transfer, move-while-borrowed rejection,
 shared strong/weak lifetimes, cancellation propagation, borrowed window scopes,
 and owned storage results. A negative fixture succeeds only when the compiler
-reports its expected ownership diagnostic. All nine Rust modules reject imports without
+reports its expected ownership diagnostic. All ten Rust modules reject imports without
 ownership mode.
 
 Two separate probes record a limitation in the pinned V checker: it accepts

@@ -1,0 +1,15 @@
+module main
+
+import pluginruntime
+
+fn main() {
+	services := pluginruntime.EngineServices{}
+	_ := pluginruntime.new_engine(services) or {
+		println(err.msg())
+		return
+	}
+	_ := pluginruntime.new_engine(services) or {
+		println(err.msg())
+		return
+	}
+}

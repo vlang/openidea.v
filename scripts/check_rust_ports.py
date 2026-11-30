@@ -32,6 +32,7 @@ MODULES = (
     "sdkapply",
     "projecthost",
     "withost",
+    "pluginruntime",
 )
 OWNERSHIP_PREFIXES = {
     "agentmanager": "agent",
@@ -43,6 +44,7 @@ OWNERSHIP_PREFIXES = {
     "sdkapply": "sdk",
     "projecthost": "project",
     "withost": "withost",
+    "pluginruntime": "pluginruntime",
 }
 NEGATIVE = {
     "agent_moved_prompt": ("use of moved value", "`prompt.text`"),
@@ -67,6 +69,9 @@ NEGATIVE = {
     "project_moved_host_path": ("use of moved value", "`directory`"),
     "withost_moved_command": ("use of moved value", "`command.program`"),
     "withost_without_ownership": ("withost requires v -ownership",),
+    "pluginruntime_moved_setup": ("use of moved value", "`setup.plugin_id`"),
+    "pluginruntime_moved_services": ("use of moved value", "`services`"),
+    "pluginruntime_without_ownership": ("pluginruntime requires v -ownership",),
 }
 LIMITATIONS = {
     "plugin_move_borrowed_window": ("borrowed",),

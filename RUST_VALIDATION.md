@@ -2,7 +2,7 @@
 
 ## Current completed ports
 
-The new completed ports at rank 10 were checked on Linux on **2026-11-30**
+The new completed ports at ranks 10, 12 were checked on Linux on **2026-11-30**
 with the unmodified V compiler **`f8d1a90af9e56cb7b3bac851071e6b8845ef38ed`**
 (V 0.5.2), GCC and **`-ownership`**. Production, runtime-test and positive-fixture
 builds also use **`-no-skip-unused`**. All source snapshots remain pinned to
@@ -21,28 +21,33 @@ builds also use **`-no-skip-unused`**. All source snapshots remain pinned to
 | 8 | `sdkapply` | 142 | 142 | 0 | 7 / 7 | 357 / 357 |
 | 9 | `projecthost` | 125 | 125 | 0 | 13 / 13 | 269 / 269 |
 | 10 | `withost` | 232 | 232 | 0 | 34 / 34 | 119 / 119 |
-| **Total** | | **1,831** | **1,819** | **12** | **324 / 328** | **3,009 / 3,009** |
+| 12 | `pluginruntime` | 245 | 245 | 0 | 38 / 38 | 255 / 255 |
+| **Total** | | **2,076** | **2,064** | **12** | **362 / 366** | **3,264 / 3,264** |
 
-The new completed ports add **3,454 Rust lines,
-232 named functions/signatures, 34 non-module declarations
-and 119 comments**. Source inventories include embedded tests and
+The new completed ports add **6,608 Rust lines,
+477 named functions/signatures, 72 non-module declarations
+and 374 comments**. Source inventories include embedded tests and
 abstract trait methods; a signature is not counted as an executable body.
 The independent source audit passes with zero errors. Its previously reviewed
 warnings in older modules remain documented in the earlier record below.
 
 ### Native validation
 
-Each new module passed the registered validation driver from the integrated
-main checkout. The smoke and runtime builds retain all production definitions.
+Each new module passed all applicable checks in the registered validation
+driver from the integrated main checkout. The smoke and runtime builds retain
+all production definitions.
 
 | Module | Ownership check | Full native build + smoke | Behavioral tests | Positive ownership fixture | Negative ownership fixtures |
 | --- | --- | --- | ---: | --- | --- |
 | `withost` | Pass | Pass | 15 passed | Pass | 2 expected rejections |
+| `pluginruntime` | Pass | Pass | 14 passed | Pass | 3 expected rejections |
 
 Negative fixtures passed only for their expected diagnostic. Runtime gates also
 reject allocator double-free diagnostics even when an executable exits zero.
-Per-module logs and reports are retained under ignored `bin/rust_ports/`, using
-`all_<module>_results.json`. The new modules' format checks and generator
+Per-module logs and original reports are retained under ignored `bin/rust_ports/`.
+`validated_<module>_results.json` records the full run plus any newer focused
+ownership rerun, retaining each source report. The new modules' format checks
+and generator
 freshness checks passed. The unchanged earlier modules retain their recorded
 validation below; this record does not claim their complete suites were rerun.
 
@@ -54,12 +59,21 @@ context, UI-path validation, diagnostics and bounded native file access are
 covered by the committed runtime tests. Explicit callback contexts and resource
 owners are checked for correct release.
 
+### Plugin component runtime (rank 12)
+
+The source tests and engine fixtures cover version parsing, cache reuse and
+corruption recovery, required/optional export handling and load order, failed
+initialization cleanup, shared cancellation, call/task cleanup, trap details,
+provider conversion limits, UTF-16 completion bounds and interaction flags.
+Tests supply explicit engine primitives and exercise the real shared WIT host
+store; they do not establish that a production WebAssembly engine is wired.
+
 ### Reproduction
 
 ```sh
 python3 scripts/audit_rust_ports.py
 python3 scripts/check_rust_ports.py --v /path/to/v --vflags='-cc gcc' \
-  --mode all --modules withost
+  --mode all --modules withost pluginruntime
 ```
 
 Use the pinned compiler and writable `TMPDIR`/`VMODULES` directories. Omit

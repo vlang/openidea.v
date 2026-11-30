@@ -1,0 +1,12 @@
+module main
+
+import pluginruntime
+
+fn main() {
+	engine := pluginruntime.new_engine(pluginruntime.EngineServices{}) or { return }
+	bytes := []u8{}
+	component := engine.compile_bytes(&bytes) or { return }
+	setup := pluginruntime.RuntimeSetup{ plugin_id: 'owned'.to_owned() }
+	_ := pluginruntime.instantiate(&engine, &component, setup) or { return }
+	println(setup.plugin_id)
+}

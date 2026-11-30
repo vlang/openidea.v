@@ -2,7 +2,7 @@
 
 The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`,
 `pluginhost`, `windowmanager`, `sdkapply`, `projecthost`,
-`withost` modules require
+`withost`, `pluginruntime` modules require
 **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
@@ -135,7 +135,7 @@ clones and shared project/host ownership. Required negative cases transfer an
 owned window launch, SDK run command and host configuration path, then verify
 that reuse is rejected. Every new module has its own missing-ownership guard.
 
-The new ports add contracts for owned host callback contexts, shared cancellation and resource-table owners.
+The new ports add contracts for owned host callback contexts, shared cancellation and resource-table owners; explicit engine contexts, component/store lifetimes and shared live WIT state.
 Each has positive runtime fixtures, exact moved-value rejections and a missing-ownership
 guard. Callback backing owners are stored explicitly so their release does not
 depend on the pinned compiler destroying an owning closure capture.
@@ -274,5 +274,5 @@ dependency.
 
 The optional native `ui2` demo is separate and does not import the bindings.
 Its previously documented upstream ownership and native-library limitations
-remain in effect. These do not disable ownership checking in any of the ten
+remain in effect. These do not disable ownership checking in any of the eleven
 translated modules or authorize introducing a browser UI.

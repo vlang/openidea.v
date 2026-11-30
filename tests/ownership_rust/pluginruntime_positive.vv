@@ -1,0 +1,27 @@
+module main
+
+import pluginruntime
+
+fn main() {
+	mut cancel := pluginruntime.new_call_cancel()
+	peer := cancel.clone()
+	old := cancel.token()
+	peer.cancel_soft()
+	assert old.is_cancelled()
+	assert !old.is_set() && !cancel.is_set()
+	cancel.reset()
+	fresh := cancel.token()
+	assert !fresh.is_cancelled()
+	peer.cancel()
+	assert fresh.is_set() && cancel.is_set()
+	cancel.drop()
+	assert peer.is_set()
+	text := 'wide 😀 text'.to_owned()
+	assert pluginruntime.clip(text.clone(), 8) == 'wide '
+	assert text == 'wide 😀 text'
+	version := '1.19.0'.to_owned()
+	parsed := pluginruntime.parse_version(&version) or { panic(err) }
+	assert parsed.major == 1 && parsed.minor == 19
+	assert version == '1.19.0'
+	println('pluginruntime ownership contracts passed')
+}
