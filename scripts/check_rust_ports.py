@@ -32,6 +32,7 @@ MODULES = (
     "sdkapply",
     "projecthost",
     "withost",
+    "lsphost",
     "pluginruntime",
 )
 OWNERSHIP_PREFIXES = {
@@ -44,6 +45,7 @@ OWNERSHIP_PREFIXES = {
     "sdkapply": "sdk",
     "projecthost": "project",
     "withost": "withost",
+    "lsphost": "lsphost",
     "pluginruntime": "pluginruntime",
 }
 NEGATIVE = {
@@ -72,6 +74,8 @@ NEGATIVE = {
     "pluginruntime_moved_setup": ("use of moved value", "`setup.plugin_id`"),
     "pluginruntime_moved_services": ("use of moved value", "`services`"),
     "pluginruntime_without_ownership": ("pluginruntime requires v -ownership",),
+    "lsphost_moved_root": ("use of moved value", "`root`"),
+    "lsphost_without_ownership": ("lsphost requires v -ownership",),
 }
 LIMITATIONS = {
     "plugin_move_borrowed_window": ("borrowed",),

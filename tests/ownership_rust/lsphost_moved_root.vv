@@ -1,0 +1,12 @@
+module main
+
+import lsphost
+import lspmanager
+
+fn main() {
+	root := '/tmp/openidea-lsphost-ownership'.to_owned()
+	manager := lspmanager.new(root.clone(), []lspmanager.LanguageDefinition{})
+	project := lsphost.new_project(lsphost.ProjectConfig{ root: root, window: 'main' }, manager)
+	println(project.root())
+	println(root)
+}

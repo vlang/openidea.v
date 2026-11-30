@@ -34,6 +34,7 @@ SOURCES = (
     ("sdkapply", 8, "crates/ide-sdk/src/apply.rs", "reference/ide_sdk_apply.rs"),
     ("projecthost", 9, "crates/ide-host/src/project.rs", "reference/ide_host_project.rs"),
     ("withost", 10, "crates/ide-plugin/src/wit_host.rs", "reference/ide_plugin_wit_host.rs"),
+    ("lsphost", 11, "crates/ide-host/src/ops/lsp.rs", "reference/ide_host_ops_lsp.rs"),
     ("pluginruntime", 12, "crates/ide-plugin/src/runtime.rs", "reference/ide_plugin_runtime.rs"),
 )
 MANIFEST = ROOT / "rust_ports.json"

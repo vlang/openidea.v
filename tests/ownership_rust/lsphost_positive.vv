@@ -1,0 +1,24 @@
+module main
+
+import lsphost
+import lspmanager
+
+fn main() {
+	root := '/tmp/openidea-lsphost-ownership'.to_owned()
+	window := 'main'.to_owned()
+	host := lsphost.new()
+	peer := host.clone()
+	project := lsphost.new_project(lsphost.ProjectConfig{ root: root.clone(), window: window.clone() }, lspmanager.new(root.clone(), []lspmanager.LanguageDefinition{}))
+	host.add_project(project)
+	borrowed := peer.project(&window) or { panic(err) }
+	assert borrowed.root() == root
+	token := host.begin_request(7)
+	other := token.clone()
+	peer.cancel_request(7)
+	assert token.is_cancelled() && other.is_cancelled()
+	peer.end_request(7)
+	assert host.active_requests() == 0
+	text := 'Book.find'.to_owned()
+	word := lsphost.completion_word_at(&text, lsphost.Pos{ col: 9 }) or { panic('word') }
+	assert word.before == 'Book.' && text == 'Book.find'
+}

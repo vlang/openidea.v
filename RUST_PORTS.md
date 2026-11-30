@@ -25,6 +25,7 @@ the source being translated.
 | 8 | `crates/ide-sdk/src/apply.rs` | 158,693 | 3,291 | `sdkapply` |
 | 9 | `crates/ide-host/src/project.rs` | 143,150 | 3,044 | `projecthost` |
 | 10 | `crates/ide-plugin/src/wit_host.rs` | 140,911 | 3,454 | `withost` |
+| 11 | `crates/ide-host/src/ops/lsp.rs` | 136,988 | 3,330 | `lsphost` |
 | 12 | `crates/ide-plugin/src/runtime.rs` | 136,203 | 3,154 | `pluginruntime` |
 
 The new rank 10–12 work uses the exact recorded baseline checkout.
@@ -260,6 +261,28 @@ See [withost/README.md](withost/README.md) and
 232 source functions/signatures, 34 non-module declarations
 and 119 source comments.
 
+## Host LSP operations (rank 11)
+
+The host LSP operations coordinate request cancellation, injection refresh,
+completion and provider resumption, navigation and index fallbacks, rename,
+code actions, document features, formatting and workspace edits. Imported
+project, plugin, index and language-server operations use typed adapters.
+Cancellation can end a request while injection refresh is still pending.
+
+Completion prefix scanning preserves UTF-16 positions and the Rust Unicode
+Alphabetic-or-Number predicate. Its generated range table is pinned to Rust
+1.96.0's Unicode 17.0.0 data, with source hash, generator and license retained in
+`lsphost/`. Edit conversion preserves file-operation ordering, rename overlap
+rules, content-root checks and symlink/.git confinement. Native formatter tests
+exercise unsaved document text through a subprocess. The native command registry
+retains all 67 source entries: 61 require project trust and 6 remain available
+in Restricted Mode.
+
+See [lsphost/README.md](lsphost/README.md) and
+[lsphost/translation.json](lsphost/translation.json) for all
+128 source functions/signatures, 7 non-module declarations
+and 144 source comments.
+
 ## Plugin component runtime (rank 12)
 
 The component runtime translates engine and component ownership, epoch
@@ -301,18 +324,18 @@ explicitly excluded. UI interfaces are typed native event boundaries for `ui2`.
 The existing `cmd/openidea` demonstration uses the actual V `ui2` module. No web
 frontend, embedded browser, or HTML UI has been added. The previously documented
 upstream `ui2` ownership/build limitations apply to that optional demonstration,
-not to the ten ownership-checked backend modules.
+not to the eleven ownership-checked backend modules.
 
 ## Auditing and validation
 
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 2,076 named functions: 1,949 bodies and 127 abstract trait
+`rust_ports.json` contains 2,204 named functions: 2,077 bodies and 127 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 3,264 comments. Every source function has
+hashes, embedded-test context, and all 3,408 comments. Every source function has
 one mapping in its module's `translation.json`, including the 12 explicitly
-excluded browser-only functions/tests. Thus 2,064 functions/signatures require
+excluded browser-only functions/tests. Thus 2,192 functions/signatures require
 native targets. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.
@@ -356,7 +379,7 @@ comments and test names remain independently discoverable.
 Ownership contract fixtures cover value transfer, move-while-borrowed rejection,
 shared strong/weak lifetimes, cancellation propagation, borrowed window scopes,
 and owned storage results. A negative fixture succeeds only when the compiler
-reports its expected ownership diagnostic. All ten Rust modules reject imports without
+reports its expected ownership diagnostic. All eleven Rust modules reject imports without
 ownership mode.
 
 Two separate probes record a limitation in the pinned V checker: it accepts

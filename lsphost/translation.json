@@ -1,0 +1,1733 @@
+{
+  "schema": 1,
+  "source": "crates/ide-host/src/ops/lsp.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "module": "lsphost",
+  "comment_ledger": "lsphost/source_comments.v",
+  "functions": [
+    {
+      "rust_id": "L14:position_document",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "position_document"
+        }
+      ]
+    },
+    {
+      "rust_id": "L20:begin_position_request",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "begin_position_request"
+        },
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "position_worker"
+        },
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "await_position"
+        }
+      ],
+      "notes": "Native worker and cancellable channel wait preserve prompt cancellation during injection refresh and remove failed requests. The worker owns its project/token and a buffered result channel, so a slow imported adapter can finish safely after caller cancellation."
+    },
+    {
+      "rust_id": "L41:prepare_actions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/actions_d_ownership.v",
+          "symbol": "prepare_actions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L65:lsp_completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "lsp_completion"
+        }
+      ]
+    },
+    {
+      "rust_id": "L149:at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/helpers_d_ownership.v",
+          "symbol": "completion_word_at"
+        },
+        {
+          "file": "lsphost/unicode_d_ownership.v",
+          "symbol": "completion_identifier_rune"
+        }
+      ],
+      "notes": "Native UTF-16 cursor scan and reverse UTF-8 identifier scan. The Unicode predicate is generated from Rust 1.96.0 Unicode 17 tables, preserving Other_Alphabetic and numeric codepoints that V category-L helpers omit."
+    },
+    {
+      "rust_id": "L183:resumes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/helpers_d_ownership.v",
+          "symbol": "CompletionSession.resumes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L189:plugin_providers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "plugin_providers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L207:plugin_call",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "plugin_call"
+        },
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "plugin_worker"
+        }
+      ],
+      "notes": "A native worker owns its request/project/token. The caller awaits its typed result and uses the source default answer on plugin failure."
+    },
+    {
+      "rust_id": "L211:provider_server",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/helpers_d_ownership.v",
+          "symbol": "provider_server"
+        }
+      ]
+    },
+    {
+      "rust_id": "L219:merge_language_locations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/helpers_d_ownership.v",
+          "symbol": "merge_language_locations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L229:merge_language_highlights",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/helpers_d_ownership.v",
+          "symbol": "merge_language_highlights"
+        }
+      ]
+    },
+    {
+      "rust_id": "L266:plugin_completion_kind",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/helpers_d_ownership.v",
+          "symbol": "plugin_completion_kind"
+        }
+      ]
+    },
+    {
+      "rust_id": "L297:plugin_completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/helpers_d_ownership.v",
+          "symbol": "plugin_completion"
+        }
+      ]
+    },
+    {
+      "rust_id": "L324:lsp_inline_completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "lsp_inline_completion"
+        }
+      ]
+    },
+    {
+      "rust_id": "L357:lsp_resolve_completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "lsp_resolve_completion"
+        }
+      ]
+    },
+    {
+      "rust_id": "L367:lsp_hover",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "lsp_hover"
+        }
+      ]
+    },
+    {
+      "rust_id": "L397:lsp_signature_help",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "lsp_signature_help"
+        }
+      ]
+    },
+    {
+      "rust_id": "L418:lsp_editable_arguments",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "lsp_editable_arguments"
+        }
+      ]
+    },
+    {
+      "rust_id": "L430:lsp_edit_argument",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "lsp_edit_argument"
+        }
+      ]
+    },
+    {
+      "rust_id": "L442:lsp_goto",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "lsp_goto"
+        }
+      ]
+    },
+    {
+      "rust_id": "L504:on_declaration_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "on_declaration_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L520:is_declaration_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/helpers_d_ownership.v",
+          "symbol": "is_declaration_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L527:in_string_literal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "in_string_literal"
+        }
+      ]
+    },
+    {
+      "rust_id": "L541:string_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "string_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L549:identifier_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "identifier_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L569:definition_targets",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/helpers_d_ownership.v",
+          "symbol": "definition_targets"
+        }
+      ]
+    },
+    {
+      "rust_id": "L588:without_generated_helpers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/helpers_d_ownership.v",
+          "symbol": "without_generated_helpers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L602:plugin_line_markers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/requests_d_ownership.v",
+          "symbol": "plugin_line_markers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L626:lsp_file_references",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/navigation_d_ownership.v",
+          "symbol": "lsp_file_references"
+        }
+      ]
+    },
+    {
+      "rust_id": "L646:lsp_implementations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/navigation_d_ownership.v",
+          "symbol": "lsp_implementations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L716:lsp_implementation_locations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/navigation_d_ownership.v",
+          "symbol": "lsp_implementation_locations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L735:lsp_goto_implementation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/navigation_d_ownership.v",
+          "symbol": "lsp_goto_implementation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L762:lsp_virtual_document",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_virtual_document"
+        }
+      ]
+    },
+    {
+      "rust_id": "L770:lsp_can_download_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_can_download_sources"
+        }
+      ]
+    },
+    {
+      "rust_id": "L788:lsp_library_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_library_sources"
+        }
+      ]
+    },
+    {
+      "rust_id": "L848:lsp_resolve_class_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_resolve_class_file"
+        }
+      ]
+    },
+    {
+      "rust_id": "L862:lsp_references",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/navigation_d_ownership.v",
+          "symbol": "lsp_references"
+        }
+      ]
+    },
+    {
+      "rust_id": "L926:indexed_lsp_error",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/helpers_d_ownership.v",
+          "symbol": "indexed_lsp_error"
+        }
+      ]
+    },
+    {
+      "rust_id": "L934:indexed_symbol",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/navigation_d_ownership.v",
+          "symbol": "indexed_symbol"
+        }
+      ]
+    },
+    {
+      "rust_id": "L951:validate_indexed_symbol",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/navigation_d_ownership.v",
+          "symbol": "validate_indexed_symbol"
+        }
+      ]
+    },
+    {
+      "rust_id": "L998:merge_indexed_references",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/helpers_d_ownership.v",
+          "symbol": "merge_indexed_references"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1014:lsp_document_highlights",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_document_highlights"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1025:lsp_workspace_symbols",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_workspace_symbols"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1039:lsp_code_actions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/actions_d_ownership.v",
+          "symbol": "lsp_code_actions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1080:with_ruff_organize_imports",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/actions_d_ownership.v",
+          "symbol": "with_ruff_organize_imports"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1108:organizes_imports",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/actions_d_ownership.v",
+          "symbol": "organizes_imports"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1114:ruff_organize_imports",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/actions_d_ownership.v",
+          "symbol": "ruff_organize_imports"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1147:plugin_edit_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/actions_d_ownership.v",
+          "symbol": "plugin_edit_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1152:plugin_code_action",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "plugin_code_action"
+        }
+      ],
+      "notes": "The cfg(test) helper maps one root to the production multi-root implementation."
+    },
+    {
+      "rust_id": "L1156:plugin_code_action_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/actions_d_ownership.v",
+          "symbol": "plugin_code_action_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1188:plugin_file_edits",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/actions_d_ownership.v",
+          "symbol": "plugin_file_edits"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1235:resolve_action",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/actions_d_ownership.v",
+          "symbol": "resolve_action"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1264:lsp_code_action_query",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/actions_d_ownership.v",
+          "symbol": "lsp_code_action_query"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1294:lsp_resolve_code_action",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/actions_d_ownership.v",
+          "symbol": "lsp_resolve_code_action"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1312:lsp_apply_code_action",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/actions_d_ownership.v",
+          "symbol": "lsp_apply_code_action"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1346:plugin_action_open",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/actions_d_ownership.v",
+          "symbol": "plugin_action_open"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1355:open_plugin_action_target",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/actions_d_ownership.v",
+          "symbol": "open_plugin_action_target"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1366:is_client_follow_up",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/actions_d_ownership.v",
+          "symbol": "is_client_follow_up"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1380:lsp_prepare_rename",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/navigation_d_ownership.v",
+          "symbol": "lsp_prepare_rename"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1400:lsp_exception_class_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_exception_class_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1416:lsp_hierarchy_members",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_hierarchy_members"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1434:lsp_hierarchy_refactor",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_hierarchy_refactor"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1467:lsp_signature_info",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_signature_info"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1484:lsp_change_signature",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_change_signature"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1517:json_argument",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/helpers_d_ownership.v",
+          "symbol": "json_argument"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1521:json_strings",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/helpers_d_ownership.v",
+          "symbol": "json_strings"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1526:lsp_java_move_destinations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_java_move_destinations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1545:lsp_java_source_types",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_java_source_types"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1562:lsp_java_move",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_java_move"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1588:lsp_extract_interface_info",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_extract_interface_info"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1605:lsp_extract_interface",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_extract_interface"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1635:lsp_rename",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/navigation_d_ownership.v",
+          "symbol": "lsp_rename"
+        },
+        {
+          "file": "lsphost/navigation_d_ownership.v",
+          "symbol": "native_rename"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1716:indexed_code_identifier",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/navigation_d_ownership.v",
+          "symbol": "indexed_code_identifier"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1749:merge_indexed_rename",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/actions_d_ownership.v",
+          "symbol": "merge_indexed_rename"
+        },
+        {
+          "file": "lsphost/actions_d_ownership.v",
+          "symbol": "deduplicate_workspace"
+        }
+      ],
+      "notes": "Local overlap/rename-path/insertion logic remains here. The imported WorkspaceEdit::deduplicate contract is implemented natively as a supporting helper for this operation."
+    },
+    {
+      "rust_id": "L1818:lsp_format",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_format"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1829:lsp_format_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_format_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1841:ruff_fix",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "ruff_fix"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1847:ruff_fix_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "ruff_fix_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1857:lsp_source_action_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_source_action_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1880:lsp_snapshot_diagnostics",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_snapshot_diagnostics"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1902:lsp_snapshot_completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_snapshot_completion"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1925:lsp_inlay_hints",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_inlay_hints"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1945:lsp_semantic_tokens",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_semantic_tokens"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1965:lsp_code_lens",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_code_lens"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1985:lsp_document_links",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_document_links"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2017:lsp_document_colors",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_document_colors"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2023:lsp_color_presentations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_color_presentations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2033:lsp_call_hierarchy",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_call_hierarchy"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2049:lsp_type_hierarchy",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_type_hierarchy"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2060:lsp_prepare_type_hierarchy",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_prepare_type_hierarchy"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2070:lsp_servers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_servers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2077:lsp_message_request_answer",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_message_request_answer"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2084:lsp_resend_diagnostics",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_resend_diagnostics"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2090:lsp_restart",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_restart"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2102:lsp_stop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_stop"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2108:lsp_restart_named",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/operations_d_ownership.v",
+          "symbol": "lsp_restart_named"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2130:apply_workspace_edit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/commands_d_ownership.v",
+          "symbol": "apply_workspace_edit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2141:apply_agent_workspace_edit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/commands_d_ownership.v",
+          "symbol": "apply_agent_workspace_edit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2151:record_before_multi_file_edit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/commands_d_ownership.v",
+          "symbol": "record_before_multi_file_edit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2166:prepare_workspace_edit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/commands_d_ownership.v",
+          "symbol": "prepare_workspace_edit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2176:undo_workspace_edit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/commands_d_ownership.v",
+          "symbol": "undo_workspace_edit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2182:redo_workspace_edit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/commands_d_ownership.v",
+          "symbol": "redo_workspace_edit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2190:lsp_execute_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/commands_d_ownership.v",
+          "symbol": "lsp_execute_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2228:run_plugin_server_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/commands_d_ownership.v",
+          "symbol": "run_plugin_server_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2261:lsp_resolve_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/commands_d_ownership.v",
+          "symbol": "lsp_resolve_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2279:lsp_execute_code_action",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/commands_d_ownership.v",
+          "symbol": "lsp_execute_code_action"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2337:plugin_language_visuals",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/commands_d_ownership.v",
+          "symbol": "plugin_language_visuals"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2381:plugin_color_presentations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/commands_d_ownership.v",
+          "symbol": "plugin_color_presentations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2406:plugin_formatters",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/commands_d_ownership.v",
+          "symbol": "plugin_formatters"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2413:a_completion_word_is_its_line_and_what_precedes_it",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_a_completion_word_is_its_line_and_what_precedes_it"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2433:python_optimize_imports_without_a_server_runs_ruff_on_the_unsaved_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_python_optimize_imports_without_a_server_runs_ruff_on_the_unsaved_text"
+        }
+      ],
+      "notes": "Executes a real fixture Ruff process with native argv/stdin. The imported Ruff/document engines are supplied as typed fixtures; source fallback/error/staleness behavior is native."
+    },
+    {
+      "rust_id": "L2527:action_stub",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "action_stub"
+        }
+      ],
+      "notes": "Test-only constructor preserving the server-owned action shape."
+    },
+    {
+      "rust_id": "L2543:language_features_merge_without_overwriting_lsp_ranges_or_masking_errors",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_language_features_merge_without_overwriting_lsp_ranges_or_masking_errors"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2571:indexed_names_survive_native_refusal_without_hiding_cancellation_or_staleness",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_indexed_names_survive_native_refusal_without_hiding_cancellation_or_staleness"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2586:indexed_results_merge_with_lsp_locations_edits_and_incompleteness",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_indexed_results_merge_with_lsp_locations_edits_and_incompleteness"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2697:indexed_edits_yield_to_native_intersections_but_keep_boundary_insertions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_indexed_edits_yield_to_native_intersections_but_keep_boundary_insertions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2759:a_plugin_action_with_data_and_no_edits_is_resolved_by_its_plugin",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_a_plugin_action_with_data_and_no_edits_is_resolved_by_its_plugin"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2782:plugin_definitions_own_strings_and_join_the_server_elsewhere",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_plugin_definitions_own_strings_and_join_the_server_elsewhere"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2817:declaration_names_are_told_apart_from_uses",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_declaration_names_are_told_apart_from_uses"
+        }
+      ],
+      "notes": "Exercises the source-local node/parent-field predicate with typed syntax-node fixtures. Tree-sitter parsing belongs to an imported syntax engine and is not claimed by this test."
+    },
+    {
+      "rust_id": "L2835:positions_inside_string_literals_are_told_apart",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_positions_inside_string_literals_are_told_apart"
+        }
+      ],
+      "notes": "Exercises the source-local string-ancestor predicate with typed node fixtures; imported parsers remain adapters."
+    },
+    {
+      "rust_id": "L2853:indexed_names_on_code_identifiers_are_told_apart_from_strings_and_comments",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_indexed_names_on_code_identifiers_are_told_apart_from_strings_and_comments"
+        }
+      ],
+      "notes": "Exercises native identifier-kind filtering against the source language cases with typed syntax nodes, without claiming imported Tree-sitter parser coverage."
+    },
+    {
+      "rust_id": "L2923:generated_ide_helpers_give_way_to_real_declarations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_generated_ide_helpers_give_way_to_real_declarations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2944:plugins_file_actions_confine_content_writes_and_preserve_link_entries",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_plugins_file_actions_confine_content_writes_and_preserve_link_entries"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2992:a_plugin_action_maps_its_file_operations_before_its_edits_and_stays_in_the_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_a_plugin_action_maps_its_file_operations_before_its_edits_and_stays_in_the_project"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3072:a_plugin_edits_only_action_stays_in_the_project_and_off_git",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_a_plugin_edits_only_action_stays_in_the_project_and_off_git"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3106:a_plugin_action_reaches_the_content_roots_but_not_their_git",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_a_plugin_action_reaches_the_content_roots_but_not_their_git"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3146:a_plugin_action_cannot_change_or_open_git_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_a_plugin_action_cannot_change_or_open_git_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L3241:every_completion_kind_the_plugin_api_documents_is_understood",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/runtime_test.v",
+          "symbol": "test_every_completion_kind_the_plugin_api_documents_is_understood"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L142:CompletionWord",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/types_d_ownership.v",
+          "symbol": "CompletionWord"
+        }
+      ]
+    },
+    {
+      "rust_id": "L173:CompletionSession",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/types_d_ownership.v",
+          "symbol": "CompletionSession"
+        }
+      ]
+    },
+    {
+      "rust_id": "L251:PLUGIN_SERVER",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/types_d_ownership.v",
+          "symbol": "plugin_server"
+        }
+      ]
+    },
+    {
+      "rust_id": "L255:PluginActionRef",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/types_d_ownership.v",
+          "symbol": "PluginActionRef"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1075:ORGANIZE_IMPORTS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/types_d_ownership.v",
+          "symbol": "organize_imports"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1076:RUFF_ORGANIZE_IMPORTS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/types_d_ownership.v",
+          "symbol": "ruff_organize_imports_kind"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2329:PluginLanguageVisuals",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "lsphost/types_d_ownership.v",
+          "symbol": "PluginLanguageVisuals"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "Project.documents and syntax engine",
+      "reason": "Imported document snapshots, syntax lookup, workspace-edit preparation/application, and history",
+      "behavior": "Explicit unavailable results until installed. The native host owns request/version/hash/UTF-16/root checks and action sequencing; adapters receive owned typed requests and a borrowed live cancellation token.",
+      "targets": [
+        {
+          "file": "lsphost/services_d_ownership.v",
+          "symbol": "missing_document"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::plugins::PluginHost",
+      "reason": "Imported plugin provider registry and engines, merge DTO helpers, language commands and visuals",
+      "behavior": "Explicit unavailable results for configured-but-missing operations. Optional absent providers return false through the registry predicates; source-local fallback and error policies remain implemented in the V host.",
+      "targets": [
+        {
+          "file": "lsphost/services_d_ownership.v",
+          "symbol": "missing_plugin"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Imported Maven, Python/Ruff, formatting, revision and Kotlin engines",
+      "reason": "Sibling host operations defined outside ops/lsp.rs",
+      "behavior": "Each enum operation receives its exact typed request/project and live token. Missing required work fails explicitly; no synthetic successful edits or downloads are returned.",
+      "targets": [
+        {
+          "file": "lsphost/services_d_ownership.v",
+          "symbol": "missing_external"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_lsp sibling methods not contained in the translated manager",
+      "reason": "Injection, Java refactoring/snapshot, generation and server-name operations",
+      "behavior": "The native adapter calls the real lspmanager implementation for ported methods; absent sibling operations return an explicit unavailable error unless an application supplies them.",
+      "targets": [
+        {
+          "file": "lsphost/services_d_ownership.v",
+          "symbol": "missing_server"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_lsp::handler::answer_message_request",
+      "reason": "Imported language-server message-request registry",
+      "behavior": "Fails explicitly when no registry adapter is installed.",
+      "targets": [
+        {
+          "file": "lsphost/services_d_ownership.v",
+          "symbol": "missing_answer_message"
+        }
+      ]
+    }
+  ],
+  "command_domain": {
+    "name": "lsp",
+    "descriptors": {
+      "file": "lsphost/domain_d_ownership.v",
+      "symbol": "command_descriptors"
+    },
+    "authorize": {
+      "file": "lsphost/domain_d_ownership.v",
+      "symbol": "authorize_command"
+    },
+    "commands": [
+      {
+        "name": "apply_workspace_edit",
+        "trust": "always"
+      },
+      {
+        "name": "lsp_apply_code_action",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_call_hierarchy",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_can_download_sources",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_change_signature",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_code_action_query",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_code_actions",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_code_lens",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_color_presentations",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_completion",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_document_colors",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_document_highlights",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_edit_argument",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_editable_arguments",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_document_links",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_exception_class_at",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_execute_code_action",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_execute_command",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_extract_interface",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_extract_interface_info",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_format",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_format_text",
+        "trust": "trusted"
+      },
+      {
+        "name": "ruff_fix",
+        "trust": "trusted"
+      },
+      {
+        "name": "ruff_fix_text",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_snapshot_completion",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_snapshot_diagnostics",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_source_action_text",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_goto",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_goto_implementation",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_hierarchy_members",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_hierarchy_refactor",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_hover",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_implementation_locations",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_file_references",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_implementations",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_inlay_hints",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_inline_completion",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_java_move",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_java_move_destinations",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_java_source_types",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_library_sources",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_message_request_answer",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_prepare_rename",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_prepare_type_hierarchy",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_references",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_rename",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_resend_diagnostics",
+        "trust": "always"
+      },
+      {
+        "name": "lsp_resolve_class_file",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_resolve_code_action",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_resolve_command",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_resolve_completion",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_restart",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_stop",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_semantic_tokens",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_servers",
+        "trust": "always"
+      },
+      {
+        "name": "lsp_signature_help",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_signature_info",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_type_hierarchy",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_virtual_document",
+        "trust": "trusted"
+      },
+      {
+        "name": "lsp_workspace_symbols",
+        "trust": "trusted"
+      },
+      {
+        "name": "plugin_color_presentations",
+        "trust": "trusted"
+      },
+      {
+        "name": "plugin_formatters",
+        "trust": "trusted"
+      },
+      {
+        "name": "plugin_language_visuals",
+        "trust": "trusted"
+      },
+      {
+        "name": "plugin_line_markers",
+        "trust": "trusted"
+      },
+      {
+        "name": "prepare_workspace_edit",
+        "trust": "always"
+      },
+      {
+        "name": "redo_workspace_edit",
+        "trust": "always"
+      },
+      {
+        "name": "undo_workspace_edit",
+        "trust": "always"
+      }
+    ]
+  }
+}

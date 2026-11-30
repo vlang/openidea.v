@@ -65207,6 +65207,3273 @@
       ]
     },
     {
+      "module": "lsphost",
+      "rank": 11,
+      "source": "crates/ide-host/src/ops/lsp.rs",
+      "snapshot": "reference/ide_host_ops_lsp.rs",
+      "bytes": 136988,
+      "lines": 3330,
+      "sha256": "419c9a9671e1d6817a9a522209b71a618ef3a5666556c912568576e6d1fdd2b0",
+      "summary": {
+        "functions": 128,
+        "function_bodies": 128,
+        "abstract_functions": 0,
+        "test_functions": 20,
+        "production_functions": 108,
+        "nested_functions": 0,
+        "comments": 144,
+        "declarations": {
+          "const": 3,
+          "mod": 1,
+          "struct": 4
+        }
+      },
+      "functions": [
+        {
+          "id": "L14:position_document",
+          "name": "position_document",
+          "line": 14,
+          "end_line": 18,
+          "has_body": true,
+          "signature": "async fn position_document(host: &Host, window: &str, doc: DocId, pos: Pos) -> IdeResult<DocId>",
+          "body_sha256": "5ba64d001c250d12c07e5a2367fdc3eec5afd43e577de7cc9346ac647844f24e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "position_document",
+          "is_test": false
+        },
+        {
+          "id": "L20:begin_position_request",
+          "name": "begin_position_request",
+          "line": 20,
+          "end_line": 39,
+          "has_body": true,
+          "signature": "async fn begin_position_request(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    pos: Pos,\n) -> IdeResult<(DocId, ide_core::CancellationToken)>",
+          "body_sha256": "92b6ad0d5e419fb29c6b4935990b1e0d8824f9f512abcdfb2f84127f37df8045",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "begin_position_request",
+          "is_test": false
+        },
+        {
+          "id": "L41:prepare_actions",
+          "name": "prepare_actions",
+          "line": 41,
+          "end_line": 62,
+          "has_body": true,
+          "signature": "async fn prepare_actions(\n    project: std::sync::Arc<crate::Project>,\n    doc: DocId,\n    version: u32,\n    mut actions: Vec<CodeAction>,\n) -> IdeResult<Vec<CodeAction>>",
+          "body_sha256": "00a06d8586956820d56a2154a0ae3aba632c13fadc9e06f5508c3ad636ed9bc1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "prepare_actions",
+          "is_test": false
+        },
+        {
+          "id": "L65:lsp_completion",
+          "name": "lsp_completion",
+          "line": 65,
+          "end_line": 138,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_completion(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    pos: Pos,\n    trigger: Option<String>,\n) -> IdeResult<CompletionList>",
+          "body_sha256": "6908f8a2cf0711af83c5d22e06affb07752826545d976739e2b5bbcf94647316",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_completion",
+          "is_test": false
+        },
+        {
+          "id": "L149:at",
+          "name": "at",
+          "line": 149,
+          "end_line": 168,
+          "has_body": true,
+          "signature": "fn at(text: &str, pos: Pos) -> Option<Self>",
+          "body_sha256": "d29f37f08075135dbf364a8abf959f351fc22d8576c5c51b7537268da657e4a6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "CompletionWord",
+              "line": 147,
+              "trait": null
+            }
+          ],
+          "qualified_name": "CompletionWord::at",
+          "is_test": false
+        },
+        {
+          "id": "L183:resumes",
+          "name": "resumes",
+          "line": 183,
+          "end_line": 185,
+          "has_body": true,
+          "signature": "fn resumes(&self, doc: DocId, word: &CompletionWord) -> bool",
+          "body_sha256": "10e103a4227788e2547a291cae50a4644fc9305ac3e7fb6b91840f8c7c81bbe8",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "CompletionSession",
+              "line": 182,
+              "trait": null
+            }
+          ],
+          "qualified_name": "CompletionSession::resumes",
+          "is_test": false
+        },
+        {
+          "id": "L189:plugin_providers",
+          "name": "plugin_providers",
+          "line": 189,
+          "end_line": 204,
+          "has_body": true,
+          "signature": "pub(crate) fn plugin_providers(\n    host: &Host,\n    window: &str,\n    doc: DocId,\n    kind: ProviderKind,\n) -> Option<(std::sync::Arc<crate::plugins::PluginHost>, ProviderDocument)>",
+          "body_sha256": "89e01fd3146c467f3ae8cef82f1bb4710d9d33bd0e033aa555360945debad6cc",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "plugin_providers",
+          "is_test": false
+        },
+        {
+          "id": "L207:plugin_call",
+          "name": "plugin_call",
+          "line": 207,
+          "end_line": 209,
+          "has_body": true,
+          "signature": "pub(crate) async fn plugin_call<T: Send + 'static>(f: impl FnOnce() -> T + Send + 'static) -> Option<T>",
+          "body_sha256": "6f05d75b74de0738563e4132b2d460af1faa93682189c77d0dd851175d0d3e0b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "plugin_call",
+          "is_test": false
+        },
+        {
+          "id": "L211:provider_server",
+          "name": "provider_server",
+          "line": 211,
+          "end_line": 217,
+          "has_body": true,
+          "signature": "fn provider_server<T: Default>(server: IdeResult<T>) -> IdeResult<T>",
+          "body_sha256": "f51f24242966ba95cb764e6174cead49504492545adecbb6ca8c4efe96bba7a2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "provider_server",
+          "is_test": false
+        },
+        {
+          "id": "L219:merge_language_locations",
+          "name": "merge_language_locations",
+          "line": 219,
+          "end_line": 228,
+          "has_body": true,
+          "signature": "fn merge_language_locations(mut server: Vec<Location>, plugin: Vec<ide_plugin::Location>) -> Vec<Location>",
+          "body_sha256": "436f4b5b9fa7c0b1153e31bfd6fed6e73363d91e5e9786c9f51398b7a46bca22",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "merge_language_locations",
+          "is_test": false
+        },
+        {
+          "id": "L229:merge_language_highlights",
+          "name": "merge_language_highlights",
+          "line": 229,
+          "end_line": 247,
+          "has_body": true,
+          "signature": "fn merge_language_highlights(\n    mut server: Vec<Highlight>,\n    plugin: Vec<ide_plugin::language_features::Highlight>,\n) -> Vec<Highlight>",
+          "body_sha256": "440ab21405af208017aebe974b1ddff6918e6eea5b645cc3099c4b54b02f1865",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "merge_language_highlights",
+          "is_test": false
+        },
+        {
+          "id": "L266:plugin_completion_kind",
+          "name": "plugin_completion_kind",
+          "line": 266,
+          "end_line": 295,
+          "has_body": true,
+          "signature": "fn plugin_completion_kind(kind: &str) -> Option<CompletionKind>",
+          "body_sha256": "ff2ead6e3e367d903eb3898fbe5fea02d61ab246a2e22af13406b4b6c2689dca",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "plugin_completion_kind",
+          "is_test": false
+        },
+        {
+          "id": "L297:plugin_completion",
+          "name": "plugin_completion",
+          "line": 297,
+          "end_line": 320,
+          "has_body": true,
+          "signature": "fn plugin_completion(item: ide_plugin::CompletionItem) -> CompletionItem",
+          "body_sha256": "d740069e2e07868de09f7ea92532f195f7a65d515f2c158dc9995634670e6582",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "plugin_completion",
+          "is_test": false
+        },
+        {
+          "id": "L324:lsp_inline_completion",
+          "name": "lsp_inline_completion",
+          "line": 324,
+          "end_line": 354,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_inline_completion(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    pos: Pos,\n    automatic: bool,\n) -> IdeResult<Vec<InlineCompletionItem>>",
+          "body_sha256": "69a2a497ac875c7bae0be9e9683f1f0c6b34ab2365fbeeec0899c67ed4cdd9f3",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_inline_completion",
+          "is_test": false
+        },
+        {
+          "id": "L357:lsp_resolve_completion",
+          "name": "lsp_resolve_completion",
+          "line": 357,
+          "end_line": 364,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_resolve_completion(\n    host: &Host,\n    window: &str,\n    doc: DocId,\n    item: CompletionItem,\n) -> IdeResult<CompletionItem>",
+          "body_sha256": "db25069868e4624fcde5547da5866d78665302db6a496f8d5846f57fa42b3be0",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_resolve_completion",
+          "is_test": false
+        },
+        {
+          "id": "L367:lsp_hover",
+          "name": "lsp_hover",
+          "line": 367,
+          "end_line": 394,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_hover(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    pos: Pos,\n) -> IdeResult<Option<Hover>>",
+          "body_sha256": "5a9604f074ce723d46665da3a74e4a4762bf9a09e39e3c5e94ed5e298e02c60e",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_hover",
+          "is_test": false
+        },
+        {
+          "id": "L397:lsp_signature_help",
+          "name": "lsp_signature_help",
+          "line": 397,
+          "end_line": 414,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_signature_help(host: &Host, window: &str, doc: DocId, pos: Pos) -> IdeResult<Option<SignatureHelp>>",
+          "body_sha256": "cc3377c84a9d2cbf081e8ef7d55a63eb0d85c16bf2e1c9f2a05ef2a6a0981862",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_signature_help",
+          "is_test": false
+        },
+        {
+          "id": "L418:lsp_editable_arguments",
+          "name": "lsp_editable_arguments",
+          "line": 418,
+          "end_line": 425,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_editable_arguments(\n    host: &Host,\n    window: &str,\n    doc: DocId,\n    pos: Pos,\n) -> IdeResult<Option<EditableArguments>>",
+          "body_sha256": "4ad0ecb6c4aae68a4af62c64a1383d43c2d07346d61897b477901b65db66f2c4",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_editable_arguments",
+          "is_test": false
+        },
+        {
+          "id": "L430:lsp_edit_argument",
+          "name": "lsp_edit_argument",
+          "line": 430,
+          "end_line": 439,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_edit_argument(\n    host: &Host,\n    window: &str,\n    doc: DocId,\n    pos: Pos,\n    name: String,\n    value: Option<ArgumentValue>,\n) -> IdeResult<()>",
+          "body_sha256": "70be517797b6968b1d34ff9869263b1344ea0396f131ee91efa9ea8c7ac72a53",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_edit_argument",
+          "is_test": false
+        },
+        {
+          "id": "L442:lsp_goto",
+          "name": "lsp_goto",
+          "line": 442,
+          "end_line": 501,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_goto(host: &Host, window: &str, doc: DocId, pos: Pos, kind: GotoKind) -> IdeResult<Vec<Location>>",
+          "body_sha256": "f0f1702ccf82a6dd79d389a87f52db85cae5fe7a43f5de857b323dc14fd254b3",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_goto",
+          "is_test": false
+        },
+        {
+          "id": "L504:on_declaration_name",
+          "name": "on_declaration_name",
+          "line": 504,
+          "end_line": 518,
+          "has_body": true,
+          "signature": "async fn on_declaration_name(host: &Host, window: &str, doc: DocId, pos: Pos) -> bool",
+          "body_sha256": "d8fcc53b21a48117331b058875dc9e970129a1f8ca64f1f787329f592be60e05",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "on_declaration_name",
+          "is_test": false
+        },
+        {
+          "id": "L520:is_declaration_name",
+          "name": "is_declaration_name",
+          "line": 520,
+          "end_line": 525,
+          "has_body": true,
+          "signature": "fn is_declaration_name(at: &ide_syntax::NodeAt) -> bool",
+          "body_sha256": "f503cf8354cf7f085c823cbaced0e6d65e05e7f28219f17f89940884e6eacd5c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_declaration_name",
+          "is_test": false
+        },
+        {
+          "id": "L527:in_string_literal",
+          "name": "in_string_literal",
+          "line": 527,
+          "end_line": 539,
+          "has_body": true,
+          "signature": "async fn in_string_literal(host: &Host, window: &str, doc: DocId, pos: Pos) -> bool",
+          "body_sha256": "5b000a3963e4bcf39173b3c6d90df643171d4c6ad690749632b1649573adc37e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "in_string_literal",
+          "is_test": false
+        },
+        {
+          "id": "L541:string_at",
+          "name": "string_at",
+          "line": 541,
+          "end_line": 547,
+          "has_body": true,
+          "signature": "fn string_at(structure: &ide_syntax::StructureService, snap: &ide_syntax::Snapshot, pos: Pos) -> bool",
+          "body_sha256": "e7a2e5499806fb69bc6902a99849308685c2b381ead5496eb0eb5b5e3d205c85",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "string_at",
+          "is_test": false
+        },
+        {
+          "id": "L549:identifier_at",
+          "name": "identifier_at",
+          "line": 549,
+          "end_line": 567,
+          "has_body": true,
+          "signature": "fn identifier_at(\n    structure: &ide_syntax::StructureService,\n    snap: &ide_syntax::Snapshot,\n    range: Range,\n    cancel: &ide_core::CancellationToken,\n) -> bool",
+          "body_sha256": "62f56646d737c79270621e29461df2bf05300c779de6fdd20a7cb9a0fe4d6232",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "identifier_at",
+          "is_test": false
+        },
+        {
+          "id": "L569:definition_targets",
+          "name": "definition_targets",
+          "line": 569,
+          "end_line": 586,
+          "has_body": true,
+          "signature": "fn definition_targets(\n    server: IdeResult<Vec<Location>>,\n    plugin: Vec<Location>,\n    in_string: bool,\n) -> IdeResult<Vec<Location>>",
+          "body_sha256": "4f922ef391ccbdaea58e2c722ec0c59c34ed9207d7e14e0bab48cd9faf4dc2b1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "definition_targets",
+          "is_test": false
+        },
+        {
+          "id": "L588:without_generated_helpers",
+          "name": "without_generated_helpers",
+          "line": 588,
+          "end_line": 598,
+          "has_body": true,
+          "signature": "fn without_generated_helpers(locations: Vec<Location>) -> Vec<Location>",
+          "body_sha256": "08acd68f78ef2b9df55a02e8ba7b62a51286312f29c4d2f919389e1f7170a91b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "without_generated_helpers",
+          "is_test": false
+        },
+        {
+          "id": "L602:plugin_line_markers",
+          "name": "plugin_line_markers",
+          "line": 602,
+          "end_line": 621,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn plugin_line_markers(\n    host: &Host,\n    window: &str,\n    doc: DocId,\n) -> IdeResult<Vec<crate::plugins::LineMarkerInfo>>",
+          "body_sha256": "17e4a3fe0663c17628d6820dac309c33ae449b81f6e538f23bdfa95e4f7fe3a6",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "plugin_line_markers",
+          "is_test": false
+        },
+        {
+          "id": "L626:lsp_file_references",
+          "name": "lsp_file_references",
+          "line": 626,
+          "end_line": 640,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_file_references(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n) -> IdeResult<Vec<Location>>",
+          "body_sha256": "551722cff4c710b0429dbeda4773eb48544307fab30b24b07e0c1ad86a627b5a",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_file_references",
+          "is_test": false
+        },
+        {
+          "id": "L646:lsp_implementations",
+          "name": "lsp_implementations",
+          "line": 646,
+          "end_line": 710,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_implementations(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    positions: Vec<Pos>,\n) -> IdeResult<Vec<Vec<Location>>>",
+          "body_sha256": "23122a98ffceae817e3670f97686a121323bd838f1d08866804764fdfeb067a2",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_implementations",
+          "is_test": false
+        },
+        {
+          "id": "L716:lsp_implementation_locations",
+          "name": "lsp_implementation_locations",
+          "line": 716,
+          "end_line": 729,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_implementation_locations(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    pos: Pos,\n    targets: Vec<Location>,\n) -> IdeResult<Vec<Location>>",
+          "body_sha256": "54d2bc2c1bbd7f0ec70857df43178da840e76c9c79a4999e88511c97ef7e1f01",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_implementation_locations",
+          "is_test": false
+        },
+        {
+          "id": "L735:lsp_goto_implementation",
+          "name": "lsp_goto_implementation",
+          "line": 735,
+          "end_line": 757,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_goto_implementation(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    pos: Pos,\n    on_partial: super::Channel<Vec<Location>>,\n) -> IdeResult<Vec<Location>>",
+          "body_sha256": "ac06ecb2cf187d58f5104a422cffb0bad57503312b556fbb8ecdd5c1f4462594",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_goto_implementation",
+          "is_test": false
+        },
+        {
+          "id": "L762:lsp_virtual_document",
+          "name": "lsp_virtual_document",
+          "line": 762,
+          "end_line": 767,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_virtual_document(host: &Host, window: &str, uri: String) -> IdeResult<VirtualDocument>",
+          "body_sha256": "0a7ee2f8f8f97c63b354542796398329e0c00e1b173f931f8a2c6526b7995950",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_virtual_document",
+          "is_test": false
+        },
+        {
+          "id": "L770:lsp_can_download_sources",
+          "name": "lsp_can_download_sources",
+          "line": 770,
+          "end_line": 785,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_can_download_sources(host: &Host, window: &str, uri: String) -> IdeResult<bool>",
+          "body_sha256": "8904a8e6f745dd501b9552b557f0fb7e26c75605700be6ed941b9df218faf247",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_can_download_sources",
+          "is_test": false
+        },
+        {
+          "id": "L788:lsp_library_sources",
+          "name": "lsp_library_sources",
+          "line": 788,
+          "end_line": 845,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_library_sources(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    uri: String,\n    pos: Pos,\n    sources: Option<std::path::PathBuf>,\n) -> IdeResult<Option<Location>>",
+          "body_sha256": "76ca2c9c3c051d9ac432715da3c6cec2ceb0174f187b7514d4fd64d04f1c15f2",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_library_sources",
+          "is_test": false
+        },
+        {
+          "id": "L848:lsp_resolve_class_file",
+          "name": "lsp_resolve_class_file",
+          "line": 848,
+          "end_line": 852,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_resolve_class_file(host: &Host, window: &str, path: std::path::PathBuf) -> IdeResult<String>",
+          "body_sha256": "188bd0cc3f1f852e87ec5ffaa030aef8717fe6a813affe04e30164644dfd1c85",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_resolve_class_file",
+          "is_test": false
+        },
+        {
+          "id": "L862:lsp_references",
+          "name": "lsp_references",
+          "line": 862,
+          "end_line": 922,
+          "has_body": true,
+          "signature": "#[allow(clippy::too_many_arguments)]\n#[command(trust = trusted)]\npub async fn lsp_references(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    pos: Pos,\n    include_declaration: bool,\n    project_wide: bool,\n    libraries: bool,\n    on_partial: super::Channel<References>,\n) -> IdeResult<References>",
+          "body_sha256": "68fdaf8df3760f8e00c91550a79ce5d51b8abe732ddd4ecb663c13d897e43d56",
+          "attributes": [
+            "[allow(clippy::too_many_arguments)]",
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_references",
+          "is_test": false
+        },
+        {
+          "id": "L926:indexed_lsp_error",
+          "name": "indexed_lsp_error",
+          "line": 926,
+          "end_line": 932,
+          "has_body": true,
+          "signature": "fn indexed_lsp_error(error: ide_core::IdeError) -> IdeResult<Option<ReferencesIncomplete>>",
+          "body_sha256": "21aa8f6e7d2309b06b76018c8c2f06b59a4d3003fb8b9917c4334d230dd8e855",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "indexed_lsp_error",
+          "is_test": false
+        },
+        {
+          "id": "L934:indexed_symbol",
+          "name": "indexed_symbol",
+          "line": 934,
+          "end_line": 949,
+          "has_body": true,
+          "signature": "async fn indexed_symbol(\n    host: &Host,\n    window: &str,\n    doc: DocId,\n    pos: Pos,\n) -> IdeResult<Option<crate::plugins::navigation::IndexedSymbol>>",
+          "body_sha256": "a39561c2f84381913d71119b2f96392e8e8ce315f4573d2a1f8f37dec95fc67f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "indexed_symbol",
+          "is_test": false
+        },
+        {
+          "id": "L951:validate_indexed_symbol",
+          "name": "validate_indexed_symbol",
+          "line": 951,
+          "end_line": 996,
+          "has_body": true,
+          "signature": "fn validate_indexed_symbol(\n    project: &crate::Project,\n    symbol: &crate::plugins::navigation::IndexedSymbol,\n    cancel: Option<&ide_core::CancellationToken>,\n) -> IdeResult<()>",
+          "body_sha256": "2ba7b2a8f97ecc5daff27bad3513228e6cd3d30285447d9f9831f6cf1807747a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "validate_indexed_symbol",
+          "is_test": false
+        },
+        {
+          "id": "L998:merge_indexed_references",
+          "name": "merge_indexed_references",
+          "line": 998,
+          "end_line": 1011,
+          "has_body": true,
+          "signature": "fn merge_indexed_references(mut server: References, symbol: &crate::plugins::navigation::IndexedSymbol) -> References",
+          "body_sha256": "d959ff3069fdd9eab2bc8ce2d72c1f9afb4270037995a8b3cb6c79987aebe228",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "merge_indexed_references",
+          "is_test": false
+        },
+        {
+          "id": "L1014:lsp_document_highlights",
+          "name": "lsp_document_highlights",
+          "line": 1014,
+          "end_line": 1022,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_document_highlights(host: &Host, window: &str, doc: DocId, pos: Pos) -> IdeResult<Vec<Highlight>>",
+          "body_sha256": "b3c16ddc2cd253a999e9f5ab52205a7673df9b371afaa603e0dd6fe505747c1c",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_document_highlights",
+          "is_test": false
+        },
+        {
+          "id": "L1025:lsp_workspace_symbols",
+          "name": "lsp_workspace_symbols",
+          "line": 1025,
+          "end_line": 1036,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_workspace_symbols(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    query: String,\n) -> IdeResult<Vec<WorkspaceSymbol>>",
+          "body_sha256": "fd973c322ee43c21d9f3ee7ba1b502b8692f2da834698d23accda21f0bb24a4f",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_workspace_symbols",
+          "is_test": false
+        },
+        {
+          "id": "L1039:lsp_code_actions",
+          "name": "lsp_code_actions",
+          "line": 1039,
+          "end_line": 1073,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_code_actions(\n    host: &Host,\n    window: &str,\n    doc: DocId,\n    range: Range,\n    only: Vec<String>,\n) -> IdeResult<Vec<CodeAction>>",
+          "body_sha256": "074e47e44a9e9062c52d8d08f140d7bd8cdf46f14e72015902d78e4b57727943",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_code_actions",
+          "is_test": false
+        },
+        {
+          "id": "L1080:with_ruff_organize_imports",
+          "name": "with_ruff_organize_imports",
+          "line": 1080,
+          "end_line": 1106,
+          "has_body": true,
+          "signature": "async fn with_ruff_organize_imports(\n    host: &Host,\n    window: &str,\n    doc: DocId,\n    only: &[String],\n    result: IdeResult<Vec<CodeAction>>,\n    cancel: CancellationToken,\n) -> IdeResult<Vec<CodeAction>>",
+          "body_sha256": "28860c98bf831862d0b7e7125e1e70bea7a04e2db329f78cbf7b3b3859f07b3d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "with_ruff_organize_imports",
+          "is_test": false
+        },
+        {
+          "id": "L1108:organizes_imports",
+          "name": "organizes_imports",
+          "line": 1108,
+          "end_line": 1110,
+          "has_body": true,
+          "signature": "fn organizes_imports(action: &CodeAction) -> bool",
+          "body_sha256": "3329f2f0047039a5787023bb627dcac3654739e5e27f7fd55d24b481d2dfc74a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "organizes_imports",
+          "is_test": false
+        },
+        {
+          "id": "L1114:ruff_organize_imports",
+          "name": "ruff_organize_imports",
+          "line": 1114,
+          "end_line": 1143,
+          "has_body": true,
+          "signature": "async fn ruff_organize_imports(\n    host: &Host,\n    window: &str,\n    doc: DocId,\n    cancel: CancellationToken,\n) -> IdeResult<Option<CodeAction>>",
+          "body_sha256": "19340cdc1a6dabb1744e4996e3118d638aead0dd40d15bc3e14ea052fb5942c5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "ruff_organize_imports",
+          "is_test": false
+        },
+        {
+          "id": "L1147:plugin_edit_roots",
+          "name": "plugin_edit_roots",
+          "line": 1147,
+          "end_line": 1149,
+          "has_body": true,
+          "signature": "fn plugin_edit_roots(project: &crate::Project) -> Vec<std::path::PathBuf>",
+          "body_sha256": "e57989b5eb3aa62534720dc3c1d04e4aad3917557f9681bfe6bf16de8e534e43",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "plugin_edit_roots",
+          "is_test": false
+        },
+        {
+          "id": "L1152:plugin_code_action",
+          "name": "plugin_code_action",
+          "line": 1152,
+          "end_line": 1154,
+          "has_body": true,
+          "signature": "#[cfg(test)]\nfn plugin_code_action(plugin: &str, root: &Path, a: ide_plugin::CodeAction) -> CodeAction",
+          "body_sha256": "77cbfbd712ebbdcdd4e17f0ee51e1508212896e9d6affbf05f73ad4c4765f8b6",
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "scope": [],
+          "qualified_name": "plugin_code_action",
+          "is_test": true
+        },
+        {
+          "id": "L1156:plugin_code_action_in",
+          "name": "plugin_code_action_in",
+          "line": 1156,
+          "end_line": 1183,
+          "has_body": true,
+          "signature": "fn plugin_code_action_in(plugin: &str, roots: &[std::path::PathBuf], a: ide_plugin::CodeAction) -> CodeAction",
+          "body_sha256": "8ff38dae9009f8551f6072921cba8894393f3e0ef918804ee3f446b43652c795",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "plugin_code_action_in",
+          "is_test": false
+        },
+        {
+          "id": "L1188:plugin_file_edits",
+          "name": "plugin_file_edits",
+          "line": 1188,
+          "end_line": 1231,
+          "has_body": true,
+          "signature": "fn plugin_file_edits(\n    roots: &[std::path::PathBuf],\n    a: &ide_plugin::CodeAction,\n) -> Result<(Vec<ide_core::FileEdit>, Option<std::path::PathBuf>), String>",
+          "body_sha256": "22102781f63b72e78fc130a5c02d20d728ef2dab508593fe2ed95240e692ce31",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "plugin_file_edits",
+          "is_test": false
+        },
+        {
+          "id": "L1235:resolve_action",
+          "name": "resolve_action",
+          "line": 1235,
+          "end_line": 1260,
+          "has_body": true,
+          "signature": "async fn resolve_action(host: &Host, window: &str, doc: DocId, action: CodeAction) -> IdeResult<CodeAction>",
+          "body_sha256": "154b01cf26ae1fd85b9c0036558a59162e9da2df9b183baae362fc35f41de2e8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_action",
+          "is_test": false
+        },
+        {
+          "id": "L1264:lsp_code_action_query",
+          "name": "lsp_code_action_query",
+          "line": 1264,
+          "end_line": 1290,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_code_action_query(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    range: Range,\n    only: Vec<String>,\n) -> IdeResult<CodeActionQuery>",
+          "body_sha256": "a6c345102dc88db5abb74872180d5efc6d5b82d305fc36c3f48e94b81a2d3951",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_code_action_query",
+          "is_test": false
+        },
+        {
+          "id": "L1294:lsp_resolve_code_action",
+          "name": "lsp_resolve_code_action",
+          "line": 1294,
+          "end_line": 1308,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_resolve_code_action(\n    host: &Host,\n    window: &str,\n    doc: DocId,\n    action: CodeAction,\n) -> IdeResult<CodeAction>",
+          "body_sha256": "6fa3e10c75961c18b5ad02633ee6fcc198cbb1ca1c0b9705be583c0fcf437124",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_resolve_code_action",
+          "is_test": false
+        },
+        {
+          "id": "L1312:lsp_apply_code_action",
+          "name": "lsp_apply_code_action",
+          "line": 1312,
+          "end_line": 1343,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_apply_code_action(host: &Host, window: &str, doc: DocId, action: CodeAction) -> IdeResult<()>",
+          "body_sha256": "4bd50bdcfc3d48c46aabb5aee5b7dead0929ddd2d1f71a47f42a70ba6fc6166a",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_apply_code_action",
+          "is_test": false
+        },
+        {
+          "id": "L1346:plugin_action_open",
+          "name": "plugin_action_open",
+          "line": 1346,
+          "end_line": 1352,
+          "has_body": true,
+          "signature": "fn plugin_action_open(action: &CodeAction) -> Option<(String, ide_core::IpcPath)>",
+          "body_sha256": "3bfe9b6d6572d30348f48d9205b6e5db6a26c2048905fe71130e228f557c5201",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "plugin_action_open",
+          "is_test": false
+        },
+        {
+          "id": "L1355:open_plugin_action_target",
+          "name": "open_plugin_action_target",
+          "line": 1355,
+          "end_line": 1361,
+          "has_body": true,
+          "signature": "fn open_plugin_action_target(action: &CodeAction, window: &str)",
+          "body_sha256": "547b655d3d2f97cb310926e24e8374b8f13cd403c87f9e39761df868a90b2490",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "open_plugin_action_target",
+          "is_test": false
+        },
+        {
+          "id": "L1366:is_client_follow_up",
+          "name": "is_client_follow_up",
+          "line": 1366,
+          "end_line": 1377,
+          "has_body": true,
+          "signature": "async fn is_client_follow_up(\n    project: &crate::project::Project,\n    doc: DocId,\n    server: Option<ide_core::ServerId>,\n    command: &Command,\n) -> bool",
+          "body_sha256": "db910000bfe2b2685a6bdcf3ff9dacc36d600afed5b797ba966e853a859914b8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_client_follow_up",
+          "is_test": false
+        },
+        {
+          "id": "L1380:lsp_prepare_rename",
+          "name": "lsp_prepare_rename",
+          "line": 1380,
+          "end_line": 1396,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_prepare_rename(host: &Host, window: &str, doc: DocId, pos: Pos) -> IdeResult<Option<Range>>",
+          "body_sha256": "e19c711eae720f9fd9eb19e981d505848d639f366a34a13dd1ca5aec9e872fc3",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_prepare_rename",
+          "is_test": false
+        },
+        {
+          "id": "L1400:lsp_exception_class_at",
+          "name": "lsp_exception_class_at",
+          "line": 1400,
+          "end_line": 1412,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_exception_class_at(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    pos: Pos,\n) -> IdeResult<Option<ExceptionClassRef>>",
+          "body_sha256": "137affec4b81284938334cfcc8e428a2343cd8aa1106fdc462fc330808007832",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_exception_class_at",
+          "is_test": false
+        },
+        {
+          "id": "L1416:lsp_hierarchy_members",
+          "name": "lsp_hierarchy_members",
+          "line": 1416,
+          "end_line": 1429,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_hierarchy_members(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    pos: Pos,\n    kind: HierarchyRefactoring,\n) -> IdeResult<HierarchyMembers>",
+          "body_sha256": "d9fbcbf018f146db56b11c41476532c1a10a870108308488a2465123c634cb5a",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_hierarchy_members",
+          "is_test": false
+        },
+        {
+          "id": "L1434:lsp_hierarchy_refactor",
+          "name": "lsp_hierarchy_refactor",
+          "line": 1434,
+          "end_line": 1464,
+          "has_body": true,
+          "signature": "#[allow(clippy::too_many_arguments)]\n#[command(trust = trusted)]\npub async fn lsp_hierarchy_refactor(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    pos: Pos,\n    kind: HierarchyRefactoring,\n    target: Option<String>,\n    choices: Vec<HierarchyChoice>,\n) -> IdeResult<HierarchyRefactored>",
+          "body_sha256": "4706442ac341a351050ec962b36e30da668ecf31456b030a41fd37d60c2e7dcf",
+          "attributes": [
+            "[allow(clippy::too_many_arguments)]",
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_hierarchy_refactor",
+          "is_test": false
+        },
+        {
+          "id": "L1467:lsp_signature_info",
+          "name": "lsp_signature_info",
+          "line": 1467,
+          "end_line": 1480,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_signature_info(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    pos: Pos,\n) -> IdeResult<MethodSignature>",
+          "body_sha256": "786a7c78de8ea12d467b97d0bfd522d825054063aa8f6a86c67a8d6f80cc898b",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_signature_info",
+          "is_test": false
+        },
+        {
+          "id": "L1484:lsp_change_signature",
+          "name": "lsp_change_signature",
+          "line": 1484,
+          "end_line": 1515,
+          "has_body": true,
+          "signature": "#[allow(clippy::too_many_arguments)]\n#[command(trust = trusted)]\npub async fn lsp_change_signature(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    pos: Pos,\n    signature: MethodSignature,\n    delegate: bool,\n    confirmation: Option<String>,\n) -> IdeResult<ServerRefactored>",
+          "body_sha256": "1745e0a6cc3bbb757b35c2298cde72ed552823f898c3502b725898140a04baed",
+          "attributes": [
+            "[allow(clippy::too_many_arguments)]",
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_change_signature",
+          "is_test": false
+        },
+        {
+          "id": "L1517:json_argument",
+          "name": "json_argument",
+          "line": 1517,
+          "end_line": 1519,
+          "has_body": true,
+          "signature": "fn json_argument(args: &str) -> IdeResult<serde_json::Value>",
+          "body_sha256": "244047cd3a3c90a271c168637fae80b6d18a5369f14c0c2fc31a1e41cfccf46d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "json_argument",
+          "is_test": false
+        },
+        {
+          "id": "L1521:json_strings",
+          "name": "json_strings",
+          "line": 1521,
+          "end_line": 1523,
+          "has_body": true,
+          "signature": "fn json_strings(values: Vec<serde_json::Value>) -> Vec<String>",
+          "body_sha256": "3d06f8eb140136e87d51534a7f0e7ad7026a7aeff57de6f903cbf22160fe6bbf",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "json_strings",
+          "is_test": false
+        },
+        {
+          "id": "L1526:lsp_java_move_destinations",
+          "name": "lsp_java_move_destinations",
+          "line": 1526,
+          "end_line": 1542,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_java_move_destinations(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    kind: String,\n    args: String,\n) -> IdeResult<Vec<String>>",
+          "body_sha256": "d9d59e7b77d3fa69c1840a17a30f2753b2ed5ab366ca0807a1ce256bfbdef7b5",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_java_move_destinations",
+          "is_test": false
+        },
+        {
+          "id": "L1545:lsp_java_source_types",
+          "name": "lsp_java_source_types",
+          "line": 1545,
+          "end_line": 1558,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_java_source_types(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    project_name: Option<String>,\n) -> IdeResult<Vec<String>>",
+          "body_sha256": "658c5587e34e54e86baf7d690cda775ab22aae087161cf67ebcbebdc1a8534cd",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_java_source_types",
+          "is_test": false
+        },
+        {
+          "id": "L1562:lsp_java_move",
+          "name": "lsp_java_move",
+          "line": 1562,
+          "end_line": 1585,
+          "has_body": true,
+          "signature": "#[allow(clippy::too_many_arguments)]\n#[command(trust = trusted)]\npub async fn lsp_java_move(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    kind: String,\n    args: String,\n    confirmation: Option<String>,\n) -> IdeResult<ServerRefactored>",
+          "body_sha256": "ff6ff78d5605eb9da4eff66c05f00a3cd946121a1504e672f730b6a13e307724",
+          "attributes": [
+            "[allow(clippy::too_many_arguments)]",
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_java_move",
+          "is_test": false
+        },
+        {
+          "id": "L1588:lsp_extract_interface_info",
+          "name": "lsp_extract_interface_info",
+          "line": 1588,
+          "end_line": 1601,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_extract_interface_info(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    pos: Pos,\n) -> IdeResult<ExtractInterfaceInfo>",
+          "body_sha256": "b827ef84def6af981d56c25d060960045d52b38dd3c73e8286d368087564afb0",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_extract_interface_info",
+          "is_test": false
+        },
+        {
+          "id": "L1605:lsp_extract_interface",
+          "name": "lsp_extract_interface",
+          "line": 1605,
+          "end_line": 1631,
+          "has_body": true,
+          "signature": "#[allow(clippy::too_many_arguments)]\n#[command(trust = trusted)]\npub async fn lsp_extract_interface(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    pos: Pos,\n    members: Vec<String>,\n    name: String,\n    destination: String,\n    confirmation: Option<String>,\n) -> IdeResult<ServerRefactored>",
+          "body_sha256": "98224913543d08f049aad7893fe62a57ef2a88e2560a137842ecde6545c9a068",
+          "attributes": [
+            "[allow(clippy::too_many_arguments)]",
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_extract_interface",
+          "is_test": false
+        },
+        {
+          "id": "L1635:lsp_rename",
+          "name": "lsp_rename",
+          "line": 1635,
+          "end_line": 1714,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_rename(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    pos: Pos,\n    new_name: String,\n) -> IdeResult<Renamed>",
+          "body_sha256": "0d29383035af16cd791e8de27192916e2033f8c9e805765527a506d1e3fc6f6c",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_rename",
+          "is_test": false
+        },
+        {
+          "id": "L1716:indexed_code_identifier",
+          "name": "indexed_code_identifier",
+          "line": 1716,
+          "end_line": 1747,
+          "has_body": true,
+          "signature": "async fn indexed_code_identifier(\n    host: &Host,\n    window: &str,\n    doc: DocId,\n    range: Range,\n    cancel: Option<ide_core::CancellationToken>,\n) -> IdeResult<Option<ide_core::IdeError>>",
+          "body_sha256": "e09171aa87447499ebb974d4a84537c41476ac8679db3779ad6fa6d34e2a4dfc",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "indexed_code_identifier",
+          "is_test": false
+        },
+        {
+          "id": "L1749:merge_indexed_rename",
+          "name": "merge_indexed_rename",
+          "line": 1749,
+          "end_line": 1815,
+          "has_body": true,
+          "signature": "fn merge_indexed_rename(\n    renamed: &mut Renamed,\n    symbol: &crate::plugins::navigation::IndexedSymbol,\n    new_name: &str,\n    documents: &ide_workspace::Documents,\n)",
+          "body_sha256": "7f2b057f834c857e929f1d60b0630d1146fab7b6fccb8025a3c2693f18a7f193",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "merge_indexed_rename",
+          "is_test": false
+        },
+        {
+          "id": "L1818:lsp_format",
+          "name": "lsp_format",
+          "line": 1818,
+          "end_line": 1826,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_format(\n    host: &Host,\n    window: &str,\n    doc: DocId,\n    range: Option<Range>,\n    options: FormatOptions,\n) -> IdeResult<Vec<TextEdit>>",
+          "body_sha256": "2b5a47cb24a4fe231be69c3bbc601f78c7cda8711ec263ff5618e811989cacf9",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_format",
+          "is_test": false
+        },
+        {
+          "id": "L1829:lsp_format_text",
+          "name": "lsp_format_text",
+          "line": 1829,
+          "end_line": 1837,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_format_text(\n    host: &Host,\n    window: &str,\n    path: std::path::PathBuf,\n    text: String,\n    options: FormatOptions,\n) -> IdeResult<Vec<TextEdit>>",
+          "body_sha256": "350a5abd3c45ec2c564f31cc6ecdfa0a552be0965ac882f6d19044b76a7d6188",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_format_text",
+          "is_test": false
+        },
+        {
+          "id": "L1841:ruff_fix",
+          "name": "ruff_fix",
+          "line": 1841,
+          "end_line": 1843,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn ruff_fix(host: &Host, window: &str, doc: DocId) -> IdeResult<Vec<TextEdit>>",
+          "body_sha256": "f704008a05ce8fc24210e27631d0ccbb50e502889d962e44c3a444ad08429e3f",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "ruff_fix",
+          "is_test": false
+        },
+        {
+          "id": "L1847:ruff_fix_text",
+          "name": "ruff_fix_text",
+          "line": 1847,
+          "end_line": 1854,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn ruff_fix_text(\n    host: &Host,\n    window: &str,\n    path: std::path::PathBuf,\n    text: String,\n) -> IdeResult<Vec<TextEdit>>",
+          "body_sha256": "7da3ee7f8ab190ba9d3dba8b3c8667d50de8f8a46af503336d45beb07c36d87f",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "ruff_fix_text",
+          "is_test": false
+        },
+        {
+          "id": "L1857:lsp_source_action_text",
+          "name": "lsp_source_action_text",
+          "line": 1857,
+          "end_line": 1877,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_source_action_text(\n    host: &Host,\n    window: &str,\n    path: std::path::PathBuf,\n    text: String,\n    kind: String,\n    request: RequestId,\n) -> IdeResult<Vec<TextEdit>>",
+          "body_sha256": "e928f0406403656e2686959f97fc65204ae6e47a31a8b6d6251f26016db23c9c",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_source_action_text",
+          "is_test": false
+        },
+        {
+          "id": "L1880:lsp_snapshot_diagnostics",
+          "name": "lsp_snapshot_diagnostics",
+          "line": 1880,
+          "end_line": 1899,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_snapshot_diagnostics(\n    host: &Host,\n    window: &str,\n    path: std::path::PathBuf,\n    text: String,\n    request: RequestId,\n) -> IdeResult<Vec<ide_core::Diagnostic>>",
+          "body_sha256": "82473752416d5cac708b698cd4737875d89a1cfc30fbdc3d3e2b5bcd3b2801eb",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_snapshot_diagnostics",
+          "is_test": false
+        },
+        {
+          "id": "L1902:lsp_snapshot_completion",
+          "name": "lsp_snapshot_completion",
+          "line": 1902,
+          "end_line": 1922,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_snapshot_completion(\n    host: &Host,\n    window: &str,\n    path: std::path::PathBuf,\n    text: String,\n    pos: Pos,\n    request: RequestId,\n) -> IdeResult<Vec<CompletionItem>>",
+          "body_sha256": "ccf27fd9050d31f4d58620cec604c288bb94472473e48f755993f17a917b7da4",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_snapshot_completion",
+          "is_test": false
+        },
+        {
+          "id": "L1925:lsp_inlay_hints",
+          "name": "lsp_inlay_hints",
+          "line": 1925,
+          "end_line": 1942,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_inlay_hints(host: &Host, window: &str, doc: DocId, range: Range) -> IdeResult<Vec<InlayHint>>",
+          "body_sha256": "ca278962dadd1abf1d7087a52e5f6ad3f8694f13571091335325a285d8797473",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_inlay_hints",
+          "is_test": false
+        },
+        {
+          "id": "L1945:lsp_semantic_tokens",
+          "name": "lsp_semantic_tokens",
+          "line": 1945,
+          "end_line": 1962,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_semantic_tokens(host: &Host, window: &str, doc: DocId) -> IdeResult<Option<SemanticTokens>>",
+          "body_sha256": "2d2f008fb87a0e7aaf546d5fa05c39fe59ef4588ea4ed5f14ea1fddbb6cf7155",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_semantic_tokens",
+          "is_test": false
+        },
+        {
+          "id": "L1965:lsp_code_lens",
+          "name": "lsp_code_lens",
+          "line": 1965,
+          "end_line": 1981,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_code_lens(host: &Host, window: &str, doc: DocId) -> IdeResult<Vec<CodeLens>>",
+          "body_sha256": "1b0d23208f35caaefbf6cd4164a14074ad6a322058ffd82b4adf3ff7ea303f70",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_code_lens",
+          "is_test": false
+        },
+        {
+          "id": "L1985:lsp_document_links",
+          "name": "lsp_document_links",
+          "line": 1985,
+          "end_line": 2013,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_document_links(host: &Host, window: &str, doc: DocId) -> IdeResult<Vec<DocumentLink>>",
+          "body_sha256": "79a3ddad2d683f579c0638f5e18eabf4486aa7e15f49edd520734a85d49611b4",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_document_links",
+          "is_test": false
+        },
+        {
+          "id": "L2017:lsp_document_colors",
+          "name": "lsp_document_colors",
+          "line": 2017,
+          "end_line": 2019,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_document_colors(host: &Host, window: &str, doc: DocId) -> IdeResult<Vec<DocumentColor>>",
+          "body_sha256": "eba1643e3f9ccc880eed7b6b49e2af5c5134082d80a7992fc5df9b2dd56bc32e",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_document_colors",
+          "is_test": false
+        },
+        {
+          "id": "L2023:lsp_color_presentations",
+          "name": "lsp_color_presentations",
+          "line": 2023,
+          "end_line": 2030,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_color_presentations(\n    host: &Host,\n    window: &str,\n    doc: DocId,\n    color: DocumentColor,\n) -> IdeResult<Vec<ColorPresentation>>",
+          "body_sha256": "9e3e0aab31906d7add6d6d8e81cf4daf0b059138d8d73aa9cbd89bd8445ba0d1",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_color_presentations",
+          "is_test": false
+        },
+        {
+          "id": "L2033:lsp_call_hierarchy",
+          "name": "lsp_call_hierarchy",
+          "line": 2033,
+          "end_line": 2046,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_call_hierarchy(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    pos: Pos,\n    direction: HierarchyDirection,\n) -> IdeResult<CallHierarchy>",
+          "body_sha256": "7d31d8c78fb7b8f2cc535661a185e128bd59f773eff25747a6b3155a18b8cb23",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_call_hierarchy",
+          "is_test": false
+        },
+        {
+          "id": "L2049:lsp_type_hierarchy",
+          "name": "lsp_type_hierarchy",
+          "line": 2049,
+          "end_line": 2057,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_type_hierarchy(\n    host: &Host,\n    window: &str,\n    doc: DocId,\n    pos: Pos,\n    direction: HierarchyDirection,\n) -> IdeResult<Vec<HierarchyItem>>",
+          "body_sha256": "f65de7b70902d5907a77bdaddf029048abdbaf26226eddd0d69b78d9a6582cbd",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_type_hierarchy",
+          "is_test": false
+        },
+        {
+          "id": "L2060:lsp_prepare_type_hierarchy",
+          "name": "lsp_prepare_type_hierarchy",
+          "line": 2060,
+          "end_line": 2067,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_prepare_type_hierarchy(\n    host: &Host,\n    window: &str,\n    doc: DocId,\n    pos: Pos,\n) -> IdeResult<Option<HierarchyItem>>",
+          "body_sha256": "363e3ac7a03fe3f41693630231d16f58c767880cfece0bb65027a797e8f1911f",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_prepare_type_hierarchy",
+          "is_test": false
+        },
+        {
+          "id": "L2070:lsp_servers",
+          "name": "lsp_servers",
+          "line": 2070,
+          "end_line": 2072,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn lsp_servers(host: &Host, window: &str) -> IdeResult<Vec<ServerInfo>>",
+          "body_sha256": "f2fd262df99597c53c4569f80515c8cca1d2d007e4277797923074c1e565cb7e",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_servers",
+          "is_test": false
+        },
+        {
+          "id": "L2077:lsp_message_request_answer",
+          "name": "lsp_message_request_answer",
+          "line": 2077,
+          "end_line": 2080,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub fn lsp_message_request_answer(id: u32, choice: Option<String>) -> IdeResult<()>",
+          "body_sha256": "94075085b104be289d71e68bb5a4ae017f203102ae3b95ca6187a9fd28439e58",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_message_request_answer",
+          "is_test": false
+        },
+        {
+          "id": "L2084:lsp_resend_diagnostics",
+          "name": "lsp_resend_diagnostics",
+          "line": 2084,
+          "end_line": 2087,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn lsp_resend_diagnostics(host: &Host, window: &str) -> IdeResult<()>",
+          "body_sha256": "d4d9b089c462e951fcf08fed2eecdc2444374e5b7a1b17d5d326ad2e55574a3c",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_resend_diagnostics",
+          "is_test": false
+        },
+        {
+          "id": "L2090:lsp_restart",
+          "name": "lsp_restart",
+          "line": 2090,
+          "end_line": 2098,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_restart(host: &Host, window: &str, server: ServerId) -> IdeResult<()>",
+          "body_sha256": "a48b666d03158769b19640aac29584648c54024e7f40255b055839a7126aedfc",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_restart",
+          "is_test": false
+        },
+        {
+          "id": "L2102:lsp_stop",
+          "name": "lsp_stop",
+          "line": 2102,
+          "end_line": 2104,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_stop(host: &Host, window: &str, server: ServerId) -> IdeResult<()>",
+          "body_sha256": "cbe6a031b31fd18366a03c008d673be95e6377d1b3ee53f948ba378ebdfb9d54",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_stop",
+          "is_test": false
+        },
+        {
+          "id": "L2108:lsp_restart_named",
+          "name": "lsp_restart_named",
+          "line": 2108,
+          "end_line": 2126,
+          "has_body": true,
+          "signature": "pub async fn lsp_restart_named(host: &Host, name: &str) -> IdeResult<()>",
+          "body_sha256": "ce777e03ff8d2f6512eb44e3dae0f204fe5a6920626abca77d90c271981a8b5b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "lsp_restart_named",
+          "is_test": false
+        },
+        {
+          "id": "L2130:apply_workspace_edit",
+          "name": "apply_workspace_edit",
+          "line": 2130,
+          "end_line": 2137,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn apply_workspace_edit(host: &Host, window: &str, edit: WorkspaceEdit) -> IdeResult<()>",
+          "body_sha256": "e173d674cc7d19d07053a04dc5708f5c79e9e47ab562320839c5bd5a4463f258",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "apply_workspace_edit",
+          "is_test": false
+        },
+        {
+          "id": "L2141:apply_agent_workspace_edit",
+          "name": "apply_agent_workspace_edit",
+          "line": 2141,
+          "end_line": 2148,
+          "has_body": true,
+          "signature": "pub async fn apply_agent_workspace_edit(host: &Host, window: &str, edit: WorkspaceEdit) -> IdeResult<()>",
+          "body_sha256": "76d588acc45d62312f6547ec4223b3914eb41d15b5914995070c9f002c6f70bf",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "apply_agent_workspace_edit",
+          "is_test": false
+        },
+        {
+          "id": "L2151:record_before_multi_file_edit",
+          "name": "record_before_multi_file_edit",
+          "line": 2151,
+          "end_line": 2163,
+          "has_body": true,
+          "signature": "fn record_before_multi_file_edit(project: &crate::Project, edit: &WorkspaceEdit)",
+          "body_sha256": "91b4fd87b2ebe3b47174884ab46897f81021c6529509318e600181199c9cf9fb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "record_before_multi_file_edit",
+          "is_test": false
+        },
+        {
+          "id": "L2166:prepare_workspace_edit",
+          "name": "prepare_workspace_edit",
+          "line": 2166,
+          "end_line": 2173,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn prepare_workspace_edit(host: &Host, window: &str, mut edit: WorkspaceEdit) -> IdeResult<WorkspaceEdit>",
+          "body_sha256": "521dc23955a6aebca65865a0a9e2dd3aeec24351b220f45c1108940313b25329",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "prepare_workspace_edit",
+          "is_test": false
+        },
+        {
+          "id": "L2176:undo_workspace_edit",
+          "name": "undo_workspace_edit",
+          "line": 2176,
+          "end_line": 2179,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn undo_workspace_edit(host: &Host, window: &str, id: u32) -> IdeResult<()>",
+          "body_sha256": "cbe8a670baed17119e223ac414a8c1feceaafbd1df83a00497fc410baea5ac04",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "undo_workspace_edit",
+          "is_test": false
+        },
+        {
+          "id": "L2182:redo_workspace_edit",
+          "name": "redo_workspace_edit",
+          "line": 2182,
+          "end_line": 2185,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn redo_workspace_edit(host: &Host, window: &str, id: u32) -> IdeResult<()>",
+          "body_sha256": "d682f4d86c151e2e1dc101549028ce5c8f97f35f9b5524d6369a7bb103a922e7",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "redo_workspace_edit",
+          "is_test": false
+        },
+        {
+          "id": "L2190:lsp_execute_command",
+          "name": "lsp_execute_command",
+          "line": 2190,
+          "end_line": 2223,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_execute_command(host: &Host, window: &str, doc: DocId, command: Command) -> IdeResult<()>",
+          "body_sha256": "acf822b4b97333ffe06b473941334de6dcc22b3279c0bbd06dc63f5c6c532554",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_execute_command",
+          "is_test": false
+        },
+        {
+          "id": "L2228:run_plugin_server_command",
+          "name": "run_plugin_server_command",
+          "line": 2228,
+          "end_line": 2258,
+          "has_body": true,
+          "signature": "async fn run_plugin_server_command(\n    host: &Host,\n    window: &str,\n    doc: DocId,\n    server: Option<ServerId>,\n    command: &Command,\n) -> Option<IdeResult<()>>",
+          "body_sha256": "b4e326c5e62a38e1094cea3cd7ee332655f255cce1d1ec17a6c93533255b1cd3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_plugin_server_command",
+          "is_test": false
+        },
+        {
+          "id": "L2261:lsp_resolve_command",
+          "name": "lsp_resolve_command",
+          "line": 2261,
+          "end_line": 2276,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_resolve_command(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    server: ServerId,\n    command: Command,\n    answers: Vec<FormAnswer>,\n) -> IdeResult<Option<CommandForm>>",
+          "body_sha256": "2921587d27db3af4b1e93823e1211a11172bd2041d621dbd6c514f436ca44cd7",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_resolve_command",
+          "is_test": false
+        },
+        {
+          "id": "L2279:lsp_execute_code_action",
+          "name": "lsp_execute_code_action",
+          "line": 2279,
+          "end_line": 2323,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn lsp_execute_code_action(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    doc: DocId,\n    action: CodeAction,\n    answers: Vec<FormAnswer>,\n) -> IdeResult<Vec<ide_core::IpcPath>>",
+          "body_sha256": "d4acd76e2720cfc7aa1dc15fb59e369189d6427f4fb52489630e0c2a19cfda9d",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "lsp_execute_code_action",
+          "is_test": false
+        },
+        {
+          "id": "L2337:plugin_language_visuals",
+          "name": "plugin_language_visuals",
+          "line": 2337,
+          "end_line": 2379,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn plugin_language_visuals(host: &Host, window: &str, doc: DocId) -> IdeResult<PluginLanguageVisuals>",
+          "body_sha256": "14bdd99e2663abbc7c002c0deb71b628da32de0b9cfb433a0a893f763994dd34",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "plugin_language_visuals",
+          "is_test": false
+        },
+        {
+          "id": "L2381:plugin_color_presentations",
+          "name": "plugin_color_presentations",
+          "line": 2381,
+          "end_line": 2404,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn plugin_color_presentations(\n    host: &Host,\n    window: &str,\n    doc: DocId,\n    plugin: String,\n    color: ide_plugin::language_features::ColorInfo,\n) -> IdeResult<Vec<String>>",
+          "body_sha256": "f67633baf51dc984cbdf7ef6842cdb2d09aaa3eb92f28cab74ee9a3b1455ee2b",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "plugin_color_presentations",
+          "is_test": false
+        },
+        {
+          "id": "L2406:plugin_formatters",
+          "name": "plugin_formatters",
+          "line": 2406,
+          "end_line": 2408,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub fn plugin_formatters() -> IdeResult<Vec<crate::plugins::language_features::FormatterChoice>>",
+          "body_sha256": "035a1e48fae011976d3c87b74fa3548efd6071820daa6d8253d3f20bc94c997d",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "plugin_formatters",
+          "is_test": false
+        },
+        {
+          "id": "L2413:a_completion_word_is_its_line_and_what_precedes_it",
+          "name": "a_completion_word_is_its_line_and_what_precedes_it",
+          "line": 2413,
+          "end_line": 2429,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_completion_word_is_its_line_and_what_precedes_it()",
+          "body_sha256": "aa863b89bdb727c8695743e3ce56cdaf4a98e3c2446df3a01bc280140a937db9",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::a_completion_word_is_its_line_and_what_precedes_it",
+          "is_test": true
+        },
+        {
+          "id": "L2433:python_optimize_imports_without_a_server_runs_ruff_on_the_unsaved_text",
+          "name": "python_optimize_imports_without_a_server_runs_ruff_on_the_unsaved_text",
+          "line": 2433,
+          "end_line": 2524,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[tokio::test]\n    async fn python_optimize_imports_without_a_server_runs_ruff_on_the_unsaved_text()",
+          "body_sha256": "8536d63f18fbe21cebc2e34ff10aa72737befb247d24fe7acec93567c0bff041",
+          "attributes": [
+            "[cfg(unix)]",
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::python_optimize_imports_without_a_server_runs_ruff_on_the_unsaved_text",
+          "is_test": true
+        },
+        {
+          "id": "L2527:action_stub",
+          "name": "action_stub",
+          "line": 2527,
+          "end_line": 2540,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    fn action_stub() -> CodeAction",
+          "body_sha256": "5a29500249e9f1a856b2ce1ea37a5f44c6a7b1e7915e6b4f2ed699856f00ead5",
+          "attributes": [
+            "[cfg(unix)]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::action_stub",
+          "is_test": true
+        },
+        {
+          "id": "L2543:language_features_merge_without_overwriting_lsp_ranges_or_masking_errors",
+          "name": "language_features_merge_without_overwriting_lsp_ranges_or_masking_errors",
+          "line": 2543,
+          "end_line": 2566,
+          "has_body": true,
+          "signature": "#[test]\n    fn language_features_merge_without_overwriting_lsp_ranges_or_masking_errors()",
+          "body_sha256": "475a385c93ab2b78114b9e11b4317eab66fca20ef3f4ccafc5b0bc4489a0fc13",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::language_features_merge_without_overwriting_lsp_ranges_or_masking_errors",
+          "is_test": true
+        },
+        {
+          "id": "L2571:indexed_names_survive_native_refusal_without_hiding_cancellation_or_staleness",
+          "name": "indexed_names_survive_native_refusal_without_hiding_cancellation_or_staleness",
+          "line": 2571,
+          "end_line": 2583,
+          "has_body": true,
+          "signature": "#[test]\n    fn indexed_names_survive_native_refusal_without_hiding_cancellation_or_staleness()",
+          "body_sha256": "fc62a7227ebc93d6e67b2d4459690f743cd4f4c44c4f45c8a6dc653ba99d9883",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::indexed_names_survive_native_refusal_without_hiding_cancellation_or_staleness",
+          "is_test": true
+        },
+        {
+          "id": "L2586:indexed_results_merge_with_lsp_locations_edits_and_incompleteness",
+          "name": "indexed_results_merge_with_lsp_locations_edits_and_incompleteness",
+          "line": 2586,
+          "end_line": 2694,
+          "has_body": true,
+          "signature": "#[test]\n    fn indexed_results_merge_with_lsp_locations_edits_and_incompleteness()",
+          "body_sha256": "3bee04b7b19c321a6c6c29000c556c351fecda41f32feddc88a036a6900dbe07",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::indexed_results_merge_with_lsp_locations_edits_and_incompleteness",
+          "is_test": true
+        },
+        {
+          "id": "L2697:indexed_edits_yield_to_native_intersections_but_keep_boundary_insertions",
+          "name": "indexed_edits_yield_to_native_intersections_but_keep_boundary_insertions",
+          "line": 2697,
+          "end_line": 2756,
+          "has_body": true,
+          "signature": "#[test]\n    fn indexed_edits_yield_to_native_intersections_but_keep_boundary_insertions()",
+          "body_sha256": "85b75a8d5ba975531bd6395fa907a50e48a3fd867e4b526a8b3d6ab7c9a0ca07",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::indexed_edits_yield_to_native_intersections_but_keep_boundary_insertions",
+          "is_test": true
+        },
+        {
+          "id": "L2759:a_plugin_action_with_data_and_no_edits_is_resolved_by_its_plugin",
+          "name": "a_plugin_action_with_data_and_no_edits_is_resolved_by_its_plugin",
+          "line": 2759,
+          "end_line": 2779,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_plugin_action_with_data_and_no_edits_is_resolved_by_its_plugin()",
+          "body_sha256": "79ed11f3763dbc8aebceac9784e42bde16f4580357f04bde2448771cb91c4b07",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::a_plugin_action_with_data_and_no_edits_is_resolved_by_its_plugin",
+          "is_test": true
+        },
+        {
+          "id": "L2782:plugin_definitions_own_strings_and_join_the_server_elsewhere",
+          "name": "plugin_definitions_own_strings_and_join_the_server_elsewhere",
+          "line": 2782,
+          "end_line": 2814,
+          "has_body": true,
+          "signature": "#[test]\n    fn plugin_definitions_own_strings_and_join_the_server_elsewhere()",
+          "body_sha256": "1bdb6801ea23a78eedab507e1fd58cb5f88a386211b3e00ff4bfcfbf1e97a0a8",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::plugin_definitions_own_strings_and_join_the_server_elsewhere",
+          "is_test": true
+        },
+        {
+          "id": "L2817:declaration_names_are_told_apart_from_uses",
+          "name": "declaration_names_are_told_apart_from_uses",
+          "line": 2817,
+          "end_line": 2832,
+          "has_body": true,
+          "signature": "#[test]\n    fn declaration_names_are_told_apart_from_uses()",
+          "body_sha256": "4f01cc4031cf7f6d78cf9b016ac257fe6b60fb751aff0ebcd6fb156898ac2f19",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::declaration_names_are_told_apart_from_uses",
+          "is_test": true
+        },
+        {
+          "id": "L2835:positions_inside_string_literals_are_told_apart",
+          "name": "positions_inside_string_literals_are_told_apart",
+          "line": 2835,
+          "end_line": 2850,
+          "has_body": true,
+          "signature": "#[test]\n    fn positions_inside_string_literals_are_told_apart()",
+          "body_sha256": "f7ff55d3f85844ff46bc20c4dec3574261335bc521b2bd45f996c808891a7c08",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::positions_inside_string_literals_are_told_apart",
+          "is_test": true
+        },
+        {
+          "id": "L2853:indexed_names_on_code_identifiers_are_told_apart_from_strings_and_comments",
+          "name": "indexed_names_on_code_identifiers_are_told_apart_from_strings_and_comments",
+          "line": 2853,
+          "end_line": 2920,
+          "has_body": true,
+          "signature": "#[test]\n    fn indexed_names_on_code_identifiers_are_told_apart_from_strings_and_comments()",
+          "body_sha256": "3f98140d2b7cdf91cc0d8d45a8cd1eb0ad615aa3ce80665acd01b9c6695ee5ff",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::indexed_names_on_code_identifiers_are_told_apart_from_strings_and_comments",
+          "is_test": true
+        },
+        {
+          "id": "L2923:generated_ide_helpers_give_way_to_real_declarations",
+          "name": "generated_ide_helpers_give_way_to_real_declarations",
+          "line": 2923,
+          "end_line": 2940,
+          "has_body": true,
+          "signature": "#[test]\n    fn generated_ide_helpers_give_way_to_real_declarations()",
+          "body_sha256": "13ab2d31af4dc7fa95bc81a3d6a1352f7b59f29a98b88700fcbf1fd80fc01d30",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::generated_ide_helpers_give_way_to_real_declarations",
+          "is_test": true
+        },
+        {
+          "id": "L2944:plugins_file_actions_confine_content_writes_and_preserve_link_entries",
+          "name": "plugins_file_actions_confine_content_writes_and_preserve_link_entries",
+          "line": 2944,
+          "end_line": 2989,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn plugins_file_actions_confine_content_writes_and_preserve_link_entries()",
+          "body_sha256": "0f77ad9db581574e1342923d617b8c7f02ab2f0e8a3381ee876e1f5bd5f5289d",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::plugins_file_actions_confine_content_writes_and_preserve_link_entries",
+          "is_test": true
+        },
+        {
+          "id": "L2992:a_plugin_action_maps_its_file_operations_before_its_edits_and_stays_in_the_project",
+          "name": "a_plugin_action_maps_its_file_operations_before_its_edits_and_stays_in_the_project",
+          "line": 2992,
+          "end_line": 3066,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_plugin_action_maps_its_file_operations_before_its_edits_and_stays_in_the_project()",
+          "body_sha256": "cd54b44eb1b7bf5a63a147481fbec690f474b998ecdbf9cbb623980ec34eaf93",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::a_plugin_action_maps_its_file_operations_before_its_edits_and_stays_in_the_project",
+          "is_test": true
+        },
+        {
+          "id": "L3072:a_plugin_edits_only_action_stays_in_the_project_and_off_git",
+          "name": "a_plugin_edits_only_action_stays_in_the_project_and_off_git",
+          "line": 3072,
+          "end_line": 3101,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_plugin_edits_only_action_stays_in_the_project_and_off_git()",
+          "body_sha256": "90a959ec1fae33dc2ded233cc090bfda45e034dbe714695bfbfceccd1bd11340",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::a_plugin_edits_only_action_stays_in_the_project_and_off_git",
+          "is_test": true
+        },
+        {
+          "id": "L3106:a_plugin_action_reaches_the_content_roots_but_not_their_git",
+          "name": "a_plugin_action_reaches_the_content_roots_but_not_their_git",
+          "line": 3106,
+          "end_line": 3141,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_plugin_action_reaches_the_content_roots_but_not_their_git()",
+          "body_sha256": "49be8550b077a882c10d6dbeeb6d8c11fd82988b42071aa2a5053ae44bb48088",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::a_plugin_action_reaches_the_content_roots_but_not_their_git",
+          "is_test": true
+        },
+        {
+          "id": "L3146:a_plugin_action_cannot_change_or_open_git_files",
+          "name": "a_plugin_action_cannot_change_or_open_git_files",
+          "line": 3146,
+          "end_line": 3238,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_plugin_action_cannot_change_or_open_git_files()",
+          "body_sha256": "8b943bfcc46265e95fcf90a2445a6cefefca2545470e202f23a5301ec76df76a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::a_plugin_action_cannot_change_or_open_git_files",
+          "is_test": true
+        },
+        {
+          "id": "L3241:every_completion_kind_the_plugin_api_documents_is_understood",
+          "name": "every_completion_kind_the_plugin_api_documents_is_understood",
+          "line": 3241,
+          "end_line": 3258,
+          "has_body": true,
+          "signature": "#[test]\n    fn every_completion_kind_the_plugin_api_documents_is_understood()",
+          "body_sha256": "12c767c135ba08c370ca5b1c9b16a51ce9d04096857ce2972ef9249bc0315707",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2411
+            }
+          ],
+          "qualified_name": "tests::every_completion_kind_the_plugin_api_documents_is_understood",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L142:CompletionWord",
+          "name": "CompletionWord",
+          "kind": "struct",
+          "line": 142,
+          "end_line": 145,
+          "attributes": [
+            "[derive(Clone,Debug,PartialEq,Eq)]"
+          ],
+          "signature": "#[derive(Clone, Debug, PartialEq, Eq)]\npub(crate) struct CompletionWord",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "CompletionWord",
+          "is_test": false
+        },
+        {
+          "id": "L173:CompletionSession",
+          "name": "CompletionSession",
+          "kind": "struct",
+          "line": 173,
+          "end_line": 180,
+          "attributes": [],
+          "signature": "pub(crate) struct CompletionSession",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "CompletionSession",
+          "is_test": false
+        },
+        {
+          "id": "L251:PLUGIN_SERVER",
+          "name": "PLUGIN_SERVER",
+          "kind": "const",
+          "line": 251,
+          "end_line": 251,
+          "attributes": [],
+          "signature": "const PLUGIN_SERVER: ServerId = ServerId(0)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "PLUGIN_SERVER",
+          "is_test": false
+        },
+        {
+          "id": "L255:PluginActionRef",
+          "name": "PluginActionRef",
+          "kind": "struct",
+          "line": 255,
+          "end_line": 263,
+          "attributes": [
+            "[derive(serde::Serialize,serde::Deserialize)]"
+          ],
+          "signature": "#[derive(serde::Serialize, serde::Deserialize)]\nstruct PluginActionRef",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "PluginActionRef",
+          "is_test": false
+        },
+        {
+          "id": "L1075:ORGANIZE_IMPORTS",
+          "name": "ORGANIZE_IMPORTS",
+          "kind": "const",
+          "line": 1075,
+          "end_line": 1075,
+          "attributes": [],
+          "signature": "const ORGANIZE_IMPORTS: &str = \"source.organizeImports\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "ORGANIZE_IMPORTS",
+          "is_test": false
+        },
+        {
+          "id": "L1076:RUFF_ORGANIZE_IMPORTS",
+          "name": "RUFF_ORGANIZE_IMPORTS",
+          "kind": "const",
+          "line": 1076,
+          "end_line": 1076,
+          "attributes": [],
+          "signature": "pub(crate) const RUFF_ORGANIZE_IMPORTS: &str = \"source.organizeImports.ruff\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "RUFF_ORGANIZE_IMPORTS",
+          "is_test": false
+        },
+        {
+          "id": "L2329:PluginLanguageVisuals",
+          "name": "PluginLanguageVisuals",
+          "kind": "struct",
+          "line": 2329,
+          "end_line": 2335,
+          "attributes": [
+            "[derive(Clone,Debug,serde::Serialize,serde::Deserialize,specta::Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, serde::Serialize, serde::Deserialize, specta::Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct PluginLanguageVisuals",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "PluginLanguageVisuals",
+          "is_test": false
+        },
+        {
+          "id": "L2411:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 2411,
+          "end_line": 3259,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 13,
+          "end_line": 13,
+          "kind": "line",
+          "text": "/// Select an embedded server only for point requests; formatting and rename keep the host.",
+          "sha256": "6b6a1ff88a179f7af40f2e359788e0be7b9331c1ebc615db77218e66a3049643"
+        },
+        {
+          "id": 2,
+          "line": 74,
+          "end_line": 74,
+          "kind": "line",
+          "text": "// Typing on in a word whose list only some plugins marked incomplete: ask those plugins",
+          "sha256": "3e632c102accf2b0bd342ab311e0ac11424e17f5bb80dee6c786666480757768"
+        },
+        {
+          "id": 3,
+          "line": 75,
+          "end_line": 75,
+          "kind": "line",
+          "text": "// again and keep the rest (the language server's list, the other plugins' items).",
+          "sha256": "af0821b948987a703bc30dc303df0cb6eaf3e246a4f00f642da45d1d4fe7d6ad"
+        },
+        {
+          "id": 4,
+          "line": 109,
+          "end_line": 109,
+          "kind": "line",
+          "text": "// Plugin providers (`[[contributes.providers]]`) add theirs.",
+          "sha256": "c488ec15cf90b82c6998f1e93474d59c1bf81a5c4e0b78b139b31d665833a554"
+        },
+        {
+          "id": 5,
+          "line": 129,
+          "end_line": 129,
+          "kind": "line",
+          "text": "// Only a complete server list can be kept; else typing on asks everyone, as before.",
+          "sha256": "a22e2e5a95a94557604849f9afe3d8367a223927246936c99515736a2c970440"
+        },
+        {
+          "id": 6,
+          "line": 140,
+          "end_line": 140,
+          "kind": "line",
+          "text": "/// The word completion is asked in: its line and the line's text before the word.",
+          "sha256": "77a2d2ee970485bbf09d2fb9f332cc949df1a2d666c33268e31e5e664ccb0550"
+        },
+        {
+          "id": 7,
+          "line": 148,
+          "end_line": 148,
+          "kind": "line",
+          "text": "/// The identifier ending at `pos` in `text` (possibly empty, right after a `.`).",
+          "sha256": "63215137797af9f46e49939659b6bf40acfce9a2f2944c45fc2f9675c2e2a6ed"
+        },
+        {
+          "id": 8,
+          "line": 171,
+          "end_line": 171,
+          "kind": "line",
+          "text": "/// A completion whose list some plugins marked incomplete (API 1.16): while the user types on in",
+          "sha256": "79f8f212b1aef2268e3fe9415ef7ae5faee63a05e9f9b842bd3e2114c79bf9bd"
+        },
+        {
+          "id": 9,
+          "line": 172,
+          "end_line": 172,
+          "kind": "line",
+          "text": "/// the same word, only those plugins are asked again.",
+          "sha256": "f5ff770df8dbed244aa4aa988672fd73eb256b9c940c28b7f5702da99e9bed85"
+        },
+        {
+          "id": 10,
+          "line": 176,
+          "end_line": 176,
+          "kind": "line",
+          "text": "/// The language server's list (complete) and the other plugins' items.",
+          "sha256": "8feda0288123a2f91e51c4ac223e4adef48136e9e1d22c01ead97e4635e451c0"
+        },
+        {
+          "id": 11,
+          "line": 178,
+          "end_line": 178,
+          "kind": "line",
+          "text": "/// The plugins asked again.",
+          "sha256": "a3f9a1b91fbbf47f254d79ae623f084a9bda16427de8e5d8cb421aa3bce15fde"
+        },
+        {
+          "id": 12,
+          "line": 188,
+          "end_line": 188,
+          "kind": "line",
+          "text": "/// The plugin host and the document, when some plugin provides `kind`.",
+          "sha256": "8b6c3fd86cb1e15b218d1b85ab8566b8fc1bbb499517842e303387570b4f28a4"
+        },
+        {
+          "id": 13,
+          "line": 206,
+          "end_line": 206,
+          "kind": "line",
+          "text": "/// Plugin calls block (the plugin's actor thread does the work).",
+          "sha256": "18cbe0c1f6cba5ed00ea44fac93ac0df4172ab668bc798aa86a39ec6b7840a89"
+        },
+        {
+          "id": 14,
+          "line": 249,
+          "end_line": 249,
+          "kind": "line",
+          "text": "/// Items from plugins (and the host's own Ruff Optimize Imports) carry no server: commands don't apply, and a code",
+          "sha256": "1e8011793834316e9c8dfafff7a4f2a8cebbc6ea68b404ec2377f8f9b249eea3"
+        },
+        {
+          "id": 15,
+          "line": 250,
+          "end_line": 250,
+          "kind": "line",
+          "text": "/// action is resolved by the plugin named in its `data` ([`PluginActionRef`]).",
+          "sha256": "dd653cefd557e3b728310a23e7ce7bd18e8c4843476313dfc25c92f7ce808989"
+        },
+        {
+          "id": 16,
+          "line": 253,
+          "end_line": 253,
+          "kind": "line",
+          "text": "/// `data` of a plugin's code action whose edits it computes when picked.",
+          "sha256": "7c9b1a1425213638c2331b954064b5fe13276590055b026d7cfd88d20ef9645d"
+        },
+        {
+          "id": 17,
+          "line": 258,
+          "end_line": 258,
+          "kind": "line",
+          "text": "/// Opened once the action is applied.",
+          "sha256": "fa4492fa8c37934b814138865b562c51822362f1a77b186dd56c71a93aeeed44"
+        },
+        {
+          "id": 18,
+          "line": 260,
+          "end_line": 260,
+          "kind": "line",
+          "text": "/// Listed by the plugin's `file-actions` export, which resolves it.",
+          "sha256": "6ead218d78f4ad54d543fddc52d1b88ab40e7e1e0d693e74cf12212843215e1e"
+        },
+        {
+          "id": 19,
+          "line": 265,
+          "end_line": 265,
+          "kind": "line",
+          "text": "/// A plugin's `completion-item.kind` (wit/providers.wit lists them).",
+          "sha256": "4f378b1c8a27b29b9d4b2cc901cd8740b7c958e27a4b7a539522f982636e2a78"
+        },
+        {
+          "id": 20,
+          "line": 322,
+          "end_line": 322,
+          "kind": "line",
+          "text": "/// Inline (ghost text) suggestions at `pos`; `automatic` when triggered by typing.",
+          "sha256": "1da953aededaf702c7705fa527bbcb307f462db701dcfa7af37d4c41eaa09e4b"
+        },
+        {
+          "id": 21,
+          "line": 335,
+          "end_line": 335,
+          "kind": "line",
+          "text": "// Plugins: cancelled (cooperatively) when the editor cancels the request.",
+          "sha256": "025882808191eabdd488ecee12442cfb0d1730d380c997f18529e278906bda1d"
+        },
+        {
+          "id": 22,
+          "line": 416,
+          "end_line": 416,
+          "kind": "line",
+          "text": "/// The Flutter Property Editor's arguments of the call at `pos`.",
+          "sha256": "8ab99f2a717f50352593638a6f0a9045080e6f38cb7bc83e9d3ae233ae17ec09"
+        },
+        {
+          "id": 23,
+          "line": 427,
+          "end_line": 427,
+          "kind": "line",
+          "text": "/// Sets an argument of the call at `pos`; the edit reaches the document as the server's",
+          "sha256": "43112dedabe6c2f1101460dc52aae68ffe58c77b3d23bf85b5744b17edb6aa36"
+        },
+        {
+          "id": 24,
+          "line": 428,
+          "end_line": 428,
+          "kind": "line",
+          "text": "/// `workspace/applyEdit`, undoable like any other.",
+          "sha256": "8387164ef615e27e2f01d48fc95950dbd2232f7c3d36db24b09c37286b31dbc6"
+        },
+        {
+          "id": 25,
+          "line": 444,
+          "end_line": 444,
+          "kind": "line",
+          "text": "// ⌘B on a declaration shows its usages, also when a plugin's index links the name elsewhere",
+          "sha256": "19e3f48e30cc68afc4d15e6b96e7212be694f9a1d5054cc2e5291d87c59332a4"
+        },
+        {
+          "id": 26,
+          "line": 445,
+          "end_line": 445,
+          "kind": "line",
+          "text": "// (a MyBatis mapper method to its XML statement): the server's answer comes along for the",
+          "sha256": "fd61167a4cb522321b792ee16e0b7aa96d8f7b397fb33c8a9b1bc96ed2f06183"
+        },
+        {
+          "id": 27,
+          "line": 446,
+          "end_line": 446,
+          "kind": "line",
+          "text": "// editor to tell.",
+          "sha256": "6fa5cb6e2ea189ad2f3d090f16b490b9892744d475cb7feceb9b04b1b26328ba"
+        },
+        {
+          "id": 28,
+          "line": 453,
+          "end_line": 453,
+          "kind": "line",
+          "text": "// A notebook cell is a language-server document only: no plugin navigates in it.",
+          "sha256": "0ff9e6211a775adb5069a928ad6588c704c8f28b0b076bf7937076aa04e3df31"
+        },
+        {
+          "id": 29,
+          "line": 483,
+          "end_line": 483,
+          "kind": "line",
+          "text": "// A Maven placeholder (`@profileActive@` in `application.yml` or `.properties`) navigates to its pom.",
+          "sha256": "e07de72c803960b8917e3152529ddc729b9cd69ae4e3f621bdae9b99af6c8c7c"
+        },
+        {
+          "id": 30,
+          "line": 503,
+          "end_line": 503,
+          "kind": "line",
+          "text": "/// Whether the syntax tree puts the identifier at `pos` as a declaration's name (`int f()`'s `f`).",
+          "sha256": "e334017676c94b64b9671436308d7219d665d25fd6598aa1e45715be7dbe4447"
+        },
+        {
+          "id": 31,
+          "line": 600,
+          "end_line": 600,
+          "kind": "line",
+          "text": "/// Gutter markers of plugin `line-markers` providers for an open document.",
+          "sha256": "d628ccbc6a7912e9cf2a738204c68cf9972fac2ea584bd1781bf86cbdd3025ee"
+        },
+        {
+          "id": 32,
+          "line": 623,
+          "end_line": 623,
+          "kind": "line",
+          "text": "/// Where other files import the document's file (Find Usages on a file, a Vue component's",
+          "sha256": "ae9db4e27900a264501deddb1e1780d88237f23e7c6b3292ff277e6aaf84e41c"
+        },
+        {
+          "id": 33,
+          "line": 624,
+          "end_line": 624,
+          "kind": "line",
+          "text": "/// usages). Cancel with `cancel_request(request)`.",
+          "sha256": "ef137af92a92a61882e7ff539102249d1edf4c97a9d2114b3758dd9516732350"
+        },
+        {
+          "id": 34,
+          "line": 642,
+          "end_line": 642,
+          "kind": "line",
+          "text": "/// Implementations of the symbols at `positions`, one list per position (the",
+          "sha256": "e1786d974ef48bd329521d35005aefafd3f45ff472df91606aa4ce9b1a16204d"
+        },
+        {
+          "id": 35,
+          "line": 643,
+          "end_line": 643,
+          "kind": "line",
+          "text": "/// editor's \"is implemented / overridden\" gutter markers). Cancel with",
+          "sha256": "b5a1385c884b682b53a9cee1044d54c4773e94cf4050f5343edaeab26087bca8"
+        },
+        {
+          "id": 36,
+          "line": 644,
+          "end_line": 644,
+          "kind": "line",
+          "text": "/// `cancel_request(request)`.",
+          "sha256": "c4a5ef7fd31e675e89b41b0ce76b344b06a59d5ada82ed14b27e43fc44e4a6f6"
+        },
+        {
+          "id": 37,
+          "line": 712,
+          "end_line": 712,
+          "kind": "line",
+          "text": "/// Refines the implementations `targets` of the method at `pos` to their declarations (Java",
+          "sha256": "1e59da8e6c41e0d2b381aca27c0642753f6d5a2b5e0b72a9c5d8e4807055b717"
+        },
+        {
+          "id": 38,
+          "line": 713,
+          "end_line": 713,
+          "kind": "line",
+          "text": "/// dependencies' class files point at the start of the class). Cancel with",
+          "sha256": "d5cdfa1548bfdb430b9c1efcb6abff776fc89af05be2932771a448084f6103dd"
+        },
+        {
+          "id": 39,
+          "line": 714,
+          "end_line": 714,
+          "kind": "line",
+          "text": "/// `cancel_request(request)`.",
+          "sha256": "c4a5ef7fd31e675e89b41b0ce76b344b06a59d5ada82ed14b27e43fc44e4a6f6"
+        },
+        {
+          "id": 40,
+          "line": 731,
+          "end_line": 731,
+          "kind": "line",
+          "text": "/// Go to Implementation of the symbol at `pos`. Implementations found before a",
+          "sha256": "c4186cb8758b0f1517c2ce45877d9f3de544550efc1fe0cb0bba60fcd6d0c0c4"
+        },
+        {
+          "id": 41,
+          "line": 732,
+          "end_line": 732,
+          "kind": "line",
+          "text": "/// slower search for the rest arrive on `on_partial`; the result has them all.",
+          "sha256": "03e91da3020e5e009bc7ba90ee50adf8fdd934bbabb3f77e9403f639c8e96db4"
+        },
+        {
+          "id": 42,
+          "line": 733,
+          "end_line": 733,
+          "kind": "line",
+          "text": "/// Cancel with `cancel_request(request)`.",
+          "sha256": "950de1d239610d2ddc58d0148db4495a841865b2b06d4d5c269003ffe5d915cb"
+        },
+        {
+          "id": 43,
+          "line": 743,
+          "end_line": 743,
+          "kind": "line",
+          "text": "// Java: the project's implementations arrive before the dependencies'.",
+          "sha256": "8cf2f22d39cf8c69667035a92342309c4637555da34a3d87695cde5437cb677b"
+        },
+        {
+          "id": 44,
+          "line": 759,
+          "end_line": 759,
+          "kind": "line",
+          "text": "/// Contents of a read-only language-server document, including JDT library",
+          "sha256": "f7aa3050f74e89bfd3070f7f8ed58076e40ddd028107f9b8915449a11f8a47af"
+        },
+        {
+          "id": 45,
+          "line": 760,
+          "end_line": 760,
+          "kind": "line",
+          "text": "/// classes and disk class files. Cached per project.",
+          "sha256": "37bda43d6b56cf5cb02a8261086f61018bfa4c27ce39f7f0baf5ba8650cbe620"
+        },
+        {
+          "id": 46,
+          "line": 771,
+          "end_line": 771,
+          "kind": "line",
+          "text": "// Whether this class belongs to the project's Maven local repository.",
+          "sha256": "7864ae231ad84a6850d46059cbaae9e0ef0b59c1c4e2e5a1d06dc47f2d685cc9"
+        },
+        {
+          "id": 47,
+          "line": 796,
+          "end_line": 796,
+          "kind": "line",
+          "text": "// Download with the project's Maven configuration, or attach an archive selected by the user.",
+          "sha256": "62823a15b775b7f3f22a0215978ed31fabcdb6615b7d39c1ef9600810f9073f9"
+        },
+        {
+          "id": 48,
+          "line": 849,
+          "end_line": 849,
+          "kind": "line",
+          "text": "// Opens compiled classes through JDT as decompiled class documents.",
+          "sha256": "1369cc16926a894c5e20fe2afa6c0ced4f71ba1546f5def2638c161a6a678d10"
+        },
+        {
+          "id": 49,
+          "line": 854,
+          "end_line": 854,
+          "kind": "line",
+          "text": "/// References of the symbol at `pos`. `project_wide` also searches project files",
+          "sha256": "84d4ae1b4be0c67c54eb5e6e3991769d847dfbb43e3650f319c51b8cf6c2e6c9"
+        },
+        {
+          "id": 50,
+          "line": 855,
+          "end_line": 855,
+          "kind": "line",
+          "text": "/// outside the language server's analysis scope; bulk scans over many symbols",
+          "sha256": "9f796dac0a8010f435119c0bbe5aa62efb06d3bfda5492547c55327da2cfaf15"
+        },
+        {
+          "id": 51,
+          "line": 856,
+          "end_line": 856,
+          "kind": "line",
+          "text": "/// leave it off. Java, `project_wide`: without `libraries`, the dependencies and the JDK",
+          "sha256": "9257cc0149a5ba97db25de83640c6cb833e845f11cf88087f53a50ccb1e6343e"
+        },
+        {
+          "id": 52,
+          "line": 857,
+          "end_line": 857,
+          "kind": "line",
+          "text": "/// are not searched; with it, those found in the sources arrive on `on_partial` before",
+          "sha256": "bab159e7796dc5ff1714072758d8cf2d1fb83b7b57ca0fd873a10cbbe55c17a9"
+        },
+        {
+          "id": 53,
+          "line": 858,
+          "end_line": 858,
+          "kind": "line",
+          "text": "/// the slower search for the rest, and the result has them all. Cancel with",
+          "sha256": "5fc139a4ed641e9da8a186de906c677b004c95faf4253d98445f454427de5632"
+        },
+        {
+          "id": 54,
+          "line": 859,
+          "end_line": 859,
+          "kind": "line",
+          "text": "/// `cancel_request(request)`.",
+          "sha256": "c4a5ef7fd31e675e89b41b0ce76b344b06a59d5ada82ed14b27e43fc44e4a6f6"
+        },
+        {
+          "id": 55,
+          "line": 873,
+          "end_line": 873,
+          "kind": "line",
+          "text": "// Java: without `libraries`, the dependencies and the JDK are not searched.",
+          "sha256": "46e9ffaee343c94416dc8d5c43cf117c6cd0b63ec2d9d68f2ca46aa048f658b5"
+        },
+        {
+          "id": 56,
+          "line": 924,
+          "end_line": 924,
+          "kind": "line",
+          "text": "/// Native servers can decline names owned by indexers. A failed native query",
+          "sha256": "1ff17994800c31bce22267dd88cded9e47a4bbd76bc4c347e4e8e10db62e38f3"
+        },
+        {
+          "id": 57,
+          "line": 925,
+          "end_line": 925,
+          "kind": "line",
+          "text": "/// keeps the graph usable but must not look like a complete merged result.",
+          "sha256": "c78725a71396c9cd2434c8e58f9c982b68f65dab9e00afe7e36330089e159e04"
+        },
+        {
+          "id": 58,
+          "line": 1078,
+          "end_line": 1078,
+          "kind": "line",
+          "text": "/// `result` and, when organize imports is asked for and no server offers it, Ruff's Optimize",
+          "sha256": "6f56204d1d695c6f3e6e2613f2461e58c8f40c15a84db3e6a00f0b4c817e843a"
+        },
+        {
+          "id": 59,
+          "line": 1079,
+          "end_line": 1079,
+          "kind": "line",
+          "text": "/// Imports for a Python file: for the editor and for the MCP tools alike.",
+          "sha256": "24edad505ecedb32bf3104ca22e39eb4a2360643ac46be27e631bcd09d474850"
+        },
+        {
+          "id": 60,
+          "line": 1094,
+          "end_line": 1094,
+          "kind": "line",
+          "text": "// A missing provider permits a fallback. Stale, invalid and cancelled requests must still fail.",
+          "sha256": "aeacfedac7f471bde1c849cd83972c3bbfdd1f98dc90ff7c6150c4bbcd51a318"
+        },
+        {
+          "id": 61,
+          "line": 1112,
+          "end_line": 1112,
+          "kind": "line",
+          "text": "/// Optimize Imports with Ruff's CLI for a Python file no language server organizes; a missing Ruff",
+          "sha256": "3ad625a89ddc932f5f9e0ad297a33aafa5b0d1ba50810ff6c1f28da821095902"
+        },
+        {
+          "id": 62,
+          "line": 1113,
+          "end_line": 1113,
+          "kind": "line",
+          "text": "/// is a disabled action that says so. Like a plugin's, the action carries its edit and is applied as is.",
+          "sha256": "25594a67f603262d420edbe88220a6618fc2504ca7a38925251a3695491a4767"
+        },
+        {
+          "id": 63,
+          "line": 1145,
+          "end_line": 1145,
+          "kind": "line",
+          "text": "/// Where a plugin's code action may change or open files: the project root and its content",
+          "sha256": "1457fc9d105fc724823de9a6b1917878aba10a48334931fa9a69af3a1686a1d1"
+        },
+        {
+          "id": 64,
+          "line": 1146,
+          "end_line": 1146,
+          "kind": "line",
+          "text": "/// roots (a group's members, extra Project Structure folders), never git's own files.",
+          "sha256": "0afcd42df33a55f9338ed9837a873af442d30f2baa6a2e80b53aba3e83c60b22"
+        },
+        {
+          "id": 65,
+          "line": 1157,
+          "end_line": 1157,
+          "kind": "line",
+          "text": "// With `data` and nothing to apply, the plugin computes the edits when the action is picked.",
+          "sha256": "028353ad845b776d9323e1908fe4645e74f9153c42669f5b37cdaacf7dc2027a"
+        },
+        {
+          "id": 66,
+          "line": 1185,
+          "end_line": 1185,
+          "kind": "line",
+          "text": "/// The action's file operations, then its text edits, as one workspace edit's files, and the",
+          "sha256": "52b32e7aa1ae9724099e65bf45f87ec3cc9b1ce9d9c55789902dc3c61288d9d4"
+        },
+        {
+          "id": 67,
+          "line": 1186,
+          "end_line": 1186,
+          "kind": "line",
+          "text": "/// file to open. Every path stays inside `roots` (the project root first) and off git's own",
+          "sha256": "f6dcc0d7fd73fb97809ca2cc193501fc2660993489b79f28a1a0ca84fa037a90"
+        },
+        {
+          "id": 68,
+          "line": 1187,
+          "end_line": 1187,
+          "kind": "line",
+          "text": "/// files: one that does not disables the action.",
+          "sha256": "6091b1272568698c5ec3b4b3d9ff83ebfe455de20ac45abcb8c958601419987d"
+        },
+        {
+          "id": 69,
+          "line": 1228,
+          "end_line": 1228,
+          "kind": "line",
+          "text": "// Opening a file hands its text to the plugin, so a link is judged by the file it leads to.",
+          "sha256": "8959a9637c5996690bb3775f24ca22b9ebaf553a88e20c3588b023058737cb90"
+        },
+        {
+          "id": 70,
+          "line": 1233,
+          "end_line": 1233,
+          "kind": "line",
+          "text": "/// A code action resolved by whoever offered it: its language server, or",
+          "sha256": "0a149d6cb90c8402f3c70fd9de5a51da14566f0d175cf67f2eae433699cefdf4"
+        },
+        {
+          "id": 71,
+          "line": 1234,
+          "end_line": 1234,
+          "kind": "line",
+          "text": "/// the plugin its `data` names.",
+          "sha256": "a5d6fd494b2412a0a983b2f1580a1509af5c584319a2745315d2fbf57a25bdf8"
+        },
+        {
+          "id": 72,
+          "line": 1262,
+          "end_line": 1262,
+          "kind": "line",
+          "text": "/// Cancellable code actions with the kinds the servers advertise (Refactor This, refactoring availability).",
+          "sha256": "8f3ecc9145ffeabab669fe031d8aae7030c24d31080b442a04eff08eb003a4cf"
+        },
+        {
+          "id": 73,
+          "line": 1292,
+          "end_line": 1292,
+          "kind": "line",
+          "text": "/// Resolves a code action's edit without applying it (intention preview).",
+          "sha256": "1760248bcec23db1dc2d19f7bdc83664b5240193d8e8e10e32ddbf09d3958e71"
+        },
+        {
+          "id": 74,
+          "line": 1310,
+          "end_line": 1310,
+          "kind": "line",
+          "text": "/// Resolves (if needed), applies the edit, then runs the command of a code action.",
+          "sha256": "2a049ba6d8f5287e0208a9b2e197d5373b9e80a625713260bf5d47d16de2cc76"
+        },
+        {
+          "id": 75,
+          "line": 1314,
+          "end_line": 1314,
+          "kind": "line",
+          "text": "// A lazy action may carry a follow-up command beside its unresolved edit (vtsls' refactorings).",
+          "sha256": "323e41a71d1a7dfe81de8a477e734d390cc660e83205c6fab21138d45f3f0bff"
+        },
+        {
+          "id": 76,
+          "line": 1345,
+          "end_line": 1345,
+          "kind": "line",
+          "text": "/// The plugin and the file its action asks to show once applied.",
+          "sha256": "2dcd3ca26ecc0a1345bd152d1634ee46392c86c1322dd363b7f6d85029dc4b88"
+        },
+        {
+          "id": 77,
+          "line": 1354,
+          "end_line": 1354,
+          "kind": "line",
+          "text": "/// Opens the file a plugin's action asked to show, now that the action is applied.",
+          "sha256": "e21911dcf6bd0b302610f68d41ac5045a16fda034492d2543c9a0d96fb470476"
+        },
+        {
+          "id": 78,
+          "line": 1363,
+          "end_line": 1363,
+          "kind": "line",
+          "text": "/// A command after a code action's edit that no server provides: what other editors'",
+          "sha256": "3c39ace24e7bff7438673f2488c1bdfd110126dba486afa0164a27760e500938"
+        },
+        {
+          "id": 79,
+          "line": 1364,
+          "end_line": 1364,
+          "kind": "line",
+          "text": "/// extensions do once the edit is applied (vtsls' `_typescript.didOrganizeImports`). The edit",
+          "sha256": "bc042ad798db551dcff3b779303d32df64cbdd7cbc9df7fe94b879463adb8f41"
+        },
+        {
+          "id": 80,
+          "line": 1365,
+          "end_line": 1365,
+          "kind": "line",
+          "text": "/// is the action; there is nothing to run.",
+          "sha256": "01628075f0f66aa4d31883e9da5e9a750ecd1b74e3336e41eb75eb5752d9ae28"
+        },
+        {
+          "id": 81,
+          "line": 1398,
+          "end_line": 1398,
+          "kind": "line",
+          "text": "/// The Throwable class the caret at `pos` names, for the exception breakpoint intention.",
+          "sha256": "8c20d3f96739e98d2d993fb0cf7f8567ff12e0a12d140b78cee296a8c038754c"
+        },
+        {
+          "id": 82,
+          "line": 1414,
+          "end_line": 1414,
+          "kind": "line",
+          "text": "/// The class at `pos` and the members Pull Members Up / Push Members Down can move.",
+          "sha256": "476849df67c0eba5e44e211d912c5bffb91fe948ac7dc16734933531780cfba6"
+        },
+        {
+          "id": 83,
+          "line": 1431,
+          "end_line": 1431,
+          "kind": "line",
+          "text": "/// Checks Pull Members Up / Push Members Down and computes the edit without applying it.",
+          "sha256": "9cb8133fc63b7def5ae37bbec7fb61f621992c079cf00e723718bb3f714c65ea"
+        },
+        {
+          "id": 84,
+          "line": 1474,
+          "end_line": 1474,
+          "kind": "line",
+          "text": "// The signature of the method at `pos`, for Change Signature.",
+          "sha256": "ec49d1cfc602b453c75538ee7a899685256ffa18915ed25e1b7b5a4732b9eb23"
+        },
+        {
+          "id": 85,
+          "line": 1494,
+          "end_line": 1494,
+          "kind": "line",
+          "text": "// Checks changing the method at `pos` to `signature` and computes the edit without applying it.",
+          "sha256": "279b3b987a37a1c207f37c638e573da13474f065385fe7d96a3fc9bf698b41d8"
+        },
+        {
+          "id": 86,
+          "line": 1534,
+          "end_line": 1534,
+          "kind": "line",
+          "text": "// Where a Java Move code action of `kind` can go; `args` (JSON) carries the code action's own",
+          "sha256": "75da53d79ca021768b371754970c0c130a24b7862528885b7be659ec761d5d9e"
+        },
+        {
+          "id": 87,
+          "line": 1535,
+          "end_line": 1535,
+          "kind": "line",
+          "text": "// arguments back unchanged, and each destination comes back as JSON.",
+          "sha256": "c109c8c998d079104a4b10a473f0553df79c8ccac1210cfbdeba14ed30bd696f"
+        },
+        {
+          "id": 88,
+          "line": 1552,
+          "end_line": 1552,
+          "kind": "line",
+          "text": "// The project's Java source types, for moving a member or type into a class.",
+          "sha256": "61db725639995dea0de006356f36158b9917437f0f76a9bb8cef2eec90ca79b7"
+        },
+        {
+          "id": 89,
+          "line": 1571,
+          "end_line": 1571,
+          "kind": "line",
+          "text": "// Checks a Java move and computes its edit without applying it.",
+          "sha256": "2f650ff722b8e2b37299ef234b5033f6be10ba1dd48b6d103139f8540051a56c"
+        },
+        {
+          "id": 90,
+          "line": 1595,
+          "end_line": 1595,
+          "kind": "line",
+          "text": "// The Java class to extract an interface from: its members and the packages for the interface.",
+          "sha256": "f7001670e9879ca587dcaaaed9e1ee597bae15ce00f0b420155e801eea73f2c2"
+        },
+        {
+          "id": 91,
+          "line": 1616,
+          "end_line": 1616,
+          "kind": "line",
+          "text": "// Checks extracting a Java interface and computes its edit without applying it; `destination`",
+          "sha256": "30b6702dd7cbe9e52d7523bc3c23c36d5000ebca14ca565b56aff2bcc54a739b"
+        },
+        {
+          "id": 92,
+          "line": 1617,
+          "end_line": 1617,
+          "kind": "line",
+          "text": "// is one of the info's packages.",
+          "sha256": "a121cefe358b9735539d66cbbd8247bda5a3f05774674e9c8c028636ba30f778"
+        },
+        {
+          "id": 93,
+          "line": 1633,
+          "end_line": 1633,
+          "kind": "line",
+          "text": "/// Computes the rename edit without applying it, so the UI can preview conflicts.",
+          "sha256": "7060a15bec71c4e2eab2611f7002901f343ee38d01fb8e4beefe7a4094ea750e"
+        },
+        {
+          "id": 94,
+          "line": 1839,
+          "end_line": 1839,
+          "kind": "line",
+          "text": "/// Apply Ruff's safe lint fixes (`ruff check --fix-only`) to the current unsaved Python document.",
+          "sha256": "e6529631baef88e7f80e33f984a9836cdacb5ea0e95cc3c70d84d02278aa43ba"
+        },
+        {
+          "id": 95,
+          "line": 1845,
+          "end_line": 1845,
+          "kind": "line",
+          "text": "/// Apply Ruff's safe lint fixes to a Python text snapshot without writing the file.",
+          "sha256": "d61978559fde81179eef86d27ed2f0d96b62dd040510d92e4faa2c4be90e1ec6"
+        },
+        {
+          "id": 96,
+          "line": 1983,
+          "end_line": 1983,
+          "kind": "line",
+          "text": "/// Links in a document (`href`s, Markdown links, `#include`s…) from its language servers.",
+          "sha256": "7ddf349d21169dc8e917adaab05ed531cf080382f8d1aff88239fcad2327c45d"
+        },
+        {
+          "id": 97,
+          "line": 2015,
+          "end_line": 2015,
+          "kind": "line",
+          "text": "/// Colors in a document from its language servers (Tailwind classes, CSS values…).",
+          "sha256": "b8e9617449d1e0570f99e5fbc5ed76f2d1636efe7150e4f70163ea1626f25283"
+        },
+        {
+          "id": 98,
+          "line": 2021,
+          "end_line": 2021,
+          "kind": "line",
+          "text": "/// How the server that reported `color` writes it with new components.",
+          "sha256": "41ad735e78773eab3a47f6e16d39b407974e8fdf574c80a94532aee687405eb2"
+        },
+        {
+          "id": 99,
+          "line": 2074,
+          "end_line": 2074,
+          "kind": "line",
+          "text": "/// Answers a server's `window/showMessageRequest` question (`null`: dismissed). It runs where the",
+          "sha256": "6e5c4d6bcaadac06eb9efd19df55420eb0fd62a160dc624951c3c5b99e82f645"
+        },
+        {
+          "id": 100,
+          "line": 2075,
+          "end_line": 2075,
+          "kind": "line",
+          "text": "/// language server runs: the question waits in that process, a remote project's server included.",
+          "sha256": "e349a2906108b5a910b686d528ee3e10662441f04d6f4ad7de28f6d88b2b985a"
+        },
+        {
+          "id": 101,
+          "line": 2082,
+          "end_line": 2082,
+          "kind": "line",
+          "text": "/// Re-emits the language servers' current diagnostics (the UI loaded after they arrived).",
+          "sha256": "dd7a9328d7d9bca8687c50ffbf79ef68deec4a3f5cd09fb6f633b3c2a3cab3c5"
+        },
+        {
+          "id": 102,
+          "line": 2100,
+          "end_line": 2100,
+          "kind": "line",
+          "text": "/// Stops a language server; it starts again when a file it serves is opened.",
+          "sha256": "cba3182a047d6c6bb228733a244d4a43c1883110df778fa190bf02d1f6b68cf1"
+        },
+        {
+          "id": 103,
+          "line": 2106,
+          "end_line": 2106,
+          "kind": "line",
+          "text": "/// Restarts the language servers named `name` in every open project, so a tool installed or",
+          "sha256": "0497eeaadca75911e669a85649a3b9963bc28fd1c0b3a8bf2fe2ddd42bae4373"
+        },
+        {
+          "id": 104,
+          "line": 2107,
+          "end_line": 2107,
+          "kind": "line",
+          "text": "/// updated from one window is what all of them run (not only that window's project).",
+          "sha256": "1a22c4edd8070f989adcc367515a4176d8a9098224c21196df46a20886bb0a95"
+        },
+        {
+          "id": 105,
+          "line": 2128,
+          "end_line": 2128,
+          "kind": "line",
+          "text": "/// Applies a (previewed) workspace edit, e.g. after rename confirmation.",
+          "sha256": "5c79f8195ad36837842837fe3fb7d237b2df5062bb75fbca96924778e132dfa4"
+        },
+        {
+          "id": 106,
+          "line": 2139,
+          "end_line": 2139,
+          "kind": "line",
+          "text": "/// [`apply_workspace_edit`] for the MCP server's tools: undoable the same way, but the UI does",
+          "sha256": "b46766a3fa4be23fc2eb435f6d3a9f09ab9fb040547d394d0c2d85f1c4f46aba"
+        },
+        {
+          "id": 107,
+          "line": 2140,
+          "end_line": 2140,
+          "kind": "line",
+          "text": "/// not announce it as a refactoring.",
+          "sha256": "b732c3545ffecf3a256efa61ab87ae9701380940fc5276a5eaca82b0ad7851f8"
+        },
+        {
+          "id": 108,
+          "line": 2150,
+          "end_line": 2150,
+          "kind": "line",
+          "text": "/// Multi-file edits leave a Local History point to go back to.",
+          "sha256": "e97883a5bd0724d7b92a6335babed067f2d8f399b52faf57b88ecb7aecb57fc6"
+        },
+        {
+          "id": 109,
+          "line": 2187,
+          "end_line": 2187,
+          "kind": "line",
+          "text": "/// Runs a server command (`workspace/executeCommand`), e.g. a completion item's",
+          "sha256": "fb82359b6f1e8df493fa610b1ce2216c0b9eaddf0326d4e8bc29ce7d6cc8dd10"
+        },
+        {
+          "id": 110,
+          "line": 2188,
+          "end_line": 2188,
+          "kind": "line",
+          "text": "/// follow-up command. Edits the server requests arrive via `workspace/applyEdit`.",
+          "sha256": "f87c5369f4313d7d19684ca9a8ad207f9b7650fea38e9a2788c37c1b7f161990"
+        },
+        {
+          "id": 111,
+          "line": 2225,
+          "end_line": 2225,
+          "kind": "line",
+          "text": "/// Runs `command` through the plugin that claims it (`[[contributes.serverCommands]]`)",
+          "sha256": "1e84f2b6760dd4ee5d8873b0f39e25feab78adf994b057fc81828572b01bfe22"
+        },
+        {
+          "id": 112,
+          "line": 2226,
+          "end_line": 2226,
+          "kind": "line",
+          "text": "/// when no server of the document executes it itself: a code lens, code action or inlay",
+          "sha256": "e15bd81e06ff8fc0c9ae088de2f8cee89cad9d39b1fcc847dd9a2959db6c9816"
+        },
+        {
+          "id": 113,
+          "line": 2227,
+          "end_line": 2227,
+          "kind": "line",
+          "text": "/// hint may carry a command the server leaves to the client. `None` when no plugin does.",
+          "sha256": "4aad9ac229fb7f7f8fbc6186568234a304aaf076182da8d51e086444d630029d"
+        },
+        {
+          "id": 114,
+          "line": 2270,
+          "end_line": 2270,
+          "kind": "line",
+          "text": "// Resolves an interactive command without applying edits or executing it.",
+          "sha256": "635474a49b7b8ec319c38933a7c9489efe7afb055e76bbdef712000702275cdf"
+        },
+        {
+          "id": 115,
+          "line": 2287,
+          "end_line": 2287,
+          "kind": "line",
+          "text": "// Applies an explicitly invoked action after the interactive answers have been validated.",
+          "sha256": "f7dcdfaf85719d52690c783da49e386fa34cc76314d8213caa7193d41f59c137"
+        },
+        {
+          "id": 116,
+          "line": 2295,
+          "end_line": 2295,
+          "kind": "line",
+          "text": "// A plugin's action may name a file to show once applied; the caller opens it.",
+          "sha256": "f89ee634665daefff76b7bcb2dd66aee197b2400e9ab661e1a4bc6a7294653ff"
+        },
+        {
+          "id": 117,
+          "line": 2325,
+          "end_line": 2325,
+          "kind": "line",
+          "text": "/// Commands of this module the remote server answers.",
+          "sha256": "57d082c92b9b860ad86cec7d629e5b1f0dc33ddd867c0f7429fa4d0cd138dcfd"
+        },
+        {
+          "id": 118,
+          "line": 2326,
+          "end_line": 2326,
+          "kind": "line",
+          "text": "/// Versioned plugin visuals, refreshed after the editor synchronizes its buffer.",
+          "sha256": "7cbe4d5b8c5016c66885f3f10a2cbf790d3728719ff7bbad3d203c50d9fa7e1f"
+        },
+        {
+          "id": 119,
+          "line": 2418,
+          "end_line": 2418,
+          "kind": "line",
+          "text": "// Typing on in the word, or deleting back into it, is the same word.",
+          "sha256": "d8cef6ac801aa91d9590b8fabb34e3ab8a634366feca08f331394f64240b1cae"
+        },
+        {
+          "id": 120,
+          "line": 2421,
+          "end_line": 2421,
+          "kind": "line",
+          "text": "// Another line, or a change before the word, is another one.",
+          "sha256": "480645c4307a4fc190a0f7b3ef58e13f70704e92a9194b12f6f1f62f57a0eaf0"
+        },
+        {
+          "id": 121,
+          "line": 2424,
+          "end_line": 2424,
+          "kind": "line",
+          "text": "// Columns count UTF-16 units; CRLF line ends don't count.",
+          "sha256": "e89f5c61c1eaf25112abf60f46941c0f39a913648778ad431af2004daec5f033"
+        },
+        {
+          "id": 122,
+          "line": 2443,
+          "end_line": 2443,
+          "kind": "line",
+          "text": "// A stand-in Ruff that checks its arguments and removes the unused import.",
+          "sha256": "a7b05837550b13e045cfd997a1d887bf216a242fdeaabbb6ce9670d1edad1546"
+        },
+        {
+          "id": 123,
+          "line": 2482,
+          "end_line": 2482,
+          "kind": "line",
+          "text": "// A server that offers organize imports keeps the request to itself.",
+          "sha256": "bc2ad0a959a6255df2b3785025421fe3158294cf50ee4b837b77de01cc84a924"
+        },
+        {
+          "id": 124,
+          "line": 2488,
+          "end_line": 2488,
+          "kind": "line",
+          "text": "// No server: the Ruff action, for the editor and the MCP tools alike.",
+          "sha256": "ed4770087abfd789b4d2bf46c64475a966c1c0e358821cda933afe9876577d05"
+        },
+        {
+          "id": 125,
+          "line": 2499,
+          "end_line": 2499,
+          "kind": "line",
+          "text": "// \"import sys\\nimport os\\n\" loses \"sys\\nimport \" and keeps \"import os\\n\".",
+          "sha256": "06ee48d34e8b6a9249927c4f2b392deee0c0afe4d5a1d0eef2409be1fd4587f9"
+        },
+        {
+          "id": 126,
+          "line": 2595,
+          "end_line": 2595,
+          "kind": "line",
+          "text": "// Exercise legacy verbatim index paths alongside ordinary native URI paths.",
+          "sha256": "8fcb781eaf98aa746f80e8b4519b3de6f868880d1f41587ad22fd1bf3b679807"
+        },
+        {
+          "id": 127,
+          "line": 2652,
+          "end_line": 2652,
+          "kind": "line",
+          "text": "// Native rewrites preserve syntax (for example a shorthand property key).",
+          "sha256": "4349923aed9b6d27262e73d7df6e2f673fc4503738443e3047c02759d5a7f7f1"
+        },
+        {
+          "id": 128,
+          "line": 2671,
+          "end_line": 2671,
+          "kind": "line",
+          "text": "// A class rename may move its file before editing the new path. Indexed",
+          "sha256": "2777ffb776e1cf2a9b0ba4cc17113dd09a349d5e8fd8a06cbce386e250082c53"
+        },
+        {
+          "id": 129,
+          "line": 2672,
+          "end_line": 2672,
+          "kind": "line",
+          "text": "// anchors still describe the original file and must join that text batch.",
+          "sha256": "0374a78a19bd4ce360f2713640c987942223376a2f47c35babc1221af32d83e9"
+        },
+        {
+          "id": 130,
+          "line": 2775,
+          "end_line": 2775,
+          "kind": "line",
+          "text": "// With edits, `data` is the plugin's business: applied as is.",
+          "sha256": "40a621507d486a26852f6914379fbb2541ccaa5d7efb72f66b22abcbd8934f6f"
+        },
+        {
+          "id": 131,
+          "line": 3059,
+          "end_line": 3059,
+          "kind": "line",
+          "text": "// `data` and nothing to apply: the file-actions export computes it when picked.",
+          "sha256": "fdfcdbd8ef72706e7b89122056f9241ac23c3516b56fc11cfb5eef83fce75edf"
+        },
+        {
+          "id": 132,
+          "line": 3068,
+          "end_line": 3068,
+          "kind": "line",
+          "text": "/// Advisory #4b: an action carrying only text edits (no file operation, no `open`) must still",
+          "sha256": "a65af1a5ed2f1c3f3f6f07c63e22c3c54ccb5c08bfa328f2ee2126de59142216"
+        },
+        {
+          "id": 133,
+          "line": 3069,
+          "end_line": 3069,
+          "kind": "line",
+          "text": "/// be confined to the project root and kept off git's own files. A plugin needs no grant to",
+          "sha256": "ce9bfb03251af513cd02c7e0dbbf1cb5e6d71652988d157761f0d38da6008b83"
+        },
+        {
+          "id": 134,
+          "line": 3070,
+          "end_line": 3070,
+          "kind": "line",
+          "text": "/// offer a quick fix, so this is decided here.",
+          "sha256": "b4bc1cadea7884835f45b94a7f8f675cca20dfe5aedadb6874b9ae3ca483c924"
+        },
+        {
+          "id": 135,
+          "line": 3089,
+          "end_line": 3089,
+          "kind": "line",
+          "text": "// In the project root: allowed.",
+          "sha256": "5d3eb67b36e1388f35d3fd862cd8a4a0e5d7917154dcb90f6653127c97f0872c"
+        },
+        {
+          "id": 136,
+          "line": 3091,
+          "end_line": 3091,
+          "kind": "line",
+          "text": "// Outside the root: disabled (previously an edits-only action was not confined).",
+          "sha256": "e39c001b58444455cc151f5ce0e7697bce9d7b195d4aa22b922bc701f27a5b8e"
+        },
+        {
+          "id": 137,
+          "line": 3098,
+          "end_line": 3098,
+          "kind": "line",
+          "text": "// Into .git: disabled.",
+          "sha256": "f594ef1dd2129116ce2a481125a2e975c1a6c10d1b7f7b354da63943de42ed35"
+        },
+        {
+          "id": 138,
+          "line": 3103,
+          "end_line": 3103,
+          "kind": "line",
+          "text": "/// A project window group's files live in its members, outside the container root: a quick",
+          "sha256": "469ef8554b1260a6f3628e5250e65cd454e86161db52c0518a697b8c52ca9c90"
+        },
+        {
+          "id": 139,
+          "line": 3104,
+          "end_line": 3104,
+          "kind": "line",
+          "text": "/// fix reaches them, and their `.git` stays out of reach.",
+          "sha256": "66a05fc1367ed3bf4e7f3c7eeeb32e12a2af8a3bcd5677815c55900735b2668f"
+        },
+        {
+          "id": 140,
+          "line": 3143,
+          "end_line": 3143,
+          "kind": "line",
+          "text": "/// Advisory #4b: a quick fix's file operations and its `open` are held to the same rule as its",
+          "sha256": "1165f5ac96b7afe1e889f8461223de93b433d419443a4687a6afb4b9b40d7fff"
+        },
+        {
+          "id": 141,
+          "line": 3144,
+          "end_line": 3144,
+          "kind": "line",
+          "text": "/// edits, under every name that reaches git's own files.",
+          "sha256": "7ec6c0ffb4a02b17452cc65dcaaad550c6c018c4ea03368f8e3dd3451f8b5c5a"
+        },
+        {
+          "id": 142,
+          "line": 3205,
+          "end_line": 3205,
+          "kind": "line",
+          "text": "// Opening a file hands its text to the plugin's providers.",
+          "sha256": "ec0bf411c23e465511ba37e0042f1a56b6fa8f9d617baaeb7291573ed12b82e1"
+        },
+        {
+          "id": 143,
+          "line": 3209,
+          "end_line": 3209,
+          "kind": "line",
+          "text": "// An edit lands in the file a link leads to, and `open` shows that file: both are judged by it.",
+          "sha256": "fe6b79a7ad1b3a29e96b7b2f770128b196e0a4152344f38e646a28f235942e41"
+        },
+        {
+          "id": 144,
+          "line": 3219,
+          "end_line": 3219,
+          "kind": "line",
+          "text": "// A linked worktree's `.git` file, under the short name Windows opens it by as well.",
+          "sha256": "6800b9c36c156d93cfbb47fec6289a0d4a57e90d3866227a10cf69db774be2f5"
+        }
+      ]
+    },
+    {
       "module": "pluginruntime",
       "rank": 12,
       "source": "crates/ide-plugin/src/runtime.rs",

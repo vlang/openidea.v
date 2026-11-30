@@ -2,7 +2,7 @@
 
 ## Current completed ports
 
-The new completed ports at ranks 10, 12 were checked on Linux on **2026-11-30**
+The new completed ports at ranks 10, 11, 12 were checked on Linux on **2026-11-30**
 with the unmodified V compiler **`f8d1a90af9e56cb7b3bac851071e6b8845ef38ed`**
 (V 0.5.2), GCC and **`-ownership`**. Production, runtime-test and positive-fixture
 builds also use **`-no-skip-unused`**. All source snapshots remain pinned to
@@ -21,12 +21,13 @@ builds also use **`-no-skip-unused`**. All source snapshots remain pinned to
 | 8 | `sdkapply` | 142 | 142 | 0 | 7 / 7 | 357 / 357 |
 | 9 | `projecthost` | 125 | 125 | 0 | 13 / 13 | 269 / 269 |
 | 10 | `withost` | 232 | 232 | 0 | 34 / 34 | 119 / 119 |
+| 11 | `lsphost` | 128 | 128 | 0 | 7 / 7 | 144 / 144 |
 | 12 | `pluginruntime` | 245 | 245 | 0 | 38 / 38 | 255 / 255 |
-| **Total** | | **2,076** | **2,064** | **12** | **362 / 366** | **3,264 / 3,264** |
+| **Total** | | **2,204** | **2,192** | **12** | **369 / 373** | **3,408 / 3,408** |
 
-The new completed ports add **6,608 Rust lines,
-477 named functions/signatures, 72 non-module declarations
-and 374 comments**. Source inventories include embedded tests and
+The new completed ports add **9,938 Rust lines,
+605 named functions/signatures, 79 non-module declarations
+and 518 comments**. Source inventories include embedded tests and
 abstract trait methods; a signature is not counted as an executable body.
 The independent source audit passes with zero errors. Its previously reviewed
 warnings in older modules remain documented in the earlier record below.
@@ -40,6 +41,7 @@ all production definitions.
 | Module | Ownership check | Full native build + smoke | Behavioral tests | Positive ownership fixture | Negative ownership fixtures |
 | --- | --- | --- | ---: | --- | --- |
 | `withost` | Pass | Pass | 15 passed | Pass | 2 expected rejections |
+| `lsphost` | Pass | Pass | 26 passed | Pass | 2 expected rejections |
 | `pluginruntime` | Pass | Pass | 14 passed | Pass | 3 expected rejections |
 
 Negative fixtures passed only for their expected diagnostic. Runtime gates also
@@ -59,6 +61,17 @@ context, UI-path validation, diagnostics and bounded native file access are
 covered by the committed runtime tests. Explicit callback contexts and resource
 owners are checked for correct release.
 
+### Host LSP operations (rank 11)
+
+The selected source scenarios cover completion triggers and resumption,
+index freshness, rename overlap, edit ordering, root/symlink confinement and
+unsaved-text formatting. Regressions additionally exercise cancellation during
+blocked refresh, JSON string round trips, Unicode identifier boundaries and
+command trust policy.
+The generated Unicode predicate was compared with Rust's compressed property
+tables for all 1,112,064 valid Unicode scalars; a compiled V classifier also
+matched the expected bitmap over all 0x110000 code-point slots.
+
 ### Plugin component runtime (rank 12)
 
 The source tests and engine fixtures cover version parsing, cache reuse and
@@ -73,7 +86,7 @@ store; they do not establish that a production WebAssembly engine is wired.
 ```sh
 python3 scripts/audit_rust_ports.py
 python3 scripts/check_rust_ports.py --v /path/to/v --vflags='-cc gcc' \
-  --mode all --modules withost pluginruntime
+  --mode all --modules withost lsphost pluginruntime
 ```
 
 Use the pinned compiler and writable `TMPDIR`/`VMODULES` directories. Omit
