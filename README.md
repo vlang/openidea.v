@@ -1,19 +1,19 @@
 # OpenIDEA in V
 
-This repository translates the first nine files in the size-ranked Rust/TypeScript sources of
+This repository translates the first ten files in the size-ranked Rust/TypeScript sources of
 [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) at commit
 [`37e2e250e935cbf0f8db9d00535bae027d5045f3`](https://github.com/l0ng-ai/openidea/commit/37e2e250e935cbf0f8db9d00535bae027d5045f3)
 to native V. The source was cloned with `git clone --depth 1`.
 
 The translated files are **`src/bindings.ts`**, **`crates/ide-agent/src/lib.rs`**,
 **`crates/ide-host/src/plugins/api.rs`**, **`crates/ide-lsp/src/lib.rs`**,
-**`crates/ide-build/src/maven.rs`**, **`crates/ide-host/src/plugins/mod.rs`**,
-**`src-tauri/src/windows.rs`**, **`crates/ide-sdk/src/apply.rs`**, and
-**`crates/ide-host/src/project.rs`**.
-Together they contain 52,409 source lines. Their native V modules are `bindings`,
-`agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
-`windowmanager`, `sdkapply`, and `projecthost`.
-All nine require `v -ownership`. Browser-only WebKit/WebView2 setup from rank 7
+**`crates/ide-build/src/maven.rs`**, **`crates/ide-host/src/plugins/mod.rs`**, **`src-
+tauri/src/windows.rs`**, **`crates/ide-sdk/src/apply.rs`**, **`crates/ide-
+host/src/project.rs`**, **`crates/ide-plugin/src/wit_host.rs`**.
+Together they contain 55,863 source lines. Their native V modules are
+`bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
+`windowmanager`, `sdkapply`, `projecthost`, `withost`.
+All ten require `v -ownership`. Browser-only WebKit/WebView2 setup from rank 7
 is explicitly excluded under the native `ui2` requirement; its original comments
 remain in the audit. Imported modules that have not been ported
 have explicit native dependency interfaces and placeholders. A functioning full
@@ -32,7 +32,7 @@ Git-tracked `.rs`, `.ts`, `.tsx`, `.mts`, and `.cts` files are eligible,
 including generated files and declarations. **Tests are excluded**, together
 with test fixtures, mocks, doctest helpers, benchmarks, and evaluation/smoke
 harnesses. The pinned checkout has **2,886 eligible files** after excluding
-2,155 test/support files from the original 5,041 sources. The first nine are:
+2,155 test/support files from the original 5,041 sources. The translated ranked files are:
 
 | Rank | Bytes | Lines | Source |
 | --- | ---: | ---: | --- |
@@ -45,6 +45,7 @@ harnesses. The pinned checkout has **2,886 eligible files** after excluding
 | 7 | 159,712 | 3,761 | `src-tauri/src/windows.rs` |
 | 8 | 158,693 | 3,291 | `crates/ide-sdk/src/apply.rs` |
 | 9 | 143,150 | 3,044 | `crates/ide-host/src/project.rs` |
+| 10 | 140,911 | 3,454 | `crates/ide-plugin/src/wit_host.rs` |
 
 The exclusion rules are recorded in `source.json` and enforced by both the
 ranker and the independent auditor. They use exact directory, filename, and
@@ -81,6 +82,7 @@ for repeatable generation and independent audits.
 | `windowmanager/` | Project and auxiliary-window launch routing, lifecycle, geometry, focus and coordinated close from rank 7, using native ui2 service boundaries |
 | `sdkapply/` | Interpreter/toolchain selection, language-server settings, Maven/Gradle policy, run configuration and shell activation from rank 8 |
 | `projecthost/` | Project construction, roots, repository routing, document observers, settings and filesystem-event coordination from rank 9 |
+| `withost/` | WIT host imports, capability checks, resource lifetimes, task budgets, projects, files, transports and native UI data from rank 10 |
 | `rust_ports.json` | Exact Rust function/declaration/comment inventory and source provenance |
 | Each Rust module’s `translation.json` | Source functions mapped to actual V definitions; reviewed browser-only exclusions and external placeholders are identified separately |
 | Each Rust module’s `cmd/check_<module>` | Native ownership build entry points |
@@ -100,8 +102,9 @@ comment ledgers preserve all 524 and 310 source comments. Dedicated test files
 remain excluded from `top100.txt`; embedded tests inside each selected
 implementation remain part of its translation and audit. Ranks 4–6 add 515
 function bodies and 1,089 comments. Ranks 7–9 add 470 named functions and 967
-comments, bringing the Rust inventory to 1,599 named functions and 2,890
-comments. Twelve browser-only functions/tests from rank 7 are documented UI
+comments. The completed ports at ranks 10 add 232 named
+functions/signatures and 119 comments, bringing the Rust inventory to
+1,831 named functions and 3,009 comments. Twelve browser-only functions/tests from rank 7 are documented UI
 exclusions; they are not counted as translated bodies. Four WebKit-only helper
 declarations are excluded on the same basis.
 
@@ -122,8 +125,8 @@ make rust-audit
 ```
 
 `rust-build` compiles **all** functions with `-ownership -no-skip-unused`, then
-runs all eight native smoke programs. `rust-test` discovers native test files in
-all eight Rust modules. `rust-ownership-check` requires positive fixtures to run and checks
+runs all nine native smoke programs. `rust-test` discovers native test files in
+all nine Rust modules. `rust-ownership-check` requires positive fixtures to run and checks
 specific rejection diagnostics for ownership violations. The reports and native
 build logs are written to the ignored `bin/rust_ports` directory.
 Two returned-borrow inference probes are reported separately as known compiler

@@ -1,4 +1,76 @@
-# Validation of ranked Rust sources 2–9
+# Validation of ranked Rust sources
+
+## Current completed ports
+
+The new completed ports at rank 10 were checked on Linux on **2026-11-30**
+with the unmodified V compiler **`f8d1a90af9e56cb7b3bac851071e6b8845ef38ed`**
+(V 0.5.2), GCC and **`-ownership`**. Production, runtime-test and positive-fixture
+builds also use **`-no-skip-unused`**. All source snapshots remain pinned to
+`37e2e250e935cbf0f8db9d00535bae027d5045f3`; `top100.txt` is unchanged.
+
+### Current source and comment coverage
+
+| Rank | Native module | Source functions/signatures | Native mappings | UI exclusions | Native declarations / source declarations | Comments preserved |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | `agentmanager` | 260 | 260 | 0 | 73 / 73 | 524 / 524 |
+| 3 | `pluginapi` | 354 | 354 | 0 | 43 / 43 | 310 / 310 |
+| 4 | `lspmanager` | 177 | 177 | 0 | 41 / 41 | 375 / 375 |
+| 5 | `maven` | 167 | 167 | 0 | 35 / 35 | 373 / 373 |
+| 6 | `pluginhost` | 171 | 171 | 0 | 27 / 27 | 341 / 341 |
+| 7 | `windowmanager` | 203 | 191 | 12 | 51 / 55 | 341 / 341 |
+| 8 | `sdkapply` | 142 | 142 | 0 | 7 / 7 | 357 / 357 |
+| 9 | `projecthost` | 125 | 125 | 0 | 13 / 13 | 269 / 269 |
+| 10 | `withost` | 232 | 232 | 0 | 34 / 34 | 119 / 119 |
+| **Total** | | **1,831** | **1,819** | **12** | **324 / 328** | **3,009 / 3,009** |
+
+The new completed ports add **3,454 Rust lines,
+232 named functions/signatures, 34 non-module declarations
+and 119 comments**. Source inventories include embedded tests and
+abstract trait methods; a signature is not counted as an executable body.
+The independent source audit passes with zero errors. Its previously reviewed
+warnings in older modules remain documented in the earlier record below.
+
+### Native validation
+
+Each new module passed the registered validation driver from the integrated
+main checkout. The smoke and runtime builds retain all production definitions.
+
+| Module | Ownership check | Full native build + smoke | Behavioral tests | Positive ownership fixture | Negative ownership fixtures |
+| --- | --- | --- | ---: | --- | --- |
+| `withost` | Pass | Pass | 15 passed | Pass | 2 expected rejections |
+
+Negative fixtures passed only for their expected diagnostic. Runtime gates also
+reject allocator double-free diagnostics even when an executable exits zero.
+Per-module logs and reports are retained under ignored `bin/rust_ports/`, using
+`all_<module>_results.json`. The new modules' format checks and generator
+freshness checks passed. The unchanged earlier modules retain their recorded
+validation below; this record does not claim their complete suites were rerun.
+
+### WIT host imports and resources (rank 10)
+
+Resource kind checks, failed resource allocation, explicit close followed by
+Drop, capability gates, soft/hard cancellation, task budget renewal, prompt
+context, UI-path validation, diagnostics and bounded native file access are
+covered by the committed runtime tests. Explicit callback contexts and resource
+owners are checked for correct release.
+
+### Reproduction
+
+```sh
+python3 scripts/audit_rust_ports.py
+python3 scripts/check_rust_ports.py --v /path/to/v --vflags='-cc gcc' \
+  --mode all --modules withost
+```
+
+Use the pinned compiler and writable `TMPDIR`/`VMODULES` directories. Omit
+`--modules` to validate every registered Rust module. External application and
+engine adapters still need production integration. The existing returned-borrow
+checker and optional ui2 limitations remain unchanged.
+
+## Previous ranks 7–9 validation record
+
+The following record is retained from the preceding batch. Its totals and
+module counts describe that earlier revision.
 
 The rank 7–9 ports and their integration with the existing LSP and Maven modules
 were checked on Linux on **2026-11-30**. Validation uses the unmodified V compiler
@@ -13,7 +85,7 @@ identical at these revisions. The window source changed upstream, so its exact
 159,712-byte ranking-baseline snapshot is used. `top100.txt` and its ranking
 rules are unchanged.
 
-## Source and comment coverage
+### Source and comment coverage
 
 | Rank | Native module | Source functions/signatures | Native mappings | UI exclusions | Native declarations / source declarations | Comments preserved |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -49,7 +121,7 @@ The source-local closures in the large `open_project` function were
 also reviewed, including candidates, exclusions, server setup and agent hooks.
 Inventory coverage is provenance evidence, not proof of semantic equivalence.
 
-## Current native results
+### Current native results
 
 | Module | Whole production build and smoke | Runtime tests | Positive ownership fixture | Required negative cases |
 | --- | --- | ---: | --- | --- |
@@ -64,7 +136,7 @@ translated modules, not stand-in implementations of selected-source functions.
 Imported engine fixtures are explicit and retain their own integration limits.
 Allocator double-free messages fail the driver even if an executable exits zero.
 
-### Window behavior
+#### Window behavior
 
 The window suite contains 42 translated source tests and five additional
 regressions. It covers pending/opening snapshots, coordinated close and prompt
@@ -83,7 +155,7 @@ recorded suite uses ordinary GCC with ownership enabled. Explicit strong-count
 assertions check final app/context release; the sanitizer run is not a global
 leak scan.
 
-### SDK behavior
+#### SDK behavior
 
 The SDK suite contains all 27 executable source tests and 17 additional
 regressions. It tests toolchain/server selection, command and environment
@@ -98,7 +170,7 @@ the explicit owned Compose-schema insertion needed by the combined project
 build. The exact upstream Gradle init script is embedded as a native resource.
 No SDK sanitizer result is claimed.
 
-### Project and LSP integration
+#### Project and LSP integration
 
 The project suite contains 21 translated source tests and 17 added regressions.
 It exercises warm-project reuse, carried untitled buffers, malformed manifests
@@ -125,7 +197,7 @@ clearing, final owner release, callback self-clearing and destructor re-entry.
 Clearing restores and refreshes legacy watch callbacks. Nested configuration
 arrays/maps remain independent after cloning.
 
-## Ownership and compiler-specific implementation choices
+### Ownership and compiler-specific implementation choices
 
 All eight Rust modules have explicit guards against imports without ownership
 mode. The new negative fixtures consume an owned window launch, SDK run command
@@ -165,7 +237,7 @@ unrelated owner to conceal a leak. The strict owner-count assertions remain in
 the committed tests. See `OWNERSHIP.md` and the module READMEs for the complete
 supported lifetime discipline and the earlier thread-array/parser workarounds.
 
-## Earlier modules and known limitations
+### Earlier modules and known limitations
 
 The untouched agent manager, plugin API, Maven and plugin-host sources retain
 their earlier validation results; their full suites were **not rerun in this
@@ -197,7 +269,7 @@ previously documented upstream ownership/native-library limitations are
 separate from the compiled backend ports. Windows/macOS branches have not been
 executed on those operating systems in this Linux validation run.
 
-## Reproduce
+### Reproduce
 
 Use the pinned compiler and run from the repository root:
 

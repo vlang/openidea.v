@@ -1,0 +1,19 @@
+module main
+
+import withost
+
+fn main() {
+	mut host := withost.new_store('ownership'.to_owned(), withost.HostApi{}, withost.SandboxServices{}, [withost.Capability{kind: .process, value: 'tool'.to_owned()}], withost.Limits{})
+	command := withost.ProcessCommand{program: 'tool'.to_owned(), args: ['original'.to_owned()]}
+	mut copied := command.clone()
+	copied.args[0] = 'changed'.to_owned()
+	assert command.args[0] == 'original'
+	checked := host.command(copied) or { panic(err) }
+	assert checked.args[0] == 'changed'
+	shared := host.cancel.clone()
+	host.cancel.cancel_soft()
+	assert shared.is_cancelled() && !shared.is_set()
+	host.drop()
+	assert shared.is_cancelled()
+	println('withost ownership contracts passed')
+}

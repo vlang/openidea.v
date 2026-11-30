@@ -1,0 +1,9 @@
+module main
+import withost
+fn main() {
+	mut host := withost.new_store('ownership'.to_owned(), withost.HostApi{}, withost.SandboxServices{}, [withost.Capability{kind: .process, value: 'tool'.to_owned()}], withost.Limits{})
+	command := withost.ProcessCommand{program: 'tool'.to_owned(), args: ['value'.to_owned()]}
+	checked := host.command(command) or { panic(err) }
+	println(checked.program)
+	println(command.program)
+}

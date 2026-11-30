@@ -33,6 +33,7 @@ SOURCES = (
     ("windowmanager", 7, "src-tauri/src/windows.rs", "reference/tauri_windows.rs"),
     ("sdkapply", 8, "crates/ide-sdk/src/apply.rs", "reference/ide_sdk_apply.rs"),
     ("projecthost", 9, "crates/ide-host/src/project.rs", "reference/ide_host_project.rs"),
+    ("withost", 10, "crates/ide-plugin/src/wit_host.rs", "reference/ide_plugin_wit_host.rs"),
 )
 MANIFEST = ROOT / "rust_ports.json"
 # The user explicitly excluded web UI and requested native ui2. These reviewed

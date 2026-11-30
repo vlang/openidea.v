@@ -22,8 +22,17 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-MODULES = ("agentmanager", "pluginapi", "lspmanager", "maven", "pluginhost",
-           "windowmanager", "sdkapply", "projecthost")
+MODULES = (
+    "agentmanager",
+    "pluginapi",
+    "lspmanager",
+    "maven",
+    "pluginhost",
+    "windowmanager",
+    "sdkapply",
+    "projecthost",
+    "withost",
+)
 OWNERSHIP_PREFIXES = {
     "agentmanager": "agent",
     "pluginapi": "plugin",
@@ -33,6 +42,7 @@ OWNERSHIP_PREFIXES = {
     "windowmanager": "window",
     "sdkapply": "sdk",
     "projecthost": "project",
+    "withost": "withost",
 }
 NEGATIVE = {
     "agent_moved_prompt": ("use of moved value", "`prompt.text`"),
@@ -55,6 +65,8 @@ NEGATIVE = {
     "sdk_moved_run": ("use of moved value", "`run.command`"),
     "project_without_ownership": ("projecthost requires v -ownership",),
     "project_moved_host_path": ("use of moved value", "`directory`"),
+    "withost_moved_command": ("use of moved value", "`command.program`"),
+    "withost_without_ownership": ("withost requires v -ownership",),
 }
 LIMITATIONS = {
     "plugin_move_borrowed_window": ("borrowed",),

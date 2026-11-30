@@ -1,0 +1,4281 @@
+{
+  "schema": 1,
+  "source": "crates/ide-plugin/src/wit_host.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "module": "withost",
+  "comment_ledger": "withost/source_comments.v",
+  "functions": [
+    {
+      "rust_id": "L262:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/resources_d_ownership.v",
+          "symbol": "WebSocketRes.drop"
+        }
+      ],
+      "notes": "The native Drop guard prevents an explicit V destructor followed by automatic destructor execution from closing twice; an explicit WIT close leaves the resource live and its subsequent drop still closes again as in Rust."
+    },
+    {
+      "rust_id": "L277:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/resources_d_ownership.v",
+          "symbol": "ResponseStreamRes.drop"
+        }
+      ],
+      "notes": "Drop guard applies only to the native owner lifetime; explicit response close and later guest resource drop remain separate calls."
+    },
+    {
+      "rust_id": "L283:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/resources_d_ownership.v",
+          "symbol": "ChildRes.drop"
+        }
+      ],
+      "notes": "The resource destructor releases the native process. Store teardown releases owned resources even when guest code has not dropped the handles."
+    },
+    {
+      "rust_id": "L323:to_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "to_wit"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L334:notification_level",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "notification_level"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L344:from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "guest_error_from"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L357:pos",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "pos"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L361:range_to_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "range_to_wit"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L369:require",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "StoreData.require"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L377:granted_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.granted_file"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L385:writable_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.writable_file"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L395:builtin_read_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.builtin_read_roots"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L406:client",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "StoreData.client"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L410:push",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "StoreData.push"
+        }
+      ],
+      "notes": "Native checked handles retain resource kind and monotonic identity; allocation failure releases an already-open transport. Store teardown and each resource-drop route run the same native ownership cleanup."
+    },
+    {
+      "rust_id": "L414:new_invocation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "StoreData.new_invocation"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L418:drop_invocation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "StoreData.drop_invocation"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L426:log",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "StoreData.log"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L441:pick_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.pick_path"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L454:ask",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.ask"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L478:ask_net",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.ask_net"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L490:pick_prompt",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.pick_prompt"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L514:status_item_with_menu",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.status_item_with_menu"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L529:require_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "StoreData.require_window"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L538:require_interactive",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "StoreData.require_interactive"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L547:status_menu",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "status_menu"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L588:notification_actions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "notification_actions"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L607:notify",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.notify"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L622:notify_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.notify_project"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L639:show_notification",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.show_notification"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L651:set_status_item",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.set_status_item"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L662:remove_status_item",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.remove_status_item"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L667:set_window_status_item",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.set_window_status_item"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L682:set_status_item_menu",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.set_status_item_menu"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L695:set_window_status_item_menu",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.set_window_status_item_menu"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L713:remove_window_status_item",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.remove_window_status_item"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L722:set_console_rules",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.set_console_rules"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L737:set_context",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.set_context"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L760:remove_context",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.remove_context"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L767:copy_to_clipboard",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.copy_to_clipboard"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L775:read_clipboard",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.read_clipboard"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L806:open_url",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.open_url"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L816:pick",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.pick"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L821:pick_directory",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.pick_directory"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L830:pick_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.pick_file"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L850:pick_many",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.pick_many"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L854:input",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.input"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L860:input_multiline",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.input_multiline"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L866:confirm",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.confirm"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L871:locale",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.locale"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L877:get",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.storage_get"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L884:set",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.storage_set"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L891:delete",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.storage_delete"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L898:keys",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "StoreData.storage_keys"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L907:open_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.open_project"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L915:project_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.project_of"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L925:invoking_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.invoking_project"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L935:projects",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.projects"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L949:search_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.project_search_text"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L987:root",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.project_root"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L995:read_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.project_read_file"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1013:read_bytes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.project_read_bytes"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1029:exists",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.project_exists"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1052:stat",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.project_stat"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1067:find_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.project_find_files"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1075:symbols",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.project_symbols"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1108:write_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.project_write_file"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1129:generation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.project_generation"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1140:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.project_drop"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1147:document_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.document_at"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1162:apply_edits_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.apply_edits_at"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1193:open_editors",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.open_editors"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1213:open",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.editor_open"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1225:core_range",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "core_range"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1234:resolve_in_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.resolve_in_project"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1240:resolve_writable_in_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.resolve_writable_in_project"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1248:resolve_background_document_in_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.resolve_background_document_in_project"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1255:inside_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.inside_project"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1259:decoration_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.decoration_path"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1270:openable_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.openable_path"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1287:set_selections",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.editor_set_selections"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1300:reveal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.editor_reveal"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1308:path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.editor_path"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1312:language",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.editor_language"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1316:document",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.editor_document"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1327:selections",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.editor_selections"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1334:apply_edits",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.editor_apply_edits"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1357:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.editor_drop"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1366:project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.invocation_project"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1376:editor",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.invocation_editor"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1383:selected_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.invocation_selected_paths"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1387:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/projects_d_ownership.v",
+          "symbol": "StoreData.invocation_drop"
+        }
+      ],
+      "notes": "The guest cannot end a host-owned invocation; the no-op exactly preserves the selected body. drop_invocation is the separate host cleanup operation."
+    },
+    {
+      "rust_id": "L1395:log",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.vcs_log"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1424:blame",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.vcs_blame"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1445:diff",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.vcs_diff"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1458:status",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.vcs_status"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1481:fetch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.vcs_fetch"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1490:remotes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.vcs_remotes"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1498:roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.vcs_roots"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1505:repository_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.vcs_repository_at"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1528:dependencies",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.dependencies"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1566:pending_commit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.pending_commit"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1583:set_commit_message",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.set_commit_message"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1601:commit_draft_to_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "commit_draft_to_wit"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1622:subscribe",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.subscribe"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1662:subscribe_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.subscribe_paths"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1677:subscribe_paths_with_options",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.subscribe_paths_with_options"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1699:unsubscribe",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.unsubscribe"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1704:watch_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.watch_paths"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1745:begin",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.task_begin"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1756:report",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.task_report"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1778:is_cancelled",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.task_is_cancelled"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1785:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/vcs_events_d_ownership.v",
+          "symbol": "StoreData.task_drop"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1802:renew_background",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "StoreData.renew_background"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1814:remaining",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "StoreData.remaining"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1821:io_timeout",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "StoreData.io_timeout"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1829:grant_io_error_grace",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "StoreData.grant_io_error_grace"
+        }
+      ],
+      "notes": "Checks the hard cancellation flag, not the soft cancellation token, and permits exactly one unwind window near the deadline."
+    },
+    {
+      "rust_id": "L1842:problems",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.diagnostics_problems"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1876:publish",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.diagnostics_publish"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1888:net_request",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.net_request"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1926:fetch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.net_fetch"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1945:fetch_stream",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.net_fetch_stream"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L1967:websocket_connect",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.websocket_connect"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2002:id",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.websocket_id"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2006:send",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.websocket_send"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2011:drain",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.websocket_drain"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2020:close",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.websocket_close"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2026:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.websocket_drop"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2033:status",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.response_status"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2037:headers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.response_headers"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2046:read",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.response_read"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2057:close",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.response_close"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2063:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.response_drop"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2070:set",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.secret_set"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2079:delete",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.secret_delete"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2085:is_set",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.secret_is_set"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2093:command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.command"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2118:cwd_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.cwd_of"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2126:to_chunk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "to_chunk"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2130:to_output",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "to_output"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2134:to_process_options",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "to_process_options"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2139:run",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.process_run"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2160:run_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.process_run_command"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2180:start",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.process_start"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2193:run_captured",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.process_run_captured"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2215:start_stream",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.process_start_stream"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2236:poll",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.child_poll"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2242:wait",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.child_wait"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2249:write",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.child_write"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2257:close_stdin",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.child_close_stdin"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2262:kill",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.child_kill"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2267:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.child_drop"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2274:open_keyed_terminal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.open_keyed_terminal"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2304:open_terminal_session",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.open_terminal_session"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2307:open_terminal_session_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.open_terminal_session_in"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2319:write_terminal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.write_terminal"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2337:open_content_tab",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.open_content_tab"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2351:open_diff",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.open_diff"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2358:open_file_diff",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.open_file_diff"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2364:reply_content_tab",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.reply_content_tab"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2374:refresh",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.view_refresh"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2379:reveal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.view_reveal"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2387:post_message",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.view_post_message"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2394:open_terminal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.open_terminal"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2407:open_log_tab",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.open_log_tab"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2430:open_location",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.open_location"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2453:get",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.settings_get"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2458:open",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.settings_open"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2462:open_permissions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.settings_open_permissions"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2468:open_settings",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.open_settings"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2479:file_kind",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/files_d_ownership.v",
+          "symbol": "file_kind"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2492:file_stat",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/files_d_ownership.v",
+          "symbol": "file_stat"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2504:from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "refusal_from"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2515:plugin_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/files_d_ownership.v",
+          "symbol": "StoreData.plugin_dir"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2519:read_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/files_d_ownership.v",
+          "symbol": "StoreData.fs_read_file"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2527:read_bytes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/files_d_ownership.v",
+          "symbol": "StoreData.fs_read_bytes"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2551:stat",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/files_d_ownership.v",
+          "symbol": "StoreData.fs_stat"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2555:read_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/files_d_ownership.v",
+          "symbol": "StoreData.fs_read_dir"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2581:write_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/files_d_ownership.v",
+          "symbol": "StoreData.fs_write_file"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2588:write_bytes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/files_d_ownership.v",
+          "symbol": "StoreData.fs_write_bytes"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2597:check_log_tab",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "check_log_tab"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2617:too_much_to_write",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/files_d_ownership.v",
+          "symbol": "too_much_to_write"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2712:validate_ui_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/ui_d_ownership.v",
+          "symbol": "validate_ui_path"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2726:from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "content_action_from"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2732:from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "content_tab_from"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2746:from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "content_diff_from"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2752:from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "file_diff_from"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2758:from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "content_reply_from"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2771:register_plugin_run_target",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.register_plugin_run_target"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2789:register",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.run_target_register"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2815:register_with_overrides",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.run_target_register_with_overrides"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2841:unregister",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.run_target_unregister"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2849:start",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.run_start"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2857:start_with_options",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.run_start_with_options"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2916:validates_ui_paths_without_using_the_plugin_hosts_os",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/runtime_test.v",
+          "symbol": "test_validates_ui_paths_without_using_the_plugin_hosts_os"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2937:diagnostics_from_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "diagnostics_from_wit"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2965:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/resources_d_ownership.v",
+          "symbol": "ConnectionRes.drop"
+        }
+      ],
+      "notes": "A native owned resource retains the host through Arc. Explicit IPC close leaves the handle live for subsequent source-equivalent resource drop."
+    },
+    {
+      "rust_id": "L2970:connect",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.ipc_connect"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2988:write",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.ipc_write"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L2995:read",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.ipc_read"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3000:close",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.ipc_close"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3005:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.ipc_drop"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3012:execute",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.execute"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3038:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/resources_d_ownership.v",
+          "symbol": "LoopbackRes.drop"
+        }
+      ],
+      "notes": "A native owned resource retains the host through Arc and closes the listener at resource release or store teardown."
+    },
+    {
+      "rust_id": "L3043:begin_loopback",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.begin_loopback"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3054:redirect_uri",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.loopback_redirect_uri"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3057:wait",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.loopback_wait"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3069:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/network_process_d_ownership.v",
+          "symbol": "StoreData.loopback_drop"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3076:append",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.output_append"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3079:clear",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.output_clear"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3082:reveal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.output_reveal"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3090:diagnostic_to_wit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "diagnostic_to_wit"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3112:replace_decorations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.replace_decorations"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3128:set",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.decorations_set"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3147:set_markdown",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.decorations_set_markdown"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3166:set_styled",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.decorations_set_styled"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3187:clear",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.decorations_clear"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3193:set_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.decorations_set_file"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3221:clear_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.decorations_clear_file"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3227:set_file_note",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.decorations_set_file_note"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3238:set_file_icon",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.decorations_set_file_icon"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3249:set_file_icons",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.decorations_set_file_icons"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3279:upsert_source",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.database_upsert_source"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3306:remove_source",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.database_remove_source"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3313:sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.database_sources"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3320:set_credential",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.database_set_credential"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3330:connect",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.database_connect"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3354:lsp_call",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.lsp_call"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3380:request",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.lsp_request"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3389:notify",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.lsp_notify"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3401:contributions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.contributions"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3414:stdio_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.stdio_command"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    },
+    {
+      "rust_id": "L3420:fork_session",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/integrations_d_ownership.v",
+          "symbol": "StoreData.fork_session"
+        }
+      ],
+      "notes": "Native typed arguments preserve the source WIT/host data shape; source-local validation, capability ordering and delegation remain in the mapped body. Imported host and sandbox engines are listed separately."
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L242:ProjectRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "ProjectRes"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L249:ChildRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/resources_d_ownership.v",
+          "symbol": "ChildRes"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L256:WebSocketRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/resources_d_ownership.v",
+          "symbol": "WebSocketRes"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L269:ResponseStreamRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/resources_d_ownership.v",
+          "symbol": "ResponseStreamRes"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L289:EditorRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "EditorRes"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L294:InvocationRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "InvocationRes"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L296:TaskRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/types_d_ownership.v",
+          "symbol": "TaskRes"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L300:MAX_EDITS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_edits"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L301:MAX_DIAGNOSTICS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_diagnostics"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L302:MAX_REQUEST_BODY",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_request_body"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L304:WEBSOCKET_HANDSHAKE_TIMEOUT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "websocket_handshake_timeout"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L305:MAX_FIND",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_find"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L306:MAX_STATUS_TEXT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_status_text"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L307:MAX_PICK_ITEMS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_pick_items"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L308:MAX_PICK_KEY",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_pick_key"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L310:MAX_FILE_FILTERS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_file_filters"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L311:MAX_ARGS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_args"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L312:MAX_ARG_BYTES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_arg_bytes"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L313:MAX_ENV",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_env"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L314:MAX_ENV_NAME",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_env_name"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L315:MAX_ENV_VALUE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_env_value"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L317:MAX_CHUNK",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_chunk"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L319:MAX_STDIN_BYTES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_stdin_bytes"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L321:Fallible",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "Fallible"
+        }
+      ],
+      "notes": "V !T retains typed recoverable WitError and distinct TrapError; ResourceTable/ABI traps must poison the engine instance while recoverable errors may be returned to the guest."
+    },
+    {
+      "rust_id": "L548:MAX_ENTRIES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_entries"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L589:MAX_ACTIONS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_actions"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L1599:MAX_COMMIT_MESSAGE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_commit_message"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L1742:MAX_WATCHED_PATHS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_watched_paths"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L1796:HOST_IO_UNWIND_GRACE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "host_io_unwind_grace"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L2622:MAX_VIEW_MESSAGE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_view_message"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L2960:ConnectionRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/resources_d_ownership.v",
+          "symbol": "ConnectionRes"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L3032:LoopbackRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/resources_d_ownership.v",
+          "symbol": "LoopbackRes"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L3350:MAX_LSP_METHOD",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_lsp_method"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    },
+    {
+      "rust_id": "L3351:MAX_LSP_PARAMS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "max_lsp_params"
+        }
+      ],
+      "notes": "Owned native record or source limit with the same fields and units."
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "crate::runtime::HostApi::apply_edits",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_apply_edits"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::ask",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_ask"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::begin_loopback",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_begin_loopback"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::buffer_text",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_buffer_text"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::build_dependencies",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_build_dependencies"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::check_status_menu",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_check_status_menu"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::close_loopback",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_close_loopback"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::close_process_stdin",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_close_process_stdin"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::console_rules",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_console_rules"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::copy_to_clipboard",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_copy_to_clipboard"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::database_connect",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_database_connect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::database_credential",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_database_credential"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::database_remove",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_database_remove"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::database_sources",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_database_sources"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::database_upsert",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_database_upsert"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::decorations",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_decorations"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::document",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_document"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::editor_open",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_editor_open"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::editor_ranges",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_editor_ranges"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::execute_command",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_execute_command"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::extension_contributions",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_extension_contributions"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::fetch",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_fetch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::fetch_stream",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_fetch_stream"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::file_decorations",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_file_decorations"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::file_icon_decorations",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_file_icon_decorations"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::find_files",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_find_files"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::fork_agent_session",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_fork_agent_session"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::http_stream_close",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_http_stream_close"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::http_stream_read",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_http_stream_read"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::install_dir",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_install_dir"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::ipc_close",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_ipc_close"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::ipc_connect",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_ipc_connect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::ipc_read",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_ipc_read"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::ipc_write",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_ipc_write"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::kill_process",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_kill_process"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::locale",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_locale"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::lsp_request",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_lsp_request"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::mcp_stdio_command",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_mcp_stdio_command"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::member_roots",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_member_roots"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::net_ask",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_net_ask"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::notify",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_notify"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::notify_project",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_notify_project"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::open_content_tab",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_open_content_tab"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::open_diff",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_open_diff"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::open_editors",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_open_editors"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::open_location",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_open_location"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::open_log_tab",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_open_log_tab"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::open_project",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_open_project"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::open_settings",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_open_settings"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::open_terminal",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_open_terminal"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::open_terminal_session",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_open_terminal_session"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::open_url",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_open_url"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::output_reveal",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_output_reveal"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::output_write",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_output_write"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::owns_command",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_owns_command"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::pending_commit",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_pending_commit"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::plugin_dir",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_plugin_dir"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::poll_process",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_poll_process"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::post_view_message",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_post_view_message"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::problems",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_problems"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::project_generation",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_project_generation"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::project_of",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_project_of"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::projects",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_projects"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::publish_diagnostics",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_publish_diagnostics"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::read_clipboard",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_read_clipboard"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::read_text_file",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_read_text_file"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::refresh_view",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_refresh_view"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::register_run_target",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_register_run_target"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::release_process",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_release_process"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::reply_content_tab",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_reply_content_tab"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::require_api",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_require_api"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::reveal_view",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_reveal_view"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::run_process",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_run_process"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::run_process_with_options",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_run_process_with_options"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::search_text",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_search_text"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::secret_is_set",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_secret_is_set"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::secret_set",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_secret_set"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::set_commit_message",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_set_commit_message"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::set_context",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_set_context"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::setting",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_setting"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::start_process",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_start_process"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::start_process_stream",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_start_process_stream"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::start_run",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_start_run"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::status_item",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_status_item"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::storage_get",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_storage_get"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::storage_keys",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_storage_keys"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::storage_set",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_storage_set"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::subscribe",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_subscribe"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::subscribe_paths",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_subscribe_paths"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::subscribe_paths_with_options",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_subscribe_paths_with_options"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::symbols",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_symbols"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::task_begin",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_task_begin"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::task_cancelled",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_task_cancelled"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::task_end",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_task_end"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::task_report",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_task_report"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::unregister_run_target",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_unregister_run_target"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::unsubscribe",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_unsubscribe"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::vcs_blame",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_vcs_blame"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::vcs_diff",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_vcs_diff"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::vcs_fetch",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_vcs_fetch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::vcs_log",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_vcs_log"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::vcs_remotes",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_vcs_remotes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::vcs_repository_at",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_vcs_repository_at"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::vcs_roots",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_vcs_roots"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::vcs_status",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_vcs_status"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::wait_loopback",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_wait_loopback"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::wait_process",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_wait_process"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::watch_paths",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_watch_paths"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::websocket_close",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_websocket_close"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::websocket_connect",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_websocket_connect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::websocket_drain",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_websocket_drain"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::websocket_send",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_websocket_send"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::window_status_item",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_window_status_item"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::write_bytes_file",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_write_bytes_file"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::write_process",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_write_process"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::write_terminal",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_write_terminal"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::runtime::HostApi::write_text_file",
+      "reason": "Imported host service implementation, supplied by the IDE host adapter.",
+      "behavior": "The default fails explicitly for this exact operation; no engine work is simulated.",
+      "targets": [
+        {
+          "file": "withost/host_d_ownership.v",
+          "symbol": "missing_host_write_text_file"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "sandbox path resolution",
+      "reason": "Imported selected-file dependency whose full policy is defined in another Rust source.",
+      "behavior": "The default reports unavailable. The callback must retain canonicalization, symlink, root and URL policy, and receives complete typed input.",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "missing_resolve"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "sandbox inside_root",
+      "reason": "Imported selected-file dependency whose full policy is defined in another Rust source.",
+      "behavior": "The default reports unavailable. The callback must retain canonicalization, symlink, root and URL policy, and receives complete typed input.",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "missing_inside"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "sandbox read_text",
+      "reason": "Imported selected-file dependency whose full policy is defined in another Rust source.",
+      "behavior": "The default reports unavailable. The callback must retain canonicalization, symlink, root and URL policy, and receives complete typed input.",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "missing_read_text"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "sandbox read_bytes",
+      "reason": "Imported selected-file dependency whose full policy is defined in another Rust source.",
+      "behavior": "The default reports unavailable. The callback must retain canonicalization, symlink, root and URL policy, and receives complete typed input.",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "missing_read_bytes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "types URL/host normalization",
+      "reason": "Imported selected-file dependency whose full policy is defined in another Rust source.",
+      "behavior": "The default reports unavailable. The callback must retain canonicalization, symlink, root and URL policy, and receives complete typed input.",
+      "targets": [
+        {
+          "file": "withost/state_d_ownership.v",
+          "symbol": "missing_net_capability"
+        }
+      ]
+    }
+  ]
+}

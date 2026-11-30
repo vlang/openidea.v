@@ -24,6 +24,10 @@ the source being translated.
 | 7 | `src-tauri/src/windows.rs` | 159,712 | 3,761 | `windowmanager` |
 | 8 | `crates/ide-sdk/src/apply.rs` | 158,693 | 3,291 | `sdkapply` |
 | 9 | `crates/ide-host/src/project.rs` | 143,150 | 3,044 | `projecthost` |
+| 10 | `crates/ide-plugin/src/wit_host.rs` | 140,911 | 3,454 | `withost` |
+
+The new rank 10–12 work uses the exact recorded baseline checkout.
+Only completed ports listed above are registered in the audit and build driver.
 
 Exact source snapshots are committed under `reference/` and identified by
 path and SHA-256 in `rust_ports.json`. The implementation is V; these Rust files
@@ -235,6 +239,26 @@ See [projecthost/README.md](projecthost/README.md) and
 [projecthost/translation.json](projecthost/translation.json) for all 125 source
 functions, 13 non-module declarations and 269 comments.
 
+## WIT host imports and resources (rank 10)
+
+The WIT host translates the selected file's capability checks, guest errors,
+resource table, invocation/project/editor handles, filesystem access, network
+and process resources, tasks and cancellation, diagnostics, events, prompts,
+progress and native UI registrations. Typed host callbacks retain an explicit
+owned context. Transport resources retain their host owner and release native
+handles during resource teardown; invalid handles are checked by resource kind.
+
+Soft cancellation remains distinct from hard interruption when granting host-I/O
+grace. Task activity renews the appropriate budgets, and cleanup ends tasks at
+call completion. Runtime integrations must share this actual store state for
+budgets and resource handles. Imported application, sandbox,
+transport and operating-system services remain documented typed dependencies.
+
+See [withost/README.md](withost/README.md) and
+[withost/translation.json](withost/translation.json) for all
+232 source functions/signatures, 34 non-module declarations
+and 119 source comments.
+
 ## Imported modules and UI
 
 The selected Rust files import substantial functionality from other source
@@ -254,18 +278,18 @@ explicitly excluded. UI interfaces are typed native event boundaries for `ui2`.
 The existing `cmd/openidea` demonstration uses the actual V `ui2` module. No web
 frontend, embedded browser, or HTML UI has been added. The previously documented
 upstream `ui2` ownership/build limitations apply to that optional demonstration,
-not to the eight ownership-checked backend modules.
+not to the nine ownership-checked backend modules.
 
 ## Auditing and validation
 
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 1,599 named functions: 1,586 bodies and 13 abstract trait
+`rust_ports.json` contains 1,831 named functions: 1,818 bodies and 13 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 2,890 comments. Every source function has
+hashes, embedded-test context, and all 3,009 comments. Every source function has
 one mapping in its module's `translation.json`, including the 12 explicitly
-excluded browser-only functions/tests. Thus 1,587 functions/signatures require
+excluded browser-only functions/tests. Thus 1,819 functions/signatures require
 native targets. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.
@@ -309,7 +333,7 @@ comments and test names remain independently discoverable.
 Ownership contract fixtures cover value transfer, move-while-borrowed rejection,
 shared strong/weak lifetimes, cancellation propagation, borrowed window scopes,
 and owned storage results. A negative fixture succeeds only when the compiler
-reports its expected ownership diagnostic. All eight Rust modules reject imports without
+reports its expected ownership diagnostic. All nine Rust modules reject imports without
 ownership mode.
 
 Two separate probes record a limitation in the pinned V checker: it accepts
