@@ -9,7 +9,8 @@ import encoding.punycode
 
 pub struct CancellationToken implements IClone, Drop {
 	cancelled arc.Atomic[bool]
-	parents   []arc.Atomic[bool]
+mut:
+	parents []arc.Atomic[bool]
 }
 
 pub fn new_cancellation_token() CancellationToken {
@@ -18,15 +19,20 @@ pub fn new_cancellation_token() CancellationToken {
 
 pub fn (c &CancellationToken) clone() CancellationToken {
 	mut parents := []arc.Atomic[bool]{}
-	for p in c.parents { parents << p.clone() }
+	for index in 0 .. c.parents.len { parents << c.parents[index].clone() }
 	return CancellationToken{ cancelled: c.cancelled.clone(), parents: parents }
 }
 
-pub fn (mut c CancellationToken) drop() { c.cancelled.drop() }
+pub fn (mut c CancellationToken) drop() {
+	c.cancelled.drop()
+	// Replacing the owned field releases its original ancestors in place and
+	// leaves an empty array when an explicit drop is followed by scope cleanup.
+	c.parents = []arc.Atomic[bool]{}
+}
 
 pub fn (c &CancellationToken) child_token() CancellationToken {
 	mut parents := []arc.Atomic[bool]{}
-	for p in c.parents { parents << p.clone() }
+	for index in 0 .. c.parents.len { parents << c.parents[index].clone() }
 	parents << c.cancelled.clone()
 	return CancellationToken{ cancelled: arc.new_atomic(false), parents: parents }
 }
@@ -35,7 +41,7 @@ pub fn (c &CancellationToken) cancel() { c.cancelled.store(true) }
 
 pub fn (c &CancellationToken) is_cancelled() bool {
 	if c.cancelled.load() { return true }
-	for p in c.parents { if p.load() { return true } }
+	for index in 0 .. c.parents.len { if c.parents[index].load() { return true } }
 	return false
 }
 

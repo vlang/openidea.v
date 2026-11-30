@@ -1,0 +1,10 @@
+module main
+
+import pluginhost
+
+fn main() {
+	directory := '/tmp/openidea-pluginhost-moved'.to_owned()
+	host := pluginhost.new_host(directory, pluginhost.Services{}, pluginhost.Limits{}) or { panic(err) }
+	println(*host.plugins_dir())
+	println(directory)
+}

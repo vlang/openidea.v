@@ -2,17 +2,23 @@
 
 ## Sources and scope
 
-The upstream checkout is the same depth-one snapshot used for the first port:
+The source inventory retains the baseline used for the first port:
 [`l0ng-ai/openidea@37e2e250e935cbf0f8db9d00535bae027d5045f3`](https://github.com/l0ng-ai/openidea/commit/37e2e250e935cbf0f8db9d00535bae027d5045f3).
 The ranking and exclusion rules in `top100.txt` and `source.json` are unchanged.
+For ranks 4–6, a fresh `git clone --depth 1` fetched
+[`c0b5789dd6215e4fab9c0118f8ea5438d52417d8`](https://github.com/l0ng-ai/openidea/commit/c0b5789dd6215e4fab9c0118f8ea5438d52417d8).
+All three selected files are byte-identical to the recorded ranking baseline.
 
 | Rank | Upstream source | Bytes | Lines | Native module |
 | --- | --- | ---: | ---: | --- |
 | 2 | `crates/ide-agent/src/lib.rs` | 290,104 | 6,716 | `agentmanager` |
 | 3 | `crates/ide-host/src/plugins/api.rs` | 252,503 | 5,788 | `pluginapi` |
+| 4 | `crates/ide-lsp/src/lib.rs` | 212,297 | 4,788 | `lspmanager` |
+| 5 | `crates/ide-build/src/maven.rs` | 198,141 | 4,518 | `maven` |
+| 6 | `crates/ide-host/src/plugins/mod.rs` | 170,331 | 4,027 | `pluginhost` |
 
-Exact source snapshots are committed as `reference/ide_agent_lib.rs` and
-`reference/ide_host_plugins_api.rs`. The implementation is V; these Rust files
+Exact source snapshots are committed under `reference/` and identified by
+path and SHA-256 in `rust_ports.json`. The implementation is V; these Rust files
 are provenance for review and do not participate in the build.
 
 ## Agent manager
@@ -110,6 +116,66 @@ the permission policy at every hop. Header/body timeouts and body overflow
 cancel their request-owned transport token without cancelling the caller's
 parent token.
 
+## Language server manager (rank 4)
+
+`lspmanager/` translates server discovery and lazy startup, document attachment
+and synchronization, initialization and restart state, merged language requests,
+completion and navigation, code actions, formatting, call hierarchies, virtual
+documents, watched-file changes and reconfiguration. The manager owns shared
+state through `Arc`; capacity-one channels serialize mutations, and workers own
+cloned handles. Requests retain cancellation tokens and source timeouts.
+
+The LSP transport, language registry, protocol conversions and language-specific
+helpers originate in other source modules. `Services` names those boundaries;
+callers provide implementations to launch and communicate with actual servers.
+The default dependencies report unavailable operations. Source-local routing,
+version checks, synchronization, merging, fallback decisions and state changes
+remain in the V implementation. Native positions preserve the IDE's UTF-16
+contract and the negotiated server encoding.
+
+See [lspmanager/README.md](lspmanager/README.md) for the concrete interface and
+runtime tests, and [lspmanager/translation.json](lspmanager/translation.json) for
+all 177 source functions, 41 non-module declarations and 375 comments.
+
+## Maven model and navigation (rank 5)
+
+`maven/` reads POM files without launching Maven. It translates parent-chain and
+local-repository lookup, property interpolation, dependency and plugin
+management, imported BOMs, profiles, reactor discovery, linked and unlinked
+projects, wrapper selection, plugin goals, effective-POM output, dependency-tree
+output and POM navigation. Owned models and resolver caches provide explicit
+clone operations; inspections borrow their inputs.
+
+The native XML reader and JAR descriptor support make the selected algorithms
+usable without the rest of the build crate. The module documentation identifies
+external adapters and platform-specific text-decoding boundaries. Source
+navigation maps UTF-16 positions to byte offsets and back, including non-BMP
+characters. Input discovery retains the distinction between source inputs,
+activation files, build output directories and inherited build files.
+
+See [maven/README.md](maven/README.md) and
+[maven/translation.json](maven/translation.json) for all 167 source functions,
+35 non-module declarations and 373 comments.
+
+## Plugin host lifecycle (rank 6)
+
+`pluginhost/` translates package discovery, trust and consent decisions,
+installation and rollback orchestration, activation, actor calls, cancellation,
+call budgets, crash recovery, event queues, status snapshots, themes and native
+UI contribution data. Wasm compilation and execution, extension preparation,
+package installation and other imported engines are explicit service boundaries.
+Host logic retains ownership of its state and coordinates those services.
+
+The host reuses `pluginapi.Shared` for the actual plugin-facing workspace,
+locale, grants, process pins, UI declarations and session host approvals.
+Replacement and revocation update that shared state while preserving other
+plugins' entries. Workspace snapshots hold independent Arc handles, so clearing
+the host's workspace does not invalidate an already retained snapshot.
+
+See [pluginhost/README.md](pluginhost/README.md) and
+[pluginhost/translation.json](pluginhost/translation.json) for all 171 source
+functions, 27 non-module declarations and 341 comments.
+
 ## Imported modules and UI
 
 The selected Rust files import substantial functionality from other source
@@ -123,21 +189,21 @@ optional service, according to their documented contract. They do not claim
 that an external operation ran. The per-module `translation.json` files keep
 these boundaries separate from functions defined in the selected source files.
 
-These two selected files contain backend host APIs, not widget implementations.
+The selected Rust files contain backend APIs and orchestration, not widget implementations.
 Their UI interfaces remain typed native event boundaries for the `ui2` consumer.
 The existing `cmd/openidea` demonstration uses the actual V `ui2` module. No web
 frontend, embedded browser, or HTML UI has been added. The previously documented
 upstream `ui2` ownership/build limitations apply to that optional demonstration,
-not to the two ownership-checked backend modules.
+not to the five ownership-checked backend modules.
 
 ## Auditing and validation
 
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 614 named functions: 601 bodies and 13 abstract trait
+`rust_ports.json` contains 1,129 named functions: 1,116 bodies and 13 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 834 comments. Every source function has
+hashes, embedded-test context, and all 1,923 comments. Every source function has
 one mapping in its module's `translation.json`. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.
@@ -180,7 +246,7 @@ comments and test names remain independently discoverable.
 Ownership contract fixtures cover value transfer, move-while-borrowed rejection,
 shared strong/weak lifetimes, cancellation propagation, borrowed window scopes,
 and owned storage results. A negative fixture succeeds only when the compiler
-reports its expected ownership diagnostic. Both modules reject imports without
+reports its expected ownership diagnostic. All five modules reject imports without
 ownership mode.
 
 Two separate probes record a limitation in the pinned V checker: it accepts

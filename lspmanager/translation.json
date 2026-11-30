@@ -1,0 +1,2531 @@
+{
+  "source": "crates/ide-lsp/src/lib.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_counts": {
+    "functions": 177,
+    "function_bodies": 177,
+    "abstract_functions": 0,
+    "test_functions": 11,
+    "production_functions": 166,
+    "nested_functions": 0,
+    "comments": 375,
+    "declarations": {
+      "const": 17,
+      "mod": 46,
+      "static": 1,
+      "struct": 14,
+      "type": 9
+    }
+  },
+  "ownership": "Mandatory v -ownership; Arc/Weak manager handles, owned channel state and worker results, explicit clones and lifetime-bound borrows.",
+  "functions": [
+    {
+      "rust_id": "L96:did_change_content",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "did_change_content"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L175:did_open_params",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "DocState.did_open_params"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L195:enc",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "Target.enc"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L198:caps",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "Target.caps"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L215:ident",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "DocSnap.ident"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L218:position",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "DocSnap.position"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L221:range",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "DocSnap.range"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L224:pos_params",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "DocSnap.pos_params"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L229:asks",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "DocSnap.asks"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L248:is_local_jdtls",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "is_local_jdtls"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L303:runtime_handle",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.requests"
+        },
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.ensure_started"
+        },
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.reconfigure_soon"
+        }
+      ],
+      "status": "inlined",
+      "notes": "V native spawn workers replace the Tokio handle/fallback runtime. Owned channels join concurrent results in source order; no separate async runtime object is required."
+    },
+    {
+      "rust_id": "L320:goto_is_empty",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "goto_is_empty"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L329:rpc_err",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "rpc_err"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L342:user_did_open",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "LspManager.user_did_open"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L359:unsupported",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "LspManager.unsupported"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L377:new",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "new_outcome"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L380:fail",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "Outcome.fail"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L385:finish",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "Outcome.finish"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L415:server_text",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "server_text"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L429:read_jar_source",
+      "targets": [
+        {
+          "file": "lspmanager/virtual_d_ownership.v",
+          "symbol": "LspManager.read_jar_source"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L443:library_sources",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "LspManager.library_sources"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L511:merge_locations",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "merge_locations"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L518:goto_method",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "goto_method"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L528:new",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "new"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L533:with_launcher",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "with_launcher"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L590:set_content_roots",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.set_content_roots"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L608:set_jdtls_import_roots",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.set_jdtls_import_roots"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L623:jdtls_import_roots",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.jdtls_import_roots"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L628:set_jdtls_shared_hook",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.set_jdtls_shared_hook"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L632:desired_jdtls_workspace",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.desired_jdtls_workspace"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L646:jdtls_workspace_state",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.jdtls_workspace_state"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L655:server_workspace_roots",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.server_workspace_roots"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L670:project_and_import_roots",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.project_and_import_roots"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L680:imports_external_java",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.imports_external_java"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L684:project_root_for",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.project_root_for"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L696:in_project_spelling",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.in_project_spelling"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L700:server_for",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.server_for"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L749:servers_for",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.servers_for"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L777:language_servers",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.language_servers"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L791:attach_fallbacks",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.attach_fallbacks"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L842:ensure_started",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.ensure_started"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L893:run_instance",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.run_instance"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1119:spawn_supervisor",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.spawn_supervisor"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1129:on_instance_closed",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.on_instance_closed"
+        }
+      ],
+      "status": "translated",
+      "notes": "Exit code and source-external server retry policy flow through Services.on_closed; manager guards generations, updates watches, retires deleted roots and schedules optional backoff."
+    },
+    {
+      "rust_id": "L1151:initialize_params",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.initialize_params"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1213:workspace_folders",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.workspace_folders"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1226:sink",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.sink"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1231:first_message",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.first_message"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1236:shown_message_containing",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.shown_message_containing"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1240:apply_edit_hook",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.apply_edit_hook"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1245:text_for_path",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "LspManager.text_for_path"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1258:conv",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "LspManager.conv"
+        }
+      ],
+      "status": "translated",
+      "notes": "Converter owns an Arc clone of the manager and the target encoding; range conversion resolves current document text without allowing a borrow to escape a state lock."
+    },
+    {
+      "rust_id": "L1264:did_open",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "LspManager.did_open"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1277:did_open_virtual",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "LspManager.did_open_virtual"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1295:attach",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "LspManager.attach"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1363:did_change",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "LspManager.did_change"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1444:resync_documents",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "LspManager.resync_documents"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1464:did_save",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "LspManager.did_save"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1490:did_close",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "LspManager.did_close"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1496:close_document",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "LspManager.close_document"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1522:snapshot",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "LspManager.snapshot"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1546:ready_targets",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "LspManager.ready_targets"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1559:doc_targets",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "LspManager.doc_targets"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1573:call",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "LspManager.call"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1601:call_retrying",
+      "targets": [
+        {
+          "file": "lspmanager/documents_d_ownership.v",
+          "symbol": "LspManager.call_retrying"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1621:completion",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.completion"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1665:inline_completion",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.inline_completion"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1697:resolve_completion",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.resolve_completion"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1727:hover",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.hover"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1757:signature_help",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.signature_help"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1780:goto",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "LspManager.goto"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1801:goto_implementation",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "LspManager.goto_implementation"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1817:implementations",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "LspManager.implementations"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1843:java_source_implementations",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "LspManager.java_source_implementations"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1884:jdt_library_classes",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "LspManager.jdt_library_classes"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L1953:java_implementation_locations",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "LspManager.java_implementation_locations"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2011:implementation_locations",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "LspManager.implementation_locations"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2027:goto_in",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "LspManager.goto_in"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2102:references_streaming",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "LspManager.references_streaming"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2154:native_references",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "LspManager.native_references"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2425:document_highlights",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.document_highlights"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2458:document_symbols",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.document_symbols"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2483:flutter_outline",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.flutter_outline"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2495:editable_arguments",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.editable_arguments"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2503:edit_argument",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.edit_argument"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2522:set_flutter_outline",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.set_flutter_outline"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2538:set_closing_labels",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.set_closing_labels"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2558:closing_label_hints",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.closing_label_hints"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2568:workspace_symbols",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.workspace_symbols"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2609:code_actions",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.code_actions"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2614:code_action_query",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.code_action_query"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2628:query_code_actions",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.query_code_actions"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2703:resolve_code_action",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.resolve_code_action"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2730:execute_command",
+      "targets": [
+        {
+          "file": "lspmanager/commands_d_ownership.v",
+          "symbol": "LspManager.execute_command"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2754:file_references",
+      "targets": [
+        {
+          "file": "lspmanager/commands_d_ownership.v",
+          "symbol": "LspManager.file_references"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2773:provides_command",
+      "targets": [
+        {
+          "file": "lspmanager/commands_d_ownership.v",
+          "symbol": "LspManager.provides_command"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2787:command_target",
+      "targets": [
+        {
+          "file": "lspmanager/commands_d_ownership.v",
+          "symbol": "LspManager.command_target"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2797:resolve_command",
+      "targets": [
+        {
+          "file": "lspmanager/commands_d_ownership.v",
+          "symbol": "LspManager.resolve_command"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2854:execute_action_command",
+      "targets": [
+        {
+          "file": "lspmanager/commands_d_ownership.v",
+          "symbol": "LspManager.execute_action_command"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2890:prepare_rename",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "LspManager.prepare_rename"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2904:prepare_rename_on",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "LspManager.prepare_rename_on"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2929:rename",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "LspManager.rename"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2961:rename_targets",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "LspManager.rename_targets"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L2978:rename_on",
+      "targets": [
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "LspManager.rename_on"
+        },
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "LspManager.rename_query"
+        }
+      ],
+      "status": "translated",
+      "notes": "The ContentModified query loop is factored into rename_query and reused before and after scope widening. Angular returns immediately in its native scope."
+    },
+    {
+      "rust_id": "L3048:servers_for_paths",
+      "targets": [
+        {
+          "file": "lspmanager/files_d_ownership.v",
+          "symbol": "LspManager.servers_for_paths"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3077:file_op_params",
+      "targets": [
+        {
+          "file": "lspmanager/files_d_ownership.v",
+          "symbol": "LspManager.file_op_params"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3090:open_for_file_op",
+      "targets": [
+        {
+          "file": "lspmanager/files_d_ownership.v",
+          "symbol": "LspManager.open_for_file_op"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3127:will_rename_files",
+      "targets": [
+        {
+          "file": "lspmanager/files_d_ownership.v",
+          "symbol": "LspManager.will_rename_files"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3183:did_rename_files",
+      "targets": [
+        {
+          "file": "lspmanager/files_d_ownership.v",
+          "symbol": "LspManager.did_rename_files"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3214:watched_files_changed",
+      "targets": [
+        {
+          "file": "lspmanager/files_d_ownership.v",
+          "symbol": "LspManager.watched_files_changed"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3292:set_file_watch_roots_hook",
+      "targets": [
+        {
+          "file": "lspmanager/files_d_ownership.v",
+          "symbol": "LspManager.set_file_watch_roots_hook"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3297:file_watch_roots_changed",
+      "targets": [
+        {
+          "file": "lspmanager/files_d_ownership.v",
+          "symbol": "LspManager.file_watch_roots_changed"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3319:can_format",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.can_format"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3324:snapshot_targets",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.snapshot_targets"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3353:text_format_targets",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.text_format_targets"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3357:can_format_text",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.can_format_text"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3362:format_text",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.format_text"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3385:format",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.format"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3403:inlay_hints",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.inlay_hints"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3440:semantic_tokens",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.semantic_tokens"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3462:code_lens",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.code_lens"
+        },
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.resolving_feature"
+        }
+      ],
+      "status": "translated",
+      "notes": "The public wrapper selects protocol/capability names; shared native resolving_feature implements the request, concurrent resolution, error aggregation and conversion loops."
+    },
+    {
+      "rust_id": "L3502:document_links",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.document_links"
+        },
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.resolving_feature"
+        }
+      ],
+      "status": "translated",
+      "notes": "The public wrapper selects protocol/capability names; shared native resolving_feature implements the request, concurrent resolution, error aggregation and conversion loops."
+    },
+    {
+      "rust_id": "L3549:document_colors",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.document_colors"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3588:color_presentations",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.color_presentations"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3612:call_hierarchy",
+      "targets": [
+        {
+          "file": "lspmanager/commands_d_ownership.v",
+          "symbol": "LspManager.call_hierarchy"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3688:prepare_type_hierarchy",
+      "targets": [
+        {
+          "file": "lspmanager/commands_d_ownership.v",
+          "symbol": "LspManager.prepare_type_hierarchy"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3701:type_hierarchy",
+      "targets": [
+        {
+          "file": "lspmanager/commands_d_ownership.v",
+          "symbol": "LspManager.type_hierarchy"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3739:note_virtual",
+      "targets": [
+        {
+          "file": "lspmanager/virtual_d_ownership.v",
+          "symbol": "LspManager.note_virtual"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3746:origin_server",
+      "targets": [
+        {
+          "file": "lspmanager/virtual_d_ownership.v",
+          "symbol": "LspManager.origin_server"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3752:library_archive",
+      "targets": [
+        {
+          "file": "lspmanager/virtual_d_ownership.v",
+          "symbol": "library_archive"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3760:library_source_location",
+      "targets": [
+        {
+          "file": "lspmanager/virtual_d_ownership.v",
+          "symbol": "LspManager.library_source_location"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3812:library_class_changed",
+      "targets": [
+        {
+          "file": "lspmanager/virtual_d_ownership.v",
+          "symbol": "LspManager.library_class_changed"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3819:changed_library_archives",
+      "targets": [
+        {
+          "file": "lspmanager/virtual_d_ownership.v",
+          "symbol": "LspManager.changed_library_archives"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3833:invalidate_library_archives",
+      "targets": [
+        {
+          "file": "lspmanager/virtual_d_ownership.v",
+          "symbol": "LspManager.invalidate_library_archives"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3846:virtual_document",
+      "targets": [
+        {
+          "file": "lspmanager/virtual_d_ownership.v",
+          "symbol": "LspManager.virtual_document"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L3965:store_virtual",
+      "targets": [
+        {
+          "file": "lspmanager/virtual_d_ownership.v",
+          "symbol": "LspManager.store_virtual"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4021:store_jar_entry",
+      "targets": [
+        {
+          "file": "lspmanager/virtual_d_ownership.v",
+          "symbol": "LspManager.store_jar_entry"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4036:jdt_source_attachment",
+      "targets": [
+        {
+          "file": "lspmanager/virtual_d_ownership.v",
+          "symbol": "LspManager.jdt_source_attachment"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4060:update_jdt_source_encoding",
+      "targets": [
+        {
+          "file": "lspmanager/virtual_d_ownership.v",
+          "symbol": "LspManager.update_jdt_source_encoding"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4080:wait_for_jdt_source_encoding",
+      "targets": [
+        {
+          "file": "lspmanager/virtual_d_ownership.v",
+          "symbol": "LspManager.wait_for_jdt_source_encoding"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4097:reload_virtual",
+      "targets": [
+        {
+          "file": "lspmanager/virtual_d_ownership.v",
+          "symbol": "LspManager.reload_virtual"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4178:set_config_hook",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.set_config_hook"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4182:set_prepare_hook",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.set_prepare_hook"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4187:set_servers_hook",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.set_servers_hook"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4192:configured",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.configured"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4210:open_compose_files",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.open_compose_files"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4222:set_execution_allowed",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.set_execution_allowed"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4243:reconfigure_soon",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.reconfigure_soon"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4248:reconfigure",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.reconfigure"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4319:reconfigure_jdtls_workspace",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.reconfigure_jdtls_workspace"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4354:fallbacks_take_over",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.fallbacks_take_over"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4362:detach_shadowed_fallbacks",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.detach_shadowed_fallbacks"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4430:stop_unlisted",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.stop_unlisted"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4451:forget",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.forget"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4458:set_apply_edit_hook",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.set_apply_edit_hook"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4464:resend_diagnostics",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.resend_diagnostics"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4474:servers",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.servers"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4490:restart",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.restart"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4528:stop",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.stop"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4542:stop_instance",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.stop_instance"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4576:kill_peer",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.kill_peer"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4583:shutdown_all",
+      "targets": [
+        {
+          "file": "lspmanager/lifecycle_d_ownership.v",
+          "symbol": "LspManager.shutdown_all"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4593:drop",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager.drop"
+        },
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "ManagerCell.drop"
+        }
+      ],
+      "status": "translated",
+      "notes": "The explicit Arc wrapper releases a manager handle; the last shared cell owner cancels starts and kills remaining peers, matching Rust Drop at final Arc release."
+    },
+    {
+      "rust_id": "L4603:sample_files",
+      "targets": [
+        {
+          "file": "lspmanager/files_d_ownership.v",
+          "symbol": "sample_files"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4631:source_actions_only",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "source_actions_only"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4637:no_hierarchy_target",
+      "targets": [
+        {
+          "file": "lspmanager/commands_d_ownership.v",
+          "symbol": "no_hierarchy_target"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4645:assert_send",
+      "targets": [
+        {
+          "file": "lspmanager/runtime_test.v",
+          "symbol": "assert_send"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4648:futures_are_send",
+      "targets": [
+        {
+          "file": "lspmanager/runtime_test.v",
+          "symbol": "test_futures_are_send"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4668:source_kinds_skip_diagnostics",
+      "targets": [
+        {
+          "file": "lspmanager/runtime_test.v",
+          "symbol": "test_source_kinds_skip_diagnostics"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4684:incremental_content_does_not_build_the_full_document",
+      "targets": [
+        {
+          "file": "lspmanager/runtime_test.v",
+          "symbol": "test_incremental_content_does_not_build_the_full_document"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4705:full_sync_reuses_the_full_document_payload",
+      "targets": [
+        {
+          "file": "lspmanager/runtime_test.v",
+          "symbol": "test_full_sync_reuses_the_full_document_payload"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4719:out_of_sync_incremental_change_sends_the_full_document",
+      "targets": [
+        {
+          "file": "lspmanager/runtime_test.v",
+          "symbol": "test_out_of_sync_incremental_change_sends_the_full_document"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4733:manager",
+      "targets": [
+        {
+          "file": "lspmanager/runtime_test.v",
+          "symbol": "fixture_manager"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4741:route",
+      "targets": [
+        {
+          "file": "lspmanager/runtime_test.v",
+          "symbol": "fixture_route"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4747:module",
+      "targets": [
+        {
+          "file": "lspmanager/runtime_test.v",
+          "symbol": "fixture_module"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4757:external_go_file_reuses_first_module_without_creating_another_server",
+      "targets": [
+        {
+          "file": "lspmanager/runtime_test.v",
+          "symbol": "test_external_go_file_reuses_first_module_without_creating_another_server"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    },
+    {
+      "rust_id": "L4775:external_go_file_restored_first_keeps_project_root_fallback",
+      "targets": [
+        {
+          "file": "lspmanager/runtime_test.v",
+          "symbol": "test_external_go_file_restored_first_keeps_project_root_fallback"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked implementation; unported sibling calls are explicit dependency boundaries."
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L91:DART_SERVER",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "dart_server"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L92:DEFAULT_TIMEOUT",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "default_timeout"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L93:COMPLETION_TIMEOUT",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "completion_timeout"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L94:LONG_TIMEOUT",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "long_timeout"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L115:INITIALIZE_TIMEOUT",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "initialize_timeout"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L117:START_WAIT",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "start_wait"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L119:FILE_OP_START_WAIT",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "file_op_start_wait"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L121:FILE_OP_SAMPLE",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "file_op_sample"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L123:ApplyEditHook",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "ApplyEditHook"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L126:ConfigFn",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "ConfigFn"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L127:ConfigHook",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "ConfigHook"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L129:PrepareFn",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "PrepareFn"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L132:ServersFn",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "ServersFn"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L134:Attached",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "Attached"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L140:DocState",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "DocState"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L160:ClosingLabels",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "ClosingLabels"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L168:FlutterOutline",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "FlutterOutline"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L189:Target",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "Target"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L203:DocSnap",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "DocSnap"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L236:WatchRootsFn",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "WatchRootsFn"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L238:JdtlsSharedFn",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "JdtlsSharedFn"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L241:JdtlsWorkspace",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "JdtlsWorkspace"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L252:LspManager",
+      "targets": [
+        {
+          "file": "lspmanager/state_d_ownership.v",
+          "symbol": "LspManager"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L301:VIRTUAL_CACHE_LIMIT",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "virtual_cache_limit"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L304:FALLBACK",
+      "targets": [
+        {
+          "file": "lspmanager/features_d_ownership.v",
+          "symbol": "LspManager.requests"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The Tokio fallback runtime is replaced by native spawn workers with owned result channels; there is no persistent Tokio global in V."
+    },
+    {
+      "rust_id": "L357:CSS_SERVER",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "css_server"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L371:Outcome",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "Outcome"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L395:RENAME_ATTEMPTS",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "rename_attempts"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L396:RENAME_RETRY_DELAY",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "rename_retry_delay"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L399:STALE_RETRIES",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "stale_retries"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L400:STALE_RETRY_DELAY",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "stale_retry_delay"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L403:IMPLEMENTATION_CONCURRENCY",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "implementation_concurrency"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L407:Decoding",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "Decoding"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L421:SourceAttachment",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "SourceAttachment"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L482:JAVA_IMPLEMENTATIONS",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "java_implementations"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L487:JAVA_IMPLEMENTATION_LOCATIONS",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "java_implementation_locations"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L492:SourceImplementations",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "SourceImplementations"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L500:TargetImplementations",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "TargetImplementations"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L505:Partial",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "Partial"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L508:PartialReferences",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "PartialReferences"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native declaration; owned arrays, strings and optional values preserve the source data."
+    },
+    {
+      "rust_id": "L2191:JavaReference",
+      "targets": [
+        {
+          "file": "lspmanager/types_d_ownership.v",
+          "symbol": "References"
+        },
+        {
+          "file": "lspmanager/navigation_d_ownership.v",
+          "symbol": "classified_rows"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The nested serde wire record remains an owned classified JSON row (location, kind, optional access/text) while its location is parsed into a native typed Location. Metadata survives deduplication."
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "ide_lsp::launch::Launcher",
+      "reason": "Defined outside selected crates/ide-lsp/src/lib.rs.",
+      "behavior": "Explicit native adapter returns a missing-dependency error. Optional source fallback paths remain native; no selected-file body is replaced by this adapter.",
+      "targets": [
+        {
+          "file": "lspmanager/external_d_ownership.v",
+          "symbol": "missing_launch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_jsonrpc::Peer::request",
+      "reason": "Defined outside selected crates/ide-lsp/src/lib.rs.",
+      "behavior": "Explicit native adapter returns a missing-dependency error. Optional source fallback paths remain native; no selected-file body is replaced by this adapter.",
+      "targets": [
+        {
+          "file": "lspmanager/external_d_ownership.v",
+          "symbol": "missing_request"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_jsonrpc::Peer::notify",
+      "reason": "Defined outside selected crates/ide-lsp/src/lib.rs.",
+      "behavior": "Explicit native adapter returns a missing-dependency error. Optional source fallback paths remain native; no selected-file body is replaced by this adapter.",
+      "targets": [
+        {
+          "file": "lspmanager/external_d_ownership.v",
+          "symbol": "missing_notify"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_jsonrpc::Peer::kill",
+      "reason": "Defined outside selected crates/ide-lsp/src/lib.rs.",
+      "behavior": "Explicit native adapter returns a missing-dependency error. Optional source fallback paths remain native; no selected-file body is replaced by this adapter.",
+      "targets": [
+        {
+          "file": "lspmanager/external_d_ownership.v",
+          "symbol": "missing_kill"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_jsonrpc::Peer::closed",
+      "reason": "Defined outside selected crates/ide-lsp/src/lib.rs.",
+      "behavior": "Explicit native adapter returns a missing-dependency error. Optional source fallback paths remain native; no selected-file body is replaced by this adapter.",
+      "targets": [
+        {
+          "file": "lspmanager/external_d_ownership.v",
+          "symbol": "missing_closed"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_lsp::server::Server::on_closed",
+      "reason": "Defined outside selected crates/ide-lsp/src/lib.rs.",
+      "behavior": "Explicit native adapter returns a missing-dependency error. Optional source fallback paths remain native; no selected-file body is replaced by this adapter.",
+      "targets": [
+        {
+          "file": "lspmanager/external_d_ownership.v",
+          "symbol": "missing_on_closed"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_lsp sibling helpers / ide_vfs / ide_core::project_env",
+      "reason": "Defined outside selected crates/ide-lsp/src/lib.rs.",
+      "behavior": "Explicit native adapter returns a missing-dependency error. Optional source fallback paths remain native; no selected-file body is replaced by this adapter.",
+      "targets": [
+        {
+          "file": "lspmanager/external_d_ownership.v",
+          "symbol": "missing_external"
+        }
+      ]
+    }
+  ],
+  "comment_ledger": "lspmanager/source_comments.v"
+}

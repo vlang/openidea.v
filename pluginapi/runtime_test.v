@@ -1425,7 +1425,12 @@ fn fixture_cancellable_http(request HttpRequest, cancel &CancellationToken, head
 
 fn wait_for_marker(path &string) {
 	until := deadline(time.second)
-	for !os.exists(path.clone()) && now() < until { time.sleep(time.millisecond) }
+	// Creation precedes the worker's write; wait for its completed payload so
+	// a reader scheduled between open() and write() does not fail spuriously.
+	for now() < until {
+		if os.read_file(path.clone()) or { '' } == 'cancelled' { return }
+		time.sleep(time.millisecond)
+	}
 	assert os.read_file(path.clone()) or { '' } == 'cancelled', *path
 }
 

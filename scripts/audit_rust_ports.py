@@ -27,6 +27,9 @@ UPSTREAM_COMMIT = "37e2e250e935cbf0f8db9d00535bae027d5045f3"
 SOURCES = (
     ("agentmanager", 2, "crates/ide-agent/src/lib.rs", "reference/ide_agent_lib.rs"),
     ("pluginapi", 3, "crates/ide-host/src/plugins/api.rs", "reference/ide_host_plugins_api.rs"),
+    ("lspmanager", 4, "crates/ide-lsp/src/lib.rs", "reference/ide_lsp_lib.rs"),
+    ("maven", 5, "crates/ide-build/src/maven.rs", "reference/ide_build_maven.rs"),
+    ("pluginhost", 6, "crates/ide-host/src/plugins/mod.rs", "reference/ide_host_plugins_mod.rs"),
 )
 MANIFEST = ROOT / "rust_ports.json"
 RAW_STRING = re.compile(r'(?:b|c)?r(#{0,255})"')

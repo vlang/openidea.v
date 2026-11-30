@@ -1,0 +1,16 @@
+<project>
+      <groupId>demo</groupId><artifactId>parent</artifactId><version>1.0</version>
+      <packaging>pom</packaging><name>${project.artifactId} build</name>
+      <modules><module>core</module><module>app</module></modules>
+      <properties><junit.version>5.10.2</junit.version><maven.compiler.release>21</maven.compiler.release></properties>
+      <dependencyManagement><dependencies>
+        <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>${junit.version}</version><scope>test</scope></dependency>
+      </dependencies></dependencyManagement>
+      <build><pluginManagement><plugins>
+        <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.2.5</version></plugin>
+      </plugins></pluginManagement></build>
+      <profiles>
+        <profile><id>dev</id><activation><activeByDefault>true</activeByDefault></activation></profile>
+        <profile><id>extra</id><modules><module>extra</module></modules></profile>
+      </profiles>
+    </project>

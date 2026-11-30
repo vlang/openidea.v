@@ -81,6 +81,22 @@ Test fixtures for external services are confined to `runtime_test.v`; their
 simplified matching, repository and transport implementations are not installed
 as production defaults.
 
+## Native plugin-host integration
+
+The rank-6 `pluginhost` port reuses this module's actual `Shared` state. Public
+bridges expose owned grant, subscription and path-filter snapshots, update
+locale/workspace, replace one plugin's native UI declarations, and revoke grants,
+program pins and session host approvals. Other plugins' records remain intact.
+Path subscriptions insert their event kind, and a broad subscription removes the
+older path filter, matching the source `Subscriptions` operations.
+
+`host_integration_test.v` verifies these cross-module contracts, retained Arc
+workspace snapshots, independent locale/grant/filter copies, revocation
+isolation, cancellation descendants surviving intermediate owner release, and
+independent pending/approved setting-host snapshots. It adds six integration
+tests to the original runtime suite. Cancellation tokens explicitly release
+retained ancestor handles in their custom destructor.
+
 ## Verification
 
 From the repository root, use `make rust-check`, `make rust-build`,

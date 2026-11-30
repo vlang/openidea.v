@@ -197,11 +197,25 @@ pub fn (api &PluginApi) publish_diagnostics(path &string, items []Diagnostic) ! 
 pub fn (api &PluginApi) subscribe(kind EventKind) {
 	mut state := <-api.shared.cell.get().state
 	defer { api.shared.cell.get().state <- state }
+	key := compound([api.id().clone(), kind.str().replace('_', '-')])
+	mut changed := key in state.path_subscriptions
+	state.path_subscriptions.delete(key)
 	mut kinds := state.subscriptions[*api.id()].clone()
 	if kind !in kinds {
 		kinds << kind
 		state.subscriptions[api.id().clone()] = kinds
-		emit_locked(mut state, &Scope{}, Event{ kind: .subscriptions_changed })
+		changed = true
+	}
+	if changed { emit_locked(mut state, &Scope{}, Event{ kind: .subscriptions_changed }) }
+}
+
+fn path_event_kind(kind &string) ?EventKind {
+	return match *kind {
+		'file-opened' { EventKind.file_opened }
+		'file-saved' { EventKind.file_saved }
+		'files-changed' { EventKind.files_changed }
+		'document-changed' { EventKind.document_changed }
+		else { none }
 	}
 }
 
@@ -218,8 +232,17 @@ pub fn (api &PluginApi) subscribe_paths_with_options(kind &string, globs []strin
 	key := compound([api.id().clone(), kind.clone()])
 	mut state := <-api.shared.cell.get().state
 	defer { api.shared.cell.get().state <- state }
+	mut added := false
+	if event := path_event_kind(kind) {
+		mut kinds := state.subscriptions[*api.id()].clone()
+		if event !in kinds {
+			kinds << event
+			state.subscriptions[api.id().clone()] = kinds
+			added = true
+		}
+	}
 	if old := state.path_subscriptions[key] {
-		if old.globs == globs && old.debounce == debounce { return }
+		if old.globs == globs && old.debounce == debounce && !added { return }
 	}
 	state.path_subscriptions[key] = PathSubscription{ plugin: api.id().clone(), kind: kind.clone(), globs: globs, debounce: debounce }
 	emit_locked(mut state, &Scope{}, Event{ kind: .subscriptions_changed })

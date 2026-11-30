@@ -1,0 +1,15 @@
+module main
+
+import maven
+
+fn take_projects(projects []maven.EffectiveProject) []maven.EffectiveProject {
+	return projects
+}
+
+fn main() {
+	text := '<project><groupId>com.example</groupId><artifactId>app</artifactId></project>'.to_owned()
+	projects := maven.parse_effective_pom_in(&text, none)
+	moved := take_projects(projects)
+	println(moved.len)
+	println(projects)
+}

@@ -1,6 +1,7 @@
 # Ownership in the V translation
 
-The `bindings`, `agentmanager`, and `pluginapi` modules require **`v -ownership`**.
+The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, and
+`pluginhost` modules require **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
 a compile error when the ownership build option is absent. The ordinary core
@@ -65,6 +66,9 @@ lifetimes and `sync.arc` where the source has shared or borrowed state.
 | `Result<Option<T>>` | A result containing a typed optional-value record, because the pinned compiler cannot express `!?T` |
 | `Option<Option<f64>>` usage limit | `?UsageLimit` with `resets_ms ?f64`, retaining absent/unknown/known distinctions |
 | Owned variants and deep clone | Native tagged variants and typed clone dispatch; no JSON roundtrip for object cloning |
+| Concurrent LSP results | Native workers transfer owned results through ordered channels; retained manager and cancellation handles are explicit Arc clones |
+| Maven resolver and metadata caches | Owned `Cache` values are exclusively borrowed for updates; DTO clones retain independent arrays, maps, and strings |
+| Plugin actor and event ownership | The actor owns its runtime; accepted messages own their arguments and replies; event preparation runs when the serialized actor dequeues the message |
 
 The modules do not disable ownership checking or use raw pointers to bypass
 the checker. Narrow platform FFI calls implement native sockets/processes;
@@ -78,9 +82,47 @@ make rust-ownership-check V=/path/to/v
 ```
 
 The positive fixtures run against the actual modules. The negative fixtures
-must produce the specific expected move/borrow diagnostic, and importing either
-module without `-ownership` must fail. See [RUST_PORTS.md](RUST_PORTS.md) for the
+must produce the specific expected move/borrow diagnostic, and importing any
+translated module without `-ownership` must fail. See [RUST_PORTS.md](RUST_PORTS.md) for the
 complete backend scope and native runtime validation.
+
+The rank 4–6 fixtures exercise independently cloned LSP configurations,
+shared manager and cancellation handles, repeatedly borrowed Maven XML inputs,
+deep Maven-model clones, and plugin-host shared ownership. Their required
+negative cases exercise actual owning entry points, including the LSP root,
+Maven parsed result, and plugin directory, as well as every module guard.
+
+The LSP port uses owned result channels instead of arrays of `thread T` for
+owning result types: the pinned compiler emits invalid cleanup code for that
+thread-array form. Ordered channels preserve the source's result order and
+parallel work. Maven's JDK-range matcher keeps its owned bound strings at one
+function scope to avoid the compiler emitting duplicate cleanup on a nested
+early return. Neither workaround disables ownership checking or changes the
+compiler. Runtime gates reject allocator double-free diagnostics even when an
+executable otherwise exits successfully.
+
+The same compiler loses return-ownership inference for some arrays populated
+only inside loops. The Maven effective-POM parsers therefore share a private
+implementation and each public entry point returns one explicit `.clone()` of
+its result. This adds one output copy and establishes the owned API boundary;
+the repository-aware and ordinary parser both reject reuse after transfer in
+separate negative fixtures. The original failing move probe remains in the
+suite, so the workaround is checked against the behavior that exposed the gap.
+
+Custom `Drop` methods perform their own owning-field cleanup: this compiler does
+not automatically traverse fields afterward. Cancellation tokens release their
+atomic flag and reset the original ancestor array, which emits destruction of
+the retained owners. Their cloning and cancellation checks use indexed borrowed
+access, avoiding extra loop-variable Atomic copies. The native integration test
+keeps descendant and cloned tokens valid after intermediate owners are dropped.
+
+The plugin actor stores its optional owning delivery as a zero-or-one-element
+array and borrows the indexed element. A diagnostic sanitizer run traced the
+compiler's borrowed optional/custom-`Drop` lowering to a shallow temporary that
+was destroyed while the job still retained the same owners. The array preserves
+the optional contract without that temporary. `Arc[BatchTicket]` retains pending
+work through explicit handoffs, and actor shutdown skips joining its own worker,
+matching the Rust dependency's final-owner behavior.
 
 ### Returned-borrow checker limitation
 

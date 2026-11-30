@@ -1,0 +1,10 @@
+module main
+
+import lspmanager
+
+fn main() {
+	root := '/project'.to_owned()
+	manager := lspmanager.new(root, []lspmanager.LanguageDefinition{})
+	println(manager.servers().len)
+	println(root)
+}

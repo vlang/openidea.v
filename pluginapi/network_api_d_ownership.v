@@ -306,33 +306,36 @@ pub fn (api &PluginApi) net_setting_hosts(subject &string) []NetSettingHost {
 	api.shared.cell.get().state <- state
 	mut out := []NetSettingHost{}
 	for cap in capabilities {
-		mut current := ?string(none)
+		// Keep the parsed host in one owned slot. Unwrapping a mutable optional
+		// consumes it in the pinned checker, but both result fields need it.
+		mut current := []string{}
 		if value := api.setting_value(&cap.key) {
-			current = (setting_host(&value) or { MaybeString{} }).value
+			parsed := setting_host(&value) or { MaybeString{} }
+			if host := parsed.value { current << host.clone() }
 		}
-		mut approved := ?string(none)
-		if host := current {
+		mut approved := false
+		if current.len > 0 {
 			key := cap.name()
 			if grant.confirmed {
 				if h := grant.setting_hosts[key] {
-					if h == host { approved = h.clone() }
+					if h == current[0] { approved = true }
 				}
 			}
-			if approved == none {
+			if !approved {
 				if h := session[key] {
-					if h == host { approved = h.clone() }
+					if h == current[0] { approved = true }
 				}
 			}
 		}
 		out << NetSettingHost{
 			capability: cap.clone()
-			approved:   if h := approved {
-				h.clone()
+			approved:   if approved {
+				current[0].clone()
 			} else {
 				none
 			}
-			pending:    if approved == none {
-				if h := current { h.clone() } else { none }
+			pending:    if !approved && current.len > 0 {
+				current[0].clone()
 			} else {
 				none
 			}

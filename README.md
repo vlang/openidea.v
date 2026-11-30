@@ -1,14 +1,16 @@
 # OpenIDEA in V
 
-This repository translates the first three files in the size-ranked Rust/TypeScript sources of
+This repository translates the first six files in the size-ranked Rust/TypeScript sources of
 [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) at commit
 [`37e2e250e935cbf0f8db9d00535bae027d5045f3`](https://github.com/l0ng-ai/openidea/commit/37e2e250e935cbf0f8db9d00535bae027d5045f3)
 to native V. The source was cloned with `git clone --depth 1`.
 
 The translated files are **`src/bindings.ts`**, **`crates/ide-agent/src/lib.rs`**,
-and **`crates/ide-host/src/plugins/api.rs`**. Together they contain 28,980 source
-lines. The native V modules are `bindings`, `agentmanager`, and `pluginapi`.
-All three require `v -ownership`. Imported modules that have not been ported
+**`crates/ide-host/src/plugins/api.rs`**, **`crates/ide-lsp/src/lib.rs`**,
+**`crates/ide-build/src/maven.rs`**, and **`crates/ide-host/src/plugins/mod.rs`**.
+Together they contain 42,313 source lines. Their native V modules are `bindings`,
+`agentmanager`, `pluginapi`, `lspmanager`, `maven`, and `pluginhost`.
+All six require `v -ownership`. Imported modules that have not been ported
 have explicit native dependency interfaces and placeholders. A functioning full
 IDE still requires those integrations and the remaining source files.
 
@@ -25,13 +27,16 @@ Git-tracked `.rs`, `.ts`, `.tsx`, `.mts`, and `.cts` files are eligible,
 including generated files and declarations. **Tests are excluded**, together
 with test fixtures, mocks, doctest helpers, benchmarks, and evaluation/smoke
 harnesses. The pinned checkout has **2,886 eligible files** after excluding
-2,155 test/support files from the original 5,041 sources. The first three are:
+2,155 test/support files from the original 5,041 sources. The first six are:
 
 | Rank | Bytes | Lines | Source |
 | --- | ---: | ---: | --- |
 | 1 | 792,845 | 16,476 | `src/bindings.ts` |
 | 2 | 290,104 | 6,716 | `crates/ide-agent/src/lib.rs` |
 | 3 | 252,503 | 5,788 | `crates/ide-host/src/plugins/api.rs` |
+| 4 | 212,297 | 4,788 | `crates/ide-lsp/src/lib.rs` |
+| 5 | 198,141 | 4,518 | `crates/ide-build/src/maven.rs` |
+| 6 | 170,331 | 4,027 | `crates/ide-host/src/plugins/mod.rs` |
 
 The exclusion rules are recorded in `source.json` and enforced by both the
 ranker and the independent auditor. They use exact directory, filename, and
@@ -62,9 +67,12 @@ for repeatable generation and independent audits.
 | `cmd/openidea` | Optional native demonstration using the real V `ui2` module |
 | `agentmanager/` | Agent task lifecycle, persistence, model/session management, recovery, permissions, streaming and VCS orchestration from rank 2 |
 | `pluginapi/` | Plugin host/workspace API, storage/secrets, process streaming, prompts, events and native UI boundaries from rank 3 |
+| `lspmanager/` | Language server/document lifecycle, merged requests, navigation, virtual documents, file changes and reconfiguration from rank 4 |
+| `maven/` | POM parsing, parent/BOM/property resolution, reactor discovery, plugin goals, dependency trees and navigation from rank 5 |
+| `pluginhost/` | Plugin discovery, consent, installation, activation, actor calls, events, crash recovery and native UI data from rank 6 |
 | `rust_ports.json` | Exact Rust function/declaration/comment inventory and source provenance |
-| `agentmanager/translation.json`, `pluginapi/translation.json` | Every Rust function mapped to actual V definitions, with external placeholders identified separately |
-| `cmd/check_agentmanager`, `cmd/check_pluginapi` | Native ownership build entry points |
+| Each Rust module’s `translation.json` | Every Rust function mapped to actual V definitions, with external placeholders identified separately |
+| `cmd/check_agentmanager`, `cmd/check_pluginapi`, `cmd/check_lspmanager`, `cmd/check_maven`, `cmd/check_pluginhost` | Native ownership build entry points |
 
 The binding port includes the 894 `typedError` command wrappers, the
 69 direct invocations, original command names, original argument keys, channel
@@ -78,8 +86,10 @@ TypeScript generation directives as documentation, not executable V directives.
 Rank 2 contains 260 named functions (256 bodies and four abstract trait methods);
 rank 3 contains 354 (345 bodies and nine abstract methods). Their complete V
 comment ledgers preserve all 524 and 310 source comments. Dedicated test files
-remain excluded from `top100.txt`; embedded tests inside the selected plugin
-implementation remain part of its translation and audit.
+remain excluded from `top100.txt`; embedded tests inside each selected
+implementation remain part of its translation and audit. Ranks 4–6 add 515
+function bodies and 1,089 comments, bringing the Rust inventory to 1,129 named
+functions and 1,923 comments.
 
 The implementations use real `sync.arc.Arc`/`Weak`, locks or owned channel state,
 explicit borrows, and resource cleanup. Native subprocesses and socket probes
@@ -98,8 +108,8 @@ make rust-audit
 ```
 
 `rust-build` compiles **all** functions with `-ownership -no-skip-unused`, then
-runs both native smoke programs. `rust-test` discovers the native test files in
-both modules. `rust-ownership-check` requires positive fixtures to run and checks
+runs all five native smoke programs. `rust-test` discovers native test files in
+all five Rust modules. `rust-ownership-check` requires positive fixtures to run and checks
 specific rejection diagnostics for ownership violations. The reports and native
 build logs are written to the ignored `bin/rust_ports` directory.
 Two returned-borrow inference probes are reported separately as known compiler

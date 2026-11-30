@@ -1,0 +1,29 @@
+module main
+
+import maven
+
+fn main() {
+	text := '<project><groupId>com.example</groupId><artifactId>app</artifactId><version>1</version></project>'.to_owned()
+	first := maven.parse_effective_pom(&text)
+	again := maven.parse_effective_pom(&text)
+	with_repo := maven.parse_effective_pom_in(&text, none)
+	assert first.len == 1
+	assert first[0].key == 'com.example:app'
+	assert again[0].key == first[0].key
+	assert with_repo[0].key == first[0].key
+	assert text.contains('<artifactId>app</artifactId>')
+	model := maven.MavenModel{
+		projects: [maven.MavenProject{
+			group_id: 'com.example'.to_owned()
+			artifact_id: 'app'.to_owned()
+			options: ['-q'.to_owned()]
+		}]
+	}
+	mut copy := model.clone()
+	copy.projects[0].artifact_id = 'changed'.to_owned()
+	copy.projects[0].options[0] = '-X'.to_owned()
+	assert model.projects[0].key() == 'com.example:app'
+	assert model.projects[0].options[0] == '-q'
+	assert copy.projects[0].key() == 'com.example:changed'
+	println('maven ownership contracts passed')
+}

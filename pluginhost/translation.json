@@ -1,0 +1,2559 @@
+{
+  "source": "crates/ide-host/src/plugins/mod.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_counts": {
+    "functions": 171,
+    "function_bodies": 171,
+    "abstract_functions": 0,
+    "test_functions": 10,
+    "production_functions": 161,
+    "nested_functions": 8,
+    "comments": 341,
+    "declarations": {
+      "const": 7,
+      "mod": 50,
+      "struct": 15,
+      "type": 5
+    }
+  },
+  "ownership": "Mandatory v -ownership; native Arc/Weak owners, serialized owned state, owned actor messages, explicit clones, and lifetime-bound borrowed accessors.",
+  "functions": [
+    {
+      "rust_id": "L169:new",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "new_meta"
+        }
+      ],
+      "status": "translated",
+      "notes": "V constructor uses the native Meta field defaults, with the source's disabled initial status."
+    },
+    {
+      "rust_id": "L189:record_call",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "Meta.record_call"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L202:p95",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "Meta.p95"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L278:drop",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "BatchTicket.drop"
+        }
+      ],
+      "status": "translated",
+      "notes": "The owned BatchTicket releases pending/running mailbox state and its Arc batch handle on every completion or discarded job."
+    },
+    {
+      "rust_id": "L295:record_call",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "LoadedPlugin.record_call"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L305:id",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "LoadedPlugin.id"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L309:manifest",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "LoadedPlugin.manifest"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L313:dir",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "LoadedPlugin.dir"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L317:status",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "LoadedPlugin.status"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L321:subject",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "LoadedPlugin.subject"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L344:all",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "consent_all"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native constructor preserves wildcard optional consent and signer-change approval."
+    },
+    {
+      "rust_id": "L348:accepts",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "Consent.accepts"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L458:decoration_sets",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.decoration_sets"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L463:console_rules",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.console_rules"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L468:new",
+      "targets": [
+        {
+          "file": "pluginhost/state_d_ownership.v",
+          "symbol": "new_host_with_sink"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native constructor owns the directory, service adapters, serialized state, Shared API state, and lifecycle gate; missing imported recovery is emitted as an explicit dependency warning."
+    },
+    {
+      "rust_id": "L554:plugins_dir",
+      "targets": [
+        {
+          "file": "pluginhost/state_d_ownership.v",
+          "symbol": "PluginHost.plugins_dir"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L559:registry",
+      "targets": [
+        {
+          "file": "pluginhost/helpers_d_ownership.v",
+          "symbol": "PluginHost.registry"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L564:set_program_path",
+      "targets": [
+        {
+          "file": "pluginhost/state_d_ownership.v",
+          "symbol": "PluginHost.set_program_path"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L570:load_all",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.load_all"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L641:startup_finished",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.startup_finished"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L662:component_cache",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.component_cache"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L670:warm_component_cache",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.warm_component_cache"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L701:activation_event",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.activation_event"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L723:wait_initial_load",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.wait_initial_load"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L733:set_project_policy",
+      "targets": [
+        {
+          "file": "pluginhost/state_d_ownership.v",
+          "symbol": "PluginHost.set_project_policy"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L738:restrict_project",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.restrict_project"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L757:sync_project",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.sync_project"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L788:sync_links",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.sync_links"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L815:link",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.link"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L828:unlink",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.unlink"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L841:list",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.list"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L857:info_of",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.info_of"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L863:ui_items",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.ui_items"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L868:assets",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.assets"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L877:set_net_hosts_session_only",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.set_net_hosts_session_only"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L882:set_ui_locale",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.set_ui_locale"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L886:ui_locale",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.ui_locale"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L890:set_enabled",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.set_enabled"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L919:reload",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.reload"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L932:preview_install",
+      "targets": [
+        {
+          "file": "pluginhost/install_d_ownership.v",
+          "symbol": "PluginHost.preview_install"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L984:install_from_dir",
+      "targets": [
+        {
+          "file": "pluginhost/install_d_ownership.v",
+          "symbol": "PluginHost.install_from_dir"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1068:roll_back",
+      "targets": [
+        {
+          "file": "pluginhost/install_d_ownership.v",
+          "symbol": "PluginHost.roll_back"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1098:roll_back_failed_update",
+      "targets": [
+        {
+          "file": "pluginhost/install_d_ownership.v",
+          "symbol": "PluginHost.roll_back_failed_update"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1127:roll_back_update",
+      "targets": [
+        {
+          "file": "pluginhost/install_d_ownership.v",
+          "symbol": "PluginHost.roll_back_update"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1146:grant",
+      "targets": [
+        {
+          "file": "pluginhost/grants_d_ownership.v",
+          "symbol": "PluginHost.grant"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1168:revoke_net_host",
+      "targets": [
+        {
+          "file": "pluginhost/grants_d_ownership.v",
+          "symbol": "PluginHost.revoke_net_host"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1195:approve_net_setting",
+      "targets": [
+        {
+          "file": "pluginhost/grants_d_ownership.v",
+          "symbol": "PluginHost.approve_net_setting"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1238:net_setting_host",
+      "targets": [
+        {
+          "file": "pluginhost/grants_d_ownership.v",
+          "symbol": "PluginHost.net_setting_host"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1254:forget_net_setting",
+      "targets": [
+        {
+          "file": "pluginhost/grants_d_ownership.v",
+          "symbol": "PluginHost.forget_net_setting"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1277:set_capability",
+      "targets": [
+        {
+          "file": "pluginhost/grants_d_ownership.v",
+          "symbol": "PluginHost.set_capability"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1324:program_for",
+      "targets": [
+        {
+          "file": "pluginhost/grants_d_ownership.v",
+          "symbol": "PluginHost.program_for"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1329:program_for_project",
+      "targets": [
+        {
+          "file": "pluginhost/grants_d_ownership.v",
+          "symbol": "PluginHost.program_for_project"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1338:choose_program",
+      "targets": [
+        {
+          "file": "pluginhost/grants_d_ownership.v",
+          "symbol": "PluginHost.choose_program"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1395:check_uninstall_pending",
+      "targets": [
+        {
+          "file": "pluginhost/install_d_ownership.v",
+          "symbol": "PluginHost.check_uninstall_pending"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1402:uninstall",
+      "targets": [
+        {
+          "file": "pluginhost/install_d_ownership.v",
+          "symbol": "PluginHost.uninstall"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1507:run_command",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.run_command"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1518:run_command_with_cancel",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.run_command_with_cancel"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1545:run_anything_suggest",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.run_anything_suggest"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1572:run_anything_run",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.run_anything_run"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1596:run_configuration_complete",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.run_configuration_complete"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1639:declared_run_anything",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.declared_run_anything"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1649:render_view",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.render_view"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1662:view_event",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.view_event"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1677:service_detail",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.service_detail"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1697:stream_service_log",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.stream_service_log"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1735:declared_view",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.declared_view"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1741:detail_view",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.detail_view"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1757:code_call",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.code_call"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1767:code_call_cancellable",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.code_call_cancellable"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1778:code_call_with_budget",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.code_call_with_budget"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1897:cancel",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.cancel"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1906:syntax_call",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.syntax_call"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1939:run_detection",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.run_detection"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1949:java_agents",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.java_agents"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1954:syntax_provider",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.syntax_provider"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1960:set_active_file",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.set_active_file"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1966:set_secret_store",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.set_secret_store"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1972:use_credential_store",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.use_credential_store"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1978:set_secret",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.set_secret"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L1988:secrets",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.secrets"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2003:set_workspace",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.set_workspace"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2008:status_items",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.status_items"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2013:status_snapshot",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.status_snapshot"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2017:context_keys",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.context_keys"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2022:reopen_client",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.reopen_client"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2028:forget_client",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.forget_client"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2039:project_closed",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.project_closed"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2082:cancel_task",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.cancel_task"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2088:answer_prompt",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.answer_prompt"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2094:answer_command",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.answer_command"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2100:answer_clipboard",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.answer_clipboard"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2104:answer_commit",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.answer_commit"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2111:commit_checks",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginHost.commit_checks"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2165:event_kinds",
+      "targets": [
+        {
+          "file": "pluginhost/events_d_ownership.v",
+          "symbol": "PluginHost.event_kinds"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2180:wants",
+      "targets": [
+        {
+          "file": "pluginhost/events_d_ownership.v",
+          "symbol": "wants"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2193:post_window_events",
+      "targets": [
+        {
+          "file": "pluginhost/events_d_ownership.v",
+          "symbol": "PluginHost.post_window_events"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2219:queue_watched_changes",
+      "targets": [
+        {
+          "file": "pluginhost/events_d_ownership.v",
+          "symbol": "PluginHost.queue_watched_changes"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2255:post_events",
+      "targets": [
+        {
+          "file": "pluginhost/events_d_ownership.v",
+          "symbol": "PluginHost.post_events"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2259:post_events_from",
+      "targets": [
+        {
+          "file": "pluginhost/events_d_ownership.v",
+          "symbol": "PluginHost.post_events_from"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2356:flush_events",
+      "targets": [
+        {
+          "file": "pluginhost/events_d_ownership.v",
+          "symbol": "PluginHost.flush_events"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2361:flush_events_at",
+      "targets": [
+        {
+          "file": "pluginhost/events_d_ownership.v",
+          "symbol": "PluginHost.flush_events_at"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2472:wait_events",
+      "targets": [
+        {
+          "file": "pluginhost/events_d_ownership.v",
+          "symbol": "PluginHost.wait_events"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2488:filter_delivery_events",
+      "targets": [
+        {
+          "file": "pluginhost/events_d_ownership.v",
+          "symbol": "PluginHost.filter_delivery_events"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2511:deliver",
+      "targets": [
+        {
+          "file": "pluginhost/events_d_ownership.v",
+          "symbol": "PluginHost.deliver"
+        },
+        {
+          "file": "pluginhost/events_d_ownership.v",
+          "symbol": "execute_event_delivery"
+        }
+      ],
+      "status": "translated",
+      "notes": "The posted Rust closure is factored into execute_event_delivery. Queue/coalescing, generation checks, filtering, running-state publication, runtime call, and BatchTicket release occur at actor dequeue."
+    },
+    {
+      "rust_id": "L2666:set_theme",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.set_theme"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2684:set_theme_frame",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.set_theme_frame"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2705:startup_frame",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.startup_frame"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2715:active_theme",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.active_theme"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2723:languages",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.languages"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2729:remote_languages",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.remote_languages"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2752:language_store",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.language_store"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2758:catalog",
+      "targets": [
+        {
+          "file": "pluginhost/helpers_d_ownership.v",
+          "symbol": "PluginHost.catalog"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2801:shutdown",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.shutdown"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2824:tick",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.tick"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2830:tick_at",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.tick_at"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2880:instances",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.instances"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2886:get",
+      "targets": [
+        {
+          "file": "pluginhost/state_d_ownership.v",
+          "symbol": "PluginHost.get"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2895:is_loaded_from",
+      "targets": [
+        {
+          "file": "pluginhost/state_d_ownership.v",
+          "symbol": "PluginHost.is_loaded_from"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2901:prepare",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.prepare"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2915:validate_package",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.validate_package"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2935:load_dir",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.load_dir"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L2945:register_dir",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.register_dir"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3011:unload",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.unload"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3016:check_not_uninstalling",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.check_not_uninstalling"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3028:start",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.start"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3108:ensure_active",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.ensure_active"
+        },
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.activate_locked"
+        }
+      ],
+      "status": "translated",
+      "notes": "The activation gate and race retry remain in ensure_active; runtime instantiation and state publication are factored into activate_locked."
+    },
+    {
+      "rust_id": "L3216:record_call",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.record_call"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3221:reap",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.reap"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3249:crashed",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.crashed"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3288:reclaim",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.reclaim"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3311:stop",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.stop"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3336:set_failed",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.set_failed"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3349:fail",
+      "targets": [
+        {
+          "file": "pluginhost/lifecycle_d_ownership.v",
+          "symbol": "PluginHost.fail"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3372:changed",
+      "targets": [
+        {
+          "file": "pluginhost/api_d_ownership.v",
+          "symbol": "PluginHost.changed"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3402:emit",
+      "targets": [
+        {
+          "file": "pluginhost/state_d_ownership.v",
+          "symbol": "PluginHost.emit"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3406:save_state",
+      "targets": [
+        {
+          "file": "pluginhost/state_d_ownership.v",
+          "symbol": "PluginHost.save_state"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3413:save_ledger",
+      "targets": [
+        {
+          "file": "pluginhost/grants_d_ownership.v",
+          "symbol": "PluginHost.save_ledger"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3427:refresh_pins",
+      "targets": [
+        {
+          "file": "pluginhost/grants_d_ownership.v",
+          "symbol": "PluginHost.refresh_pins"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3464:links",
+      "targets": [
+        {
+          "file": "pluginhost/state_d_ownership.v",
+          "symbol": "PluginHost.links"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3471:save_links",
+      "targets": [
+        {
+          "file": "pluginhost/state_d_ownership.v",
+          "symbol": "PluginHost.save_links"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3478:package_hash_of",
+      "targets": [
+        {
+          "file": "pluginhost/install_d_ownership.v",
+          "symbol": "PluginHost.package_hash_of"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3495:migrate_grants",
+      "targets": [
+        {
+          "file": "pluginhost/grants_d_ownership.v",
+          "symbol": "PluginHost.migrate_grants"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3509:record_consent",
+      "targets": [
+        {
+          "file": "pluginhost/grants_d_ownership.v",
+          "symbol": "PluginHost.record_consent"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3540:resolve_binary",
+      "targets": [
+        {
+          "file": "pluginhost/grants_d_ownership.v",
+          "symbol": "PluginHost.resolve_binary"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3549:info",
+      "targets": [
+        {
+          "file": "pluginhost/helpers_d_ownership.v",
+          "symbol": "PluginHost.info"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3648:drop",
+      "targets": [
+        {
+          "file": "pluginhost/state_d_ownership.v",
+          "symbol": "HostCell.drop"
+        }
+      ],
+      "status": "translated",
+      "notes": "HostCell owns the final-Arc destructor. Dropping a PluginHost clone only releases its handle; final owner shutdown stops actors and finishes native process cleanup."
+    },
+    {
+      "rust_id": "L3654:agent_jar_grant",
+      "targets": [
+        {
+          "file": "pluginhost/grants_d_ownership.v",
+          "symbol": "agent_jar_grant"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3663:check_setting_grants",
+      "targets": [
+        {
+          "file": "pluginhost/helpers_d_ownership.v",
+          "symbol": "check_setting_grants"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3692:annotate_java_agent_vm_options",
+      "targets": [
+        {
+          "file": "pluginhost/helpers_d_ownership.v",
+          "symbol": "annotate_java_agent_vm_options"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3705:request_for",
+      "targets": [
+        {
+          "file": "pluginhost/grants_d_ownership.v",
+          "symbol": "request_for"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3724:counts",
+      "targets": [
+        {
+          "file": "pluginhost/helpers_d_ownership.v",
+          "symbol": "counts"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3728:activation_matches",
+      "targets": [
+        {
+          "file": "pluginhost/helpers_d_ownership.v",
+          "symbol": "activation_matches"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3738:glob_match",
+      "targets": [
+        {
+          "file": "pluginhost/helpers_d_ownership.v",
+          "symbol": "glob_match"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3739:go",
+      "targets": [
+        {
+          "file": "pluginhost/helpers_d_ownership.v",
+          "symbol": "glob_go"
+        }
+      ],
+      "status": "translated",
+      "notes": "The nested byte-wise glob recursion is a module-private V helper; glob_match delegates to it."
+    },
+    {
+      "rust_id": "L3757:is_hex_color",
+      "targets": [
+        {
+          "file": "pluginhost/helpers_d_ownership.v",
+          "symbol": "is_hex_color"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3764:package_dirs",
+      "targets": [
+        {
+          "file": "pluginhost/helpers_d_ownership.v",
+          "symbol": "package_dirs"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3777:placeholder_manifest",
+      "targets": [
+        {
+          "file": "pluginhost/helpers_d_ownership.v",
+          "symbol": "placeholder_manifest"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3810:owned",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "owned"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3820:highlights",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginSyntax.highlights"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3830:outline",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginSyntax.outline"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3849:folding",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginSyntax.folding"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3865:host_panics_stop_actor_and_reply_on_every_call_path",
+      "targets": [
+        {
+          "file": "pluginhost/runtime_test.v",
+          "symbol": "test_host_panics_stop_actor_and_reply_on_every_call_path"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native actor regression exercises typed trap replies. The imported Wasm/host runtime adapter must convert traps to ActorReply.trap; a V process panic itself is not catchable."
+    },
+    {
+      "rust_id": "L3929:globs",
+      "targets": [
+        {
+          "file": "pluginhost/runtime_test.v",
+          "symbol": "test_globs"
+        }
+      ],
+      "status": "translated",
+      "notes": "Translated source glob cases execute against the production matcher."
+    },
+    {
+      "rust_id": "L3939:event_dispatch_does_not_deadlock_with_concurrent_activation",
+      "targets": [
+        {
+          "file": "pluginhost/runtime_test.v",
+          "symbol": "test_event_dispatch_does_not_deadlock_with_concurrent_activation"
+        }
+      ],
+      "status": "translated",
+      "notes": "The translated native concurrency regression exercises actual host event dispatch and activation with the seven source workspace methods supplied by TestWorkspace."
+    },
+    {
+      "rust_id": "L3942:projects",
+      "targets": [
+        {
+          "file": "pluginhost/runtime_test.v",
+          "symbol": "TestWorkspace.projects"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3945:buffer_text",
+      "targets": [
+        {
+          "file": "pluginhost/runtime_test.v",
+          "symbol": "TestWorkspace.buffer_text"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3948:document",
+      "targets": [
+        {
+          "file": "pluginhost/runtime_test.v",
+          "symbol": "TestWorkspace.document"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3951:apply_edits",
+      "targets": [
+        {
+          "file": "pluginhost/runtime_test.v",
+          "symbol": "TestWorkspace.apply_edits"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3954:trusted",
+      "targets": [
+        {
+          "file": "pluginhost/runtime_test.v",
+          "symbol": "TestWorkspace.trusted"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3957:project_of",
+      "targets": [
+        {
+          "file": "pluginhost/runtime_test.v",
+          "symbol": "TestWorkspace.project_of"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    },
+    {
+      "rust_id": "L3960:publish_diagnostics",
+      "targets": [
+        {
+          "file": "pluginhost/runtime_test.v",
+          "symbol": "TestWorkspace.publish_diagnostics"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native ownership-checked control flow; imported engines are separate service boundaries."
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L108:STATE_FILE",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "state_file"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L109:LINKS_FILE",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "links_file"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L111:DEV_PLUGINS_DIR",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "dev_plugins_dir"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L114:PersistedState",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "PersistedState"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L125:ThemeRef",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "ThemeRef"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L135:Links",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "Links"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L140:Meta",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "Meta"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L213:LATENCY_WINDOW",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "latency_window"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L216:EventQueue",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "EventQueue"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L224:MAX_QUEUED_EVENTS",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "max_queued_events"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L227:IDLE_BATCH",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "idle_batch"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L229:MAX_DEBOUNCE_WAIT",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "max_debounce_wait"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L231:LoadedPlugin",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "LoadedPlugin"
+        },
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "PluginCell"
+        },
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "PluginState"
+        }
+      ],
+      "status": "translated",
+      "notes": "An explicit Arc handle owns immutable package data, serialized metadata/runtime state, activation gate, and batch state."
+    },
+    {
+      "rust_id": "L253:Batches",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "Batches"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L262:FilesQueueKey",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "FilesQueueKey"
+        }
+      ],
+      "status": "translated",
+      "notes": "Named native key record replaces the Rust tuple; optional fields retain their presence discriminants."
+    },
+    {
+      "rust_id": "L264:PendingFiles",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "PendingFiles"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L271:BatchTicket",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "BatchTicket"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L332:Consent",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "Consent"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L356:InstallPreview",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "InstallPreview"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L382:ProjectPolicy",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "ProjectPolicy"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L384:QueueKey",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "QueueKey"
+        }
+      ],
+      "status": "translated",
+      "notes": "Named native key record replaces the Rust tuple; optional fields retain their presence discriminants."
+    },
+    {
+      "rust_id": "L385:PathVar",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "PathVar"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L387:PluginHost",
+      "targets": [
+        {
+          "file": "pluginhost/state_d_ownership.v",
+          "symbol": "PluginHost"
+        },
+        {
+          "file": "pluginhost/state_d_ownership.v",
+          "symbol": "HostCell"
+        },
+        {
+          "file": "pluginhost/state_d_ownership.v",
+          "symbol": "HostState"
+        }
+      ],
+      "status": "translated",
+      "notes": "An Arc handle, its final-owner cell, and serialized mutable state split the Rust owner without translating UI widgets. Imported engines are Services adapters."
+    },
+    {
+      "rust_id": "L451:PendingUpdate",
+      "targets": [
+        {
+          "file": "pluginhost/types_d_ownership.v",
+          "symbol": "PendingUpdate"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L3805:PluginSyntax",
+      "targets": [
+        {
+          "file": "pluginhost/calls_d_ownership.v",
+          "symbol": "PluginSyntax"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    },
+    {
+      "rust_id": "L3807:SyntaxFn",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "SyntaxFn"
+        }
+      ],
+      "status": "translated",
+      "notes": "Typed CallKind alias and native dispatch replace the borrowed-runtime Rust function pointer."
+    },
+    {
+      "rust_id": "L3940:TestWorkspace",
+      "targets": [
+        {
+          "file": "pluginhost/runtime_test.v",
+          "symbol": "TestWorkspace"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V declaration; owned fields and explicit clone operations retain data at API boundaries."
+    }
+  ],
+  "comment_ledger": "pluginhost/source_comments.v",
+  "external_placeholders": [
+    {
+      "rust_symbol": "ide_extension::Manifest::load",
+      "reason": "Manifest/TOML reader is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_manifest"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_extension::ExtensionRegistry::prepare",
+      "reason": "Extension preparation engine is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_prepare"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_extension::ExtensionRegistry::commit",
+      "reason": "External extension registry commit is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_commit"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_plugin::PluginEngine::compile_cached",
+      "reason": "Wasm component compiler is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_compile"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_plugin::PluginEngine::precompile",
+      "reason": "Wasm component precompiler is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_precompile"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_plugin::Runtime::instantiate",
+      "reason": "Wasm runtime and host ABI is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error; activation receives the actual owned pluginapi.PluginApi.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_activate"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_plugin::Runtime exports",
+      "reason": "Wasm export dispatcher is defined outside the selected source file.",
+      "behavior": "Returns an explicit guest failure; configured adapters provide typed success, failure, cancellation, and trap replies.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_runtime_call"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::market signature verification",
+      "reason": "Marketplace trust and signature engine is defined outside the selected source file.",
+      "behavior": "Returns a signature problem; it never grants trust.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_signature"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_extension::ledger::package_hash",
+      "reason": "Package content fingerprinting is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_package_hash"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::install::install_version",
+      "reason": "Versioned package copying is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_install_version"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::install::activate_version",
+      "reason": "Atomic package-version selection is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_activate_version"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::market::copy_signature",
+      "reason": "Signature sidecar installation is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_copy_signature"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::install::prune",
+      "reason": "Obsolete package-version pruning is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_prune_versions"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::install::recover",
+      "reason": "External install-journal recovery is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error, surfaced by the native host constructor.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_recover"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::database::remove_database_sources",
+      "reason": "Database extension cleanup is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_database_cleanup"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::dependencies",
+      "reason": "Cross-plugin dependency analysis is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_relations"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugin subsystem cleanup",
+      "reason": "Imported language/debug/navigation/provider cleanup engines is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error naming the subsystem hook.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_cleanup"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "workspace skill notifications",
+      "reason": "Workspace/skills integration is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_notify_skills"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::api::commit_draft",
+      "reason": "Commit draft host integration is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_commit_draft"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::run_detectors",
+      "reason": "Run-configuration detection is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_run_configurations"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_extension::ledger::Ledger::migrate",
+      "reason": "Legacy ledger migration engine is defined outside the selected source file.",
+      "behavior": "Returns an explicit unavailable error; migration remains pending for a later retry.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "missing_migrate_ledger"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_extension::ExtensionRegistry::dispose",
+      "reason": "External extension registration lifecycle is defined outside the selected source file.",
+      "behavior": "No resources exist by default; a configured registry supplies its matching disposal callback.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "dependency_dispose"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_extension::ContributionIndex::prune",
+      "reason": "External prepared-contribution cache is defined outside the selected source file.",
+      "behavior": "No external cache exists by default; configured adapters supply pruning.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "dependency_prune_index"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_plugin::Runtime stop/join",
+      "reason": "Runtime interruption and release is defined outside the selected source file.",
+      "behavior": "No runtime exists by default; a configured runtime must supply its matching stop/join callback.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "dependency_runtime_stop"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::event_paths::filter",
+      "reason": "Compiled subscription path-glob matcher is defined outside the selected source file.",
+      "behavior": "Clones unfiltered events only when no matching path subscription exists; otherwise returns a missing-matcher error.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "dependency_event_filter"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::event_paths::relative_events",
+      "reason": "Project-relative event conversion is defined outside the selected source file.",
+      "behavior": "Passes owned events through until a project-relative conversion adapter is supplied.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "dependency_relative_events"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::settings::take_changed",
+      "reason": "Imported settings-change tracker is defined outside the selected source file.",
+      "behavior": "Returns no changes when no tracker is installed.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "dependency_changed_settings"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::fs_watches::take_changes",
+      "reason": "Native filesystem-watch backend is defined outside the selected source file.",
+      "behavior": "Returns no watched changes when no watch backend is installed.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "dependency_take_watches"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "plugins::docs::PluginDocs::read",
+      "reason": "Localized external documentation loader is defined outside the selected source file.",
+      "behavior": "Provides manifest description/change notes; external files and locale variants require a supplied adapter.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "manifest_docs"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_extension::package::PluginIcon::read",
+      "reason": "External icon asset loader is defined outside the selected source file.",
+      "behavior": "Provides the manifest icon reference; external asset validation/loading requires a supplied adapter.",
+      "targets": [
+        {
+          "file": "pluginhost/services_d_ownership.v",
+          "symbol": "manifest_icon"
+        }
+      ]
+    }
+  ]
+}

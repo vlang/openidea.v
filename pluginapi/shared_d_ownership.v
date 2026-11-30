@@ -98,6 +98,14 @@ struct PathSubscription {
 	debounce ?time.Duration
 }
 
+pub struct PathFilterSnapshot implements IClone {
+pub:
+	plugin   string
+	kind     string
+	globs    []string
+	debounce ?time.Duration
+}
+
 struct SharedState {
 mut:
 	values                  map[string]string
@@ -182,6 +190,27 @@ pub fn (s &Shared) set_workspace(workspace HostWorkspace) {
 	s.cell.get().state <- state
 }
 
+// The plugin host may detach its workspace while existing borrowed snapshots
+// still hold their own Arc handles. Clearing this slot releases only its owner.
+pub fn (s &Shared) clear_workspace() {
+	mut state := <-s.cell.get().state
+	state.workspace = none
+	s.cell.get().state <- state
+}
+
+// Host locale changes must be visible to the same Shared state read by PluginApi.
+pub fn (s &Shared) set_locale(tag &string) {
+	mut state := <-s.cell.get().state
+	state.locale = tag.clone()
+	s.cell.get().state <- state
+}
+
+pub fn (s &Shared) locale() string {
+	mut state := <-s.cell.get().state
+	defer { s.cell.get().state <- state }
+	return state.locale.clone()
+}
+
 pub fn (s &Shared) workspace() ?WorkspaceHandle {
 	mut state := <-s.cell.get().state
 	defer { s.cell.get().state <- state }
@@ -238,6 +267,23 @@ pub fn (s &Shared) add_ui(item UiContribution) {
 	s.cell.get().state <- state
 }
 
+// Commit/dispose in the native plugin host updates the declarations read by
+// PluginApi without replacing other plugins' contributions.
+pub fn (s &Shared) replace_plugin_ui(plugin &string, items []UiContribution) {
+	mut state := <-s.cell.get().state
+	mut retained := []UiContribution{}
+	for item in state.ui {
+		if item.plugin != *plugin { retained << item.clone() }
+	}
+	for item in items {
+		mut owned := item.clone()
+		owned.plugin = plugin.clone()
+		retained << owned
+	}
+	state.ui = retained
+	s.cell.get().state <- state
+}
+
 fn (s &Shared) ui_items(point &string, plugin &string) []UiContribution {
 	mut state := <-s.cell.get().state
 	defer { s.cell.get().state <- state }
@@ -263,6 +309,83 @@ pub fn (s &Shared) approve_program(plugin &string, program &string, pin ProgramP
 pub fn (s &Shared) set_grant(grant Grant) {
 	mut state := <-s.cell.get().state
 	state.grants[grant.subject.clone()] = grant
+	s.cell.get().state <- state
+}
+
+pub fn (s &Shared) grant_snapshot(subject &string) ?Grant {
+	mut state := <-s.cell.get().state
+	defer { s.cell.get().state <- state }
+	if grant := state.grants[*subject] { return grant.clone() }
+	return none
+}
+
+// Runtime subscriptions live in Shared so host batching observes changes made
+// through the plugin-facing API, including changes after an idle reclaim.
+pub fn (s &Shared) subscription_kinds() map[string][]EventKind {
+	mut state := <-s.cell.get().state
+	defer { s.cell.get().state <- state }
+	mut out := map[string][]EventKind{}
+	for plugin, kinds in state.subscriptions { out[plugin.clone()] = kinds.clone() }
+	return out
+}
+
+pub fn (s &Shared) file_debounces() map[string]time.Duration {
+	mut state := <-s.cell.get().state
+	defer { s.cell.get().state <- state }
+	mut out := map[string]time.Duration{}
+	for _, filter in state.path_subscriptions {
+		if filter.kind != 'files-changed' { continue }
+		if delay := filter.debounce { out[filter.plugin.clone()] = delay }
+	}
+	return out
+}
+
+pub fn (s &Shared) path_filters() []PathFilterSnapshot {
+	mut state := <-s.cell.get().state
+	defer { s.cell.get().state <- state }
+	mut out := []PathFilterSnapshot{}
+	for _, filter in state.path_subscriptions {
+		out << PathFilterSnapshot{
+			plugin: filter.plugin.clone()
+			kind: filter.kind.clone()
+			globs: filter.globs.clone()
+			debounce: filter.debounce
+		}
+	}
+	return out
+}
+
+pub fn (s &Shared) remove_grant(subject &string) {
+	mut state := <-s.cell.get().state
+	state.grants.delete(*subject)
+	s.cell.get().state <- state
+}
+
+pub fn (s &Shared) clear_program_pins(plugin &string) {
+	prefix := compound([plugin.clone()])
+	mut state := <-s.cell.get().state
+	for key, _ in state.pins {
+		if key.starts_with(prefix) { state.pins.delete(key) }
+	}
+	for key, _ in state.project_pins {
+		if key.starts_with(prefix) { state.project_pins.delete(key) }
+	}
+	s.cell.get().state <- state
+}
+
+pub fn (s &Shared) set_session_setting_host(plugin &string, cap &string, host &Scope) {
+	mut state := <-s.cell.get().state
+	mut hosts := state.session_setting_hosts[*plugin].clone()
+	if host.present {
+		hosts[cap.clone()] = host.window.clone()
+	} else {
+		hosts.delete(*cap)
+	}
+	if hosts.len == 0 {
+		state.session_setting_hosts.delete(*plugin)
+	} else {
+		state.session_setting_hosts[plugin.clone()] = hosts
+	}
 	s.cell.get().state <- state
 }
 

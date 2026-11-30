@@ -1,0 +1,2163 @@
+{
+  "source": "crates/ide-build/src/maven.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_sha256": "3fba9104dc90e3418716c91e6712293be854254f255ae8760ced5738516c0e41",
+  "source_counts": {
+    "functions": 167,
+    "function_bodies": 167,
+    "abstract_functions": 0,
+    "test_functions": 60,
+    "production_functions": 107,
+    "nested_functions": 1,
+    "comments": 373,
+    "declarations": {
+      "const": 7,
+      "enum": 2,
+      "mod": 4,
+      "static": 2,
+      "struct": 21,
+      "type": 3
+    }
+  },
+  "ownership": "Requires v -ownership. Owned recursive DTOs and caches, borrowing accessors for Option<String>, explicit IClone copies, native archive cleanup, and an exclusively borrowed reusable cache replace Rust ownership and synchronized global cache access.",
+  "functions": [
+    {
+      "rust_id": "L87:key",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "MavenProject.key"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L134:resolved",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "MavenDependency.resolved"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L183:key",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "RawDep.key"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L204:key",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "RawPlugin.key"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L243:read_dep",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "read_dep"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L255:read_plugin",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "read_plugin"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L273:read_properties",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "read_properties"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L277:texts",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "texts"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L283:module_names",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "module_names"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L289:read_build",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "read_build"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L295:compiler_level",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "compiler_level"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L304:read_raw",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "read_raw"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L355:parse_pom",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "parse_pom"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L364:interpolate",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "interpolate"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L423:merge_by",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "merge_properties"
+        },
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "merge_deps"
+        },
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "merge_profiles"
+        }
+      ],
+      "status": "translated",
+      "notes": "The generic ordered overwrite merge is specialized for the three source element types; each preserves insertion position and replaces matching keys."
+    },
+    {
+      "rust_id": "L436:merge_plugins",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "merge_plugins"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L467:default_local_repo",
+      "targets": [
+        {
+          "file": "maven/plugins_d_ownership.v",
+          "symbol": "default_local_repo"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L474:user_settings_file",
+      "targets": [
+        {
+          "file": "maven/plugins_d_ownership.v",
+          "symbol": "user_settings_file"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L489:settings_profiles",
+      "targets": [
+        {
+          "file": "maven/plugins_d_ownership.v",
+          "symbol": "settings_profiles"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L509:local_repository_of",
+      "targets": [
+        {
+          "file": "maven/plugins_d_ownership.v",
+          "symbol": "local_repository_of"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L522:local_repository_for",
+      "targets": [
+        {
+          "file": "maven/plugins_d_ownership.v",
+          "symbol": "local_repository_for"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L544:plugin_goal",
+      "targets": [
+        {
+          "file": "maven/plugins_d_ownership.v",
+          "symbol": "plugin_goal"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L557:newest_local_plugin",
+      "targets": [
+        {
+          "file": "maven/plugins_d_ownership.v",
+          "symbol": "newest_local_plugin"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L574:new",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "new_resolver"
+        }
+      ],
+      "status": "translated",
+      "notes": "V construction is a named module function with the same owned repository and cloned profile inputs."
+    },
+    {
+      "rust_id": "L578:new_with_jdk",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "new_resolver_with_jdk"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native constructor retains the optional runtime JDK and owns the memo tables."
+    },
+    {
+      "rust_id": "L584:active",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "Resolver.active"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L601:pom",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "Resolver.pom"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L608:repo_pom",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "Resolver.repo_pom"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L622:parent_path",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "Resolver.parent_path"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L640:context",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "Resolver.context"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L704:resolved_managed",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "Resolver.resolved_managed"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L721:properties_for",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "Resolver.properties_for"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L751:launch_inputs",
+      "targets": [
+        {
+          "file": "maven/inputs_and_output_d_ownership.v",
+          "symbol": "launch_inputs"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L761:model_inputs",
+      "targets": [
+        {
+          "file": "maven/inputs_and_output_d_ownership.v",
+          "symbol": "model_inputs"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L769:project_inputs",
+      "targets": [
+        {
+          "file": "maven/inputs_and_output_d_ownership.v",
+          "symbol": "project_inputs"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L775:roots",
+      "targets": [
+        {
+          "file": "maven/inputs_and_output_d_ownership.v",
+          "symbol": "input_roots"
+        }
+      ],
+      "status": "translated",
+      "notes": "The nested recursive helper becomes a module-private function with explicit borrowed inputs."
+    },
+    {
+      "rust_id": "L849:goal_prefix",
+      "targets": [
+        {
+          "file": "maven/plugins_d_ownership.v",
+          "symbol": "goal_prefix"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L865:descriptor_goals",
+      "targets": [
+        {
+          "file": "maven/plugins_d_ownership.v",
+          "symbol": "descriptor_goals"
+        },
+        {
+          "file": "maven/plugins_d_ownership.v",
+          "symbol": "Cache.descriptor_goals"
+        }
+      ],
+      "status": "translated",
+      "notes": "The convenience entry delegates to the same jar-keyed cache algorithm. Persistent callers retain a Cache; failed reads remain uncached."
+    },
+    {
+      "rust_id": "L889:plugin_jar",
+      "targets": [
+        {
+          "file": "maven/plugins_d_ownership.v",
+          "symbol": "plugin_jar"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L913:read_descriptor",
+      "targets": [
+        {
+          "file": "maven/plugins_d_ownership.v",
+          "symbol": "read_descriptor"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L929:known_goals",
+      "targets": [
+        {
+          "file": "maven/plugin_tables_d_ownership.v",
+          "symbol": "known_goals"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1043:lifecycle_plugins",
+      "targets": [
+        {
+          "file": "maven/plugin_tables_d_ownership.v",
+          "symbol": "lifecycle_plugins"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1084:plugin",
+      "targets": [
+        {
+          "file": "maven/plugins_d_ownership.v",
+          "symbol": "plugin"
+        },
+        {
+          "file": "maven/plugins_d_ownership.v",
+          "symbol": "Cache.plugin"
+        }
+      ],
+      "status": "translated",
+      "notes": "The native Cache receiver shares descriptor results during a model load; the convenience API creates an independent owner."
+    },
+    {
+      "rust_id": "L1124:top_level_poms",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "top_level_poms"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1129:is_maven_project",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "is_maven_project"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1136:wrapper",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "wrapper"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1160:java_version",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "java_version"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1168:load",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "load"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1173:load_linked",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "load_linked"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1177:load_with_repo",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "load_with_repo"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1183:jdk_matches",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "jdk_matches"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1192:jdk_term_matches",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "jdk_term_matches"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1209:profile_choice",
+      "targets": [
+        {
+          "file": "maven/pom_d_ownership.v",
+          "symbol": "profile_choice"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1222:load_with",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "load_with"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1229:linked_poms",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "linked_poms"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1241:is_pom_file",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "is_pom_file"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1251:project_rel",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "project_rel"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1257:linked_identities",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "linked_identities"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1278:normalize_linked_poms",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "normalize_linked_poms"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1316:pom_name_ok",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "pom_name_ok"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1325:external_pom_dirs",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "external_pom_dirs"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1340:file_stamp",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "file_stamp"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1359:reactor_external_dirs",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "reactor_external_dirs"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1366:reactor_member_dirs",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "reactor_member_dirs"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1370:reactor",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "reactor"
+        },
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "Cache.reactor"
+        }
+      ],
+      "status": "translated",
+      "notes": "Rust's process-global memo becomes explicitly owned reusable Cache state with the same profile/root/unlinked key and timestamp/size validation."
+    },
+    {
+      "rust_id": "L1385:scan_reactor",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "scan_reactor"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1434:has_projects",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "has_projects"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1444:load_with_linked",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "load_with_linked"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1455:load_with_linked_jdk",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "load_with_linked_jdk"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1619:load",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "unlinked_load"
+        }
+      ],
+      "status": "translated",
+      "notes": "V construction uses a module function; empty exclusions avoid loading the model."
+    },
+    {
+      "rust_id": "L1626:from_model",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "unlinked_from_model"
+        }
+      ],
+      "status": "translated",
+      "notes": "V construction uses a module function; the same recursive closure of excluded POMs is retained."
+    },
+    {
+      "rust_id": "L1641:contains",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "UnlinkedProjects.contains"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1645:poms",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "UnlinkedProjects.poms"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1655:import_poms",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "UnlinkedProjects.import_poms"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1683:filter",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "UnlinkedProjects.filter"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1692:normalized_pom",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "normalized_pom"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1718:build_files",
+      "targets": [
+        {
+          "file": "maven/loading_d_ownership.v",
+          "symbol": "build_files"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1724:parse_effective_pom",
+      "targets": [
+        {
+          "file": "maven/inputs_and_output_d_ownership.v",
+          "symbol": "parse_effective_pom"
+        },
+        {
+          "file": "maven/inputs_and_output_d_ownership.v",
+          "symbol": "parse_effective_pom_projects"
+        }
+      ],
+      "status": "translated",
+      "notes": "The public entry directly calls the shared native parser and clones its result once. The explicit return boundary preserves ownership with the pinned compiler's loop-built-array inference limitation and avoids a second clone through the repository-aware public entry."
+    },
+    {
+      "rust_id": "L1731:parse_effective_pom_in",
+      "targets": [
+        {
+          "file": "maven/inputs_and_output_d_ownership.v",
+          "symbol": "parse_effective_pom_in"
+        },
+        {
+          "file": "maven/inputs_and_output_d_ownership.v",
+          "symbol": "parse_effective_pom_projects"
+        }
+      ],
+      "status": "translated",
+      "notes": "The public entry establishes an owned result with one deep clone; the private shared helper contains the complete effective-POM parsing, repository lookup, plugin and dependency logic. Both public entries retain ownership checking."
+    },
+    {
+      "rust_id": "L1770:parse_coords",
+      "targets": [
+        {
+          "file": "maven/inputs_and_output_d_ownership.v",
+          "symbol": "parse_coords"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1815:insert_at",
+      "targets": [
+        {
+          "file": "maven/inputs_and_output_d_ownership.v",
+          "symbol": "insert_at"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1828:parse_dependency_tree",
+      "targets": [
+        {
+          "file": "maven/inputs_and_output_d_ownership.v",
+          "symbol": "parse_dependency_tree"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1946:label",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "DependencyKey.label"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1959:offset_at",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "offset_at"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1989:pos_at",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "pos_at"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1998:property_ref_at",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "property_ref_at"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2006:element_path",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "element_path"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2018:coordinates",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "coordinates"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2034:goto_declaration",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "goto_declaration"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2047:property_declaration",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "property_declaration"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2056:goto_declaration_in",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "goto_declaration_in"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2074:goto_declaration_with",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "goto_declaration_with"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2127:managed_declarations",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "managed_declarations"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2142:managed_declarations_with",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "managed_declarations_with"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2193:parent_target",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "parent_target"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2222:artifact_target",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "artifact_target"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2257:module_matches",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "module_matches"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2264:pom_goto",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "pom_goto"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2274:parent_chain",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "parent_chain"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2294:properties_at",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "properties_at"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2306:property_target",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "property_target"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2372:properties_target",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "properties_target"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2405:managed_target",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "managed_target"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2420:active_profile_ids",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "active_profile_ids"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2439:in_pom",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "ManagedSearch.in_pom"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2520:dependency_key",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "dependency_key"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2534:range_of",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "range_of"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2546:canon",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "fixture_canon"
+        }
+      ],
+      "status": "translated",
+      "notes": "Portable canonical-path fixture helper."
+    },
+    {
+      "rust_id": "L2551:write_plugin_jar",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "write_plugin_jar"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native szip writer produces the same plugin descriptor fixture without a JVM or subprocess."
+    },
+    {
+      "rust_id": "L2564:a_plugin_lists_the_goals_its_jar_declares",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_a_plugin_lists_the_goals_its_jar_declares"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L2586:settings_profiles_are_listed_with_the_active_ones_checked",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_settings_profiles_are_listed_with_the_active_ones_checked"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L2617:a_settings_file_names_the_repository_to_read_goals_from",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_a_settings_file_names_the_repository_to_read_goals_from"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L2636:ide_goals_resolve_from_the_repository_the_run_uses",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_ide_goals_resolve_from_the_repository_the_run_uses"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L2654:effective_pom_goals_come_from_the_local_repository_it_is_given",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_effective_pom_goals_come_from_the_local_repository_it_is_given"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L2668:a_snapshot_plugin_is_found_by_its_timestamped_jar",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_a_snapshot_plugin_is_found_by_its_timestamped_jar"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L2685:a_plugin_without_its_jar_keeps_the_table_and_the_bound_goals",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_a_plugin_without_its_jar_keeps_the_table_and_the_bound_goals"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L2701:launch_inputs_skip_generated_sources_under_the_project_build_directory",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_launch_inputs_skip_generated_sources_under_the_project_build_directory"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L2729:launch_inputs_disable_reuse_for_file_activation_on_the_build_directory",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_launch_inputs_disable_reuse_for_file_activation_on_the_build_directory"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L2746:write",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "fixture_write"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native file fixture helper creates parent directories before writing."
+    },
+    {
+      "rust_id": "L2770:maven_4_subprojects_are_modules",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_maven_4_subprojects_are_modules"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L2790:modules_inherit_the_compiler_level_of_the_parent_plugin_configuration",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_modules_inherit_the_compiler_level_of_the_parent_plugin_configuration"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L2836:multi_module_parent_properties_and_managed_versions",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_multi_module_parent_properties_and_managed_versions"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L2921:linked_poms_outside_the_reactor_are_top_level_projects",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_linked_poms_outside_the_reactor_are_top_level_projects"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L2966:external_sibling_keeps_its_directory_and_does_not_edit_poms",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_external_sibling_keeps_its_directory_and_does_not_edit_poms"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3049:external_project_wrapper_runs_in_its_own_directory",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_external_project_wrapper_runs_in_its_own_directory"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3092:an_aggregator_in_a_subfolder_holds_the_root_pom",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_an_aggregator_in_a_subfolder_holds_the_root_pom"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3129:chosen_profiles_bring_their_modules_and_dependencies",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_chosen_profiles_bring_their_modules_and_dependencies"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3175:profiles_of_a_parent_pom_are_inherited",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_profiles_of_a_parent_pom_are_inherited"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3206:parent_and_bom_from_the_local_repository_and_wrapper",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_parent_and_bom_from_the_local_repository_and_wrapper"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3265:folders_of_separate_builds_and_module_cycles",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_folders_of_separate_builds_and_module_cycles"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3287:non_utf8_pom_with_declared_encoding_is_a_build",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_non_utf8_pom_with_declared_encoding_is_a_build"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3305:aggregate_pom_in_src_is_a_build",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_aggregate_pom_in_src_is_a_build"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3324:property_interpolation",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_property_interpolation"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3335:prefixes",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_prefixes"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3343:effective_pom_projects",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_effective_pom_projects"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3365:dependency_tree_output",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_dependency_tree_output"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3404:verbose_dependency_tree_output",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_verbose_dependency_tree_output"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3433:verbose_annotations",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_verbose_annotations"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3482:at",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "click_at"
+        }
+      ],
+      "status": "translated",
+      "notes": "The test helper locates a byte substring and converts its start to a UTF-16 position."
+    },
+    {
+      "rust_id": "L3488:write_parent_child",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "write_parent_child"
+        }
+      ],
+      "status": "translated",
+      "notes": "Parent/child files retain the default relative-parent layout."
+    },
+    {
+      "rust_id": "L3510:a_property_reference_finds_its_definition_in_the_same_pom",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_a_property_reference_finds_its_definition_in_the_same_pom"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3535:a_custom_project_property_is_found_like_a_plain_one",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_a_custom_project_property_is_found_like_a_plain_one"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3563:the_bare_builtin_shorthand_resolves_to_the_coordinate_and_a_custom_property_wins",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_the_bare_builtin_shorthand_resolves_to_the_coordinate_and_a_custom_property_wins"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3594:an_inherited_property_reference_finds_its_definition_in_the_parent_pom",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_an_inherited_property_reference_finds_its_definition_in_the_parent_pom"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3623:a_child_property_wins_over_the_parent_s_definition",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_a_child_property_wins_over_the_parent_s_definition"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3656:a_managed_dependency_reference_finds_the_managing_declaration_in_the_parent",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_a_managed_dependency_reference_finds_the_managing_declaration_in_the_parent"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3695:a_managed_plugin_reference_finds_the_managing_declaration_in_the_parent",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_a_managed_plugin_reference_finds_the_managing_declaration_in_the_parent"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3731:an_inherited_property_is_found_in_a_parent_pom_of_the_local_repository",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_an_inherited_property_is_found_in_a_parent_pom_of_the_local_repository"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3764:project_version_resolves_to_the_first_pom_declaring_its_own_version",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_project_version_resolves_to_the_first_pom_declaring_its_own_version"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3786:clicks_without_a_resolvable_declaration_find_nothing",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_clicks_without_a_resolvable_declaration_find_nothing"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3835:an_explicit_version_never_falls_back_to_management",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_an_explicit_version_never_falls_back_to_management"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3862:a_jdk_profile_controls_both_the_management_target_and_version",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_a_jdk_profile_controls_both_the_management_target_and_version"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3918:jdk_profile_activation_supports_ranges_and_negation",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_jdk_profile_activation_supports_ranges_and_negation"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3927:jdk_activated_profiles_contribute_modules_to_the_build_model",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_jdk_activated_profiles_contribute_modules_to_the_build_model"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3945:a_module_is_matched_by_group_artifact_and_version",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_a_module_is_matched_by_group_artifact_and_version"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L3990:a_managed_reactor_module_opens_its_pom_and_keeps_a_management_gutter",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_a_managed_reactor_module_opens_its_pom_and_keeps_a_management_gutter"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L4043:a_parent_module_in_the_workspace_wins_over_its_installed_pom",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_a_parent_module_in_the_workspace_wins_over_its_installed_pom"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L4078:management_matches_the_classifier_that_actually_controls_the_version",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_management_matches_the_classifier_that_actually_controls_the_version"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L4123:an_imported_bom_supplies_the_gutter_target_and_version",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_an_imported_bom_supplies_the_gutter_target_and_version"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L4178:an_import_without_a_version_does_not_hide_the_next_bom",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_an_import_without_a_version_does_not_hide_the_next_bom"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L4204:a_workspace_bom_wins_over_an_installed_copy",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_a_workspace_bom_wins_over_an_installed_copy"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L4244:gutter_links_cover_unversioned_dependencies_and_plugins_only",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_gutter_links_cover_unversioned_dependencies_and_plugins_only"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L4282:artifacts_go_to_their_own_pom_in_the_project_or_the_local_repository",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_artifacts_go_to_their_own_pom_in_the_project_or_the_local_repository"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L4354:a_property_reference_after_non_ascii_text_is_still_found",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_a_property_reference_after_non_ascii_text_is_still_found"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L4383:excludes_reactor_modules_and_profiles_but_keeps_other_roots",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_excludes_reactor_modules_and_profiles_but_keeps_other_roots"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L4419:language_server_imports_reactor_modules_individually_once_one_is_unlinked",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_language_server_imports_reactor_modules_individually_once_one_is_unlinked"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    },
+    {
+      "rust_id": "L4466:child_module_inherits_parent_declared_plugin_prefix_and_coordinates",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "test_child_module_inherits_parent_declared_plugin_prefix_and_coordinates"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native V regression translates this embedded Rust scenario using equivalent owned fixture data and assertions."
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L28:LOCAL_REPO_TRACKING_ARG",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "local_repo_tracking_arg"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L31:LIFECYCLE",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "lifecycle"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L36:MavenModel",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "MavenModel"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L50:MavenProject",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "MavenProject"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L94:MavenPlugin",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "MavenPlugin"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L106:MavenDependency",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "MavenDependency"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L142:Omission",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "Omission"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L153:MavenProfile",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "MavenProfile"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L164:ParentRef",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "ParentRef"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L172:RawDep",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "RawDep"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L195:RawPlugin",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "RawPlugin"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L210:RawProfile",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "RawProfile"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L224:RawPom",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "RawPom"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L407:Inherited",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "Inherited"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L454:MAX_PARENT_DEPTH",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "max_parent_depth"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L456:Resolver",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "Resolver"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L860:DESCRIPTOR",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "Cache"
+        }
+      ],
+      "status": "translated",
+      "notes": "The jar descriptor map is owned by Cache and exclusively borrowed; no global mutable state or ownership bypass is introduced."
+    },
+    {
+      "rust_id": "L1118:MAX_PROJECTS",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "max_projects"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1338:FileStamp",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "FileStamp"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1347:ReactorScan",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "ReactorScan"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1371:Memo",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "ReactorMemo"
+        }
+      ],
+      "status": "translated",
+      "notes": "A native record retains the composite cache key and reactor value; Cache owns the records."
+    },
+    {
+      "rust_id": "L1372:MEMO",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "Cache"
+        }
+      ],
+      "status": "translated",
+      "notes": "The reactor memo is reusable explicitly owned state. Cache.reactor validates every observed POM timestamp and size."
+    },
+    {
+      "rust_id": "L1614:UnlinkedProjects",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "UnlinkedProjects"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1878:PomGoto",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "PomGoto"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1892:PomGotoKind",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "PomGotoKind"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1906:PomManagedDeclaration",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "PomManagedDeclaration"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1917:PomNavigationOptions",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "PomNavigationOptions"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1927:ModulePom",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "ModulePom"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1938:DependencyKey",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "DependencyKey"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1953:ManagedDeclaration",
+      "targets": [
+        {
+          "file": "maven/types_d_ownership.v",
+          "symbol": "ManagedDeclaration"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2430:ManagedSearch",
+      "targets": [
+        {
+          "file": "maven/navigation_d_ownership.v",
+          "symbol": "ManagedSearch"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L2752:PARENT",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "parent_fixture"
+        }
+      ],
+      "status": "translated",
+      "notes": "The exact source XML constant is embedded from fixtures/parent.xml."
+    },
+    {
+      "rust_id": "L3435:Case",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "VerboseCase"
+        }
+      ],
+      "status": "translated",
+      "notes": "The source tuple case becomes a typed V record with the same five fields."
+    },
+    {
+      "rust_id": "L3494:CHILD_HEADER",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "child_header"
+        }
+      ],
+      "status": "translated",
+      "notes": "The exact source XML constant is embedded from fixtures/child_header.xml."
+    },
+    {
+      "rust_id": "L3503:PARENT_HEADER",
+      "targets": [
+        {
+          "file": "maven/runtime_test.v",
+          "symbol": "parent_header"
+        }
+      ],
+      "status": "translated",
+      "notes": "The exact source XML constant is embedded from fixtures/parent_header.xml."
+    }
+  ],
+  "external_placeholders": [],
+  "native_dependency_adapters": {
+    "ide_build::xml": "Byte-offset-preserving forgiving XML reader; iconv handles BOMs and declared encodings. Undeclared invalid UTF-8 uses Windows-1252 instead of external chardetng autodetection.",
+    "ide_core::project_roots::discover": "Native bounded filesystem adapter retains source exclusion/depth/no-symlink rules.",
+    "ide_core::settings::MavenSettings": "Typed subset for user settings, active profiles, linked and unlinked POMs.",
+    "ide_build::gradle::normalize": "Native lexical path normalization.",
+    "zip::ZipArchive": "V compress.szip with deterministic close_entry/close cleanup.",
+    "dunce::canonicalize": "Native os.real_path for existing paths with the original fallback spelling for missing paths."
+  },
+  "comment_ledger": "maven/source_comments.v"
+}

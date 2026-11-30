@@ -1,0 +1,25 @@
+module main
+
+import lspmanager
+
+fn main() {
+	config := lspmanager.LanguageServerConfig{
+		name: 'gopls'.to_owned()
+		args: ['serve'.to_owned()]
+	}
+	mut copy := config.clone()
+	copy.args[0] = 'version'.to_owned()
+	assert config.name == 'gopls'
+	assert config.args[0] == 'serve'
+	assert copy.args[0] == 'version'
+	manager := lspmanager.new('/project'.to_owned(), []lspmanager.LanguageDefinition{})
+	peer := manager.clone()
+	assert manager.first_message('gopls'.to_owned(), 'ready'.to_owned())
+	assert !peer.first_message('gopls'.to_owned(), 'ready'.to_owned())
+	assert peer.shown_message_containing('gopls', 'ready')
+	token := lspmanager.new_cancellation_token()
+	child := token.clone()
+	token.cancel()
+	assert child.is_cancelled()
+	println('lspmanager ownership contracts passed')
+}

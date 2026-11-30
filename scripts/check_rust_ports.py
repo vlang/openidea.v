@@ -5,6 +5,7 @@ Builds are sequential to keep whole-module C compilation within modest memory.
 Negative fixtures only pass for their specified ownership diagnostic; a parser,
 missing symbol, or unrelated compiler failure is never accepted as evidence.
 Known return-borrow inference probes are reported separately from rejections.
+Allocator double-free diagnostics fail the gate even if a process exits zero.
 """
 from __future__ import annotations
 
@@ -19,7 +20,14 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-MODULES = ("agentmanager", "pluginapi")
+MODULES = ("agentmanager", "pluginapi", "lspmanager", "maven", "pluginhost")
+OWNERSHIP_PREFIXES = {
+    "agentmanager": "agent",
+    "pluginapi": "plugin",
+    "lspmanager": "lsp",
+    "maven": "maven",
+    "pluginhost": "pluginhost",
+}
 NEGATIVE = {
     "agent_moved_prompt": ("use of moved value", "`prompt.text`"),
     "agent_move_borrowed_prompt": ("borrowed", "`prompt`"),
@@ -28,11 +36,23 @@ NEGATIVE = {
     "plugin_moved_text": ("use of moved value", "`text`"),
     "plugin_moved_storage_result": ("use of moved value", "`result`"),
     "plugin_without_ownership": ("pluginapi requires v -ownership",),
+    "lsp_without_ownership": ("lspmanager requires v -ownership",),
+    "lsp_moved_root": ("use of moved value", "`root`"),
+    "maven_without_ownership": ("maven requires v -ownership",),
+    "maven_moved_result": ("use of moved value", "`projects`"),
+    "maven_moved_repository_result": ("use of moved value", "`projects`"),
+    "pluginhost_without_ownership": ("pluginhost requires v -ownership",),
+    "pluginhost_moved_dir": ("use of moved value", "`directory`"),
 }
 LIMITATIONS = {
     "plugin_move_borrowed_window": ("borrowed",),
     "plugin_move_borrowed_storage_bytes": ("borrowed", "`bytes`"),
 }
+RUNTIME_DIAGNOSTICS = (
+    "double string.free() detected",
+    "double array.free() detected",
+    "double map.free() detected",
+)
 
 
 def main() -> int:
@@ -40,6 +60,8 @@ def main() -> int:
     parser.add_argument("--v", default=os.environ.get("V", "v"))
     parser.add_argument("--vflags", default=os.environ.get("VFLAGS", ""))
     parser.add_argument("--mode", choices=("build", "check", "test", "ownership", "all"), default="all")
+    parser.add_argument("--modules", nargs="+", choices=MODULES, default=MODULES,
+                        help="select ports to validate (all translated Rust modules by default)")
     parser.add_argument("--timeout", type=int, default=600)
     args = parser.parse_args()
     compiler = shutil.which(args.v) or str(Path(args.v).resolve())
@@ -50,7 +72,7 @@ def main() -> int:
     output.mkdir(parents=True, exist_ok=True)
     environment = os.environ.copy()
     environment["NO_COLOR"] = "1"
-    report: dict = {"mode": args.mode, "compiler": compiler, "checks": [],
+    report: dict = {"mode": args.mode, "modules": list(args.modules), "compiler": compiler, "checks": [],
                     "known_compiler_limitations": [], "passed": False}
 
     def run(name: str, command: list[str], expected: tuple[str, ...] = (), limitation: bool = False) -> bool:
@@ -62,7 +84,8 @@ def main() -> int:
             text = re.sub(r"\x1b\[[0-9;]*m", "", result.stdout)
             log = output / f"{name}.log"
             log.write_text(text, encoding="utf-8")
-            if limitation and result.returncode == 0:
+            runtime_diagnostics = [diagnostic for diagnostic in RUNTIME_DIAGNOSTICS if diagnostic in text]
+            if limitation and result.returncode == 0 and not runtime_diagnostics:
                 report["known_compiler_limitations"].append(name)
                 report["checks"].append({"name": name, "passed": None, "returncode": 0,
                     "result": "known compiler limitation reproduced: returned borrow does not retain move protection",
@@ -75,8 +98,11 @@ def main() -> int:
                           and bool(errors) and all(expected[0] in error for error in errors))
             else:
                 passed = result.returncode == 0
+            passed = passed and not runtime_diagnostics
             report["checks"].append({"name": name, "passed": passed, "returncode": result.returncode,
-                                     "expected_diagnostics": list(expected), "log": str(log.relative_to(ROOT))})
+                                     "expected_diagnostics": list(expected),
+                                     "runtime_diagnostics": runtime_diagnostics,
+                                     "log": str(log.relative_to(ROOT))})
             print(f"{name}: {'PASS' if passed else 'FAIL'}", flush=True)
             if not passed:
                 print(text[-16000:], file=sys.stderr)
@@ -93,17 +119,17 @@ def main() -> int:
     common = [compiler, "-nocache", "-ownership", "-path", f"@vlib|{ROOT}|@vmodules", *flags]
     success = True
     if args.mode in {"check", "all"}:
-        for module in MODULES:
+        for module in args.modules:
             success = run(f"{module}_check_all", [*common, "-no-skip-unused", "-check", f"cmd/check_{module}"]) and success
     if args.mode in {"build", "all"}:
-        for module in MODULES:
+        for module in args.modules:
             binary = output / f"check_{module}"
             built = run(f"{module}_build_all", [*common, "-no-skip-unused", "-o", str(binary), f"cmd/check_{module}"])
             success = built and success
             if built:
                 success = run(f"{module}_smoke", [str(binary)]) and success
     if args.mode in {"test", "all"}:
-        for module in MODULES:
+        for module in args.modules:
             for source in sorted((ROOT / module).glob("*_test.v")):
                 name = f"{module}_{source.stem}"
                 binary = output / name
@@ -113,7 +139,8 @@ def main() -> int:
                     success = run(name, [str(binary)]) and success
     if args.mode in {"ownership", "all"}:
         fixtures = ROOT / "tests" / "ownership_rust"
-        for module in ("agent", "plugin"):
+        selected_prefixes = {OWNERSHIP_PREFIXES[module] for module in args.modules}
+        for module in sorted(selected_prefixes):
             source = output / "fixtures" / f"{module}_positive" / "main.v"
             source.parent.mkdir(parents=True, exist_ok=True)
             source.write_text((fixtures / f"{module}_positive.vv").read_text(encoding="utf-8"), encoding="utf-8")
@@ -123,12 +150,16 @@ def main() -> int:
             if built:
                 success = run(f"{module}_positive", [str(binary)]) and success
         for name, expected in NEGATIVE.items():
+            if name.split("_", 1)[0] not in selected_prefixes:
+                continue
             source = output / "fixtures" / name / "main.v"
             source.parent.mkdir(parents=True, exist_ok=True)
             source.write_text((fixtures / f"{name}.vv").read_text(encoding="utf-8"), encoding="utf-8")
             options = [item for item in common if item != "-ownership"] if name.endswith("without_ownership") else common
             success = run(name, [*options, "-check", str(source)], expected) and success
         for name, expected in LIMITATIONS.items():
+            if name.split("_", 1)[0] not in selected_prefixes:
+                continue
             source = output / "fixtures" / name / "main.v"
             source.parent.mkdir(parents=True, exist_ok=True)
             source.write_text((fixtures / f"{name}.vv").read_text(encoding="utf-8"), encoding="utf-8")
@@ -136,7 +167,12 @@ def main() -> int:
     report["passed"] = success
     report["status"] = ("failed" if not success else "passed_with_known_compiler_limitations"
                         if report["known_compiler_limitations"] else "passed")
-    (output / f"{args.mode}_results.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    report_text = json.dumps(report, indent=2) + "\n"
+    (output / f"{args.mode}_results.json").write_text(report_text, encoding="utf-8")
+    # Retain results for independently verified subsets instead of overwriting
+    # the evidence when the remaining modules are checked later.
+    selected = "-".join(args.modules)
+    (output / f"{args.mode}_{selected}_results.json").write_text(report_text, encoding="utf-8")
     return 0 if success else 1
 
 

@@ -1,0 +1,28 @@
+module main
+
+import os
+import pluginhost
+
+fn main() {
+	directory := os.join_path(os.temp_dir(), 'openidea-v-pluginhost-ownership-${os.getpid()}')
+	defer {
+		os.rmdir_all(directory) or {}
+	}
+	mut host := pluginhost.new_host(directory.clone(), pluginhost.Services{}, pluginhost.Limits{}) or {
+		panic(err)
+	}
+	peer := host.clone()
+	assert *host.plugins_dir() == directory
+	assert *peer.plugins_dir() == directory
+	host.drop()
+	assert *peer.plugins_dir() == directory
+	manifest := pluginhost.Manifest{
+		id: 'example'.to_owned()
+		authors: ['author'.to_owned()]
+	}
+	mut copy := manifest.clone()
+	copy.authors[0] = 'other'.to_owned()
+	assert manifest.authors[0] == 'author'
+	assert copy.authors[0] == 'other'
+	println('pluginhost ownership contracts passed')
+}
