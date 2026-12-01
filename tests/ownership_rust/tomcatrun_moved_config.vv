@@ -1,0 +1,13 @@
+module main
+
+import tomcatrun
+
+fn consume(config tomcatrun.RunConfig) {
+	println(config.name)
+}
+
+fn main() {
+	config := tomcatrun.RunConfig{name:'owned'.to_owned()}
+	consume(config)
+	println(config.name)
+}

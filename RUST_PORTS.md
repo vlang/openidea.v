@@ -30,6 +30,7 @@ the source being translated.
 | 13 | `crates/ide-host/src/ops/vcs/commands.rs` | 123,955 | 3,450 | `vcscommands` |
 | 14 | `crates/ide-core/src/settings.rs` | 120,074 | 2,792 | `coresettings` |
 | 15 | `crates/ide-dap/src/lib.rs` | 114,616 | 2,618 | `dapmanager` |
+| 16 | `crates/ide-run/src/tomcat.rs` | 113,839 | 2,420 | `tomcatrun` |
 | 19 | `crates/ide-vcs/src/lib.rs` | 111,110 | 2,723 | `vcsrepo` |
 | 20 | `crates/ide-db/src/lib.rs` | 109,734 | 2,527 | `dbmanager` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
@@ -112,6 +113,30 @@ Nonempty binary input is written to a private per-invocation file and removed
 after execution. The process pump drains both output streams independently.
 Git arguments and captured output own their storage, and repository settings
 are borrowed for each invocation.
+
+## Tomcat installations and deployments
+
+`tomcatrun` translates rank 16's Tomcat/TomEE discovery, IntelliJ server and
+library imports, version and port parsing, isolated runtime preparation, XML
+patching, WAR deployment and incremental output synchronization. Runtime paths
+are derived from configuration identities and reject overlap with source homes
+or custom bases, including resolved symlink ancestors. Preparation preserves
+artifact identity metadata and the source installation while configuring the
+private runtime and its startup/shutdown commands.
+
+The selected file's 86 functions, seven non-module declarations and 80 comments
+are mapped and preserved. There are no unavailable selected-source bodies or
+imported engine placeholders. The native ZIP reader owns and closes the pinned
+V distribution's archive codec; deployment, enclosure, XML and launch policy
+remain V. Archive compatibility includes stored/deflated ZIP64 entries and the
+pinned Rust reader's filename decoding and path rules.
+
+Resource-only synchronization preserves classes and libraries, including stale
+entries, while ordinary updates remove obsolete files. WAR freshness includes
+module dependencies, build files and custom web roots, with subsecond native
+timestamps. Installation/context character classification uses the same Rust
+Unicode table and provenance as the existing LSP host. The module README
+documents ownership, archive compatibility and platform-specific validation.
 
 ## Repository facade
 
@@ -572,11 +597,11 @@ not to the registered ownership-checked backend modules.
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 3,645 named functions: 3,518 bodies and 127 abstract trait
+`rust_ports.json` contains 3,731 named functions: 3,604 bodies and 127 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 6,270 comments. Every source function has
+hashes, embedded-test context, and all 6,350 comments. Every source function has
 one mapping in its module's `translation.json`, including the 12 explicitly
-excluded browser-only functions/tests. Thus 3,633 functions/signatures require
+excluded browser-only functions/tests. Thus 3,719 functions/signatures require
 native targets. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.

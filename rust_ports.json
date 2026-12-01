@@ -91762,6 +91762,2218 @@
       ]
     },
     {
+      "module": "tomcatrun",
+      "rank": 16,
+      "source": "crates/ide-run/src/tomcat.rs",
+      "snapshot": "reference/ide_run_tomcat.rs",
+      "bytes": 113839,
+      "lines": 2420,
+      "sha256": "f25d4f827afc10311b88f633f959656b5f0eb7cfb42415846ee8df50a1a6c340",
+      "summary": {
+        "functions": 86,
+        "function_bodies": 86,
+        "abstract_functions": 0,
+        "test_functions": 38,
+        "production_functions": 48,
+        "nested_functions": 2,
+        "comments": 80,
+        "declarations": {
+          "const": 2,
+          "mod": 1,
+          "struct": 5
+        }
+      },
+      "functions": [
+        {
+          "id": "L17:invalid",
+          "name": "invalid",
+          "line": 17,
+          "end_line": 19,
+          "has_body": true,
+          "signature": "fn invalid(e: impl std::fmt::Display) -> IdeError",
+          "body_sha256": "cb26ee2d6057c6b11f27057c5c7c573605b4d131db294440d184e8c04fae3f54",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "invalid",
+          "is_test": false
+        },
+        {
+          "id": "L60:is_tomee",
+          "name": "is_tomee",
+          "line": 60,
+          "end_line": 68,
+          "has_body": true,
+          "signature": "pub fn is_tomee(home: &Path) -> bool",
+          "body_sha256": "22d49ba415004a43636abdb2ad5eaf99443633d9b417100e5ebaac2adeb36a01",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_tomee",
+          "is_test": false
+        },
+        {
+          "id": "L70:read_server_xml_ports",
+          "name": "read_server_xml_ports",
+          "line": 70,
+          "end_line": 117,
+          "has_body": true,
+          "signature": "pub fn read_server_xml_ports(xml: &str) -> (Option<u16>, Option<u16>, Option<u16>, Option<u16>)",
+          "body_sha256": "30070f8399015e3cb74bc80cfaff6523d5fbc2c276e36873698042775d5febc3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "read_server_xml_ports",
+          "is_test": false
+        },
+        {
+          "id": "L127:parse_idea_app_servers",
+          "name": "parse_idea_app_servers",
+          "line": 127,
+          "end_line": 224,
+          "has_body": true,
+          "signature": "pub fn parse_idea_app_servers(xml: &str, user_home: &Path) -> Vec<IdeaTomcatServer>",
+          "body_sha256": "9c87df91861ffb1f39dadc0e2504f9704781df4b36926f0d7ec8366f35d42a03",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_idea_app_servers",
+          "is_test": false
+        },
+        {
+          "id": "L226:discover_tomcat_libraries",
+          "name": "discover_tomcat_libraries",
+          "line": 226,
+          "end_line": 251,
+          "has_body": true,
+          "signature": "pub fn discover_tomcat_libraries(home: &Path) -> Vec<String>",
+          "body_sha256": "f693e4e36119bb0336a2226a2ee0a68fbd27a3676a725d1c571d0c464b35076e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "discover_tomcat_libraries",
+          "is_test": false
+        },
+        {
+          "id": "L253:validate_home",
+          "name": "validate_home",
+          "line": 253,
+          "end_line": 271,
+          "has_body": true,
+          "signature": "pub fn validate_home(home: &Path) -> IdeResult<TomcatHome>",
+          "body_sha256": "a489184d9f9584e7ec465ca7a4032860bed0fcaea58f277b490c51d2a82fa5ba",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "validate_home",
+          "is_test": false
+        },
+        {
+          "id": "L273:detect_installations",
+          "name": "detect_installations",
+          "line": 273,
+          "end_line": 385,
+          "has_body": true,
+          "signature": "pub fn detect_installations() -> Vec<TomcatInstallation>",
+          "body_sha256": "056a3930570f9562f3800f19f04514749edc06d9ac255a0634c758aec7ec160c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "detect_installations",
+          "is_test": false
+        },
+        {
+          "id": "L387:base_dir",
+          "name": "base_dir",
+          "line": 387,
+          "end_line": 391,
+          "has_body": true,
+          "signature": "pub fn base_dir(cache: &Path, id: &str) -> PathBuf",
+          "body_sha256": "c6ac5fd8efedfd703d51fa9e82862b1eea7f5b3019e5476830f389605b4afdff",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "base_dir",
+          "is_test": false
+        },
+        {
+          "id": "L394:canonical_path",
+          "name": "canonical_path",
+          "line": 394,
+          "end_line": 415,
+          "has_body": true,
+          "signature": "fn canonical_path(path: &Path) -> IdeResult<PathBuf>",
+          "body_sha256": "1195272c003aa952b1f7375700bb0cb6152efc3a0460c27a5201419f2daffd16",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "canonical_path",
+          "is_test": false
+        },
+        {
+          "id": "L417:source_base_dir",
+          "name": "source_base_dir",
+          "line": 417,
+          "end_line": 426,
+          "has_body": true,
+          "signature": "fn source_base_dir(root: &Path, config: &RunConfig) -> IdeResult<PathBuf>",
+          "body_sha256": "7d4f322264e55ac1b02cd6ba3ef99129359e5177355b89759f7d384f718d9d28",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "source_base_dir",
+          "is_test": false
+        },
+        {
+          "id": "L429:effective_base_dir",
+          "name": "effective_base_dir",
+          "line": 429,
+          "end_line": 439,
+          "has_body": true,
+          "signature": "pub fn effective_base_dir(root: &Path, cache: &Path, config: &RunConfig) -> IdeResult<PathBuf>",
+          "body_sha256": "5e7ef2c5764d2fdb305f178c93b870b40eb7712042a2ee4ea70e3d604697e31c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "effective_base_dir",
+          "is_test": false
+        },
+        {
+          "id": "L463:deployment_configs",
+          "name": "deployment_configs",
+          "line": 463,
+          "end_line": 495,
+          "has_body": true,
+          "signature": "pub fn deployment_configs(config: &RunConfig) -> IdeResult<Vec<RunConfig>>",
+          "body_sha256": "485b7f4fa2360dbd9a3e369865dc28ce6626aba247fd1c7ab9ef9a1a946b4f42",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "deployment_configs",
+          "is_test": false
+        },
+        {
+          "id": "L499:state_dir",
+          "name": "state_dir",
+          "line": 499,
+          "end_line": 504,
+          "has_body": true,
+          "signature": "pub fn state_dir(base: &Path, config: &RunConfig) -> PathBuf",
+          "body_sha256": "c063d5930ba527b3ee2feaf6a99f15923420569983531387e13eef175cbdba2c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "state_dir",
+          "is_test": false
+        },
+        {
+          "id": "L509:free_port",
+          "name": "free_port",
+          "line": 509,
+          "end_line": 511,
+          "has_body": true,
+          "signature": "pub fn free_port() -> IdeResult<u16>",
+          "body_sha256": "c1cf0f1c260f821751c6dfc1f471d2f193f3dc339e24a1850f692a73e829e31f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "free_port",
+          "is_test": false
+        },
+        {
+          "id": "L513:context_name",
+          "name": "context_name",
+          "line": 513,
+          "end_line": 526,
+          "has_body": true,
+          "signature": "pub fn context_name(context: &str) -> IdeResult<String>",
+          "body_sha256": "372c401c1a7a944b00b59d45b2a60927e25c65b84440a64f30e6a3a0cdbbd5e7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "context_name",
+          "is_test": false
+        },
+        {
+          "id": "L528:escape",
+          "name": "escape",
+          "line": 528,
+          "end_line": 530,
+          "has_body": true,
+          "signature": "fn escape(text: &str) -> String",
+          "body_sha256": "8afb5fdd01f0684b00d5f6b9baa76be354e7a08045584ba6e700bd31f773227d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "escape",
+          "is_test": false
+        },
+        {
+          "id": "L532:context_xml",
+          "name": "context_xml",
+          "line": 532,
+          "end_line": 534,
+          "has_body": true,
+          "signature": "pub fn context_xml(doc_base: &Path, reload: bool) -> String",
+          "body_sha256": "4e3ff149fb52b75b6511ade08b1900a0ad5baaea7392b8566d8cd5e7b89cb545",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "context_xml",
+          "is_test": false
+        },
+        {
+          "id": "L537:app_context_xml",
+          "name": "app_context_xml",
+          "line": 537,
+          "end_line": 545,
+          "has_body": true,
+          "signature": "fn app_context_xml(doc_base: &Path) -> Option<String>",
+          "body_sha256": "18239243337a6b044fc6f2d49d92d4841a2bc7fbe5ccdd2448f358d99dde3dc4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "app_context_xml",
+          "is_test": false
+        },
+        {
+          "id": "L550:deployed_context_xml",
+          "name": "deployed_context_xml",
+          "line": 550,
+          "end_line": 556,
+          "has_body": true,
+          "signature": "pub fn deployed_context_xml(doc_base: &Path, reload: bool) -> String",
+          "body_sha256": "d5b99111e2961f2fe8ed2197362d965ba889c7dd9aa7f6a117f0b4ad493ed089",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "deployed_context_xml",
+          "is_test": false
+        },
+        {
+          "id": "L558:deployed_context_xml_with_descriptor",
+          "name": "deployed_context_xml_with_descriptor",
+          "line": 558,
+          "end_line": 570,
+          "has_body": true,
+          "signature": "pub fn deployed_context_xml_with_descriptor(\n    doc_base: &Path,\n    custom_descriptor: Option<&Path>,\n    reload: bool,\n) -> IdeResult<String>",
+          "body_sha256": "a061964bd4480afa2e7f6de0f8c359c1efeef26cc69dfeec33ec579be388fe23",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "deployed_context_xml_with_descriptor",
+          "is_test": false
+        },
+        {
+          "id": "L572:merge_context_xml",
+          "name": "merge_context_xml",
+          "line": 572,
+          "end_line": 604,
+          "has_body": true,
+          "signature": "fn merge_context_xml(app: &str, doc_base: &Path, reload: bool) -> IdeResult<String>",
+          "body_sha256": "6e4752d116bfd72e91cea3fdca83681e4450e964491145e47180d8e5a743bcd6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "merge_context_xml",
+          "is_test": false
+        },
+        {
+          "id": "L614:patch_server_xml",
+          "name": "patch_server_xml",
+          "line": 614,
+          "end_line": 616,
+          "has_body": true,
+          "signature": "pub fn patch_server_xml(xml: &str, http: u16, shutdown: u16, secret: &str) -> IdeResult<String>",
+          "body_sha256": "c2f20bd92c9b793b7a6c6ccc461073578f18bbe79f789c38e9ca99945ba3c420",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "patch_server_xml",
+          "is_test": false
+        },
+        {
+          "id": "L618:patch_server_xml_with_ports",
+          "name": "patch_server_xml_with_ports",
+          "line": 618,
+          "end_line": 714,
+          "has_body": true,
+          "signature": "pub fn patch_server_xml_with_ports(xml: &str, ports: TomcatPorts, secret: &str) -> IdeResult<String>",
+          "body_sha256": "a06d546c1612ab437b3d2842549c32641d1fa108c3b51fe3164e8edb69d1babf",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "patch_server_xml_with_ports",
+          "is_test": false
+        },
+        {
+          "id": "L716:copy_tree",
+          "name": "copy_tree",
+          "line": 716,
+          "end_line": 728,
+          "has_body": true,
+          "signature": "fn copy_tree(from: &Path, to: &Path) -> IdeResult<()>",
+          "body_sha256": "0a4b4237e8f394db59f57811839e717996fcb161f9f83a46bc3c19fcde2d51b6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "copy_tree",
+          "is_test": false
+        },
+        {
+          "id": "L731:explode",
+          "name": "explode",
+          "line": 731,
+          "end_line": 776,
+          "has_body": true,
+          "signature": "pub fn explode(war: &Path, destination: &Path, resources_only: bool) -> IdeResult<()>",
+          "body_sha256": "7c98228132aa486f227c59cd3382a8060ec42414a473959aac6b67c10791c04c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "explode",
+          "is_test": false
+        },
+        {
+          "id": "L753:remove_stale",
+          "name": "remove_stale",
+          "line": 753,
+          "end_line": 774,
+          "has_body": true,
+          "signature": "fn remove_stale(\n        root: &Path,\n        dir: &Path,\n        expected: &std::collections::HashSet<PathBuf>,\n        resources: bool,\n    ) -> IdeResult<()>",
+          "body_sha256": "7b4ec8fe45c76dba5dae6024a1158715980e1d2b7f680d952f5b2da8be77845e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "function",
+              "name": "explode",
+              "line": 731
+            }
+          ],
+          "qualified_name": "explode::remove_stale",
+          "is_test": false
+        },
+        {
+          "id": "L784:sync_outputs",
+          "name": "sync_outputs",
+          "line": 784,
+          "end_line": 820,
+          "has_body": true,
+          "signature": "pub fn sync_outputs(base: &Path, module: &Path, class_paths: &[PathBuf], resources_only: bool) -> IdeResult<bool>",
+          "body_sha256": "1bb4734b24ec810a857ec144d83f6809fe27c84325c08a28b84f109180bef292",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "sync_outputs",
+          "is_test": false
+        },
+        {
+          "id": "L825:web_sources",
+          "name": "web_sources",
+          "line": 825,
+          "end_line": 853,
+          "has_body": true,
+          "signature": "pub fn web_sources(module: &Path) -> Vec<(PathBuf, PathBuf)>",
+          "body_sha256": "74ef5d35a024d380b85b1da1535c178679472a2997827c79cb07e4b656412f96",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "web_sources",
+          "is_test": false
+        },
+        {
+          "id": "L856:war_plugin",
+          "name": "war_plugin",
+          "line": 856,
+          "end_line": 861,
+          "has_body": true,
+          "signature": "fn war_plugin(pom: &str) -> Option<&str>",
+          "body_sha256": "52a6b635cecab0990221c005901c735ce137caca8d2e4d9e5859120d9bebb1ab",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "war_plugin",
+          "is_test": false
+        },
+        {
+          "id": "L864:tag",
+          "name": "tag",
+          "line": 864,
+          "end_line": 866,
+          "has_body": true,
+          "signature": "fn tag<'a>(xml: &'a str, name: &str) -> Option<&'a str>",
+          "body_sha256": "75e31ef9c86f83d8e4dc069aa6d9473a74ad6de7e146295d7a9d8e7787d037d7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "tag",
+          "is_test": false
+        },
+        {
+          "id": "L868:tag_block",
+          "name": "tag_block",
+          "line": 868,
+          "end_line": 873,
+          "has_body": true,
+          "signature": "fn tag_block<'a>(xml: &'a str, name: &str) -> Option<&'a str>",
+          "body_sha256": "bcf3a5142303f38b302eab22b27a26b9870d6f52de75d748b4b535a73fee5118",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "tag_block",
+          "is_test": false
+        },
+        {
+          "id": "L875:modified_since",
+          "name": "modified_since",
+          "line": 875,
+          "end_line": 882,
+          "has_body": true,
+          "signature": "fn modified_since(dir: &Path, since: std::time::SystemTime) -> bool",
+          "body_sha256": "d8aa3edc170d756c35c1b91ce294c82ab579c02229e86e6fdc849837e6649e9c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "modified_since",
+          "is_test": false
+        },
+        {
+          "id": "L886:sync_tree",
+          "name": "sync_tree",
+          "line": 886,
+          "end_line": 918,
+          "has_body": true,
+          "signature": "fn sync_tree(\n    root: &Path,\n    from: &Path,\n    to: &Path,\n    prefix: &Path,\n    resources_only: bool,\n    seen: &mut std::collections::BTreeSet<String>,\n) -> IdeResult<()>",
+          "body_sha256": "a3bb3d6f270ca1de1485e9bfc0b658521a462b472bdb590a46d5e9412d078924",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "sync_tree",
+          "is_test": false
+        },
+        {
+          "id": "L921:is_war",
+          "name": "is_war",
+          "line": 921,
+          "end_line": 923,
+          "has_body": true,
+          "signature": "fn is_war(path: &Path) -> bool",
+          "body_sha256": "b60bedc9b1c9ba0f6071414f43ec9b7ffd994bf67a5a8d3068948fb0f01e2bd9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_war",
+          "is_test": false
+        },
+        {
+          "id": "L926:module_dir",
+          "name": "module_dir",
+          "line": 926,
+          "end_line": 932,
+          "has_body": true,
+          "signature": "fn module_dir(root: &Path, module: Option<&Path>) -> PathBuf",
+          "body_sha256": "5c986358d4d75488301dea48a093212eb760783ed7f111ba4b5315c0a727f70f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "module_dir",
+          "is_test": false
+        },
+        {
+          "id": "L938:artifact_module_dir",
+          "name": "artifact_module_dir",
+          "line": 938,
+          "end_line": 962,
+          "has_body": true,
+          "signature": "fn artifact_module_dir(root: &Path, config: &RunConfig) -> PathBuf",
+          "body_sha256": "537bdb18871abac0a74107ec795530088f4259641f6e6f07b06d8ea9ce801528",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "artifact_module_dir",
+          "is_test": false
+        },
+        {
+          "id": "L967:gradle_module_dir",
+          "name": "gradle_module_dir",
+          "line": 967,
+          "end_line": 974,
+          "has_body": true,
+          "signature": "fn gradle_module_dir(dir: &str, path: &str) -> PathBuf",
+          "body_sha256": "14cbdf9d1b70b45b7e4d236b7db068c4170d5d067cd8f7f4b5964437a864d83c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "gradle_module_dir",
+          "is_test": false
+        },
+        {
+          "id": "L977:newest_mtime_under",
+          "name": "newest_mtime_under",
+          "line": 977,
+          "end_line": 990,
+          "has_body": true,
+          "signature": "fn newest_mtime_under(path: &Path) -> Option<std::time::SystemTime>",
+          "body_sha256": "b784d39d59b7148a47357b7f5f022024838fab2a8679e2533e81fe245d726925",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "newest_mtime_under",
+          "is_test": false
+        },
+        {
+          "id": "L995:find_built_war",
+          "name": "find_built_war",
+          "line": 995,
+          "end_line": 1011,
+          "has_body": true,
+          "signature": "fn find_built_war(root: &Path, module: Option<&Path>) -> Option<PathBuf>",
+          "body_sha256": "51487aee54e047f313168894cbd14a7c30d029d703474e3c2c74b48a54c8f3b2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "find_built_war",
+          "is_test": false
+        },
+        {
+          "id": "L1019:artifact_is_current",
+          "name": "artifact_is_current",
+          "line": 1019,
+          "end_line": 1065,
+          "has_body": true,
+          "signature": "pub fn artifact_is_current(root: &Path, base: &Path, config: &RunConfig, modules: &[PathBuf]) -> bool",
+          "body_sha256": "a763697353fc6bb1b0ac5168fa5e591d8987a137f9b4825c45858de3a6f05cb3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "artifact_is_current",
+          "is_test": false
+        },
+        {
+          "id": "L1067:deployment",
+          "name": "deployment",
+          "line": 1067,
+          "end_line": 1112,
+          "has_body": true,
+          "signature": "pub fn deployment(root: &Path, base: &Path, config: &RunConfig, resources_only: bool) -> IdeResult<PathBuf>",
+          "body_sha256": "fdf0194394b47876b2584595d5f1afdff7d30113b409d7e5058513536a604ccb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "deployment",
+          "is_test": false
+        },
+        {
+          "id": "L1114:effective_context",
+          "name": "effective_context",
+          "line": 1114,
+          "end_line": 1124,
+          "has_body": true,
+          "signature": "pub fn effective_context(config: &RunConfig, doc: &Path) -> String",
+          "body_sha256": "9e543e775cc91a61fb0473e6b3f37683973e6aff6b9ad942ba9d0a1db3d4e6c2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "effective_context",
+          "is_test": false
+        },
+        {
+          "id": "L1127:script_command",
+          "name": "script_command",
+          "line": 1127,
+          "end_line": 1133,
+          "has_body": true,
+          "signature": "pub fn script_command(home: &Path, windows: bool, verb: &str) -> (String, Vec<String>)",
+          "body_sha256": "725b8847067097a7849e73ae8670c02c9fb05d4aa82039bd40e32d1d809370f3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "script_command",
+          "is_test": false
+        },
+        {
+          "id": "L1137:wants_attach_listener",
+          "name": "wants_attach_listener",
+          "line": 1137,
+          "end_line": 1139,
+          "has_body": true,
+          "signature": "fn wants_attach_listener(opts: &str, windows: bool) -> bool",
+          "body_sha256": "9d70d376d6de743b0f6794b25fc824278ef86213feafb29e914cd363e8dcc62c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "wants_attach_listener",
+          "is_test": false
+        },
+        {
+          "id": "L1141:parse_optional_port",
+          "name": "parse_optional_port",
+          "line": 1141,
+          "end_line": 1154,
+          "has_body": true,
+          "signature": "fn parse_optional_port(\n    params: &std::collections::BTreeMap<String, String>,\n    key: &str,\n    label: &str,\n) -> IdeResult<Option<u16>>",
+          "body_sha256": "2f97935824198a433f789dc99100c75753d4d746170c3ca88ce6f4bb743b904f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_optional_port",
+          "is_test": false
+        },
+        {
+          "id": "L1156:patch_catalina_properties",
+          "name": "patch_catalina_properties",
+          "line": 1156,
+          "end_line": 1179,
+          "has_body": true,
+          "signature": "pub fn patch_catalina_properties(props: &str, extra_jars: &[String]) -> String",
+          "body_sha256": "8e937c2ad6bac864ec11b9e6be0d3ff5baa81c59c088e6e852986fc0e5408b13",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "patch_catalina_properties",
+          "is_test": false
+        },
+        {
+          "id": "L1181:prepare",
+          "name": "prepare",
+          "line": 1181,
+          "end_line": 1350,
+          "has_body": true,
+          "signature": "pub fn prepare(root: &Path, cache: &Path, config: &mut RunConfig) -> IdeResult<()>",
+          "body_sha256": "8b28acf0ec610199f57ef897d02813c118b31e0be0fb317552fc6af94569f99d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "prepare",
+          "is_test": false
+        },
+        {
+          "id": "L1352:update",
+          "name": "update",
+          "line": 1352,
+          "end_line": 1370,
+          "has_body": true,
+          "signature": "pub fn update(root: &Path, cache: &Path, config: &RunConfig, mode: &str) -> IdeResult<()>",
+          "body_sha256": "5cfbcba35df8e4933238e47e9bcc3d6669140731e9c66b98b8284cae2c02a704",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "update",
+          "is_test": false
+        },
+        {
+          "id": "L1376:archive",
+          "name": "archive",
+          "line": 1376,
+          "end_line": 1384,
+          "has_body": true,
+          "signature": "fn archive(path: &Path, entries: &[(&str, &str)])",
+          "body_sha256": "42b6a9c23ab8e3e761efb757de60ffe8bc0e126eb0a7dc9873a875a59bddc5af",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::archive",
+          "is_test": true
+        },
+        {
+          "id": "L1386:explodes_wars_with_multibyte_path_components",
+          "name": "explodes_wars_with_multibyte_path_components",
+          "line": 1386,
+          "end_line": 1405,
+          "has_body": true,
+          "signature": "#[test]\n    fn explodes_wars_with_multibyte_path_components()",
+          "body_sha256": "a91b7339ae4f5f8856521e11ec8fbfae934a582d8a2dfa5f78df90b9e5fea6cc",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::explodes_wars_with_multibyte_path_components",
+          "is_test": true
+        },
+        {
+          "id": "L1408:rejects_war_path_traversal",
+          "name": "rejects_war_path_traversal",
+          "line": 1408,
+          "end_line": 1414,
+          "has_body": true,
+          "signature": "#[test]\n    fn rejects_war_path_traversal()",
+          "body_sha256": "31b5aa2aa3c09f481095c07b7c8aa707ecbd08efd09cdd8dd411f2634784292b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::rejects_war_path_traversal",
+          "is_test": true
+        },
+        {
+          "id": "L1418:rejects_war_reserved_device_paths",
+          "name": "rejects_war_reserved_device_paths",
+          "line": 1418,
+          "end_line": 1425,
+          "has_body": true,
+          "signature": "#[cfg(windows)]\n    #[test]\n    fn rejects_war_reserved_device_paths()",
+          "body_sha256": "48450b9361452bfaca170c883e2c62a0640d5bf95b9747f9bbda7e7ee142e86b",
+          "attributes": [
+            "[cfg(windows)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::rejects_war_reserved_device_paths",
+          "is_test": true
+        },
+        {
+          "id": "L1428:keeps_the_apps_own_context_descriptor",
+          "name": "keeps_the_apps_own_context_descriptor",
+          "line": 1428,
+          "end_line": 1468,
+          "has_body": true,
+          "signature": "#[test]\n    fn keeps_the_apps_own_context_descriptor()",
+          "body_sha256": "9d2d6b4899ee1aff0ef1cf7871801f50866352403304d655f4c1bed99e399f05",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::keeps_the_apps_own_context_descriptor",
+          "is_test": true
+        },
+        {
+          "id": "L1469:config",
+          "name": "config",
+          "line": 1469,
+          "end_line": 1484,
+          "has_body": true,
+          "signature": "fn config() -> RunConfig",
+          "body_sha256": "2b47b84ec4a3610014478bb5eda16f9f5b350a3967eef594ad66304e78f22493",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::config",
+          "is_test": true
+        },
+        {
+          "id": "L1486:validates_home_and_reads_version",
+          "name": "validates_home_and_reads_version",
+          "line": 1486,
+          "end_line": 1496,
+          "has_body": true,
+          "signature": "#[test]\n    fn validates_home_and_reads_version()",
+          "body_sha256": "1f1871a1c561546fefb0f43e78db2708335a1b934337d67cb74ca999e016e7bc",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::validates_home_and_reads_version",
+          "is_test": true
+        },
+        {
+          "id": "L1498:patches_ports_without_changing_comments_and_escapes_context",
+          "name": "patches_ports_without_changing_comments_and_escapes_context",
+          "line": 1498,
+          "end_line": 1511,
+          "has_body": true,
+          "signature": "#[test]\n    fn patches_ports_without_changing_comments_and_escapes_context()",
+          "body_sha256": "cae1c57e83a8f623b27930ed143e99389010c0c90347681ac7e5db5bac83fe1e",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::patches_ports_without_changing_comments_and_escapes_context",
+          "is_test": true
+        },
+        {
+          "id": "L1513:constructs_platform_commands_without_splitting_paths",
+          "name": "constructs_platform_commands_without_splitting_paths",
+          "line": 1513,
+          "end_line": 1522,
+          "has_body": true,
+          "signature": "#[test]\n    fn constructs_platform_commands_without_splitting_paths()",
+          "body_sha256": "ec47afb1ee525ed2e14af423f0efa0981790af874ec6f39f54d9be49c2f8494d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::constructs_platform_commands_without_splitting_paths",
+          "is_test": true
+        },
+        {
+          "id": "L1524:resolves_manual_deployments_and_synchronizes_war_resources",
+          "name": "resolves_manual_deployments_and_synchronizes_war_resources",
+          "line": 1524,
+          "end_line": 1547,
+          "has_body": true,
+          "signature": "#[test]\n    fn resolves_manual_deployments_and_synchronizes_war_resources()",
+          "body_sha256": "cfb5f2911426b24ac4b93090f1e470e0062d1724f84def20950c566792b4c160",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::resolves_manual_deployments_and_synchronizes_war_resources",
+          "is_test": true
+        },
+        {
+          "id": "L1549:updates_the_exploded_deployment_from_module_outputs",
+          "name": "updates_the_exploded_deployment_from_module_outputs",
+          "line": 1549,
+          "end_line": 1595,
+          "has_body": true,
+          "signature": "#[test]\n    fn updates_the_exploded_deployment_from_module_outputs()",
+          "body_sha256": "a93d9655fd774b5c41a8e31fb44e04f0911a1b293b1954ad18f4c3e918b5c271",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::updates_the_exploded_deployment_from_module_outputs",
+          "is_test": true
+        },
+        {
+          "id": "L1597:web_sources_follow_the_war_plugin_and_gradle_settings",
+          "name": "web_sources_follow_the_war_plugin_and_gradle_settings",
+          "line": 1597,
+          "end_line": 1646,
+          "has_body": true,
+          "signature": "#[test]\n    fn web_sources_follow_the_war_plugin_and_gradle_settings()",
+          "body_sha256": "64b01bbd9c2d90e4c14a1ee87f697651002c0a5fdc2f87dadbaa6ece7b7bcb53",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::web_sources_follow_the_war_plugin_and_gradle_settings",
+          "is_test": true
+        },
+        {
+          "id": "L1649:updates_web_resources_outside_src_main_webapp",
+          "name": "updates_web_resources_outside_src_main_webapp",
+          "line": 1649,
+          "end_line": 1671,
+          "has_body": true,
+          "signature": "#[test]\n    fn updates_web_resources_outside_src_main_webapp()",
+          "body_sha256": "5a9492adb91791220a2833f5c549d14c400186e7912ef0e2966b08a7f3213b1c",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::updates_web_resources_outside_src_main_webapp",
+          "is_test": true
+        },
+        {
+          "id": "L1674:deployment_errors_identify_the_checked_path",
+          "name": "deployment_errors_identify_the_checked_path",
+          "line": 1674,
+          "end_line": 1694,
+          "has_body": true,
+          "signature": "#[test]\n    fn deployment_errors_identify_the_checked_path()",
+          "body_sha256": "6194224079013072a12f56c730b4be26a919be172b14f041e077e9ace8207e1e",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::deployment_errors_identify_the_checked_path",
+          "is_test": true
+        },
+        {
+          "id": "L1696:reuses_a_built_war_when_no_build_ran",
+          "name": "reuses_a_built_war_when_no_build_ran",
+          "line": 1696,
+          "end_line": 1711,
+          "has_body": true,
+          "signature": "#[test]\n    fn reuses_a_built_war_when_no_build_ran()",
+          "body_sha256": "130927528cb6b449b3ecbbdab20ab03bcb8d3b63271b04f155317ac29d055282",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::reuses_a_built_war_when_no_build_ran",
+          "is_test": true
+        },
+        {
+          "id": "L1714:reports_a_missing_artifact_when_nothing_was_built",
+          "name": "reports_a_missing_artifact_when_nothing_was_built",
+          "line": 1714,
+          "end_line": 1720,
+          "has_body": true,
+          "signature": "#[test]\n    fn reports_a_missing_artifact_when_nothing_was_built()",
+          "body_sha256": "799f9d5daaa51ab4834f41aaa223c817cc6e3675d963ef3016d7446a3b60ca05",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::reports_a_missing_artifact_when_nothing_was_built",
+          "is_test": true
+        },
+        {
+          "id": "L1723:skips_the_build_when_the_built_war_is_current",
+          "name": "skips_the_build_when_the_built_war_is_current",
+          "line": 1723,
+          "end_line": 1744,
+          "has_body": true,
+          "signature": "#[test]\n    fn skips_the_build_when_the_built_war_is_current()",
+          "body_sha256": "c50625ef1bcc43794f34f64c9e2124b2d17c36d05497a5f7de2839b2b3238ba1",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::skips_the_build_when_the_built_war_is_current",
+          "is_test": true
+        },
+        {
+          "id": "L1747:up_to_date_check_follows_the_selected_artifact_when_cwd_is_missing",
+          "name": "up_to_date_check_follows_the_selected_artifact_when_cwd_is_missing",
+          "line": 1747,
+          "end_line": 1771,
+          "has_body": true,
+          "signature": "#[test]\n    fn up_to_date_check_follows_the_selected_artifact_when_cwd_is_missing()",
+          "body_sha256": "6f78b9a35d353d2befe9e0fb8e103a410ecd87f9347feeb48bfa68cdc4555d26",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::up_to_date_check_follows_the_selected_artifact_when_cwd_is_missing",
+          "is_test": true
+        },
+        {
+          "id": "L1774:up_to_date_check_watches_web_resources_outside_src",
+          "name": "up_to_date_check_watches_web_resources_outside_src",
+          "line": 1774,
+          "end_line": 1801,
+          "has_body": true,
+          "signature": "#[test]\n    fn up_to_date_check_watches_web_resources_outside_src()",
+          "body_sha256": "a7d7edcfbc0c9bb5af0380532873b73cfe394556bcbf5f06938e209f9fb054f3",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::up_to_date_check_watches_web_resources_outside_src",
+          "is_test": true
+        },
+        {
+          "id": "L1804:up_to_date_check_watches_the_modules_the_war_depends_on",
+          "name": "up_to_date_check_watches_the_modules_the_war_depends_on",
+          "line": 1804,
+          "end_line": 1829,
+          "has_body": true,
+          "signature": "#[test]\n    fn up_to_date_check_watches_the_modules_the_war_depends_on()",
+          "body_sha256": "319bd7f3f1fde0a86f15bdcca75f1fb0a2b42241925de5e901b4a5a1395f714b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::up_to_date_check_watches_the_modules_the_war_depends_on",
+          "is_test": true
+        },
+        {
+          "id": "L1832:artifact_module_prefers_cwd_then_selected_artifact",
+          "name": "artifact_module_prefers_cwd_then_selected_artifact",
+          "line": 1832,
+          "end_line": 1853,
+          "has_body": true,
+          "signature": "#[test]\n    fn artifact_module_prefers_cwd_then_selected_artifact()",
+          "body_sha256": "986a00ca609d52e876073c922224fa22fb6cc515dfc1defb4f60fc451f491726",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::artifact_module_prefers_cwd_then_selected_artifact",
+          "is_test": true
+        },
+        {
+          "id": "L1856:prepares_isolated_base_and_jdwp_only_for_run",
+          "name": "prepares_isolated_base_and_jdwp_only_for_run",
+          "line": 1856,
+          "end_line": 1859,
+          "has_body": true,
+          "signature": "#[test]\n    fn prepares_isolated_base_and_jdwp_only_for_run()",
+          "body_sha256": "fcf2841589d165f3670deb41c68a3d0044437b9305dda90f7225312535efac54",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::prepares_isolated_base_and_jdwp_only_for_run",
+          "is_test": true
+        },
+        {
+          "id": "L1861:prepared_opts",
+          "name": "prepared_opts",
+          "line": 1861,
+          "end_line": 1892,
+          "has_body": true,
+          "signature": "fn prepared_opts(debug: bool, vm_options: &str, catalina_opts: Option<&str>) -> String",
+          "body_sha256": "65c773cd7c4c75e343786f2f88f73c5c4b865494dbe90fb7f01706b6cf19bea3",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::prepared_opts",
+          "is_test": true
+        },
+        {
+          "id": "L1894:starts_the_attach_listener_right_before_the_debug_agent",
+          "name": "starts_the_attach_listener_right_before_the_debug_agent",
+          "line": 1894,
+          "end_line": 1902,
+          "has_body": true,
+          "signature": "#[test]\n    fn starts_the_attach_listener_right_before_the_debug_agent()",
+          "body_sha256": "57755d1a2dbac2515189066951057667b8540c6d91a113574d9e952fbd8edf23",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::starts_the_attach_listener_right_before_the_debug_agent",
+          "is_test": true
+        },
+        {
+          "id": "L1904:no_attach_listener_for_windows",
+          "name": "no_attach_listener_for_windows",
+          "line": 1904,
+          "end_line": 1908,
+          "has_body": true,
+          "signature": "#[test]\n    fn no_attach_listener_for_windows()",
+          "body_sha256": "d7c9176ffac0f65d2dabe49af038fff6affac6103f7fcc19febc93467ba6ebd0",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::no_attach_listener_for_windows",
+          "is_test": true
+        },
+        {
+          "id": "L1910:keeps_user_attach_opt_out",
+          "name": "keeps_user_attach_opt_out",
+          "line": 1910,
+          "end_line": 1923,
+          "has_body": true,
+          "signature": "#[test]\n    fn keeps_user_attach_opt_out()",
+          "body_sha256": "9ed475c70c1d1eb9bef51db89544733f764b938d03b8df8bc333217d1267e2fd",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::keeps_user_attach_opt_out",
+          "is_test": true
+        },
+        {
+          "id": "L1926:prepares_plain_windows_paths_from_verbatim_root",
+          "name": "prepares_plain_windows_paths_from_verbatim_root",
+          "line": 1926,
+          "end_line": 1930,
+          "has_body": true,
+          "signature": "#[cfg(windows)]\n    #[test]\n    fn prepares_plain_windows_paths_from_verbatim_root()",
+          "body_sha256": "e41a300df745cb175e3dfd7f030616db53aba87dbe70e91c1ccf621d0cc06511",
+          "attributes": [
+            "[cfg(windows)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::prepares_plain_windows_paths_from_verbatim_root",
+          "is_test": true
+        },
+        {
+          "id": "L1932:requires_existing_optional_connectors_and_keeps_http_separate_from_tls",
+          "name": "requires_existing_optional_connectors_and_keeps_http_separate_from_tls",
+          "line": 1932,
+          "end_line": 1950,
+          "has_body": true,
+          "signature": "#[test]\n    fn requires_existing_optional_connectors_and_keeps_http_separate_from_tls()",
+          "body_sha256": "ac4a51cdc920cd698da4abdf1900eb6e199d06db2338626d0f9ca7f2cc366655",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::requires_existing_optional_connectors_and_keeps_http_separate_from_tls",
+          "is_test": true
+        },
+        {
+          "id": "L1952:check_prepared_paths",
+          "name": "check_prepared_paths",
+          "line": 1952,
+          "end_line": 2020,
+          "has_body": true,
+          "signature": "fn check_prepared_paths(root: &Path)",
+          "body_sha256": "24c9240ca2af5799f0dd34b76b94a1f40d85c77cf6646b807cd66db281ec9ead",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::check_prepared_paths",
+          "is_test": true
+        },
+        {
+          "id": "L2023:supports_idea_custom_base_ports_context_descriptor_and_instance_webapps",
+          "name": "supports_idea_custom_base_ports_context_descriptor_and_instance_webapps",
+          "line": 2023,
+          "end_line": 2089,
+          "has_body": true,
+          "signature": "#[test]\n    fn supports_idea_custom_base_ports_context_descriptor_and_instance_webapps()",
+          "body_sha256": "68857c1aaf6a053fa146c3479fa1d762ee1507289b61c31b222b9126ac9bb717",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::supports_idea_custom_base_ports_context_descriptor_and_instance_webapps",
+          "is_test": true
+        },
+        {
+          "id": "L2091:tree_hash",
+          "name": "tree_hash",
+          "line": 2091,
+          "end_line": 2110,
+          "has_body": true,
+          "signature": "fn tree_hash(root: &Path) -> u64",
+          "body_sha256": "02b4e34403dc3a0a3bcd05585d26c8832955a74b91841e09f7777c17fe613820",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::tree_hash",
+          "is_test": true
+        },
+        {
+          "id": "L2093:hash",
+          "name": "hash",
+          "line": 2093,
+          "end_line": 2106,
+          "has_body": true,
+          "signature": "fn hash(dir: &Path, state: &mut std::hash::DefaultHasher)",
+          "body_sha256": "fc67d50daf3cb9a849580604356fe68945a4c4a7c893c3f39f7ab6541da7f802",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            },
+            {
+              "kind": "function",
+              "name": "tree_hash",
+              "line": 2091
+            }
+          ],
+          "qualified_name": "tests::tree_hash::hash",
+          "is_test": true
+        },
+        {
+          "id": "L2113:recreates_owned_runtime_from_read_only_sources_with_optional_instance_apps",
+          "name": "recreates_owned_runtime_from_read_only_sources_with_optional_instance_apps",
+          "line": 2113,
+          "end_line": 2197,
+          "has_body": true,
+          "signature": "#[test]\n    fn recreates_owned_runtime_from_read_only_sources_with_optional_instance_apps()",
+          "body_sha256": "9b7c3b79590a6e8109ddfcef8516b679297e276c72a5c4af01bd1f9dfacc16d4",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::recreates_owned_runtime_from_read_only_sources_with_optional_instance_apps",
+          "is_test": true
+        },
+        {
+          "id": "L2200:rejects_runtime_overlapping_either_source_before_any_write",
+          "name": "rejects_runtime_overlapping_either_source_before_any_write",
+          "line": 2200,
+          "end_line": 2219,
+          "has_body": true,
+          "signature": "#[test]\n    fn rejects_runtime_overlapping_either_source_before_any_write()",
+          "body_sha256": "49ce50dddb92a4754c8f7b13061aacff9293ce422e9a277e5fe4fdec1141b884",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::rejects_runtime_overlapping_either_source_before_any_write",
+          "is_test": true
+        },
+        {
+          "id": "L2223:rejects_runtime_overlaps_through_symlink_aliases",
+          "name": "rejects_runtime_overlaps_through_symlink_aliases",
+          "line": 2223,
+          "end_line": 2249,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn rejects_runtime_overlaps_through_symlink_aliases()",
+          "body_sha256": "1e2010bf9020cad9fea1136c00651aa60b38ec6d4edfa23933d1dfc4550ccd33",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::rejects_runtime_overlaps_through_symlink_aliases",
+          "is_test": true
+        },
+        {
+          "id": "L2252:imports_idea_app_servers_detects_tomee_reads_server_xml_ports_and_patches_catalina_properties",
+          "name": "imports_idea_app_servers_detects_tomee_reads_server_xml_ports_and_patches_catalina_properties",
+          "line": 2252,
+          "end_line": 2323,
+          "has_body": true,
+          "signature": "#[test]\n    fn imports_idea_app_servers_detects_tomee_reads_server_xml_ports_and_patches_catalina_properties()",
+          "body_sha256": "0cc3eadb67841a7fb8e8360452ae9325f7829b1d3c952ddaf9f1435e59476d3a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::imports_idea_app_servers_detects_tomee_reads_server_xml_ports_and_patches_catalina_properties",
+          "is_test": true
+        },
+        {
+          "id": "L2326:splits_extra_deployments_into_configs_with_their_own_state",
+          "name": "splits_extra_deployments_into_configs_with_their_own_state",
+          "line": 2326,
+          "end_line": 2360,
+          "has_body": true,
+          "signature": "#[test]\n    fn splits_extra_deployments_into_configs_with_their_own_state()",
+          "body_sha256": "65909584e6cd09ae0bd5631ab1c4dfb636ee9b2d2d965044319a6cdad9616dce",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::splits_extra_deployments_into_configs_with_their_own_state",
+          "is_test": true
+        },
+        {
+          "id": "L2363:deploys_every_deployment_with_its_own_context",
+          "name": "deploys_every_deployment_with_its_own_context",
+          "line": 2363,
+          "end_line": 2419,
+          "has_body": true,
+          "signature": "#[test]\n    fn deploys_every_deployment_with_its_own_context()",
+          "body_sha256": "6e9a10f78fc10b9a8bb518b709942b9408dfff2714e6f646223fba185ffbf1db",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1373
+            }
+          ],
+          "qualified_name": "tests::deploys_every_deployment_with_its_own_context",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L23:TomcatHome",
+          "name": "TomcatHome",
+          "kind": "struct",
+          "line": 23,
+          "end_line": 41,
+          "attributes": [
+            "[derive(Clone,Debug,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct TomcatHome",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "TomcatHome",
+          "is_test": false
+        },
+        {
+          "id": "L45:TomcatInstallation",
+          "name": "TomcatInstallation",
+          "kind": "struct",
+          "line": 45,
+          "end_line": 58,
+          "attributes": [
+            "[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct TomcatInstallation",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "TomcatInstallation",
+          "is_test": false
+        },
+        {
+          "id": "L120:IdeaTomcatServer",
+          "name": "IdeaTomcatServer",
+          "kind": "struct",
+          "line": 120,
+          "end_line": 125,
+          "attributes": [
+            "[derive(Clone,Debug,PartialEq,Eq)]"
+          ],
+          "signature": "#[derive(Clone, Debug, PartialEq, Eq)]\npub struct IdeaTomcatServer",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "IdeaTomcatServer",
+          "is_test": false
+        },
+        {
+          "id": "L442:DEPLOYMENT_KEYS",
+          "name": "DEPLOYMENT_KEYS",
+          "kind": "const",
+          "line": 442,
+          "end_line": 443,
+          "attributes": [],
+          "signature": "const DEPLOYMENT_KEYS: [&str; 6] =\n    [\"deployment\", \"artifact\", \"artifactName\", \"deploymentPath\", \"contextPath\", \"contextDescriptor\"]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "DEPLOYMENT_KEYS",
+          "is_test": false
+        },
+        {
+          "id": "L449:ExtraDeployment",
+          "name": "ExtraDeployment",
+          "kind": "struct",
+          "line": 449,
+          "end_line": 458,
+          "attributes": [
+            "[derive(Debug,Default,serde::Deserialize)]",
+            "[serde(default,rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Debug, Default, serde::Deserialize)]\n#[serde(default, rename_all = \"camelCase\")]\nstruct ExtraDeployment",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "ExtraDeployment",
+          "is_test": false
+        },
+        {
+          "id": "L507:ARTIFACT_RECORDS",
+          "name": "ARTIFACT_RECORDS",
+          "kind": "const",
+          "line": 507,
+          "end_line": 507,
+          "attributes": [],
+          "signature": "const ARTIFACT_RECORDS: [&str; 3] = [\"artifact-path.txt\", \"artifact-id.txt\", \"artifact-project.txt\"]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "ARTIFACT_RECORDS",
+          "is_test": false
+        },
+        {
+          "id": "L607:TomcatPorts",
+          "name": "TomcatPorts",
+          "kind": "struct",
+          "line": 607,
+          "end_line": 612,
+          "attributes": [
+            "[derive(Clone,Copy,Debug,Default)]"
+          ],
+          "signature": "#[derive(Clone, Copy, Debug, Default)]\npub struct TomcatPorts",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "TomcatPorts",
+          "is_test": false
+        },
+        {
+          "id": "L1373:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 1373,
+          "end_line": 2420,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Isolated local Tomcat installations and deployments. Never writes to CATALINA_HOME.",
+          "sha256": "a9505af60907141f2f114646d1689c1456b362ce29f6ebde1a6617a3bff15502"
+        },
+        {
+          "id": 2,
+          "line": 388,
+          "end_line": 388,
+          "kind": "line",
+          "text": "// Stable and collision-free for configuration IDs, including Windows path characters.",
+          "sha256": "eb18eef72438b7449a764c69b9d7ccc34d97b4fe2d5d11e0f158078f9bb73a05"
+        },
+        {
+          "id": 3,
+          "line": 393,
+          "end_line": 393,
+          "kind": "line",
+          "text": "/// Resolve existing ancestors before comparing paths, including aliases of a not-yet-created base.",
+          "sha256": "d0d97e5e1db5bef5ddebc0f782b604625d5e05c29574de8a520f9dc3076cbf38"
+        },
+        {
+          "id": 4,
+          "line": 428,
+          "end_line": 428,
+          "kind": "line",
+          "text": "/// All launch, build and update writes use this IDE-owned directory, never an installation source.",
+          "sha256": "eb250fb13690a581327bc4c7732512079c159749d3ab8f3af56aeba740e3e703"
+        },
+        {
+          "id": 5,
+          "line": 441,
+          "end_line": 441,
+          "kind": "line",
+          "text": "/// The deployment fields of a Tomcat config; the first deployment keeps them as plain params.",
+          "sha256": "30cafb6ac07f5d5918071b0e0f9b51e23afd70944a2a445377398be310c6ae0c"
+        },
+        {
+          "id": 6,
+          "line": 445,
+          "end_line": 445,
+          "kind": "line",
+          "text": "/// One more deployment of a Tomcat config (IDEA's Deployment list), stored as JSON in",
+          "sha256": "732f1c6ab74f08e732919da4e8fde12f51ea57def0acc5afdff0196870d53c2f"
+        },
+        {
+          "id": 7,
+          "line": 446,
+          "end_line": 446,
+          "kind": "line",
+          "text": "/// `extraDeployments`; the first one is the config's own params.",
+          "sha256": "340f64d8ea8390f434af44f03e99e1713dfdd57e870f551508da5c3bab7c8c26"
+        },
+        {
+          "id": 8,
+          "line": 456,
+          "end_line": 456,
+          "kind": "line",
+          "text": "/// The artifact's module, as `cwd` is for the first deployment.",
+          "sha256": "4d839732d0f7a46efa0d0ab352522e081b64f50c45bf640bc639d4a70d9fe89a"
+        },
+        {
+          "id": 9,
+          "line": 460,
+          "end_line": 460,
+          "kind": "line",
+          "text": "/// Every deployment of `config` as a config of its own: the first is `config`, each further one",
+          "sha256": "9acf188234b682250a5f279d409d2e0088653c7db5c896959fe29d437c632a4d"
+        },
+        {
+          "id": 10,
+          "line": 461,
+          "end_line": 461,
+          "kind": "line",
+          "text": "/// carries its fields in place of the first's and `deploymentIndex` (from 1), which gives it its",
+          "sha256": "89b0597cd20a58cc5ef01145157ff698c00d2fc1edb41c275204f0097edd1246"
+        },
+        {
+          "id": 11,
+          "line": 462,
+          "end_line": 462,
+          "kind": "line",
+          "text": "/// own state directory (see [`state_dir`]).",
+          "sha256": "b5416378f7d2b77257410c09f90d55fe3df0acab912314ab6a90d62ab8cf0c0f"
+        },
+        {
+          "id": 12,
+          "line": 497,
+          "end_line": 497,
+          "kind": "line",
+          "text": "/// Where a deployment keeps its built-archive records and exploded copy: the runtime base for",
+          "sha256": "90f30e85040025a97d9d18813dad8c6d6fc9b4295a4d6fede97a66e3bfef35f9"
+        },
+        {
+          "id": 13,
+          "line": 498,
+          "end_line": 498,
+          "kind": "line",
+          "text": "/// the first deployment, `deployments/<n>` below it for the others.",
+          "sha256": "f2094d4ffcf94413162034a2e0ffd062dd63bf5295c0924e59d0b5a353750bce"
+        },
+        {
+          "id": 14,
+          "line": 506,
+          "end_line": 506,
+          "kind": "line",
+          "text": "/// The archive records a build leaves in a deployment's state directory, kept across launches.",
+          "sha256": "03eb736c59ef03afc06e287a20a052cd24cc5a4123b8fe45f182497b78688f7c"
+        },
+        {
+          "id": 15,
+          "line": 536,
+          "end_line": 536,
+          "kind": "line",
+          "text": "/// The web app's own `META-INF/context.xml`, from an exploded directory or a WAR.",
+          "sha256": "f45bc9e34d7bede6d6e85976a473a6e968be9dba461edffb01685af3c7eab84e"
+        },
+        {
+          "id": 16,
+          "line": 547,
+          "end_line": 547,
+          "kind": "line",
+          "text": "/// The context descriptor for `conf/Catalina/localhost`. Tomcat ignores the app's",
+          "sha256": "90a41412ac5d4e467a0500b97f1c8d30bc5d1e0d26fdb2efce30a5749ddbea5b"
+        },
+        {
+          "id": 17,
+          "line": 548,
+          "end_line": 548,
+          "kind": "line",
+          "text": "/// `META-INF/context.xml` once a descriptor exists there, so its content (`<Resource>`,",
+          "sha256": "a91c18af429978a75b63c879d339c24e29b02d9c19c7766b0949b4485b983313"
+        },
+        {
+          "id": 18,
+          "line": 549,
+          "end_line": 549,
+          "kind": "line",
+          "text": "/// `<Environment>`, `<Valve>`…) is carried over, with `docBase` and `reloadable` set by the IDE.",
+          "sha256": "cff49799dcd401a2b16f7c8feddff8f9542c575436aa045f3e93d2e37f6b0eb1"
+        },
+        {
+          "id": 19,
+          "line": 730,
+          "end_line": 730,
+          "kind": "line",
+          "text": "/// Synchronize an archive into a private exploded deployment, preserving unchanged class timestamps.",
+          "sha256": "e64e9b25868f3a5946ee0107f55e315ac73fe95eea14c897d62fff6511dee729"
+        },
+        {
+          "id": 20,
+          "line": 778,
+          "end_line": 778,
+          "kind": "line",
+          "text": "/// Updates the exploded artifact deployment from the module's own class output directories and",
+          "sha256": "66568104abc2b05602c9ed3a19dc0e2878de019a8fad4018d486136e02f63fc5"
+        },
+        {
+          "id": 21,
+          "line": 779,
+          "end_line": 779,
+          "kind": "line",
+          "text": "/// its web resources ([`web_sources`]), file by file and only what changed, instead of",
+          "sha256": "2e04ed3285801c271b36da48532f66628604377065ba0789815214db472d587e"
+        },
+        {
+          "id": 22,
+          "line": 780,
+          "end_line": 780,
+          "kind": "line",
+          "text": "/// rebuilding and re-exploding the WAR. `module` and `class_paths` are absolute.",
+          "sha256": "9b1497b5c3579b2093b9da8ca3aa7b04c37afe760d4e521c2acc80926a4f40f9"
+        },
+        {
+          "id": 23,
+          "line": 781,
+          "end_line": 781,
+          "kind": "line",
+          "text": "/// `Ok(false)`: not possible this way (not deployed from the artifact yet, the module's output",
+          "sha256": "93e29566a211c784452f5b8a637b657b490323967456813225ea81f3ec66eeed"
+        },
+        {
+          "id": 24,
+          "line": 782,
+          "end_line": 782,
+          "kind": "line",
+          "text": "/// isn't on the classpath, or a module it depends on was compiled since the last update, whose",
+          "sha256": "63f1981065ce76f85620d35993c3773b5eb9a11066ae4f3133a0f48fd2854c14"
+        },
+        {
+          "id": 25,
+          "line": 783,
+          "end_line": 783,
+          "kind": "line",
+          "text": "/// archive in `WEB-INF/lib` would be stale) — rebuild the WAR instead.",
+          "sha256": "a125dcfe3ec23b35d6758e304d430005c8c6f5f6a1194b74a3daf407869cb4c1"
+        },
+        {
+          "id": 26,
+          "line": 822,
+          "end_line": 822,
+          "kind": "line",
+          "text": "/// The folders whose files the WAR puts at its root (or under the second path): the web app",
+          "sha256": "db13f1fcded90eb02c5098b6b78b151f0f056ad8edebf79cc90878c506bbdda3"
+        },
+        {
+          "id": 27,
+          "line": 823,
+          "end_line": 823,
+          "kind": "line",
+          "text": "/// folder (`src/main/webapp`, maven-war-plugin's `warSourceDirectory`, Gradle's",
+          "sha256": "07d9004fa1639cc541a96ded29cfcbe4ba52c4bc90ffbce8f614e17f928ea2d5"
+        },
+        {
+          "id": 28,
+          "line": 824,
+          "end_line": 824,
+          "kind": "line",
+          "text": "/// `webAppDirName` / `webAppDirectory`), then maven-war-plugin's `webResources`.",
+          "sha256": "8b6ff1bbc365f805567f8dde3a6a3ff8dcebd5ac8c9a11134aab32a75d1b7ee8"
+        },
+        {
+          "id": 29,
+          "line": 855,
+          "end_line": 855,
+          "kind": "line",
+          "text": "/// The `<plugin>` element of maven-war-plugin in `pom`, if it is configured there.",
+          "sha256": "8a76c5b41510ead0d93a3fafda160823ceffdfb0e63f141ba637ca527b37f1e4"
+        },
+        {
+          "id": 30,
+          "line": 863,
+          "end_line": 863,
+          "kind": "line",
+          "text": "/// The text of the first `<name>` element in `xml`.",
+          "sha256": "0e4a056421e8794940c2ca52185fb02247b4d3d914bc4ffca2a73bcf3e568915"
+        },
+        {
+          "id": 31,
+          "line": 884,
+          "end_line": 884,
+          "kind": "line",
+          "text": "/// Copies changed files of `from` (below `root`) to `to`; unchanged files keep their timestamps,",
+          "sha256": "a3f3851a0f89748673cfe7c2027831275dd3c3b6f4db34d3549dc714fdbc4d7b"
+        },
+        {
+          "id": 32,
+          "line": 885,
+          "end_line": 885,
+          "kind": "line",
+          "text": "/// so Tomcat only reloads when a class really changed. Records each source file as `prefix/rel`.",
+          "sha256": "fb8c68ed46a9b872f7c7aee1a4a0d0a168afaa0d6d8710bb5716710f2c37adf8"
+        },
+        {
+          "id": 33,
+          "line": 920,
+          "end_line": 920,
+          "kind": "line",
+          "text": "/// A built `*.war` under a module's usual output directory (`target/`, `build/libs/`).",
+          "sha256": "667bb7d0f329514b89c35ccbbc9c533626bb1067e9854756b5eabc9a263f3487"
+        },
+        {
+          "id": 34,
+          "line": 925,
+          "end_line": 925,
+          "kind": "line",
+          "text": "/// The module directory a config's `cwd` names (absolute, or relative to the project root).",
+          "sha256": "8b126e8ef04f70bae2aa0406b4f70ee871764b0f3cf39f9da74cf43e4aa1cceb"
+        },
+        {
+          "id": 35,
+          "line": 934,
+          "end_line": 934,
+          "kind": "line",
+          "text": "/// The module directory a Tomcat config's WAR belongs to. Created configs carry it as `cwd`",
+          "sha256": "3fbb025be4d600dbb057ac0e0af961b8e9626bbd7412e0ad3b699fb02fcd1fbc"
+        },
+        {
+          "id": 36,
+          "line": 935,
+          "end_line": 935,
+          "kind": "line",
+          "text": "/// (set from the selected artifact); when it is missing, the selected artifact id still names",
+          "sha256": "92560c75b3f5ed452282ae0f5373f7ad95bc8b41bc0912bf88c8cf9a04724a51"
+        },
+        {
+          "id": 37,
+          "line": 936,
+          "end_line": 936,
+          "kind": "line",
+          "text": "/// the module — `maven:<pom>` its POM, `gradle:…` its build — instead of falling back to the",
+          "sha256": "2b241214b1dbe85fdd7f8b6e04e267601a28661f57f8812fdbb7cfbec7ecf164"
+        },
+        {
+          "id": 38,
+          "line": 937,
+          "end_line": 937,
+          "kind": "line",
+          "text": "/// project root, whose own `src` rarely exists and would make every launch look current.",
+          "sha256": "c0af0371f337beb9fe1cbffa677a99322b68bc970e5ccc6242a9d4a8ea89a40a"
+        },
+        {
+          "id": 39,
+          "line": 945,
+          "end_line": 945,
+          "kind": "line",
+          "text": "// `maven:pom.xml` is the root module itself.",
+          "sha256": "2894b5a7ad844a3e0f526cd905e64aabdab7fb5061bc23eeafab2b8518fb7ec6"
+        },
+        {
+          "id": 40,
+          "line": 952,
+          "end_line": 952,
+          "kind": "line",
+          "text": "// `gradle:<project path>` for the root build, else `gradle:[\"<build dir>\", \"<path>\"]`.",
+          "sha256": "4ad2d93e405b50773808ddb651980939614b0574e622d2b9e25cf8d04e36fd0a"
+        },
+        {
+          "id": 41,
+          "line": 964,
+          "end_line": 964,
+          "kind": "line",
+          "text": "/// Maps a Gradle project path (`:` for the build itself, `:web` for a subproject) below its",
+          "sha256": "4c068505e073e09722541fdd789896e3942b3ac61510769231f8f3d2096b70b2"
+        },
+        {
+          "id": 42,
+          "line": 965,
+          "end_line": 965,
+          "kind": "line",
+          "text": "/// build directory. Custom `projectDir` mappings are invisible here, so this is the",
+          "sha256": "57b5adfec021cef93ac9d666d13d4b361b851e16649513b47fd3eeba08874ae8"
+        },
+        {
+          "id": 43,
+          "line": 966,
+          "end_line": 966,
+          "kind": "line",
+          "text": "/// conventional layout; still closer than the project root.",
+          "sha256": "aeeeb0d1d475804f25afaaa1cd0ae069310179cc26af9cda1bf68dd0ef6aecda"
+        },
+        {
+          "id": 44,
+          "line": 976,
+          "end_line": 976,
+          "kind": "line",
+          "text": "/// The newest modification time of `path` or, for a directory, anything below it.",
+          "sha256": "0cca15274f8bfdb9e7c78460e047f87bfba0504ba498b43dc29fc0b9af25122b"
+        },
+        {
+          "id": 45,
+          "line": 992,
+          "end_line": 992,
+          "kind": "line",
+          "text": "/// The newest `*.war` a build tool left in the module's output directories. Used when no",
+          "sha256": "57a4ae6a704f6c9de84f4db374c14c6721fd38d82939ef60bbe14b2843cf9e90"
+        },
+        {
+          "id": 46,
+          "line": 993,
+          "end_line": 993,
+          "kind": "line",
+          "text": "/// build ran this launch and nothing was recorded, so a project that was already built can",
+          "sha256": "8ac182753d786c5dfb8d13445deb9a471ff5511306a11ca52b2699c219815a69"
+        },
+        {
+          "id": 47,
+          "line": 994,
+          "end_line": 994,
+          "kind": "line",
+          "text": "/// start directly (IDEA deploys the existing artifact instead of rebuilding it).",
+          "sha256": "a9539abb99f98f2442d7288bab5157c2a160d97bf87eb55e77fc12e8e5e8e3f1"
+        },
+        {
+          "id": 48,
+          "line": 1013,
+          "end_line": 1013,
+          "kind": "line",
+          "text": "/// Whether the WAR a Tomcat config deploys is newer than the module's sources, so its",
+          "sha256": "4c761d09881b14bdc61caa5441b88c84ebcf62c2ebc5cd3ad6137434205d6370"
+        },
+        {
+          "id": 49,
+          "line": 1014,
+          "end_line": 1014,
+          "kind": "line",
+          "text": "/// \"Before launch › Build\" task can be skipped (IDEA's up-to-date check). Conservative:",
+          "sha256": "f92da44af8dca27fb1dfd58f46c0d07c8d8666627941fafab13577cdc46d46af"
+        },
+        {
+          "id": 50,
+          "line": 1015,
+          "end_line": 1015,
+          "kind": "line",
+          "text": "/// a missing WAR or a newer source/build file means it is not current. Besides the WAR",
+          "sha256": "ad0a14209a87a9c7272d949b472007d1eaca2fc35e1620721f0a0d52148addde"
+        },
+        {
+          "id": 51,
+          "line": 1016,
+          "end_line": 1016,
+          "kind": "line",
+          "text": "/// module's sources, web resources and build files, the sources and build files of every",
+          "sha256": "6e4ac968e80bef1bdd3286e61a23e82ecba6bf15e64a03cd7ba30fd02d74559e"
+        },
+        {
+          "id": 52,
+          "line": 1017,
+          "end_line": 1017,
+          "kind": "line",
+          "text": "/// module in `modules` (project-relative build modules) are inspected: a mapper XML or",
+          "sha256": "075b4e9581a17e809aabc648c31acb81f26051e6d38dae5b5135f43123afdf9a"
+        },
+        {
+          "id": 53,
+          "line": 1018,
+          "end_line": 1018,
+          "kind": "line",
+          "text": "/// class in a module the WAR depends on is packaged into it as a JAR.",
+          "sha256": "173885c6b389e6581bce8b2c766f3ae455c1603f0ddb32c50c3b925721560f44"
+        },
+        {
+          "id": 54,
+          "line": 1038,
+          "end_line": 1038,
+          "kind": "line",
+          "text": "// Web content packaged from outside `src` (a custom `warSourceDirectory`, `webResources`",
+          "sha256": "b3493734f37a2caa2408c9cbc2841be62e7664ec2421d60f2c01cdad70466fce"
+        },
+        {
+          "id": 55,
+          "line": 1039,
+          "end_line": 1039,
+          "kind": "line",
+          "text": "// directories, a custom Gradle web app dir) also lands in the WAR — the running-session",
+          "sha256": "f737082fc19ccb37e44dfaef06c0db5ded5e2f02cf8a4e1d761dc60f8dec3947"
+        },
+        {
+          "id": 56,
+          "line": 1040,
+          "end_line": 1040,
+          "kind": "line",
+          "text": "// sync copies it from these same folders — so a save there must rebuild too (#2685).",
+          "sha256": "5a13605c89f15900219609140aba950f8fc3fc695d82bf8e84c7535743045656"
+        },
+        {
+          "id": 57,
+          "line": 1071,
+          "end_line": 1071,
+          "kind": "line",
+          "text": "// A build run this launch records its archive here. Without one (Before launch ›",
+          "sha256": "41240dc8c2474e7c5e86af021aeee2ea354e7ddad92a8b0b67bddc8ffba92389"
+        },
+        {
+          "id": 58,
+          "line": 1072,
+          "end_line": 1072,
+          "kind": "line",
+          "text": "// Build removed, as IDEA allows), reuse the last build's archive, or an archive a",
+          "sha256": "9d255d888a032d5058159f01d186ee334c38bc26ebf01dab62f4c4750edd9799"
+        },
+        {
+          "id": 59,
+          "line": 1073,
+          "end_line": 1073,
+          "kind": "line",
+          "text": "// build tool already left in the module output, instead of rebuilding.",
+          "sha256": "1e1a8e904703969421347e3dac2046a613bd39d3cbc7f4bd903b78a725e6382f"
+        },
+        {
+          "id": 60,
+          "line": 1126,
+          "end_line": 1126,
+          "kind": "line",
+          "text": "/// Platform-neutral plan; Windows uses the process manager's raw cmd quoting for batch scripts.",
+          "sha256": "cc84e2a585e5eab89da9bbd97f3b1a79810a96408fd7e335ca7e9e1839283c92"
+        },
+        {
+          "id": 61,
+          "line": 1135,
+          "end_line": 1135,
+          "kind": "line",
+          "text": "/// The memory view finds the debuggee through its attach socket, and has no Windows support;",
+          "sha256": "b4844587792611dc9c02879abb92f520eb292006b0484917c2706ed00bf32070"
+        },
+        {
+          "id": 62,
+          "line": 1136,
+          "end_line": 1136,
+          "kind": "line",
+          "text": "/// a user's own choice about the attach mechanism wins.",
+          "sha256": "ce783f6d9432f86409fbcec9c1facc9901f680704cdfc6d0df8ab32320bb12b2"
+        },
+        {
+          "id": 63,
+          "line": 1182,
+          "end_line": 1182,
+          "kind": "line",
+          "text": "// Batch scripts and their environment variables require ordinary Windows paths.",
+          "sha256": "56d305d0cb517b6f7241169431f8705107a14dba74665b37ad51d2bdb40ba848"
+        },
+        {
+          "id": 64,
+          "line": 1209,
+          "end_line": 1209,
+          "kind": "line",
+          "text": "// Build runs before prepare; retain each deployment's archive identity while recreating the runtime.",
+          "sha256": "ccd2d5e0bed4115caebe7bf746778421b78ab882765466c479a99777520ac81b"
+        },
+        {
+          "id": 65,
+          "line": 1457,
+          "end_line": 1457,
+          "kind": "line",
+          "text": "// Unreadable or not a context: the IDE's own descriptor, as before.",
+          "sha256": "04b3d93023163f9e556a52005a9fc2df13433d7758953743ca8d47727ba922d8"
+        },
+        {
+          "id": 66,
+          "line": 1571,
+          "end_line": 1571,
+          "kind": "line",
+          "text": "// Not deployed from the artifact yet.",
+          "sha256": "1e658fb82b32069f8c3d0bd08be710dda7502837cdb10fd6094667dd9a76a80d"
+        },
+        {
+          "id": 67,
+          "line": 1591,
+          "end_line": 1591,
+          "kind": "line",
+          "text": "// A dependency module compiled since: its archive in WEB-INF/lib is stale.",
+          "sha256": "fa48f76a94ec2eb0cd93146958c219b30c82581dd0a3d082524644670ef3f8d9"
+        },
+        {
+          "id": 68,
+          "line": 1611,
+          "end_line": 1611,
+          "kind": "line",
+          "text": "// An Eclipse-style layout: the JSPs come in through webResources.",
+          "sha256": "14707e097b2f7cbd4f364ed995ce6c29e021278259eafc448e21185cf52c4143"
+        },
+        {
+          "id": 69,
+          "line": 1669,
+          "end_line": 1669,
+          "kind": "line",
+          "text": "// Files the WAR brought that no source here maps to stay.",
+          "sha256": "3967c9f9d892746cfcdd169fc9b5e0d3b62b5e1982445a925c536d314538e2ca"
+        },
+        {
+          "id": 70,
+          "line": 1708,
+          "end_line": 1708,
+          "kind": "line",
+          "text": "// No artifact-path.txt / artifact-id.txt: it was never built through Tomcat.",
+          "sha256": "d717273620b87c692eb8156a6a4d0d6664f3c9db8d92d084df64ac369de6fc4c"
+        },
+        {
+          "id": 71,
+          "line": 1739,
+          "end_line": 1739,
+          "kind": "line",
+          "text": "// The WAR was packed after the source was written.",
+          "sha256": "771cbb40ef04883e738965026d2be87c1d15334b4e9108927d81dce4a3a05553"
+        },
+        {
+          "id": 72,
+          "line": 1761,
+          "end_line": 1761,
+          "kind": "line",
+          "text": "// A previous IDE build recorded its archive, as `ide_build::web::build` leaves behind.",
+          "sha256": "7e2e62abd958820a9654271c1ee151c55bdc8d66812985235c08dc6795a8dc2e"
+        },
+        {
+          "id": 73,
+          "line": 1764,
+          "end_line": 1764,
+          "kind": "line",
+          "text": "// Older configs may not carry the artifact's module as `cwd` (the UI sets it today).",
+          "sha256": "17ecfab5836a19fcb8e751c1fdd90750d1b711abe87994bfb68d26bfc5ee1c9f"
+        },
+        {
+          "id": 74,
+          "line": 1843,
+          "end_line": 1843,
+          "kind": "line",
+          "text": "// The UI keeps `cwd` on the artifact's module; it wins over a stale selection.",
+          "sha256": "8b0029b0f901a733e5e81ce66b131ea2b7d1be03b04a78cec507f197cc3782d4"
+        },
+        {
+          "id": 75,
+          "line": 1860,
+          "end_line": 1860,
+          "kind": "line",
+          "text": "/// `CATALINA_OPTS` of a prepared Tomcat configuration (`debug` or run) with the given user options.",
+          "sha256": "b5568a1438a05b992dcf68e5625f6bc75038adacdf292a3225e607cc95578e4e"
+        },
+        {
+          "id": 76,
+          "line": 2008,
+          "end_line": 2008,
+          "kind": "line",
+          "text": "// Serialized library lists use semicolons, including Windows drive letters.",
+          "sha256": "21969e02cd816dc6fb0c43b328549c016c680a1583b174b91901b03fcae722e5"
+        },
+        {
+          "id": 77,
+          "line": 2131,
+          "end_line": 2131,
+          "kind": "line",
+          "text": "// The configured base, rather than HOME, supplies configuration and applications.",
+          "sha256": "7a3b8a7cbc95c0ed12013c4c991fed0036eaf55c2d2109cc936b2db73f0bcd89"
+        },
+        {
+          "id": 78,
+          "line": 2349,
+          "end_line": 2349,
+          "kind": "line",
+          "text": "// The first deployment's own fields don't leak into the others.",
+          "sha256": "166912c67f41e84a4564ce094b83802b599b4184d63ddeb81da805c5123a30f4"
+        },
+        {
+          "id": 79,
+          "line": 2395,
+          "end_line": 2395,
+          "kind": "line",
+          "text": "// A build recorded for the second deployment survives the runtime's recreation.",
+          "sha256": "9bf3c0c7f626934a73b3bd9a4c2a0f99a48af6db078c053bac90b9c896309f43"
+        },
+        {
+          "id": 80,
+          "line": 2411,
+          "end_line": 2411,
+          "kind": "line",
+          "text": "// Redeploy touches each context; a context path used twice is refused.",
+          "sha256": "0c48fce8e6f8f4199fd9fdb254f36415d85fecd3d36ef16f44a5bc5d82c24363"
+        }
+      ]
+    },
+    {
       "module": "vcsrepo",
       "rank": 19,
       "source": "crates/ide-vcs/src/lib.rs",

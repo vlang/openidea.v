@@ -1,15 +1,15 @@
 # OpenIDEA in V
 
-This repository translates 29 selected files in the size-ranked Rust/TypeScript sources of
+This repository translates 30 selected files in the size-ranked Rust/TypeScript sources of
 [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) at commit
 [`37e2e250e935cbf0f8db9d00535bae027d5045f3`](https://github.com/l0ng-ai/openidea/commit/37e2e250e935cbf0f8db9d00535bae027d5045f3)
 to native V. The exact selected sources and ranks are listed below.
 
-Together they contain 94,339 source lines. Their native modules are
+Together they contain 96,759 source lines. Their native modules are
 `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
-`vcscommands`, `coresettings`, `dapmanager`, `vcsrepo`, `dbmanager`, `dbsql`,
-`gradlemodel`, `childprocess`, `languageregistry`, `runimport`, `toolregistry`,
+`vcscommands`, `coresettings`, `dapmanager`, `tomcatrun`, `vcsrepo`, `dbmanager`,
+`dbsql`, `gradlemodel`, `childprocess`, `languageregistry`, `runimport`, `toolregistry`,
 `gitcli`, `pluginsandbox`, `javacbuild`.
 All require `v -ownership`. Browser-only WebKit/WebView2 setup from rank 7
 is explicitly excluded under the native `ui2` requirement; its original comments
@@ -49,6 +49,7 @@ harnesses. The pinned checkout has **2,886 eligible files** after excluding
 | 13 | 123,955 | 3,450 | `crates/ide-host/src/ops/vcs/commands.rs` |
 | 14 | 120,074 | 2,792 | `crates/ide-core/src/settings.rs` |
 | 15 | 114,616 | 2,618 | `crates/ide-dap/src/lib.rs` |
+| 16 | 113,839 | 2,420 | `crates/ide-run/src/tomcat.rs` |
 | 19 | 111,110 | 2,723 | `crates/ide-vcs/src/lib.rs` |
 | 20 | 109,734 | 2,527 | `crates/ide-db/src/lib.rs` |
 | 36 | 84,912 | 1,568 | `crates/ide-db/src/sql.rs` |
@@ -105,6 +106,9 @@ for repeatable generation and independent audits.
 | `vcscommands/` | Repository and external-log routing, remote and history operations, patch and shelf coordination, cancellation and command trust policy from rank 13 |
 | `coresettings/` | Complete settings data and defaults, strict JSON codecs, tolerant field readers, theme migration, tool and formatter lookup, Maven options and project exclusions from rank 14 |
 | `dapmanager/` | Debugger launch and configuration, owner-scoped breakpoints, session lifecycle and cancellation, stack and variable requests, stepping, memory and JVM service coordination from rank 15 |
+| `tomcatrun/` | Tomcat installation discovery, isolated runtime preparation, XML configuration, WAR deployment and incremental updates from rank 16 |
+| `vcsrepo/` | Repository facade, execution scopes, signature caching, patch and conflict coordination, and typed Git dependency boundaries from rank 19 |
+| `dbmanager/` | Database source and credential management, catalog conversion, query routing, cursors and transaction coordination from rank 20 |
 | `dbsql/` | Dialect-specific database catalog queries, completion, pagination, row edits and DDL from rank 36 |
 | `gradlemodel/` | Gradle build discovery, project linkage, script parsing and sync model data from rank 60 |
 | `childprocess/` | Child environments, executable detection, Unix process groups and Windows process trees and jobs from rank 65 |
@@ -114,8 +118,6 @@ for repeatable generation and independent audits.
 | `gitcli/` | Git command preparation, cancellation, binary capture, streaming, index handling and path batching from rank 89 |
 | `pluginsandbox/` | Plugin filesystem capability checks, project path confinement, and bounded reads from rank 94 |
 | `javacbuild/` | Single-file Java compilation plans and classpath resolution for Maven and Gradle from rank 97 |
-| `dbmanager/` | Database source and credential management, catalog conversion, query routing, cursors and transaction coordination from rank 20 |
-| `vcsrepo/` | Repository facade, execution scopes, signature caching, patch and conflict coordination, and typed Git dependency boundaries from rank 19 |
 | `rust_ports.json` | Exact Rust function/declaration/comment inventory and source provenance |
 | `translation.json` in each Rust module and `agentmanager/agentskills_translation.json` | Source-to-V function mappings, reviewed browser-only exclusions and external placeholders |
 | Each Rust module’s `cmd/check_<module>` | Native ownership build entry points |
@@ -140,9 +142,9 @@ The completed ports at ranks 13, 14, 15 add 359 named functions and
 931 comments. Ranks 36, 67 and 80 add 136 named functions and 232 comments. Ranks
 60, 94 and 97 add 182 functions and 315 comments. Ranks 65 and 69 add 154
 functions and 354 comments. Ranks 75 and 89 add 148 functions and 242 comments.
-Ranks 57 and 87 add 180 functions and 193 comments. Ranks 19 and 20 add 282
-functions and 595 comments. The Rust inventory contains
-**3,645 named functions/signatures and 6,270 comments**.
+Ranks 57 and 87 add 180 functions and 193 comments. Ranks 16, 19 and 20 add 368
+functions and 675 comments. The Rust inventory contains
+**3,731 named functions/signatures and 6,350 comments**.
 Twelve browser-only functions/tests
 from rank 7 are documented UI exclusions; they are not counted as translated
 bodies. Four WebKit-only helper declarations are excluded on the same basis.

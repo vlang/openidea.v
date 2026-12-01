@@ -1,0 +1,18 @@
+module main
+
+import tomcatrun
+
+fn main() {
+	mut original := tomcatrun.RunConfig{id:'first'.to_owned(),name:'Tomcat'.to_owned()}
+	original.extras.params['extraDeployments'] = '[{"deployment":"directory","deploymentPath":"second"}]'
+	mut configs := tomcatrun.deployment_configs(&original)!
+	assert configs.len == 2
+	configs[0].name = 'changed'
+	configs[1].extras.params['deploymentPath'] = 'other'
+	assert original.name == 'Tomcat'
+	assert original.extras.params['extraDeployments'].contains('second')
+	assert configs[1].extras.params['deploymentIndex'] == '1'
+	path := '/native/app'.to_owned()
+	assert tomcatrun.context_name(&path)! == 'native#app'
+	assert path == '/native/app'
+}

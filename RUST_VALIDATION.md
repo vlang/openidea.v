@@ -1,5 +1,56 @@
 # Validation of ranked Rust sources
 
+## Rank 16
+
+The Tomcat deployment port passed its complete registered gate on Linux with
+unmodified V 0.5.2 at `675daad7e308485b49b6dee6b499df8dc628dcc0`, GCC, and
+`-ownership -no-skip-unused -no-parallel`. The production type check, full native
+build, smoke program, both runtime suites and positive ownership fixture passed.
+The negative fixtures produced only the intended moved-configuration and
+missing-ownership errors.
+
+The main suite contains 39 test functions and the archive-name suite contains
+four. Two original main-suite assertion bodies require Windows and are gated
+on Linux: reserved-device extraction and preparation from a verbatim root.
+Portable Windows-component validator assertions also run on Linux. The suites
+exercise installation/XML discovery, runtime/source isolation, symlink and
+overlap checks, port/context changes, startup environment precedence, WAR and
+incremental output updates, resource-only preservation and artifact freshness.
+
+Archive regressions cover stored/deflated ZIP64 files, embedded NULs, mixed
+separators and enclosure, CP437 names, UnicodePath overrides, lookup precedence,
+duplicate-entry metadata and unchanged class timestamps. The seven committed
+archive fixtures reproduce byte for byte. The final incremental-output
+regression covers interior dots and repeated separators without resolving
+lexical parent components before symlinks.
+
+Both suites passed `-gc none` AddressSanitizer checks with leak detection
+disabled. The 39-test main suite was rebuilt and rerun after the final lexical
+prefix change; its exit code was zero and its sanitizer log was empty. Earlier
+sanitizer findings in optional/map/branch cleanup were resolved in native source
+without compiler patches or disabled ownership checks. These runs do not
+establish leak freedom.
+
+The source audit maps all 86 functions and seven non-module declarations and
+preserves all 80 comments, with zero unavailable source-body placeholders.
+The short installation-discovery wrapper was reviewed together with its mapped
+native implementation. Mapping freshness, native formatting and the full
+registered source audit passed. The exact Rust snapshot is retained, and
+`top100.txt` is unchanged. This port prepares native launch configurations;
+starting a live Tomcat server is outside the selected source's behavior.
+
+Reproduce with writable `TMPDIR` and `VMODULES` directories:
+
+```sh
+python3 scripts/check_rust_ports.py --v /path/to/v \
+  --vflags='-cc gcc -no-parallel' --mode all --modules tomcatrun
+python3 tomcatrun/generate_mapping.py --check
+python3 scripts/audit_rust_ports.py
+```
+
+The detailed report is written to ignored
+`bin/rust_ports/all_tomcatrun_results.json`.
+
 ## Rank 19
 
 The repository facade passed its complete registered gate on Linux with

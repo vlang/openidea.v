@@ -2,8 +2,10 @@
 
 The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
-`vcscommands`, `coresettings`, `dapmanager`, `dbsql`, `gradlemodel`, `childprocess`, `languageregistry`,
-`dbmanager`, `vcsrepo`, `runimport`, `toolregistry`, `gitcli`, `pluginsandbox`, and `javacbuild` modules require **`v -ownership`**.
+`vcscommands`, `coresettings`, `dapmanager`, `tomcatrun`, `vcsrepo`, `dbmanager`,
+`dbsql`, `gradlemodel`, `childprocess`, `languageregistry`, `runimport`,
+`toolregistry`, `gitcli`, `pluginsandbox`, and `javacbuild` modules require
+**`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
 a compile error when the ownership build option is absent. The ordinary core
@@ -203,6 +205,21 @@ compiler can otherwise destroy an aliased source array when an inline map lookup
 with an `or` fallback is immediately cloned. The native repeated-read regressions
 check retained data and reject duplicate cleanup; the compiler and ownership
 checks remain unmodified.
+
+## Tomcat deployment ownership
+
+The rank 16 `tomcatrun` port borrows source paths and configuration inputs and
+returns independently owned records. `prepare` takes an exclusive mutable
+configuration borrow. XML slices, installation records, archive entries and
+deployment metadata are copied into owned values before the underlying input
+or archive is released. `NativeZip` implements `Drop` and closes its native
+reader exactly once on success and error paths.
+
+The `tomcatrun_positive` fixture verifies independent configuration copies and
+borrowed path inputs. `tomcatrun_moved_config` rejects reuse after transfer and
+`tomcatrun_without_ownership` requires the module guard. Deployment tests check
+runtime/source isolation and repeated archive/XML operations; native builds
+retain every definition with `-no-skip-unused`.
 
 ## Repository facade ownership
 

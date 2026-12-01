@@ -1,0 +1,984 @@
+{
+  "schema": 1,
+  "source": "crates/ide-run/src/tomcat.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "module": "tomcatrun",
+  "comment_ledger": "tomcatrun/source_comments.v",
+  "ownership": "Public configuration records, installation metadata, XML and deployment paths own their storage. Policy and filesystem operations borrow inputs; prepare exclusively mutates its borrowed RunConfig. No Rust runtime or unavailable backend is involved.",
+  "functions": [
+    {
+      "rust_id": "L17:invalid",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/types_d_ownership.v",
+          "symbol": "invalid"
+        }
+      ]
+    },
+    {
+      "rust_id": "L60:is_tomee",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/discovery_d_ownership.v",
+          "symbol": "is_tomee"
+        }
+      ]
+    },
+    {
+      "rust_id": "L70:read_server_xml_ports",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/xml_d_ownership.v",
+          "symbol": "read_server_xml_ports"
+        }
+      ]
+    },
+    {
+      "rust_id": "L127:parse_idea_app_servers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/discovery_d_ownership.v",
+          "symbol": "parse_idea_app_servers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L226:discover_tomcat_libraries",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/discovery_d_ownership.v",
+          "symbol": "discover_tomcat_libraries"
+        }
+      ]
+    },
+    {
+      "rust_id": "L253:validate_home",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/discovery_d_ownership.v",
+          "symbol": "validate_home"
+        }
+      ]
+    },
+    {
+      "rust_id": "L273:detect_installations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/discovery_d_ownership.v",
+          "symbol": "detect_installations"
+        },
+        {
+          "file": "tomcatrun/discovery_d_ownership.v",
+          "symbol": "detect_installations_in"
+        }
+      ],
+      "notes": "The default entry captures the host environment once. The injectable native helper retains the complete JetBrains, Homebrew, environment and filesystem candidate ordering and canonical deduplication."
+    },
+    {
+      "rust_id": "L387:base_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/paths_d_ownership.v",
+          "symbol": "base_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L394:canonical_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/paths_d_ownership.v",
+          "symbol": "canonical_path"
+        }
+      ]
+    },
+    {
+      "rust_id": "L417:source_base_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/paths_d_ownership.v",
+          "symbol": "source_base_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L429:effective_base_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/paths_d_ownership.v",
+          "symbol": "effective_base_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L463:deployment_configs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/paths_d_ownership.v",
+          "symbol": "deployment_configs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L499:state_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/paths_d_ownership.v",
+          "symbol": "state_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L509:free_port",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/xml_d_ownership.v",
+          "symbol": "free_port"
+        }
+      ]
+    },
+    {
+      "rust_id": "L513:context_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/paths_d_ownership.v",
+          "symbol": "context_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L528:escape",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/xml_d_ownership.v",
+          "symbol": "escape"
+        }
+      ]
+    },
+    {
+      "rust_id": "L532:context_xml",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/xml_d_ownership.v",
+          "symbol": "context_xml"
+        }
+      ]
+    },
+    {
+      "rust_id": "L537:app_context_xml",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/discovery_d_ownership.v",
+          "symbol": "app_context_xml"
+        }
+      ]
+    },
+    {
+      "rust_id": "L550:deployed_context_xml",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/discovery_d_ownership.v",
+          "symbol": "deployed_context_xml"
+        }
+      ]
+    },
+    {
+      "rust_id": "L558:deployed_context_xml_with_descriptor",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/discovery_d_ownership.v",
+          "symbol": "deployed_context_xml_with_descriptor"
+        }
+      ]
+    },
+    {
+      "rust_id": "L572:merge_context_xml",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/xml_d_ownership.v",
+          "symbol": "merge_context_xml"
+        }
+      ]
+    },
+    {
+      "rust_id": "L614:patch_server_xml",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/xml_d_ownership.v",
+          "symbol": "patch_server_xml"
+        }
+      ]
+    },
+    {
+      "rust_id": "L618:patch_server_xml_with_ports",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/xml_d_ownership.v",
+          "symbol": "patch_server_xml_with_ports"
+        }
+      ]
+    },
+    {
+      "rust_id": "L716:copy_tree",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "copy_tree"
+        }
+      ]
+    },
+    {
+      "rust_id": "L731:explode",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "explode"
+        }
+      ]
+    },
+    {
+      "rust_id": "L753:remove_stale",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "remove_stale"
+        }
+      ],
+      "notes": "The nested Rust helper is a private native top-level recursive function with explicit borrowed root, directory and expected-path map."
+    },
+    {
+      "rust_id": "L784:sync_outputs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "sync_outputs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L825:web_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "web_sources"
+        },
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "maven_web_sources"
+        }
+      ],
+      "notes": "The Maven branch retains the XML source and resource loops in a native helper with function-scope owners for the pinned compiler cleanup rules."
+    },
+    {
+      "rust_id": "L856:war_plugin",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "war_plugin"
+        }
+      ],
+      "notes": "Returns an owned string slice while borrowing the XML input. The native callers never retain a view into temporary input."
+    },
+    {
+      "rust_id": "L864:tag",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "tag"
+        }
+      ],
+      "notes": "Returns an owned string slice while borrowing the XML input. The native callers never retain a view into temporary input."
+    },
+    {
+      "rust_id": "L868:tag_block",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "tag_block"
+        }
+      ],
+      "notes": "Returns an owned string slice while borrowing the XML input. The native callers never retain a view into temporary input."
+    },
+    {
+      "rust_id": "L875:modified_since",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "modified_since"
+        }
+      ]
+    },
+    {
+      "rust_id": "L886:sync_tree",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "sync_tree"
+        }
+      ]
+    },
+    {
+      "rust_id": "L921:is_war",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "is_war"
+        }
+      ]
+    },
+    {
+      "rust_id": "L926:module_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/paths_d_ownership.v",
+          "symbol": "module_dir"
+        }
+      ],
+      "notes": "Borrowed optional path is represented as a borrowed string; an absent path and an empty Path both join to the project root, preserving the source result without transferring caller storage."
+    },
+    {
+      "rust_id": "L938:artifact_module_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/paths_d_ownership.v",
+          "symbol": "artifact_module_dir"
+        },
+        {
+          "file": "tomcatrun/paths_d_ownership.v",
+          "symbol": "artifact_gradle_dir"
+        },
+        {
+          "file": "tomcatrun/paths_d_ownership.v",
+          "symbol": "artifact_maven_dir"
+        }
+      ],
+      "notes": "The Maven and Gradle selector parsers use native helpers with borrowed selector text and function-scope owned temporaries to retain cleanup correctness on the pinned compiler."
+    },
+    {
+      "rust_id": "L967:gradle_module_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/paths_d_ownership.v",
+          "symbol": "gradle_module_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L977:newest_mtime_under",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "newest_mtime_under"
+        }
+      ]
+    },
+    {
+      "rust_id": "L995:find_built_war",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "find_built_war"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1019:artifact_is_current",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "artifact_is_current"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1067:deployment",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "deployment"
+        },
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "artifact_war"
+        },
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "artifact_deployment"
+        },
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "manual_deployment"
+        }
+      ],
+      "notes": "Native helpers retain complete source dispatch, archive-selection and path-validation behavior while keeping owning temporaries at function scope for the pinned compiler cleanup rules."
+    },
+    {
+      "rust_id": "L1114:effective_context",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/deployment_d_ownership.v",
+          "symbol": "effective_context"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1127:script_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/prepare_d_ownership.v",
+          "symbol": "script_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1137:wants_attach_listener",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/prepare_d_ownership.v",
+          "symbol": "wants_attach_listener"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1141:parse_optional_port",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/prepare_d_ownership.v",
+          "symbol": "parse_optional_port"
+        }
+      ],
+      "notes": "A result containing OptionalPort preserves Result<Option<u16>>, which this V compiler cannot express as a combined result/option type."
+    },
+    {
+      "rust_id": "L1156:patch_catalina_properties",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/prepare_d_ownership.v",
+          "symbol": "patch_catalina_properties"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1181:prepare",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/prepare_d_ownership.v",
+          "symbol": "prepare"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1352:update",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/prepare_d_ownership.v",
+          "symbol": "update"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1376:archive",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "archive"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1386:explodes_wars_with_multibyte_path_components",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_explodes_wars_with_multibyte_path_components"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1408:rejects_war_path_traversal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_rejects_war_path_traversal"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1418:rejects_war_reserved_device_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_rejects_war_reserved_device_paths"
+        }
+      ],
+      "notes": "Native Windows-only runtime assertions preserve the source platform gate; they are not reported as executed on Linux."
+    },
+    {
+      "rust_id": "L1428:keeps_the_apps_own_context_descriptor",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_keeps_the_apps_own_context_descriptor"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1469:config",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "config"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1486:validates_home_and_reads_version",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_validates_home_and_reads_version"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1498:patches_ports_without_changing_comments_and_escapes_context",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_patches_ports_without_changing_comments_and_escapes_context"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1513:constructs_platform_commands_without_splitting_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_constructs_platform_commands_without_splitting_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1524:resolves_manual_deployments_and_synchronizes_war_resources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_resolves_manual_deployments_and_synchronizes_war_resources"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1549:updates_the_exploded_deployment_from_module_outputs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_updates_the_exploded_deployment_from_module_outputs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1597:web_sources_follow_the_war_plugin_and_gradle_settings",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_web_sources_follow_the_war_plugin_and_gradle_settings"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1649:updates_web_resources_outside_src_main_webapp",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_updates_web_resources_outside_src_main_webapp"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1674:deployment_errors_identify_the_checked_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_deployment_errors_identify_the_checked_path"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1696:reuses_a_built_war_when_no_build_ran",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_reuses_a_built_war_when_no_build_ran"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1714:reports_a_missing_artifact_when_nothing_was_built",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_reports_a_missing_artifact_when_nothing_was_built"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1723:skips_the_build_when_the_built_war_is_current",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_skips_the_build_when_the_built_war_is_current"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1747:up_to_date_check_follows_the_selected_artifact_when_cwd_is_missing",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_up_to_date_check_follows_the_selected_artifact_when_cwd_is_missing"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1774:up_to_date_check_watches_web_resources_outside_src",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_up_to_date_check_watches_web_resources_outside_src"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1804:up_to_date_check_watches_the_modules_the_war_depends_on",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_up_to_date_check_watches_the_modules_the_war_depends_on"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1832:artifact_module_prefers_cwd_then_selected_artifact",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_artifact_module_prefers_cwd_then_selected_artifact"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1856:prepares_isolated_base_and_jdwp_only_for_run",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_prepares_isolated_base_and_jdwp_only_for_run"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1861:prepared_opts",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "prepared_opts"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1894:starts_the_attach_listener_right_before_the_debug_agent",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_starts_the_attach_listener_right_before_the_debug_agent"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1904:no_attach_listener_for_windows",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_no_attach_listener_for_windows"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1910:keeps_user_attach_opt_out",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_keeps_user_attach_opt_out"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1926:prepares_plain_windows_paths_from_verbatim_root",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_prepares_plain_windows_paths_from_verbatim_root"
+        }
+      ],
+      "notes": "Native Windows-only runtime assertions preserve the source platform gate; they are not reported as executed on Linux."
+    },
+    {
+      "rust_id": "L1932:requires_existing_optional_connectors_and_keeps_http_separate_from_tls",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_requires_existing_optional_connectors_and_keeps_http_separate_from_tls"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1952:check_prepared_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "check_prepared_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2023:supports_idea_custom_base_ports_context_descriptor_and_instance_webapps",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_supports_idea_custom_base_ports_context_descriptor_and_instance_webapps"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2091:tree_hash",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "tree_hash"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2093:hash",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "hash_tree"
+        }
+      ],
+      "notes": "The nested test helper recursively inventories sorted names, entry kinds and contents for a SHA-256 source-tree fingerprint; the assertions compare unchanged trees rather than a Rust-specific hasher value."
+    },
+    {
+      "rust_id": "L2113:recreates_owned_runtime_from_read_only_sources_with_optional_instance_apps",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_recreates_owned_runtime_from_read_only_sources_with_optional_instance_apps"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2200:rejects_runtime_overlapping_either_source_before_any_write",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_rejects_runtime_overlapping_either_source_before_any_write"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2223:rejects_runtime_overlaps_through_symlink_aliases",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_rejects_runtime_overlaps_through_symlink_aliases"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2252:imports_idea_app_servers_detects_tomee_reads_server_xml_ports_and_patches_catalina_properties",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_imports_idea_app_servers_detects_tomee_reads_server_xml_ports_and_patches_catalina_properties"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2326:splits_extra_deployments_into_configs_with_their_own_state",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_splits_extra_deployments_into_configs_with_their_own_state"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2363:deploys_every_deployment_with_its_own_context",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/runtime_test.v",
+          "symbol": "test_deploys_every_deployment_with_its_own_context"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L23:TomcatHome",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/types_d_ownership.v",
+          "symbol": "TomcatHome"
+        }
+      ]
+    },
+    {
+      "rust_id": "L45:TomcatInstallation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/types_d_ownership.v",
+          "symbol": "TomcatInstallation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L120:IdeaTomcatServer",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/types_d_ownership.v",
+          "symbol": "IdeaTomcatServer"
+        }
+      ]
+    },
+    {
+      "rust_id": "L442:DEPLOYMENT_KEYS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/types_d_ownership.v",
+          "symbol": "deployment_keys"
+        }
+      ]
+    },
+    {
+      "rust_id": "L449:ExtraDeployment",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/types_d_ownership.v",
+          "symbol": "ExtraDeployment"
+        }
+      ]
+    },
+    {
+      "rust_id": "L507:ARTIFACT_RECORDS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/types_d_ownership.v",
+          "symbol": "artifact_records"
+        }
+      ]
+    },
+    {
+      "rust_id": "L607:TomcatPorts",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "tomcatrun/types_d_ownership.v",
+          "symbol": "TomcatPorts"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": []
+}
