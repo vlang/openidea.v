@@ -30,6 +30,7 @@ the source being translated.
 | 13 | `crates/ide-host/src/ops/vcs/commands.rs` | 123,955 | 3,450 | `vcscommands` |
 | 14 | `crates/ide-core/src/settings.rs` | 120,074 | 2,792 | `coresettings` |
 | 15 | `crates/ide-dap/src/lib.rs` | 114,616 | 2,618 | `dapmanager` |
+| 20 | `crates/ide-db/src/lib.rs` | 109,734 | 2,527 | `dbmanager` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
 | 57 | `crates/ide-lsp/src/convert.rs` | 72,606 | 1,746 | `lspmanager` |
 | 60 | `crates/ide-build/src/gradle.rs` | 71,467 | 1,751 | `gradlemodel` |
@@ -110,6 +111,26 @@ Nonempty binary input is written to a private per-invocation file and removed
 after execution. The process pump drains both output streams independently.
 Git arguments and captured output own their storage, and repository settings
 are borrowed for each invocation.
+
+## Database manager
+
+`dbmanager` translates rank 20's source and credential lifecycle, database and
+catalog metadata conversion, query routing, cursor paging, manual transactions,
+console identity checks, statement history, and table editing. It reuses the
+native `dbsql` module for SQL construction. Source changes invalidate an opening
+connection before its old settings can be published, and the history recorder
+uses an ordered, unbounded native queue with project-scoped storage identities.
+
+The selected file's 103 functions, 28 non-module declarations and 179 comments
+are mapped and preserved. Drivers, source-file storage, credential vaults, SSH,
+tunnel approval, watchers and other sibling engines have 70 explicit typed
+primitive interfaces. The default manager reports unavailable services; a host
+must supply these adapters to open a real database connection. The regression
+fixtures exercise the manager's sequencing and data transformations, including
+failure and cancellation paths, without claiming live driver integration.
+
+See [`dbmanager/README.md`](dbmanager/README.md) for callback resource contracts,
+scope identities and validation commands.
 
 ## Database SQL
 
@@ -526,11 +547,11 @@ not to the registered ownership-checked backend modules.
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 2,563 named functions: 2,436 bodies and 127 abstract trait
+`rust_ports.json` contains 3,466 named functions: 3,339 bodies and 127 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 4,339 comments. Every source function has
+hashes, embedded-test context, and all 5,854 comments. Every source function has
 one mapping in its module's `translation.json`, including the 12 explicitly
-excluded browser-only functions/tests. Thus 2,551 functions/signatures require
+excluded browser-only functions/tests. Thus 3,454 functions/signatures require
 native targets. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.

@@ -1,0 +1,11 @@
+module main
+
+import dbmanager
+
+fn main() {
+ mut manager := dbmanager.new('project'.to_owned(), 'passwords'.to_owned(), 'history'.to_owned())
+ defer { manager.drop() }
+ sources := [dbmanager.DataSource{id: 'owned'.to_owned(), name: 'Database'.to_owned()}]
+ manager.save_sources(sources) or {}
+ println(sources)
+}

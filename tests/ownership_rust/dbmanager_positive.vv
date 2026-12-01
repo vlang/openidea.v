@@ -1,0 +1,27 @@
+module main
+
+import dbmanager
+
+fn main() {
+ mut source := dbmanager.DataSource{
+  id: 'owned'.to_owned()
+  name: 'Database'.to_owned()
+  host: 'localhost'.to_owned()
+  introspection: dbmanager.DbIntrospection{schemas: ['public'.to_owned()]}
+ }
+ copy := source.clone()
+ source.introspection.schemas[0] = 'private'.to_owned()
+ assert copy.introspection.schemas == ['public']
+ window := 'window'.to_owned()
+ path := 'console.sql'.to_owned()
+ console := dbmanager.new_console(&window, &path)
+ manual := console.expecting_manual(true)
+ assert window == 'window' && path == 'console.sql'
+ assert console.expected_manual == none && manual.expected_manual == ?bool(true)
+ mut manager := dbmanager.new('project'.to_owned(), 'passwords'.to_owned(), 'history'.to_owned())
+ mut retained := manager.clone()
+ manager.drop()
+ retained.save_sources([copy]) or { assert err.msg().contains('validate_source') }
+ assert source.id == 'owned'
+ retained.drop()
+}

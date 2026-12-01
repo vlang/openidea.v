@@ -1,5 +1,47 @@
 # Validation of ranked Rust sources
 
+## Rank 20
+
+The database manager passed its complete registered validation gate on Linux
+with unmodified V 0.5.2 at
+`675daad7e308485b49b6dee6b499df8dc628dcc0`, GCC, and
+`-ownership -no-skip-unused -no-parallel`. The production type check, full native
+build, smoke program, all 26 runtime tests, and positive ownership fixture
+passed. The negative fixtures produced the intended moved-source-list and
+missing-ownership diagnostics, with no unrelated compiler errors.
+
+The runtime suite also passed with `-gc none` and AddressSanitizer, using
+`ASAN_OPTIONS=detect_leaks=0`. Sanitizer testing exposed cleanup of owners
+reassigned after channel transfer; fresh ownership bindings fixed the affected
+fixture, pool-publication and manual-session-publication paths. The rebuilt
+suite had no sanitizer or allocator double-free diagnostics. Leak freedom is
+not established by that run.
+
+The audit maps all 103 functions and 28 non-module declarations and preserves
+all 179 comments. Mapping freshness, native formatting and the full registered
+source audit passed. The source snapshot matches the pinned Rust checkout;
+`top100.txt` is unchanged. The reused `dbsql` module also passed its ownership
+type check; its previously recorded complete suite was not repeated.
+
+The tests cover source reconciliation and connection races, secret precedence
+and migration, manual-mode and cursor guards, cancellation/discard, read-only
+mutations, catalog and DDL conversion, ordered project history and weak
+keep-alive lifetimes. The 70 imported sibling-engine primitives remain explicit
+typed adapters. Driver, keychain, SSH, watcher and JDBC integration are outside
+this suite; its deterministic fixtures verify manager policy and sequencing.
+
+Reproduce the integrated gate with writable `TMPDIR` and `VMODULES` directories:
+
+```sh
+python3 scripts/check_rust_ports.py --v /path/to/v \
+  --vflags='-cc gcc -no-parallel' --mode all --modules dbmanager
+python3 dbmanager/generate_mapping.py --check
+python3 scripts/audit_rust_ports.py
+```
+
+The detailed report is written to ignored
+`bin/rust_ports/all_dbmanager_results.json`.
+
 ## Rank 87
 
 The server state suite passed 22 tests on macOS, including the 19 upstream

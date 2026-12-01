@@ -91762,6 +91762,4212 @@
       ]
     },
     {
+      "module": "dbmanager",
+      "rank": 20,
+      "source": "crates/ide-db/src/lib.rs",
+      "snapshot": "reference/ide_db_lib.rs",
+      "bytes": 109734,
+      "lines": 2527,
+      "sha256": "3f62004f1543e4124a85203d7391922b3c0f97e075a63e625bddab88a864218a",
+      "summary": {
+        "functions": 103,
+        "function_bodies": 103,
+        "abstract_functions": 0,
+        "test_functions": 9,
+        "production_functions": 94,
+        "nested_functions": 0,
+        "comments": 179,
+        "declarations": {
+          "const": 4,
+          "enum": 4,
+          "mod": 23,
+          "struct": 20
+        }
+      },
+      "functions": [
+        {
+          "id": "L63:from_catalog",
+          "name": "from_catalog",
+          "line": 63,
+          "end_line": 69,
+          "has_body": true,
+          "signature": "fn from_catalog(kind: Option<&str>) -> Self",
+          "body_sha256": "05f3ac8c7e605da010ea7587242ee25f9e0bab08a4177f3cbd93d5b741095c90",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbTableKind",
+              "line": 62,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbTableKind::from_catalog",
+          "is_test": false
+        },
+        {
+          "id": "L198:from_catalog",
+          "name": "from_catalog",
+          "line": 198,
+          "end_line": 204,
+          "has_body": true,
+          "signature": "fn from_catalog(v: Option<&str>) -> Option<Self>",
+          "body_sha256": "d2cf9263f506b8f5eae5ac293d96717b85d980748ad6e48665f691e3ccd61431",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbKeyKind",
+              "line": 196,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbKeyKind::from_catalog",
+          "is_test": false
+        },
+        {
+          "id": "L258:from_catalog",
+          "name": "from_catalog",
+          "line": 258,
+          "end_line": 265,
+          "has_body": true,
+          "signature": "fn from_catalog(v: &str) -> Option<Self>",
+          "body_sha256": "467b85ed7543d7e81d4ec094a8c280ee1f17aa1b770b106eddfacf7918c76625",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbPersistence",
+              "line": 256,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbPersistence::from_catalog",
+          "is_test": false
+        },
+        {
+          "id": "L400:new",
+          "name": "new",
+          "line": 400,
+          "end_line": 402,
+          "has_body": true,
+          "signature": "pub const fn new(window: &'a str, path: &'a str) -> Self",
+          "body_sha256": "aaebaabfab683f7299baf60113d255141bf5fd06913a009ec9ef71dac8d75fd4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ConsoleId",
+              "line": 399,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ConsoleId::new",
+          "is_test": false
+        },
+        {
+          "id": "L404:expecting_manual",
+          "name": "expecting_manual",
+          "line": 404,
+          "end_line": 407,
+          "has_body": true,
+          "signature": "pub fn expecting_manual(mut self, manual: Option<bool>) -> Self",
+          "body_sha256": "c6e6257f493c83f516eb146f258f3026973416e4b135baf29338e4ad195cf3ab",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ConsoleId",
+              "line": 399,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ConsoleId::expecting_manual",
+          "is_test": false
+        },
+        {
+          "id": "L410:postgres_console_mode_changed",
+          "name": "postgres_console_mode_changed",
+          "line": 410,
+          "end_line": 415,
+          "has_body": true,
+          "signature": "fn postgres_console_mode_changed() -> IdeError",
+          "body_sha256": "c803bbf6c8d18ec4c95aebbe68025dc288cf3f5f0df825f889f7af30020e7215",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "postgres_console_mode_changed",
+          "is_test": false
+        },
+        {
+          "id": "L423:catalog_rows",
+          "name": "catalog_rows",
+          "line": 423,
+          "end_line": 431,
+          "has_body": true,
+          "signature": "async fn catalog_rows(pool: &Pool, q: &str) -> IdeResult<Vec<Vec<Option<String>>>>",
+          "body_sha256": "6aef29edd3d5d8ef92f53b61ac003f367edbae2b50c6c7b540e1097352613f6b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "catalog_rows",
+          "is_test": false
+        },
+        {
+          "id": "L434:read_table_properties",
+          "name": "read_table_properties",
+          "line": 434,
+          "end_line": 450,
+          "has_body": true,
+          "signature": "fn read_table_properties(details: &mut TableDetails, row: Vec<Option<String>>)",
+          "body_sha256": "44a3df645d6a84a30e2e289838b8538239962b71ba1fe1bf873ce954836ee483",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "read_table_properties",
+          "is_test": false
+        },
+        {
+          "id": "L452:flag",
+          "name": "flag",
+          "line": 452,
+          "end_line": 454,
+          "has_body": true,
+          "signature": "fn flag(v: &Option<String>) -> bool",
+          "body_sha256": "2d41673f588729e2eb63bdfdf1aa50247f1f6c6c192113337cc6bd90d29a9be9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "flag",
+          "is_test": false
+        },
+        {
+          "id": "L458:group_foreign_keys",
+          "name": "group_foreign_keys",
+          "line": 458,
+          "end_line": 492,
+          "has_body": true,
+          "signature": "fn group_foreign_keys(rows: Vec<Vec<Option<String>>>, tables: &[CompletionTable]) -> Vec<ForeignKey>",
+          "body_sha256": "d66d0e456871615c369267e6082c3812092737ffe87657fdd2ef695bb646b697",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "group_foreign_keys",
+          "is_test": false
+        },
+        {
+          "id": "L498:tunneled",
+          "name": "tunneled",
+          "line": 498,
+          "end_line": 500,
+          "has_body": true,
+          "signature": "fn tunneled(driver: DbDriver) -> bool",
+          "body_sha256": "e748982d4a7731e02a026efa9c235f8584e3a50bcfce44976e6378db4be23440",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "tunneled",
+          "is_test": false
+        },
+        {
+          "id": "L503:tunnel_target",
+          "name": "tunnel_target",
+          "line": 503,
+          "end_line": 506,
+          "has_body": true,
+          "signature": "fn tunnel_target(source: &DataSource) -> (&str, u16)",
+          "body_sha256": "642c20dd58a96fb601d641d6a342d3423e467808a2093e74ab5943245dca4df0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "tunnel_target",
+          "is_test": false
+        },
+        {
+          "id": "L508:is_duckdb",
+          "name": "is_duckdb",
+          "line": 508,
+          "end_line": 513,
+          "has_body": true,
+          "signature": "fn is_duckdb(source: &DataSource) -> bool",
+          "body_sha256": "2b6b925f41ff243b23074fe7376081b832b72afd13d33e482b939d5616692215",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_duckdb",
+          "is_test": false
+        },
+        {
+          "id": "L515:duckdb_catalog",
+          "name": "duckdb_catalog",
+          "line": 515,
+          "end_line": 541,
+          "has_body": true,
+          "signature": "async fn duckdb_catalog(pool: &Pool, database: &str) -> IdeResult<Vec<CatalogSchema>>",
+          "body_sha256": "252a30e08977b9977167222274c28465feb0cf18109d5053bdcbff57c1cfa65c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "duckdb_catalog",
+          "is_test": false
+        },
+        {
+          "id": "L543:split_target",
+          "name": "split_target",
+          "line": 543,
+          "end_line": 549,
+          "has_body": true,
+          "signature": "pub fn split_target(target: &str) -> (&str, Option<&str>)",
+          "body_sha256": "97e6c75588eb1b0bbd60a41b475ced951e75ae1f0d0a12bf4880ae9e98de29f3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "split_target",
+          "is_test": false
+        },
+        {
+          "id": "L551:reject_duck_lake_password",
+          "name": "reject_duck_lake_password",
+          "line": 551,
+          "end_line": 556,
+          "has_body": true,
+          "signature": "fn reject_duck_lake_password(password: Option<&str>) -> IdeResult<()>",
+          "body_sha256": "4489c9ffd49db1b391d997c9d9476479b7c9711a335062a0719e5600ade7a72f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "reject_duck_lake_password",
+          "is_test": false
+        },
+        {
+          "id": "L559:through_tunnel",
+          "name": "through_tunnel",
+          "line": 559,
+          "end_line": 566,
+          "has_body": true,
+          "signature": "fn through_tunnel(e: IdeError, source: &DataSource, via: Option<&str>) -> IdeError",
+          "body_sha256": "32baeb095c012d2b5849173cbf426700d32fb8cc75d99090b9b433f9fa0d88ad",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "through_tunnel",
+          "is_test": false
+        },
+        {
+          "id": "L570:keep_alive",
+          "name": "keep_alive",
+          "line": 570,
+          "end_line": 584,
+          "has_body": true,
+          "signature": "pub(crate) fn keep_alive(pool: &Arc<Pool>, every: Duration)",
+          "body_sha256": "e9af0f5284fc7f1f894c44411fac0908a28e41640bce873b8ff76734beae4306",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "keep_alive",
+          "is_test": false
+        },
+        {
+          "id": "L587:end_session",
+          "name": "end_session",
+          "line": 587,
+          "end_line": 589,
+          "has_body": true,
+          "signature": "async fn end_session(session: &Session)",
+          "body_sha256": "2a15d3a935b7f71866caa39cbb3032667f4fe82bd448667932fa2c643a355319",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "end_session",
+          "is_test": false
+        },
+        {
+          "id": "L594:new",
+          "name": "new",
+          "line": 594,
+          "end_line": 630,
+          "has_body": true,
+          "signature": "pub fn new(root: PathBuf, passwords: PathBuf, history: PathBuf, ssh: Arc<SshManager>) -> Self",
+          "body_sha256": "ac513db040811c5d19c31d2959897496a733b20e2a2d5bf1cd0eee985db2554c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::new",
+          "is_test": false
+        },
+        {
+          "id": "L633:with_global_sources",
+          "name": "with_global_sources",
+          "line": 633,
+          "end_line": 637,
+          "has_body": true,
+          "signature": "pub fn with_global_sources(mut self, dir: PathBuf) -> Self",
+          "body_sha256": "63689c2ce2b3908d20e2768a16cc90fdf329aa1ca9de594cb3a68f80ce6a77e1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::with_global_sources",
+          "is_test": false
+        },
+        {
+          "id": "L640:sources",
+          "name": "sources",
+          "line": 640,
+          "end_line": 645,
+          "has_body": true,
+          "signature": "pub fn sources(&self) -> IdeResult<Vec<DataSource>>",
+          "body_sha256": "0aa78d4fa6d67e2aeed9fa9edc42068ef1407566a3d7f5d6549c9fc66d4bf88f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::sources",
+          "is_test": false
+        },
+        {
+          "id": "L647:global_sources",
+          "name": "global_sources",
+          "line": 647,
+          "end_line": 653,
+          "has_body": true,
+          "signature": "fn global_sources(&self) -> Vec<DataSource>",
+          "body_sha256": "4da2310677d26cd836cea70d9539923ca1056eab9351aecba829890c9efe533d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::global_sources",
+          "is_test": false
+        },
+        {
+          "id": "L656:saved_for",
+          "name": "saved_for",
+          "line": 656,
+          "end_line": 663,
+          "has_body": true,
+          "signature": "fn saved_for(&self, id: &str) -> &SecretStore",
+          "body_sha256": "9530031bfdf8fa8cbe405c87b844ac56ebaee8938e8bf6e2eb3964f14f07a416",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::saved_for",
+          "is_test": false
+        },
+        {
+          "id": "L665:store_of",
+          "name": "store_of",
+          "line": 665,
+          "end_line": 670,
+          "has_body": true,
+          "signature": "fn store_of(&self, source: &DataSource) -> &Arc<SecretStore>",
+          "body_sha256": "24120c8d9b85654d29c4b3ffef803920ae402c936fbeaed8d3094b308645eeed",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::store_of",
+          "is_test": false
+        },
+        {
+          "id": "L672:non_password_snowflake",
+          "name": "non_password_snowflake",
+          "line": 672,
+          "end_line": 679,
+          "has_body": true,
+          "signature": "fn non_password_snowflake(source: &DataSource) -> Option<DbSnowflake>",
+          "body_sha256": "8b7c6bb238f6e250f20adf290894f2421ab9d9ec7f21b9bfdc8a4a4a315805d6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::non_password_snowflake",
+          "is_test": false
+        },
+        {
+          "id": "L681:jdbc_password_isolated",
+          "name": "jdbc_password_isolated",
+          "line": 681,
+          "end_line": 689,
+          "has_body": true,
+          "signature": "fn jdbc_password_isolated(&self, source: &DataSource) -> bool",
+          "body_sha256": "f60d05b2c26ff46a875ebd355f736c70c8f798938b79e3971bfc8ee8f2483871",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::jdbc_password_isolated",
+          "is_test": false
+        },
+        {
+          "id": "L691:password_key",
+          "name": "password_key",
+          "line": 691,
+          "end_line": 693,
+          "has_body": true,
+          "signature": "fn password_key(&self, source: &DataSource) -> String",
+          "body_sha256": "939a0903345c496a7cc42448b563ca2272a2e5a6533e660543299663d586439b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::password_key",
+          "is_test": false
+        },
+        {
+          "id": "L697:source",
+          "name": "source",
+          "line": 697,
+          "end_line": 707,
+          "has_body": true,
+          "signature": "pub fn source(&self, target: &str) -> IdeResult<DataSource>",
+          "body_sha256": "925bbaf5c128238bb883417e9334decbd23eeb0aa2dab98a137d4db8d05a531f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::source",
+          "is_test": false
+        },
+        {
+          "id": "L711:save_sources",
+          "name": "save_sources",
+          "line": 711,
+          "end_line": 789,
+          "has_body": true,
+          "signature": "pub async fn save_sources(&self, mut sources: Vec<DataSource>) -> IdeResult<()>",
+          "body_sha256": "6d9210700ffc684c0eb3562c59a4be721c1dcf81d25350f2c7ec665d7cd1b575",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::save_sources",
+          "is_test": false
+        },
+        {
+          "id": "L792:save_source_visibility",
+          "name": "save_source_visibility",
+          "line": 792,
+          "end_line": 814,
+          "has_body": true,
+          "signature": "pub fn save_source_visibility(&self, id: &str, available: &[String], change: DbVisibilityChange) -> IdeResult<()>",
+          "body_sha256": "2cfbe0b443e1c38309e151a03be6fbbf01c9d901f9b6532b8f796ea7dbf57356",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::save_source_visibility",
+          "is_test": false
+        },
+        {
+          "id": "L819:watch_sources",
+          "name": "watch_sources",
+          "line": 819,
+          "end_line": 822,
+          "has_body": true,
+          "signature": "pub fn watch_sources(&self, on_change: Box<dyn Fn() + Send>) -> IdeResult<SourcesWatch>",
+          "body_sha256": "670d4f835eb310d42a8ada95bccf3427b3fd66e4dfd11bcc3f039558445370fb",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::watch_sources",
+          "is_test": false
+        },
+        {
+          "id": "L828:reconcile_sources",
+          "name": "reconcile_sources",
+          "line": 828,
+          "end_line": 846,
+          "has_body": true,
+          "signature": "pub async fn reconcile_sources(&self) -> bool",
+          "body_sha256": "2fdb97b1c904fe423f3d8c5862aab9e719b7f67303be53549df20d7fc274877d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::reconcile_sources",
+          "is_test": false
+        },
+        {
+          "id": "L850:set_password",
+          "name": "set_password",
+          "line": 850,
+          "end_line": 860,
+          "has_body": true,
+          "signature": "pub async fn set_password(&self, id: &str, password: Option<String>, save: bool) -> IdeResult<()>",
+          "body_sha256": "6fc595b66c7097bba71884fd39a2e40f35fadbf107042c30456faa137d992d5b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::set_password",
+          "is_test": false
+        },
+        {
+          "id": "L864:set_ssh_secret",
+          "name": "set_ssh_secret",
+          "line": 864,
+          "end_line": 875,
+          "has_body": true,
+          "signature": "pub async fn set_ssh_secret(&self, id: &str, secret: Option<String>, save: bool) -> IdeResult<()>",
+          "body_sha256": "56102cbb2194c4e143677d49688c0ea1b5e622a43f2b0b778f78a53069a418e6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::set_ssh_secret",
+          "is_test": false
+        },
+        {
+          "id": "L877:remember",
+          "name": "remember",
+          "line": 877,
+          "end_line": 898,
+          "has_body": true,
+          "signature": "async fn remember(&self, store: &SecretStore, key: String, secret: Option<String>, save: bool) -> IdeResult<()>",
+          "body_sha256": "eff7c14a732978d9ea484b401f741214238dffa9e8285e03aa52e051f34f96a5",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::remember",
+          "is_test": false
+        },
+        {
+          "id": "L900:secret",
+          "name": "secret",
+          "line": 900,
+          "end_line": 911,
+          "has_body": true,
+          "signature": "async fn secret(&self, source: &DataSource, key: String, saved: bool) -> Option<String>",
+          "body_sha256": "97d2df9e8e6b920d4b61fd685dfa44bf8ccfa509cff87dc80bcfb6c6c346f666",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::secret",
+          "is_test": false
+        },
+        {
+          "id": "L913:password",
+          "name": "password",
+          "line": 913,
+          "end_line": 924,
+          "has_body": true,
+          "signature": "async fn password(&self, source: &DataSource) -> Option<String>",
+          "body_sha256": "1181edbb63e778e14b00dc712a4e676d18c8e1ba1ed94e8b6ca2b715cf5d7cb2",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::password",
+          "is_test": false
+        },
+        {
+          "id": "L927:trust_ssh_host",
+          "name": "trust_ssh_host",
+          "line": 927,
+          "end_line": 936,
+          "has_body": true,
+          "signature": "pub async fn trust_ssh_host(&self, id: &str) -> IdeResult<()>",
+          "body_sha256": "c6d73e9c3ed712e9012a559e85724f6aedc3514804488166cd7b8a139a0f151f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::trust_ssh_host",
+          "is_test": false
+        },
+        {
+          "id": "L939:host_key",
+          "name": "host_key",
+          "line": 939,
+          "end_line": 941,
+          "has_body": true,
+          "signature": "fn host_key(&self, id: &str) -> String",
+          "body_sha256": "cac56cce6ca04caa7ef99796913ccb47136610797ff68f80f562ccd2194fbe8b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::host_key",
+          "is_test": false
+        },
+        {
+          "id": "L944:ssh_label",
+          "name": "ssh_label",
+          "line": 944,
+          "end_line": 949,
+          "has_body": true,
+          "signature": "fn ssh_label(&self, ssh: &DbSsh) -> String",
+          "body_sha256": "2ebe3dc92c9d24818909a2b3716f1fe328fc758edbd0129d21b893028a40fcf6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::ssh_label",
+          "is_test": false
+        },
+        {
+          "id": "L953:ssh_session",
+          "name": "ssh_session",
+          "line": 953,
+          "end_line": 982,
+          "has_body": true,
+          "signature": "async fn ssh_session(\n        &self,\n        source: &DataSource,\n        ssh: &DbSsh,\n        ssh_secret: Option<String>,\n    ) -> IdeResult<Arc<ide_ssh::Session>>",
+          "body_sha256": "8f972b779a8b54d61eee914d95c624165ffde9c7ed02385461959f370af4c856",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::ssh_session",
+          "is_test": false
+        },
+        {
+          "id": "L986:test_tunnel",
+          "name": "test_tunnel",
+          "line": 986,
+          "end_line": 997,
+          "has_body": true,
+          "signature": "pub async fn test_tunnel(&self, source: &DataSource, ssh_secret: Option<String>) -> IdeResult<String>",
+          "body_sha256": "50e22b880447f0eea89b4cd56a77d8e07948901f12d12c5eb7c9cb11ef70e2ef",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::test_tunnel",
+          "is_test": false
+        },
+        {
+          "id": "L1000:test",
+          "name": "test",
+          "line": 1000,
+          "end_line": 1010,
+          "has_body": true,
+          "signature": "pub async fn test(\n        &self,\n        source: &DataSource,\n        password: Option<String>,\n        ssh_secret: Option<String>,\n    ) -> IdeResult<String>",
+          "body_sha256": "03eda7bd55a2eaa2360dc1b02b9777a778a0ec8c25a5f1ff2e80decb52baf051",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::test",
+          "is_test": false
+        },
+        {
+          "id": "L1012:test_external_tunnel",
+          "name": "test_external_tunnel",
+          "line": 1012,
+          "end_line": 1015,
+          "has_body": true,
+          "signature": "pub async fn test_external_tunnel(&self, source: &DataSource, password: Option<String>) -> IdeResult<String>",
+          "body_sha256": "b8db3cb20c7b975e19dcf187d974d71da38673461cf41b49363ee72113068f3d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::test_external_tunnel",
+          "is_test": false
+        },
+        {
+          "id": "L1017:test_connection",
+          "name": "test_connection",
+          "line": 1017,
+          "end_line": 1070,
+          "has_body": true,
+          "signature": "async fn test_connection(\n        &self,\n        source: &DataSource,\n        password: Option<String>,\n        ssh_secret: Option<String>,\n        purpose: route::RouteUse,\n    ) -> IdeResult<String>",
+          "body_sha256": "e7a39040d56ea797fb67fa0e1654227a15adaedbadf49c61cf4f9a9b7c50cdba",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::test_connection",
+          "is_test": false
+        },
+        {
+          "id": "L1076:run_tool",
+          "name": "run_tool",
+          "line": 1076,
+          "end_line": 1102,
+          "has_body": true,
+          "signature": "pub async fn run_tool(\n        &self,\n        id: &str,\n        executable: &std::path::Path,\n        job: &tools::DbToolJob,\n        cancel: &CancellationToken,\n        on_output: impl FnMut(Vec<tools::ToolLine>),\n    ) -> IdeResult<Option<i32>>",
+          "body_sha256": "011f98d7fd7c8ed61c8f88f8e5708e96cd5294e7686e5c26259c2e20c13e49cd",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::run_tool",
+          "is_test": false
+        },
+        {
+          "id": "L1106:tool_preview",
+          "name": "tool_preview",
+          "line": 1106,
+          "end_line": 1110,
+          "has_body": true,
+          "signature": "pub fn tool_preview(&self, id: &str, executable: &std::path::Path, job: &tools::DbToolJob) -> IdeResult<String>",
+          "body_sha256": "9ba4125212db4fc8b9cb1bd5d21d8880fef95a7fca96be115bad72307336dad9",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::tool_preview",
+          "is_test": false
+        },
+        {
+          "id": "L1113:server_version",
+          "name": "server_version",
+          "line": 1113,
+          "end_line": 1124,
+          "has_body": true,
+          "signature": "pub async fn server_version(&self, id: &str) -> IdeResult<u32>",
+          "body_sha256": "64b2a2b3d0f54b886af9f80316435ba94c4927925c84bf27f9a09f36ba0f9ada",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::server_version",
+          "is_test": false
+        },
+        {
+          "id": "L1129:create_database",
+          "name": "create_database",
+          "line": 1129,
+          "end_line": 1138,
+          "has_body": true,
+          "signature": "pub async fn create_database(&self, id: &str, template: &str, statement: &str) -> IdeResult<()>",
+          "body_sha256": "e113ef3845b5581559c94987d34c5ffa69229c13a8817deafa1d9d4727078338",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::create_database",
+          "is_test": false
+        },
+        {
+          "id": "L1143:drop_database",
+          "name": "drop_database",
+          "line": 1143,
+          "end_line": 1155,
+          "has_body": true,
+          "signature": "pub async fn drop_database(&self, id: &str, database: &str, statement: &str) -> IdeResult<()>",
+          "body_sha256": "5467aac137b51331e6ca4681e56c2a285b0ef7a6b6b991869a31f8bdfab356cf",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::drop_database",
+          "is_test": false
+        },
+        {
+          "id": "L1158:databases",
+          "name": "databases",
+          "line": 1158,
+          "end_line": 1217,
+          "has_body": true,
+          "signature": "pub async fn databases(&self, id: &str) -> IdeResult<Databases>",
+          "body_sha256": "95a040f1a6e946539d92e3b6e99c1a52030a7b2b617d76855009990735312b89",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::databases",
+          "is_test": false
+        },
+        {
+          "id": "L1221:database_catalog",
+          "name": "database_catalog",
+          "line": 1221,
+          "end_line": 1234,
+          "has_body": true,
+          "signature": "pub async fn database_catalog(&self, id: &str, database: &str) -> IdeResult<Vec<CatalogSchema>>",
+          "body_sha256": "0788a8710d8c9f47d0d5264bda082e780da5a049bfa91dae7a0dd00553942757",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::database_catalog",
+          "is_test": false
+        },
+        {
+          "id": "L1238:saved_catalog",
+          "name": "saved_catalog",
+          "line": 1238,
+          "end_line": 1240,
+          "has_body": true,
+          "signature": "pub async fn saved_catalog(&self, id: &str) -> IdeResult<Option<SourceCatalog>>",
+          "body_sha256": "f89b6185a4a033e4e36ac376d543cee68b02ea81678250ffd847397e143a4093",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::saved_catalog",
+          "is_test": false
+        },
+        {
+          "id": "L1243:retain_catalog",
+          "name": "retain_catalog",
+          "line": 1243,
+          "end_line": 1245,
+          "has_body": true,
+          "signature": "pub async fn retain_catalog(&self, id: &str, databases: Vec<String>) -> IdeResult<()>",
+          "body_sha256": "d00b389149abba01da9c55c79f6b46d94b0e0f26f4a949ca886f7ffba148f413",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::retain_catalog",
+          "is_test": false
+        },
+        {
+          "id": "L1248:sso_credential",
+          "name": "sso_credential",
+          "line": 1248,
+          "end_line": 1250,
+          "has_body": true,
+          "signature": "fn sso_credential(id: &str) -> String",
+          "body_sha256": "7247cf71d176ac045486c81d68e0177e1e0da007da8aa90935bad70edaa5b63b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::sso_credential",
+          "is_test": false
+        },
+        {
+          "id": "L1253:restore_sso",
+          "name": "restore_sso",
+          "line": 1253,
+          "end_line": 1260,
+          "has_body": true,
+          "signature": "async fn restore_sso(&self, source: &DataSource)",
+          "body_sha256": "633a58deadd74d1f66905630bf6200da5e8bc51864ae93582233d64b3002a89c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::restore_sso",
+          "is_test": false
+        },
+        {
+          "id": "L1263:keep_sso",
+          "name": "keep_sso",
+          "line": 1263,
+          "end_line": 1282,
+          "has_body": true,
+          "signature": "async fn keep_sso(&self, source: &DataSource)",
+          "body_sha256": "fdc6683d6615764372a8f24d073265b9e7d0298177abfb72f1ff4ed3f38c0f31",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::keep_sso",
+          "is_test": false
+        },
+        {
+          "id": "L1285:session_context",
+          "name": "session_context",
+          "line": 1285,
+          "end_line": 1290,
+          "has_body": true,
+          "signature": "pub async fn session_context(&self, id: &str) -> IdeResult<SessionContext>",
+          "body_sha256": "0fa773d323d5e4eec8a2d9ce4b422caf0c5c6e7dda9c1d9df4290b6e839f55e6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::session_context",
+          "is_test": false
+        },
+        {
+          "id": "L1294:schemas",
+          "name": "schemas",
+          "line": 1294,
+          "end_line": 1305,
+          "has_body": true,
+          "signature": "pub async fn schemas(&self, id: &str) -> IdeResult<Vec<String>>",
+          "body_sha256": "6007998789e2b7170f1ceffedda85acf6dc594e11f9791fda6b7cbbbebbfa2fe",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::schemas",
+          "is_test": false
+        },
+        {
+          "id": "L1307:tables",
+          "name": "tables",
+          "line": 1307,
+          "end_line": 1328,
+          "has_body": true,
+          "signature": "pub async fn tables(&self, id: &str, schema: &str) -> IdeResult<Vec<TableInfo>>",
+          "body_sha256": "19c24288006b337ac62137c7aa9fd2d199e27c736b288b566bb6f7a4ea38e020",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::tables",
+          "is_test": false
+        },
+        {
+          "id": "L1330:duckdb_catalog_pool",
+          "name": "duckdb_catalog_pool",
+          "line": 1330,
+          "end_line": 1336,
+          "has_body": true,
+          "signature": "async fn duckdb_catalog_pool(&self, id: &str) -> IdeResult<Arc<Pool>>",
+          "body_sha256": "2a0294974bcd101655c1dd5ef5595d44f54d6b37cf4405af162a87145da6f571",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::duckdb_catalog_pool",
+          "is_test": false
+        },
+        {
+          "id": "L1338:catalog_table_details",
+          "name": "catalog_table_details",
+          "line": 1338,
+          "end_line": 1347,
+          "has_body": true,
+          "signature": "pub async fn catalog_table_details(\n        &self,\n        id: &str,\n        catalog: &str,\n        schema: &str,\n        table: &str,\n    ) -> IdeResult<TableDetails>",
+          "body_sha256": "d1fc92bd30814a93db485569ce71dfa0d2a32097fbd178c68091a0e0a876ccba",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::catalog_table_details",
+          "is_test": false
+        },
+        {
+          "id": "L1349:table_details",
+          "name": "table_details",
+          "line": 1349,
+          "end_line": 1352,
+          "has_body": true,
+          "signature": "pub async fn table_details(&self, id: &str, schema: &str, table: &str) -> IdeResult<TableDetails>",
+          "body_sha256": "28845f8ae8a9f4c306839a182a070007c2613a80d190b2bb675f547515f03e2c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::table_details",
+          "is_test": false
+        },
+        {
+          "id": "L1354:table_details_on",
+          "name": "table_details_on",
+          "line": 1354,
+          "end_line": 1464,
+          "has_body": true,
+          "signature": "async fn table_details_on(\n        pool: &Pool,\n        catalog: Option<&str>,\n        schema: &str,\n        table: &str,\n    ) -> IdeResult<TableDetails>",
+          "body_sha256": "4fa88ba2be501dfa6cd027e1c6bfd2854bf4fb7cec1baf8b867b1628081624f0",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::table_details_on",
+          "is_test": false
+        },
+        {
+          "id": "L1468:table_grants",
+          "name": "table_grants",
+          "line": 1468,
+          "end_line": 1486,
+          "has_body": true,
+          "signature": "pub async fn table_grants(&self, id: &str, schema: &str, table: &str) -> IdeResult<Vec<TableGrant>>",
+          "body_sha256": "5ddd162d33ca8c6bf5a4d06ab99f55ba42d18bd5e9ecff78c01b1040c1e63cea",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::table_grants",
+          "is_test": false
+        },
+        {
+          "id": "L1489:schema_objects",
+          "name": "schema_objects",
+          "line": 1489,
+          "end_line": 1537,
+          "has_body": true,
+          "signature": "pub async fn schema_objects(&self, id: &str, schema: &str) -> IdeResult<SchemaObjects>",
+          "body_sha256": "fcdc5c29e920813b253f0d2cae15b186d97c1f837b1c1b1b43603c50b3773feb",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::schema_objects",
+          "is_test": false
+        },
+        {
+          "id": "L1540:object_ddl",
+          "name": "object_ddl",
+          "line": 1540,
+          "end_line": 1583,
+          "has_body": true,
+          "signature": "pub async fn object_ddl(&self, id: &str, schema: &str, kind: DbObjectKind, name: &str) -> IdeResult<String>",
+          "body_sha256": "c6affe4d2df61c3c75a6132ef8d883814710ab15ea79ac3da972294c246af722",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::object_ddl",
+          "is_test": false
+        },
+        {
+          "id": "L1587:ddl",
+          "name": "ddl",
+          "line": 1587,
+          "end_line": 1728,
+          "has_body": true,
+          "signature": "pub async fn ddl(&self, id: &str, schema: &str, name: &str) -> IdeResult<String>",
+          "body_sha256": "e0bb9c2587aaca75844c36f9fe64534a1321cbdc2892e7a54ca07beed6867470",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::ddl",
+          "is_test": false
+        },
+        {
+          "id": "L1730:completion",
+          "name": "completion",
+          "line": 1730,
+          "end_line": 1799,
+          "has_body": true,
+          "signature": "pub async fn completion(&self, id: &str) -> IdeResult<CompletionModel>",
+          "body_sha256": "35b4e46f92c48178228aea18e5bd90fd53ec0e126ea5ed9ae051fc3101dc1ddb",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::completion",
+          "is_test": false
+        },
+        {
+          "id": "L1803:execute",
+          "name": "execute",
+          "line": 1803,
+          "end_line": 1811,
+          "has_body": true,
+          "signature": "pub async fn execute(\n        &self,\n        id: &str,\n        statement: &str,\n        max_rows: usize,\n        cancel: &CancellationToken,\n    ) -> IdeResult<QueryResult>",
+          "body_sha256": "2e762d861b148964eca67b5558dc2fab445602faf9c167663e709b591e201744",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::execute",
+          "is_test": false
+        },
+        {
+          "id": "L1814:validate_script",
+          "name": "validate_script",
+          "line": 1814,
+          "end_line": 1816,
+          "has_body": true,
+          "signature": "pub async fn validate_script(&self, id: &str, statements: &[split::SqlStatement]) -> IdeResult<()>",
+          "body_sha256": "9037d47aeab2c5831d1136e03fdc472618e7ba4631cf65730a2f273b36481c28",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::validate_script",
+          "is_test": false
+        },
+        {
+          "id": "L1818:validate_console_script",
+          "name": "validate_console_script",
+          "line": 1818,
+          "end_line": 1840,
+          "has_body": true,
+          "signature": "pub async fn validate_console_script(\n        &self,\n        id: &str,\n        statements: &[split::SqlStatement],\n        console: Option<ConsoleId<'_>>,\n    ) -> IdeResult<()>",
+          "body_sha256": "b1f34141ffb6d2a9f763856e47c3196c5ecfd52266e97985692a6f0423d1e728",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::validate_console_script",
+          "is_test": false
+        },
+        {
+          "id": "L1846:execute_from",
+          "name": "execute_from",
+          "line": 1846,
+          "end_line": 1856,
+          "has_body": true,
+          "signature": "pub async fn execute_from(\n        &self,\n        id: &str,\n        statement: &str,\n        skip: usize,\n        max_rows: usize,\n        cancel: &CancellationToken,\n        schema: Option<&str>,\n    ) -> IdeResult<QueryResult>",
+          "body_sha256": "0df941937f01f099161491bf02c37a12a4c812a77b06114952ec94b9e82e5491",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::execute_from",
+          "is_test": false
+        },
+        {
+          "id": "L1860:execute_in_console",
+          "name": "execute_in_console",
+          "line": 1860,
+          "end_line": 1879,
+          "has_body": true,
+          "signature": "#[allow(clippy::too_many_arguments)]\n    pub async fn execute_in_console(\n        &self,\n        id: &str,\n        statement: &str,\n        skip: usize,\n        max_rows: usize,\n        cancel: &CancellationToken,\n        schema: Option<&str>,\n        console: Option<ConsoleId<'_>>,\n    ) -> IdeResult<QueryResult>",
+          "body_sha256": "cc8c2da279a33184c4f0a1d00838df950c192dfeb3b06d09ce431ed7ffd860c4",
+          "attributes": [
+            "[allow(clippy::too_many_arguments)]"
+          ],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::execute_in_console",
+          "is_test": false
+        },
+        {
+          "id": "L1884:read_row",
+          "name": "read_row",
+          "line": 1884,
+          "end_line": 1893,
+          "has_body": true,
+          "signature": "pub async fn read_row(\n        &self,\n        id: &str,\n        statement: &str,\n        row: usize,\n        cancel: &CancellationToken,\n        schema: Option<&str>,\n    ) -> IdeResult<QueryResult>",
+          "body_sha256": "b256a4fdecbd24b918ecb52d7e1077ff4b333af8e32ccd6048f11a16798782f0",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::read_row",
+          "is_test": false
+        },
+        {
+          "id": "L1895:read_console_row",
+          "name": "read_console_row",
+          "line": 1895,
+          "end_line": 1905,
+          "has_body": true,
+          "signature": "pub async fn read_console_row(\n        &self,\n        id: &str,\n        statement: &str,\n        row: usize,\n        cancel: &CancellationToken,\n        schema: Option<&str>,\n        console: Option<ConsoleId<'_>>,\n    ) -> IdeResult<QueryResult>",
+          "body_sha256": "d78c21b280fa3d786d4240bb753c592141f33f2657abb3da6e78497778d73efe",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::read_console_row",
+          "is_test": false
+        },
+        {
+          "id": "L1908:release_result",
+          "name": "release_result",
+          "line": 1908,
+          "end_line": 1910,
+          "has_body": true,
+          "signature": "pub fn release_result(&self, id: &str, statement: &str, schema: Option<&str>)",
+          "body_sha256": "6a2a24610f6be11e886aab57ea7b1fb4aea1c17f56d645a65727aad0620d64f8",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::release_result",
+          "is_test": false
+        },
+        {
+          "id": "L1912:release_console_result",
+          "name": "release_console_result",
+          "line": 1912,
+          "end_line": 1920,
+          "has_body": true,
+          "signature": "pub fn release_console_result(\n        &self,\n        id: &str,\n        statement: &str,\n        schema: Option<&str>,\n        console: Option<ConsoleId<'_>>,\n    )",
+          "body_sha256": "6460aa4a39f91d9fdbb1f6062429282905a8be0dcaff9d8cbe2ef2778cad9540",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::release_console_result",
+          "is_test": false
+        },
+        {
+          "id": "L1922:remember_statement",
+          "name": "remember_statement",
+          "line": 1922,
+          "end_line": 1927,
+          "has_body": true,
+          "signature": "fn remember_statement(&self, id: &str, statement: &str)",
+          "body_sha256": "db54ab777dc1272e7d1ab78460dbf7c09e3df744b6e6a5608ee2108de4a315ac",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::remember_statement",
+          "is_test": false
+        },
+        {
+          "id": "L1930:history",
+          "name": "history",
+          "line": 1930,
+          "end_line": 1933,
+          "has_body": true,
+          "signature": "pub async fn history(&self, id: &str) -> IdeResult<Vec<HistoryEntry>>",
+          "body_sha256": "f0ef0b09ad2ea1ef8cf52cea391c80367e783de8f79793d1c4c1489ffd9b3604",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::history",
+          "is_test": false
+        },
+        {
+          "id": "L1936:remove_history",
+          "name": "remove_history",
+          "line": 1936,
+          "end_line": 1941,
+          "has_body": true,
+          "signature": "pub async fn remove_history(&self, id: &str, texts: Option<Vec<String>>) -> IdeResult<()>",
+          "body_sha256": "6f26d9ce487830745f2b571deb746b71615a5a607d1b6b2aecfeae76e4d07d68",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::remove_history",
+          "is_test": false
+        },
+        {
+          "id": "L1945:explain",
+          "name": "explain",
+          "line": 1945,
+          "end_line": 1953,
+          "has_body": true,
+          "signature": "pub async fn explain(\n        &self,\n        id: &str,\n        statement: &str,\n        cancel: &CancellationToken,\n        schema: Option<&str>,\n    ) -> IdeResult<Vec<PlanNode>>",
+          "body_sha256": "824f91f10d48b55be53aac97f85d9470be4501854d5df290927ece790dc9d880",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::explain",
+          "is_test": false
+        },
+        {
+          "id": "L1955:explain_in_console",
+          "name": "explain_in_console",
+          "line": 1955,
+          "end_line": 2011,
+          "has_body": true,
+          "signature": "pub async fn explain_in_console(\n        &self,\n        id: &str,\n        statement: &str,\n        cancel: &CancellationToken,\n        schema: Option<&str>,\n        console: Option<ConsoleId<'_>>,\n    ) -> IdeResult<Vec<PlanNode>>",
+          "body_sha256": "a5c9b9a40976231fa7e990d4baba98fb1784ab533ac670e1f9a7b0826b4672dc",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::explain_in_console",
+          "is_test": false
+        },
+        {
+          "id": "L2014:run",
+          "name": "run",
+          "line": 2014,
+          "end_line": 2025,
+          "has_body": true,
+          "signature": "#[allow(clippy::too_many_arguments)]\n    async fn run(\n        &self,\n        id: &str,\n        statement: &str,\n        skip: usize,\n        max_rows: usize,\n        cancel: &CancellationToken,\n        schema: Option<&str>,\n        console: Option<ConsoleId<'_>>,\n    ) -> IdeResult<QueryResult>",
+          "body_sha256": "a68b5e40f6e67bbae3aeac9c4167809d3d300df5da90357de9246fbdb0f5dc77",
+          "attributes": [
+            "[allow(clippy::too_many_arguments)]"
+          ],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::run",
+          "is_test": false
+        },
+        {
+          "id": "L2029:run_paged",
+          "name": "run_paged",
+          "line": 2029,
+          "end_line": 2108,
+          "has_body": true,
+          "signature": "#[allow(clippy::too_many_arguments)]\n    async fn run_paged(\n        &self,\n        id: &str,\n        statement: &str,\n        skip: usize,\n        max_rows: usize,\n        cancel: &CancellationToken,\n        schema: Option<&str>,\n        console: Option<ConsoleId<'_>>,\n        paging: bool,\n    ) -> IdeResult<QueryResult>",
+          "body_sha256": "00055ef78b2ca6064800a61037521266e6c9e63d80c6cddd4274a2be7baaf268",
+          "attributes": [
+            "[allow(clippy::too_many_arguments)]"
+          ],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::run_paged",
+          "is_test": false
+        },
+        {
+          "id": "L2112:set_manual_commit",
+          "name": "set_manual_commit",
+          "line": 2112,
+          "end_line": 2128,
+          "has_body": true,
+          "signature": "pub async fn set_manual_commit(&self, id: &str, manual: bool) -> IdeResult<()>",
+          "body_sha256": "1ac4d0a25817826094940a0271bbc115422c2023481961fb2849fb31e5304a2d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::set_manual_commit",
+          "is_test": false
+        },
+        {
+          "id": "L2131:finish_transaction",
+          "name": "finish_transaction",
+          "line": 2131,
+          "end_line": 2141,
+          "has_body": true,
+          "signature": "pub async fn finish_transaction(&self, id: &str, commit: bool) -> IdeResult<()>",
+          "body_sha256": "c761f00f1ebe055e140cbcacaf3997cee3f9030b3fe2f26de4ad01f1cd3e7a61",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::finish_transaction",
+          "is_test": false
+        },
+        {
+          "id": "L2144:set_postgres_console_manual",
+          "name": "set_postgres_console_manual",
+          "line": 2144,
+          "end_line": 2156,
+          "has_body": true,
+          "signature": "pub async fn set_postgres_console_manual(&self, id: &str, console: ConsoleId<'_>, manual: bool) -> IdeResult<bool>",
+          "body_sha256": "b218a1eb19b4f479608f6cbcb85a7bc8c0acc7db3ad52515f469f30fa269bc8b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::set_postgres_console_manual",
+          "is_test": false
+        },
+        {
+          "id": "L2159:finish_postgres_console_transaction",
+          "name": "finish_postgres_console_transaction",
+          "line": 2159,
+          "end_line": 2171,
+          "has_body": true,
+          "signature": "pub async fn finish_postgres_console_transaction(\n        &self,\n        id: &str,\n        console: ConsoleId<'_>,\n        commit: bool,\n    ) -> IdeResult<()>",
+          "body_sha256": "e0ef33db43928e823137b4af664e105a552d263f46791b0031c9e6f83405b5f0",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::finish_postgres_console_transaction",
+          "is_test": false
+        },
+        {
+          "id": "L2174:table_page",
+          "name": "table_page",
+          "line": 2174,
+          "end_line": 2187,
+          "has_body": true,
+          "signature": "#[allow(clippy::too_many_arguments)]\n    pub async fn table_page(\n        &self,\n        id: &str,\n        schema: &str,\n        table: &str,\n        filter: Option<&str>,\n        sort: &[SortKey],\n        offset: u64,\n        limit: u64,\n        cancel: &CancellationToken,\n    ) -> IdeResult<TablePage>",
+          "body_sha256": "c007da0e2c0015330e0068d31ad8f2bdb16459c2714d14521b52d637509b5e44",
+          "attributes": [
+            "[allow(clippy::too_many_arguments)]"
+          ],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::table_page",
+          "is_test": false
+        },
+        {
+          "id": "L2190:catalog_table_page",
+          "name": "catalog_table_page",
+          "line": 2190,
+          "end_line": 2204,
+          "has_body": true,
+          "signature": "#[allow(clippy::too_many_arguments)]\n    pub async fn catalog_table_page(\n        &self,\n        id: &str,\n        catalog: &str,\n        schema: &str,\n        table: &str,\n        filter: Option<&str>,\n        sort: &[SortKey],\n        offset: u64,\n        limit: u64,\n        cancel: &CancellationToken,\n    ) -> IdeResult<TablePage>",
+          "body_sha256": "35bcda10675a120cbf309e66a5d1e2e917c58e89b9c923e1fd104e437a905fd1",
+          "attributes": [
+            "[allow(clippy::too_many_arguments)]"
+          ],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::catalog_table_page",
+          "is_test": false
+        },
+        {
+          "id": "L2207:table_page_on",
+          "name": "table_page_on",
+          "line": 2207,
+          "end_line": 2247,
+          "has_body": true,
+          "signature": "#[allow(clippy::too_many_arguments)]\n    async fn table_page_on(\n        pool: &Pool,\n        catalog: Option<&str>,\n        schema: &str,\n        table: &str,\n        filter: Option<&str>,\n        sort: &[SortKey],\n        offset: u64,\n        limit: u64,\n        cancel: &CancellationToken,\n    ) -> IdeResult<TablePage>",
+          "body_sha256": "dc7d099c6ba450b394c8b0f291f3ec57803b6f5eba9cca1227e50683aa06076c",
+          "attributes": [
+            "[allow(clippy::too_many_arguments)]"
+          ],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::table_page_on",
+          "is_test": false
+        },
+        {
+          "id": "L2250:apply_edits",
+          "name": "apply_edits",
+          "line": 2250,
+          "end_line": 2268,
+          "has_body": true,
+          "signature": "pub async fn apply_edits(&self, id: &str, schema: &str, table: &str, edits: &[DbRowEdit]) -> IdeResult<u64>",
+          "body_sha256": "b361f6f42f7fe38481c5c031d5b03ccf2171245fb07e9b4058626d23b7a4cd93",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DbManager",
+              "line": 591,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DbManager::apply_edits",
+          "is_test": false
+        },
+        {
+          "id": "L2277:manager",
+          "name": "manager",
+          "line": 2277,
+          "end_line": 2282,
+          "has_body": true,
+          "signature": "fn manager(dir: &Path) -> DbManager",
+          "body_sha256": "b19ffd14168987cfe34bdac8056fdaf2d3d8cf93f3c090d032f8e52cbfe357a9",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2272
+            }
+          ],
+          "qualified_name": "tests::manager",
+          "is_test": true
+        },
+        {
+          "id": "L2285:external_tunnel_approval_binds_the_command_destination_and_local_scope",
+          "name": "external_tunnel_approval_binds_the_command_destination_and_local_scope",
+          "line": 2285,
+          "end_line": 2332,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn external_tunnel_approval_binds_the_command_destination_and_local_scope()",
+          "body_sha256": "57e1fba6e04804910d7dca7f3343b8cc573b8bf187d85dafa34c1794985e24a4",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2272
+            }
+          ],
+          "qualified_name": "tests::external_tunnel_approval_binds_the_command_destination_and_local_scope",
+          "is_test": true
+        },
+        {
+          "id": "L2335:external_tunnel_rejects_incompatible_modes_and_implicit_test",
+          "name": "external_tunnel_rejects_incompatible_modes_and_implicit_test",
+          "line": 2335,
+          "end_line": 2359,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn external_tunnel_rejects_incompatible_modes_and_implicit_test()",
+          "body_sha256": "44fef3afef53a84a099c37f3df3bd076c390c968c5222a2890a6489bf60521f9",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2272
+            }
+          ],
+          "qualified_name": "tests::external_tunnel_rejects_incompatible_modes_and_implicit_test",
+          "is_test": true
+        },
+        {
+          "id": "L2362:saved_passwords_stay_off_disk",
+          "name": "saved_passwords_stay_off_disk",
+          "line": 2362,
+          "end_line": 2374,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn saved_passwords_stay_off_disk()",
+          "body_sha256": "8ada2009063003d6b837f4f6aeeade77d75d718f28a3f88e43eb589aab85c299",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2272
+            }
+          ],
+          "qualified_name": "tests::saved_passwords_stay_off_disk",
+          "is_test": true
+        },
+        {
+          "id": "L2377:switching_from_snowflake_key_pair_keeps_the_jdbc_password_separate",
+          "name": "switching_from_snowflake_key_pair_keeps_the_jdbc_password_separate",
+          "line": 2377,
+          "end_line": 2423,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn switching_from_snowflake_key_pair_keeps_the_jdbc_password_separate() -> IdeResult<()>",
+          "body_sha256": "ae1f41df9b1eb3be7b7b391bfa43ec4e3710bb4cddbe09355021b500acfde0d6",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2272
+            }
+          ],
+          "qualified_name": "tests::switching_from_snowflake_key_pair_keeps_the_jdbc_password_separate",
+          "is_test": true
+        },
+        {
+          "id": "L2426:switching_from_snowflake_password_keeps_the_password",
+          "name": "switching_from_snowflake_password_keeps_the_password",
+          "line": 2426,
+          "end_line": 2446,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn switching_from_snowflake_password_keeps_the_password() -> IdeResult<()>",
+          "body_sha256": "e39c1e8346511c5314c210d9f8cf6ae2c8d9af508aed5272d9c933ec52d65e11",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2272
+            }
+          ],
+          "qualified_name": "tests::switching_from_snowflake_password_keeps_the_password",
+          "is_test": true
+        },
+        {
+          "id": "L2449:moves_plaintext_passwords_of_older_versions_off_disk",
+          "name": "moves_plaintext_passwords_of_older_versions_off_disk",
+          "line": 2449,
+          "end_line": 2461,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn moves_plaintext_passwords_of_older_versions_off_disk()",
+          "body_sha256": "89e83338c47c03c51ff07374cf42133cd7671584c9a30664ceac0d24681aba66",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2272
+            }
+          ],
+          "qualified_name": "tests::moves_plaintext_passwords_of_older_versions_off_disk",
+          "is_test": true
+        },
+        {
+          "id": "L2464:global_data_sources_are_shared_by_projects_with_their_passwords",
+          "name": "global_data_sources_are_shared_by_projects_with_their_passwords",
+          "line": 2464,
+          "end_line": 2497,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn global_data_sources_are_shared_by_projects_with_their_passwords()",
+          "body_sha256": "7e2316c1e6c67b0cc72726cece2fd42e37b11ad7cd1f32d1f10018fb67f50af6",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2272
+            }
+          ],
+          "qualified_name": "tests::global_data_sources_are_shared_by_projects_with_their_passwords",
+          "is_test": true
+        },
+        {
+          "id": "L2500:clickhouse_rejects_manual_transactions_and_table_edits_without_connecting",
+          "name": "clickhouse_rejects_manual_transactions_and_table_edits_without_connecting",
+          "line": 2500,
+          "end_line": 2526,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn clickhouse_rejects_manual_transactions_and_table_edits_without_connecting()",
+          "body_sha256": "b3afc4a1cee6a5aba7b531765fdd3fd17401e1fc8a5879d0c000c380d6919c17",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2272
+            }
+          ],
+          "qualified_name": "tests::clickhouse_rejects_manual_transactions_and_table_edits_without_connecting",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L5:catalog",
+          "name": "catalog",
+          "kind": "mod",
+          "line": 5,
+          "end_line": 5,
+          "attributes": [],
+          "signature": "pub mod catalog",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "catalog",
+          "is_test": false
+        },
+        {
+          "id": "L6:clickhouse",
+          "name": "clickhouse",
+          "kind": "mod",
+          "line": 6,
+          "end_line": 6,
+          "attributes": [],
+          "signature": "mod clickhouse",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "clickhouse",
+          "is_test": false
+        },
+        {
+          "id": "L7:external_tunnel",
+          "name": "external_tunnel",
+          "kind": "mod",
+          "line": 7,
+          "end_line": 7,
+          "attributes": [],
+          "signature": "mod external_tunnel",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "external_tunnel",
+          "is_test": false
+        },
+        {
+          "id": "L9:jdbc",
+          "name": "jdbc",
+          "kind": "mod",
+          "line": 9,
+          "end_line": 9,
+          "attributes": [],
+          "signature": "mod jdbc",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "jdbc",
+          "is_test": false
+        },
+        {
+          "id": "L10:local_settings",
+          "name": "local_settings",
+          "kind": "mod",
+          "line": 10,
+          "end_line": 10,
+          "attributes": [],
+          "signature": "mod local_settings",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "local_settings",
+          "is_test": false
+        },
+        {
+          "id": "L11:manual_session",
+          "name": "manual_session",
+          "kind": "mod",
+          "line": 11,
+          "end_line": 11,
+          "attributes": [],
+          "signature": "mod manual_session",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "manual_session",
+          "is_test": false
+        },
+        {
+          "id": "L12:route",
+          "name": "route",
+          "kind": "mod",
+          "line": 12,
+          "end_line": 12,
+          "attributes": [],
+          "signature": "mod route",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "route",
+          "is_test": false
+        },
+        {
+          "id": "L13:tunnel_approval",
+          "name": "tunnel_approval",
+          "kind": "mod",
+          "line": 13,
+          "end_line": 13,
+          "attributes": [],
+          "signature": "mod tunnel_approval",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "tunnel_approval",
+          "is_test": false
+        },
+        {
+          "id": "L15:conn",
+          "name": "conn",
+          "kind": "mod",
+          "line": 15,
+          "end_line": 15,
+          "attributes": [],
+          "signature": "pub mod conn",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "conn",
+          "is_test": false
+        },
+        {
+          "id": "L16:history",
+          "name": "history",
+          "kind": "mod",
+          "line": 16,
+          "end_line": 16,
+          "attributes": [],
+          "signature": "pub mod history",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "history",
+          "is_test": false
+        },
+        {
+          "id": "L17:oracle",
+          "name": "oracle",
+          "kind": "mod",
+          "line": 17,
+          "end_line": 17,
+          "attributes": [],
+          "signature": "mod oracle",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "oracle",
+          "is_test": false
+        },
+        {
+          "id": "L18:plan",
+          "name": "plan",
+          "kind": "mod",
+          "line": 18,
+          "end_line": 18,
+          "attributes": [],
+          "signature": "pub mod plan",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "plan",
+          "is_test": false
+        },
+        {
+          "id": "L19:plugin",
+          "name": "plugin",
+          "kind": "mod",
+          "line": 19,
+          "end_line": 19,
+          "attributes": [],
+          "signature": "pub mod plugin",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "plugin",
+          "is_test": false
+        },
+        {
+          "id": "L20:secrets",
+          "name": "secrets",
+          "kind": "mod",
+          "line": 20,
+          "end_line": 20,
+          "attributes": [],
+          "signature": "pub mod secrets",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "secrets",
+          "is_test": false
+        },
+        {
+          "id": "L21:snowflake",
+          "name": "snowflake",
+          "kind": "mod",
+          "line": 21,
+          "end_line": 21,
+          "attributes": [],
+          "signature": "mod snowflake",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "snowflake",
+          "is_test": false
+        },
+        {
+          "id": "L22:source",
+          "name": "source",
+          "kind": "mod",
+          "line": 22,
+          "end_line": 22,
+          "attributes": [],
+          "signature": "pub mod source",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "source",
+          "is_test": false
+        },
+        {
+          "id": "L23:split",
+          "name": "split",
+          "kind": "mod",
+          "line": 23,
+          "end_line": 23,
+          "attributes": [],
+          "signature": "pub mod split",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "split",
+          "is_test": false
+        },
+        {
+          "id": "L24:sql",
+          "name": "sql",
+          "kind": "mod",
+          "line": 24,
+          "end_line": 24,
+          "attributes": [],
+          "signature": "pub mod sql",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "sql",
+          "is_test": false
+        },
+        {
+          "id": "L25:tools",
+          "name": "tools",
+          "kind": "mod",
+          "line": 25,
+          "end_line": 25,
+          "attributes": [],
+          "signature": "pub mod tools",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "tools",
+          "is_test": false
+        },
+        {
+          "id": "L26:watch",
+          "name": "watch",
+          "kind": "mod",
+          "line": 26,
+          "end_line": 26,
+          "attributes": [],
+          "signature": "mod watch",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "watch",
+          "is_test": false
+        },
+        {
+          "id": "L28:workspace",
+          "name": "workspace",
+          "kind": "mod",
+          "line": 28,
+          "end_line": 28,
+          "attributes": [],
+          "signature": "pub mod workspace",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "workspace",
+          "is_test": false
+        },
+        {
+          "id": "L29:workspace_input",
+          "name": "workspace_input",
+          "kind": "mod",
+          "line": 29,
+          "end_line": 29,
+          "attributes": [],
+          "signature": "pub mod workspace_input",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "workspace_input",
+          "is_test": false
+        },
+        {
+          "id": "L56:DbTableKind",
+          "name": "DbTableKind",
+          "kind": "enum",
+          "line": 56,
+          "end_line": 60,
+          "attributes": [
+            "[derive(Debug,Clone,Copy,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub enum DbTableKind",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "DbTableKind",
+          "is_test": false
+        },
+        {
+          "id": "L75:DbObjectKind",
+          "name": "DbObjectKind",
+          "kind": "enum",
+          "line": 75,
+          "end_line": 81,
+          "attributes": [
+            "[derive(Debug,Clone,Copy,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub enum DbObjectKind",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "DbObjectKind",
+          "is_test": false
+        },
+        {
+          "id": "L86:TriggerInfo",
+          "name": "TriggerInfo",
+          "kind": "struct",
+          "line": 86,
+          "end_line": 92,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbTriggerInfo\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbTriggerInfo\")]\npub struct TriggerInfo",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "TriggerInfo",
+          "is_test": false
+        },
+        {
+          "id": "L97:RoutineInfo",
+          "name": "RoutineInfo",
+          "kind": "struct",
+          "line": 97,
+          "end_line": 104,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbRoutineInfo\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbRoutineInfo\")]\npub struct RoutineInfo",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "RoutineInfo",
+          "is_test": false
+        },
+        {
+          "id": "L109:SequenceInfo",
+          "name": "SequenceInfo",
+          "kind": "struct",
+          "line": 109,
+          "end_line": 112,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbSequenceInfo\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbSequenceInfo\")]\npub struct SequenceInfo",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "SequenceInfo",
+          "is_test": false
+        },
+        {
+          "id": "L118:PackageInfo",
+          "name": "PackageInfo",
+          "kind": "struct",
+          "line": 118,
+          "end_line": 120,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbPackageInfo\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbPackageInfo\")]\npub struct PackageInfo",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "PackageInfo",
+          "is_test": false
+        },
+        {
+          "id": "L126:SchemaObjects",
+          "name": "SchemaObjects",
+          "kind": "struct",
+          "line": 126,
+          "end_line": 133,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Default,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbSchemaObjects\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbSchemaObjects\")]\npub struct SchemaObjects",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "SchemaObjects",
+          "is_test": false
+        },
+        {
+          "id": "L139:SchemaObject",
+          "name": "SchemaObject",
+          "kind": "struct",
+          "line": 139,
+          "end_line": 145,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbSchemaObject\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbSchemaObject\")]\npub struct SchemaObject",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "SchemaObject",
+          "is_test": false
+        },
+        {
+          "id": "L150:TableInfo",
+          "name": "TableInfo",
+          "kind": "struct",
+          "line": 150,
+          "end_line": 157,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbTableInfo\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbTableInfo\")]\npub struct TableInfo",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "TableInfo",
+          "is_test": false
+        },
+        {
+          "id": "L162:ColumnInfo",
+          "name": "ColumnInfo",
+          "kind": "struct",
+          "line": 162,
+          "end_line": 172,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbColumnInfo\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbColumnInfo\")]\npub struct ColumnInfo",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "ColumnInfo",
+          "is_test": false
+        },
+        {
+          "id": "L177:IndexInfo",
+          "name": "IndexInfo",
+          "kind": "struct",
+          "line": 177,
+          "end_line": 186,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbIndexInfo\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbIndexInfo\")]\npub struct IndexInfo",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "IndexInfo",
+          "is_test": false
+        },
+        {
+          "id": "L191:DbKeyKind",
+          "name": "DbKeyKind",
+          "kind": "enum",
+          "line": 191,
+          "end_line": 194,
+          "attributes": [
+            "[derive(Debug,Clone,Copy,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub enum DbKeyKind",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "DbKeyKind",
+          "is_test": false
+        },
+        {
+          "id": "L210:TableDetails",
+          "name": "TableDetails",
+          "kind": "struct",
+          "line": 210,
+          "end_line": 245,
+          "attributes": [
+            "[derive(Debug,Clone,Default,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbTableDetails\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbTableDetails\")]\npub struct TableDetails",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "TableDetails",
+          "is_test": false
+        },
+        {
+          "id": "L250:DbPersistence",
+          "name": "DbPersistence",
+          "kind": "enum",
+          "line": 250,
+          "end_line": 254,
+          "attributes": [
+            "[derive(Debug,Clone,Copy,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub enum DbPersistence",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "DbPersistence",
+          "is_test": false
+        },
+        {
+          "id": "L273:TableGrant",
+          "name": "TableGrant",
+          "kind": "struct",
+          "line": 273,
+          "end_line": 278,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbTableGrant\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbTableGrant\")]\npub struct TableGrant",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "TableGrant",
+          "is_test": false
+        },
+        {
+          "id": "L283:CompletionColumn",
+          "name": "CompletionColumn",
+          "kind": "struct",
+          "line": 283,
+          "end_line": 294,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbCompletionColumn\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbCompletionColumn\")]\npub struct CompletionColumn",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "CompletionColumn",
+          "is_test": false
+        },
+        {
+          "id": "L299:CompletionTable",
+          "name": "CompletionTable",
+          "kind": "struct",
+          "line": 299,
+          "end_line": 304,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbCompletionTable\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbCompletionTable\")]\npub struct CompletionTable",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "CompletionTable",
+          "is_test": false
+        },
+        {
+          "id": "L310:ForeignKey",
+          "name": "ForeignKey",
+          "kind": "struct",
+          "line": 310,
+          "end_line": 317,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbForeignKey\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbForeignKey\")]\npub struct ForeignKey",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "ForeignKey",
+          "is_test": false
+        },
+        {
+          "id": "L323:CompletionModel",
+          "name": "CompletionModel",
+          "kind": "struct",
+          "line": 323,
+          "end_line": 328,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbCompletion\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbCompletion\")]\npub struct CompletionModel",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "CompletionModel",
+          "is_test": false
+        },
+        {
+          "id": "L333:TablePage",
+          "name": "TablePage",
+          "kind": "struct",
+          "line": 333,
+          "end_line": 337,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbTablePage\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbTablePage\")]\npub struct TablePage",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "TablePage",
+          "is_test": false
+        },
+        {
+          "id": "L343:SessionContext",
+          "name": "SessionContext",
+          "kind": "struct",
+          "line": 343,
+          "end_line": 349,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbSessionContext\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbSessionContext\")]\npub struct SessionContext",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "SessionContext",
+          "is_test": false
+        },
+        {
+          "id": "L354:Databases",
+          "name": "Databases",
+          "kind": "struct",
+          "line": 354,
+          "end_line": 358,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbDatabases\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbDatabases\")]\npub struct Databases",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Databases",
+          "is_test": false
+        },
+        {
+          "id": "L361:DbManager",
+          "name": "DbManager",
+          "kind": "struct",
+          "line": 361,
+          "end_line": 387,
+          "attributes": [],
+          "signature": "pub struct DbManager",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "DbManager",
+          "is_test": false
+        },
+        {
+          "id": "L393:ConsoleId",
+          "name": "ConsoleId",
+          "kind": "struct",
+          "line": 393,
+          "end_line": 397,
+          "attributes": [
+            "[derive(Clone,Copy)]"
+          ],
+          "signature": "#[derive(Clone, Copy)]\npub struct ConsoleId<'a>",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "ConsoleId",
+          "is_test": false
+        },
+        {
+          "id": "L417:MAX_META_ROWS",
+          "name": "MAX_META_ROWS",
+          "kind": "const",
+          "line": 417,
+          "end_line": 417,
+          "attributes": [],
+          "signature": "const MAX_META_ROWS: usize = 100_000",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_META_ROWS",
+          "is_test": false
+        },
+        {
+          "id": "L419:MAX_SCHEMA_COMPLETION_ROWS",
+          "name": "MAX_SCHEMA_COMPLETION_ROWS",
+          "kind": "const",
+          "line": 419,
+          "end_line": 419,
+          "attributes": [],
+          "signature": "const MAX_SCHEMA_COMPLETION_ROWS: usize = 1_000_000",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_SCHEMA_COMPLETION_ROWS",
+          "is_test": false
+        },
+        {
+          "id": "L509:PREFIX",
+          "name": "PREFIX",
+          "kind": "const",
+          "line": 509,
+          "end_line": 509,
+          "attributes": [],
+          "signature": "const PREFIX: &str = \"jdbc:duckdb:\"",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "is_duckdb",
+              "line": 508
+            }
+          ],
+          "qualified_name": "is_duckdb::PREFIX",
+          "is_test": false
+        },
+        {
+          "id": "L517:MAX_CATALOG_ROWS",
+          "name": "MAX_CATALOG_ROWS",
+          "kind": "const",
+          "line": 517,
+          "end_line": 517,
+          "attributes": [],
+          "signature": "const MAX_CATALOG_ROWS: usize = 20_000",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "duckdb_catalog",
+              "line": 515
+            }
+          ],
+          "qualified_name": "duckdb_catalog::MAX_CATALOG_ROWS",
+          "is_test": false
+        },
+        {
+          "id": "L2272:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 2272,
+          "end_line": 2527,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Database tools: data sources ([`source`]), connections and statement",
+          "sha256": "24651db94a1b64ed2ccc9f8c9e87b0df5216077b95375e92ab8fa8536b860322"
+        },
+        {
+          "id": 2,
+          "line": 2,
+          "end_line": 2,
+          "kind": "line",
+          "text": "//! execution ([`conn`]), introspection, table data paging / editing ([`sql`])",
+          "sha256": "a30a1eb2240373a561ed99fce7ce90f717dbb635fbe7910977bcb14315b86b2e"
+        },
+        {
+          "id": 3,
+          "line": 3,
+          "end_line": 3,
+          "kind": "line",
+          "text": "//! and statement splitting ([`split`]), for SQLite, PostgreSQL and MySQL/MariaDB.",
+          "sha256": "5512bab3c01cc2df4e96cd6a3723292691212652277bb008b2b2122f0a0c7711"
+        },
+        {
+          "id": 4,
+          "line": 72,
+          "end_line": 72,
+          "kind": "line",
+          "text": "/// Schema objects other than tables and columns (Go to DDL, Drop).",
+          "sha256": "bf5b5fec2ae123e93ff4802d1c5177707193f1f2053030abd86b349e30aeb68d"
+        },
+        {
+          "id": 5,
+          "line": 88,
+          "end_line": 88,
+          "kind": "line",
+          "text": "/// `before`, `after`, `instead of`.",
+          "sha256": "cbe2b795f2831acac50856089583fbf32d68ff1fa60a74953152039cbd53fee6"
+        },
+        {
+          "id": 6,
+          "line": 90,
+          "end_line": 90,
+          "kind": "line",
+          "text": "/// `insert`, `update or delete`…",
+          "sha256": "ce127ea517baba98a6a8aa1431546a9daad90b611e51cbef274ea0acf5fb0ea3"
+        },
+        {
+          "id": 7,
+          "line": 99,
+          "end_line": 99,
+          "kind": "line",
+          "text": "/// `Function` or `Procedure`.",
+          "sha256": "bd080ed0eb5aa76b1e0d0b098ea9b6d760c1b56f84bf1a244a777039ca2d86e2"
+        },
+        {
+          "id": 8,
+          "line": 102,
+          "end_line": 102,
+          "kind": "line",
+          "text": "/// Result type of a function.",
+          "sha256": "6e9dd037866efa0921356c51c3f34b6e1201340245a2a835b93a76b05399d0b5"
+        },
+        {
+          "id": 9,
+          "line": 114,
+          "end_line": 114,
+          "kind": "line",
+          "text": "/// An Oracle package (its procedures and functions are not listed separately).",
+          "sha256": "2320b47212a6f9d5b68de4138be027790632ec30cb10ec41e8e202ac3aa31718"
+        },
+        {
+          "id": 10,
+          "line": 122,
+          "end_line": 122,
+          "kind": "line",
+          "text": "/// A schema's routines (procedures and functions), packages and sequences.",
+          "sha256": "a0e178a5f4d99bda6c24abc7903485a108a3fd4263b928549f459114fe928fcf"
+        },
+        {
+          "id": 11,
+          "line": 130,
+          "end_line": 130,
+          "kind": "line",
+          "text": "/// Objects of kinds only some databases have (Snowflake stages, streams, tasks…).",
+          "sha256": "14624b6f95326b5c73963b2a3200abc74c56ef4356fbef41a811be484b1581fb"
+        },
+        {
+          "id": 12,
+          "line": 135,
+          "end_line": 135,
+          "kind": "line",
+          "text": "/// A schema object the tree lists by name under a folder of its kind.",
+          "sha256": "4b04803ac95423701d14287d29e178903eeb71e70ce05d3523cb9130552c7ae0"
+        },
+        {
+          "id": 13,
+          "line": 140,
+          "end_line": 140,
+          "kind": "line",
+          "text": "/// `stage`, `stream`, `task`, `pipe`, `fileFormat`.",
+          "sha256": "77801a626c7620d2e2e62c04a1b7286fbd4567d3e4e90ff9e5244a80c8e58d9a"
+        },
+        {
+          "id": 14,
+          "line": 143,
+          "end_line": 143,
+          "kind": "line",
+          "text": "/// What the list says about it (a stage's type, a stream's table, a task's schedule).",
+          "sha256": "ca4cf9f0e2a2e7ee11d4e66936f6e0cde61e08e796f0654eb7b112409c104d77"
+        },
+        {
+          "id": 15,
+          "line": 153,
+          "end_line": 153,
+          "kind": "line",
+          "text": "/// The table's or view's comment; `None` when it has none, or the engine keeps no comments.",
+          "sha256": "9c5a9ebe572ac32079c4afec09d89a3e3f0f224ff9d3c8b658ed118137c0e652"
+        },
+        {
+          "id": 16,
+          "line": 168,
+          "end_line": 168,
+          "kind": "line",
+          "text": "/// `None` when it has none, or the engine keeps no comments.",
+          "sha256": "c0887d2d1717e6c98a5533813aa7589cac2113cff492654bf2837221bdcbecea"
+        },
+        {
+          "id": 17,
+          "line": 181,
+          "end_line": 181,
+          "kind": "line",
+          "text": "/// The key this index enforces; such an index is dropped with its constraint, not `drop index`.",
+          "sha256": "db611153560cc4a1f6041b7602fe66d312e2b021dc80cdfba845e3599687be6b"
+        },
+        {
+          "id": 18,
+          "line": 182,
+          "end_line": 182,
+          "kind": "line",
+          "text": "/// `None` for a plain index, and on engines that don't tell.",
+          "sha256": "8ac53f1eb4cae20f09ce0753203d12a3043c1e848ea945ef80b18d88b3c85a33"
+        },
+        {
+          "id": 19,
+          "line": 188,
+          "end_line": 188,
+          "kind": "line",
+          "text": "/// A table key backed by an index.",
+          "sha256": "770ae3adec0572a8ce8a68a40ea7e4dfcaaa8c3600ddf3e4c7b5c046934689de"
+        },
+        {
+          "id": 20,
+          "line": 197,
+          "end_line": 197,
+          "kind": "line",
+          "text": "/// The [`sql::indexes`] key column: `p` (primary key), `u` (unique constraint).",
+          "sha256": "f5277dc81a31f3bcc1bebc99031463560b353e1b505a592c71f7c4906018b98a"
+        },
+        {
+          "id": 21,
+          "line": 211,
+          "end_line": 211,
+          "kind": "line",
+          "text": "/// The table's comment; `None` when it has none, or the engine keeps no comments.",
+          "sha256": "b8333814157bdab4275a89762ffb7e352c760a53e94efe40075451a57ca27355"
+        },
+        {
+          "id": 22,
+          "line": 219,
+          "end_line": 219,
+          "kind": "line",
+          "text": "/// The role owning the table (PostgreSQL); `None` where the schema owns its tables.",
+          "sha256": "f951514aabd4318bde4e5ef3f899e43677fd949b21d8e655bd037ec4074f1771"
+        },
+        {
+          "id": 23,
+          "line": 223,
+          "end_line": 223,
+          "kind": "line",
+          "text": "/// The table's tablespace, the database's default one when it names none (PostgreSQL).",
+          "sha256": "b829f6bcf7cf19021f82a471bc1ff46e7bcd5508f241df5233512d98a0ac044e"
+        },
+        {
+          "id": 24,
+          "line": 227,
+          "end_line": 227,
+          "kind": "line",
+          "text": "/// The table access method (PostgreSQL's `heap`, …); `None` for a partitioned table, and on",
+          "sha256": "410cd0b7d74a70daf008f84e862f944d159bbff3fe00f133ffb3b83b3550ee30"
+        },
+        {
+          "id": 25,
+          "line": 228,
+          "end_line": 228,
+          "kind": "line",
+          "text": "/// the engines without one.",
+          "sha256": "f1990684b90caba8d85acc8149f25324bf5f221486615e3e8ea07ec7e405b97d"
+        },
+        {
+          "id": 26,
+          "line": 232,
+          "end_line": 232,
+          "kind": "line",
+          "text": "/// The storage parameters set on the table, as `(name, value)`: PostgreSQL's reloptions,",
+          "sha256": "66888b326744a2bf925ee63cbefa7a255f6f559434376decad0e5d27093108bb"
+        },
+        {
+          "id": 27,
+          "line": 233,
+          "end_line": 233,
+          "kind": "line",
+          "text": "/// its TOAST table's prefixed `toast.`. `None` on the engines without any.",
+          "sha256": "9b4e105b42193c85111aa9967ef29881210efc387457f192edf6f6986454b6ee"
+        },
+        {
+          "id": 28,
+          "line": 237,
+          "end_line": 237,
+          "kind": "line",
+          "text": "/// The partition key (`RANGE (created)`); `None` when the table isn't partitioned.",
+          "sha256": "c1babac9e749d1d33ec29b3192cf86fbd0de7a2fdb8b6d1f373e15f84b5a48ef"
+        },
+        {
+          "id": 29,
+          "line": 241,
+          "end_line": 241,
+          "kind": "line",
+          "text": "/// Whether the table is logged, unlogged or temporary (PostgreSQL).",
+          "sha256": "ffb4bf79439714281be06ed2ed7df4e5dd94c1e3cb349bd007ecfd18ae4c1c78"
+        },
+        {
+          "id": 30,
+          "line": 247,
+          "end_line": 247,
+          "kind": "line",
+          "text": "/// Whether a table's changes are written to the write-ahead log, and whether it outlives the session.",
+          "sha256": "29e57a967f4ccbe829e11e94be20528caf3f1b62956aca6846f87886cf14d800"
+        },
+        {
+          "id": 31,
+          "line": 257,
+          "end_line": 257,
+          "kind": "line",
+          "text": "/// PostgreSQL's `pg_class.relpersistence`.",
+          "sha256": "de477faaac3d4de4f745bcd22182fc032e522338ba94cc900edc10a2483978aa"
+        },
+        {
+          "id": 32,
+          "line": 268,
+          "end_line": 268,
+          "kind": "line",
+          "text": "/// One object privilege on a table: `grantee` may run `privilege` (`SELECT`, …), granted",
+          "sha256": "f1626b7ef23122fdb0bd34bb7e74eaf49a7e0c6b27b24da791324b66d5ab054f"
+        },
+        {
+          "id": 33,
+          "line": 269,
+          "end_line": 269,
+          "kind": "line",
+          "text": "/// by `grantor` (unknown on MySQL), and may grant it on when `grantable`.",
+          "sha256": "07c0addf3d61322c11234c7cdbc8db9720009d504cf501c561d4db14d24757db"
+        },
+        {
+          "id": 34,
+          "line": 288,
+          "end_line": 288,
+          "kind": "line",
+          "text": "/// Has a default (or is generated): optional in INSERT.",
+          "sha256": "f7308489d519da1519a668f76723c732e0c796d6ff7a8818eeaa3e633f027ff7"
+        },
+        {
+          "id": 35,
+          "line": 290,
+          "end_line": 290,
+          "kind": "line",
+          "text": "/// The column's comment; `None` when it has none, or the engine keeps no comments.",
+          "sha256": "fbd4614326319fe3ddcb84e9cbd76a86994c24e3d4c7e04334f07a07bfd9b97c"
+        },
+        {
+          "id": 36,
+          "line": 306,
+          "end_line": 306,
+          "kind": "line",
+          "text": "/// `schema.table (columns) REFERENCES ref_schema.ref_table (ref_columns)`.",
+          "sha256": "a19326fb36dfaa9ac36ce575db21b825fd3211ae81dbd6ba72424e5bdfc0c850"
+        },
+        {
+          "id": 37,
+          "line": 319,
+          "end_line": 319,
+          "kind": "line",
+          "text": "/// The schema model SQL completion and resolution work from.",
+          "sha256": "694da42dd51a0e8746d3f88136a27d267308d021a4391878cd4fd00c39a1bf49"
+        },
+        {
+          "id": 38,
+          "line": 324,
+          "end_line": 324,
+          "kind": "line",
+          "text": "/// Schema unqualified names resolve to.",
+          "sha256": "42bdf341fe4e05bd09103610dd9d6a17d81e9d2af5af9809c58a17c324877a89"
+        },
+        {
+          "id": 39,
+          "line": 339,
+          "end_line": 339,
+          "kind": "line",
+          "text": "/// What a Snowflake session computes with and acts as, and what it may switch to.",
+          "sha256": "c4b12362009009ed42f9f712a2dacf682dec6d6a3a484aa27fe306a832100531"
+        },
+        {
+          "id": 40,
+          "line": 344,
+          "end_line": 344,
+          "kind": "line",
+          "text": "/// Empty: no warehouse is in use.",
+          "sha256": "7d7fe8210971f5e22e02051f3b06753ea66ae07c3ea128a7ea7858224dc8c6fb"
+        },
+        {
+          "id": 41,
+          "line": 355,
+          "end_line": 355,
+          "kind": "line",
+          "text": "/// The database the data source connects to (its setting, or the server default).",
+          "sha256": "85701b3781e810d4f43163af202d4186845d9e9d6cb1c1bc302f81851e78d291"
+        },
+        {
+          "id": 42,
+          "line": 360,
+          "end_line": 360,
+          "kind": "line",
+          "text": "/// Connections of one project's data sources, keyed by connection target (see [`split_target`]).",
+          "sha256": "4476cddf3ad5124bb7f9bcbe3571c66d050efc6db98077031d31697190c69e53"
+        },
+        {
+          "id": 43,
+          "line": 366,
+          "end_line": 366,
+          "kind": "line",
+          "text": "/// App-wide SSH connections and host-key trust.",
+          "sha256": "160cc4c8d13eb0abf8330ed8072d69e932512af9b1a23efd8a3df10576b373d6"
+        },
+        {
+          "id": 44,
+          "line": 369,
+          "end_line": 369,
+          "kind": "line",
+          "text": "/// Directory of the global data sources and their saved passwords ([`DbManager::with_global_sources`]).",
+          "sha256": "52a46a024a0739e347c4923b3d8e6faf8748442a08d89053df66be8db50b1174"
+        },
+        {
+          "id": 45,
+          "line": 372,
+          "end_line": 372,
+          "kind": "line",
+          "text": "/// What introspection read of each data source, kept between runs.",
+          "sha256": "70cef658e5c72d02593878565875ef6988a1139e944cc8eb60f13e8b7236652b"
+        },
+        {
+          "id": 46,
+          "line": 374,
+          "end_line": 374,
+          "kind": "line",
+          "text": "/// Records executed statements in the history off the async threads, in order.",
+          "sha256": "6e6912f7b2c4ca1cc42cdd8b16007c997de8c8d1663bb36197d9fa4ed9d01319"
+        },
+        {
+          "id": 47,
+          "line": 376,
+          "end_line": 376,
+          "kind": "line",
+          "text": "/// Passwords entered this session (not saved, or not yet), by credential key.",
+          "sha256": "f36fb4b4f0fec7a9bf3cfbd07f009fd44e55043539c1bf93170d6f688d0c836f"
+        },
+        {
+          "id": 48,
+          "line": 378,
+          "end_line": 378,
+          "kind": "line",
+          "text": "/// Manual-commit data sources, each with the connection of its open",
+          "sha256": "9ac3fc47573fd1f9cce958564788af0b85a97c40e4210984fbdd218d64d4998e"
+        },
+        {
+          "id": 49,
+          "line": 379,
+          "end_line": 379,
+          "kind": "line",
+          "text": "/// transaction (taken by the first statement after a commit / rollback).",
+          "sha256": "aa2911ef8471b121230d9519ca06b229a463ec5a2dd3e95c02e4eff429017456"
+        },
+        {
+          "id": 50,
+          "line": 381,
+          "end_line": 381,
+          "kind": "line",
+          "text": "/// Result pages read on from where the previous page stopped, not by running the statement again.",
+          "sha256": "83457b5c76fb3e63b8b389bee0945aa229d1ff83cb278b4714ae301c2b55a0a8"
+        },
+        {
+          "id": 51,
+          "line": 384,
+          "end_line": 384,
+          "kind": "line",
+          "text": "/// The data sources as last read from disk, for [`DbManager::reconcile_sources`]",
+          "sha256": "72d4992ca0790065f82f55e4b37e0ec45bf5af62507b66b0bf1745ceb2a073ee"
+        },
+        {
+          "id": 52,
+          "line": 385,
+          "end_line": 385,
+          "kind": "line",
+          "text": "/// (`None` until [`DbManager::watch_sources`]).",
+          "sha256": "0576421c35d788872097a418041db239abcd8b8596ec346b15198b581dbafda2"
+        },
+        {
+          "id": 53,
+          "line": 391,
+          "end_line": 391,
+          "kind": "line",
+          "text": "/// A SQL editor's connection identity within the owning project's lifetime.",
+          "sha256": "76f000fcbb46d992a1e2f4ec4c72045ab0e1a7952b5a2ce8ddede1a8ce0e5934"
+        },
+        {
+          "id": 54,
+          "line": 418,
+          "end_line": 418,
+          "kind": "line",
+          "text": "/// Completion columns of the default schema, which are read without the shared cap.",
+          "sha256": "748159adfb5e8d723692f1961885292b1eb38a45f2c1500aa1ad48001f17b6f7"
+        },
+        {
+          "id": 55,
+          "line": 421,
+          "end_line": 421,
+          "kind": "line",
+          "text": "/// Rows of catalog query `q`, run again as [`sql::postgres_legacy`] when a PostgreSQL server's",
+          "sha256": "243a3695a5209b146571e68034bbcc4c05a7963e8feb67c977e76998f96d5757"
+        },
+        {
+          "id": 56,
+          "line": 422,
+          "end_line": 422,
+          "kind": "line",
+          "text": "/// catalog lacks a column it reads (openGauss, PostgreSQL 9).",
+          "sha256": "116e1acba109be3d41245baff890008adb7bd76ad0ba878f4672af0c6ce0d29d"
+        },
+        {
+          "id": 57,
+          "line": 433,
+          "end_line": 433,
+          "kind": "line",
+          "text": "/// One [`sql::table_properties`] row into `details`.",
+          "sha256": "048720198a8275ec82ebe8706884cab6dab350df80b9189680b5bdf50085591c"
+        },
+        {
+          "id": 58,
+          "line": 456,
+          "end_line": 456,
+          "kind": "line",
+          "text": "/// Groups [`sql::foreign_keys`] rows into keys; a missing ref column (SQLite's",
+          "sha256": "dbda1829fec812bff40009eea814e1ecb66ccae50b17cf1c356a42f9a70b7d6e"
+        },
+        {
+          "id": 59,
+          "line": 457,
+          "end_line": 457,
+          "kind": "line",
+          "text": "/// implicit primary key reference) takes the referenced table's primary key.",
+          "sha256": "c965871432c41cf2e3f06096c32bbcda9e7d651a7ea391588840fa44f270365c"
+        },
+        {
+          "id": 60,
+          "line": 484,
+          "end_line": 484,
+          "kind": "line",
+          "text": "// Resolved by the caller (or dropped) when there is no table list.",
+          "sha256": "83dc1b65e6de4cca50875a67624cb8ba369c5158f50dc70b9720db00462c0708"
+        },
+        {
+          "id": 61,
+          "line": 494,
+          "end_line": 494,
+          "kind": "line",
+          "text": "/// Connection target: a data source id (its configured database), or",
+          "sha256": "df3c7815e571e1dc23c59a39bc3ffa464d038722cbd39f36031685bc8d77deb8"
+        },
+        {
+          "id": 62,
+          "line": 495,
+          "end_line": 495,
+          "kind": "line",
+          "text": "/// `<id>:<database>` for another database of the same server. Data source ids",
+          "sha256": "c04b9fb55dc17fefe6c2b141283a4dbd48159b498dba45c2daf73acd7fe85bc0"
+        },
+        {
+          "id": 63,
+          "line": 496,
+          "end_line": 496,
+          "kind": "line",
+          "text": "/// never contain `:`.",
+          "sha256": "9b2617d64daa33982a669c9bb9f09666429e53b71bd92b3eed6f34dcda50e91f"
+        },
+        {
+          "id": 64,
+          "line": 497,
+          "end_line": 497,
+          "kind": "line",
+          "text": "/// Snowflake is HTTPS to a named host: a tunnel's local end cannot pass its certificate check.",
+          "sha256": "0ca0c940a154f86872f3ef58e7b059624fbf6b12326357b99fd9f2f9b7b08b43"
+        },
+        {
+          "id": 65,
+          "line": 502,
+          "end_line": 502,
+          "kind": "line",
+          "text": "/// The database host and port the SSH host forwards to.",
+          "sha256": "93e1d2edbd726915e295c3a7afec4aebb6bd07bdfeb8316f96791f0f3eaddc20"
+        },
+        {
+          "id": 66,
+          "line": 516,
+          "end_line": 516,
+          "kind": "line",
+          "text": "// List empty schemas too and put all schema names before the bounded table rows.",
+          "sha256": "e1e434f84c165cae180ecf510f866b4b7e75e669c25715ce924cd0c828d92e98"
+        },
+        {
+          "id": 67,
+          "line": 558,
+          "end_line": 558,
+          "kind": "line",
+          "text": "/// Says which leg failed when the database is unreachable from the SSH host.",
+          "sha256": "bded2c0a92385fc586d631abf85e73f4bf9f029cc8f00315a43f4dfdaba9a85a"
+        },
+        {
+          "id": 68,
+          "line": 568,
+          "end_line": 568,
+          "kind": "line",
+          "text": "/// Options › Run keep-alive query: pings the pool until it is closed or dropped",
+          "sha256": "8c21bd2388a868c9896654a44e1b4fae5cff7bbd1f1c9cb07ca69b1d9a669f99"
+        },
+        {
+          "id": 69,
+          "line": 569,
+          "end_line": 569,
+          "kind": "line",
+          "text": "/// (a dropped SSH tunnel or an idle-killing proxy stays alive meanwhile).",
+          "sha256": "1951ee09348a65abbe4f3134bf87d12d7d37732312bbd99fe9769b1a46fe654a"
+        },
+        {
+          "id": 70,
+          "line": 586,
+          "end_line": 586,
+          "kind": "line",
+          "text": "/// Rolls back a session's transaction and releases its connection.",
+          "sha256": "ad388489bdbaef78938e96315a75d982db7d4e56f73f07bd398104cb282fc64f"
+        },
+        {
+          "id": 71,
+          "line": 592,
+          "end_line": 592,
+          "kind": "line",
+          "text": "/// `passwords` / `history` are the app-wide files of saved passwords",
+          "sha256": "deeada2c85a1bfb216e74e4a30d4c9ebc6bbe6886e3c22a1dfc57f3198577434"
+        },
+        {
+          "id": 72,
+          "line": 593,
+          "end_line": 593,
+          "kind": "line",
+          "text": "/// ([`SecretStore`]) and query history ([`HistoryStore`]).",
+          "sha256": "f4fbbc7e553797b4ca1b2949b6b6c8338c8e3a240af79dfce8954d8d8a9d9f3f"
+        },
+        {
+          "id": 73,
+          "line": 595,
+          "end_line": 595,
+          "kind": "line",
+          "text": "// Beside the query history, in the app data directory.",
+          "sha256": "117fc2f82cee8b7f0a495687f28f4d6ee55244c7866619cf8bedf319400ac08c"
+        },
+        {
+          "id": 74,
+          "line": 632,
+          "end_line": 632,
+          "kind": "line",
+          "text": "/// Also lists the global data sources stored in `dir` (the app data directory).",
+          "sha256": "8ace1cac22537597cb7ff63848fbbb9b1ef7a4be22c7b4d5b3f93e57025665f3"
+        },
+        {
+          "id": 75,
+          "line": 639,
+          "end_line": 639,
+          "kind": "line",
+          "text": "/// The project's data sources, then the global ones (a project one wins on the same id).",
+          "sha256": "a11c057d279cb4d1676587ca948efdb6136de95af297cfc07e0dee5129f900f6"
+        },
+        {
+          "id": 76,
+          "line": 655,
+          "end_line": 655,
+          "kind": "line",
+          "text": "/// Where the saved passwords of data source `id` live: app-wide for a global one.",
+          "sha256": "1466e08b3fc8ed0196912d8fd3d7241f686006323c24310efc2a1321c0b736e3"
+        },
+        {
+          "id": 77,
+          "line": 695,
+          "end_line": 695,
+          "kind": "line",
+          "text": "/// The connection settings of target `target` ([`DataSource::resolved`]), with",
+          "sha256": "06fba7e6985c75f0e796bc5ed1b7296983a67359ef5228f5f0aba67588bf8dc3"
+        },
+        {
+          "id": 78,
+          "line": 696,
+          "end_line": 696,
+          "kind": "line",
+          "text": "/// its database for `<id>:<database>`.",
+          "sha256": "da744b9fbb574ad1f6cf94a797ec1612e28dd80fe03de4603c33ec15358d9246"
+        },
+        {
+          "id": 79,
+          "line": 709,
+          "end_line": 709,
+          "kind": "line",
+          "text": "/// Saves the data source list, preserving connections when only visibility rules change.",
+          "sha256": "debdcf913513e269948fa611a464d7e010358425c4fb8e2c7c76292bf3e93462"
+        },
+        {
+          "id": 80,
+          "line": 710,
+          "end_line": 710,
+          "kind": "line",
+          "text": "/// Global ones (`global`) go to the app-wide list, the others to the project's.",
+          "sha256": "76740cf483d9d8489c34fda8fb68be1fc23dc45dcebd8c5c8045ce3d6be47ea8"
+        },
+        {
+          "id": 81,
+          "line": 722,
+          "end_line": 722,
+          "kind": "line",
+          "text": "// Retain the credential scope even when URL-only settings supplied the old authenticator.",
+          "sha256": "881726e4684b3fa6275cdf699727795ac677bd990b865b4c8874c6d1e063f2e7"
+        },
+        {
+          "id": 82,
+          "line": 729,
+          "end_line": 729,
+          "kind": "line",
+          "text": "// Rewritten only when it changes: other projects' windows edit the same file.",
+          "sha256": "724e8d33a985f6e63814dbd87019c9b9efc00ff5347c2913b593391e1a2efe98"
+        },
+        {
+          "id": 83,
+          "line": 769,
+          "end_line": 769,
+          "kind": "line",
+          "text": "// Made global or project-level: its saved passwords move along.",
+          "sha256": "a477726e1ae6dff565e8dca342e6fafad49664dcbb5cfb99033c98cd94a28e63"
+        },
+        {
+          "id": 84,
+          "line": 784,
+          "end_line": 784,
+          "kind": "line",
+          "text": "// Our own write is not reported as an edit on disk.",
+          "sha256": "ab219b2144341aa7832e0ba8ea1dc414bec27387784f49c6b8cba1ded204f014"
+        },
+        {
+          "id": 85,
+          "line": 791,
+          "end_line": 791,
+          "kind": "line",
+          "text": "/// Updates one scope of a source's visibility against its latest saved rules.",
+          "sha256": "8d58602f50a5f49502cb9c0867cc7ce946356940d09084e40e04cfeb235181e8"
+        },
+        {
+          "id": 86,
+          "line": 816,
+          "end_line": 816,
+          "kind": "line",
+          "text": "/// Watches the data source files (the project's and the global one) for edits made",
+          "sha256": "fffca37484a4584818c9b0817ee9efe9d3b5a072c11032cd877afc29e20eb089"
+        },
+        {
+          "id": 87,
+          "line": 817,
+          "end_line": 817,
+          "kind": "line",
+          "text": "/// outside the IDE; `on_change` runs on a background thread once they settle, and",
+          "sha256": "49aac989188ec10fc2610f5835a51e5bd21d6ff866419eeb67e48228d873b3cc"
+        },
+        {
+          "id": 88,
+          "line": 818,
+          "end_line": 818,
+          "kind": "line",
+          "text": "/// should call [`DbManager::reconcile_sources`]. Stops when the result is dropped.",
+          "sha256": "07051581fdb2df239bc710b798dc6641eeeff2671f2c275932d2162e2c6d8fff"
+        },
+        {
+          "id": 89,
+          "line": 824,
+          "end_line": 824,
+          "kind": "line",
+          "text": "/// Re-reads the data sources after their files changed on disk and closes affected",
+          "sha256": "ecd51cb4ad43b1df9cd57bdb08385c09082e0d7f770b623ba8f0c1fca9728a70"
+        },
+        {
+          "id": 90,
+          "line": 825,
+          "end_line": 825,
+          "kind": "line",
+          "text": "/// connections as on [`DbManager::save_sources`] (saved passwords stay, the source",
+          "sha256": "0b12574e0905b2b7b7684797555484f57d1946d4cea5c7ff5a37984e27aa2dda"
+        },
+        {
+          "id": 91,
+          "line": 826,
+          "end_line": 826,
+          "kind": "line",
+          "text": "/// may come back). Returns whether the list the tree",
+          "sha256": "d9084d3e4ddc39e044b144994779e624acc559d67eef646313483a84795cbb64"
+        },
+        {
+          "id": 92,
+          "line": 827,
+          "end_line": 827,
+          "kind": "line",
+          "text": "/// shows changed, or the files no longer parse (the tree reports the error).",
+          "sha256": "cdfacdae695078c002ec7d43c7f76cc6859b3c1b1befcd227c95032ba80ae772"
+        },
+        {
+          "id": 93,
+          "line": 848,
+          "end_line": 848,
+          "kind": "line",
+          "text": "/// Remembers `password` for the session, and in the saved passwords when",
+          "sha256": "ca63a2152d6761f5ab0a96248a7dc68ba5e388280fc1eb8261298e4d9035cb29"
+        },
+        {
+          "id": 94,
+          "line": 849,
+          "end_line": 849,
+          "kind": "line",
+          "text": "/// the data source saves passwords (`None` forgets it).",
+          "sha256": "b5e705155c8d9cb73ebe4cb6cc5d5d54a3a6b17e83a03025cb31b9d90407461f"
+        },
+        {
+          "id": 95,
+          "line": 862,
+          "end_line": 862,
+          "kind": "line",
+          "text": "/// [`DbManager::set_password`] for the SSH password / key passphrase.",
+          "sha256": "dc8e4b632c4741efdb9e5b43610e8d757a85c02f8a57125e04fbe0fa4e041004"
+        },
+        {
+          "id": 96,
+          "line": 863,
+          "end_line": 863,
+          "kind": "line",
+          "text": "/// A data source using an SSH configuration sets that configuration's secret.",
+          "sha256": "104aa45246ab94b0ce884a994b104390268e33e5389f18236072a895629e2b84"
+        },
+        {
+          "id": 97,
+          "line": 894,
+          "end_line": 894,
+          "kind": "line",
+          "text": "// The session copy still works; the user is asked again next time.",
+          "sha256": "4187c57d403ce2cc0e37cc049fc75a848b5f390d4c9515f466499d465c919b08"
+        },
+        {
+          "id": 98,
+          "line": 907,
+          "end_line": 907,
+          "kind": "line",
+          "text": "// The OS may wait for the user to unlock the credential store. A cancelled connection",
+          "sha256": "7763c42884bbca747b38d26c20490503ad5fd34c8661ece9247d30b08e2c0868"
+        },
+        {
+          "id": 99,
+          "line": 908,
+          "end_line": 908,
+          "kind": "line",
+          "text": "// must be able to stop waiting without starting its helper when the prompt is answered.",
+          "sha256": "4e62d44aab5716fb0d366a5d3f44923736904fb3567bed558d8c5c5fb76f0288"
+        },
+        {
+          "id": 100,
+          "line": 926,
+          "end_line": 926,
+          "kind": "line",
+          "text": "/// Trusts the host key that failed the last connection of `id` (adds it to `known_hosts`).",
+          "sha256": "ef5b6879ad156ce71df2521af340aa7ef689ccd8296037220c740eb49d30b40d"
+        },
+        {
+          "id": 101,
+          "line": 938,
+          "end_line": 938,
+          "kind": "line",
+          "text": "/// Key of the unknown host keys of data source `id`'s own SSH settings.",
+          "sha256": "6a2fa91e5d88f6dab530f6c93f569737e65fbc530b20b81355361244230d2b7e"
+        },
+        {
+          "id": 102,
+          "line": 943,
+          "end_line": 943,
+          "kind": "line",
+          "text": "/// How the SSH host of `ssh` is shown in errors.",
+          "sha256": "73be7e17130838e66b7fc1b2e90ef90eabbecd0f2dd98deef21f0254701bcd4b"
+        },
+        {
+          "id": 103,
+          "line": 951,
+          "end_line": 951,
+          "kind": "line",
+          "text": "/// The SSH session the tunnel of `source` goes through: its shared SSH configuration's, or one",
+          "sha256": "6c0e194205f311ebea9519be0cbb9f81913783b89a2b452919fb6a9a81dde8c4"
+        },
+        {
+          "id": 104,
+          "line": 952,
+          "end_line": 952,
+          "kind": "line",
+          "text": "/// opened with the settings typed in the data source.",
+          "sha256": "3a547d339feca050c9c3624d580c3e5120057ebb6b8fdc55ed76899fc3f47630"
+        },
+        {
+          "id": 105,
+          "line": 984,
+          "end_line": 984,
+          "kind": "line",
+          "text": "/// Data Source › SSH/SSL › Test SSH Tunnel: logs in to the SSH host and checks that it reaches",
+          "sha256": "d32394b59251f18411c3e1a34815eaf9d83890fdf2b6fff0dbce4d6648cfad6f"
+        },
+        {
+          "id": 106,
+          "line": 985,
+          "end_line": 985,
+          "kind": "line",
+          "text": "/// the database host and port, without logging in to the database.",
+          "sha256": "025527c64f208a8dcdd3ded01e1eaabd630d40f8d89e0c7531a201b74ee6f97f"
+        },
+        {
+          "id": 107,
+          "line": 999,
+          "end_line": 999,
+          "kind": "line",
+          "text": "/// Connects with `source` as given (not necessarily saved): Test Connection.",
+          "sha256": "1e73607f2ba60174bd9c630f14b978b8458543146889fcd1d754b134998eebbc"
+        },
+        {
+          "id": 108,
+          "line": 1053,
+          "end_line": 1053,
+          "kind": "line",
+          "text": "// On the session the login opened: metadata has its own, which would sign in again.",
+          "sha256": "00773bd13194e9a5652ec1e01eb4e6f1f74852b68b58ad89a23bbf7aff354d74"
+        },
+        {
+          "id": 109,
+          "line": 1072,
+          "end_line": 1072,
+          "kind": "line",
+          "text": "/// Runs `job` with the client tool at `executable` against target `id`, connected like the",
+          "sha256": "483fec1ad5502809c027255bc82c12e0690f411518860ffdb4decbd4924f454c"
+        },
+        {
+          "id": 110,
+          "line": 1073,
+          "end_line": 1073,
+          "kind": "line",
+          "text": "/// data source (through its SSH tunnel, with its SSL settings and password), until it exits",
+          "sha256": "acb101c42fdda9f4e7fd71af78ad15eec48309beacfbc3af58422f9bd59688d3"
+        },
+        {
+          "id": 111,
+          "line": 1074,
+          "end_line": 1074,
+          "kind": "line",
+          "text": "/// or `cancel` fires. Connects first, so a missing password fails the way it does for a",
+          "sha256": "20e467ebbb817046e2aae6c4fd404b06eb0c15c11c848d438f451dfb206cf026"
+        },
+        {
+          "id": 112,
+          "line": 1075,
+          "end_line": 1075,
+          "kind": "line",
+          "text": "/// console. Returns the exit code.",
+          "sha256": "f65e78a6a3a48621ecd9ecd74e382c161fcd9e2ce2cfdc29ba168fbaef976480"
+        },
+        {
+          "id": 113,
+          "line": 1092,
+          "end_line": 1092,
+          "kind": "line",
+          "text": "// Keep the same route as the connected pool for the entire tool invocation.",
+          "sha256": "de7a84f7318723b8a8bb01ccb1be4fb757be1b92eed7b39900f1017c715f802e"
+        },
+        {
+          "id": 114,
+          "line": 1098,
+          "end_line": 1098,
+          "kind": "line",
+          "text": "// libpq gives PGHOSTADDR precedence over --host when choosing the TCP peer.",
+          "sha256": "7dfbd587305314aef3ef2d41fc514ca9bee417417e1877f7784e8eac57b3b377"
+        },
+        {
+          "id": 115,
+          "line": 1104,
+          "end_line": 1104,
+          "kind": "line",
+          "text": "/// The command [`DbManager::run_tool`] would run, for the dialogs' preview: the data source's",
+          "sha256": "efb28cbc01c639f46c0fba60ea5c5c104233fc90dd3dba58509f27f2ccc9f885"
+        },
+        {
+          "id": 116,
+          "line": 1105,
+          "end_line": 1105,
+          "kind": "line",
+          "text": "/// own host and port (not a tunnel's local end), and no password.",
+          "sha256": "0a6eb0b6c3c0b53ef6adb936b0f4b2f7d66ea70aa42ac4955376a3a12d20de8a"
+        },
+        {
+          "id": 117,
+          "line": 1112,
+          "end_line": 1112,
+          "kind": "line",
+          "text": "/// The PostgreSQL server's `server_version_num` (`150013` for 15.13).",
+          "sha256": "a29b68c89d79d791833d4e42e08e32e75d3ff2b38134b0725f5d1ee993839d4a"
+        },
+        {
+          "id": 118,
+          "line": 1126,
+          "end_line": 1126,
+          "kind": "line",
+          "text": "/// Creates a database on the server of data source `id` by running `statement` on the data",
+          "sha256": "6f2dd4cc47003e36f758f4e3f560aa092f71a5c293d3e20762389c3a6e501686"
+        },
+        {
+          "id": 119,
+          "line": 1127,
+          "end_line": 1127,
+          "kind": "line",
+          "text": "/// source's own database, after closing the IDE's connections to `template`, the database",
+          "sha256": "ff05e4d8ab8075373e01bd507b394b438d360ee35a365deec60a8583aeea53d8"
+        },
+        {
+          "id": 120,
+          "line": 1128,
+          "end_line": 1128,
+          "kind": "line",
+          "text": "/// the server copies (PostgreSQL and SQL Server refuse to copy one that has sessions).",
+          "sha256": "2ebb3636647340f7597398c47d833abfc484f21cf85ed6bf60521aee458bd404"
+        },
+        {
+          "id": 121,
+          "line": 1140,
+          "end_line": 1140,
+          "kind": "line",
+          "text": "/// Drops `database` of the server of data source `id` by running `statement` on the data",
+          "sha256": "c93a5115877a79d06246f49932a13e546ea206b9091df2117cb1be5849bf7e4e"
+        },
+        {
+          "id": 122,
+          "line": 1141,
+          "end_line": 1141,
+          "kind": "line",
+          "text": "/// source's own database, after closing the IDE's connections to `database`.",
+          "sha256": "23a1365363d9aed3e968535b5cce285c91828292587866395784500a57d54e0d"
+        },
+        {
+          "id": 123,
+          "line": 1142,
+          "end_line": 1142,
+          "kind": "line",
+          "text": "/// Refuses the database the data source connects to and read-only data sources.",
+          "sha256": "95b96dadbf60ae5c7cafee1d322b975c6ba20df978b25b685f2dff117c0ab0ff"
+        },
+        {
+          "id": 124,
+          "line": 1157,
+          "end_line": 1157,
+          "kind": "line",
+          "text": "/// What databases this data source can see, including DuckDB's live attachments.",
+          "sha256": "4524504d9af990efe5bf03fb782d21836d826960eae8a625e203c302476d9f44"
+        },
+        {
+          "id": 125,
+          "line": 1196,
+          "end_line": 1196,
+          "kind": "line",
+          "text": "// `SHOW` needs no running warehouse and lists what the role may see. Columns: created_on, name…",
+          "sha256": "e0365a0888c0f555592f56bfbb128e82ee0ef4b319aca813f32c87e2022e3bd4"
+        },
+        {
+          "id": 126,
+          "line": 1219,
+          "end_line": 1219,
+          "kind": "line",
+          "text": "/// The schemas of `database` with their tables and views for qualified SQL completion.",
+          "sha256": "100fd2bf2a0c47ac046158d5838a9bb66d1fdadead920eca81170a9d0fe64c37"
+        },
+        {
+          "id": 127,
+          "line": 1220,
+          "end_line": 1220,
+          "kind": "line",
+          "text": "/// Snowflake's result is also saved ([`DbManager::saved_catalog`]) for the next run.",
+          "sha256": "4be573b9a7bf682ba0ce366f5d659fb084960791128db5b29bf3db472c77d7d7"
+        },
+        {
+          "id": 128,
+          "line": 1230,
+          "end_line": 1230,
+          "kind": "line",
+          "text": "// Completion still has it for this run.",
+          "sha256": "7925ce2653989effe2697d1151ef78c77dcf74835139851669015fb3d0e8ee52"
+        },
+        {
+          "id": 129,
+          "line": 1236,
+          "end_line": 1236,
+          "kind": "line",
+          "text": "/// What earlier introspection of data source `id` saved (`None`: never introspected).",
+          "sha256": "f25d0df0690f28f5c2eb3ff2142bca6e4b362cadfcd1b99e8c7f26055058465a"
+        },
+        {
+          "id": 130,
+          "line": 1237,
+          "end_line": 1237,
+          "kind": "line",
+          "text": "/// Read from disk: the data source is not connected to.",
+          "sha256": "ff1cae5b9c24e90bfc22ca316f4377bdd1dee163992684e208079a2747920b0e"
+        },
+        {
+          "id": 131,
+          "line": 1242,
+          "end_line": 1242,
+          "kind": "line",
+          "text": "/// Drops the saved databases of data source `id` that are not in `databases` any more.",
+          "sha256": "f6ba7944cb3bde710b8cfaec3676e02a1ddd8a7d7fb699a97cfa292fc56c8c36"
+        },
+        {
+          "id": 132,
+          "line": 1247,
+          "end_line": 1247,
+          "kind": "line",
+          "text": "/// Credential key of the single sign-on ID token of data source `id`.",
+          "sha256": "ae9f747f2ba77c7764a0c126dc48fe922cf10899f1ec2af6d3b1a2f0a2b3b7f6"
+        },
+        {
+          "id": 133,
+          "line": 1252,
+          "end_line": 1252,
+          "kind": "line",
+          "text": "/// Hands the saved single sign-on token of `source` to the driver, so it signs in without the browser.",
+          "sha256": "4c51c78873da0e26d44ce7e4fabad25f16f2be0779cb531b4d0c398609de8a5a"
+        },
+        {
+          "id": 134,
+          "line": 1262,
+          "end_line": 1262,
+          "kind": "line",
+          "text": "/// Keeps the token the last sign-in of `source` left in the credential store (or forgets a refused one).",
+          "sha256": "b877866e2a709344d076b5def11fd06bf88f84a7d0e622396aab55038e8618fb"
+        },
+        {
+          "id": 135,
+          "line": 1284,
+          "end_line": 1284,
+          "kind": "line",
+          "text": "/// The warehouse and role of the session of data source `id` (Snowflake), and its choices.",
+          "sha256": "aa1491afe7809e16f0fa5a9b671b46c222951577d5fdeca99fab84c7ead6a02c"
+        },
+        {
+          "id": 136,
+          "line": 1292,
+          "end_line": 1292,
+          "kind": "line",
+          "text": "/// Every schema (the Schemas tab picks the ones the tree shows); system schemas",
+          "sha256": "b80e9311a28d284b6dc174fcb792d0a751395451d4f60c030c7fa7a4adfd7040"
+        },
+        {
+          "id": 137,
+          "line": 1293,
+          "end_line": 1293,
+          "kind": "line",
+          "text": "/// only with [`DbIntrospection::show_system`].",
+          "sha256": "418fe59e0ede9a6f0b7715fe194b05e87cab041cf260c563ed2880dd336d1954"
+        },
+        {
+          "id": 138,
+          "line": 1410,
+          "end_line": 1410,
+          "kind": "line",
+          "text": "// SQLite keys that reference the primary key implicitly: look it up.",
+          "sha256": "70b4e66f3b7af351ef0a8af1a774f590a9ad56871929623ede7297e3aedc8108"
+        },
+        {
+          "id": 139,
+          "line": 1466,
+          "end_line": 1466,
+          "kind": "line",
+          "text": "/// The object privileges granted on `table`; empty, without a query, on the engines",
+          "sha256": "8e52f4805e9321357127e3e4f3ebfee81a22a704a1fb4bb100b5ba32d62dd0fe"
+        },
+        {
+          "id": 140,
+          "line": 1467,
+          "end_line": 1467,
+          "kind": "line",
+          "text": "/// [`sql::table_grants`] doesn't cover.",
+          "sha256": "62f54b8a9697162769d9d87360e09b2cbfb1b071f2fd755a1ffee0e57930676f"
+        },
+        {
+          "id": 141,
+          "line": 1488,
+          "end_line": 1488,
+          "kind": "line",
+          "text": "/// The routines and sequences of `schema`.",
+          "sha256": "c198db521d9673e7b60df23ac19601f2be26c7afa04882c40e919b458f66cce0"
+        },
+        {
+          "id": 142,
+          "line": 1539,
+          "end_line": 1539,
+          "kind": "line",
+          "text": "/// The definition of a routine (every overload), package (spec and body), trigger or sequence.",
+          "sha256": "9c94466aa1703427b1d22d0f82ef6214bffe12e6f2d2ce05ff32a06cd3e7db48"
+        },
+        {
+          "id": 143,
+          "line": 1556,
+          "end_line": 1556,
+          "kind": "line",
+          "text": "// A spec-only package has no body: the spec alone still opens.",
+          "sha256": "cf192d464a0fcb322eef0683e15c524ca2d5bae418ab5bc61cbfd6edb7825409"
+        },
+        {
+          "id": 144,
+          "line": 1585,
+          "end_line": 1585,
+          "kind": "line",
+          "text": "/// The DDL of table or view `name`: SQLite's stored statements, MySQL's",
+          "sha256": "fb8319823102563f13c889c491044c17125da19145c5c5d1222d869517eb7348"
+        },
+        {
+          "id": 145,
+          "line": 1586,
+          "end_line": 1586,
+          "kind": "line",
+          "text": "/// `SHOW CREATE`, PostgreSQL's generated from the catalog.",
+          "sha256": "96b8af3089fdf39eeef65ee113e896f8fa022bb27653fa22bfa34226083688b5"
+        },
+        {
+          "id": 146,
+          "line": 1658,
+          "end_line": 1658,
+          "kind": "line",
+          "text": "// Views answer to their own object type on some accounts.",
+          "sha256": "d094a1edd063bd0083af057261ed36634c59a234f4673c47df195fca34787522"
+        },
+        {
+          "id": 147,
+          "line": 1752,
+          "end_line": 1752,
+          "kind": "line",
+          "text": "// The default schema is read in full: under a shared row cap, a schema with many",
+          "sha256": "484c4a0fa475fbce23355fc7ac4432e1815f5ac4fd6b5a5404ace44212c779d4"
+        },
+        {
+          "id": 148,
+          "line": 1753,
+          "end_line": 1753,
+          "kind": "line",
+          "text": "// tables lost the columns of the tables sorting last (#6118). Other schemas share the cap.",
+          "sha256": "f3d87c81aa5186502a3dac2afa289f4b4a64351f791f1252fa8eb9de932330c7"
+        },
+        {
+          "id": 149,
+          "line": 1788,
+          "end_line": 1788,
+          "kind": "line",
+          "text": "// Foreign keys are a nicety (JOIN completion): a server that refuses the catalog query still completes.",
+          "sha256": "b3cdc8dadf36044f44cf52d6d30d080e01a3890994fad03146fb35abe4cb002b"
+        },
+        {
+          "id": 150,
+          "line": 1801,
+          "end_line": 1801,
+          "kind": "line",
+          "text": "/// Runs `statement` on `id` (in its open transaction in manual-commit mode),",
+          "sha256": "eba5ade409792f514475a71c652ad1323f4acbdfe832bc979f651826621e5612"
+        },
+        {
+          "id": 151,
+          "line": 1802,
+          "end_line": 1802,
+          "kind": "line",
+          "text": "/// recording it in the data source's query history.",
+          "sha256": "f9a8eaba9edb75a5eb669826e1aa5523842200cb4d2c2b909d5d11b85b038cd0"
+        },
+        {
+          "id": 152,
+          "line": 1813,
+          "end_line": 1813,
+          "kind": "line",
+          "text": "/// Refuses transaction control anywhere in a guarded console script before running its first statement.",
+          "sha256": "da8b7bf299ab8cd6a32c5fb022da2fce1121ddc6a2cec14f67ac2fd90d153f30"
+        },
+        {
+          "id": 153,
+          "line": 1842,
+          "end_line": 1842,
+          "kind": "line",
+          "text": "/// [`execute`](Self::execute), reading past the first `skip` rows without keeping",
+          "sha256": "f31a9bd88ad047f06951868a401eb80c27ad78bb5db13072b49c20a12124c91f"
+        },
+        {
+          "id": 154,
+          "line": 1843,
+          "end_line": 1843,
+          "kind": "line",
+          "text": "/// them: a later page of a result, where only that page is decoded and returned.",
+          "sha256": "67c2521133bb9dac045aa3372d58910385ee99f2cce2872bf40aaf81bce26b98"
+        },
+        {
+          "id": 155,
+          "line": 1844,
+          "end_line": 1844,
+          "kind": "line",
+          "text": "/// `schema` is a query console's active context: the connection that runs the",
+          "sha256": "505604a4df64a99537252e9efcea7c4ba429a39f8d6215d05e29b0a7d89d678c"
+        },
+        {
+          "id": 156,
+          "line": 1845,
+          "end_line": 1845,
+          "kind": "line",
+          "text": "/// statement is put in it first, so unqualified names resolve there.",
+          "sha256": "02ce9ad44ed7dd47caf82b6914712d10b81b39f6fb7952a6db85c02f55e142a0"
+        },
+        {
+          "id": 157,
+          "line": 1858,
+          "end_line": 1858,
+          "kind": "line",
+          "text": "/// Executes in the originating editor's transaction or session when supported by the driver.",
+          "sha256": "78ab7ff8ead4ffe270bc4d48697072040925b9164ddeb64c18be78d5b04faa46"
+        },
+        {
+          "id": 158,
+          "line": 1881,
+          "end_line": 1881,
+          "kind": "line",
+          "text": "/// Row number `row` (from 0) of the result of `statement`, whole: what a page shows cut",
+          "sha256": "2975e4c0210f8a448dbf94687cfb9cbef847264700dc62535737fa82c7f56e78"
+        },
+        {
+          "id": 159,
+          "line": 1882,
+          "end_line": 1882,
+          "kind": "line",
+          "text": "/// short. It leaves the cursor of the result's pages where it stands, and is not recorded",
+          "sha256": "30f71db14ed93981ce249bedbb3ccef4e597433528fcf510e8e7ecc16851c21b"
+        },
+        {
+          "id": 160,
+          "line": 1883,
+          "end_line": 1883,
+          "kind": "line",
+          "text": "/// in the history (the statement already was).",
+          "sha256": "556d9ecb86d98e0b5952450539c2fccee97408865571422d94e359b67c2bf522"
+        },
+        {
+          "id": 161,
+          "line": 1907,
+          "end_line": 1907,
+          "kind": "line",
+          "text": "/// Closes the cursor that reads the pages of `statement` on `id` (its result tab was closed).",
+          "sha256": "3acc7d68726d7f063dd4d8fd14f7fb88c1fc2af8fb3069d7b3e422ad0c7672d9"
+        },
+        {
+          "id": 162,
+          "line": 1929,
+          "end_line": 1929,
+          "kind": "line",
+          "text": "/// The query history of data source `id`, newest first.",
+          "sha256": "c93bb3ebad275d82dcd06ec1dd62a65eae0a95dbd757cd1e99d8d6ddbbeb170b"
+        },
+        {
+          "id": 163,
+          "line": 1935,
+          "end_line": 1935,
+          "kind": "line",
+          "text": "/// Forgets statements of the query history of `id` (all of them for `None`).",
+          "sha256": "405659d4bd025a61142f50030a26d5681661680b1fef8de559398a5549b6db62"
+        },
+        {
+          "id": 164,
+          "line": 1943,
+          "end_line": 1943,
+          "kind": "line",
+          "text": "/// The execution plan of `statement` (explained, not run), in the console's",
+          "sha256": "6d02fe8ea061144fd281d3849063dd8e201f4a96ed09c5bb31842fda56f04d2f"
+        },
+        {
+          "id": 165,
+          "line": 1944,
+          "end_line": 1944,
+          "kind": "line",
+          "text": "/// active `schema` when it has one.",
+          "sha256": "0289810a6bdd7844919b1548062da06c8455f185393e181a0b2be9ffb6ab858f"
+        },
+        {
+          "id": 166,
+          "line": 1971,
+          "end_line": 1971,
+          "kind": "line",
+          "text": "// The driver can execute a whole script. Have DuckDB count its statements before prefixing EXPLAIN.",
+          "sha256": "60215e3f0be0de20ac5264b950457cc85fa2d95a10fbfd365938fad79436365a"
+        },
+        {
+          "id": 167,
+          "line": 1983,
+          "end_line": 1983,
+          "kind": "line",
+          "text": "// EXPLAIN PLAN writes PLAN_TABLE; the plan is read (and cleaned up) separately.",
+          "sha256": "5a4fb68f05fb7d9f135c6bf062bbab33fb91da67be71ffdb098528635fbc0b30"
+        },
+        {
+          "id": 168,
+          "line": 2027,
+          "end_line": 2027,
+          "kind": "line",
+          "text": "/// `paging`: whether the page may continue a cursor of `statement` (see `conn::cursor`).",
+          "sha256": "ad065d1d218ba2aa6e2b4b55cbbd09130d02569bc7d3e3b3e05bdb77fdb1110f"
+        },
+        {
+          "id": 169,
+          "line": 2065,
+          "end_line": 2065,
+          "kind": "line",
+          "text": "// A cursor's open statement could keep this one waiting (a lock), and would show data from before it.",
+          "sha256": "ef2509621b38f183001458471b6d1cb083a296c6708862f4ae2ac8ece5eb16a4"
+        },
+        {
+          "id": 170,
+          "line": 2090,
+          "end_line": 2090,
+          "kind": "line",
+          "text": "// Like `Pool::execute_from`, with the schema applied to the connection first.",
+          "sha256": "c534deb9b37c8887f81e5e63e0dfca9dfb4d9dd8f0dca9ec028b3077d3d273ab"
+        },
+        {
+          "id": 171,
+          "line": 2110,
+          "end_line": 2110,
+          "kind": "line",
+          "text": "/// Switches `id` between auto-commit and manual commit. Leaving manual",
+          "sha256": "af6aa5a5b9bc9eeecb4e1c06b9cafa5c99b872add83f9852225b66fcb0856c95"
+        },
+        {
+          "id": 172,
+          "line": 2111,
+          "end_line": 2111,
+          "kind": "line",
+          "text": "/// mode rolls back what was not committed.",
+          "sha256": "3efbc84df297394ecd3f0d8caca0083de86caf44978f90d410762ff31e2f3a1c"
+        },
+        {
+          "id": 173,
+          "line": 2130,
+          "end_line": 2130,
+          "kind": "line",
+          "text": "/// Commits (or rolls back) the open transaction of a manual-commit data source.",
+          "sha256": "c3dd007c8846012c4c7eedaf7acb13e28043f4ab1bb05692f3718be8d10f1483"
+        },
+        {
+          "id": 174,
+          "line": 2143,
+          "end_line": 2143,
+          "kind": "line",
+          "text": "/// Changes manual-commit mode for one PostgreSQL console. Returns whether it opened a new mode entry.",
+          "sha256": "d297136933a5d40c9ade154f7e7540e56ee5925da92c042132878128cda3e7c5"
+        },
+        {
+          "id": 175,
+          "line": 2158,
+          "end_line": 2158,
+          "kind": "line",
+          "text": "/// Commits or rolls back work held by this PostgreSQL console.",
+          "sha256": "5b194ba55c2c53fb30fb2fbfe07878bc26fa1a2c65251ca2e50e6f08a7d18ea5"
+        },
+        {
+          "id": 176,
+          "line": 2249,
+          "end_line": 2249,
+          "kind": "line",
+          "text": "/// Applies the table editor's pending changes in one transaction.",
+          "sha256": "02b83b0aa98f026e122fdde9e988eebabc31c6981b3ca1a153053933a996affc"
+        },
+        {
+          "id": 177,
+          "line": 2393,
+          "end_line": 2393,
+          "kind": "line",
+          "text": "// Test Connection can use the JDBC draft before the user saves it.",
+          "sha256": "5850408402051fc5ca5587c6ab7535f0b28cbe3f8c7a7883110e2a89318dfadc"
+        },
+        {
+          "id": 178,
+          "line": 2484,
+          "end_line": 2484,
+          "kind": "line",
+          "text": "// Made global: listed in the other project too, with its saved password.",
+          "sha256": "3f7d1ad15905ef9e12d33629214480e9d6ae3ee11fb1d24996b5b3c545f665e0"
+        },
+        {
+          "id": 179,
+          "line": 2493,
+          "end_line": 2493,
+          "kind": "line",
+          "text": "// Made project-level again: gone from the other project, the password stays with it.",
+          "sha256": "7eb2255447d4353b7416a8afefae09f4267a9722abee308d5d2dd66c2414d81f"
+        }
+      ]
+    },
+    {
       "module": "dbsql",
       "rank": 36,
       "source": "crates/ide-db/src/sql.rs",

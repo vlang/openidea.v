@@ -38,6 +38,7 @@ MODULES = (
     "vcscommands",
     "coresettings",
     "dapmanager",
+    "dbmanager",
     "dbsql",
     "gradlemodel",
     "childprocess",
@@ -63,6 +64,7 @@ OWNERSHIP_PREFIXES = {
     "vcscommands": "vcscommands",
     "coresettings": "coresettings",
     "dapmanager": "dapmanager",
+    "dbmanager": "dbmanager",
     "dbsql": "dbsql",
     "gradlemodel": "gradlemodel",
     "childprocess": "childprocess",
@@ -74,6 +76,8 @@ OWNERSHIP_PREFIXES = {
     "javacbuild": "javacbuild",
 }
 NEGATIVE = {
+    "dbmanager_moved_sources": ("use of moved value", "`sources`"),
+    "dbmanager_without_ownership": ("dbmanager requires v -ownership",),
     "agent_moved_prompt": ("use of moved value", "`prompt.text`"),
     "agent_move_borrowed_prompt": ("borrowed", "`prompt`"),
     "agent_without_ownership": ("agentmanager requires v -ownership",),

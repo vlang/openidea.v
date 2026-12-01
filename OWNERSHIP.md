@@ -3,7 +3,7 @@
 The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
 `vcscommands`, `coresettings`, `dapmanager`, `dbsql`, `gradlemodel`, `childprocess`, `languageregistry`,
-`runimport`, `toolregistry`, `gitcli`, `pluginsandbox`, and `javacbuild` modules require **`v -ownership`**.
+`dbmanager`, `runimport`, `toolregistry`, `gitcli`, `pluginsandbox`, and `javacbuild` modules require **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
 a compile error when the ownership build option is absent. The ordinary core
@@ -203,6 +203,27 @@ compiler can otherwise destroy an aliased source array when an inline map lookup
 with an `or` fallback is immediately cloned. The native repeated-read regressions
 check retained data and reject duplicate cleanup; the compiler and ownership
 checks remain unmodified.
+
+## Database manager ownership
+
+The rank 20 `dbmanager` port owns shared manager and pool state through
+`sync.arc.Arc`. Its dependency context remains alive for callbacks, published
+pools, watchers and the ordered history worker. Final manager release drains
+queued history before releasing that context. Retired pools are dropped outside
+the manager's state gate; a connection opened from invalidated source settings
+cannot be published afterward.
+
+Keep-alive workers retain `Weak` pool owners between ticks and release each
+temporary upgrade before waiting again. Held query connections have an explicit
+release path, and cancellation discards the connection before reporting the
+cancelled result. Console identities and source snapshots own their strings and
+containers instead of retaining temporary input views.
+
+The `dbmanager_positive` fixture checks independent source/console snapshots and
+shared manager lifetime. The `dbmanager_moved_sources` fixture requires rejection
+of source-list reuse after transfer; `dbmanager_without_ownership` requires the
+module's ownership-mode diagnostic. Runtime tests also check final callback-owner
+release, weak keep-alive lifetime, ordered history and concurrent invalidation.
 
 ## Ownership behavior, not just a compiler flag
 

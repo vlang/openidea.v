@@ -1,0 +1,2126 @@
+{
+  "schema": 1,
+  "source": "crates/ide-db/src/lib.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "module": "dbmanager",
+  "comment_ledger": "dbmanager/source_comments.v",
+  "functions": [
+    {
+      "rust_id": "L63:from_catalog",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/helpers_d_ownership.v",
+          "symbol": "table_kind_from_catalog"
+        }
+      ]
+    },
+    {
+      "rust_id": "L198:from_catalog",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/helpers_d_ownership.v",
+          "symbol": "key_kind_from_catalog"
+        }
+      ]
+    },
+    {
+      "rust_id": "L258:from_catalog",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/helpers_d_ownership.v",
+          "symbol": "persistence_from_catalog"
+        }
+      ]
+    },
+    {
+      "rust_id": "L400:new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/imported_types_d_ownership.v",
+          "symbol": "new_console"
+        }
+      ],
+      "notes": "The native constructor borrows and snapshots the two identity strings. An owned ConsoleId can safely cross synchronous native callback/worker boundaries; callers are never required to extend an input borrow."
+    },
+    {
+      "rust_id": "L404:expecting_manual",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/imported_types_d_ownership.v",
+          "symbol": "ConsoleId.expecting_manual"
+        }
+      ]
+    },
+    {
+      "rust_id": "L410:postgres_console_mode_changed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/helpers_d_ownership.v",
+          "symbol": "postgres_console_mode_changed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L423:catalog_rows",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/helpers_d_ownership.v",
+          "symbol": "catalog_rows"
+        }
+      ]
+    },
+    {
+      "rust_id": "L434:read_table_properties",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/helpers_d_ownership.v",
+          "symbol": "read_table_properties"
+        }
+      ]
+    },
+    {
+      "rust_id": "L452:flag",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/helpers_d_ownership.v",
+          "symbol": "flag"
+        }
+      ]
+    },
+    {
+      "rust_id": "L458:group_foreign_keys",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/helpers_d_ownership.v",
+          "symbol": "group_foreign_keys"
+        }
+      ]
+    },
+    {
+      "rust_id": "L498:tunneled",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/helpers_d_ownership.v",
+          "symbol": "tunneled"
+        }
+      ]
+    },
+    {
+      "rust_id": "L503:tunnel_target",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/helpers_d_ownership.v",
+          "symbol": "tunnel_target"
+        }
+      ]
+    },
+    {
+      "rust_id": "L508:is_duckdb",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/helpers_d_ownership.v",
+          "symbol": "is_duckdb"
+        }
+      ]
+    },
+    {
+      "rust_id": "L515:duckdb_catalog",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/helpers_d_ownership.v",
+          "symbol": "duckdb_catalog"
+        }
+      ]
+    },
+    {
+      "rust_id": "L543:split_target",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/helpers_d_ownership.v",
+          "symbol": "split_target"
+        }
+      ]
+    },
+    {
+      "rust_id": "L551:reject_duck_lake_password",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/helpers_d_ownership.v",
+          "symbol": "reject_duck_lake_password"
+        }
+      ]
+    },
+    {
+      "rust_id": "L559:through_tunnel",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/helpers_d_ownership.v",
+          "symbol": "through_tunnel"
+        }
+      ]
+    },
+    {
+      "rust_id": "L570:keep_alive",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/state_d_ownership.v",
+          "symbol": "keep_alive"
+        },
+        {
+          "file": "dbmanager/state_d_ownership.v",
+          "symbol": "keep_alive_worker"
+        }
+      ],
+      "notes": "Native worker retains only Weak[PoolCell] between delayed ticks, upgrades for one ping and releases the strong owner before waiting again."
+    },
+    {
+      "rust_id": "L587:end_session",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/state_d_ownership.v",
+          "symbol": "DbManager.end_session"
+        }
+      ]
+    },
+    {
+      "rust_id": "L594:new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/state_d_ownership.v",
+          "symbol": "with_dependencies"
+        },
+        {
+          "file": "dbmanager/state_d_ownership.v",
+          "symbol": "record_history"
+        }
+      ],
+      "notes": "Initializes native Arc-backed state, project-scoped store identities and the ordered history worker. Driver, keychain, source-file and history primitives come from explicit typed sibling-engine adapters."
+    },
+    {
+      "rust_id": "L633:with_global_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/state_d_ownership.v",
+          "symbol": "DbManager.with_global_sources"
+        }
+      ]
+    },
+    {
+      "rust_id": "L640:sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.sources"
+        }
+      ]
+    },
+    {
+      "rust_id": "L647:global_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.global_sources"
+        }
+      ]
+    },
+    {
+      "rust_id": "L656:saved_for",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.saved_for"
+        }
+      ]
+    },
+    {
+      "rust_id": "L665:store_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.store_of"
+        }
+      ]
+    },
+    {
+      "rust_id": "L672:non_password_snowflake",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.non_password_snowflake"
+        }
+      ]
+    },
+    {
+      "rust_id": "L681:jdbc_password_isolated",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.jdbc_password_isolated"
+        }
+      ]
+    },
+    {
+      "rust_id": "L691:password_key",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.password_key"
+        }
+      ]
+    },
+    {
+      "rust_id": "L697:source",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.source"
+        }
+      ]
+    },
+    {
+      "rust_id": "L711:save_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.save_sources"
+        },
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.write_sources"
+        }
+      ],
+      "notes": "Native save_sources plus write_sources preserve edit serialization, validation, source partitioning, credential migration/deletion, folder cleanup, visibility-only connection retention and watcher snapshots."
+    },
+    {
+      "rust_id": "L792:save_source_visibility",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.save_source_visibility"
+        }
+      ]
+    },
+    {
+      "rust_id": "L819:watch_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.watch_sources"
+        }
+      ]
+    },
+    {
+      "rust_id": "L828:reconcile_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.reconcile_sources"
+        }
+      ]
+    },
+    {
+      "rust_id": "L850:set_password",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.set_password"
+        }
+      ]
+    },
+    {
+      "rust_id": "L864:set_ssh_secret",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.set_ssh_secret"
+        }
+      ]
+    },
+    {
+      "rust_id": "L877:remember",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.remember"
+        }
+      ]
+    },
+    {
+      "rust_id": "L900:secret",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.secret"
+        }
+      ]
+    },
+    {
+      "rust_id": "L913:password",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.password"
+        }
+      ]
+    },
+    {
+      "rust_id": "L927:trust_ssh_host",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/connections_d_ownership.v",
+          "symbol": "DbManager.trust_ssh_host"
+        }
+      ]
+    },
+    {
+      "rust_id": "L939:host_key",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/connections_d_ownership.v",
+          "symbol": "DbManager.host_key"
+        }
+      ]
+    },
+    {
+      "rust_id": "L944:ssh_label",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/connections_d_ownership.v",
+          "symbol": "DbManager.ssh_label"
+        }
+      ]
+    },
+    {
+      "rust_id": "L953:ssh_session",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/connections_d_ownership.v",
+          "symbol": "DbManager.ssh_session"
+        }
+      ]
+    },
+    {
+      "rust_id": "L986:test_tunnel",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/connections_d_ownership.v",
+          "symbol": "DbManager.test_tunnel"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1000:test",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/connections_d_ownership.v",
+          "symbol": "DbManager.test"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1012:test_external_tunnel",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/connections_d_ownership.v",
+          "symbol": "DbManager.test_external_tunnel"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1017:test_connection",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/connections_d_ownership.v",
+          "symbol": "DbManager.test_connection"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1076:run_tool",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/connections_d_ownership.v",
+          "symbol": "DbManager.run_tool"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1106:tool_preview",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/connections_d_ownership.v",
+          "symbol": "DbManager.tool_preview"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1113:server_version",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/catalog_d_ownership.v",
+          "symbol": "DbManager.server_version"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1129:create_database",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/catalog_d_ownership.v",
+          "symbol": "DbManager.create_database"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1143:drop_database",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/catalog_d_ownership.v",
+          "symbol": "DbManager.drop_database"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1158:databases",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/catalog_d_ownership.v",
+          "symbol": "DbManager.databases"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1221:database_catalog",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/catalog_d_ownership.v",
+          "symbol": "DbManager.database_catalog"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1238:saved_catalog",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/catalog_d_ownership.v",
+          "symbol": "DbManager.saved_catalog"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1243:retain_catalog",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/catalog_d_ownership.v",
+          "symbol": "DbManager.retain_catalog"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1248:sso_credential",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "sso_credential"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1253:restore_sso",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.restore_sso"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1263:keep_sso",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/sources_d_ownership.v",
+          "symbol": "DbManager.keep_sso"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1285:session_context",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/catalog_d_ownership.v",
+          "symbol": "DbManager.session_context"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1294:schemas",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/catalog_d_ownership.v",
+          "symbol": "DbManager.schemas"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1307:tables",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/catalog_d_ownership.v",
+          "symbol": "DbManager.tables"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1330:duckdb_catalog_pool",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/catalog_d_ownership.v",
+          "symbol": "DbManager.duckdb_catalog_pool"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1338:catalog_table_details",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/catalog_d_ownership.v",
+          "symbol": "DbManager.catalog_table_details"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1349:table_details",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/catalog_d_ownership.v",
+          "symbol": "DbManager.table_details"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1354:table_details_on",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/catalog_d_ownership.v",
+          "symbol": "table_details_on"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1468:table_grants",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/catalog_d_ownership.v",
+          "symbol": "DbManager.table_grants"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1489:schema_objects",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/catalog_d_ownership.v",
+          "symbol": "DbManager.schema_objects"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1540:object_ddl",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/ddl_d_ownership.v",
+          "symbol": "DbManager.object_ddl"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1587:ddl",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/ddl_d_ownership.v",
+          "symbol": "DbManager.ddl"
+        },
+        {
+          "file": "dbmanager/ddl_d_ownership.v",
+          "symbol": "postgres_ddl"
+        }
+      ],
+      "notes": "Vendor dispatch and all selected-source catalog row conversions are native; the PostgreSQL branch is factored into postgres_ddl and reuses the independently translated dbsql DDL generator."
+    },
+    {
+      "rust_id": "L1730:completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/catalog_d_ownership.v",
+          "symbol": "DbManager.completion"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1803:execute",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.execute"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1814:validate_script",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.validate_script"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1818:validate_console_script",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.validate_console_script"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1846:execute_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.execute_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1860:execute_in_console",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.execute_in_console"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1884:read_row",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.read_row"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1895:read_console_row",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.read_console_row"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1908:release_result",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.release_result"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1912:release_console_result",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.release_console_result"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1922:remember_statement",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.remember_statement"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1930:history",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.history"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1936:remove_history",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.remove_history"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1945:explain",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.explain"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1955:explain_in_console",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.explain_in_console"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2014:run",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.run"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2029:run_paged",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.run_paged"
+        }
+      ],
+      "notes": "Driver dispatch, expected manual mode, scoped session selection, cursor release/resume/start, stale protected page rejection and cancelled held-connection discard are native. Only driver/cursor/held/session primitives are imported."
+    },
+    {
+      "rust_id": "L2112:set_manual_commit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.set_manual_commit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2131:finish_transaction",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.finish_transaction"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2144:set_postgres_console_manual",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.set_postgres_console_manual"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2159:finish_postgres_console_transaction",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.finish_postgres_console_transaction"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2174:table_page",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.table_page"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2190:catalog_table_page",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.catalog_table_page"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2207:table_page_on",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "table_page_on"
+        }
+      ],
+      "notes": "Native metadata, JDBC identifier safety, driver quoting, page selection and empty-result column fallback. JDBC table-select construction duplicates dbsql table_select without retaining an owning callback capture."
+    },
+    {
+      "rust_id": "L2250:apply_edits",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/execution_d_ownership.v",
+          "symbol": "DbManager.apply_edits"
+        }
+      ],
+      "notes": "Permission and driver checks precede connection acquisition; dbsql translates each edit and native sequencing delegates only the imported pool transaction primitive."
+    },
+    {
+      "rust_id": "L2277:manager",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/runtime_test.v",
+          "symbol": "manager"
+        }
+      ],
+      "notes": "Translated regression against deterministic typed imported primitives. Source/keychain/SSH/JDBC approval implementations belong to sibling files, so their fixture contracts are explicit and do not claim native driver, credential-store or external-process integration."
+    },
+    {
+      "rust_id": "L2285:external_tunnel_approval_binds_the_command_destination_and_local_scope",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/runtime_test.v",
+          "symbol": "test_external_tunnel_approval_binds_the_command_destination_and_local_scope"
+        }
+      ],
+      "notes": "Translated regression against deterministic typed imported primitives. Source/keychain/SSH/JDBC approval implementations belong to sibling files, so their fixture contracts are explicit and do not claim native driver, credential-store or external-process integration."
+    },
+    {
+      "rust_id": "L2335:external_tunnel_rejects_incompatible_modes_and_implicit_test",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/runtime_test.v",
+          "symbol": "test_external_tunnel_rejects_incompatible_modes_and_implicit_test"
+        }
+      ],
+      "notes": "Translated regression against deterministic typed imported primitives. Source/keychain/SSH/JDBC approval implementations belong to sibling files, so their fixture contracts are explicit and do not claim native driver, credential-store or external-process integration."
+    },
+    {
+      "rust_id": "L2362:saved_passwords_stay_off_disk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/runtime_test.v",
+          "symbol": "test_saved_passwords_stay_off_disk"
+        }
+      ],
+      "notes": "Translated regression against deterministic typed imported primitives. Source/keychain/SSH/JDBC approval implementations belong to sibling files, so their fixture contracts are explicit and do not claim native driver, credential-store or external-process integration."
+    },
+    {
+      "rust_id": "L2377:switching_from_snowflake_key_pair_keeps_the_jdbc_password_separate",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/runtime_test.v",
+          "symbol": "test_switching_from_snowflake_key_pair_keeps_the_jdbc_password_separate"
+        }
+      ],
+      "notes": "Translated regression against deterministic typed imported primitives. Source/keychain/SSH/JDBC approval implementations belong to sibling files, so their fixture contracts are explicit and do not claim native driver, credential-store or external-process integration."
+    },
+    {
+      "rust_id": "L2426:switching_from_snowflake_password_keeps_the_password",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/runtime_test.v",
+          "symbol": "test_switching_from_snowflake_password_keeps_the_password"
+        }
+      ],
+      "notes": "Translated regression against deterministic typed imported primitives. Source/keychain/SSH/JDBC approval implementations belong to sibling files, so their fixture contracts are explicit and do not claim native driver, credential-store or external-process integration."
+    },
+    {
+      "rust_id": "L2449:moves_plaintext_passwords_of_older_versions_off_disk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/runtime_test.v",
+          "symbol": "test_moves_plaintext_passwords_of_older_versions_off_disk"
+        }
+      ],
+      "notes": "Translated regression against deterministic typed imported primitives. Source/keychain/SSH/JDBC approval implementations belong to sibling files, so their fixture contracts are explicit and do not claim native driver, credential-store or external-process integration."
+    },
+    {
+      "rust_id": "L2464:global_data_sources_are_shared_by_projects_with_their_passwords",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/runtime_test.v",
+          "symbol": "test_global_data_sources_are_shared_by_projects_with_their_passwords"
+        }
+      ],
+      "notes": "Translated regression against deterministic typed imported primitives. Source/keychain/SSH/JDBC approval implementations belong to sibling files, so their fixture contracts are explicit and do not claim native driver, credential-store or external-process integration."
+    },
+    {
+      "rust_id": "L2500:clickhouse_rejects_manual_transactions_and_table_edits_without_connecting",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/runtime_test.v",
+          "symbol": "test_clickhouse_rejects_manual_transactions_and_table_edits_without_connecting"
+        }
+      ],
+      "notes": "Translated regression against deterministic typed imported primitives. Source/keychain/SSH/JDBC approval implementations belong to sibling files, so their fixture contracts are explicit and do not claim native driver, credential-store or external-process integration."
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L56:DbTableKind",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "DbTableKind"
+        }
+      ]
+    },
+    {
+      "rust_id": "L75:DbObjectKind",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "DbObjectKind"
+        }
+      ]
+    },
+    {
+      "rust_id": "L86:TriggerInfo",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "TriggerInfo"
+        }
+      ]
+    },
+    {
+      "rust_id": "L97:RoutineInfo",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "RoutineInfo"
+        }
+      ]
+    },
+    {
+      "rust_id": "L109:SequenceInfo",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "SequenceInfo"
+        }
+      ]
+    },
+    {
+      "rust_id": "L118:PackageInfo",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "PackageInfo"
+        }
+      ]
+    },
+    {
+      "rust_id": "L126:SchemaObjects",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "SchemaObjects"
+        }
+      ]
+    },
+    {
+      "rust_id": "L139:SchemaObject",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "SchemaObject"
+        }
+      ]
+    },
+    {
+      "rust_id": "L150:TableInfo",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "TableInfo"
+        }
+      ]
+    },
+    {
+      "rust_id": "L162:ColumnInfo",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "ColumnInfo"
+        }
+      ]
+    },
+    {
+      "rust_id": "L177:IndexInfo",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "IndexInfo"
+        }
+      ]
+    },
+    {
+      "rust_id": "L191:DbKeyKind",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "DbKeyKind"
+        }
+      ]
+    },
+    {
+      "rust_id": "L210:TableDetails",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "TableDetails"
+        }
+      ]
+    },
+    {
+      "rust_id": "L250:DbPersistence",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "DbPersistence"
+        }
+      ]
+    },
+    {
+      "rust_id": "L273:TableGrant",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "TableGrant"
+        }
+      ]
+    },
+    {
+      "rust_id": "L283:CompletionColumn",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "CompletionColumn"
+        }
+      ]
+    },
+    {
+      "rust_id": "L299:CompletionTable",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "CompletionTable"
+        }
+      ]
+    },
+    {
+      "rust_id": "L310:ForeignKey",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "ForeignKey"
+        }
+      ]
+    },
+    {
+      "rust_id": "L323:CompletionModel",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "CompletionModel"
+        }
+      ]
+    },
+    {
+      "rust_id": "L333:TablePage",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "TablePage"
+        }
+      ]
+    },
+    {
+      "rust_id": "L343:SessionContext",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "SessionContext"
+        }
+      ]
+    },
+    {
+      "rust_id": "L354:Databases",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/types_d_ownership.v",
+          "symbol": "Databases"
+        }
+      ]
+    },
+    {
+      "rust_id": "L361:DbManager",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/state_d_ownership.v",
+          "symbol": "DbManager"
+        }
+      ]
+    },
+    {
+      "rust_id": "L393:ConsoleId",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/imported_types_d_ownership.v",
+          "symbol": "ConsoleId"
+        }
+      ]
+    },
+    {
+      "rust_id": "L417:MAX_META_ROWS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/state_d_ownership.v",
+          "symbol": "max_meta_rows"
+        }
+      ]
+    },
+    {
+      "rust_id": "L419:MAX_SCHEMA_COMPLETION_ROWS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/state_d_ownership.v",
+          "symbol": "max_schema_completion_rows"
+        }
+      ]
+    },
+    {
+      "rust_id": "L509:PREFIX",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/helpers_d_ownership.v",
+          "symbol": "duckdb_prefix"
+        }
+      ]
+    },
+    {
+      "rust_id": "L517:MAX_CATALOG_ROWS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbmanager/helpers_d_ownership.v",
+          "symbol": "max_catalog_rows"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "ide_db sibling engine primitive: acquire",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_acquire"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: apply_context",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_apply_context"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: catalog_forget",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_catalog_forget"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: catalog_load",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_catalog_load"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: catalog_put",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_catalog_put"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: catalog_retain",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_catalog_retain"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: connection",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_connection"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: connection_error",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_connection_error"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: cursor",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_cursor"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: cursor_statement",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_cursor_statement"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: disconnect",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_disconnect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: endpoint",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_endpoint"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: endpoint_release",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_endpoint_release"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: external_approval",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_external_approval"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: external_config",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_external_config"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: held_release",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_held_release"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: history_add",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_history_add"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: history_list",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_history_list"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: history_remove",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_history_remove"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: jdbc_approval",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_jdbc_approval"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: jdbc_completion",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_jdbc_completion"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: load_folders",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_load_folders"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: load_sources",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_load_sources"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: metadata",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_metadata"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: open_pool",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_open_pool"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: oracle_plan_query",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_oracle_plan_query"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: plan_explain",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_plan_explain"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: plan_parse",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_plan_parse"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: pool_close",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_pool_close"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: pool_closed",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_pool_closed"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: pool_ping",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_pool_ping"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: pool_release",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_pool_release"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: query",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_query"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: resolve_source",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_resolve_source"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: resume",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_resume"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: rows",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_rows"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: save_folders",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_save_folders"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: save_sources",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_save_sources"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: secret_delete",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_secret_delete"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: secret_get",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_secret_get"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: secret_set",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_secret_set"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: session",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_session"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: snowflake_catalog",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_snowflake_catalog"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: snowflake_completion",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_snowflake_completion"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: snowflake_ddl",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_snowflake_ddl"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: snowflake_details",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_snowflake_details"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: snowflake_objects",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_snowflake_objects"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: snowflake_schemas",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_snowflake_schemas"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: snowflake_session",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_snowflake_session"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: snowflake_tables",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_snowflake_tables"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: ssh_config",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_ssh_config"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: ssh_connect",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_ssh_connect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: ssh_release",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_ssh_release"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: ssh_session",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_ssh_session"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: ssh_set_secret",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_ssh_set_secret"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: ssh_trust",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_ssh_trust"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: sso_key",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_sso_key"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: sso_seed",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_sso_seed"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: sso_token",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_sso_token"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: tool_command_line",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_tool_command_line"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: tool_prepare",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_tool_prepare"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: tool_run",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_tool_run"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: transaction",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_transaction"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: tunnel_test",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_tunnel_test"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: url_password",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_url_password"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: validate_pg_read_only",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_validate_pg_read_only"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: validate_source",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_validate_source"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: visibility",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_visibility"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: watch_start",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_watch_start"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_db sibling engine primitive: watch_stop",
+      "reason": "Implemented outside crates/ide-db/src/lib.rs in source, conn, route, manual_session, secrets, history, catalog, watch, jdbc, snowflake, tools, plan or ide_ssh. Dependencies owns a typed callback context; selected-source policy remains in dbmanager.",
+      "behavior": "Unconfigured fallible operations return a named unavailable error. Optional credential/token lookups return none; unallocated resource release callbacks are no-ops; a missing pool reports closed. Install a native adapter to access the corresponding external engine.",
+      "targets": [
+        {
+          "file": "dbmanager/dependencies_d_ownership.v",
+          "symbol": "missing_watch_stop"
+        }
+      ]
+    }
+  ]
+}
