@@ -1,0 +1,24 @@
+module main
+
+import dapmanager
+
+fn main() {
+	mut manager := dapmanager.new()
+	defer { manager.drop() }
+	mut copy := manager.clone()
+	defer { copy.drop() }
+	config := dapmanager.LaunchConfig{ name: 'Owned'.to_owned(), adapter: 'debugpy', request: 'launch', args: ['one'.to_owned()] }
+	other := config.clone()
+	_ = dapmanager.launch_arguments(&config) or { panic(err) }
+	_ = dapmanager.launch_arguments(&config) or { panic(err) }
+	assert other.name == config.name
+	_ = manager.set_breakpoints('owner', '/a', [dapmanager.Breakpoint{ line: 2, enabled: true }]) or { panic(err) }
+	assert copy.breakpoint_states('/a').len == 1
+	mut token := dapmanager.new_cancellation_token()
+	mut cloned := token.clone()
+	token.cancel()
+	assert cloned.is_cancelled()
+	token.drop()
+	assert cloned.is_cancelled()
+	cloned.drop()
+}

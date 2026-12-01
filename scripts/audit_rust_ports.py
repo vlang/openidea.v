@@ -37,6 +37,7 @@ SOURCES = (
     ("lsphost", 11, "crates/ide-host/src/ops/lsp.rs", "reference/ide_host_ops_lsp.rs"),
     ("pluginruntime", 12, "crates/ide-plugin/src/runtime.rs", "reference/ide_plugin_runtime.rs"),
     ("coresettings", 14, "crates/ide-core/src/settings.rs", "reference/ide_core_settings.rs"),
+    ("dapmanager", 15, "crates/ide-dap/src/lib.rs", "reference/ide_dap_lib.rs"),
 )
 MANIFEST = ROOT / "rust_ports.json"
 # The user explicitly excluded web UI and requested native ui2. These reviewed

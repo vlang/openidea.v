@@ -1,14 +1,14 @@
 # OpenIDEA in V
 
-This repository translates 13 selected files in the size-ranked Rust/TypeScript sources of
+This repository translates 14 selected files in the size-ranked Rust/TypeScript sources of
 [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) at commit
 [`37e2e250e935cbf0f8db9d00535bae027d5045f3`](https://github.com/l0ng-ai/openidea/commit/37e2e250e935cbf0f8db9d00535bae027d5045f3)
 to native V. The exact selected sources and ranks are listed below.
 
-Together they contain 65,139 source lines. Their native modules are
+Together they contain 67,757 source lines. Their native modules are
 `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
-`coresettings`.
+`coresettings`, `dapmanager`.
 All require `v -ownership`. Browser-only WebKit/WebView2 setup from rank 7
 is explicitly excluded under the native `ui2` requirement; its original comments
 remain in the audit. Imported modules that have not been ported have explicit
@@ -45,6 +45,7 @@ harnesses. The pinned checkout has **2,886 eligible files** after excluding
 | 11 | 136,988 | 3,330 | `crates/ide-host/src/ops/lsp.rs` |
 | 12 | 136,203 | 3,154 | `crates/ide-plugin/src/runtime.rs` |
 | 14 | 120,074 | 2,792 | `crates/ide-core/src/settings.rs` |
+| 15 | 114,616 | 2,618 | `crates/ide-dap/src/lib.rs` |
 
 The exclusion rules are recorded in `source.json` and enforced by both the
 ranker and the independent auditor. They use exact directory, filename, and
@@ -85,6 +86,7 @@ for repeatable generation and independent audits.
 | `lsphost/` | LSP request lifecycle, completions, navigation, rename and code-action edits, formatter execution and project confinement from rank 11 |
 | `pluginruntime/` | Plugin engine/store lifecycle, component caching and linking, call budgets, cancellation, provider conversions and view data from rank 12 |
 | `coresettings/` | Complete settings data and defaults, strict JSON codecs, tolerant field readers, theme migration, tool and formatter lookup, Maven options and project exclusions from rank 14 |
+| `dapmanager/` | Debugger launch and configuration, owner-scoped breakpoints, session lifecycle and cancellation, stack and variable requests, stepping, memory and JVM service coordination from rank 15 |
 | `rust_ports.json` | Exact Rust function/declaration/comment inventory and source provenance |
 | Each Rust module’s `translation.json` | Source functions mapped to actual V definitions; reviewed browser-only exclusions and external placeholders are identified separately |
 | Each Rust module’s `cmd/check_<module>` | Native ownership build entry points |
@@ -105,9 +107,9 @@ remain excluded from `top100.txt`; embedded tests inside each selected
 implementation remain part of its translation and audit. Ranks 4–6 add 515
 function bodies and 1,089 comments. Ranks 7–9 add 470 named functions and 967
 comments. Ranks 10–12 add 605 named functions/signatures and 518 comments.
-The completed ports at rank 14 add 86 named functions and
-476 comments. The Rust inventory now contains **2,290 named
-functions/signatures and 3,884 comments**. Twelve browser-only functions/tests
+The completed ports at ranks 14, 15 add 198 named functions and
+787 comments. The Rust inventory now contains **2,402 named
+functions/signatures and 4,195 comments**. Twelve browser-only functions/tests
 from rank 7 are documented UI exclusions; they are not counted as translated
 bodies. Four WebKit-only helper declarations are excluded on the same basis.
 

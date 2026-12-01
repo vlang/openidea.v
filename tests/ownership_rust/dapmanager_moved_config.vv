@@ -1,0 +1,11 @@
+module main
+
+import dapmanager
+
+fn main() {
+	mut manager := dapmanager.new()
+	config := dapmanager.LaunchConfig{ name: 'Owned'.to_owned(), adapter: 'debugpy', request: 'launch' }
+	_ = manager.start(config, dapmanager.session_owner('owner', dapmanager.EventSink{})) or { u64(0) }
+	println(config.name)
+	manager.drop()
+}

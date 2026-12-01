@@ -28,6 +28,7 @@ the source being translated.
 | 11 | `crates/ide-host/src/ops/lsp.rs` | 136,988 | 3,330 | `lsphost` |
 | 12 | `crates/ide-plugin/src/runtime.rs` | 136,203 | 3,154 | `pluginruntime` |
 | 14 | `crates/ide-core/src/settings.rs` | 120,074 | 2,792 | `coresettings` |
+| 15 | `crates/ide-dap/src/lib.rs` | 114,616 | 2,618 | `dapmanager` |
 
 Ranks 10 and later use the exact recorded baseline checkout.
 Only completed ports listed above are registered in the audit and build driver.
@@ -316,6 +317,18 @@ Imported services and supporting data are documented separately in
 translated ranked files. Native regression tests and ownership fixtures exercise
 the selected implementation and its dependency boundaries.
 
+## Debug adapter manager (rank 15)
+
+`dapmanager` implements debugger launch and configuration, owner-scoped breakpoints,
+session lifecycle and cancellation, stack and variable requests, stepping, memory and
+JVM service coordination.
+Its source inventory maps all 112 named functions,
+34 non-module declarations and 311 source comments.
+Imported services and supporting data are documented separately in
+[dapmanager/README.md](dapmanager/README.md); they are not counted as additional
+translated ranked files. Native regression tests and ownership fixtures exercise
+the selected implementation and its dependency boundaries.
+
 ## Imported modules and UI
 
 The selected Rust files import substantial functionality from other source
@@ -342,11 +355,11 @@ not to the registered ownership-checked backend modules.
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 2,290 named functions: 2,163 bodies and 127 abstract trait
+`rust_ports.json` contains 2,402 named functions: 2,275 bodies and 127 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 3,884 comments. Every source function has
+hashes, embedded-test context, and all 4,195 comments. Every source function has
 one mapping in its module's `translation.json`, including the 12 explicitly
-excluded browser-only functions/tests. Thus 2,278 functions/signatures require
+excluded browser-only functions/tests. Thus 2,390 functions/signatures require
 native targets. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.

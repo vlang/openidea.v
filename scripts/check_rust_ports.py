@@ -35,6 +35,7 @@ MODULES = (
     "lsphost",
     "pluginruntime",
     "coresettings",
+    "dapmanager",
 )
 OWNERSHIP_PREFIXES = {
     "agentmanager": "agent",
@@ -49,6 +50,7 @@ OWNERSHIP_PREFIXES = {
     "lsphost": "lsphost",
     "pluginruntime": "pluginruntime",
     "coresettings": "coresettings",
+    "dapmanager": "dapmanager",
 }
 NEGATIVE = {
     "agent_moved_prompt": ("use of moved value", "`prompt.text`"),
@@ -81,6 +83,8 @@ NEGATIVE = {
     "coresettings_moved_settings": ("use of moved value", "`settings.keymap`"),
     "coresettings_moved_decoded": ("use of moved value", "`settings`"),
     "coresettings_without_ownership": ("coresettings requires v -ownership",),
+    "dapmanager_moved_config": ("use of moved value", "`config.name`"),
+    "dapmanager_without_ownership": ("dapmanager requires v -ownership",),
 }
 LIMITATIONS = {
     "plugin_move_borrowed_window": ("borrowed",),
