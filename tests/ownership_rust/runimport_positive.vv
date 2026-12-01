@@ -1,0 +1,14 @@
+module main
+
+import os
+import runimport
+
+fn main() {
+	root := os.getwd().to_owned()
+	env := {'HOME': root.clone()}
+	entries := runimport.jetbrains_entries(&root, &env)
+	assert root != ''
+	assert env.len == 1
+	copy := entries.clone()
+	assert entries.len == copy.len
+}

@@ -44,6 +44,7 @@ SOURCES = (
     ("childprocess", 65, "crates/ide-core/src/process.rs", "reference/ide_core_process.rs"),
     ("languageregistry", 67, "crates/ide-language/src/registry.rs", "reference/ide_language_registry.rs"),
     ("agentskills", 69, "crates/ide-agent/src/skills.rs", "reference/ide_agent_skills.rs"),
+    ("runimport", 75, "crates/ide-run/src/import/jetbrains.rs", "reference/ide_run_import_jetbrains.rs"),
     ("toolregistry", 80, "crates/ide-tools/src/registry.rs", "reference/ide_tools_registry.rs"),
     ("gitcli", 89, "crates/ide-vcs/src/cli.rs", "reference/ide_vcs_cli.rs"),
     ("pluginsandbox", 94, "crates/ide-plugin/src/sandbox.rs", "reference/ide_plugin_sandbox.rs"),

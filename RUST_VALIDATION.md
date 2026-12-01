@@ -1,5 +1,18 @@
 # Validation of ranked Rust sources
 
+## Rank 75
+
+The JetBrains importer passed its ownership type check, native build, smoke
+program, and ownership fixtures on macOS. Its 12 runtime tests include the
+seven upstream tests and project fixtures for each supported configuration
+type. They also passed with `-gc none` and AddressSanitizer with leak
+detection disabled. The suite cross-compiled for x86-64 Linux and Windows.
+
+The source audit maps 64 functions and 24 declarations, preserves all 122
+comments, and records zero placeholders for this source. `make all` built
+the bindings and all 23 native Rust translation modules with ownership
+checking, then ran their smoke programs.
+
 ## Rank 89
 
 The Git command runner and VCS command type checks, builds, smoke programs,

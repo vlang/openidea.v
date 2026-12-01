@@ -35,6 +35,7 @@ the source being translated.
 | 65 | `crates/ide-core/src/process.rs` | 69,109 | 1,561 | `childprocess` |
 | 67 | `crates/ide-language/src/registry.rs` | 68,963 | 1,525 | `languageregistry` |
 | 69 | `crates/ide-agent/src/skills.rs` | 68,395 | 1,520 | `agentmanager` |
+| 75 | `crates/ide-run/src/import/jetbrains.rs` | 66,105 | 1,414 | `runimport` |
 | 80 | `crates/ide-tools/src/registry.rs` | 63,271 | 1,598 | `toolregistry` |
 | 89 | `crates/ide-vcs/src/cli.rs` | 57,295 | 1,445 | `gitcli` |
 | 94 | `crates/ide-plugin/src/sandbox.rs` | 55,716 | 1,205 | `pluginsandbox` |
@@ -57,6 +58,19 @@ Copilot and Codex. Failed staging retains the previous publication.
 
 The `agentmanager` build and runtime suite cover both ranks 2 and 69. Rank 69
 has its own source inventory and mapping. [Rank 69 mapping](agentmanager/agentskills_translation.json)
+
+## JetBrains run configurations
+
+`runimport.jetbrains_files` discovers shared and workspace run files in
+precedence order. `runimport.jetbrains_entries` converts each source configuration
+and returns either the launch settings or the skip reason. The conversion covers
+Python, Django, JavaScript, JVM, Go, Flutter, Dockerfile, shell, and compound
+configurations. It borrows the project root and environment and returns owned
+entries.
+
+The caller receives entries before IDs, duplicate names, and compound members
+are resolved. Those operations belong to the upstream import coordinator.
+[Rank 75 mapping](runimport/translation.json)
 
 ## Git command runner
 

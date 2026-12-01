@@ -104062,6 +104062,2520 @@
       ]
     },
     {
+      "module": "runimport",
+      "rank": 75,
+      "source": "crates/ide-run/src/import/jetbrains.rs",
+      "snapshot": "reference/ide_run_import_jetbrains.rs",
+      "bytes": 66105,
+      "lines": 1414,
+      "sha256": "ff7922e095d59776975ea3ee4d7338dc59789c9c17bedf7aaa4936319903091e",
+      "summary": {
+        "functions": 64,
+        "function_bodies": 64,
+        "abstract_functions": 0,
+        "test_functions": 7,
+        "production_functions": 57,
+        "nested_functions": 0,
+        "comments": 122,
+        "declarations": {
+          "const": 19,
+          "enum": 2,
+          "mod": 1,
+          "struct": 2,
+          "type": 1
+        }
+      },
+      "functions": [
+        {
+          "id": "L25:files",
+          "name": "files",
+          "line": 25,
+          "end_line": 51,
+          "has_body": true,
+          "signature": "pub(crate) fn files(root: &Path) -> Vec<(String, PathBuf)>",
+          "body_sha256": "424e691d82871dad0611ce8495e814e97dd89152945290fc1877c2510d36e941",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "files",
+          "is_test": false
+        },
+        {
+          "id": "L55:configurations",
+          "name": "configurations",
+          "line": 55,
+          "end_line": 61,
+          "has_body": true,
+          "signature": "fn configurations<'a>(doc: &'a El, manager: &'a str) -> impl Iterator<Item = &'a El>",
+          "body_sha256": "bcdc95e621f666cc3bf1c4959a4ca2a58b4f1f59437d918a9ed93f29e37ab918",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "configurations",
+          "is_test": false
+        },
+        {
+          "id": "L63:entries",
+          "name": "entries",
+          "line": 63,
+          "end_line": 83,
+          "has_body": true,
+          "signature": "pub(crate) fn entries(root: &Path, env: &BTreeMap<String, String>) -> IdeResult<Vec<Entry>>",
+          "body_sha256": "5b133419425d4b034d2c5712a1ebc5ea28450fa8616e2126e0ee5634b1f599cb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "entries",
+          "is_test": false
+        },
+        {
+          "id": "L96:attr",
+          "name": "attr",
+          "line": 96,
+          "end_line": 98,
+          "has_body": true,
+          "signature": "fn attr(&self, key: &str) -> Option<&str>",
+          "body_sha256": "e4afcd5e058eb9ad507fe9b41c82ff4bc18be8bf963242d278d4f36670954d8a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "El",
+              "line": 95,
+              "trait": null
+            }
+          ],
+          "qualified_name": "El::attr",
+          "is_test": false
+        },
+        {
+          "id": "L100:child",
+          "name": "child",
+          "line": 100,
+          "end_line": 102,
+          "has_body": true,
+          "signature": "fn child(&self, name: &str) -> Option<&El>",
+          "body_sha256": "31ed1643ac27a30ad4edc0e5213ed1eb7ce6b5efc0515110692252567d93722f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "El",
+              "line": 95,
+              "trait": null
+            }
+          ],
+          "qualified_name": "El::child",
+          "is_test": false
+        },
+        {
+          "id": "L104:children_named",
+          "name": "children_named",
+          "line": 104,
+          "end_line": 106,
+          "has_body": true,
+          "signature": "fn children_named<'a>(&'a self, name: &'a str) -> impl Iterator<Item = &'a El>",
+          "body_sha256": "1b12bc9d1fdf43d7205f1092e2dc78f56dc3d916a05fb1dcdd8bff09bb7cef61",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "El",
+              "line": 95,
+              "trait": null
+            }
+          ],
+          "qualified_name": "El::children_named",
+          "is_test": false
+        },
+        {
+          "id": "L109:option",
+          "name": "option",
+          "line": 109,
+          "end_line": 111,
+          "has_body": true,
+          "signature": "fn option(&self, key: &str) -> Option<&str>",
+          "body_sha256": "666870a0de8fef11cfb47b4a1089bfdfd738a803d7a9ddf83a3f242f4913ee83",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "El",
+              "line": 95,
+              "trait": null
+            }
+          ],
+          "qualified_name": "El::option",
+          "is_test": false
+        },
+        {
+          "id": "L114:value",
+          "name": "value",
+          "line": 114,
+          "end_line": 116,
+          "has_body": true,
+          "signature": "fn value(&self, key: &str) -> Option<&str>",
+          "body_sha256": "c352182dc1417aabbaf7182e061719eb76578735b71fd5f326a0f9457dbf55af",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "El",
+              "line": 95,
+              "trait": null
+            }
+          ],
+          "qualified_name": "El::value",
+          "is_test": false
+        },
+        {
+          "id": "L118:flag",
+          "name": "flag",
+          "line": 118,
+          "end_line": 120,
+          "has_body": true,
+          "signature": "fn flag(&self, key: &str) -> bool",
+          "body_sha256": "7e2aefdd1409f3d379d6082470d5ebfbd868568eacbdd3269d19e4b9f2ceafc6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "El",
+              "line": 95,
+              "trait": null
+            }
+          ],
+          "qualified_name": "El::flag",
+          "is_test": false
+        },
+        {
+          "id": "L123:parse",
+          "name": "parse",
+          "line": 123,
+          "end_line": 152,
+          "has_body": true,
+          "signature": "fn parse(xml: &str) -> Result<El, String>",
+          "body_sha256": "bb011acad859696cdbe0db0bc30decaea9b1cd85caa9bb4e157979e3bf35aa78",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse",
+          "is_test": false
+        },
+        {
+          "id": "L196:json_string",
+          "name": "json_string",
+          "line": 196,
+          "end_line": 198,
+          "has_body": true,
+          "signature": "fn json_string(raw: &str) -> String",
+          "body_sha256": "215f33c908c84ac1eb4098f37d9b6dbebadb0e0e9112b924e336d4fa2432e30d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "json_string",
+          "is_test": false
+        },
+        {
+          "id": "L202:format_args",
+          "name": "format_args",
+          "line": 202,
+          "end_line": 213,
+          "has_body": true,
+          "signature": "fn format_args(args: &[String]) -> String",
+          "body_sha256": "d022846fe30ded1b4dda9985151d7c0e73302806c2d204f35548888b2d33baf0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "format_args",
+          "is_test": false
+        },
+        {
+          "id": "L216:regex_escape",
+          "name": "regex_escape",
+          "line": 216,
+          "end_line": 225,
+          "has_body": true,
+          "signature": "fn regex_escape(s: &str) -> String",
+          "body_sha256": "3d70b293365a98210df717c857a1eb18db9e870c4cbb874e08939250176c3e6d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "regex_escape",
+          "is_test": false
+        },
+        {
+          "id": "L229:expand",
+          "name": "expand",
+          "line": 229,
+          "end_line": 231,
+          "has_body": true,
+          "signature": "fn expand(&self, s: &str) -> Res<String>",
+          "body_sha256": "c767a5eebfd92b5a02a864590925ee2c451dae24f365319cc8ad480a9c942432",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::expand",
+          "is_test": false
+        },
+        {
+          "id": "L235:expand_with",
+          "name": "expand_with",
+          "line": 235,
+          "end_line": 270,
+          "has_body": true,
+          "signature": "fn expand_with(&self, s: &str, unknown: Unknown) -> Res<String>",
+          "body_sha256": "6f2a697e93d55e562a0ce3343ac23ad7fd01f3512703e891f7fea5cef543fa65",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::expand_with",
+          "is_test": false
+        },
+        {
+          "id": "L272:text",
+          "name": "text",
+          "line": 272,
+          "end_line": 277,
+          "has_body": true,
+          "signature": "fn text(&self, value: Option<&str>) -> Res<Option<String>>",
+          "body_sha256": "6d406854ade1e3c5f49751b13f05403c200d82bdba25be8f2d15276d4efd53a3",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::text",
+          "is_test": false
+        },
+        {
+          "id": "L280:path",
+          "name": "path",
+          "line": 280,
+          "end_line": 282,
+          "has_body": true,
+          "signature": "fn path(&self, value: Option<&str>) -> Res<Option<String>>",
+          "body_sha256": "18257d3216ef4a50ea67587b74cb8fb27573a6672ec7405613ec7ca114ceaf92",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::path",
+          "is_test": false
+        },
+        {
+          "id": "L285:words",
+          "name": "words",
+          "line": 285,
+          "end_line": 287,
+          "has_body": true,
+          "signature": "fn words(&self, value: Option<&str>) -> Res<Vec<String>>",
+          "body_sha256": "2d4d813eb2eb2987915c551e71ce37cf0478f3cde651c39d5e6da518467c7c36",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::words",
+          "is_test": false
+        },
+        {
+          "id": "L289:words_quoted",
+          "name": "words_quoted",
+          "line": 289,
+          "end_line": 291,
+          "has_body": true,
+          "signature": "fn words_quoted(&self, value: Option<&str>, quotes: Quotes) -> Res<Vec<String>>",
+          "body_sha256": "fb493af5fe37e914a3e8d305734e2a8fd880887ba2da992731d8e7c33f87b393",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::words_quoted",
+          "is_test": false
+        },
+        {
+          "id": "L294:args",
+          "name": "args",
+          "line": 294,
+          "end_line": 296,
+          "has_body": true,
+          "signature": "fn args(&self, value: Option<&str>, dir: &Path) -> Res<Vec<String>>",
+          "body_sha256": "ec21879994e5db3492d302e56a7f3e5655ae2e468a773c013f3530c65eccf7b4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::args",
+          "is_test": false
+        },
+        {
+          "id": "L298:args_quoted",
+          "name": "args_quoted",
+          "line": 298,
+          "end_line": 304,
+          "has_body": true,
+          "signature": "fn args_quoted(&self, value: Option<&str>, quotes: Quotes, dir: &Path) -> Res<Vec<String>>",
+          "body_sha256": "f260edc79af92d3348e0bd8a06e161602862a9a2a7c97485def41379de3dae09",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::args_quoted",
+          "is_test": false
+        },
+        {
+          "id": "L307:cwd",
+          "name": "cwd",
+          "line": 307,
+          "end_line": 312,
+          "has_body": true,
+          "signature": "fn cwd(&self, value: Option<&str>) -> Res<(PathBuf, Option<PathBuf>)>",
+          "body_sha256": "75a0591af37c21db5cc216af6b638c6d1c0cc03cf5e082a2c497eb5f5d9902c4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::cwd",
+          "is_test": false
+        },
+        {
+          "id": "L314:entry",
+          "name": "entry",
+          "line": 314,
+          "end_line": 333,
+          "has_body": true,
+          "signature": "fn entry(&self, c: &El) -> Entry",
+          "body_sha256": "0061732c769b5866df6eeaddc6bf119147c8b1fe586344d1ab2efe4c93e66029",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::entry",
+          "is_test": false
+        },
+        {
+          "id": "L335:convert",
+          "name": "convert",
+          "line": 335,
+          "end_line": 366,
+          "has_body": true,
+          "signature": "fn convert(&self, name: &str, c: &El) -> Res<Found>",
+          "body_sha256": "60f7b058e5af6fbeed8b1e4958fcbad3900c2a6bdc1d85a86f3a57c3c197ccaf",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::convert",
+          "is_test": false
+        },
+        {
+          "id": "L370:dockerfile",
+          "name": "dockerfile",
+          "line": 370,
+          "end_line": 400,
+          "has_body": true,
+          "signature": "fn dockerfile(&self, name: &str, c: &El, ignored: &mut Vec<String>) -> Res<RunConfig>",
+          "body_sha256": "6d757c962051a5143a4375d43d9124f97f0120b94c56ce9b7b840be578609b11",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::dockerfile",
+          "is_test": false
+        },
+        {
+          "id": "L405:go_config",
+          "name": "go_config",
+          "line": 405,
+          "end_line": 478,
+          "has_body": true,
+          "signature": "fn go_config(&self, name: &str, c: &El, test: bool, _ignored: &mut Vec<String>) -> Res<RunConfig>",
+          "body_sha256": "ef6bb00cc9207c9eef31594b3b5689eae55598fa434bebc85c4f01286d00d883",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::go_config",
+          "is_test": false
+        },
+        {
+          "id": "L484:flutter",
+          "name": "flutter",
+          "line": 484,
+          "end_line": 513,
+          "has_body": true,
+          "signature": "fn flutter(&self, name: &str, c: &El) -> Res<RunConfig>",
+          "body_sha256": "051b24d983417c58057af20ecd40e73d6e4b85ec04638b1368a035ed74e50089",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::flutter",
+          "is_test": false
+        },
+        {
+          "id": "L519:interpreter",
+          "name": "interpreter",
+          "line": 519,
+          "end_line": 532,
+          "has_body": true,
+          "signature": "fn interpreter(&self, c: &El, ignored: &mut Vec<String>) -> Res<(String, Vec<String>, PathBuf, Option<PathBuf>)>",
+          "body_sha256": "59677a463454ee8d23d933d3461e757fbdd0163a5cde64876c723f3e493644a8",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::interpreter",
+          "is_test": false
+        },
+        {
+          "id": "L535:python_env",
+          "name": "python_env",
+          "line": 535,
+          "end_line": 545,
+          "has_body": true,
+          "signature": "fn python_env(&self, c: &El, rc: &mut RunConfig, ignored: &mut Vec<String>) -> Res<()>",
+          "body_sha256": "5d1c538883dccf285dcbaa07d4218c4243d63093b3459618fb9033ee14a119aa",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::python_env",
+          "is_test": false
+        },
+        {
+          "id": "L549:envs",
+          "name": "envs",
+          "line": 549,
+          "end_line": 555,
+          "has_body": true,
+          "signature": "fn envs(&self, c: &El, rc: &mut RunConfig)",
+          "body_sha256": "9f77c41bc6349e4e933621007fadf70b5f3f2c31b1f81d196f47f13208e9408a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::envs",
+          "is_test": false
+        },
+        {
+          "id": "L558:envfile_plugin",
+          "name": "envfile_plugin",
+          "line": 558,
+          "end_line": 579,
+          "has_body": true,
+          "signature": "fn envfile_plugin(&self, c: &El, rc: &mut RunConfig, ignored: &mut Vec<String>) -> Res<()>",
+          "body_sha256": "4a059ca86b1fa8261ff3bee3a5aac9e1feff48fcc0c04f5ce3d81b60d1a4db63",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::envfile_plugin",
+          "is_test": false
+        },
+        {
+          "id": "L581:python",
+          "name": "python",
+          "line": 581,
+          "end_line": 600,
+          "has_body": true,
+          "signature": "fn python(&self, name: &str, c: &El, ignored: &mut Vec<String>) -> Res<RunConfig>",
+          "body_sha256": "a08382b005886894587b769e5aadfa91d7c537a3ed77c00fcd52cfe21994969f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::python",
+          "is_test": false
+        },
+        {
+          "id": "L603:manage_py",
+          "name": "manage_py",
+          "line": 603,
+          "end_line": 615,
+          "has_body": true,
+          "signature": "fn manage_py(&self, dir: &Path) -> Res<String>",
+          "body_sha256": "40be9769bf31cd82f852c2b7fae1a674ece4ab1a26ec9f29d5449ebba7c63913",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::manage_py",
+          "is_test": false
+        },
+        {
+          "id": "L617:django_server",
+          "name": "django_server",
+          "line": 617,
+          "end_line": 641,
+          "has_body": true,
+          "signature": "fn django_server(&self, name: &str, c: &El, ignored: &mut Vec<String>) -> Res<RunConfig>",
+          "body_sha256": "b3a27c2927c6d02798f688c057b22eeed505ce49bb66a8923b221461d5e34c14",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::django_server",
+          "is_test": false
+        },
+        {
+          "id": "L643:django_tests",
+          "name": "django_tests",
+          "line": 643,
+          "end_line": 664,
+          "has_body": true,
+          "signature": "fn django_tests(&self, name: &str, c: &El, ignored: &mut Vec<String>) -> Res<RunConfig>",
+          "body_sha256": "060b0a086b6a80bd073aac9ce30f37d37d7b1f6db6466d2f05fd375cbbc9decd",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::django_tests",
+          "is_test": false
+        },
+        {
+          "id": "L666:pytest",
+          "name": "pytest",
+          "line": 666,
+          "end_line": 706,
+          "has_body": true,
+          "signature": "fn pytest(&self, name: &str, c: &El, ignored: &mut Vec<String>) -> Res<RunConfig>",
+          "body_sha256": "3f91fc596819679424bcb565acf2f12d4f49d228654163a6f73563c1d5ba82d7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::pytest",
+          "is_test": false
+        },
+        {
+          "id": "L710:unittest",
+          "name": "unittest",
+          "line": 710,
+          "end_line": 738,
+          "has_body": true,
+          "signature": "fn unittest(&self, name: &str, c: &El, ignored: &mut Vec<String>) -> Res<RunConfig>",
+          "body_sha256": "67622ff22fc2cb112e877bf430d20396e7ed22f3726c231eae230b88ce9e9d19",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::unittest",
+          "is_test": false
+        },
+        {
+          "id": "L742:doctest",
+          "name": "doctest",
+          "line": 742,
+          "end_line": 766,
+          "has_body": true,
+          "signature": "fn doctest(&self, name: &str, c: &El, ignored: &mut Vec<String>) -> Res<RunConfig>",
+          "body_sha256": "db3f73e6d394980505f050849ef55dabdabeb68cf7f68f3657d770cfdd60d17c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::doctest",
+          "is_test": false
+        },
+        {
+          "id": "L772:python_target",
+          "name": "python_target",
+          "line": 772,
+          "end_line": 797,
+          "has_body": true,
+          "signature": "fn python_target(&self, dotted: &str, dir: &Path) -> Option<String>",
+          "body_sha256": "6e79b038019cda1e8a2ab7d78595c45013d69e202d1a2fa2b6f625e674217eb9",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::python_target",
+          "is_test": false
+        },
+        {
+          "id": "L802:node_interpreter",
+          "name": "node_interpreter",
+          "line": 802,
+          "end_line": 807,
+          "has_body": true,
+          "signature": "fn node_interpreter(&self, c: &El) -> Res<Option<String>>",
+          "body_sha256": "b073481dfd7c3a761beeaee767c79a10d77fb95f994a41e56cc2af05d07f52d5",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::node_interpreter",
+          "is_test": false
+        },
+        {
+          "id": "L810:node_interpreter_ignored",
+          "name": "node_interpreter_ignored",
+          "line": 810,
+          "end_line": 815,
+          "has_body": true,
+          "signature": "fn node_interpreter_ignored(&self, c: &El, ignored: &mut Vec<String>) -> Res<()>",
+          "body_sha256": "f34282c6e2e90adb558a960ca56b354ae45875718e27a266a713772a40e86c2f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::node_interpreter_ignored",
+          "is_test": false
+        },
+        {
+          "id": "L817:npm",
+          "name": "npm",
+          "line": 817,
+          "end_line": 870,
+          "has_body": true,
+          "signature": "fn npm(&self, name: &str, c: &El, ignored: &mut Vec<String>) -> Res<RunConfig>",
+          "body_sha256": "5f7c35d0b347eb4523e42ec19ace87e2d9d3553ada59113eaf1ec895534d0e26",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::npm",
+          "is_test": false
+        },
+        {
+          "id": "L872:js_tests",
+          "name": "js_tests",
+          "line": 872,
+          "end_line": 907,
+          "has_body": true,
+          "signature": "fn js_tests(&self, name: &str, c: &El, vitest: bool, ignored: &mut Vec<String>) -> Res<RunConfig>",
+          "body_sha256": "a4e01cf3d891869a48d7f78c929ee494043993d729eea13f1bb509566eefa1a3",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::js_tests",
+          "is_test": false
+        },
+        {
+          "id": "L909:node",
+          "name": "node",
+          "line": 909,
+          "end_line": 923,
+          "has_body": true,
+          "signature": "fn node(&self, name: &str, c: &El, ignored: &mut Vec<String>) -> Res<RunConfig>",
+          "body_sha256": "70ce129fbe629b0c9588cb990a757fe05faf018f0360d8d9baede4adfc2a4f98",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::node",
+          "is_test": false
+        },
+        {
+          "id": "L927:jar_app",
+          "name": "jar_app",
+          "line": 927,
+          "end_line": 964,
+          "has_body": true,
+          "signature": "fn jar_app(&self, name: &str, c: &El, ignored: &mut Vec<String>) -> Res<RunConfig>",
+          "body_sha256": "33ccf75bfee68727af90ee6a064c36625623cb10839331a1181214be81a0c5ef",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::jar_app",
+          "is_test": false
+        },
+        {
+          "id": "L969:java_app",
+          "name": "java_app",
+          "line": 969,
+          "end_line": 1010,
+          "has_body": true,
+          "signature": "fn java_app(&self, name: &str, c: &El, spring: bool, ignored: &mut Vec<String>) -> Res<RunConfig>",
+          "body_sha256": "075b3fa1063e1fe5091732a5b8e04a8b68f19736ca06afb168118c1be67567c6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::java_app",
+          "is_test": false
+        },
+        {
+          "id": "L1015:shell",
+          "name": "shell",
+          "line": 1015,
+          "end_line": 1060,
+          "has_body": true,
+          "signature": "fn shell(&self, name: &str, c: &El) -> Res<RunConfig>",
+          "body_sha256": "c9468889a4e04daada25adbefff351cbe345fb99f226d7aae9e2ce39ee9db574",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Cx",
+              "line": 227,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Cx::shell",
+          "is_test": false
+        },
+        {
+          "id": "L1072:parse_params",
+          "name": "parse_params",
+          "line": 1072,
+          "end_line": 1107,
+          "has_body": true,
+          "signature": "fn parse_params(line: &str, quotes: Quotes) -> Vec<String>",
+          "body_sha256": "a327eb3380ac69e18da244536cb552f20dfe65e7e28ccc1f679c3a8161982cfb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_params",
+          "is_test": false
+        },
+        {
+          "id": "L1111:dot_slash",
+          "name": "dot_slash",
+          "line": 1111,
+          "end_line": 1117,
+          "has_body": true,
+          "signature": "fn dot_slash(path: String) -> String",
+          "body_sha256": "9f9e0b7ed9cb090354ad21094e87f1b93ffa811508baa6653a77b1b932f60a0c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "dot_slash",
+          "is_test": false
+        },
+        {
+          "id": "L1124:split_env_files",
+          "name": "split_env_files",
+          "line": 1124,
+          "end_line": 1160,
+          "has_body": true,
+          "signature": "fn split_env_files(value: &str, separator: char) -> impl Iterator<Item = &str>",
+          "body_sha256": "8b4a499e8ab0e5ef0948703395f0cba3f04e68d3015db9f8c8f55286d21abe24",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "split_env_files",
+          "is_test": false
+        },
+        {
+          "id": "L1168:file_url_path",
+          "name": "file_url_path",
+          "line": 1168,
+          "end_line": 1186,
+          "has_body": true,
+          "signature": "fn file_url_path(value: &str) -> String",
+          "body_sha256": "9bf2aba4ea6e2383242d99f8351cfc4650efd37280e025e45d64848248667f21",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "file_url_path",
+          "is_test": false
+        },
+        {
+          "id": "L1189:strip_quotes",
+          "name": "strip_quotes",
+          "line": 1189,
+          "end_line": 1197,
+          "has_body": true,
+          "signature": "fn strip_quotes(s: &str) -> &str",
+          "body_sha256": "9712dcdefea85ea55beda045d8ae38f9e65b9b179cacaf78d0ffba0260c4acc4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "strip_quotes",
+          "is_test": false
+        },
+        {
+          "id": "L1200:module_count",
+          "name": "module_count",
+          "line": 1200,
+          "end_line": 1210,
+          "has_body": true,
+          "signature": "fn module_count(root: &Path) -> usize",
+          "body_sha256": "22fd7a71ba209b781970ccfe1ec8bd4f5358e2a9eef887f6892d9f6ef0b61a46",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "module_count",
+          "is_test": false
+        },
+        {
+          "id": "L1214:module_dir",
+          "name": "module_dir",
+          "line": 1214,
+          "end_line": 1227,
+          "has_body": true,
+          "signature": "fn module_dir(root: &Path, name: &str) -> Option<String>",
+          "body_sha256": "51c8ebae3fd8d531f23b889a90dcbb086707c4a3d1094f3ef74d0e4fa45a0062",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "module_dir",
+          "is_test": false
+        },
+        {
+          "id": "L1230:find_module",
+          "name": "find_module",
+          "line": 1230,
+          "end_line": 1252,
+          "has_body": true,
+          "signature": "fn find_module(root: &Path, names: &dyn Fn(&Path) -> bool) -> Option<String>",
+          "body_sha256": "e20b16f86bd72836af3ea445ef4803961d63a8b6fc3a20cc2457dd8ae96caec0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "find_module",
+          "is_test": false
+        },
+        {
+          "id": "L1255:pom_artifact",
+          "name": "pom_artifact",
+          "line": 1255,
+          "end_line": 1264,
+          "has_body": true,
+          "signature": "fn pom_artifact(dir: &Path) -> Option<String>",
+          "body_sha256": "74de9ac54e476109e7b8a30d8f0d386974262f7c563c00821afc03b1fba50008",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "pom_artifact",
+          "is_test": false
+        },
+        {
+          "id": "L1268:settings_module",
+          "name": "settings_module",
+          "line": 1268,
+          "end_line": 1273,
+          "has_body": true,
+          "signature": "fn settings_module(value: &str, root: &Path, dir: &Path) -> String",
+          "body_sha256": "f7a33c40bed4f4eb5170e209f5856ce7a365173374ed5befa84911c355184fc1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "settings_module",
+          "is_test": false
+        },
+        {
+          "id": "L1280:parses_elements_attributes_and_escapes",
+          "name": "parses_elements_attributes_and_escapes",
+          "line": 1280,
+          "end_line": 1291,
+          "has_body": true,
+          "signature": "#[test]\n    fn parses_elements_attributes_and_escapes()",
+          "body_sha256": "28846c9e8c20dcfa1ea499e5cdacc19a258c5056f6186286915d253583118352",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1276
+            }
+          ],
+          "qualified_name": "tests::parses_elements_attributes_and_escapes",
+          "is_test": true
+        },
+        {
+          "id": "L1294:file_urls_become_paths_whatever_the_drive_letter_looks_like",
+          "name": "file_urls_become_paths_whatever_the_drive_letter_looks_like",
+          "line": 1294,
+          "end_line": 1305,
+          "has_body": true,
+          "signature": "#[test]\n    fn file_urls_become_paths_whatever_the_drive_letter_looks_like()",
+          "body_sha256": "9132e15a0453cd5f7e05cff10b62ea78a347c48498650c455893f3be7ce9cf75",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1276
+            }
+          ],
+          "qualified_name": "tests::file_urls_become_paths_whatever_the_drive_letter_looks_like",
+          "is_test": true
+        },
+        {
+          "id": "L1308:file_urls_preserve_paths_and_treat_localhost_as_local",
+          "name": "file_urls_preserve_paths_and_treat_localhost_as_local",
+          "line": 1308,
+          "end_line": 1326,
+          "has_body": true,
+          "signature": "#[test]\n    fn file_urls_preserve_paths_and_treat_localhost_as_local()",
+          "body_sha256": "2350687abb14a2eb7430a2a3fd394fa89a35f02a84f2683852f4bc4ee266d908",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1276
+            }
+          ],
+          "qualified_name": "tests::file_urls_preserve_paths_and_treat_localhost_as_local",
+          "is_test": true
+        },
+        {
+          "id": "L1332:file_urls_name_absolute_paths",
+          "name": "file_urls_name_absolute_paths",
+          "line": 1332,
+          "end_line": 1342,
+          "has_body": true,
+          "signature": "#[test]\n    fn file_urls_name_absolute_paths()",
+          "body_sha256": "bbb5863ad38cb62ea2a2e4a394bdec897bb72c7a088e294619b720ca321e823c",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1276
+            }
+          ],
+          "qualified_name": "tests::file_urls_name_absolute_paths",
+          "is_test": true
+        },
+        {
+          "id": "L1345:env_files_split_on_the_path_separator",
+          "name": "env_files_split_on_the_path_separator",
+          "line": 1345,
+          "end_line": 1369,
+          "has_body": true,
+          "signature": "#[test]\n    fn env_files_split_on_the_path_separator()",
+          "body_sha256": "10fcffca1e24c362c35d021574b870c1813a7ad5e3660b147121bd45716fd0ed",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1276
+            }
+          ],
+          "qualified_name": "tests::env_files_split_on_the_path_separator",
+          "is_test": true
+        },
+        {
+          "id": "L1372:parameters_split_like_idea",
+          "name": "parameters_split_like_idea",
+          "line": 1372,
+          "end_line": 1379,
+          "has_body": true,
+          "signature": "#[test]\n    fn parameters_split_like_idea()",
+          "body_sha256": "c1d9a7ffaf9530b9040c49b11f9fa17b3280557e0314353cc98142c53d24178e",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1276
+            }
+          ],
+          "qualified_name": "tests::parameters_split_like_idea",
+          "is_test": true
+        },
+        {
+          "id": "L1382:macros_and_settings_modules",
+          "name": "macros_and_settings_modules",
+          "line": 1382,
+          "end_line": 1413,
+          "has_body": true,
+          "signature": "#[test]\n    fn macros_and_settings_modules()",
+          "body_sha256": "3cf4f8952f78939d2618d6e9324f8ab460b2682492aebe3f2e529bb6416bf044",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1276
+            }
+          ],
+          "qualified_name": "tests::macros_and_settings_modules",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L89:El",
+          "name": "El",
+          "kind": "struct",
+          "line": 89,
+          "end_line": 93,
+          "attributes": [
+            "[derive(Debug,Default)]"
+          ],
+          "signature": "#[derive(Debug, Default)]\nstruct El",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "El",
+          "is_test": false
+        },
+        {
+          "id": "L156:PYTHON",
+          "name": "PYTHON",
+          "kind": "const",
+          "line": 156,
+          "end_line": 156,
+          "attributes": [],
+          "signature": "const PYTHON: &str = \"PythonConfigurationType\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "PYTHON",
+          "is_test": false
+        },
+        {
+          "id": "L157:DJANGO_SERVER",
+          "name": "DJANGO_SERVER",
+          "kind": "const",
+          "line": 157,
+          "end_line": 157,
+          "attributes": [],
+          "signature": "const DJANGO_SERVER: &str = \"Python.DjangoServer\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "DJANGO_SERVER",
+          "is_test": false
+        },
+        {
+          "id": "L158:DJANGO_TESTS",
+          "name": "DJANGO_TESTS",
+          "kind": "const",
+          "line": 158,
+          "end_line": 158,
+          "attributes": [],
+          "signature": "const DJANGO_TESTS: &str = \"DjangoTestsConfigurationType\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "DJANGO_TESTS",
+          "is_test": false
+        },
+        {
+          "id": "L159:PYTHON_TESTS",
+          "name": "PYTHON_TESTS",
+          "kind": "const",
+          "line": 159,
+          "end_line": 159,
+          "attributes": [],
+          "signature": "const PYTHON_TESTS: &str = \"tests\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "PYTHON_TESTS",
+          "is_test": false
+        },
+        {
+          "id": "L160:NPM",
+          "name": "NPM",
+          "kind": "const",
+          "line": 160,
+          "end_line": 160,
+          "attributes": [],
+          "signature": "const NPM: &str = \"js.build_tools.npm\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "NPM",
+          "is_test": false
+        },
+        {
+          "id": "L161:JEST",
+          "name": "JEST",
+          "kind": "const",
+          "line": 161,
+          "end_line": 161,
+          "attributes": [],
+          "signature": "const JEST: &str = \"JavaScriptTestRunnerJest\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "JEST",
+          "is_test": false
+        },
+        {
+          "id": "L162:VITEST",
+          "name": "VITEST",
+          "kind": "const",
+          "line": 162,
+          "end_line": 162,
+          "attributes": [],
+          "signature": "const VITEST: &str = \"JavaScriptTestRunnerVitest\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "VITEST",
+          "is_test": false
+        },
+        {
+          "id": "L163:NODE",
+          "name": "NODE",
+          "kind": "const",
+          "line": 163,
+          "end_line": 163,
+          "attributes": [],
+          "signature": "const NODE: &str = \"NodeJSConfigurationType\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "NODE",
+          "is_test": false
+        },
+        {
+          "id": "L164:SHELL",
+          "name": "SHELL",
+          "kind": "const",
+          "line": 164,
+          "end_line": 164,
+          "attributes": [],
+          "signature": "const SHELL: &str = \"ShConfigurationType\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "SHELL",
+          "is_test": false
+        },
+        {
+          "id": "L165:COMPOUND",
+          "name": "COMPOUND",
+          "kind": "const",
+          "line": 165,
+          "end_line": 165,
+          "attributes": [],
+          "signature": "const COMPOUND: &str = \"CompoundRunConfigurationType\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "COMPOUND",
+          "is_test": false
+        },
+        {
+          "id": "L166:APPLICATION",
+          "name": "APPLICATION",
+          "kind": "const",
+          "line": 166,
+          "end_line": 166,
+          "attributes": [],
+          "signature": "const APPLICATION: &str = \"Application\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "APPLICATION",
+          "is_test": false
+        },
+        {
+          "id": "L167:JAR_APPLICATION",
+          "name": "JAR_APPLICATION",
+          "kind": "const",
+          "line": 167,
+          "end_line": 167,
+          "attributes": [],
+          "signature": "const JAR_APPLICATION: &str = \"JarApplication\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "JAR_APPLICATION",
+          "is_test": false
+        },
+        {
+          "id": "L168:SPRING_BOOT",
+          "name": "SPRING_BOOT",
+          "kind": "const",
+          "line": 168,
+          "end_line": 168,
+          "attributes": [],
+          "signature": "const SPRING_BOOT: &str = \"SpringBootApplicationConfigurationType\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "SPRING_BOOT",
+          "is_test": false
+        },
+        {
+          "id": "L169:GO_APPLICATION",
+          "name": "GO_APPLICATION",
+          "kind": "const",
+          "line": 169,
+          "end_line": 169,
+          "attributes": [],
+          "signature": "const GO_APPLICATION: &str = \"GoApplicationRunConfiguration\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "GO_APPLICATION",
+          "is_test": false
+        },
+        {
+          "id": "L170:GO_TEST",
+          "name": "GO_TEST",
+          "kind": "const",
+          "line": 170,
+          "end_line": 170,
+          "attributes": [],
+          "signature": "const GO_TEST: &str = \"GoTestRunConfiguration\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "GO_TEST",
+          "is_test": false
+        },
+        {
+          "id": "L171:FLUTTER",
+          "name": "FLUTTER",
+          "kind": "const",
+          "line": 171,
+          "end_line": 171,
+          "attributes": [],
+          "signature": "const FLUTTER: &str = \"FlutterRunConfigurationType\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "FLUTTER",
+          "is_test": false
+        },
+        {
+          "id": "L172:DOCKER",
+          "name": "DOCKER",
+          "kind": "const",
+          "line": 172,
+          "end_line": 172,
+          "attributes": [],
+          "signature": "const DOCKER: &str = \"docker-deploy\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "DOCKER",
+          "is_test": false
+        },
+        {
+          "id": "L174:Res",
+          "name": "Res",
+          "kind": "type",
+          "line": 174,
+          "end_line": 174,
+          "attributes": [],
+          "signature": "type Res<T> = Result<T, SkipReason>",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "Res",
+          "is_test": false
+        },
+        {
+          "id": "L178:Unknown",
+          "name": "Unknown",
+          "kind": "enum",
+          "line": 178,
+          "end_line": 183,
+          "attributes": [
+            "[derive(Clone,Copy,PartialEq)]"
+          ],
+          "signature": "#[derive(Clone, Copy, PartialEq)]\nenum Unknown",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Unknown",
+          "is_test": false
+        },
+        {
+          "id": "L185:Cx",
+          "name": "Cx",
+          "kind": "struct",
+          "line": 185,
+          "end_line": 193,
+          "attributes": [],
+          "signature": "struct Cx<'a>",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Cx",
+          "is_test": false
+        },
+        {
+          "id": "L1065:Quotes",
+          "name": "Quotes",
+          "kind": "enum",
+          "line": 1065,
+          "end_line": 1068,
+          "attributes": [
+            "[derive(Clone,Copy)]"
+          ],
+          "signature": "#[derive(Clone, Copy)]\nenum Quotes",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Quotes",
+          "is_test": false
+        },
+        {
+          "id": "L1120:PATH_SEPARATOR",
+          "name": "PATH_SEPARATOR",
+          "kind": "const",
+          "line": 1120,
+          "end_line": 1120,
+          "attributes": [],
+          "signature": "const PATH_SEPARATOR: char = if cfg!(windows) { ';' } else { ':' }",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "PATH_SEPARATOR",
+          "is_test": false
+        },
+        {
+          "id": "L1231:BUILDS",
+          "name": "BUILDS",
+          "kind": "const",
+          "line": 1231,
+          "end_line": 1231,
+          "attributes": [],
+          "signature": "const BUILDS: [&str; 3] = [\"pom.xml\", \"build.gradle\", \"build.gradle.kts\"]",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "find_module",
+              "line": 1230
+            }
+          ],
+          "qualified_name": "find_module::BUILDS",
+          "is_test": false
+        },
+        {
+          "id": "L1276:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 1276,
+          "end_line": 1414,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! JetBrains run configurations (PyCharm, WebStorm, IntelliJ IDEA): the shared `.run/*.run.xml`",
+          "sha256": "310394e0749c95cd3628426628a865f8815f5c48ed0fab1052e9c62236121e92"
+        },
+        {
+          "id": 2,
+          "line": 2,
+          "end_line": 2,
+          "kind": "line",
+          "text": "//! files, `.idea/runConfigurations/*.xml`, and the `RunManager` of `.idea/workspace.xml` without",
+          "sha256": "481d01a82cc57ec25dbb419292a9a63e731c618555cdad5c93ae4988ae8e7749"
+        },
+        {
+          "id": 3,
+          "line": 3,
+          "end_line": 3,
+          "kind": "line",
+          "text": "//! its templates (`default=\"true\"`) and temporary configurations. A configuration found in more",
+          "sha256": "92e496b04165bd7631240708827d88ccf5fca4603d20f299793d033e2f329181"
+        },
+        {
+          "id": 4,
+          "line": 4,
+          "end_line": 4,
+          "kind": "line",
+          "text": "//! than one place is taken from the first, in that order.",
+          "sha256": "d771ef8523ab08aae5f50b091c1c047fe49ab674eb30c8be361e1918ae616065"
+        },
+        {
+          "id": 5,
+          "line": 5,
+          "end_line": 5,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 6,
+          "line": 6,
+          "end_line": 6,
+          "kind": "line",
+          "text": "//! Python, Django server, Django tests, pytest, npm, Jest, Vitest, Node.js, Shell Script,",
+          "sha256": "b5ac2d7fb0b7640792d6fae1591ee4557694ca75feb2a27d08ff228b792493d1"
+        },
+        {
+          "id": 7,
+          "line": 7,
+          "end_line": 7,
+          "kind": "line",
+          "text": "//! Application, JAR Application, Spring Boot, Go Application / Go Test, Flutter, Dockerfile and compound configurations become the",
+          "sha256": "4f11c95b034fb6ae443b6e0afd314047dab1ef8ed49016f5ef6597343ed62652"
+        },
+        {
+          "id": 8,
+          "line": 8,
+          "end_line": 8,
+          "kind": "line",
+          "text": "//! matching kinds; other types are skipped with their type.",
+          "sha256": "566f25a62fc989ba8eb1c3e824ac1a676b08a8f3d9e25ba62e565263a7800bb5"
+        },
+        {
+          "id": 9,
+          "line": 9,
+          "end_line": 9,
+          "kind": "line",
+          "text": "//! `$PROJECT_DIR$` (and `$MODULE_DIR$`, `$MODULE_WORKING_DIR$`, `$ContentRoot$`,",
+          "sha256": "9d53666d198bc266e6b3b581502543df20ae4d9f6d001ca2901e663dd319c2e3"
+        },
+        {
+          "id": 10,
+          "line": 10,
+          "end_line": 10,
+          "kind": "line",
+          "text": "//! `$ProjectFileDir$`, all the project directory here) and `$USER_HOME$` are replaced; another",
+          "sha256": "13ca248ca635400605ef2feb347cfea78fdf82d94e59f0d1f73fa1f0c1fb6baa"
+        },
+        {
+          "id": 11,
+          "line": 11,
+          "end_line": 11,
+          "kind": "line",
+          "text": "//! path variable skips the configuration.",
+          "sha256": "8a40e9c148b70ea5bf209fdcdec1c7f89ff150a8b5a9c7c4407aab9136570520"
+        },
+        {
+          "id": 12,
+          "line": 24,
+          "end_line": 24,
+          "kind": "line",
+          "text": "/// The files read, in order of precedence, with the name the summary gives them.",
+          "sha256": "cde1937b51991194645b38d737579a9cbfa49f853265de10da1d4abb901e74c8"
+        },
+        {
+          "id": 13,
+          "line": 41,
+          "end_line": 41,
+          "kind": "line",
+          "text": "// IDEA writes a workspace.xml in every project it opens: it counts only with configurations to import.",
+          "sha256": "ed687f6a770497138cf0ab23a04123c793cd65643c1610061b940eb945a26c2e"
+        },
+        {
+          "id": 14,
+          "line": 53,
+          "end_line": 53,
+          "kind": "line",
+          "text": "/// The configurations of `manager` (`RunManager` in workspace.xml), without IDEA's templates for",
+          "sha256": "6849dc4d684f69e52389e328b1f1b09c310180b2906c9012b5fb12b100361a51"
+        },
+        {
+          "id": 15,
+          "line": 54,
+          "end_line": 54,
+          "kind": "line",
+          "text": "/// new configurations and the temporary ones it makes for a single run.",
+          "sha256": "e46ac23942aa4994a03f745196dc558558aa2f1fdb847538a1a4fe26855f5794"
+        },
+        {
+          "id": 16,
+          "line": 85,
+          "end_line": 85,
+          "kind": "line",
+          "text": "// ------------------------------------------------------------------------- XML",
+          "sha256": "14695fb02edbc50d6ea2e9be23721eef95b9d380f71b00d1bd6ae72ed11cdea5"
+        },
+        {
+          "id": 17,
+          "line": 87,
+          "end_line": 87,
+          "kind": "line",
+          "text": "/// An element of the file, with its attributes (values unescaped) and child elements.",
+          "sha256": "d82cc8fe4ddd97ba0ff678b28b3c52d267c670f35aa582163ba55f2538e20e88"
+        },
+        {
+          "id": 18,
+          "line": 108,
+          "end_line": 108,
+          "kind": "line",
+          "text": "/// `<option name=\"KEY\" value=\"…\"/>`, a direct child.",
+          "sha256": "36e949bda1478c46c095f3790eaf2a57839fd3bfacaa42da58a321cab251f0e7"
+        },
+        {
+          "id": 19,
+          "line": 113,
+          "end_line": 113,
+          "kind": "line",
+          "text": "/// `<KEY value=\"…\"/>` (the WebStorm types write their fields so).",
+          "sha256": "f142377c8405f11132069590cb2b8616ef86b480440b672776a762352578aac7"
+        },
+        {
+          "id": 20,
+          "line": 154,
+          "end_line": 154,
+          "kind": "line",
+          "text": "// ------------------------------------------------------------------- mapping",
+          "sha256": "bc9f8683f541cc44800f1e68fcbe2ba1fa1be64e285b5d2b4b132eef48586c81"
+        },
+        {
+          "id": 21,
+          "line": 176,
+          "end_line": 176,
+          "kind": "line",
+          "text": "/// What a `$NAME$` that isn't a known path macro does.",
+          "sha256": "5340cf2751ca7bdcbf2ef34030a5a773574f165fe053494497c40b48d5123e55"
+        },
+        {
+          "id": 22,
+          "line": 179,
+          "end_line": 179,
+          "kind": "line",
+          "text": "/// Skips the configuration: a path variable defined in the IDE, with no value here.",
+          "sha256": "8c9896c7f415f7ae9ca2e3b0fd7b81d6c3d19ac796e63c8d0b8b3682282a98e7"
+        },
+        {
+          "id": 23,
+          "line": 181,
+          "end_line": 181,
+          "kind": "line",
+          "text": "/// Stays as written: script text, where `$` belongs to the shell.",
+          "sha256": "2958e7520800639560f1445babdd191b05b56e7eee9c08ac3ee4e0bf46765ee1"
+        },
+        {
+          "id": 24,
+          "line": 188,
+          "end_line": 188,
+          "kind": "line",
+          "text": "/// Modules `.idea/modules.xml` lists. `$MODULE_DIR$` is the module's content root: the project",
+          "sha256": "f8aa4cbd7d146f13f4d82dffeea49b5b15be7ae4ebf3c698fb0124dd8b760277"
+        },
+        {
+          "id": 25,
+          "line": 189,
+          "end_line": 189,
+          "kind": "line",
+          "text": "/// directory in a single-module project, unknown here with several.",
+          "sha256": "93343dc1bdd2c4827ec14a35981dda8ea0cf85a68203a7b18857ef5be0cfea89"
+        },
+        {
+          "id": 26,
+          "line": 191,
+          "end_line": 191,
+          "kind": "line",
+          "text": "/// The configuration being converted used `$USER_HOME$`: its values belong to this machine.",
+          "sha256": "ba812fd44faf55a06a7e4cc85df3cce4a66da6f142db7043109431fd199abacd"
+        },
+        {
+          "id": 27,
+          "line": 195,
+          "end_line": 195,
+          "kind": "line",
+          "text": "/// A JSON string as the pytest configuration stores its `_new_*` fields (`\"\\\"tests\\\"\"`).",
+          "sha256": "9d6adca548d49889308274b1f49fe3347d7e7e031f3c07a2f3f1ea29b68ac44c"
+        },
+        {
+          "id": 28,
+          "line": 200,
+          "end_line": 200,
+          "kind": "line",
+          "text": "/// A command line the run configuration forms parse back into `args` (`formatArgs` in the UI):",
+          "sha256": "a759d2116892259de924156f2f6184a77ffa311702217fcf39a320a90e452299"
+        },
+        {
+          "id": 29,
+          "line": 201,
+          "end_line": 201,
+          "kind": "line",
+          "text": "/// single quotes only where needed.",
+          "sha256": "9d8b13f915ae585ee58973dde00dc379dce75fa14079369f9ef1925c09ef89c4"
+        },
+        {
+          "id": 30,
+          "line": 215,
+          "end_line": 215,
+          "kind": "line",
+          "text": "/// Regex-escaped for Jest / Vitest `-t`.",
+          "sha256": "80d962374725d32759ec5395d5f208cb8033f2de0002eb13018bcbac1c967abd"
+        },
+        {
+          "id": 31,
+          "line": 228,
+          "end_line": 228,
+          "kind": "line",
+          "text": "/// Replaces the path macros in `s`; another `$NAME$` skips the configuration.",
+          "sha256": "3a275e4a721457585fc8f89990ba3368e622eb0d4e4a0a2d680cdd25ad81198c"
+        },
+        {
+          "id": 32,
+          "line": 233,
+          "end_line": 233,
+          "kind": "line",
+          "text": "/// Replaces the path macros in `s`, which IDEA writes in every option of a configuration",
+          "sha256": "56bf10a65e9157646df0aae312bb61ad9185a29da8dcb263af914c126263dfee"
+        },
+        {
+          "id": 33,
+          "line": 234,
+          "end_line": 234,
+          "kind": "line",
+          "text": "/// (script text included); `unknown` says what another `$NAME$` does.",
+          "sha256": "12a46b6607d315715760001e24381df9fb6747fcd1f417ae351cb2f0a2982ea3"
+        },
+        {
+          "id": 34,
+          "line": 251,
+          "end_line": 251,
+          "kind": "line",
+          "text": "// Which module's directory is unknown here when there are several.",
+          "sha256": "86d5792bfe4c7d304f7fb9984f658a664bae9a5529c193e1ebdb1d496a88eb63"
+        },
+        {
+          "id": 35,
+          "line": 279,
+          "end_line": 279,
+          "kind": "line",
+          "text": "/// A filesystem path: expand IDEA's macros before converting a file URL.",
+          "sha256": "7660b7552ab1dfc98eba9ffbaf03147b35ee987c09713a6c21f0777fa984f27f"
+        },
+        {
+          "id": 36,
+          "line": 284,
+          "end_line": 284,
+          "kind": "line",
+          "text": "/// Words of a parameters field, split like IDEA's `ParametersListUtil.parse`.",
+          "sha256": "1e965b05e2ecc5c73d44dda7a304afa8a1ae7e4625b96ba4a6a0e484cc0f0da5"
+        },
+        {
+          "id": 37,
+          "line": 293,
+          "end_line": 293,
+          "kind": "line",
+          "text": "/// Words of a command line, paths inside the project relative to `dir`.",
+          "sha256": "0e2ad169fcd1dfc5e9eb91f88a0dcce2b8ab39e08a972c028bbf7763e9dbcff2"
+        },
+        {
+          "id": 38,
+          "line": 306,
+          "end_line": 306,
+          "kind": "line",
+          "text": "/// The working directory (absolute) and the configuration's `cwd`.",
+          "sha256": "4d310708e1a6103d5389c54b01bde64aa726db233ecf275b46b330f11b135c68"
+        },
+        {
+          "id": 39,
+          "line": 319,
+          "end_line": 319,
+          "kind": "line",
+          "text": "// Values of this machine (its home) stay out of the shared run.toml.",
+          "sha256": "fd53fb36ff4c77a4dd38f97057c8bea7b59d1ee722597c92523aa06bf2e90e41"
+        },
+        {
+          "id": 40,
+          "line": 324,
+          "end_line": 324,
+          "kind": "line",
+          "text": "// IDEA's \"Allow multiple instances\".",
+          "sha256": "2393b4bba2e65d088f562743424a0c63f6cf1a3c14d45be403ac5e156b681bb0"
+        },
+        {
+          "id": 41,
+          "line": 368,
+          "end_line": 368,
+          "kind": "line",
+          "text": "/// Keep Docker's form fields; the frontend resolves the server name to a saved connection",
+          "sha256": "e0283da857e9c14a5997cfc14c2b6614513076779d07d9bfe183a9dfd3d6c90b"
+        },
+        {
+          "id": 42,
+          "line": 369,
+          "end_line": 369,
+          "kind": "line",
+          "text": "/// and uses the native Dockerfile type to generate the platform's run and stop commands.",
+          "sha256": "cc7ace2afe0614b2183ea7364cc0093b829f04abb6b77aa8746c9194c6229af0"
+        },
+        {
+          "id": 43,
+          "line": 397,
+          "end_line": 397,
+          "kind": "line",
+          "text": "// The resolved connection ID belongs to this machine, not to the shared project.",
+          "sha256": "5195e364d2fbcbbbd26328c767f60e009f4c8763c3945ee61476f0186bd0661b"
+        },
+        {
+          "id": 44,
+          "line": 402,
+          "end_line": 402,
+          "kind": "line",
+          "text": "/// A Go Application (`GoApplicationRunConfiguration`) or Go Test configuration. Both share",
+          "sha256": "950420c1c191070c48055036715068f9526165f29381dba28c39cf9c9154885a"
+        },
+        {
+          "id": 45,
+          "line": 403,
+          "end_line": 403,
+          "kind": "line",
+          "text": "/// the kind (package / file / directory), the target node, `go_parameters` (go tool",
+          "sha256": "6f2d775a15ad222ca840a836ff1e392ef5875669e86569be1fc3dd5e3aed7a77"
+        },
+        {
+          "id": 46,
+          "line": 404,
+          "end_line": 404,
+          "kind": "line",
+          "text": "/// arguments) and envs; a test adds a `pattern` and program arguments go after `-args`.",
+          "sha256": "5c55cef595871d5ffa3cef4a0aff439e52c8488b1bd6bdedf88b5bdbde6cce2c"
+        },
+        {
+          "id": 47,
+          "line": 430,
+          "end_line": 430,
+          "kind": "line",
+          "text": "// The form's module is the working directory relative to the project root.",
+          "sha256": "858ec67cef29a450e7eb1d37e791821b04bc7484b3a86da6b9ee9e3a29e8948b"
+        },
+        {
+          "id": 48,
+          "line": 480,
+          "end_line": 480,
+          "kind": "line",
+          "text": "/// The Flutter plugin's configuration (its `SdkFields`): `flutter run` in the entry's package,",
+          "sha256": "b96f6ce015cacc0be1dc2e60a781371cdd06e06a8d04fac71b19540a34185edd"
+        },
+        {
+          "id": 49,
+          "line": 481,
+          "end_line": 481,
+          "kind": "line",
+          "text": "/// `--flavor=<buildFlavor>` then `additionalArgs` after the entry, in the order the Flutter",
+          "sha256": "f230891e6de5e9e4b9b1352855140e8717538f15c78681fd58e0b34a686c2120"
+        },
+        {
+          "id": 50,
+          "line": 482,
+          "end_line": 482,
+          "kind": "line",
+          "text": "/// form writes them. `attachArgs` (for Flutter Attach) is a form field: with it the form's",
+          "sha256": "66c097e0cbdef83574d028665264273b15fc020635582ece1a3353f6a927134e"
+        },
+        {
+          "id": 51,
+          "line": 483,
+          "end_line": 483,
+          "kind": "line",
+          "text": "/// params are stored.",
+          "sha256": "75524d0d73b837af8b7e4d46e8191222100bfa55aa429a27653d13fcaa3b639b"
+        },
+        {
+          "id": 52,
+          "line": 505,
+          "end_line": 505,
+          "kind": "line",
+          "text": "// `<option name=\"envs\"><map><entry key=… value=…/></map></option>`.",
+          "sha256": "13957f97318e51b3528d9841915d317333f5f3c0ff0561bd48d1a6b590373d0c"
+        },
+        {
+          "id": 53,
+          "line": 515,
+          "end_line": 515,
+          "kind": "line",
+          "text": "// ------------------------------------------------------------- Python",
+          "sha256": "0d9ff2818d72612c42aba3923a23a09b90b957914b77f91bc22f966b8774d389"
+        },
+        {
+          "id": 54,
+          "line": 517,
+          "end_line": 517,
+          "kind": "line",
+          "text": "/// The interpreter (`SDK_HOME` when the configuration doesn't use the module's), its",
+          "sha256": "f34ba38fc58d9a944661496ded321b10ef4e7740a0093a2668ab6c8716cb5182"
+        },
+        {
+          "id": 55,
+          "line": 518,
+          "end_line": 518,
+          "kind": "line",
+          "text": "/// options, and the working directory.",
+          "sha256": "3bed5561695a372a72f5777bf180e43f2e92dc14f65e16a24d4ced5c64ad9ac2"
+        },
+        {
+          "id": 56,
+          "line": 527,
+          "end_line": 527,
+          "kind": "line",
+          "text": "// A flag (`AbstractPythonRunConfiguration.java:320-321`): `false` leaves nothing out.",
+          "sha256": "eb5ad8f950da0cb25d78ed41fc5f7b625e0483473d852098a6f0b52ba476ab7e"
+        },
+        {
+          "id": 57,
+          "line": 534,
+          "end_line": 534,
+          "kind": "line",
+          "text": "/// `envs`, `PARENT_ENVS`, `ENV_FILES` and the EnvFile plugin's files.",
+          "sha256": "4a6ec391deec7684d2a117daf1f00cc027a31ff18c20244a9b1e06c29cefa212"
+        },
+        {
+          "id": 58,
+          "line": 538,
+          "end_line": 538,
+          "kind": "line",
+          "text": "// PyCharm 2024+: \"Paths to .env files\", joined with `File.pathSeparator`.",
+          "sha256": "44dd76de98afc137f7932a2101d91febd5cd73cd47e6b0c7b47feaa9fed92238"
+        },
+        {
+          "id": 59,
+          "line": 547,
+          "end_line": 547,
+          "kind": "line",
+          "text": "/// Environment variables, as written: IDEA doesn't put path macros there",
+          "sha256": "4efe8794829e1df4cb663349ee8067bbb546a47313e898a4d98075c0e2eb0217"
+        },
+        {
+          "id": 60,
+          "line": 548,
+          "end_line": 548,
+          "kind": "line",
+          "text": "/// (`RunConfigurationPathMacroFilter`), and the Python and Shell types pass `$NAME$` through as is.",
+          "sha256": "2e9401e270bb4c67500b3b1a0e5186e4c669fa20f7c809f12e64fd99cf8a0afd"
+        },
+        {
+          "id": 61,
+          "line": 557,
+          "end_line": 557,
+          "kind": "line",
+          "text": "/// The EnvFile plugin (`net.ashald.envfile`): its enabled `.env` entries.",
+          "sha256": "415241aec59d05a883767101301fe298acf5d02dc3551d52807e3c3125eb8ea1"
+        },
+        {
+          "id": 62,
+          "line": 602,
+          "end_line": 602,
+          "kind": "line",
+          "text": "/// `manage.py` relative to the working directory: there, at the root, or one level down.",
+          "sha256": "5a772b747670f99fe46d10efd1eaec43928d62e67e1ddf80e093e74e50a99696"
+        },
+        {
+          "id": 63,
+          "line": 646,
+          "end_line": 646,
+          "kind": "line",
+          "text": "// The Django tests form runs `manage.py` from the working directory; another place stays a Python run.",
+          "sha256": "deb92b48d9f4c81f54494f7c6a0bc3cd12416951f6519dd274dac1a1649f5a21"
+        },
+        {
+          "id": 64,
+          "line": 660,
+          "end_line": 660,
+          "kind": "line",
+          "text": "// A test configuration either way: the test tree reads `manage.py test` output in a Python run too.",
+          "sha256": "fadffff24573f3b893ee76466edaf4cfee489b76b335da595a4f70c302ff456d"
+        },
+        {
+          "id": 65,
+          "line": 670,
+          "end_line": 670,
+          "kind": "line",
+          "text": "// As `PyTestConfiguration` (intellij-community `PyTest.kt:151-153`, `:181-183`): parameters only",
+          "sha256": "870d7ed3926fe41c4c1337e3f748b565607a5c615e8a0b1e2b3741eeec32f70b"
+        },
+        {
+          "id": 66,
+          "line": 671,
+          "end_line": 671,
+          "kind": "line",
+          "text": "// follow a Python target (`name[params]`), keywords go to `-k` unless the target is custom.",
+          "sha256": "0c154fb9ea5366e281bfc746d4b559bf899d215ae4692501b7b35ff6f8384a14"
+        },
+        {
+          "id": 67,
+          "line": 680,
+          "end_line": 680,
+          "kind": "line",
+          "text": "// Not a module of the project (an installed package): pytest finds it by name.",
+          "sha256": "83e5c8fc37a6c456575fa14db69bc3e42da704a68ea2e722bfb6abb03e6adea7"
+        },
+        {
+          "id": 68,
+          "line": 699,
+          "end_line": 699,
+          "kind": "line",
+          "text": "// Single quotes group words here too (`PyTestsShared.kt:671`).",
+          "sha256": "59d9d5e306f87a897c4dd266267930f95f0aca66459665259e1606b74499f2fa"
+        },
+        {
+          "id": 69,
+          "line": 708,
+          "end_line": 708,
+          "kind": "line",
+          "text": "/// PyCharm's Unittests: a Python target (`tests.test_money.TestRound`) as unittest's name, a",
+          "sha256": "7287106591ac34c14d1e3d5c9b9f32d82163760a309d88110c10dcd58fe73793"
+        },
+        {
+          "id": 70,
+          "line": 709,
+          "end_line": 709,
+          "kind": "line",
+          "text": "/// file as its path, a folder discovered (`discover -s`, with the configuration's pattern).",
+          "sha256": "84bdfb33080a601de509d27e564565e5d49edc0f1e189037ee50a20ab5c4af7e"
+        },
+        {
+          "id": 71,
+          "line": 740,
+          "end_line": 740,
+          "kind": "line",
+          "text": "/// PyCharm's Doctests: a file, or a Python target (`shop.money.round_eur`) as the IDE's",
+          "sha256": "c1a1a837b362c8d1bef833e10e2abd910b5fd761bf3c90b6bcbd06104c91b1e5"
+        },
+        {
+          "id": 72,
+          "line": 741,
+          "end_line": 741,
+          "kind": "line",
+          "text": "/// `file::qualname` (the module found on disk like pytest's targets).",
+          "sha256": "f9c68413518e7abbffa01479adc304e6f87ba3d0520cba4147f82172e271b34f"
+        },
+        {
+          "id": 73,
+          "line": 768,
+          "end_line": 768,
+          "kind": "line",
+          "text": "/// A pytest Python target (`tests.test_money.TestRound.test_eur`) as the node id PyCharm",
+          "sha256": "ca9f4094bedab85fb40f71b5ac061d710aac26a982d2e771e9c4cd9d9e493b35"
+        },
+        {
+          "id": 74,
+          "line": 769,
+          "end_line": 769,
+          "kind": "line",
+          "text": "/// passes (`tests/test_money.py::TestRound::test_eur`, intellij-community `PyTestsShared.kt:366-400`):",
+          "sha256": "d1e81188528f4fc3c22889bd1428579524d392a1559ed30040bfbba493310117"
+        },
+        {
+          "id": 75,
+          "line": 770,
+          "end_line": 770,
+          "kind": "line",
+          "text": "/// the longest prefix that is a module on disk (`a/b.py` or `a/b/__init__.py`, from the working",
+          "sha256": "a96380f0a547c466560ba1eea35ee17a89e8d3914551c254d7e5fa555380823c"
+        },
+        {
+          "id": 76,
+          "line": 771,
+          "end_line": 771,
+          "kind": "line",
+          "text": "/// directory, then the project root), then the rest as `::` symbols. Relative to `dir`.",
+          "sha256": "51027d21f0f61bcc231be211b77cb06614da9d57586df1fdbf8711506ab002ce"
+        },
+        {
+          "id": 77,
+          "line": 799,
+          "end_line": 799,
+          "kind": "line",
+          "text": "// ------------------------------------------------------------- JavaScript",
+          "sha256": "0784f4ff650c09e88db881eef64b898d71f44f87026882a487c8ac8e331fdd2b"
+        },
+        {
+          "id": 78,
+          "line": 801,
+          "end_line": 801,
+          "kind": "line",
+          "text": "/// The configuration's own Node interpreter; `None` for the project's (`project`).",
+          "sha256": "1ea16b82eafc7e5baa2b08f1042d430e91c897518b3323a7efa128805377a431"
+        },
+        {
+          "id": 79,
+          "line": 809,
+          "end_line": 809,
+          "kind": "line",
+          "text": "/// Kinds without an interpreter field keep the project's and list the setting as ignored.",
+          "sha256": "e1fa83539ca3ed945df2369b563ca726ab4e120f837f03d28b5ed87621107ffa"
+        },
+        {
+          "id": 80,
+          "line": 850,
+          "end_line": 850,
+          "kind": "line",
+          "text": "// The npm form's fields, so the interpreter shows there (and the rest still match).",
+          "sha256": "2c2f43d35095e4256aad5f22900147da0897b82d038ee13b5263be5e60947707"
+        },
+        {
+          "id": 81,
+          "line": 925,
+          "end_line": 925,
+          "kind": "line",
+          "text": "// ------------------------------------------------------------- Java",
+          "sha256": "40b6e724477c0517445072d1933380d040d6f762197f61327b1717448c178dbd"
+        },
+        {
+          "id": 82,
+          "line": 942,
+          "end_line": 942,
+          "kind": "line",
+          "text": "// IDEA also stores SDK names here; those don't identify a JRE on this machine.",
+          "sha256": "999004f1898a20c8f4b278718f0dc6c196ebeafeed554a7b667dfd35278108e3"
+        },
+        {
+          "id": 83,
+          "line": 966,
+          "end_line": 966,
+          "kind": "line",
+          "text": "/// IDEA's Application and Spring Boot types, as the `application` / `spring-boot` forms run",
+          "sha256": "c356117c0a2340fee8f7d11530b00e09336cb431a98435a0a6c6b5acfda40049"
+        },
+        {
+          "id": 84,
+          "line": 967,
+          "end_line": 967,
+          "kind": "line",
+          "text": "/// them: `java <vm options> -cp ${classpath} <main> [--spring.profiles.active=…] <arguments>`",
+          "sha256": "33e53bfba76653ad901a7accee8af326ce1759d399c74a62662ef75633ba8a79"
+        },
+        {
+          "id": 85,
+          "line": 968,
+          "end_line": 968,
+          "kind": "line",
+          "text": "/// with the module's runtime classpath.",
+          "sha256": "32c747dfa7efeb1cf753c8102b4d18c933946eb85ec5aff4b0fbac6bd037bc69"
+        },
+        {
+          "id": 86,
+          "line": 989,
+          "end_line": 989,
+          "kind": "line",
+          "text": "// Options the forms have no field for.",
+          "sha256": "c412f4aa5a8ea88d0c7be82dbf451f010fb525c8b03834a138c39e80b83f11fb"
+        },
+        {
+          "id": 87,
+          "line": 1012,
+          "end_line": 1012,
+          "kind": "line",
+          "text": "// ------------------------------------------------------------- Shell",
+          "sha256": "07fe4d372c73e65e6d171f614f2d5b64fee94b1dece14d49188384ab1d2250ae"
+        },
+        {
+          "id": 88,
+          "line": 1014,
+          "end_line": 1014,
+          "kind": "line",
+          "text": "/// A script file (with its interpreter) or script text, kept as the Shell Script form's fields.",
+          "sha256": "4a6b5b6ec37874f8ae0c924cacda02e48cafdcaf5b2e381cdaba6eef22b8833d"
+        },
+        {
+          "id": 89,
+          "line": 1018,
+          "end_line": 1018,
+          "kind": "line",
+          "text": "// Both default to true when missing (`ShRunConfiguration.java:148-149`).",
+          "sha256": "8ce4b636f74118077191bb83a0d8f0b7c70bd2657a4fef4112a6dc69e9e0650e"
+        },
+        {
+          "id": 90,
+          "line": 1026,
+          "end_line": 1026,
+          "kind": "line",
+          "text": "// Run directly, the script is the program: `./run.sh`, so it isn't looked up on the PATH.",
+          "sha256": "9579134d6156f4359aa8fbb5d1d0b6929ea0188bc296b09243ce29125699f62a"
+        },
+        {
+          "id": 91,
+          "line": 1045,
+          "end_line": 1045,
+          "kind": "line",
+          "text": "// IDEA writes `$PROJECT_DIR$` / `$USER_HOME$` into the text too; any other `$` is the shell's.",
+          "sha256": "f4971bb027e0834289ff5fddae35f95384096205ed0d39650a96234272fe8d87"
+        },
+        {
+          "id": 92,
+          "line": 1063,
+          "end_line": 1063,
+          "kind": "line",
+          "text": "/// Which quotes group words in a parameters field.",
+          "sha256": "76daad44578087bf86d5fbc26da4a57ba7a6be542b2df1934dbd66230760cf39"
+        },
+        {
+          "id": 93,
+          "line": 1070,
+          "end_line": 1070,
+          "kind": "line",
+          "text": "/// IDEA's `ParametersListUtil.parse`: words split at whitespace, grouped by quotes (dropped);",
+          "sha256": "6d174e3e4cc1eb5f1cc97f63ab4961a7e60b487059ddc63337f0d2f7044eaeb8"
+        },
+        {
+          "id": 94,
+          "line": 1071,
+          "end_line": 1071,
+          "kind": "line",
+          "text": "/// a backslash escapes only a quote, so Windows paths (`C:\\p\\out`) keep theirs.",
+          "sha256": "c58c9505c77cebb6a5fedff10812688ae0abc4f29e4e093745ce7a175f7535bd"
+        },
+        {
+          "id": 95,
+          "line": 1109,
+          "end_line": 1109,
+          "kind": "line",
+          "text": "/// A relative path as a program: `run.sh` → `./run.sh` (`../x` and rooted paths stay; `/opt/x`",
+          "sha256": "a96b490a29d8fc4dfd301016aa85bce544ffa869087c7d8a7823d196556f3e81"
+        },
+        {
+          "id": 96,
+          "line": 1110,
+          "end_line": 1110,
+          "kind": "line",
+          "text": "/// has no drive on Windows but isn't relative either).",
+          "sha256": "2d8a784ef5fc385f82f626ccc88579e3b32a54cc8d1bc499c48bf744fefbbeae"
+        },
+        {
+          "id": 97,
+          "line": 1119,
+          "end_line": 1119,
+          "kind": "line",
+          "text": "/// How IDEA joins a configuration's `.env` files (`File.pathSeparator`).",
+          "sha256": "205e42b91d31db823283b2472e327f1854f79d2cbb46ea87a5041eeaa2dffd8c"
+        },
+        {
+          "id": 98,
+          "line": 1122,
+          "end_line": 1122,
+          "kind": "line",
+          "text": "/// The `ENV_FILES` paths, joined with `separator` (intellij-community",
+          "sha256": "eb410252692beded5b5c55d89a9cb3d3e76a7387099b1e2cecc221786bda436e"
+        },
+        {
+          "id": 99,
+          "line": 1123,
+          "end_line": 1123,
+          "kind": "line",
+          "text": "/// `AbstractPythonRunConfiguration.java:303-304`, `:337`).",
+          "sha256": "8638d503959680690d6ae667cf5d84d7ce7912c1bbf742b1490553d4ba074e1e"
+        },
+        {
+          "id": 100,
+          "line": 1133,
+          "end_line": 1133,
+          "kind": "line",
+          "text": "// A URL's scheme and optional drive letter aren't list separators.",
+          "sha256": "84b4790941c64d5ca9ab8014a267ce47105fecff20876f945e2ac0d566c178d2"
+        },
+        {
+          "id": 101,
+          "line": 1162,
+          "end_line": 1162,
+          "kind": "line",
+          "text": "/// The path a `file:` URL names, and `value` unchanged when it is not one.",
+          "sha256": "96f0fe331f08d4fab789d6a043802bd44b3ef2380f325fba41cc1bc84b68fe25"
+        },
+        {
+          "id": 102,
+          "line": 1163,
+          "end_line": 1163,
+          "kind": "line",
+          "text": "///",
+          "sha256": "732c4e9711639ed1436dd90d3951ca347d737084fc0cea250eed823bef07d0f1"
+        },
+        {
+          "id": 103,
+          "line": 1164,
+          "end_line": 1164,
+          "kind": "line",
+          "text": "/// IDEA writes path options as URLs (`file://$PROJECT_DIR$`), which expand to",
+          "sha256": "9c219725936551dd19829b4eb95d8d3189b970d860dbc212702aa8275a130ccf"
+        },
+        {
+          "id": 104,
+          "line": 1165,
+          "end_line": 1165,
+          "kind": "line",
+          "text": "/// `file://C:/project` on Windows: the drive letter lands where a URL's authority",
+          "sha256": "b8aa82088b6e3b01cade4041dd61720b37d3da9df3259a0ecc7582165502931c"
+        },
+        {
+          "id": 105,
+          "line": 1166,
+          "end_line": 1166,
+          "kind": "line",
+          "text": "/// belongs. Parsing that as a path yields `C:project`, a drive-relative path that",
+          "sha256": "cf5031415301195cd0c7ef7b9d03edf8cad099692d96b4e9de5ae5c696d262b3"
+        },
+        {
+          "id": 106,
+          "line": 1167,
+          "end_line": 1167,
+          "kind": "line",
+          "text": "/// then resolves against the project directory instead of replacing it.",
+          "sha256": "76aa5c8e1e1ce3e9fdf17d97c2a002dfd9fa5a2bd371cb551b358ccd66208f8c"
+        },
+        {
+          "id": 107,
+          "line": 1181,
+          "end_line": 1181,
+          "kind": "line",
+          "text": "// A real authority (`file://server/share`): a UNC path.",
+          "sha256": "1520c1c007d9330c1fb8dc370dccec43572434c1d4468c833cecbc0f9fb5afbc"
+        },
+        {
+          "id": 108,
+          "line": 1188,
+          "end_line": 1188,
+          "kind": "line",
+          "text": "/// Keywords without the quotes around them (`\"not slow\"` → `not slow`).",
+          "sha256": "8ecb2df48cdde3fdaa6cd57ed56cc1c684ce0cb180b8b46aa646cec6245be383"
+        },
+        {
+          "id": 109,
+          "line": 1199,
+          "end_line": 1199,
+          "kind": "line",
+          "text": "/// Modules in `.idea/modules.xml` (0 without the file).",
+          "sha256": "67e6fe8db94ceb613f1800fc1a943c9562f0f736d6513718a916142158b148a1"
+        },
+        {
+          "id": 110,
+          "line": 1212,
+          "end_line": 1212,
+          "kind": "line",
+          "text": "/// The folder (relative, `\"\"` for the project's own) of IDEA module `name`: a Maven module is",
+          "sha256": "5f26fcccdad7c34e964b336c8b466176f2d1739e3fc31977e639cdbfd4fe23a5"
+        },
+        {
+          "id": 111,
+          "line": 1213,
+          "end_line": 1213,
+          "kind": "line",
+          "text": "/// named after its `artifactId` (usually its folder), a Gradle one `<project>.<path>.<source set>`.",
+          "sha256": "d4754440a3eaa409149f5a7fdb6b582e704a0bd552aa7526bbfa62a0eed853e0"
+        },
+        {
+          "id": 112,
+          "line": 1216,
+          "end_line": 1216,
+          "kind": "line",
+          "text": "// A Maven module is named after its artifactId, so that match wins over a folder of the same",
+          "sha256": "11f0a6a377a184e823ba66fe397ad2810390d2d45a36bf35a6d11e7468e69d61"
+        },
+        {
+          "id": 113,
+          "line": 1217,
+          "end_line": 1217,
+          "kind": "line",
+          "text": "// name anywhere above it (a checkout folder named like a child module's artifactId).",
+          "sha256": "eda49f3486282a2eb982cee06e5e080b9cb14075e460dd6c1d3add3b4ddf764c"
+        },
+        {
+          "id": 114,
+          "line": 1229,
+          "end_line": 1229,
+          "kind": "line",
+          "text": "/// The shallowest build folder under `root` (itself included) that `names` accepts.",
+          "sha256": "1ee55b33c014981e3eed1c1b243419aaa2ba148aefee948164be1aeecbbd107d"
+        },
+        {
+          "id": 115,
+          "line": 1254,
+          "end_line": 1254,
+          "kind": "line",
+          "text": "/// The `artifactId` of the module's own `pom.xml` (not its parent's).",
+          "sha256": "ae3cc3d139ac34a69fec7e1b161bcf6b3513820c08f392d9d974e98dd9364507"
+        },
+        {
+          "id": 116,
+          "line": 1266,
+          "end_line": 1266,
+          "kind": "line",
+          "text": "/// `--settings` from PyCharm's \"Settings\" field: a file (`mysite/settings/dev.py`, relative to",
+          "sha256": "a51c539d933022afb52c54e806309d5dfe9d99d42e3604f5c561835d04fe99af"
+        },
+        {
+          "id": 117,
+          "line": 1267,
+          "end_line": 1267,
+          "kind": "line",
+          "text": "/// the project) becomes its module relative to the working directory; a module stays as it is.",
+          "sha256": "5a9de4152828f84e549d1667165b7a2e12a060c64e9aa3b9d40c30f41e87893e"
+        },
+        {
+          "id": 118,
+          "line": 1295,
+          "end_line": 1295,
+          "kind": "line",
+          "text": "// IDEA on Windows: the drive letter sits where the authority belongs.",
+          "sha256": "7b13bd549e9cc4ea3b3c948b7ed73831368331be2740e1f7bf7f73debb4022cc"
+        },
+        {
+          "id": 119,
+          "line": 1301,
+          "end_line": 1301,
+          "kind": "line",
+          "text": "// Not a URL: left alone, including a bare Windows path.",
+          "sha256": "ea58541d059884fd2b7c95fe37bfe0ea8f49710cf780714c594c70fb99547fe7"
+        },
+        {
+          "id": 120,
+          "line": 1328,
+          "end_line": 1328,
+          "kind": "line",
+          "text": "/// The property the bug broke: `working_dir` joins its `cwd` onto the project",
+          "sha256": "1c525821d5ec9a8016155abe91415dc862c058b0aa272e0ae45e4f73a3501d4b"
+        },
+        {
+          "id": 121,
+          "line": 1329,
+          "end_line": 1329,
+          "kind": "line",
+          "text": "/// directory, so a URL that reads as a relative path resolves inside it instead",
+          "sha256": "fadaceffb8a8a8100960f91a5ed3fbf5ae760943d2ac046d03218ff9f1038d15"
+        },
+        {
+          "id": 122,
+          "line": 1330,
+          "end_line": 1330,
+          "kind": "line",
+          "text": "/// of replacing it.",
+          "sha256": "d7bfe2c98a9a067cdc7843fbdb9786873e90ba11c4e26598aa1aa83750adb438"
+        }
+      ]
+    },
+    {
       "module": "toolregistry",
       "rank": 80,
       "source": "crates/ide-tools/src/registry.rs",

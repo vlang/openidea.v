@@ -1,0 +1,967 @@
+{
+  "source": "crates/ide-run/src/import/jetbrains.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_sha256": "ff7922e095d59776975ea3ee4d7338dc59789c9c17bedf7aaa4936319903091e",
+  "source_counts": {
+    "functions": 64,
+    "function_bodies": 64,
+    "abstract_functions": 0,
+    "test_functions": 7,
+    "production_functions": 57,
+    "nested_functions": 0,
+    "comments": 122,
+    "declarations": {
+      "const": 19,
+      "enum": 2,
+      "mod": 1,
+      "struct": 2,
+      "type": 1
+    }
+  },
+  "ownership": "Requires v -ownership. Project roots and environment maps are borrowed. Converted entries and diagnostics own their strings and containers.",
+  "functions": [
+    {
+      "rust_id": "L25:files",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "jetbrains_files"
+        },
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "workspace_has_configurations"
+        }
+      ],
+      "status": "translated",
+      "notes": "Directory traversal sorts files within each source, then delegates the optional workspace check to the XML filter."
+    },
+    {
+      "rust_id": "L55:configurations",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "configurations"
+        },
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "append_configurations"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L63:entries",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "jetbrains_entries"
+        },
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "read_document"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L96:attr",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_xml_d_ownership.v",
+          "symbol": "El.attr"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L100:child",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_xml_d_ownership.v",
+          "symbol": "El.child"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L104:children_named",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_xml_d_ownership.v",
+          "symbol": "El.children_named"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L109:option",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_xml_d_ownership.v",
+          "symbol": "El.option"
+        },
+        {
+          "file": "runimport/jetbrains_xml_d_ownership.v",
+          "symbol": "El.option_opt"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L114:value",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_xml_d_ownership.v",
+          "symbol": "El.value"
+        },
+        {
+          "file": "runimport/jetbrains_xml_d_ownership.v",
+          "symbol": "El.value_opt"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L118:flag",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_xml_d_ownership.v",
+          "symbol": "El.flag"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L123:parse",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_xml_d_ownership.v",
+          "symbol": "parse"
+        },
+        {
+          "file": "runimport/jetbrains_xml_d_ownership.v",
+          "symbol": "parse_start_tag"
+        },
+        {
+          "file": "runimport/jetbrains_xml_d_ownership.v",
+          "symbol": "skip_xml_section"
+        },
+        {
+          "file": "runimport/jetbrains_xml_d_ownership.v",
+          "symbol": "skip_doctype"
+        },
+        {
+          "file": "runimport/jetbrains_xml_d_ownership.v",
+          "symbol": "xml_name_end"
+        },
+        {
+          "file": "runimport/jetbrains_xml_d_ownership.v",
+          "symbol": "skip_xml_space"
+        }
+      ],
+      "status": "translated",
+      "notes": "The parser walks the element stack and delegates declarations, tag attributes, and character decoding to its XML helpers."
+    },
+    {
+      "rust_id": "L196:json_string",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "json_string"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L202:format_args",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "format_args"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L216:regex_escape",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "regex_escape"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L229:expand",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "Cx.expand"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L235:expand_with",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "Cx.expand_with"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L272:text",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "Cx.text"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L280:path",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "Cx.path"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L285:words",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "Cx.words"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L289:words_quoted",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "Cx.words_quoted"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L294:args",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "Cx.args"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L298:args_quoted",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "Cx.args_quoted"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L307:cwd",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "Cx.cwd"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L314:entry",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "Cx.entry"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L335:convert",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "Cx.convert"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L370:dockerfile",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_launch_d_ownership.v",
+          "symbol": "Cx.dockerfile"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L405:go_config",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_launch_d_ownership.v",
+          "symbol": "Cx.go_config"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L484:flutter",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_launch_d_ownership.v",
+          "symbol": "Cx.flutter"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L519:interpreter",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_python_d_ownership.v",
+          "symbol": "Cx.interpreter"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L535:python_env",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_python_d_ownership.v",
+          "symbol": "Cx.python_env"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L549:envs",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_python_d_ownership.v",
+          "symbol": "envs"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L558:envfile_plugin",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_python_d_ownership.v",
+          "symbol": "Cx.envfile_plugin"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L581:python",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_python_d_ownership.v",
+          "symbol": "Cx.python"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L603:manage_py",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_python_d_ownership.v",
+          "symbol": "Cx.manage_py"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L617:django_server",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_python_d_ownership.v",
+          "symbol": "Cx.django_server"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L643:django_tests",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_python_d_ownership.v",
+          "symbol": "Cx.django_tests"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L666:pytest",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_python_d_ownership.v",
+          "symbol": "Cx.pytest"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L710:unittest",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_python_d_ownership.v",
+          "symbol": "Cx.unittest"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L742:doctest",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_python_d_ownership.v",
+          "symbol": "Cx.doctest"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L772:python_target",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_python_d_ownership.v",
+          "symbol": "Cx.python_target"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L802:node_interpreter",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_javascript_d_ownership.v",
+          "symbol": "Cx.node_interpreter"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L810:node_interpreter_ignored",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_javascript_d_ownership.v",
+          "symbol": "Cx.node_interpreter_ignored"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L817:npm",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_javascript_d_ownership.v",
+          "symbol": "Cx.npm"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L872:js_tests",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_javascript_d_ownership.v",
+          "symbol": "Cx.js_tests"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L909:node",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_javascript_d_ownership.v",
+          "symbol": "Cx.node"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L927:jar_app",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_launch_d_ownership.v",
+          "symbol": "Cx.jar_app"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L969:java_app",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_launch_d_ownership.v",
+          "symbol": "Cx.java_app"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1015:shell",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_launch_d_ownership.v",
+          "symbol": "Cx.shell"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1072:parse_params",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "parse_params"
+        },
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "parameter_quote"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1111:dot_slash",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "dot_slash"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1124:split_env_files",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "split_env_files"
+        },
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "env_file_url_prefix"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1168:file_url_path",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "file_url_path"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1189:strip_quotes",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "strip_quotes"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1200:module_count",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "module_count"
+        },
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "count_modules"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1214:module_dir",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "module_dir"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1230:find_module",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "find_module"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1255:pom_artifact",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "pom_artifact"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1268:settings_module",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "settings_module"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1280:parses_elements_attributes_and_escapes",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_test.v",
+          "symbol": "test_parses_elements_attributes_and_escapes"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1294:file_urls_become_paths_whatever_the_drive_letter_looks_like",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_test.v",
+          "symbol": "test_file_urls_become_paths_whatever_the_drive_letter_looks_like"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1308:file_urls_preserve_paths_and_treat_localhost_as_local",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_test.v",
+          "symbol": "test_file_urls_preserve_paths_and_treat_localhost_as_local"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1332:file_urls_name_absolute_paths",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_test.v",
+          "symbol": "test_file_urls_name_absolute_paths"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1345:env_files_split_on_the_path_separator",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_test.v",
+          "symbol": "test_env_files_split_on_the_path_separator"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1372:parameters_split_like_idea",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_test.v",
+          "symbol": "test_parameters_split_like_idea"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1382:macros_and_settings_modules",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_test.v",
+          "symbol": "test_macros_and_settings_modules"
+        }
+      ],
+      "status": "translated"
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L89:El",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_xml_d_ownership.v",
+          "symbol": "El"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L156:PYTHON",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "python"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L157:DJANGO_SERVER",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "django_server"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L158:DJANGO_TESTS",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "django_tests"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L159:PYTHON_TESTS",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "python_tests"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L160:NPM",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "npm"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L161:JEST",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "jest"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L162:VITEST",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "vitest"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L163:NODE",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "node"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L164:SHELL",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "shell"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L165:COMPOUND",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "compound"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L166:APPLICATION",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "application"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L167:JAR_APPLICATION",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "jar_application"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L168:SPRING_BOOT",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "spring_boot"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L169:GO_APPLICATION",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "go_application"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L170:GO_TEST",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "go_test"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L171:FLUTTER",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "flutter"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L172:DOCKER",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "docker"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L174:Res",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "SkipReason"
+        },
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "Cx.convert"
+        }
+      ],
+      "status": "inlined",
+      "notes": "V result types carry the typed skip reason through IError; the conversion returns the corresponding run configuration."
+    },
+    {
+      "rust_id": "L178:Unknown",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "Unknown"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L185:Cx",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_d_ownership.v",
+          "symbol": "Cx"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1065:Quotes",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "Quotes"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1120:PATH_SEPARATOR",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "path_separator"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1231:BUILDS",
+      "targets": [
+        {
+          "file": "runimport/jetbrains_paths_d_ownership.v",
+          "symbol": "find_module"
+        }
+      ],
+      "status": "inlined",
+      "notes": "The three build markers are tested directly when visiting each candidate directory."
+    }
+  ],
+  "external_placeholders": []
+}
