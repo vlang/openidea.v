@@ -1,0 +1,12 @@
+module main
+
+import coresettings
+
+fn consume(settings coresettings.Settings) coresettings.Settings { return settings }
+
+fn main() {
+ settings := coresettings.Settings{keymap:'custom.mine'.to_owned()}
+ moved := consume(settings)
+ println(moved.keymap)
+ println(settings.keymap)
+}

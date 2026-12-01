@@ -2,6 +2,70 @@
 
 ## Current completed ports
 
+The completed ports at rank 14 were checked from the integrated main
+checkout on **2026-12-01** using unmodified V compiler
+**`f8d1a90af9e56cb7b3bac851071e6b8845ef38ed`** (V 0.5.2), GCC and
+**`-ownership`**. Native production, runtime-test and positive-fixture builds
+retain all definitions with **`-no-skip-unused`**. Source snapshots remain pinned
+to `37e2e250e935cbf0f8db9d00535bae027d5045f3`; `top100.txt` is unchanged.
+
+### Current source and comment coverage
+
+| Rank | Native module | Mapped / source functions | Non-module declarations | Preserved / source comments |
+| --- | --- | ---: | ---: | ---: |
+| 14 | `coresettings` | 86 / 86 | 84 | 476 / 476 |
+
+These ports add **2,792 Rust lines, 86 named functions and
+476 comments**. The complete Rust inventory now contains
+**2,290 named functions/signatures and 3,884 comments**.
+The 12 reviewed browser-only function exclusions remain confined to rank 7.
+Inventory includes test-only helpers and abstract signatures where present;
+neither is claimed as an additional production implementation or native test.
+
+The independent source audit passes with zero errors. Short constructor and
+delegating targets are reviewed with their complete mapped target groups and
+explanatory notes; inventory coverage alone is not a semantic-equivalence proof.
+Settings default constructors, for example, map to both their native constructor
+and the complete declaration containing each field default.
+
+### Native validation
+
+| Module | Ownership type-check | Full native build + smoke | Behavioral tests | Positive ownership fixture | Negative ownership fixtures |
+| --- | --- | --- | ---: | --- | --- |
+| `coresettings` | Pass | Pass | 43 passed | Pass | 3 expected rejections |
+
+All registered checks for these modules passed. Negative fixtures are accepted
+only when every compiler error matches the intended diagnostic; missing-mode
+fixtures produce only the module's ownership guard. Runtime gates also reject
+allocator double-free diagnostics even when an executable exits zero. Format,
+source mapping and available generator freshness checks passed.
+
+Per-module reports and logs are retained under ignored `bin/rust_ports/`,
+including `all_<module>_results.json`. The earlier modules retain the validation
+records below; their full suites were not repeated. The existing plugin-runtime
+full native build and smoke were additionally checked while preparing this
+batch's exact compiler.
+
+### Scope and reproduction
+
+Each module's README records its source-local behavior, meaningful regression
+cases, supporting data and imported service boundaries. The unported services
+identified there still require native application adapters; default missing
+operations fail explicitly.
+
+```sh
+python3 scripts/audit_rust_ports.py
+python3 scripts/check_rust_ports.py --v /path/to/v --vflags='-cc gcc' \
+  --mode all --modules coresettings
+```
+
+Omit `--modules` to validate every registered Rust module. The previously
+documented returned-borrow checker and optional native ui2 limitations remain.
+
+## Previous ranks 10–12 validation record
+
+The following record is retained from the preceding batch.
+
 The new completed ports at ranks 10, 11, 12 were checked on Linux on **2026-11-30**
 with the unmodified V compiler **`f8d1a90af9e56cb7b3bac851071e6b8845ef38ed`**
 (V 0.5.2), GCC and **`-ownership`**. Production, runtime-test and positive-fixture

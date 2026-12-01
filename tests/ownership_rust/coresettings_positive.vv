@@ -1,0 +1,22 @@
+module main
+
+import coresettings
+
+fn consume(settings coresettings.Settings) coresettings.Settings { return settings }
+
+fn main() {
+ original := coresettings.settings_from_json('{"agents":{"mcpServers":{"local":{"args":["one"]}}},"languages":{"java":{"gradle":{"linkedProjects":[]}}}}') or { panic(err) }
+ mut copy := consume(original.clone())
+ copy.agents.mcp_servers['local'] = coresettings.AgentMcpServer{args:['two']}
+ assert original.agents.mcp_servers['local'].args == ['one']
+ assert copy.agents.mcp_servers['local'].args == ['two']
+ assert original.languages.java.gradle.linked_projects.is_some()
+ assert original.languages.java.gradle.linked_projects.values[0].len == 0
+ encoded := original.to_json()
+ back := coresettings.settings_from_json(encoded) or { panic(err) }
+ assert back.agents == original.agents
+ command := 'missing'.to_owned()
+ assert original.tool_path(&command) == none
+ assert original.tool_path(&command) == none
+ assert command == 'missing'
+}

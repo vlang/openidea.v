@@ -34,6 +34,7 @@ MODULES = (
     "withost",
     "lsphost",
     "pluginruntime",
+    "coresettings",
 )
 OWNERSHIP_PREFIXES = {
     "agentmanager": "agent",
@@ -47,6 +48,7 @@ OWNERSHIP_PREFIXES = {
     "withost": "withost",
     "lsphost": "lsphost",
     "pluginruntime": "pluginruntime",
+    "coresettings": "coresettings",
 }
 NEGATIVE = {
     "agent_moved_prompt": ("use of moved value", "`prompt.text`"),
@@ -76,6 +78,9 @@ NEGATIVE = {
     "pluginruntime_without_ownership": ("pluginruntime requires v -ownership",),
     "lsphost_moved_root": ("use of moved value", "`root`"),
     "lsphost_without_ownership": ("lsphost requires v -ownership",),
+    "coresettings_moved_settings": ("use of moved value", "`settings.keymap`"),
+    "coresettings_moved_decoded": ("use of moved value", "`settings`"),
+    "coresettings_without_ownership": ("coresettings requires v -ownership",),
 }
 LIMITATIONS = {
     "plugin_move_borrowed_window": ("borrowed",),

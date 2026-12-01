@@ -27,8 +27,9 @@ the source being translated.
 | 10 | `crates/ide-plugin/src/wit_host.rs` | 140,911 | 3,454 | `withost` |
 | 11 | `crates/ide-host/src/ops/lsp.rs` | 136,988 | 3,330 | `lsphost` |
 | 12 | `crates/ide-plugin/src/runtime.rs` | 136,203 | 3,154 | `pluginruntime` |
+| 14 | `crates/ide-core/src/settings.rs` | 120,074 | 2,792 | `coresettings` |
 
-The new rank 10–12 work uses the exact recorded baseline checkout.
+Ranks 10 and later use the exact recorded baseline checkout.
 Only completed ports listed above are registered in the audit and build driver.
 
 Exact source snapshots are committed under `reference/` and identified by
@@ -305,6 +306,16 @@ See [pluginruntime/README.md](pluginruntime/README.md) and
 245 source functions/signatures, 38 non-module declarations
 and 255 source comments.
 
+## Core settings (rank 14)
+
+`coresettings` implements complete settings data and defaults, strict JSON codecs, tolerant field readers, theme migration, tool and formatter lookup, Maven options and project exclusions.
+Its source inventory maps all 86 named functions,
+84 non-module declarations and 476 source comments.
+Imported services and supporting data are documented separately in
+[coresettings/README.md](coresettings/README.md); they are not counted as additional
+translated ranked files. Native regression tests and ownership fixtures exercise
+the selected implementation and its dependency boundaries.
+
 ## Imported modules and UI
 
 The selected Rust files import substantial functionality from other source
@@ -324,18 +335,18 @@ explicitly excluded. UI interfaces are typed native event boundaries for `ui2`.
 The existing `cmd/openidea` demonstration uses the actual V `ui2` module. No web
 frontend, embedded browser, or HTML UI has been added. The previously documented
 upstream `ui2` ownership/build limitations apply to that optional demonstration,
-not to the eleven ownership-checked backend modules.
+not to the registered ownership-checked backend modules.
 
 ## Auditing and validation
 
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 2,204 named functions: 2,077 bodies and 127 abstract trait
+`rust_ports.json` contains 2,290 named functions: 2,163 bodies and 127 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 3,408 comments. Every source function has
+hashes, embedded-test context, and all 3,884 comments. Every source function has
 one mapping in its module's `translation.json`, including the 12 explicitly
-excluded browser-only functions/tests. Thus 2,192 functions/signatures require
+excluded browser-only functions/tests. Thus 2,278 functions/signatures require
 native targets. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.
@@ -379,7 +390,7 @@ comments and test names remain independently discoverable.
 Ownership contract fixtures cover value transfer, move-while-borrowed rejection,
 shared strong/weak lifetimes, cancellation propagation, borrowed window scopes,
 and owned storage results. A negative fixture succeeds only when the compiler
-reports its expected ownership diagnostic. All eleven Rust modules reject imports without
+reports its expected ownership diagnostic. All registered Rust modules reject imports without
 ownership mode.
 
 Two separate probes record a limitation in the pinned V checker: it accepts

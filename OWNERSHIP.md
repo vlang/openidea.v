@@ -1,9 +1,8 @@
 # Ownership in the V translation
 
-The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`,
-`pluginhost`, `windowmanager`, `sdkapply`, `projecthost`,
-`withost`, `lsphost`, `pluginruntime` modules require
-**`v -ownership`**.
+The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
+`windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
+`coresettings` modules require **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
 a compile error when the ownership build option is absent. The ordinary core
@@ -188,6 +187,15 @@ views are finished. Callers must also keep those owners alive and avoid moving
 or replacing them while a returned view is still in use. The positive fixtures
 exercise this supported lifetime discipline.
 
+## Ranks 13–15 ownership contracts
+
+The completed modules at rank 14 have independent positive runtime fixtures,
+specific moved-value rejection fixtures and a missing-ownership guard. The shared
+driver rejects unrelated compiler errors as evidence of an expected rejection.
+Their module READMEs describe owned snapshots, explicit dependency contexts and
+resource lifetimes. These contracts run against the actual translated modules
+with the same pinned compiler and full-definition build flags.
+
 ## Ownership behavior, not just a compiler flag
 
 Run:
@@ -274,5 +282,4 @@ dependency.
 
 The optional native `ui2` demo is separate and does not import the bindings.
 Its previously documented upstream ownership and native-library limitations
-remain in effect. These do not disable ownership checking in any of the twelve
-translated modules or authorize introducing a browser UI.
+remain in effect. These do not disable ownership checking in any of the translated modules or authorize introducing a browser UI.
