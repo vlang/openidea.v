@@ -1,0 +1,2219 @@
+[
+  {
+    "name": "finish_shelf_batch",
+    "params": [
+      [
+        "batch",
+        "&string"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "preserve::finish_batch"
+    ]
+  },
+  {
+    "name": "status",
+    "params": [],
+    "return": "![]FileStatus",
+    "imported": [
+      "status::status"
+    ]
+  },
+  {
+    "name": "ignored_files",
+    "params": [],
+    "return": "![]FileStatus",
+    "imported": [
+      "status::ignored_files"
+    ]
+  },
+  {
+    "name": "branch_info",
+    "params": [],
+    "return": "!BranchInfo",
+    "imported": [
+      "refs::branch_info"
+    ]
+  },
+  {
+    "name": "stage_hunks",
+    "params": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "current",
+        "&string"
+      ],
+      [
+        "selected",
+        "&[]int"
+      ],
+      [
+        "encoding",
+        "&TextEncoding"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::stage_hunks"
+    ]
+  },
+  {
+    "name": "blame_with_options",
+    "params": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "current_text",
+        "?string"
+      ],
+      [
+        "revision",
+        "?string"
+      ],
+      [
+        "encoding",
+        "&TextEncoding"
+      ],
+      [
+        "options",
+        "&GitAnnotateSettings"
+      ]
+    ],
+    "return": "![]BlameLine",
+    "imported": [
+      "write::blame"
+    ]
+  },
+  {
+    "name": "ignore_blame_revision",
+    "params": [
+      [
+        "commit",
+        "&string"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::ignore_blame_revision"
+    ]
+  },
+  {
+    "name": "block_history",
+    "params": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "current_text",
+        "?string"
+      ],
+      [
+        "lines",
+        "LineRange"
+      ],
+      [
+        "encoding",
+        "&TextEncoding"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ]
+    ],
+    "return": "!BlockHistory",
+    "imported": [
+      "block_history::block_history"
+    ]
+  },
+  {
+    "name": "block_history_summary",
+    "params": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "current_text",
+        "?string"
+      ],
+      [
+        "lines",
+        "LineRange"
+      ],
+      [
+        "encoding",
+        "&TextEncoding"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ]
+    ],
+    "return": "!BlockHistorySummary",
+    "imported": [
+      "block_history::summary"
+    ]
+  },
+  {
+    "name": "block_history_revisions",
+    "params": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "anchor",
+        "&BlockHistoryAnchor"
+      ],
+      [
+        "index",
+        "u32"
+      ],
+      [
+        "commits",
+        "&[]string"
+      ],
+      [
+        "encoding",
+        "&TextEncoding"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ]
+    ],
+    "return": "![]BlockRevision",
+    "imported": [
+      "block_history::revisions"
+    ]
+  },
+  {
+    "name": "block_history_revisions_at",
+    "params": [
+      [
+        "spots",
+        "&[]BlockRevisionSpot"
+      ],
+      [
+        "encoding",
+        "&TextEncoding"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ]
+    ],
+    "return": "![]BlockRevision",
+    "imported": [
+      "block_history::revisions_at"
+    ]
+  },
+  {
+    "name": "not_cherry_picked",
+    "params": [
+      [
+        "source",
+        "&string"
+      ],
+      [
+        "target",
+        "&string"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ]
+    ],
+    "return": "!Maybe[[]string]",
+    "imported": [
+      "history::not_cherry_picked"
+    ]
+  },
+  {
+    "name": "commit_files",
+    "params": [
+      [
+        "commit",
+        "&string"
+      ]
+    ],
+    "return": "![]ChangedFile",
+    "imported": [
+      "history::commit_files"
+    ]
+  },
+  {
+    "name": "commits_changes",
+    "params": [
+      [
+        "commits",
+        "&[]string"
+      ]
+    ],
+    "return": "![]RevisionChange",
+    "imported": [
+      "history::commits_changes"
+    ]
+  },
+  {
+    "name": "commit_selection_changes",
+    "params": [
+      [
+        "commits",
+        "&[]string"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ]
+    ],
+    "return": "![]RevisionChange",
+    "imported": [
+      "history::commit_selection_changes"
+    ]
+  },
+  {
+    "name": "stashes",
+    "params": [],
+    "return": "![]Stash",
+    "imported": [
+      "refs::stashes"
+    ]
+  },
+  {
+    "name": "diff_text",
+    "params": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "staged",
+        "bool"
+      ],
+      [
+        "encoding",
+        "&TextEncoding"
+      ]
+    ],
+    "return": "!string",
+    "imported": [
+      "write::diff_text"
+    ]
+  },
+  {
+    "name": "stage",
+    "params": [
+      [
+        "paths",
+        "&[]string"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::stage"
+    ]
+  },
+  {
+    "name": "stage_without_content",
+    "params": [
+      [
+        "paths",
+        "&[]string"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::stage_without_content"
+    ]
+  },
+  {
+    "name": "unstage",
+    "params": [
+      [
+        "paths",
+        "&[]string"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::unstage"
+    ]
+  },
+  {
+    "name": "restore_unstaged",
+    "params": [
+      [
+        "paths",
+        "&[]string"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::restore_unstaged"
+    ]
+  },
+  {
+    "name": "stage_patch",
+    "params": [
+      [
+        "patch",
+        "&string"
+      ],
+      [
+        "encoding",
+        "EncodingResolver"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::stage_patch"
+    ]
+  },
+  {
+    "name": "discard",
+    "params": [
+      [
+        "paths",
+        "&[]string"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::discard"
+    ]
+  },
+  {
+    "name": "commit_with",
+    "params": [
+      [
+        "message",
+        "&string"
+      ],
+      [
+        "options",
+        "&CommitOptions"
+      ],
+      [
+        "encoding",
+        "EncodingResolver"
+      ]
+    ],
+    "return": "!string",
+    "imported": [
+      "write::commit"
+    ]
+  },
+  {
+    "name": "keep_amend_commit",
+    "params": [
+      [
+        "commit",
+        "&string"
+      ]
+    ],
+    "return": "!string",
+    "imported": [
+      "commit_rewrite::keep_amend"
+    ]
+  },
+  {
+    "name": "commit_crlf_paths",
+    "params": [
+      [
+        "paths",
+        "&[]string"
+      ],
+      [
+        "options",
+        "&CommitOptions"
+      ],
+      [
+        "encoding",
+        "EncodingResolver"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ]
+    ],
+    "return": "![]string",
+    "imported": [
+      "write::commit_crlf_paths"
+    ]
+  },
+  {
+    "name": "commit_large_files",
+    "params": [
+      [
+        "paths",
+        "&[]string"
+      ],
+      [
+        "options",
+        "&CommitOptions"
+      ],
+      [
+        "limit",
+        "u64"
+      ],
+      [
+        "encoding",
+        "EncodingResolver"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ]
+    ],
+    "return": "![]LargeCommitFile",
+    "imported": [
+      "write::commit_large_files"
+    ]
+  },
+  {
+    "name": "pending_changes",
+    "params": [
+      [
+        "options",
+        "&CommitOptions"
+      ],
+      [
+        "max_bytes",
+        "int"
+      ],
+      [
+        "encoding",
+        "EncodingResolver"
+      ]
+    ],
+    "return": "![]PendingChange",
+    "imported": [
+      "write::pending_changes"
+    ]
+  },
+  {
+    "name": "checkout",
+    "params": [
+      [
+        "branch",
+        "&string"
+      ],
+      [
+        "create",
+        "bool"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::checkout"
+    ]
+  },
+  {
+    "name": "checkout_with",
+    "params": [
+      [
+        "branch",
+        "&string"
+      ],
+      [
+        "create",
+        "bool"
+      ],
+      [
+        "options",
+        "&CheckoutOptions"
+      ]
+    ],
+    "return": "!CheckoutOutcome",
+    "imported": [
+      "write::checkout_with"
+    ]
+  },
+  {
+    "name": "checkout_affected_files",
+    "params": [
+      [
+        "branch",
+        "&string"
+      ]
+    ],
+    "return": "![]string",
+    "imported": [
+      "write::checkout_affected_files"
+    ]
+  },
+  {
+    "name": "create_branch_with",
+    "params": [
+      [
+        "name",
+        "&string"
+      ],
+      [
+        "start",
+        "?string"
+      ],
+      [
+        "checkout",
+        "?CheckoutOptions"
+      ],
+      [
+        "overwrite",
+        "bool"
+      ],
+      [
+        "expected_tip",
+        "?string"
+      ]
+    ],
+    "return": "!BranchCreationOutcome",
+    "imported": [
+      "write::create_branch"
+    ]
+  },
+  {
+    "name": "undo_branch_creation",
+    "params": [
+      [
+        "name",
+        "&string"
+      ],
+      [
+        "created",
+        "&BranchCreation"
+      ],
+      [
+        "previous_head",
+        "?HistoryTip"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::undo_branch_creation"
+    ]
+  },
+  {
+    "name": "undo_commit",
+    "params": [
+      [
+        "commit",
+        "&string"
+      ]
+    ],
+    "return": "!string",
+    "imported": [
+      "write::undo_commit"
+    ]
+  },
+  {
+    "name": "reword",
+    "params": [
+      [
+        "commit",
+        "&string"
+      ],
+      [
+        "message",
+        "&string"
+      ]
+    ],
+    "return": "!HeadChange",
+    "imported": [
+      "commit_rewrite::reword"
+    ]
+  },
+  {
+    "name": "extract_commit_changes",
+    "params": [
+      [
+        "commit",
+        "&string"
+      ],
+      [
+        "expected_head",
+        "&HistoryTip"
+      ],
+      [
+        "paths",
+        "&[]string"
+      ],
+      [
+        "message",
+        "&string"
+      ]
+    ],
+    "return": "!RewrittenCommit",
+    "imported": [
+      "commit_rewrite::extract"
+    ]
+  },
+  {
+    "name": "drop_commit_changes",
+    "params": [
+      [
+        "commit",
+        "&string"
+      ],
+      [
+        "expected_head",
+        "&HistoryTip"
+      ],
+      [
+        "paths",
+        "&[]string"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "out",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!RewrittenCommit",
+    "imported": [
+      "commit_rewrite::drop_changes"
+    ]
+  },
+  {
+    "name": "restore_head_on_branch",
+    "params": [
+      [
+        "before",
+        "&string"
+      ],
+      [
+        "after",
+        "&string"
+      ],
+      [
+        "branch",
+        "?string"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::restore_head"
+    ]
+  },
+  {
+    "name": "restore_rebase_checkout",
+    "params": [
+      [
+        "before",
+        "&string"
+      ],
+      [
+        "after",
+        "&string"
+      ],
+      [
+        "branch",
+        "&string"
+      ],
+      [
+        "checkout",
+        "&HistoryTip"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::restore_rebase_checkout"
+    ]
+  },
+  {
+    "name": "delete_branch",
+    "params": [
+      [
+        "branch",
+        "&string"
+      ],
+      [
+        "force",
+        "bool"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::delete_branch"
+    ]
+  },
+  {
+    "name": "delete_merged_branch",
+    "params": [
+      [
+        "branch",
+        "&string"
+      ],
+      [
+        "expected_tip",
+        "&string"
+      ]
+    ],
+    "return": "!DeletedBranch",
+    "imported": [
+      "write::delete_merged_branch"
+    ]
+  },
+  {
+    "name": "restore_branch",
+    "params": [
+      [
+        "deleted",
+        "&DeletedBranch"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::restore_branch"
+    ]
+  },
+  {
+    "name": "rename_branch",
+    "params": [
+      [
+        "from_",
+        "&string"
+      ],
+      [
+        "to",
+        "&string"
+      ],
+      [
+        "unset_upstream",
+        "bool"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::rename_branch"
+    ]
+  },
+  {
+    "name": "merge",
+    "params": [
+      [
+        "branch",
+        "&string"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::merge"
+    ]
+  },
+  {
+    "name": "rebase",
+    "params": [
+      [
+        "onto",
+        "&string"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::rebase"
+    ]
+  },
+  {
+    "name": "rebase_branch",
+    "params": [
+      [
+        "plan",
+        "&BranchRebasePlan"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!HistoryTip",
+    "imported": [
+      "write::rebase_branch"
+    ]
+  },
+  {
+    "name": "checkout_rebase",
+    "params": [
+      [
+        "plan",
+        "&CheckoutRebasePlan"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!HistoryTip",
+    "imported": [
+      "write::checkout_rebase"
+    ]
+  },
+  {
+    "name": "unstash_selected",
+    "params": [
+      [
+        "stash",
+        "&Stash"
+      ],
+      [
+        "pop",
+        "bool"
+      ],
+      [
+        "reinstate_index",
+        "bool"
+      ],
+      [
+        "branch",
+        "?string"
+      ]
+    ],
+    "return": "!StashApplyResult",
+    "imported": [
+      "write::unstash_selected"
+    ]
+  },
+  {
+    "name": "drop_selected_stash",
+    "params": [
+      [
+        "stash",
+        "&Stash"
+      ]
+    ],
+    "return": "!u32",
+    "imported": [
+      "write::drop_selected_stash"
+    ]
+  },
+  {
+    "name": "delete_remote_branch",
+    "params": [
+      [
+        "branch",
+        "&string"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::delete_remote_branch"
+    ]
+  },
+  {
+    "name": "push_with",
+    "params": [
+      [
+        "options",
+        "&PushOptions"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!PushReport",
+    "imported": [
+      "write::push"
+    ]
+  },
+  {
+    "name": "push_selected",
+    "params": [
+      [
+        "selection",
+        "&PushSelection"
+      ],
+      [
+        "inspected",
+        "?PushInspection"
+      ],
+      [
+        "options",
+        "&PushOptions"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!PushReport",
+    "imported": [
+      "write::push_selected"
+    ]
+  },
+  {
+    "name": "force_push_rejected",
+    "params": [
+      [
+        "divergence",
+        "&PushDivergence"
+      ],
+      [
+        "tags",
+        "?PushTags"
+      ],
+      [
+        "no_verify",
+        "bool"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!PushReport",
+    "imported": [
+      "write::force_push_rejected"
+    ]
+  },
+  {
+    "name": "has_hook",
+    "params": [
+      [
+        "name",
+        "&string"
+      ]
+    ],
+    "return": "!bool",
+    "imported": [
+      "write::has_hook"
+    ]
+  },
+  {
+    "name": "push_branch_to",
+    "params": [
+      [
+        "branch",
+        "&string"
+      ],
+      [
+        "options",
+        "&PushBranchOptions"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!PushReport",
+    "imported": [
+      "write::push_branch"
+    ]
+  },
+  {
+    "name": "reset_to_upstream_with_tags",
+    "params": [
+      [
+        "tags",
+        "FetchTagsMode"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::reset_to_upstream"
+    ]
+  },
+  {
+    "name": "update_branches_with_tags",
+    "params": [
+      [
+        "branches",
+        "&[]string"
+      ],
+      [
+        "tags",
+        "FetchTagsMode"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "![]BranchUpdate",
+    "imported": [
+      "write::update_branches"
+    ]
+  },
+  {
+    "name": "finish_merge",
+    "params": [
+      [
+        "branch",
+        "?string"
+      ],
+      [
+        "head",
+        "&string"
+      ],
+      [
+        "target",
+        "&string"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "ops::finish_merge"
+    ]
+  },
+  {
+    "name": "abort_expected_operation",
+    "params": [
+      [
+        "expected",
+        "?string"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "ops::abort_op"
+    ]
+  },
+  {
+    "name": "cherry_pick_with_options",
+    "params": [
+      [
+        "commits",
+        "&[]string"
+      ],
+      [
+        "options",
+        "&CherryPickOptions"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!u32",
+    "imported": [
+      "cherry_pick_plan::start"
+    ]
+  },
+  {
+    "name": "revert",
+    "params": [
+      [
+        "commits",
+        "&[]string"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "ops::revert"
+    ]
+  },
+  {
+    "name": "interactive_rebase",
+    "params": [
+      [
+        "base",
+        "?string"
+      ],
+      [
+        "entries",
+        "&[]RebaseEntry"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "ops::interactive_rebase"
+    ]
+  },
+  {
+    "name": "reset",
+    "params": [
+      [
+        "commit",
+        "&string"
+      ],
+      [
+        "mode",
+        "ResetMode"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "ops::reset"
+    ]
+  },
+  {
+    "name": "create_tag",
+    "params": [
+      [
+        "name",
+        "&string"
+      ],
+      [
+        "commit",
+        "&string"
+      ],
+      [
+        "message",
+        "?string"
+      ],
+      [
+        "force",
+        "bool"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "ops::create_tag"
+    ]
+  },
+  {
+    "name": "delete_tag",
+    "params": [
+      [
+        "name",
+        "&string"
+      ]
+    ],
+    "return": "!DeletedTag",
+    "imported": [
+      "ops::delete_tag"
+    ]
+  },
+  {
+    "name": "restore_tag",
+    "params": [
+      [
+        "deleted",
+        "&DeletedTag"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "ops::restore_tag"
+    ]
+  },
+  {
+    "name": "delete_tag_on_remotes",
+    "params": [
+      [
+        "deleted",
+        "&DeletedTag"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "ops::delete_tag_on_remotes"
+    ]
+  },
+  {
+    "name": "tags",
+    "params": [],
+    "return": "![]string",
+    "imported": [
+      "ops::tags"
+    ]
+  },
+  {
+    "name": "diff_revisions",
+    "params": [
+      [
+        "from_",
+        "&string"
+      ],
+      [
+        "to",
+        "&string"
+      ]
+    ],
+    "return": "![]ChangedFile",
+    "imported": [
+      "ops::diff_revisions"
+    ]
+  },
+  {
+    "name": "diff_numstat",
+    "params": [
+      [
+        "from_",
+        "&string"
+      ],
+      [
+        "to",
+        "&string"
+      ],
+      [
+        "paths",
+        "&[]string"
+      ]
+    ],
+    "return": "![]FileLineStats",
+    "imported": [
+      "ops::diff_numstat"
+    ]
+  },
+  {
+    "name": "diff_with_worktree",
+    "params": [
+      [
+        "rev",
+        "&string"
+      ]
+    ],
+    "return": "![]ChangedFile",
+    "imported": [
+      "ops::diff_with_worktree"
+    ]
+  },
+  {
+    "name": "create_staging_patch",
+    "params": [
+      [
+        "entries",
+        "&[]StagingPatchEntry"
+      ],
+      [
+        "reverse",
+        "bool"
+      ],
+      [
+        "prefix",
+        "&string"
+      ]
+    ],
+    "return": "!string",
+    "imported": [
+      "patch::staging_patch"
+    ]
+  },
+  {
+    "name": "create_commits_patch",
+    "params": [
+      [
+        "commits",
+        "&[]string"
+      ],
+      [
+        "reverse",
+        "bool"
+      ]
+    ],
+    "return": "!string",
+    "imported": [
+      "patch::commits_patch"
+    ]
+  },
+  {
+    "name": "create_revisions_patch",
+    "params": [
+      [
+        "before",
+        "&string"
+      ],
+      [
+        "after",
+        "&string"
+      ],
+      [
+        "paths",
+        "&[]string"
+      ]
+    ],
+    "return": "!string",
+    "imported": [
+      "patch::revisions_patch"
+    ]
+  },
+  {
+    "name": "patch_preview",
+    "params": [
+      [
+        "patch",
+        "&string"
+      ]
+    ],
+    "return": "![]PatchFile",
+    "imported": [
+      "patch::preview"
+    ]
+  },
+  {
+    "name": "apply_selected_patch",
+    "params": [
+      [
+        "patch",
+        "&string"
+      ],
+      [
+        "paths",
+        "&[]string"
+      ]
+    ],
+    "return": "!ApplyOutcome",
+    "imported": [
+      "patch::apply_selected"
+    ]
+  },
+  {
+    "name": "unshelve",
+    "params": [
+      [
+        "shelf_dir",
+        "&string"
+      ],
+      [
+        "id",
+        "&string"
+      ],
+      [
+        "remove",
+        "bool"
+      ]
+    ],
+    "return": "!ApplyOutcome",
+    "imported": [
+      "shelf::unshelve"
+    ]
+  },
+  {
+    "name": "merge_sides",
+    "params": [],
+    "return": "!MergeSides",
+    "imported": [
+      "ops::merge_sides"
+    ]
+  },
+  {
+    "name": "resolved_conflicts",
+    "params": [],
+    "return": "![]string",
+    "imported": [
+      "conflict_resolution::resolved_paths"
+    ]
+  },
+  {
+    "name": "revert_resolved_conflicts",
+    "params": [
+      [
+        "paths",
+        "&[]string"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "conflict_resolution::revert_resolved"
+    ]
+  },
+  {
+    "name": "accept_conflict_side",
+    "params": [
+      [
+        "paths",
+        "&[]string"
+      ],
+      [
+        "side",
+        "ConflictSide"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "conflict_resolution::accept_side"
+    ]
+  },
+  {
+    "name": "preview_partial_commit",
+    "params": [
+      [
+        "relative",
+        "&string"
+      ],
+      [
+        "file",
+        "&PartialCommitFile"
+      ],
+      [
+        "encoding",
+        "&TextEncoding"
+      ]
+    ],
+    "return": "!PartialText",
+    "imported": [
+      "write::partial_commit_text"
+    ]
+  },
+  {
+    "name": "status_paths",
+    "params": [
+      [
+        "paths",
+        "&[]string"
+      ]
+    ],
+    "return": "![]FileStatus",
+    "imported": [
+      "status::status_paths"
+    ]
+  },
+  {
+    "name": "log",
+    "params": [
+      [
+        "query",
+        "&LogQuery"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ]
+    ],
+    "return": "![]Commit",
+    "imported": [
+      "history::log"
+    ]
+  },
+  {
+    "name": "delete_branch_restorable",
+    "params": [
+      [
+        "branch",
+        "&string"
+      ],
+      [
+        "expected",
+        "?TrackingExpectation"
+      ]
+    ],
+    "return": "!DeletedBranch",
+    "imported": [
+      "write::delete_branch_restorable"
+    ]
+  },
+  {
+    "name": "stash_push",
+    "params": [
+      [
+        "message",
+        "?string"
+      ],
+      [
+        "include_untracked",
+        "bool"
+      ],
+      [
+        "keep_index",
+        "bool"
+      ],
+      [
+        "paths",
+        "&[]string"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::stash_push"
+    ]
+  },
+  {
+    "name": "stash_apply",
+    "params": [
+      [
+        "reference",
+        "&string"
+      ],
+      [
+        "pop",
+        "bool"
+      ],
+      [
+        "reinstate_index",
+        "bool"
+      ]
+    ],
+    "return": "!StashApplyOutcome",
+    "imported": [
+      "write::stash_apply"
+    ]
+  },
+  {
+    "name": "stash_branch",
+    "params": [
+      [
+        "reference",
+        "&string"
+      ],
+      [
+        "branch",
+        "&string"
+      ]
+    ],
+    "return": "!StashApplyOutcome",
+    "imported": [
+      "write::stash_branch"
+    ]
+  },
+  {
+    "name": "stash_drop",
+    "params": [
+      [
+        "index",
+        "u32"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::stash_drop"
+    ]
+  },
+  {
+    "name": "fetch_with_tags",
+    "params": [
+      [
+        "remote",
+        "?string"
+      ],
+      [
+        "tags",
+        "FetchTagsMode"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "remotes::fetch_with_tags"
+    ]
+  },
+  {
+    "name": "pull_tag_config",
+    "params": [
+      [
+        "tags",
+        "FetchTagsMode"
+      ]
+    ],
+    "return": "![]string",
+    "imported": [
+      "remotes::pull_tag_config"
+    ]
+  },
+  {
+    "name": "preserve_begin",
+    "params": [
+      [
+        "message",
+        "&string"
+      ]
+    ],
+    "return": "!Preservation",
+    "imported": [
+      "preserve::around acquisition"
+    ]
+  },
+  {
+    "name": "preserve_end",
+    "params": [
+      [
+        "preservation",
+        "&Preservation"
+      ],
+      [
+        "success",
+        "bool"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "preserve::around restoration"
+    ]
+  },
+  {
+    "name": "require_checked_out_branch",
+    "params": [
+      [
+        "branch",
+        "&string"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ]
+    ],
+    "return": "!",
+    "imported": [
+      "write::require_checked_out_branch"
+    ]
+  },
+  {
+    "name": "continue_op",
+    "params": [
+      [
+        "stage",
+        "bool"
+      ],
+      [
+        "empty_action",
+        "EmptyCherryPickAction"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "output",
+        "gitcli.TextConsumer"
+      ],
+      [
+        "resume",
+        "ResumeOperation"
+      ]
+    ],
+    "return": "!u32",
+    "imported": [
+      "ops::continue_op"
+    ]
+  },
+  {
+    "name": "skip_op",
+    "params": [
+      [
+        "empty_action",
+        "EmptyCherryPickAction"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "output",
+        "gitcli.TextConsumer"
+      ],
+      [
+        "resume",
+        "ResumeOperation"
+      ]
+    ],
+    "return": "!u32",
+    "imported": [
+      "ops::skip_op"
+    ]
+  },
+  {
+    "name": "resume",
+    "params": [
+      [
+        "args",
+        "&[]string"
+      ],
+      [
+        "empty_action",
+        "EmptyCherryPickAction"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!u32",
+    "imported": [
+      "cherry_pick_plan::resume"
+    ]
+  },
+  {
+    "name": "push_tag",
+    "params": [
+      [
+        "tag",
+        "&string"
+      ],
+      [
+        "remote",
+        "&string"
+      ],
+      [
+        "delete",
+        "bool"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ],
+      [
+        "on_output",
+        "gitcli.TextConsumer"
+      ]
+    ],
+    "return": "!PushReport",
+    "imported": [
+      "ops::push_tag"
+    ]
+  },
+  {
+    "name": "numstat_with_worktree",
+    "params": [
+      [
+        "rev",
+        "&string"
+      ]
+    ],
+    "return": "![]NumstatEntry",
+    "imported": [
+      "ops::numstat_with_worktree"
+    ]
+  },
+  {
+    "name": "working_patch",
+    "params": [
+      [
+        "paths",
+        "&[]string"
+      ],
+      [
+        "reverse",
+        "bool"
+      ],
+      [
+        "include_untracked",
+        "bool"
+      ]
+    ],
+    "return": "!WorkingPatch",
+    "imported": [
+      "patch::working_patch"
+    ]
+  },
+  {
+    "name": "patch_file_diff",
+    "params": [
+      [
+        "patch",
+        "&string"
+      ],
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "prefix",
+        "&string"
+      ],
+      [
+        "encoding",
+        "EncodingDetector"
+      ]
+    ],
+    "return": "!PatchFileDiff",
+    "imported": [
+      "patch::file_diff::generate"
+    ]
+  },
+  {
+    "name": "apply_patch",
+    "params": [
+      [
+        "patch",
+        "&string"
+      ],
+      [
+        "prefix",
+        "&string"
+      ]
+    ],
+    "return": "!ApplyOutcome",
+    "imported": [
+      "patch::apply_for_review"
+    ]
+  },
+  {
+    "name": "shelve",
+    "params": [
+      [
+        "shelf_dir",
+        "&string"
+      ],
+      [
+        "name",
+        "&string"
+      ],
+      [
+        "paths",
+        "&[]string"
+      ]
+    ],
+    "return": "!ShelvedChangeList",
+    "imported": [
+      "shelf::shelve"
+    ]
+  },
+  {
+    "name": "resolve",
+    "params": [
+      [
+        "revision",
+        "&string"
+      ]
+    ],
+    "return": "!string",
+    "imported": [
+      "repo::resolve"
+    ]
+  },
+  {
+    "name": "blob",
+    "params": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "revision",
+        "&string"
+      ]
+    ],
+    "return": "!Maybe[[]u8]",
+    "imported": [
+      "repo::blob_at"
+    ]
+  },
+  {
+    "name": "mode_at",
+    "params": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "revision",
+        "&string"
+      ]
+    ],
+    "return": "!Maybe[string]",
+    "imported": [
+      "repo::mode_at"
+    ]
+  },
+  {
+    "name": "worktree_mode",
+    "params": [
+      [
+        "path",
+        "&string"
+      ]
+    ],
+    "return": "!Maybe[string]",
+    "imported": [
+      "repo::worktree_mode"
+    ]
+  },
+  {
+    "name": "is_ignored",
+    "params": [
+      [
+        "path",
+        "&string"
+      ]
+    ],
+    "return": "!bool",
+    "imported": [
+      "repo::is_ignored"
+    ]
+  },
+  {
+    "name": "commit_object",
+    "params": [
+      [
+        "revision",
+        "&string"
+      ]
+    ],
+    "return": "!CommitObject",
+    "imported": [
+      "gix::Repository resolve / find_object / peel_to_commit"
+    ]
+  },
+  {
+    "name": "shallow_commits",
+    "params": [],
+    "return": "![]string",
+    "imported": [
+      "gix::Repository::shallow_commits"
+    ]
+  },
+  {
+    "name": "message",
+    "params": [
+      [
+        "object",
+        "&CommitObject"
+      ]
+    ],
+    "return": "!string",
+    "imported": [
+      "log_index::LogIndex::message"
+    ]
+  },
+  {
+    "name": "signatures",
+    "params": [
+      [
+        "commits",
+        "&[]string"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ]
+    ],
+    "return": "!map[string]LogSignature",
+    "imported": [
+      "history::log_signatures"
+    ]
+  },
+  {
+    "name": "containing_branches",
+    "params": [
+      [
+        "commits",
+        "&[]string"
+      ],
+      [
+        "shallow",
+        "&[]string"
+      ],
+      [
+        "cancel",
+        "gitcli.Cancellation"
+      ]
+    ],
+    "return": "![][]string",
+    "imported": [
+      "log_index::LogIndex::containing_branches_batch"
+    ]
+  },
+  {
+    "name": "flush_index",
+    "params": [],
+    "return": "",
+    "imported": [
+      "log_index::LogIndex::flush"
+    ]
+  },
+  {
+    "name": "open_index",
+    "params": [
+      [
+        "path",
+        "&string"
+      ]
+    ],
+    "return": "",
+    "imported": [
+      "log_index::LogIndex::open"
+    ]
+  },
+  {
+    "name": "ref_decorations",
+    "params": [],
+    "return": "!map[string][]string",
+    "imported": [
+      "Repo::ref_decorations"
+    ]
+  },
+  {
+    "name": "branches",
+    "params": [],
+    "return": "![]Branch",
+    "imported": [
+      "Repo::cached_branches"
+    ]
+  },
+  {
+    "name": "head",
+    "params": [],
+    "return": "!HeadState",
+    "imported": [
+      "refs::head"
+    ]
+  },
+  {
+    "name": "operation",
+    "params": [],
+    "return": "!Maybe[string]",
+    "imported": [
+      "refs::operation"
+    ]
+  },
+  {
+    "name": "merge_file",
+    "params": [
+      [
+        "ours",
+        "&string"
+      ],
+      [
+        "base",
+        "&string"
+      ],
+      [
+        "theirs",
+        "&string"
+      ]
+    ],
+    "return": "!string",
+    "imported": [
+      "ops::merge_file"
+    ]
+  },
+  {
+    "name": "line_diff",
+    "params": [
+      [
+        "old_text",
+        "&string"
+      ],
+      [
+        "new_text",
+        "&string"
+      ]
+    ],
+    "return": "[]LineHunk",
+    "imported": [
+      "diff::line_hunks"
+    ]
+  },
+  {
+    "name": "partial_patch",
+    "params": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "before",
+        "&string"
+      ],
+      [
+        "after",
+        "&string"
+      ],
+      [
+        "selected",
+        "&[]int"
+      ]
+    ],
+    "return": "string",
+    "imported": [
+      "diff::build_partial_patch"
+    ]
+  }
+]

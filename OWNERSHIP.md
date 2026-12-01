@@ -3,7 +3,7 @@
 The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
 `vcscommands`, `coresettings`, `dapmanager`, `dbsql`, `gradlemodel`, `childprocess`, `languageregistry`,
-`dbmanager`, `runimport`, `toolregistry`, `gitcli`, `pluginsandbox`, and `javacbuild` modules require **`v -ownership`**.
+`dbmanager`, `vcsrepo`, `runimport`, `toolregistry`, `gitcli`, `pluginsandbox`, and `javacbuild` modules require **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
 a compile error when the ownership build option is absent. The ordinary core
@@ -203,6 +203,26 @@ compiler can otherwise destroy an aliased source array when an inline map lookup
 with an `or` fallback is immediately cloned. The native repeated-read regressions
 check retained data and reject duplicate cleanup; the compiler and ownership
 checks remain unmodified.
+
+## Repository facade ownership
+
+The rank 19 `vcsrepo` port retains repository state and dependency context with
+`sync.arc.Arc`. Repository clones share configuration and signature caches;
+public paths, content and metadata are owned snapshots. Callbacks borrow the
+retained context for each invocation. Signature verification runs outside the
+state gate and checks the cache generation before publishing its result.
+
+Execution and opening-executable scopes use per-thread state with owned guards
+that restore the preceding scope on returns and errors. Nested execution scopes
+retain the outer executable and can only restrict permission. Stash guards own
+their operating-system lock and hold it through the operation; linked worktrees
+share the persistent lock in their common Git directory.
+
+The `vcsrepo_positive` fixture drops the initial repository owner and uses its
+remaining clone. `vcsrepo_moved_root` requires rejection of root-string reuse
+after transfer, and `vcsrepo_without_ownership` requires the module guard.
+Runtime regressions cover nested/fallible scope restoration, stale signature
+publication, repeated repository queries and shared worktree locking.
 
 ## Database manager ownership
 

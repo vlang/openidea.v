@@ -1,0 +1,16 @@
+module main
+
+import vcsrepo
+
+fn main() {
+	mut repo := vcsrepo.new_repository('/repo'.to_owned(), '/repo/.git'.to_owned(), '/repo/.git'.to_owned(), vcsrepo.Dependencies{})
+	mut clone := repo.clone()
+	repo.set_execution_allowed(true)
+	repo.drop()
+	mut scope := clone.execution_scope()
+	assert vcsrepo.execution_allowed()
+	scope.drop()
+	assert !vcsrepo.execution_allowed()
+	assert clone.root() == '/repo'
+	clone.drop()
+}

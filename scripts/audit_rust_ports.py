@@ -39,6 +39,7 @@ SOURCES = (
     ("vcscommands", 13, "crates/ide-host/src/ops/vcs/commands.rs", "reference/ide_host_ops_vcs_commands.rs"),
     ("coresettings", 14, "crates/ide-core/src/settings.rs", "reference/ide_core_settings.rs"),
     ("dapmanager", 15, "crates/ide-dap/src/lib.rs", "reference/ide_dap_lib.rs"),
+    ("vcsrepo", 19, "crates/ide-vcs/src/lib.rs", "reference/ide_vcs_lib.rs"),
     ("dbmanager", 20, "crates/ide-db/src/lib.rs", "reference/ide_db_lib.rs"),
     ("dbsql", 36, "crates/ide-db/src/sql.rs", "reference/ide_db_sql.rs"),
     ("lspconvert", 57, "crates/ide-lsp/src/convert.rs", "reference/ide_lsp_convert.rs"),

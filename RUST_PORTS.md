@@ -30,6 +30,7 @@ the source being translated.
 | 13 | `crates/ide-host/src/ops/vcs/commands.rs` | 123,955 | 3,450 | `vcscommands` |
 | 14 | `crates/ide-core/src/settings.rs` | 120,074 | 2,792 | `coresettings` |
 | 15 | `crates/ide-dap/src/lib.rs` | 114,616 | 2,618 | `dapmanager` |
+| 19 | `crates/ide-vcs/src/lib.rs` | 111,110 | 2,723 | `vcsrepo` |
 | 20 | `crates/ide-db/src/lib.rs` | 109,734 | 2,527 | `dbmanager` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
 | 57 | `crates/ide-lsp/src/convert.rs` | 72,606 | 1,746 | `lspmanager` |
@@ -111,6 +112,30 @@ Nonempty binary input is written to a private per-invocation file and removed
 after execution. The process pump drains both output streams independently.
 Git arguments and captured output own their storage, and repository settings
 are borrowed for each invocation.
+
+## Repository facade
+
+`vcsrepo` translates rank 19's repository configuration, execution scopes,
+content and conflict assembly, log-detail batching, signature caching, patch
+guards, branch outcomes, stash locking and pull coordination. It reuses `gitcli`
+for native Git commands, including repository discovery, index/revision data,
+signature verification and reference queries. Full branch references are
+shortened structurally, so a same-named tag cannot change the checked-out branch
+identity. Query output follows Rust's lossy UTF-8 conversion.
+
+The selected file's 179 functions, 76 non-module declarations and 416 comments
+are mapped and preserved. Its 104 imported primitive boundaries remain explicit
+typed adapters for unselected sibling engines. These include write/status/
+history operations and exact Histogram/partial-patch algorithms. Missing
+operations fail explicitly; the native index reader queries current disk state
+and exposes a separate callback for the upstream disposable log cache.
+
+Signature batching retains caller order and duplicates while verifying each
+uncached signed object once. Cache generation prevents invalidated in-flight
+results from being republished. Pull restores preserved work on both success
+and failure, retaining the original typed operation error if restoration also
+fails. The module README documents execution permissions, callback ownership,
+encoding and remaining IDE integration boundaries.
 
 ## Database manager
 
@@ -547,11 +572,11 @@ not to the registered ownership-checked backend modules.
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 3,466 named functions: 3,339 bodies and 127 abstract trait
+`rust_ports.json` contains 3,645 named functions: 3,518 bodies and 127 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 5,854 comments. Every source function has
+hashes, embedded-test context, and all 6,270 comments. Every source function has
 one mapping in its module's `translation.json`, including the 12 explicitly
-excluded browser-only functions/tests. Thus 3,454 functions/signatures require
+excluded browser-only functions/tests. Thus 3,633 functions/signatures require
 native targets. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.

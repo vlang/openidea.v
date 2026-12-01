@@ -1,0 +1,3743 @@
+{
+  "schema": 1,
+  "source": "crates/ide-vcs/src/lib.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "module": "vcsrepo",
+  "comment_ledger": "vcsrepo/source_comments.v",
+  "ownership": "Requires v -ownership. Repo is an Arc owner; dependencies own their context and calls borrow it. Shared mutable data uses an owned state channel. Returned DTOs are owned snapshots; scopes and locks restore/release through Drop.",
+  "functions": [
+    {
+      "rust_id": "L571:same_entry",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/runtime_d_ownership.v",
+          "symbol": "Stash.same_entry"
+        }
+      ]
+    },
+    {
+      "rust_id": "L806:switched",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/runtime_d_ownership.v",
+          "symbol": "CheckoutOutcome.switched"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1055:clone_args",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "clone_args"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1072:clone",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "clone"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1098:builds_full_and_shallow_clone_commands",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/runtime_test.v",
+          "symbol": "test_builds_full_and_shallow_clone_commands"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1123:init",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "init"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1131:diff_hunks",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/encoding_d_ownership.v",
+          "symbol": "diff_hunks"
+        }
+      ],
+      "notes": "The imported imara Histogram engine is an explicit LineDiffer argument. No approximate grouping algorithm or successful empty fallback replaces that imported implementation."
+    },
+    {
+      "rust_id": "L1159:set_automatic_shelf",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/runtime_d_ownership.v",
+          "symbol": "Repo.set_automatic_shelf"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1165:finish_shelf_batch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.finish_shelf_batch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1172:discover",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "discover"
+        }
+      ],
+      "notes": "Associated Rust constructor is a named native constructor. The default adapter discovers via the existing restricted gitcli runner, reports absent/bare repositories distinctly and retains the project-opening Git setting."
+    },
+    {
+      "rust_id": "L1176:root",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/runtime_d_ownership.v",
+          "symbol": "Repo.root"
+        }
+      ],
+      "notes": "The native getter returns an owned path snapshot; this preserves the selected root without exporting a borrow through an Arc dereference that could outlive a dropped caller handle."
+    },
+    {
+      "rust_id": "L1181:is_stale",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/runtime_d_ownership.v",
+          "symbol": "Repo.is_stale"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1186:metadata_dirs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/runtime_d_ownership.v",
+          "symbol": "Repo.metadata_dirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1191:set_ignored_names",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/runtime_d_ownership.v",
+          "symbol": "Repo.set_ignored_names"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1197:set_cli_status",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/runtime_d_ownership.v",
+          "symbol": "Repo.set_cli_status"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1202:status",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.status"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1206:ignored_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.ignored_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1212:status_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.status_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1226:branch_info",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.branch_info"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1232:head",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.head"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1237:operation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.operation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1242:is_interactive_rebase",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.is_interactive_rebase"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1247:file_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.file_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1259:file_mode_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.file_mode_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1269:file_bytes_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.file_bytes_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1274:stage_hunks",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.stage_hunks"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1291:line_hunks",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.line_hunks"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1321:blame",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.blame"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1337:blame_with_options",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.blame_with_options"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1350:ignore_blame_revision",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.ignore_blame_revision"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1356:block_history",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.block_history"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1371:block_history_summary",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.block_history_summary"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1383:block_history_revisions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.block_history_revisions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1397:block_history_revisions_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.block_history_revisions_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1413:log",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.log"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1417:log_cancellable",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.log_cancellable"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1422:not_cherry_picked",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.not_cherry_picked"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1432:enable_log_index",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.enable_log_index"
+        }
+      ],
+      "notes": "The BLAKE3 key is native and exact. The default imported index adapter computes directly without a persistent cache; hosts can install the actual imported cache primitives."
+    },
+    {
+      "rust_id": "L1437:log_refs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.log_refs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1449:log_users",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.log_users"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1461:log_details",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.log_details"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1464:log_details_cancellable",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.log_details_cancellable"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1471:invalidate_log_signatures",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/runtime_d_ownership.v",
+          "symbol": "Repo.invalidate_log_signatures"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1475:log_details_batch_cancellable",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.log_details_batch_cancellable"
+        }
+      ],
+      "notes": "Native cancellation per item, signed-header detection including gpgsig-sha256, E/N defaults, permission gating, unique verification ids, ordered output, signature TTL/generation guards and containing-branch assignment. Imported object/index/signature primitives have separate typed callbacks."
+    },
+    {
+      "rust_id": "L1546:revision_children",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.revision_children"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1569:revision_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.revision_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1582:commit_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.commit_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1588:commits_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.commits_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1593:commit_selection_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.commit_selection_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1602:branches",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.branches"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1608:stashes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.stashes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1613:working_tree_patch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.working_tree_patch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1640:diff_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.diff_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1647:config_get",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.config_get"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1654:config_get_bool",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.config_get_bool"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1668:set_user_identity",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/queries_d_ownership.v",
+          "symbol": "Repo.set_user_identity"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1681:stage",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.stage"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1685:stage_without_content",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.stage_without_content"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1689:unstage",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.unstage"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1694:restore_unstaged",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.restore_unstaged"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1700:stage_patch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.stage_patch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1709:stage_formatted_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/patches_d_ownership.v",
+          "symbol": "Repo.stage_formatted_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1735:discard",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.discard"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1741:commit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.commit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1747:commit_with",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.commit_with"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1757:keep_amend_commit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.keep_amend_commit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1762:preview_partial_commit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/patches_d_ownership.v",
+          "symbol": "Repo.preview_partial_commit"
+        }
+      ],
+      "notes": "Native relative-path validation precedes the imported partial-text operation; the tuple is represented by PartialText and the public result selects its text."
+    },
+    {
+      "rust_id": "L1772:commit_crlf_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.commit_crlf_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1783:commit_large_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.commit_large_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1796:pending_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.pending_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1808:checkout",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.checkout"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1816:checkout_with",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.checkout_with"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1822:checkout_affected_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.checkout_affected_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1828:create_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.create_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1833:create_branch_with_overwrite",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.create_branch_with_overwrite"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1843:create_branch_recorded",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.create_branch_recorded"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1862:create_branch_with",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.create_branch_with"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1874:undo_branch_creation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.undo_branch_creation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1886:undo_commit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.undo_commit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1892:reword",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.reword"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1898:extract_commit_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.extract_commit_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1910:drop_commit_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.drop_commit_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1923:restore_head",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.restore_head"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1927:restore_head_on_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.restore_head_on_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1932:restore_rebase_checkout",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.restore_rebase_checkout"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1944:delete_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.delete_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1951:delete_branch_restorable",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.delete_branch_restorable"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1956:delete_tracking_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.delete_tracking_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1961:delete_merged_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.delete_merged_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1966:restore_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.restore_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1972:rename_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.rename_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1979:merge",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.merge"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1984:rebase",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.rebase"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1989:rebase_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.rebase_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1999:checkout_rebase",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.checkout_rebase"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2010:stash_push",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.stash_push"
+        }
+      ],
+      "notes": "Native scope and shared-reflog lock enclose the imported operation. The lock file is persistent and the common Git directory is used for linked worktrees."
+    },
+    {
+      "rust_id": "L2022:stash_apply",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.stash_apply"
+        }
+      ],
+      "notes": "Native scope and shared-reflog lock enclose the imported operation; the displayed index becomes the exact stash@{N} revision."
+    },
+    {
+      "rust_id": "L2029:stash_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.stash_branch"
+        }
+      ],
+      "notes": "Native scope and shared-reflog lock enclose the imported operation; the displayed index becomes the exact stash@{N} revision."
+    },
+    {
+      "rust_id": "L2035:unstash_selected",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.unstash_selected"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2046:stash_drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.stash_drop"
+        }
+      ],
+      "notes": "Native scope and shared-reflog lock enclose the imported operation."
+    },
+    {
+      "rust_id": "L2052:drop_selected_stash",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.drop_selected_stash"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2057:stash_clear",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.stash_clear"
+        }
+      ],
+      "notes": "Native scope and shared-reflog lock surround the existing gitcli runner."
+    },
+    {
+      "rust_id": "L2064:delete_remote_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.delete_remote_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2075:fetch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.fetch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2078:is_shallow",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.is_shallow"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2082:unshallow",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.unshallow"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2086:unshallow_with_tags",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.unshallow_with_tags"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2106:pull",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.pull"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2110:pull_checked_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.pull_checked_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2120:pull_checked_branch_with_tags",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.pull_checked_branch_with_tags"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2131:pull_for_project_update",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.pull_for_project_update"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2141:pull_with_options",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.pull_with_options"
+        }
+      ],
+      "notes": "Source-local tag arguments, project-update submodule policy, before/after-saving branch checks, command invocation and error precedence are native. The imported preservation operation is split into typed acquisition and restoration primitives to keep the source-local action visible."
+    },
+    {
+      "rust_id": "L2180:push",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.push"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2191:push_with_tags",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.push_with_tags"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2203:push_with",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.push_with"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2213:push_selected",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.push_selected"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2225:force_push_rejected",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.force_push_rejected"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2238:has_hook",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.has_hook"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2244:push_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.push_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2265:push_branch_to",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.push_branch_to"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2277:reset_to_upstream",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.reset_to_upstream"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2281:reset_to_upstream_with_tags",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.reset_to_upstream_with_tags"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2292:update_branches",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.update_branches"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2301:update_branches_with_tags",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.update_branches_with_tags"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2315:continue_operation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.continue_operation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2319:stage_and_continue",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.stage_and_continue"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2323:continue_operation_with",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.continue_operation_with"
+        }
+      ],
+      "notes": "The imported ops operation receives a typed resume callback with explicit argument context; its implementation can retain preparation and post-resume cleanup while native code preserves the source callback handoff and empty-pick action."
+    },
+    {
+      "rust_id": "L2336:finish_merge",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.finish_merge"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2347:abort_operation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.abort_operation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2351:abort_expected_operation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.abort_expected_operation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2361:skip_operation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.skip_operation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2365:skip_operation_with",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.skip_operation_with"
+        }
+      ],
+      "notes": "The imported ops operation receives a typed resume callback with explicit argument context; its implementation can retain preparation and post-resume cleanup while native code preserves the source callback handoff and empty-pick action."
+    },
+    {
+      "rust_id": "L2375:cherry_pick",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.cherry_pick"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2384:cherry_pick_with",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.cherry_pick_with"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2395:cherry_pick_with_origins",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.cherry_pick_with_origins"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2406:cherry_pick_with_options",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.cherry_pick_with_options"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2417:revert",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.revert"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2424:interactive_rebase",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.interactive_rebase"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2435:reset",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.reset"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2446:create_tag",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.create_tag"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2451:delete_tag",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.delete_tag"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2456:restore_tag",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.restore_tag"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2461:push_tag",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.push_tag"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2472:delete_remote_tag",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.delete_remote_tag"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2483:delete_tag_on_remotes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.delete_tag_on_remotes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2492:tags",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.tags"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2497:diff_revisions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.diff_revisions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2503:diff_numstat",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.diff_numstat"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2508:diff_with_worktree",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.diff_with_worktree"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2514:numstat_with_worktree",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/commands_d_ownership.v",
+          "symbol": "Repo.numstat_with_worktree"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2522:create_patch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/patches_d_ownership.v",
+          "symbol": "Repo.create_patch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2528:create_staging_patch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.create_staging_patch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2538:create_commits_patch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.create_commits_patch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2543:create_revisions_patch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.create_revisions_patch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2547:patch_preview",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.patch_preview"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2551:patch_file_diff",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/patches_d_ownership.v",
+          "symbol": "Repo.patch_file_diff"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2561:apply_patch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/patches_d_ownership.v",
+          "symbol": "Repo.apply_patch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2566:apply_selected_patch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.apply_selected_patch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2571:shelve",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/patches_d_ownership.v",
+          "symbol": "Repo.shelve"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2576:unshelve",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.unshelve"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2582:merge_sides",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.merge_sides"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2588:resolved_conflicts",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.resolved_conflicts"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2594:revert_resolved_conflicts",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.revert_resolved_conflicts"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2599:accept_conflict_side",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/delegates_d_ownership.v",
+          "symbol": "Repo.accept_conflict_side"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2605:merge_versions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/patches_d_ownership.v",
+          "symbol": "Repo.merge_versions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2622:conflict_versions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/patches_d_ownership.v",
+          "symbol": "Repo.conflict_versions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2632:conflict_blobs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/patches_d_ownership.v",
+          "symbol": "Repo.conflict_blobs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2640:decode_conflict_blobs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/patches_d_ownership.v",
+          "symbol": "decode_conflict_blobs"
+        }
+      ],
+      "notes": "The three ordered optional results use named base/ours/theirs members. None remains distinct from a present empty text, and the supplied document codec performs decoding."
+    },
+    {
+      "rust_id": "L2656:enter",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "enter"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2660:enter_with",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "enter_with"
+        }
+      ],
+      "notes": "A mutex-protected map keyed by sync.thread_id implements the source thread-local grant. The outer executable wins and nested scopes can only restrict its permission."
+    },
+    {
+      "rust_id": "L2672:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "ExecutionScope.drop"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2676:execution_allowed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "execution_allowed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2680:scoped_git_executable",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "scoped_git_executable"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2690:with_git_executable",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "with_git_executable"
+        },
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "with_git_executable_result"
+        },
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "enter_opening"
+        }
+      ],
+      "notes": "Generic callback invocation uses an explicit restore guard and runs exactly once; the opening setting does not grant execution. V has separate ordinary and fallible callback entry points, both sharing the same restore guard."
+    },
+    {
+      "rust_id": "L2693:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "Restore.drop"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2701:opening_git_executable",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "opening_git_executable"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2708:set_execution_allowed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/runtime_d_ownership.v",
+          "symbol": "Repo.set_execution_allowed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2715:set_git_executable",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/runtime_d_ownership.v",
+          "symbol": "Repo.set_git_executable"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2719:execution_scope",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "Repo.execution_scope"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L17:ChangeKind",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "ChangeKind"
+        }
+      ]
+    },
+    {
+      "rust_id": "L29:FileStatus",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/runtime_d_ownership.v",
+          "symbol": "FileStatus"
+        }
+      ]
+    },
+    {
+      "rust_id": "L41:StagingPatchSide",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "StagingPatchSide"
+        }
+      ]
+    },
+    {
+      "rust_id": "L49:StagingPatchEntry",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "StagingPatchEntry"
+        }
+      ]
+    },
+    {
+      "rust_id": "L57:BranchInfo",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "BranchInfo"
+        }
+      ]
+    },
+    {
+      "rust_id": "L81:UpstreamTracking",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "UpstreamTracking"
+        }
+      ]
+    },
+    {
+      "rust_id": "L87:TrackedTip",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "TrackedTip"
+        }
+      ]
+    },
+    {
+      "rust_id": "L93:OutgoingCommits",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "OutgoingCommits"
+        }
+      ]
+    },
+    {
+      "rust_id": "L103:HunkKind",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "HunkKind"
+        }
+      ]
+    },
+    {
+      "rust_id": "L112:LineHunk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "LineHunk"
+        }
+      ]
+    },
+    {
+      "rust_id": "L125:BlameLine",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "BlameLine"
+        }
+      ]
+    },
+    {
+      "rust_id": "L139:BlockHistory",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "BlockHistory"
+        }
+      ]
+    },
+    {
+      "rust_id": "L151:BlockHistoryAnchor",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "BlockHistoryAnchor"
+        }
+      ]
+    },
+    {
+      "rust_id": "L161:BlockHistorySummary",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "BlockHistorySummary"
+        }
+      ]
+    },
+    {
+      "rust_id": "L172:BlockRevisionSummary",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "BlockRevisionSummary"
+        }
+      ]
+    },
+    {
+      "rust_id": "L190:BlockRevisionSpot",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "BlockRevisionSpot"
+        }
+      ]
+    },
+    {
+      "rust_id": "L200:BlockSpotRange",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "BlockSpotRange"
+        }
+      ]
+    },
+    {
+      "rust_id": "L209:BlockRevision",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "BlockRevision"
+        }
+      ]
+    },
+    {
+      "rust_id": "L228:Commit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "Commit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L275:LogDetails",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "LogDetails"
+        }
+      ]
+    },
+    {
+      "rust_id": "L288:LogOrder",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "LogOrder"
+        }
+      ]
+    },
+    {
+      "rust_id": "L300:LogQuery",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "LogQuery"
+        }
+      ]
+    },
+    {
+      "rust_id": "L368:Branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "Branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L390:BranchUpdateStatus",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "BranchUpdateStatus"
+        }
+      ]
+    },
+    {
+      "rust_id": "L401:BranchUpdate",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "BranchUpdate"
+        }
+      ]
+    },
+    {
+      "rust_id": "L414:CommitOptions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "CommitOptions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L442:AmendTarget",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "AmendTarget"
+        }
+      ]
+    },
+    {
+      "rust_id": "L453:PartialCommitFile",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "PartialCommitFile"
+        }
+      ]
+    },
+    {
+      "rust_id": "L468:PreparedPartialCommit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "PreparedPartialCommit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L476:PartialCommitHunk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "PartialCommitHunk"
+        }
+      ]
+    },
+    {
+      "rust_id": "L487:LargeCommitFile",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "LargeCommitFile"
+        }
+      ]
+    },
+    {
+      "rust_id": "L495:HunkRange",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "HunkRange"
+        }
+      ]
+    },
+    {
+      "rust_id": "L504:ChangedFile",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "ChangedFile"
+        }
+      ]
+    },
+    {
+      "rust_id": "L517:LinkTarget",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "LinkTarget"
+        }
+      ]
+    },
+    {
+      "rust_id": "L528:FileLineStats",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "FileLineStats"
+        }
+      ]
+    },
+    {
+      "rust_id": "L539:RevisionChange",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "RevisionChange"
+        }
+      ]
+    },
+    {
+      "rust_id": "L557:Stash",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "Stash"
+        }
+      ]
+    },
+    {
+      "rust_id": "L579:StashApplyOutcome",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "StashApplyOutcome"
+        }
+      ]
+    },
+    {
+      "rust_id": "L585:StashApplyResult",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "StashApplyResult"
+        }
+      ]
+    },
+    {
+      "rust_id": "L594:PushTags",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "PushTags"
+        }
+      ]
+    },
+    {
+      "rust_id": "L601:PushBranchOptions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "PushBranchOptions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L620:PushOptions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "PushOptions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L636:RebaseAction",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "RebaseAction"
+        }
+      ]
+    },
+    {
+      "rust_id": "L652:RebaseEntry",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "RebaseEntry"
+        }
+      ]
+    },
+    {
+      "rust_id": "L663:ResetMode",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "ResetMode"
+        }
+      ]
+    },
+    {
+      "rust_id": "L673:ShelvedChangeList",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "ShelvedChangeList"
+        }
+      ]
+    },
+    {
+      "rust_id": "L690:PatchFile",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "PatchFile"
+        }
+      ]
+    },
+    {
+      "rust_id": "L706:PatchFileDiff",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "PatchFileDiff"
+        }
+      ]
+    },
+    {
+      "rust_id": "L714:PatchDiffContent",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "PatchDiffContent"
+        }
+      ]
+    },
+    {
+      "rust_id": "L723:ApplyOutcome",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "ApplyOutcome"
+        }
+      ]
+    },
+    {
+      "rust_id": "L734:CheckoutMode",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "CheckoutMode"
+        }
+      ]
+    },
+    {
+      "rust_id": "L747:DivergedLocal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "DivergedLocal"
+        }
+      ]
+    },
+    {
+      "rust_id": "L756:CheckoutOptions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "CheckoutOptions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L770:CheckoutOutcome",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "CheckoutOutcome"
+        }
+      ]
+    },
+    {
+      "rust_id": "L814:HeadChange",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "HeadChange"
+        }
+      ]
+    },
+    {
+      "rust_id": "L822:BranchCreation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "BranchCreation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L828:BranchCreationOutcome",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "BranchCreationOutcome"
+        }
+      ]
+    },
+    {
+      "rust_id": "L835:RewrittenCommit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "RewrittenCommit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L842:HistoryTip",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "HistoryTip"
+        }
+      ]
+    },
+    {
+      "rust_id": "L848:RebaseState",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "RebaseState"
+        }
+      ]
+    },
+    {
+      "rust_id": "L854:BranchRebasePlan",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "BranchRebasePlan"
+        }
+      ]
+    },
+    {
+      "rust_id": "L863:CheckoutRebasePlan",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "CheckoutRebasePlan"
+        }
+      ]
+    },
+    {
+      "rust_id": "L872:CheckoutRebaseRemote",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "CheckoutRebaseRemote"
+        }
+      ]
+    },
+    {
+      "rust_id": "L881:DeletedBranch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "DeletedBranch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L900:DeletedTag",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "DeletedTag"
+        }
+      ]
+    },
+    {
+      "rust_id": "L910:MergeSides",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "MergeSides"
+        }
+      ]
+    },
+    {
+      "rust_id": "L929:ConflictSide",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "ConflictSide"
+        }
+      ]
+    },
+    {
+      "rust_id": "L937:MergeVersions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "MergeVersions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L954:Changelist",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "Changelist"
+        }
+      ]
+    },
+    {
+      "rust_id": "L966:ChangelistState",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/types_d_ownership.v",
+          "symbol": "ChangelistState"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1137:Repo",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/runtime_d_ownership.v",
+          "symbol": "Repo"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2646:Grant",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "Grant"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2653:EXECUTION",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "execution"
+        },
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "ThreadScopes"
+        }
+      ],
+      "notes": "Independent execution/opening maps are protected by one mutex and keyed by thread id; scope Drop restores the previous record and removes outermost records."
+    },
+    {
+      "rust_id": "L2654:ExecutionScope",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "ExecutionScope"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2685:OPENING_GIT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "execution"
+        },
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "ThreadScopes"
+        }
+      ],
+      "notes": "Independent execution/opening maps are protected by one mutex and keyed by thread id; scope Drop restores the previous record and removes outermost records."
+    },
+    {
+      "rust_id": "L2691:Restore",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcsrepo/scopes_d_ownership.v",
+          "symbol": "Restore"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "preserve::finish_batch",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_finish_shelf_batch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "status::status",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_status"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "status::ignored_files",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_ignored_files"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "refs::branch_info",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_branch_info"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::stage_hunks",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_stage_hunks"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::blame",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_blame_with_options"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::ignore_blame_revision",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_ignore_blame_revision"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "block_history::block_history",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_block_history"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "block_history::summary",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_block_history_summary"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "block_history::revisions",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_block_history_revisions"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "block_history::revisions_at",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_block_history_revisions_at"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "history::not_cherry_picked",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_not_cherry_picked"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "history::commit_files",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_commit_files"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "history::commits_changes",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_commits_changes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "history::commit_selection_changes",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_commit_selection_changes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "refs::stashes",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_stashes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::diff_text",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_diff_text"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::stage",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_stage"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::stage_without_content",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_stage_without_content"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::unstage",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_unstage"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::restore_unstaged",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_restore_unstaged"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::stage_patch",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_stage_patch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::discard",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_discard"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::commit",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_commit_with"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "commit_rewrite::keep_amend",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_keep_amend_commit"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::commit_crlf_paths",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_commit_crlf_paths"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::commit_large_files",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_commit_large_files"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::pending_changes",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_pending_changes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::checkout",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_checkout"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::checkout_with",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_checkout_with"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::checkout_affected_files",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_checkout_affected_files"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::create_branch",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_create_branch_with"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::undo_branch_creation",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_undo_branch_creation"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::undo_commit",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_undo_commit"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "commit_rewrite::reword",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_reword"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "commit_rewrite::extract",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_extract_commit_changes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "commit_rewrite::drop_changes",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_drop_commit_changes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::restore_head",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_restore_head_on_branch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::restore_rebase_checkout",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_restore_rebase_checkout"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::delete_branch",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_delete_branch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::delete_merged_branch",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_delete_merged_branch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::restore_branch",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_restore_branch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::rename_branch",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_rename_branch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::merge",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_merge"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::rebase",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_rebase"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::rebase_branch",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_rebase_branch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::checkout_rebase",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_checkout_rebase"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::unstash_selected",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_unstash_selected"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::drop_selected_stash",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_drop_selected_stash"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::delete_remote_branch",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_delete_remote_branch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::push",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_push_with"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::push_selected",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_push_selected"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::force_push_rejected",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_force_push_rejected"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::has_hook",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_has_hook"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::push_branch",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_push_branch_to"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::reset_to_upstream",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_reset_to_upstream_with_tags"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::update_branches",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_update_branches_with_tags"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::finish_merge",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_finish_merge"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::abort_op",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_abort_expected_operation"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "cherry_pick_plan::start",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_cherry_pick_with_options"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::revert",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_revert"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::interactive_rebase",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_interactive_rebase"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::reset",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_reset"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::create_tag",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_create_tag"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::delete_tag",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_delete_tag"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::restore_tag",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_restore_tag"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::delete_tag_on_remotes",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_delete_tag_on_remotes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::tags",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_tags"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::diff_revisions",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_diff_revisions"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::diff_numstat",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_diff_numstat"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::diff_with_worktree",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_diff_with_worktree"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "patch::staging_patch",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_create_staging_patch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "patch::commits_patch",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_create_commits_patch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "patch::revisions_patch",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_create_revisions_patch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "patch::preview",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_patch_preview"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "patch::apply_selected",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_apply_selected_patch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "shelf::unshelve",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_unshelve"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::merge_sides",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_merge_sides"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "conflict_resolution::resolved_paths",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_resolved_conflicts"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "conflict_resolution::revert_resolved",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_revert_resolved_conflicts"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "conflict_resolution::accept_side",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_accept_conflict_side"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::partial_commit_text",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_preview_partial_commit"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "status::status_paths",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_status_paths"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "history::log",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_log"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::delete_branch_restorable",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_delete_branch_restorable"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::stash_push",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_stash_push"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::stash_apply",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_stash_apply"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::stash_branch",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_stash_branch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "write::stash_drop",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_stash_drop"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "remotes::fetch_with_tags",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_fetch_with_tags"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "preserve::around acquisition",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_preserve_begin"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "preserve::around restoration",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_preserve_end"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::continue_op",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_continue_op"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::skip_op",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_skip_op"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "cherry_pick_plan::resume",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_resume"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::push_tag",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_push_tag"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ops::numstat_with_worktree",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_numstat_with_worktree"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "patch::working_patch",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_working_patch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "patch::file_diff::generate",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_patch_file_diff"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "patch::apply_for_review",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_apply_patch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "shelf::shelve",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_shelve"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Repo::cached_branches",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit unavailable error; no repository mutation or successful synthetic result.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_branches"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "diff::line_hunks",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit panic naming the unavailable infallible imported engine. Install the exact Histogram/partial-patch provider; absence never becomes an empty no-difference answer.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_line_diff"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "diff::build_partial_patch",
+      "reason": "Implementation belongs to a sibling module outside the selected crates/ide-vcs/src/lib.rs; the source facade only delegates to it.",
+      "behavior": "Explicit panic naming the unavailable infallible imported engine. Install the exact Histogram/partial-patch provider; absence never becomes an empty no-difference answer.",
+      "targets": [
+        {
+          "file": "vcsrepo/dependencies_d_ownership.v",
+          "symbol": "missing_partial_patch"
+        }
+      ]
+    }
+  ]
+}

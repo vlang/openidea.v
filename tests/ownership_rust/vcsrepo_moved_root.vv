@@ -1,0 +1,10 @@
+module main
+
+import vcsrepo
+
+fn main() {
+	root := '/repo'.to_owned()
+	mut repo := vcsrepo.new_repository(root, '/repo/.git', '/repo/.git', vcsrepo.Dependencies{})
+	defer { repo.drop() }
+	println(root)
+}

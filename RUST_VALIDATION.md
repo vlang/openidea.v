@@ -1,5 +1,50 @@
 # Validation of ranked Rust sources
 
+## Rank 19
+
+The repository facade passed its complete registered gate on Linux with
+unmodified V 0.5.2 at `675daad7e308485b49b6dee6b499df8dc628dcc0`, GCC, and
+`-ownership -no-skip-unused -no-parallel`. Production checking, the full native
+build, smoke program, all 31 runtime tests, positive ownership fixture and both
+negative fixtures passed. The negative fixtures reject reuse of the moved root
+and absence of ownership checking, accepting only their intended diagnostics.
+
+The same 31 tests passed with `-gc none`, AddressSanitizer and
+`ASAN_OPTIONS=detect_leaks=0:halt_on_error=1`. The final runtime log was empty.
+Sanitizer testing found a borrowed map-string cleanup problem in opening-scope
+restoration. An owned `OpeningGit` record and an explicit indexed clone fixed
+that lifetime without changing the compiler or disabling ownership checks.
+Leak freedom is not established by the sanitizer run.
+
+The suite exercises restrictive and thread-local execution scopes, fallible
+callback restoration, signature batching/order/expiry/invalidation, patch
+guards, conflict direction, pull cleanup and original typed-error precedence.
+Real Git fixtures cover index bytes, lossy UTF-8 revision filenames, ambiguous
+branch/tag names, detached-HEAD checks and persistent stash locking across
+linked worktrees. The Unix lock path ran on Linux; Windows lock runtime behavior
+still requires a Windows host.
+
+The source audit maps all 179 functions and 76 non-module declarations and
+preserves all 416 comments. Mapping freshness, native formatting and the full
+registered source audit passed. The reused `gitcli` module also passed its
+ownership type check; its previously recorded complete suite was not repeated.
+There are 104 explicitly identified sibling-engine primitives. Exact Histogram,
+partial-patch and other imported write/status/history engines remain adapters;
+the default native index reader queries disk instead of implementing the
+upstream persistent disposable cache.
+
+Reproduce with writable `TMPDIR` and `VMODULES` directories:
+
+```sh
+python3 scripts/check_rust_ports.py --v /path/to/v \
+  --vflags='-cc gcc -no-parallel' --mode all --modules vcsrepo
+python3 vcsrepo/generate_mapping.py --check
+python3 scripts/audit_rust_ports.py
+```
+
+The detailed report is written to ignored
+`bin/rust_ports/all_vcsrepo_results.json`.
+
 ## Rank 20
 
 The database manager passed its complete registered validation gate on Linux
