@@ -45,6 +45,7 @@ SOURCES = (
     ("languageregistry", 67, "crates/ide-language/src/registry.rs", "reference/ide_language_registry.rs"),
     ("agentskills", 69, "crates/ide-agent/src/skills.rs", "reference/ide_agent_skills.rs"),
     ("toolregistry", 80, "crates/ide-tools/src/registry.rs", "reference/ide_tools_registry.rs"),
+    ("gitcli", 89, "crates/ide-vcs/src/cli.rs", "reference/ide_vcs_cli.rs"),
     ("pluginsandbox", 94, "crates/ide-plugin/src/sandbox.rs", "reference/ide_plugin_sandbox.rs"),
     ("javacbuild", 97, "crates/ide-build/src/compile/single.rs", "reference/ide_build_compile_single.rs"),
 )

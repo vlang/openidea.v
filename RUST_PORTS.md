@@ -36,6 +36,7 @@ the source being translated.
 | 67 | `crates/ide-language/src/registry.rs` | 68,963 | 1,525 | `languageregistry` |
 | 69 | `crates/ide-agent/src/skills.rs` | 68,395 | 1,520 | `agentmanager` |
 | 80 | `crates/ide-tools/src/registry.rs` | 63,271 | 1,598 | `toolregistry` |
+| 89 | `crates/ide-vcs/src/cli.rs` | 57,295 | 1,445 | `gitcli` |
 | 94 | `crates/ide-plugin/src/sandbox.rs` | 55,716 | 1,205 | `pluginsandbox` |
 | 97 | `crates/ide-build/src/compile/single.rs` | 54,988 | 1,107 | `javacbuild` |
 
@@ -56,6 +57,19 @@ Copilot and Codex. Failed staging retains the previous publication.
 
 The `agentmanager` build and runtime suite cover both ranks 2 and 69. Rank 69
 has its own source inventory and mapping. [Rank 69 mapping](agentmanager/agentskills_translation.json)
+
+## Git command runner
+
+`gitcli` selects the configured or detected Git executable, prepares its
+environment and defaults repository calls to restricted execution. It exposes
+bounded and unbounded binary capture, cancellation, line streaming, index
+lock retries, path batching, and index write tracking. The existing VCS
+version command uses the shared detector and runner.
+
+Nonempty binary input is written to a private per-invocation file and removed
+after execution. The process pump drains both output streams independently.
+Git arguments and captured output own their storage, and repository settings
+are borrowed for each invocation.
 
 ## Database SQL
 

@@ -1,15 +1,15 @@
 # OpenIDEA in V
 
-This repository translates 23 selected files in the size-ranked Rust/TypeScript sources of
+This repository translates 24 selected files in the size-ranked Rust/TypeScript sources of
 [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) at commit
 [`37e2e250e935cbf0f8db9d00535bae027d5045f3`](https://github.com/l0ng-ai/openidea/commit/37e2e250e935cbf0f8db9d00535bae027d5045f3)
 to native V. The exact selected sources and ranks are listed below.
 
-Together they contain 83,042 source lines. Their native modules are
+Together they contain 84,487 source lines. Their native modules are
 `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
 `vcscommands`, `coresettings`, `dapmanager`, `dbsql`, `gradlemodel`, `childprocess`, `languageregistry`, `toolregistry`,
-`pluginsandbox`, `javacbuild`.
+`gitcli`, `pluginsandbox`, `javacbuild`.
 All require `v -ownership`. Browser-only WebKit/WebView2 setup from rank 7
 is explicitly excluded under the native `ui2` requirement; its original comments
 remain in the audit. Imported modules that have not been ported have explicit
@@ -54,6 +54,7 @@ harnesses. The pinned checkout has **2,886 eligible files** after excluding
 | 67 | 68,963 | 1,525 | `crates/ide-language/src/registry.rs` |
 | 69 | 68,395 | 1,520 | `crates/ide-agent/src/skills.rs` |
 | 80 | 63,271 | 1,598 | `crates/ide-tools/src/registry.rs` |
+| 89 | 57,295 | 1,445 | `crates/ide-vcs/src/cli.rs` |
 | 94 | 55,716 | 1,205 | `crates/ide-plugin/src/sandbox.rs` |
 | 97 | 54,988 | 1,107 | `crates/ide-build/src/compile/single.rs` |
 
@@ -103,6 +104,7 @@ for repeatable generation and independent audits.
 | `childprocess/` | Child environments, executable detection, Unix process groups and Windows process trees and jobs from rank 65 |
 | `languageregistry/` | Embedded language definitions, file type detection, framework markers, and the revisioned plugin language overlay from rank 67 |
 | `toolregistry/` | Installable tool declarations, release asset selection, fallback methods and bundled artifacts from rank 80 |
+| `gitcli/` | Git command preparation, cancellation, binary capture, streaming, index handling and path batching from rank 89 |
 | `pluginsandbox/` | Plugin filesystem capability checks, project path confinement, and bounded reads from rank 94 |
 | `javacbuild/` | Single-file Java compilation plans and classpath resolution for Maven and Gradle from rank 97 |
 | `rust_ports.json` | Exact Rust function/declaration/comment inventory and source provenance |
@@ -128,8 +130,8 @@ comments. Ranks 10–12 add 605 named functions/signatures and 518 comments.
 The completed ports at ranks 13, 14, 15 add 359 named functions and
 931 comments. Ranks 36, 67 and 80 add 136 named functions and 232 comments. Ranks
 60, 94 and 97 add 182 functions and 315 comments. Ranks 65 and 69 add 154
-functions and 354 comments. The Rust inventory contains **3,035 named
-functions/signatures and 5,240 comments**.
+functions and 354 comments. Rank 89 adds 84 functions and 120 comments. The
+Rust inventory contains **3,119 named functions/signatures and 5,360 comments**.
 Twelve browser-only functions/tests
 from rank 7 are documented UI exclusions; they are not counted as translated
 bodies. Four WebKit-only helper declarations are excluded on the same basis.

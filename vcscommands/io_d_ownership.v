@@ -1,8 +1,7 @@
 module vcscommands
 
+import gitcli
 import os
-import strings
-import time
 import encoding.hex
 import encoding.utf8
 import encoding.base64
@@ -150,89 +149,25 @@ pub fn revision_virtual_document(host &Host, window &string, uri &string, encodi
 	}
 }
 
-// The imported detector is a process-lifetime OnceLock. A bounded native state
-// channel retains the same lazy first-lookup result, including absence.
-struct GitDiscovery {
-mut:
-	ready bool
-	paths []string
-}
-
-const git_discovery = new_git_discovery()
-
-fn new_git_discovery() chan GitDiscovery {
-	gate := chan GitDiscovery{cap: 1}
-	gate <- GitDiscovery{}
-	return gate
-}
-
-fn discover_git_native() ?string {
-	if explicit := os.getenv_opt('OPENIDEA_GIT') {
-		if os.is_file(explicit) { return explicit.clone() }
-	}
-	if executable := os.find_abs_path_of_executable('git') { return executable.clone() }
-	candidates := $if windows {
-		[r'C:\Program Files\Git\cmd\git.exe', r'C:\Program Files (x86)\Git\cmd\git.exe']
-	} $else {
-		['/opt/homebrew/bin/git', '/usr/local/bin/git', '/usr/bin/git', '/bin/git']
-	}
-	for path in candidates { if os.is_file(path) { return path.clone() } }
-	return none
-}
-
 pub fn vcs_detected_git() ?string {
-	mut state := <-git_discovery
-	if !state.ready {
-		if path := discover_git_native() { state.paths = [path] }
-		state.ready = true
-	}
-	answer := if state.paths.len > 0 { ?string(state.paths[0].clone()) } else { ?string(none) }
-	git_discovery <- state
-	return answer
+	return gitcli.detected_git_executable()
 }
 
 pub fn vcs_git_version(host &Host, window &string, path string) !GitExecutableInfo {
 	host.require_trust(window) or { return err }
 	explicit := path.trim_space()
-	exe := if explicit.len == 0 {
+	exe := if explicit == '' {
 		vcs_detected_git() or { return failure(.unavailable, 'git executable not found on PATH') }
 	} else {
 		explicit.clone()
 	}
-	resolved := os.find_abs_path_of_executable(exe.clone()) or {
-		return failure(.unavailable, 'cannot run ${exe}: ${err.msg()}')
+	version := gitcli.git_version(exe.clone()) or {
+		if err is gitcli.GitError && err.kind == .invalid_input {
+			return failure(.invalid_input, err.msg())
+		}
+		return failure(.unavailable, err.msg())
 	}
-	mut process := os.new_process(resolved)
-	mut environment := os.environ()
-	environment['LC_ALL'] = 'C'
-	process.set_environment(environment)
-	process.set_stdin_path(os.path_devnull)
-	process.create_no_window = true
-	defer { process.close() }
-	process.set_args(['--version'])
-	process.set_redirect_stdio()
-	process.run()
-	if process.pid <= 0 { return failure(.unavailable, 'cannot run ${exe}: ${process.err}') }
-	mut stdout := strings.new_builder(256)
-	mut stderr := strings.new_builder(256)
-	for {
-		out := process.stdout_read()
-		diagnostic := process.stderr_read()
-		stdout.write_string(out)
-		stderr.write_string(diagnostic)
-		if !process.is_alive() { break }
-		if out.len == 0 && diagnostic.len == 0 { time.sleep(time.millisecond) }
-	}
-	process.wait()
-	stdout.write_string(process.stdout_slurp())
-	stderr.write_string(process.stderr_slurp())
-	output := stdout.str().trim_space()
-	diagnostic := stderr.str().trim_space()
-	if process.code != 0 || !output.starts_with('git version') {
-		suffix := if diagnostic.len == 0 { ''.to_owned() } else { ': ${diagnostic}' }
-		return failure(.invalid_input, '${exe} is not a git executable${suffix}')
-	}
-	return GitExecutableInfo{ version: output, path: exe }
+	return GitExecutableInfo{version: version, path: exe}
 }
 
 // The source imports the Histogram diff engine. It is supplied explicitly for

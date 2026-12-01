@@ -1,0 +1,15 @@
+module main
+
+import gitcli
+import os
+
+fn main() {
+	git_dir := os.temp_dir()
+	mut index := gitcli.new_temp_index(&git_dir)
+	path := index.path()
+	env := index.env()
+	assert env.len == 1
+	assert env[0].name == 'GIT_INDEX_FILE'
+	index.drop()
+	assert (env[0].value or { '' }) == path
+}

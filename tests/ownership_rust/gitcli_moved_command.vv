@@ -1,0 +1,13 @@
+module main
+
+import gitcli
+
+fn consume(cmd gitcli.Command) {
+	assert cmd.program == 'git'
+}
+
+fn main() {
+	cmd := gitcli.Command{program: 'git'.to_owned()}
+	consume(cmd)
+	println(cmd.program)
+}

@@ -1,5 +1,19 @@
 # Validation of ranked Rust sources
 
+## Rank 89
+
+The Git command runner and VCS command type checks, builds, smoke programs,
+runtime suites and ownership fixtures passed on macOS. The runner suite
+exercised real index lock retries, binary input and output, line streaming,
+restricted command preparation and cancellation. It also passed under
+`-gc none` and AddressSanitizer. Its suite cross-compiled for x86-64 Linux
+and Windows.
+
+The audit maps 84 functions and 26 declarations, preserves 120 comments and
+records zero placeholders for this source. `make all` built the bindings and
+all 22 native Rust translation modules with ownership checking and ran their
+smoke programs.
+
 ## Rank 69
 
 The agent manager and language registry runtime suites and ownership fixtures

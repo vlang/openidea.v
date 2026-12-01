@@ -105120,6 +105120,2813 @@
       ]
     },
     {
+      "module": "gitcli",
+      "rank": 89,
+      "source": "crates/ide-vcs/src/cli.rs",
+      "snapshot": "reference/ide_vcs_cli.rs",
+      "bytes": 57295,
+      "lines": 1445,
+      "sha256": "560e995f7d9fcdc7d99d922da6675ded95ada11b011d7ada5738b535ca99fa3f",
+      "summary": {
+        "functions": 84,
+        "function_bodies": 84,
+        "abstract_functions": 0,
+        "test_functions": 24,
+        "production_functions": 60,
+        "nested_functions": 0,
+        "comments": 120,
+        "declarations": {
+          "const": 10,
+          "enum": 4,
+          "mod": 5,
+          "static": 7,
+          "struct": 4,
+          "type": 1
+        }
+      },
+      "functions": [
+        {
+          "id": "L23:new",
+          "name": "new",
+          "line": 23,
+          "end_line": 27,
+          "has_body": true,
+          "signature": "pub(crate) fn new(repo: &crate::Repo) -> Self",
+          "body_sha256": "c7c46857b1e2759840a58cdbe1e1a7b21084334387456603c4118fc103e2cc1e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "TempIndex",
+              "line": 22,
+              "trait": null
+            }
+          ],
+          "qualified_name": "TempIndex::new",
+          "is_test": false
+        },
+        {
+          "id": "L29:env",
+          "name": "env",
+          "line": 29,
+          "end_line": 31,
+          "has_body": true,
+          "signature": "pub(crate) fn env(&self) -> [(&'static str, &std::ffi::OsStr); 1]",
+          "body_sha256": "f8342a9a05f2ed3c8518c660b83446dca9a21d6c412ecfecf45f7070347a4465",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "TempIndex",
+              "line": 22,
+              "trait": null
+            }
+          ],
+          "qualified_name": "TempIndex::env",
+          "is_test": false
+        },
+        {
+          "id": "L33:path",
+          "name": "path",
+          "line": 33,
+          "end_line": 35,
+          "has_body": true,
+          "signature": "pub(crate) fn path(&self) -> &Path",
+          "body_sha256": "c29b83122c26466b5439d964f6b91fba774b2a1f2eebcb58eacb9f1c05a14ed9",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "TempIndex",
+              "line": 22,
+              "trait": null
+            }
+          ],
+          "qualified_name": "TempIndex::path",
+          "is_test": false
+        },
+        {
+          "id": "L39:drop",
+          "name": "drop",
+          "line": 39,
+          "end_line": 42,
+          "has_body": true,
+          "signature": "fn drop(&mut self)",
+          "body_sha256": "3f648980660cc151163b30f31c984e5e707a7c61231be5d2684e29bf8ab1ded5",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "TempIndex",
+              "line": 38,
+              "trait": "Drop"
+            }
+          ],
+          "qualified_name": "TempIndex::drop",
+          "is_test": false
+        },
+        {
+          "id": "L51:set_default_git_executable",
+          "name": "set_default_git_executable",
+          "line": 51,
+          "end_line": 54,
+          "has_body": true,
+          "signature": "pub fn set_default_git_executable(path: Option<&Path>)",
+          "body_sha256": "dc0bc470205d48e6b2abc3bb54ff3dfe48dcbc0fb80aae603f10b30b852e9a29",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "set_default_git_executable",
+          "is_test": false
+        },
+        {
+          "id": "L60:set_askpass_env",
+          "name": "set_askpass_env",
+          "line": 60,
+          "end_line": 62,
+          "has_body": true,
+          "signature": "pub fn set_askpass_env(env: Vec<(String, String)>)",
+          "body_sha256": "a3f6239c37cb48f39028151bb3f22c888d2f0ed4e588583b9b7f80c3586c07c2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "set_askpass_env",
+          "is_test": false
+        },
+        {
+          "id": "L71:set_git_command_observer",
+          "name": "set_git_command_observer",
+          "line": 71,
+          "end_line": 73,
+          "has_body": true,
+          "signature": "pub fn set_git_command_observer(env_name: &'static str, observer: GitCommandObserver)",
+          "body_sha256": "4898cfff347ba4c39ba27ec3350fdadf575c70b22819c071160be2d347569b38",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "set_git_command_observer",
+          "is_test": false
+        },
+        {
+          "id": "L81:start",
+          "name": "start",
+          "line": 81,
+          "end_line": 90,
+          "has_body": true,
+          "signature": "fn start(cmd: &mut Command) -> Self",
+          "body_sha256": "17e5ebf51053ceed06882616f5f89b2744e7326034bd3d801396678fae728732",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "CommandSession",
+              "line": 80,
+              "trait": null
+            }
+          ],
+          "qualified_name": "CommandSession::start",
+          "is_test": false
+        },
+        {
+          "id": "L92:finish",
+          "name": "finish",
+          "line": 92,
+          "end_line": 96,
+          "has_body": true,
+          "signature": "fn finish(&mut self, success: bool, stderr: &str)",
+          "body_sha256": "ef79faf53cb00bf01561f4da88d5d96d41989dabffe9df46964d001fb13fc80e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "CommandSession",
+              "line": 80,
+              "trait": null
+            }
+          ],
+          "qualified_name": "CommandSession::finish",
+          "is_test": false
+        },
+        {
+          "id": "L100:drop",
+          "name": "drop",
+          "line": 100,
+          "end_line": 103,
+          "has_body": true,
+          "signature": "fn drop(&mut self)",
+          "body_sha256": "093fc50ebd4652cb1b40d9a033bc183b50a18b23debbcb99f0e14cab8b78cdc0",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "CommandSession",
+              "line": 99,
+              "trait": "Drop"
+            }
+          ],
+          "qualified_name": "CommandSession::drop",
+          "is_test": false
+        },
+        {
+          "id": "L110:detected_git",
+          "name": "detected_git",
+          "line": 110,
+          "end_line": 127,
+          "has_body": true,
+          "signature": "fn detected_git() -> Option<&'static Path>",
+          "body_sha256": "d3c190d4d2d705595433839fd73cf45130adc8be9d5b01009f8029d9cf8ded4e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "detected_git",
+          "is_test": false
+        },
+        {
+          "id": "L130:detected_git_executable",
+          "name": "detected_git_executable",
+          "line": 130,
+          "end_line": 132,
+          "has_body": true,
+          "signature": "pub fn detected_git_executable() -> Option<PathBuf>",
+          "body_sha256": "a3478e746b6f2b3836fe66a27f3a82a882d95f0ff514909c8e681a24c0eb7b62",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "detected_git_executable",
+          "is_test": false
+        },
+        {
+          "id": "L135:git_binary",
+          "name": "git_binary",
+          "line": 135,
+          "end_line": 145,
+          "has_body": true,
+          "signature": "pub(crate) fn git_binary() -> IdeResult<PathBuf>",
+          "body_sha256": "496ed66229ca37cc0d83455a336f60088c6aa46e7da57dadb508665ba7d95603",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "git_binary",
+          "is_test": false
+        },
+        {
+          "id": "L148:git_version",
+          "name": "git_version",
+          "line": 148,
+          "end_line": 167,
+          "has_body": true,
+          "signature": "pub fn git_version(executable: Option<&Path>) -> IdeResult<String>",
+          "body_sha256": "db299ea93ef282f991ca9f120f7048fef244a944a77898008ce0a474c4d84ad7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "git_version",
+          "is_test": false
+        },
+        {
+          "id": "L176:command_line_limit",
+          "name": "command_line_limit",
+          "line": 176,
+          "end_line": 178,
+          "has_body": true,
+          "signature": "pub(crate) fn command_line_limit() -> usize",
+          "body_sha256": "771f2ba924ee0ad7255b75af7b86e1feb526c5598701eec31cf602c791beb059",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "command_line_limit",
+          "is_test": false
+        },
+        {
+          "id": "L184:base_command_line_len",
+          "name": "base_command_line_len",
+          "line": 184,
+          "end_line": 186,
+          "has_body": true,
+          "signature": "pub(crate) fn base_command_line_len(base: &[&str]) -> usize",
+          "body_sha256": "aa3680c185852a9354c0c10f10933b9d835c770ce292964ef8502dffe33d18cd",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "base_command_line_len",
+          "is_test": false
+        },
+        {
+          "id": "L191:batch_paths",
+          "name": "batch_paths",
+          "line": 191,
+          "end_line": 210,
+          "has_body": true,
+          "signature": "pub(crate) fn batch_paths(base_len: usize, paths: &[String], limit: usize) -> Vec<&[String]>",
+          "body_sha256": "655e4d2874298b7148c47645abf61198b228b1d4e505b59a534f94b919b51e93",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "batch_paths",
+          "is_test": false
+        },
+        {
+          "id": "L216:run_paths_env",
+          "name": "run_paths_env",
+          "line": 216,
+          "end_line": 234,
+          "has_body": true,
+          "signature": "pub(crate) fn run_paths_env(\n    root: &Path,\n    args: &[&str],\n    paths: &[String],\n    stdin: Option<&[u8]>,\n    env: &[(&str, &std::ffi::OsStr)],\n) -> IdeResult<Output>",
+          "body_sha256": "e6d9ba912ce017d2495e5036d3ed6649afd7d17b6e7c35c6eeb5bc87156e59a5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_paths_env",
+          "is_test": false
+        },
+        {
+          "id": "L237:run_paths",
+          "name": "run_paths",
+          "line": 237,
+          "end_line": 239,
+          "has_body": true,
+          "signature": "pub(crate) fn run_paths(root: &Path, args: &[&str], paths: &[String]) -> IdeResult<Output>",
+          "body_sha256": "8bc843d6c1fdcf5518582c9237c0107b43892415916f36b4f9f182e9602aaa98",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_paths",
+          "is_test": false
+        },
+        {
+          "id": "L259:no_program",
+          "name": "no_program",
+          "line": 259,
+          "end_line": 265,
+          "has_body": true,
+          "signature": "fn no_program() -> &'static std::ffi::OsStr",
+          "body_sha256": "5862f5f11d6360fe23ff4e0d4bfb134491f495a413592aac3bd12bc652952af2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "no_program",
+          "is_test": false
+        },
+        {
+          "id": "L272:restrict",
+          "name": "restrict",
+          "line": 272,
+          "end_line": 282,
+          "has_body": true,
+          "signature": "pub fn restrict(cmd: &mut Command)",
+          "body_sha256": "7941a6d6877a6df00af72a139168f453b1dc38642b2b723008c2d7879a9f979a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "restrict",
+          "is_test": false
+        },
+        {
+          "id": "L285:command",
+          "name": "command",
+          "line": 285,
+          "end_line": 316,
+          "has_body": true,
+          "signature": "pub(crate) fn command(root: &Path) -> IdeResult<Command>",
+          "body_sha256": "d0a4d3bbc33e4a5464ffe7d78f6a57e91833f1568e87450ba477f9f9a7ff7151",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "command",
+          "is_test": false
+        },
+        {
+          "id": "L325:stdout_str",
+          "name": "stdout_str",
+          "line": 325,
+          "end_line": 327,
+          "has_body": true,
+          "signature": "pub fn stdout_str(&self) -> String",
+          "body_sha256": "39951895532aaf68c265c2ed176cd6f29f13368916595f91a1b70feca94d1439",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Output",
+              "line": 324,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Output::stdout_str",
+          "is_test": false
+        },
+        {
+          "id": "L331:run_raw",
+          "name": "run_raw",
+          "line": 331,
+          "end_line": 333,
+          "has_body": true,
+          "signature": "pub(crate) fn run_raw(root: &Path, args: &[&str], stdin: Option<&[u8]>) -> IdeResult<Output>",
+          "body_sha256": "6aec7495bc696f606e53804d86942f2e34a33401ab5422a1caedbbc6b4045493",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_raw",
+          "is_test": false
+        },
+        {
+          "id": "L336:run_raw_env",
+          "name": "run_raw_env",
+          "line": 336,
+          "end_line": 361,
+          "has_body": true,
+          "signature": "pub(crate) fn run_raw_env(\n    root: &Path,\n    args: &[&str],\n    stdin: Option<&[u8]>,\n    env: &[(&str, &std::ffi::OsStr)],\n) -> IdeResult<Output>",
+          "body_sha256": "d4e8d1345fc178f6d62b43b728af914deceb2c2fd618a9e1368497966f16f636",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_raw_env",
+          "is_test": false
+        },
+        {
+          "id": "L367:retryable_index_conflict",
+          "name": "retryable_index_conflict",
+          "line": 367,
+          "end_line": 404,
+          "has_body": true,
+          "signature": "fn retryable_index_conflict(args: &[&str], out: &Output) -> bool",
+          "body_sha256": "2f52a432c6c331592ba3bbb0ea9e81fdf55b187647192c16c5bc5c387219b79e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "retryable_index_conflict",
+          "is_test": false
+        },
+        {
+          "id": "L406:run_raw_env_once",
+          "name": "run_raw_env_once",
+          "line": 406,
+          "end_line": 441,
+          "has_body": true,
+          "signature": "fn run_raw_env_once(\n    root: &Path,\n    args: &[&str],\n    stdin: Option<&[u8]>,\n    env: &[(&str, &std::ffi::OsStr)],\n) -> IdeResult<Output>",
+          "body_sha256": "0babac37605901b0c320b26a751c88b29097f110b11d946f4bf3c26f3ec28ec3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_raw_env_once",
+          "is_test": false
+        },
+        {
+          "id": "L451:before",
+          "name": "before",
+          "line": 451,
+          "end_line": 459,
+          "has_body": true,
+          "signature": "fn before(root: &Path, args: &[&str], env: &[(&str, &std::ffi::OsStr)]) -> Self",
+          "body_sha256": "068ce7fa3e35d502d3ccf453d210785e08c1dfa45b04648b2f34249ba5ff5cc1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "IndexRefresh",
+              "line": 450,
+              "trait": null
+            }
+          ],
+          "qualified_name": "IndexRefresh::before",
+          "is_test": false
+        },
+        {
+          "id": "L461:after",
+          "name": "after",
+          "line": 461,
+          "end_line": 467,
+          "has_body": true,
+          "signature": "fn after(self)",
+          "body_sha256": "de30dd72f40a6540b11991adadc1a9efd78b5a3bb5e7a1350b6c79a5d09a1ae3",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "IndexRefresh",
+              "line": 450,
+              "trait": null
+            }
+          ],
+          "qualified_name": "IndexRefresh::after",
+          "is_test": false
+        },
+        {
+          "id": "L472:index_file",
+          "name": "index_file",
+          "line": 472,
+          "end_line": 480,
+          "has_body": true,
+          "signature": "fn index_file(root: &Path) -> Option<PathBuf>",
+          "body_sha256": "e4d65aafc9a0468a6d4718e2eb2b7d955ead51852169411e34f40eedcc2f3102",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "index_file",
+          "is_test": false
+        },
+        {
+          "id": "L483:run_cancellable",
+          "name": "run_cancellable",
+          "line": 483,
+          "end_line": 486,
+          "has_body": true,
+          "signature": "pub(crate) fn run_cancellable(root: &Path, args: &[&str], cancel: &CancellationToken) -> IdeResult<Output>",
+          "body_sha256": "d3733ab0b3c3c9114d65013bed1d0d45d6161a6080057373f7d3ed2ce5cc8d6f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_cancellable",
+          "is_test": false
+        },
+        {
+          "id": "L489:run_cancellable_raw",
+          "name": "run_cancellable_raw",
+          "line": 489,
+          "end_line": 491,
+          "has_body": true,
+          "signature": "pub(crate) fn run_cancellable_raw(root: &Path, args: &[&str], cancel: &CancellationToken) -> IdeResult<Output>",
+          "body_sha256": "a63199d8994c31491dd0d76ff47a5a0f257bf276856440d56f396b077295982a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_cancellable_raw",
+          "is_test": false
+        },
+        {
+          "id": "L495:run_cancellable_stdin",
+          "name": "run_cancellable_stdin",
+          "line": 495,
+          "end_line": 503,
+          "has_body": true,
+          "signature": "pub(crate) fn run_cancellable_stdin(\n    root: &Path,\n    args: &[&str],\n    stdin: &[u8],\n    cancel: &CancellationToken,\n) -> IdeResult<Output>",
+          "body_sha256": "8e07d8ba1c04198c3a3254d4f43d7698e578cd0d7303833a498a70da39e0a75f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_cancellable_stdin",
+          "is_test": false
+        },
+        {
+          "id": "L505:run_cancellable_raw_stdin",
+          "name": "run_cancellable_raw_stdin",
+          "line": 505,
+          "end_line": 512,
+          "has_body": true,
+          "signature": "fn run_cancellable_raw_stdin(\n    root: &Path,\n    args: &[&str],\n    stdin: Option<&[u8]>,\n    cancel: &CancellationToken,\n) -> IdeResult<Output>",
+          "body_sha256": "8c2156a3d72185033ea93152560b8f294c93294883ea0c35dea77c67d48172de",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_cancellable_raw_stdin",
+          "is_test": false
+        },
+        {
+          "id": "L517:submodule_guards",
+          "name": "submodule_guards",
+          "line": 517,
+          "end_line": 519,
+          "has_body": true,
+          "signature": "pub(crate) fn submodule_guards() -> &'static [&'static str]",
+          "body_sha256": "553e3450b6d52f8aacf1b9537fc2ea14d54e739723bcc319a60690afa5275211",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "submodule_guards",
+          "is_test": false
+        },
+        {
+          "id": "L523:filter_overrides",
+          "name": "filter_overrides",
+          "line": 523,
+          "end_line": 529,
+          "has_body": true,
+          "signature": "pub(crate) fn filter_overrides(root: &Path, cancel: &CancellationToken) -> IdeResult<Vec<String>>",
+          "body_sha256": "59ff0af07f93ea17ce6334341ce79a1e71169b8b22a3da50395196f8c3e0852f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "filter_overrides",
+          "is_test": false
+        },
+        {
+          "id": "L535:filter_overrides_from",
+          "name": "filter_overrides_from",
+          "line": 535,
+          "end_line": 551,
+          "has_body": true,
+          "signature": "pub fn filter_overrides_from(config: &[u8]) -> IdeResult<Vec<String>>",
+          "body_sha256": "e0a48910e872885999537bd75eea6b519c0b1a036147f7d30ec09a2af7ab04fc",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "filter_overrides_from",
+          "is_test": false
+        },
+        {
+          "id": "L554:run_bounded",
+          "name": "run_bounded",
+          "line": 554,
+          "end_line": 556,
+          "has_body": true,
+          "signature": "pub(crate) fn run_bounded(root: &Path, args: &[&str], cancel: &CancellationToken, max: usize) -> IdeResult<Output>",
+          "body_sha256": "94237e7585660211210d490e2ade183a4b1b287b861897ab88c26afd099eecae",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_bounded",
+          "is_test": false
+        },
+        {
+          "id": "L558:run_bounded_env",
+          "name": "run_bounded_env",
+          "line": 558,
+          "end_line": 567,
+          "has_body": true,
+          "signature": "pub(crate) fn run_bounded_env(\n    root: &Path,\n    args: &[&str],\n    cancel: &CancellationToken,\n    max: usize,\n    env: &[(&str, &std::ffi::OsStr)],\n) -> IdeResult<Output>",
+          "body_sha256": "3d8178131074fb1e6ad291e38926c6a0dbac53f367b3345a088c4c67d9e7fd11",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_bounded_env",
+          "is_test": false
+        },
+        {
+          "id": "L569:run_with_saved_credentials",
+          "name": "run_with_saved_credentials",
+          "line": 569,
+          "end_line": 572,
+          "has_body": true,
+          "signature": "pub(crate) fn run_with_saved_credentials(root: &Path, args: &[&str], cancel: &CancellationToken) -> IdeResult<Output>",
+          "body_sha256": "e39b5b4fd1dd1ac37d82e60418556a1531fb59a44f298bd23a1bcf73199228c5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_with_saved_credentials",
+          "is_test": false
+        },
+        {
+          "id": "L574:run_with_saved_credentials_raw",
+          "name": "run_with_saved_credentials_raw",
+          "line": 574,
+          "end_line": 580,
+          "has_body": true,
+          "signature": "pub(crate) fn run_with_saved_credentials_raw(\n    root: &Path,\n    args: &[&str],\n    cancel: &CancellationToken,\n) -> IdeResult<Output>",
+          "body_sha256": "ff7fa6c600c37bde0e3a7ffbf3eda4883881c3a0b7b26b0c36c550cf7aed1c35",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_with_saved_credentials_raw",
+          "is_test": false
+        },
+        {
+          "id": "L582:suppress_credential_prompts",
+          "name": "suppress_credential_prompts",
+          "line": 582,
+          "end_line": 593,
+          "has_body": true,
+          "signature": "fn suppress_credential_prompts(cmd: &mut Command)",
+          "body_sha256": "3bc2b30bf1dfe7a057e98be3f23d682e9f561d56b13af77a5d6a3dd24eb4048f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "suppress_credential_prompts",
+          "is_test": false
+        },
+        {
+          "id": "L600:run_capture",
+          "name": "run_capture",
+          "line": 600,
+          "end_line": 624,
+          "has_body": true,
+          "signature": "fn run_capture(\n    root: &Path,\n    args: &[&str],\n    stdin: Option<&[u8]>,\n    cancel: &CancellationToken,\n    max: usize,\n    credentials: Credentials,\n    env: &[(&str, &std::ffi::OsStr)],\n) -> IdeResult<Output>",
+          "body_sha256": "25d41ec549b778564ca1ebcaf88d9147e6467312d23b3f1a733b331691ce9597",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_capture",
+          "is_test": false
+        },
+        {
+          "id": "L631:capture_command",
+          "name": "capture_command",
+          "line": 631,
+          "end_line": 639,
+          "has_body": true,
+          "signature": "pub(crate) fn capture_command(\n    cmd: Command,\n    stdin: Option<&[u8]>,\n    cancel: &CancellationToken,\n    max: usize,\n    program: &str,\n) -> IdeResult<Output>",
+          "body_sha256": "f1214da52350e84e4d174652039db2d2326b869a8b9fa7c033269e0f8e561d25",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "capture_command",
+          "is_test": false
+        },
+        {
+          "id": "L641:capture_with_stdout",
+          "name": "capture_with_stdout",
+          "line": 641,
+          "end_line": 793,
+          "has_body": true,
+          "signature": "fn capture_with_stdout(\n    mut cmd: Command,\n    stdin: Option<&[u8]>,\n    cancel: &CancellationToken,\n    stdout_sink: StdoutSink<'_>,\n    stderr_max: usize,\n    fail_on_stderr_overflow: bool,\n    program: &str,\n) -> IdeResult<Output>",
+          "body_sha256": "1f6c4413079fa6cd9f36995dfb9c3d947371eabef457e66a715b189359b6bd97",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "capture_with_stdout",
+          "is_test": false
+        },
+        {
+          "id": "L798:run_cancellable_lines",
+          "name": "run_cancellable_lines",
+          "line": 798,
+          "end_line": 814,
+          "has_body": true,
+          "signature": "pub(crate) fn run_cancellable_lines(\n    root: &Path,\n    args: &[&str],\n    cancel: &CancellationToken,\n    on_line: &mut (dyn FnMut(&[u8]) + Send),\n) -> IdeResult<()>",
+          "body_sha256": "5bc81b8b426944bd94d5a664b5f8707c5fa275aa5029a0b7ccf002bd1a9457c3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_cancellable_lines",
+          "is_test": false
+        },
+        {
+          "id": "L817:run",
+          "name": "run",
+          "line": 817,
+          "end_line": 820,
+          "has_body": true,
+          "signature": "pub(crate) fn run(root: &Path, args: &[&str], stdin: Option<&[u8]>) -> IdeResult<Output>",
+          "body_sha256": "b3cd1af39e722e0cad5a1f5910927873e6a6c59e29803aa0273841578e6f46ff",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run",
+          "is_test": false
+        },
+        {
+          "id": "L823:run_env",
+          "name": "run_env",
+          "line": 823,
+          "end_line": 831,
+          "has_body": true,
+          "signature": "pub(crate) fn run_env(\n    root: &Path,\n    args: &[&str],\n    stdin: Option<&[u8]>,\n    env: &[(&str, &std::ffi::OsStr)],\n) -> IdeResult<Output>",
+          "body_sha256": "c78fc0be432fcc39b6d361c3697b8c2c762c9fc3331a67d3926bcfffcda0a8cb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_env",
+          "is_test": false
+        },
+        {
+          "id": "L833:spawn_error",
+          "name": "spawn_error",
+          "line": 833,
+          "end_line": 839,
+          "has_body": true,
+          "signature": "fn spawn_error(e: std::io::Error) -> IdeError",
+          "body_sha256": "f1dfaba64780da57f5e10ea6920319c536786603c1ec56a211b201009d73a477",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "spawn_error",
+          "is_test": false
+        },
+        {
+          "id": "L841:failure",
+          "name": "failure",
+          "line": 841,
+          "end_line": 859,
+          "has_body": true,
+          "signature": "pub(crate) fn failure(args: &[&str], stderr: &[u8], stdout: &[u8], code: Option<i32>) -> IdeError",
+          "body_sha256": "1f53f16d891047a531d984ee3a35bb9a88fff29886a677eeda9dc2ee384fef85",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "failure",
+          "is_test": false
+        },
+        {
+          "id": "L861:subcommand",
+          "name": "subcommand",
+          "line": 861,
+          "end_line": 873,
+          "has_body": true,
+          "signature": "fn subcommand<'a>(args: &[&'a str]) -> &'a str",
+          "body_sha256": "236c14ffa2d06a9053b1582366e1f2e12730d4841bb6c190b57bf189fe3da792",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "subcommand",
+          "is_test": false
+        },
+        {
+          "id": "L875:classify",
+          "name": "classify",
+          "line": 875,
+          "end_line": 891,
+          "has_body": true,
+          "signature": "fn classify(msg: &str) -> ide_core::error::ErrorKind",
+          "body_sha256": "ed77e1a0fa9bf0ff0aea5e35893b92ca0af72e2bdc21cf96973ed0a7533863e9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "classify",
+          "is_test": false
+        },
+        {
+          "id": "L898:run_streaming",
+          "name": "run_streaming",
+          "line": 898,
+          "end_line": 905,
+          "has_body": true,
+          "signature": "pub(crate) fn run_streaming(\n    root: &Path,\n    args: &[&str],\n    cancel: &CancellationToken,\n    on_output: &dyn Fn(String),\n) -> IdeResult<()>",
+          "body_sha256": "acd7b918eb5e9216133873f66e566c8bd6a8450d3a4bf6204462734cf6ea7cd2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_streaming",
+          "is_test": false
+        },
+        {
+          "id": "L908:run_streaming_stdout",
+          "name": "run_streaming_stdout",
+          "line": 908,
+          "end_line": 916,
+          "has_body": true,
+          "signature": "pub(crate) fn run_streaming_stdout(\n    root: &Path,\n    args: &[&str],\n    cancel: &CancellationToken,\n    on_output: &dyn Fn(String),\n    stdout: &mut dyn FnMut(&str),\n) -> IdeResult<()>",
+          "body_sha256": "ce333a7f499d06705ba31ad8f0d9f2294ebcfd8c2b8b5237a5511e11715c182d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_streaming_stdout",
+          "is_test": false
+        },
+        {
+          "id": "L919:run_streaming_stderr",
+          "name": "run_streaming_stderr",
+          "line": 919,
+          "end_line": 928,
+          "has_body": true,
+          "signature": "pub(crate) fn run_streaming_stderr(\n    root: &Path,\n    args: &[&str],\n    cancel: &CancellationToken,\n    on_output: &dyn Fn(String),\n    stderr: &mut dyn FnMut(&str),\n    silent: bool,\n) -> IdeResult<()>",
+          "body_sha256": "12fe3d371780cb3859b005ca61131baebeae1810cfbd4e352611e8bf6946507f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_streaming_stderr",
+          "is_test": false
+        },
+        {
+          "id": "L931:run_streaming_env",
+          "name": "run_streaming_env",
+          "line": 931,
+          "end_line": 939,
+          "has_body": true,
+          "signature": "pub(crate) fn run_streaming_env(\n    root: &Path,\n    args: &[&str],\n    env: &[(&str, &std::ffi::OsStr)],\n    cancel: &CancellationToken,\n    on_output: &dyn Fn(String),\n) -> IdeResult<()>",
+          "body_sha256": "24c74be396d679a79ad10a317680fecb010bdd01d5e2cf611f3dddf84f4876dd",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_streaming_env",
+          "is_test": false
+        },
+        {
+          "id": "L942:run_streaming_env_until",
+          "name": "run_streaming_env_until",
+          "line": 942,
+          "end_line": 950,
+          "has_body": true,
+          "signature": "pub(crate) fn run_streaming_env_until(\n    root: &Path,\n    args: &[&str],\n    env: &[(&str, &std::ffi::OsStr)],\n    should_cancel: &dyn Fn() -> bool,\n    on_output: &dyn Fn(String),\n) -> IdeResult<()>",
+          "body_sha256": "1c4077e49b4afb3fce41f15ad98190ea61f05a6f5cabb621e528197b13d128e2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_streaming_env_until",
+          "is_test": false
+        },
+        {
+          "id": "L952:run_streaming_command",
+          "name": "run_streaming_command",
+          "line": 952,
+          "end_line": 1044,
+          "has_body": true,
+          "signature": "fn run_streaming_command(\n    root: &Path,\n    args: &[&str],\n    env: &[(&str, &std::ffi::OsStr)],\n    should_cancel: &dyn Fn() -> bool,\n    on_output: &dyn Fn(String),\n    (capture_stream, capture): (Stream, &mut dyn FnMut(&str)),\n    silent: bool,\n) -> IdeResult<()>",
+          "body_sha256": "0c9849cc17cffcb65cf292a5e6f4b8690baa5793bcdfc1185241fb279908c19c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_streaming_command",
+          "is_test": false
+        },
+        {
+          "id": "L1046:is_progress_line",
+          "name": "is_progress_line",
+          "line": 1046,
+          "end_line": 1062,
+          "has_body": true,
+          "signature": "fn is_progress_line(line: &str) -> bool",
+          "body_sha256": "5ef599ca1f90b3eb52b70dc82710a1bc2aaced6c08d99e828f02e370029464e1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_progress_line",
+          "is_test": false
+        },
+        {
+          "id": "L1075:spawn_reader",
+          "name": "spawn_reader",
+          "line": 1075,
+          "end_line": 1109,
+          "has_body": true,
+          "signature": "fn spawn_reader(\n    mut pipe: impl Read + Send + 'static,\n    tx: mpsc::Sender<Event>,\n    stream: Stream,\n) -> std::thread::JoinHandle<()>",
+          "body_sha256": "2a0d39fb1d08f79e2771653151e6e50807a4125fe9cbb6367812adf353344441",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "spawn_reader",
+          "is_test": false
+        },
+        {
+          "id": "L1116:command_ids_reach_children_and_completion_is_once_per_session",
+          "name": "command_ids_reach_children_and_completion_is_once_per_session",
+          "line": 1116,
+          "end_line": 1141,
+          "has_body": true,
+          "signature": "#[test]\n    fn command_ids_reach_children_and_completion_is_once_per_session()",
+          "body_sha256": "0251206878e5968ce382f02c1f0f3a9df623b85d288550f2ccff69624e7e1a9c",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "command_session_tests",
+              "line": 1112
+            }
+          ],
+          "qualified_name": "command_session_tests::command_ids_reach_children_and_completion_is_once_per_session",
+          "is_test": true
+        },
+        {
+          "id": "L1149:restrict_names_a_verifier_git_opens_directly_and_cannot_find",
+          "name": "restrict_names_a_verifier_git_opens_directly_and_cannot_find",
+          "line": 1149,
+          "end_line": 1160,
+          "has_body": true,
+          "signature": "#[test]\n    fn restrict_names_a_verifier_git_opens_directly_and_cannot_find()",
+          "body_sha256": "efe93fba84ac16b06ec282e6d20b4162a41e0b40f7486e2e20b95b6a02159cd1",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "restrict_tests",
+              "line": 1145
+            }
+          ],
+          "qualified_name": "restrict_tests::restrict_names_a_verifier_git_opens_directly_and_cannot_find",
+          "is_test": true
+        },
+        {
+          "id": "L1167:paths",
+          "name": "paths",
+          "line": 1167,
+          "end_line": 1169,
+          "has_body": true,
+          "signature": "fn paths(n: usize, len: usize) -> Vec<String>",
+          "body_sha256": "7bdd3d5c90b30a122169e5b5dd51d2ec8fc9b9043bde2b50058491b6c530b146",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "batching_tests",
+              "line": 1164
+            }
+          ],
+          "qualified_name": "batching_tests::paths",
+          "is_test": true
+        },
+        {
+          "id": "L1171:len_of",
+          "name": "len_of",
+          "line": 1171,
+          "end_line": 1173,
+          "has_body": true,
+          "signature": "fn len_of(base_len: usize, batch: &[String]) -> usize",
+          "body_sha256": "2a21df00b626563ea91d71285199c9cbab5c8acb5ea581f564451cfc083cc7f3",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "batching_tests",
+              "line": 1164
+            }
+          ],
+          "qualified_name": "batching_tests::len_of",
+          "is_test": true
+        },
+        {
+          "id": "L1176:empty_input_yields_no_batches",
+          "name": "empty_input_yields_no_batches",
+          "line": 1176,
+          "end_line": 1179,
+          "has_body": true,
+          "signature": "#[test]\n    fn empty_input_yields_no_batches()",
+          "body_sha256": "27ebc7f4465651f3a592a5109e7ed0793807ac8b1b23447848f29e91b056ccb4",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "batching_tests",
+              "line": 1164
+            }
+          ],
+          "qualified_name": "batching_tests::empty_input_yields_no_batches",
+          "is_test": true
+        },
+        {
+          "id": "L1182:every_path_is_batched_exactly_once_and_in_order",
+          "name": "every_path_is_batched_exactly_once_and_in_order",
+          "line": 1182,
+          "end_line": 1188,
+          "has_body": true,
+          "signature": "#[test]\n    fn every_path_is_batched_exactly_once_and_in_order()",
+          "body_sha256": "d225339258d06d7250073b1456e433f43410645759b0138e2f2fea3bbccf3ebe",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "batching_tests",
+              "line": 1164
+            }
+          ],
+          "qualified_name": "batching_tests::every_path_is_batched_exactly_once_and_in_order",
+          "is_test": true
+        },
+        {
+          "id": "L1191:batches_stay_within_the_limit",
+          "name": "batches_stay_within_the_limit",
+          "line": 1191,
+          "end_line": 1200,
+          "has_body": true,
+          "signature": "#[test]\n    fn batches_stay_within_the_limit()",
+          "body_sha256": "c2574735abd8fdf30acd29afd22618cc960e15af8457738535bd636d0d6dbc71",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "batching_tests",
+              "line": 1164
+            }
+          ],
+          "qualified_name": "batching_tests::batches_stay_within_the_limit",
+          "is_test": true
+        },
+        {
+          "id": "L1203:paths_with_spaces_fit_the_windows_limit_including_quotes",
+          "name": "paths_with_spaces_fit_the_windows_limit_including_quotes",
+          "line": 1203,
+          "end_line": 1212,
+          "has_body": true,
+          "signature": "#[test]\n    fn paths_with_spaces_fit_the_windows_limit_including_quotes()",
+          "body_sha256": "a5f99bd8422058b5937a860ae3b3ef10c9548442a7d810ecb265fb8fd1c68e7b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "batching_tests",
+              "line": 1164
+            }
+          ],
+          "qualified_name": "batching_tests::paths_with_spaces_fit_the_windows_limit_including_quotes",
+          "is_test": true
+        },
+        {
+          "id": "L1215:an_oversized_path_gets_its_own_batch",
+          "name": "an_oversized_path_gets_its_own_batch",
+          "line": 1215,
+          "end_line": 1222,
+          "has_body": true,
+          "signature": "#[test]\n    fn an_oversized_path_gets_its_own_batch()",
+          "body_sha256": "de6f7aa42bd7c2314e6c2a6e59696ede2b5fb65c1ef5a4c275dc775db9b6c38e",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "batching_tests",
+              "line": 1164
+            }
+          ],
+          "qualified_name": "batching_tests::an_oversized_path_gets_its_own_batch",
+          "is_test": true
+        },
+        {
+          "id": "L1225:the_platform_limit_is_a_positive_budget",
+          "name": "the_platform_limit_is_a_positive_budget",
+          "line": 1225,
+          "end_line": 1227,
+          "has_body": true,
+          "signature": "#[test]\n    fn the_platform_limit_is_a_positive_budget()",
+          "body_sha256": "b8406960176d14dd5430bbfffcc0286ebf11cfca58016231be847593dcedc497",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "batching_tests",
+              "line": 1164
+            }
+          ],
+          "qualified_name": "batching_tests::the_platform_limit_is_a_positive_budget",
+          "is_test": true
+        },
+        {
+          "id": "L1234:repo",
+          "name": "repo",
+          "line": 1234,
+          "end_line": 1245,
+          "has_body": true,
+          "signature": "fn repo() -> tempfile::TempDir",
+          "body_sha256": "e41e11f49475340e1516b70e6b540f77f504c4f3a0ae06ba7ebd59553913aadd",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "index_lock_tests",
+              "line": 1231
+            }
+          ],
+          "qualified_name": "index_lock_tests::repo",
+          "is_test": true
+        },
+        {
+          "id": "L1248:switch_retries_until_index_lock_is_released",
+          "name": "switch_retries_until_index_lock_is_released",
+          "line": 1248,
+          "end_line": 1262,
+          "has_body": true,
+          "signature": "#[test]\n    fn switch_retries_until_index_lock_is_released()",
+          "body_sha256": "a2debc68c66c06ad0835cf6cecb13df8aa4c20b5c9f28f581d1c22d32254d30f",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "index_lock_tests",
+              "line": 1231
+            }
+          ],
+          "qualified_name": "index_lock_tests::switch_retries_until_index_lock_is_released",
+          "is_test": true
+        },
+        {
+          "id": "L1265:persistent_index_lock_returns_original_error_without_removing_lock",
+          "name": "persistent_index_lock_returns_original_error_without_removing_lock",
+          "line": 1265,
+          "end_line": 1278,
+          "has_body": true,
+          "signature": "#[test]\n    fn persistent_index_lock_returns_original_error_without_removing_lock()",
+          "body_sha256": "0667103e39842fa86475b7eb67d51eaead69b2d5fc42a2e7c8c96b65c7279d4b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "index_lock_tests",
+              "line": 1231
+            }
+          ],
+          "qualified_name": "index_lock_tests::persistent_index_lock_returns_original_error_without_removing_lock",
+          "is_test": true
+        },
+        {
+          "id": "L1282:switch_does_not_repeat_a_failed_post_checkout_hook",
+          "name": "switch_does_not_repeat_a_failed_post_checkout_hook",
+          "line": 1282,
+          "end_line": 1298,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn switch_does_not_repeat_a_failed_post_checkout_hook()",
+          "body_sha256": "12f6d7e3408124c5d8887d78818596aaf8693511e4abdde9fa45ce5982c8a07d",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "index_lock_tests",
+              "line": 1231
+            }
+          ],
+          "qualified_name": "index_lock_tests::switch_does_not_repeat_a_failed_post_checkout_hook",
+          "is_test": true
+        },
+        {
+          "id": "L1301:retry_requires_a_safe_command_and_the_exact_lock_failure",
+          "name": "retry_requires_a_safe_command_and_the_exact_lock_failure",
+          "line": 1301,
+          "end_line": 1327,
+          "has_body": true,
+          "signature": "#[test]\n    fn retry_requires_a_safe_command_and_the_exact_lock_failure()",
+          "body_sha256": "5d8f42a1b4f5cce2d2547cdd43f48db803a428a4ce19006e535e61010efa1890",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "index_lock_tests",
+              "line": 1231
+            }
+          ],
+          "qualified_name": "index_lock_tests::retry_requires_a_safe_command_and_the_exact_lock_failure",
+          "is_test": true
+        },
+        {
+          "id": "L1330:retries_an_index_the_worktree_scan_keeps_open_on_windows",
+          "name": "retries_an_index_the_worktree_scan_keeps_open_on_windows",
+          "line": 1330,
+          "end_line": 1357,
+          "has_body": true,
+          "signature": "#[test]\n    fn retries_an_index_the_worktree_scan_keeps_open_on_windows()",
+          "body_sha256": "5c99462f3e44c9304df3c27a05b55c51af56a7fe9c8c0a2d1c71a66a1ad2889d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "index_lock_tests",
+              "line": 1231
+            }
+          ],
+          "qualified_name": "index_lock_tests::retries_an_index_the_worktree_scan_keeps_open_on_windows",
+          "is_test": true
+        },
+        {
+          "id": "L1364:sh",
+          "name": "sh",
+          "line": 1364,
+          "end_line": 1368,
+          "has_body": true,
+          "signature": "fn sh(script: &str) -> Command",
+          "body_sha256": "210e434ea1f952f99cc1d68055785e3eac74ab89768eddef57a7bb7e5723ff1c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "capture_tests",
+              "line": 1361
+            }
+          ],
+          "qualified_name": "capture_tests::sh",
+          "is_test": true
+        },
+        {
+          "id": "L1371:a_cancelled_capture_kills_a_long_running_child",
+          "name": "a_cancelled_capture_kills_a_long_running_child",
+          "line": 1371,
+          "end_line": 1383,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_cancelled_capture_kills_a_long_running_child()",
+          "body_sha256": "d8130b2bf6cc237da69bacfb49d225978c50672e75f175a910951af35a281e1a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "capture_tests",
+              "line": 1361
+            }
+          ],
+          "qualified_name": "capture_tests::a_cancelled_capture_kills_a_long_running_child",
+          "is_test": true
+        },
+        {
+          "id": "L1386:cancelling_before_the_start_spawns_nothing",
+          "name": "cancelling_before_the_start_spawns_nothing",
+          "line": 1386,
+          "end_line": 1395,
+          "has_body": true,
+          "signature": "#[test]\n    fn cancelling_before_the_start_spawns_nothing()",
+          "body_sha256": "9e9e60ae02c401846caa6de3635dc0c9b84dea72560dd83306241be2498cb1bd",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "capture_tests",
+              "line": 1361
+            }
+          ],
+          "qualified_name": "capture_tests::cancelling_before_the_start_spawns_nothing",
+          "is_test": true
+        },
+        {
+          "id": "L1398:megabytes_on_both_streams_are_captured_whole",
+          "name": "megabytes_on_both_streams_are_captured_whole",
+          "line": 1398,
+          "end_line": 1408,
+          "has_body": true,
+          "signature": "#[test]\n    fn megabytes_on_both_streams_are_captured_whole()",
+          "body_sha256": "d9c8c3a5e00ff1a5a2bc15167dbbb825749f6232aa91e0f2b1d455429930cc0f",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "capture_tests",
+              "line": 1361
+            }
+          ],
+          "qualified_name": "capture_tests::megabytes_on_both_streams_are_captured_whole",
+          "is_test": true
+        },
+        {
+          "id": "L1411:exit_status_and_both_streams_are_preserved",
+          "name": "exit_status_and_both_streams_are_preserved",
+          "line": 1411,
+          "end_line": 1415,
+          "has_body": true,
+          "signature": "#[test]\n    fn exit_status_and_both_streams_are_preserved()",
+          "body_sha256": "fa90697ca767da5f47198091548ae206cc90acd1ff92288e9f34927df8056da3",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "capture_tests",
+              "line": 1361
+            }
+          ],
+          "qualified_name": "capture_tests::exit_status_and_both_streams_are_preserved",
+          "is_test": true
+        },
+        {
+          "id": "L1418:stdin_reaches_the_child",
+          "name": "stdin_reaches_the_child",
+          "line": 1418,
+          "end_line": 1421,
+          "has_body": true,
+          "signature": "#[test]\n    fn stdin_reaches_the_child()",
+          "body_sha256": "c3469469a9c4faae0c7f924f5a5cba2a0b0c89472004722e0a5e5fc922697d9d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "capture_tests",
+              "line": 1361
+            }
+          ],
+          "qualified_name": "capture_tests::stdin_reaches_the_child",
+          "is_test": true
+        },
+        {
+          "id": "L1424:output_over_the_limit_stops_the_child",
+          "name": "output_over_the_limit_stops_the_child",
+          "line": 1424,
+          "end_line": 1429,
+          "has_body": true,
+          "signature": "#[test]\n    fn output_over_the_limit_stops_the_child()",
+          "body_sha256": "44d103028e2d08c451e02089b4bb681796a75e39325f1e3ceabe6750a4458b34",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "capture_tests",
+              "line": 1361
+            }
+          ],
+          "qualified_name": "capture_tests::output_over_the_limit_stops_the_child",
+          "is_test": true
+        },
+        {
+          "id": "L1432:a_child_that_closes_its_pipes_but_keeps_running_is_still_cancellable",
+          "name": "a_child_that_closes_its_pipes_but_keeps_running_is_still_cancellable",
+          "line": 1432,
+          "end_line": 1444,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_child_that_closes_its_pipes_but_keeps_running_is_still_cancellable()",
+          "body_sha256": "d9568e91382880436c93b62ac4b6cbbdf6256867ada0b5fc40bee77805956f19",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "capture_tests",
+              "line": 1361
+            }
+          ],
+          "qualified_name": "capture_tests::a_child_that_closes_its_pipes_but_keeps_running_is_still_cancellable",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L15:KILL_GRACE",
+          "name": "KILL_GRACE",
+          "kind": "const",
+          "line": 15,
+          "end_line": 15,
+          "attributes": [],
+          "signature": "const KILL_GRACE: Duration = Duration::from_millis(20)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "KILL_GRACE",
+          "is_test": false
+        },
+        {
+          "id": "L17:POLL",
+          "name": "POLL",
+          "kind": "const",
+          "line": 17,
+          "end_line": 17,
+          "attributes": [],
+          "signature": "const POLL: Duration = Duration::from_millis(20)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "POLL",
+          "is_test": false
+        },
+        {
+          "id": "L20:TempIndex",
+          "name": "TempIndex",
+          "kind": "struct",
+          "line": 20,
+          "end_line": 20,
+          "attributes": [],
+          "signature": "pub(crate) struct TempIndex(PathBuf)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "TempIndex",
+          "is_test": false
+        },
+        {
+          "id": "L24:SEQ",
+          "name": "SEQ",
+          "kind": "static",
+          "line": 24,
+          "end_line": 24,
+          "attributes": [],
+          "signature": "static SEQ: AtomicU32 = AtomicU32::new(0)",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "TempIndex",
+              "line": 22,
+              "trait": null
+            },
+            {
+              "kind": "function",
+              "name": "new",
+              "line": 23
+            }
+          ],
+          "qualified_name": "TempIndex::new::SEQ",
+          "is_test": false
+        },
+        {
+          "id": "L47:DEFAULT",
+          "name": "DEFAULT",
+          "kind": "static",
+          "line": 47,
+          "end_line": 47,
+          "attributes": [],
+          "signature": "static DEFAULT: std::sync::RwLock<Option<PathBuf>> = std::sync::RwLock::new(None)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "DEFAULT",
+          "is_test": false
+        },
+        {
+          "id": "L58:ASKPASS",
+          "name": "ASKPASS",
+          "kind": "static",
+          "line": 58,
+          "end_line": 58,
+          "attributes": [],
+          "signature": "static ASKPASS: std::sync::RwLock<Vec<(String, String)>> = std::sync::RwLock::new(Vec::new())",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "ASKPASS",
+          "is_test": false
+        },
+        {
+          "id": "L65:GitCommandObserver",
+          "name": "GitCommandObserver",
+          "kind": "type",
+          "line": 65,
+          "end_line": 65,
+          "attributes": [],
+          "signature": "pub type GitCommandObserver = std::sync::Arc<dyn Fn(u64, bool, &str) + Send + Sync>",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "GitCommandObserver",
+          "is_test": false
+        },
+        {
+          "id": "L67:COMMAND_OBSERVER",
+          "name": "COMMAND_OBSERVER",
+          "kind": "static",
+          "line": 67,
+          "end_line": 67,
+          "attributes": [],
+          "signature": "static COMMAND_OBSERVER: std::sync::RwLock<Option<(&'static str, GitCommandObserver)>> = std::sync::RwLock::new(None)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "COMMAND_OBSERVER",
+          "is_test": false
+        },
+        {
+          "id": "L75:CommandSession",
+          "name": "CommandSession",
+          "kind": "struct",
+          "line": 75,
+          "end_line": 78,
+          "attributes": [],
+          "signature": "struct CommandSession",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "CommandSession",
+          "is_test": false
+        },
+        {
+          "id": "L82:NEXT",
+          "name": "NEXT",
+          "kind": "static",
+          "line": 82,
+          "end_line": 82,
+          "attributes": [],
+          "signature": "static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1)",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "CommandSession",
+              "line": 80,
+              "trait": null
+            },
+            {
+              "kind": "function",
+              "name": "start",
+              "line": 81
+            }
+          ],
+          "qualified_name": "CommandSession::start::NEXT",
+          "is_test": false
+        },
+        {
+          "id": "L111:GIT",
+          "name": "GIT",
+          "kind": "static",
+          "line": 111,
+          "end_line": 111,
+          "attributes": [],
+          "signature": "static GIT: OnceLock<Option<PathBuf>> = OnceLock::new()",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "detected_git",
+              "line": 110
+            }
+          ],
+          "qualified_name": "detected_git::GIT",
+          "is_test": false
+        },
+        {
+          "id": "L171:WINDOWS_LIMIT",
+          "name": "WINDOWS_LIMIT",
+          "kind": "const",
+          "line": 171,
+          "end_line": 171,
+          "attributes": [],
+          "signature": "pub(crate) const WINDOWS_LIMIT: usize = 32_000",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "WINDOWS_LIMIT",
+          "is_test": false
+        },
+        {
+          "id": "L173:UNIX_LIMIT",
+          "name": "UNIX_LIMIT",
+          "kind": "const",
+          "line": 173,
+          "end_line": 173,
+          "attributes": [],
+          "signature": "pub(crate) const UNIX_LIMIT: usize = 120_000",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "UNIX_LIMIT",
+          "is_test": false
+        },
+        {
+          "id": "L181:COMMAND_LINE_SLACK",
+          "name": "COMMAND_LINE_SLACK",
+          "kind": "const",
+          "line": 181,
+          "end_line": 181,
+          "attributes": [],
+          "signature": "const COMMAND_LINE_SLACK: usize = 512",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "COMMAND_LINE_SLACK",
+          "is_test": false
+        },
+        {
+          "id": "L241:RESTRICTED_CONFIG",
+          "name": "RESTRICTED_CONFIG",
+          "kind": "const",
+          "line": 241,
+          "end_line": 252,
+          "attributes": [],
+          "signature": "const RESTRICTED_CONFIG: [&str; 8] = [\n    \"core.fsmonitor=false\",\n    \"core.hooksPath=\",\n    // `git diff` writes the index back after refreshing it, and that write runs the hooks a\n    // config names for `post-index-change`, which `core.hooksPath` does not reach.\n    \"diff.autoRefreshIndex=false\",\n    \"hook.post-index-change.enabled=false\",\n    \"diff.external=\",\n    \"core.attributesFile=\",\n    \"submodule.recurse=false\",\n    \"log.showSignature=false\",\n]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "RESTRICTED_CONFIG",
+          "is_test": false
+        },
+        {
+          "id": "L255:VERIFIER_KEYS",
+          "name": "VERIFIER_KEYS",
+          "kind": "const",
+          "line": 255,
+          "end_line": 255,
+          "attributes": [],
+          "signature": "const VERIFIER_KEYS: [&str; 4] = [\"gpg.program\", \"gpg.openpgp.program\", \"gpg.ssh.program\", \"gpg.x509.program\"]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "VERIFIER_KEYS",
+          "is_test": false
+        },
+        {
+          "id": "L260:PATH",
+          "name": "PATH",
+          "kind": "static",
+          "line": 260,
+          "end_line": 260,
+          "attributes": [],
+          "signature": "static PATH: OnceLock<std::ffi::OsString> = OnceLock::new()",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "no_program",
+              "line": 259
+            }
+          ],
+          "qualified_name": "no_program::PATH",
+          "is_test": false
+        },
+        {
+          "id": "L318:Output",
+          "name": "Output",
+          "kind": "struct",
+          "line": 318,
+          "end_line": 322,
+          "attributes": [],
+          "signature": "pub(crate) struct Output",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Output",
+          "is_test": false
+        },
+        {
+          "id": "L365:INDEX_WRITE_BLOCKED",
+          "name": "INDEX_WRITE_BLOCKED",
+          "kind": "const",
+          "line": 365,
+          "end_line": 365,
+          "attributes": [],
+          "signature": "const INDEX_WRITE_BLOCKED: &str = \"fatal: Could not write new index file.\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "INDEX_WRITE_BLOCKED",
+          "is_test": false
+        },
+        {
+          "id": "L448:IndexRefresh",
+          "name": "IndexRefresh",
+          "kind": "struct",
+          "line": 448,
+          "end_line": 448,
+          "attributes": [],
+          "signature": "struct IndexRefresh(Option<(PathBuf, crate::index_writes::Stamp)>)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "IndexRefresh",
+          "is_test": false
+        },
+        {
+          "id": "L595:Credentials",
+          "name": "Credentials",
+          "kind": "enum",
+          "line": 595,
+          "end_line": 598,
+          "attributes": [],
+          "signature": "enum Credentials",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Credentials",
+          "is_test": false
+        },
+        {
+          "id": "L626:StdoutSink",
+          "name": "StdoutSink",
+          "kind": "enum",
+          "line": 626,
+          "end_line": 629,
+          "attributes": [],
+          "signature": "enum StdoutSink<'a>",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "StdoutSink",
+          "is_test": false
+        },
+        {
+          "id": "L804:STDERR_MAX",
+          "name": "STDERR_MAX",
+          "kind": "const",
+          "line": 804,
+          "end_line": 804,
+          "attributes": [],
+          "signature": "const STDERR_MAX: usize = 1 << 20",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "run_cancellable_lines",
+              "line": 798
+            }
+          ],
+          "qualified_name": "run_cancellable_lines::STDERR_MAX",
+          "is_test": false
+        },
+        {
+          "id": "L1065:Stream",
+          "name": "Stream",
+          "kind": "enum",
+          "line": 1065,
+          "end_line": 1068,
+          "attributes": [
+            "[derive(Clone,Copy,PartialEq,Eq)]"
+          ],
+          "signature": "#[derive(Clone, Copy, PartialEq, Eq)]\nenum Stream",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Stream",
+          "is_test": false
+        },
+        {
+          "id": "L1070:Event",
+          "name": "Event",
+          "kind": "enum",
+          "line": 1070,
+          "end_line": 1073,
+          "attributes": [],
+          "signature": "enum Event",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Event",
+          "is_test": false
+        },
+        {
+          "id": "L1112:command_session_tests",
+          "name": "command_session_tests",
+          "kind": "mod",
+          "line": 1112,
+          "end_line": 1142,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod command_session_tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "command_session_tests",
+          "is_test": true
+        },
+        {
+          "id": "L1145:restrict_tests",
+          "name": "restrict_tests",
+          "kind": "mod",
+          "line": 1145,
+          "end_line": 1161,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod restrict_tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "restrict_tests",
+          "is_test": true
+        },
+        {
+          "id": "L1164:batching_tests",
+          "name": "batching_tests",
+          "kind": "mod",
+          "line": 1164,
+          "end_line": 1228,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod batching_tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "batching_tests",
+          "is_test": true
+        },
+        {
+          "id": "L1231:index_lock_tests",
+          "name": "index_lock_tests",
+          "kind": "mod",
+          "line": 1231,
+          "end_line": 1358,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod index_lock_tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "index_lock_tests",
+          "is_test": true
+        },
+        {
+          "id": "L1361:capture_tests",
+          "name": "capture_tests",
+          "kind": "mod",
+          "line": 1361,
+          "end_line": 1445,
+          "attributes": [
+            "[cfg(all(test,unix))]"
+          ],
+          "signature": "#[cfg(all(test, unix))]\nmod capture_tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "capture_tests",
+          "is_test": true
+        },
+        {
+          "id": "L1401:SIZE",
+          "name": "SIZE",
+          "kind": "const",
+          "line": 1401,
+          "end_line": 1401,
+          "attributes": [],
+          "signature": "const SIZE: usize = 6_000_000",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "capture_tests",
+              "line": 1361
+            },
+            {
+              "kind": "function",
+              "name": "megabytes_on_both_streams_are_captured_whole",
+              "line": 1398
+            }
+          ],
+          "qualified_name": "capture_tests::megabytes_on_both_streams_are_captured_whole::SIZE",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Thin wrapper around the `git` executable used for every mutating operation.",
+          "sha256": "9cc826c77c1ea30eeea3c52c5f720172a64b3f86ee90fe4356d74e19bad76003"
+        },
+        {
+          "id": 2,
+          "line": 13,
+          "end_line": 13,
+          "kind": "line",
+          "text": "/// How long a cancelled git's process group (remote helpers, `ssh`, credential helpers) gets",
+          "sha256": "7b41a60064c8442a1445c113cad4e71d6a003dd1855dc5d6c1472e32116caf8d"
+        },
+        {
+          "id": 3,
+          "line": 14,
+          "end_line": 14,
+          "kind": "line",
+          "text": "/// to exit on `SIGTERM` before `SIGKILL`: git removes its `index.lock` on `SIGTERM`.",
+          "sha256": "0feb0aecedbcb44640ef824ab63b15167ea4bac5b54bf4119e51df40255fc2a0"
+        },
+        {
+          "id": 4,
+          "line": 16,
+          "end_line": 16,
+          "kind": "line",
+          "text": "/// Longest the wait for a captured child sleeps before it looks at cancellation again.",
+          "sha256": "9c4852cc6df5b4ca28223fe691409a4121809f96909f7862c7e60d8a237fb866"
+        },
+        {
+          "id": 5,
+          "line": 19,
+          "end_line": 19,
+          "kind": "line",
+          "text": "/// A throwaway index file in the repository's Git directory.",
+          "sha256": "e7300037f73a627f804f14005ebebaa3d626ec463dcc33d8eda7f92500b08a3b"
+        },
+        {
+          "id": 6,
+          "line": 45,
+          "end_line": 45,
+          "kind": "line",
+          "text": "/// Git executable of the user's global settings (`None` = auto-detect). Never a project's: a",
+          "sha256": "e93c67b8684bdf838153784ef9e51d59d79dc0d4058471f71cab118ffb6eb940"
+        },
+        {
+          "id": 7,
+          "line": 46,
+          "end_line": 46,
+          "kind": "line",
+          "text": "/// project's repositories carry their own ([`crate::Repo::set_git_executable`]).",
+          "sha256": "afa26b53da10ed38d8867764c5c25b1f91352295c9283305766bedb16af97589"
+        },
+        {
+          "id": 8,
+          "line": 49,
+          "end_line": 49,
+          "kind": "line",
+          "text": "/// Sets (or clears, with `None` / an empty path) the git executable of repositories that have",
+          "sha256": "0225073784638f43406682fa1078bd3c7666d367ab5d711ce51b9713067750d1"
+        },
+        {
+          "id": 9,
+          "line": 50,
+          "end_line": 50,
+          "kind": "line",
+          "text": "/// none of their own, from the global settings only.",
+          "sha256": "e736bd6f7a5c18ca4c4b3c5a97dfbce3c742077df1e42049b8f48f60fba50821"
+        },
+        {
+          "id": 10,
+          "line": 56,
+          "end_line": 56,
+          "kind": "line",
+          "text": "/// Environment that routes credential prompts (`ssh` passphrases and host keys,",
+          "sha256": "8e844363cd6aa53e6b17fede7fabcd1be87ab04735f3672f7577cf57670f22f5"
+        },
+        {
+          "id": 11,
+          "line": 57,
+          "end_line": 57,
+          "kind": "line",
+          "text": "/// HTTPS user names and passwords) to the UI; empty = prompts fail.",
+          "sha256": "1f8fdd040fdd8ff076d957cdd7e86fa56674f0dd6ba45fc6cc9b55c1ee06b470"
+        },
+        {
+          "id": 12,
+          "line": 64,
+          "end_line": 64,
+          "kind": "line",
+          "text": "/// Called once per git child with its id, success flag, and stderr.",
+          "sha256": "5a58d5d0ab849794c02cd95ea69a402791d0291a18f53b6b0a6f7366dceebf39"
+        },
+        {
+          "id": 13,
+          "line": 69,
+          "end_line": 69,
+          "kind": "line",
+          "text": "/// Installs the completion observer and the environment variable carrying each",
+          "sha256": "5c2c41152d5ed547b078fa0c7ed6b0b4e96f7f4bd70ec2d72230320e6a804ad0"
+        },
+        {
+          "id": 14,
+          "line": 70,
+          "end_line": 70,
+          "kind": "line",
+          "text": "/// child's unique id to its credential helper.",
+          "sha256": "c6471f17f21a75eb441600d9d643366962d90eafe170cb04a4352a7ea73187cd"
+        },
+        {
+          "id": 15,
+          "line": 101,
+          "end_line": 101,
+          "kind": "line",
+          "text": "// Cancellation or an I/O error discards only this child's pending answers.",
+          "sha256": "41b7606db762f4a8a967691b13483eb4eb19cadb1e11053b44e420cf33884028"
+        },
+        {
+          "id": 16,
+          "line": 106,
+          "end_line": 106,
+          "kind": "line",
+          "text": "/// Locates the auto-detected git executable once per process.",
+          "sha256": "642f9b79f9787d91eed549f80402f1de5b2cf559a8cf3cf68634118c0e178f30"
+        },
+        {
+          "id": 17,
+          "line": 107,
+          "end_line": 107,
+          "kind": "line",
+          "text": "///",
+          "sha256": "732c4e9711639ed1436dd90d3951ca347d737084fc0cea250eed823bef07d0f1"
+        },
+        {
+          "id": 18,
+          "line": 108,
+          "end_line": 108,
+          "kind": "line",
+          "text": "/// GUI apps on macOS start with a minimal `PATH`, so a few well-known install",
+          "sha256": "0665e6f087f2b274c7ca3502cbab8c3f877470af2064be7b624c21b26d71e858"
+        },
+        {
+          "id": 19,
+          "line": 109,
+          "end_line": 109,
+          "kind": "line",
+          "text": "/// locations are probed after the `PATH` lookup.",
+          "sha256": "aacb436109e496b09a2e0f97844b6f0f2b11055675bb820fa4a4ae25f96a6416"
+        },
+        {
+          "id": 20,
+          "line": 129,
+          "end_line": 129,
+          "kind": "line",
+          "text": "/// The auto-detected git executable, if any.",
+          "sha256": "296e908c95887692066d988a07bde7085c723cdd9ca25c44ba4cd6db443fa7fd"
+        },
+        {
+          "id": 21,
+          "line": 134,
+          "end_line": 134,
+          "kind": "line",
+          "text": "/// The executable of the repository this thread works in, else the default, else the detected one.",
+          "sha256": "d080a7174709b8bf865d2b24ebf185be30fcd608398d907ef27c42d365ccfd36"
+        },
+        {
+          "id": 22,
+          "line": 147,
+          "end_line": 147,
+          "kind": "line",
+          "text": "/// `git --version` of `executable` (or the default / detected one), e.g. `git version 2.44.0`.",
+          "sha256": "97f6cd05db2d5fc963ba37d7956f8f473ed7333da858900df9ce918e005600ea"
+        },
+        {
+          "id": 23,
+          "line": 169,
+          "end_line": 169,
+          "kind": "line",
+          "text": "/// `CreateProcessW` takes at most 32767 chars including the NUL; leave slack for quoting.",
+          "sha256": "4b165f33b4193259c7c06e1a4c59f219978b30109350b72e9b93ccae6a12fe38"
+        },
+        {
+          "id": 24,
+          "line": 170,
+          "end_line": 170,
+          "kind": "line",
+          "text": "/// (The same limits as `ide_run::java_cmdline`'s shortened java command lines.)",
+          "sha256": "7a2a4677cacb124539e9f020efeb79bb2bae9bf09fef785df9f2837cb0fc2657"
+        },
+        {
+          "id": 25,
+          "line": 172,
+          "end_line": 172,
+          "kind": "line",
+          "text": "/// Linux caps one argument at 128 KiB (`MAX_ARG_STRLEN`); macOS the whole `ARG_MAX` (1 MiB, env included).",
+          "sha256": "2efdaa2d1a21475b7d83121eb06e0e81364dd8b0c5e6a4e18431e7c637ca6fd2"
+        },
+        {
+          "id": 26,
+          "line": 175,
+          "end_line": 175,
+          "kind": "line",
+          "text": "/// The longest command line this platform's process spawning accepts.",
+          "sha256": "e041f592839246221c7931deb941bccd6f002b121c5ebb83fea067ccecfde10d"
+        },
+        {
+          "id": 27,
+          "line": 180,
+          "end_line": 180,
+          "kind": "line",
+          "text": "/// Slack for the program path and the `-c` options [`command`] adds.",
+          "sha256": "c8f266d5b27c7d8cf51e69a41b352690b4c7104b9f887df59485319c4f6ea877"
+        },
+        {
+          "id": 28,
+          "line": 183,
+          "end_line": 183,
+          "kind": "line",
+          "text": "/// Budget for `base` (two quotes and one separator per argument) plus [`COMMAND_LINE_SLACK`].",
+          "sha256": "48e93a6e45d25cce0eb260c9f6bcead1d1ac81aa8d8e25345543ef402ea36ba3"
+        },
+        {
+          "id": 29,
+          "line": 188,
+          "end_line": 188,
+          "kind": "line",
+          "text": "/// Splits `paths` into runs whose length (`base_len` plus each path, two quotes, and a separator)",
+          "sha256": "bbe00808760adacf418d003f371fee9b65806feb95874baf7332c9e82baaf188"
+        },
+        {
+          "id": 30,
+          "line": 189,
+          "end_line": 189,
+          "kind": "line",
+          "text": "/// stays within `limit`. A path that alone exceeds the remaining room still gets a batch",
+          "sha256": "c021b91904b47f6294051a86b2ca3e8862afef624072cfe1d54a38919e8988c1"
+        },
+        {
+          "id": 31,
+          "line": 190,
+          "end_line": 190,
+          "kind": "line",
+          "text": "/// of its own, so every call makes progress; an empty list yields no batches.",
+          "sha256": "e04be9b5d097032e6e68b8e72908fccafb6ca78d2761c29a502e2eb905d813d5"
+        },
+        {
+          "id": 32,
+          "line": 198,
+          "end_line": 198,
+          "kind": "line",
+          "text": "// Windows quotes arguments containing spaces or tabs; reserve both quotes on every platform.",
+          "sha256": "7cd934a170aa037a28311909b0a9e6800cc6c5054a9f0f9ef54577e2785c359d"
+        },
+        {
+          "id": 33,
+          "line": 212,
+          "end_line": 212,
+          "kind": "line",
+          "text": "/// [`run`] with a list of paths appended after `--`, split into as many invocations as",
+          "sha256": "e94357e42b16001cfc6cae5a612c23c8b67047c575de05fe02a9535810186096"
+        },
+        {
+          "id": 34,
+          "line": 213,
+          "end_line": 213,
+          "kind": "line",
+          "text": "/// the platform's command-line limit needs (a large rollback would otherwise fail with",
+          "sha256": "1dcd65cc7d4db62b0166758a4670e678388a3ed73b196617776845f8699da9de"
+        },
+        {
+          "id": 35,
+          "line": 214,
+          "end_line": 214,
+          "kind": "line",
+          "text": "/// `os error 206` on Windows). `args` must already carry `--literal-pathspecs` and",
+          "sha256": "348154c05165beca7653c3181a80ee98a687af6b9acda997b842c080ad50f136"
+        },
+        {
+          "id": 36,
+          "line": 215,
+          "end_line": 215,
+          "kind": "line",
+          "text": "/// end with `--`; the first error stops the remaining batches.",
+          "sha256": "1d6db006f15428cc5ee249e05466be81383e934232946f0c180467f9d4490889"
+        },
+        {
+          "id": 37,
+          "line": 236,
+          "end_line": 236,
+          "kind": "line",
+          "text": "/// [`run_paths_env`] without extra environment variables.",
+          "sha256": "610237b5d43e583b3d53beaa55b2b255585d34521d2664e535127e5fbf6962ad"
+        },
+        {
+          "id": 38,
+          "line": 244,
+          "end_line": 244,
+          "kind": "line",
+          "text": "// `git diff` writes the index back after refreshing it, and that write runs the hooks a",
+          "sha256": "772b93e1379aac5f1dbbaecc81d8b3e72dda3de84e06194b25a50f47b34ae611"
+        },
+        {
+          "id": 39,
+          "line": 245,
+          "end_line": 245,
+          "kind": "line",
+          "text": "// config names for `post-index-change`, which `core.hooksPath` does not reach.",
+          "sha256": "f0ca2d230f5b5d9af888b579d17f26317a4db79ed7007f56ef70eb687797c844"
+        },
+        {
+          "id": 40,
+          "line": 254,
+          "end_line": 254,
+          "kind": "line",
+          "text": "/// The keys that name a signature verifier; `gpg.openpgp.program` is an alias of `gpg.program`.",
+          "sha256": "005f9c9ca82a671955a161cb03fe6bfd91ef691b66798c9024d32e6df8beac3c"
+        },
+        {
+          "id": 41,
+          "line": 257,
+          "end_line": 257,
+          "kind": "line",
+          "text": "/// A program path git opens directly and cannot find, as nothing exists below a regular file.",
+          "sha256": "22b9a842316fa4b770cc7780934464f85b7fca3b23fb0ec23f6cc7ede0bad05f"
+        },
+        {
+          "id": 42,
+          "line": 258,
+          "end_line": 258,
+          "kind": "line",
+          "text": "/// An empty name is not enough: Git for Windows looks it up on `PATH` and runs a file named `.exe`.",
+          "sha256": "268e4c5f90e884c3d6395ab533f25af6ac6e947b2d7041a91f8b1cc5199bd525"
+        },
+        {
+          "id": 43,
+          "line": 267,
+          "end_line": 267,
+          "kind": "line",
+          "text": "/// Keeps `cmd`, a git that reads a repository, from running what that repository's config names",
+          "sha256": "ddd88094c5f2ce3d5302c26fc1eff63673ac1c3bf3948f041843cda3b0635442"
+        },
+        {
+          "id": 44,
+          "line": 268,
+          "end_line": 268,
+          "kind": "line",
+          "text": "/// for a read: the fsmonitor hook, hooks, the external diff, a signature verifier and a lazy",
+          "sha256": "ac1ee1d2b1624aa9653f855a141fdfa7bf8a7a197ab9a7fe6d78f0d64fce0537"
+        },
+        {
+          "id": 45,
+          "line": 269,
+          "end_line": 269,
+          "kind": "line",
+          "text": "/// fetch. Call it before the subcommand is added. Clean and process filters have a key per",
+          "sha256": "ebfab7a98b2ae26c8ea8b6a50fc3395c78f964f8a21049b3471863e8d999bf07"
+        },
+        {
+          "id": 46,
+          "line": 270,
+          "end_line": 270,
+          "kind": "line",
+          "text": "/// driver ([`filter_overrides_from`] empties those); signing, transport and credential helpers",
+          "sha256": "7f937f2719c37ece473fd018da1df4fea3310f3d6516315b2328ac4a7cb4059e"
+        },
+        {
+          "id": 47,
+          "line": 271,
+          "end_line": 271,
+          "kind": "line",
+          "text": "/// are not covered.",
+          "sha256": "166bacf714a040705161b034d1eaf65b4fab9e6a8956c92502ad782fa1245006"
+        },
+        {
+          "id": 48,
+          "line": 284,
+          "end_line": 284,
+          "kind": "line",
+          "text": "/// Builds a `git` command with the environment every invocation needs.",
+          "sha256": "100980cac79dc9aefb40c3e6b8423d84aff837f8c3c22242a3213ecfde2a8a8a"
+        },
+        {
+          "id": 49,
+          "line": 330,
+          "end_line": 330,
+          "kind": "line",
+          "text": "/// Runs git to completion, optionally feeding `stdin`. Never fails on a non-zero exit.",
+          "sha256": "06f4369426dc37bcb30dcbdc7c1f300ff8eaaf660c048770dfc4c571b014eb34"
+        },
+        {
+          "id": 50,
+          "line": 335,
+          "end_line": 335,
+          "kind": "line",
+          "text": "/// [`run_raw`] with extra environment variables (e.g. a temporary `GIT_INDEX_FILE`).",
+          "sha256": "067d47384a3fd44009af350aa185732ba35af1642e7f02160ba6d4eaf3a3b9f9"
+        },
+        {
+          "id": 51,
+          "line": 363,
+          "end_line": 363,
+          "kind": "line",
+          "text": "/// git reporting that it could not replace `.git/index`: on Windows the file cannot be",
+          "sha256": "5c030fc9d931ebdae8a962c3396629a1737fff7a7e9f5ad497e08a60f7b034d3"
+        },
+        {
+          "id": 52,
+          "line": 364,
+          "end_line": 364,
+          "kind": "line",
+          "text": "/// renamed over while another process still has it open, which is no `index.lock` conflict.",
+          "sha256": "70a524fb139fac2e5421c209a5a7ed91fc682bdff63d745a7f9478c061b1c05f"
+        },
+        {
+          "id": 53,
+          "line": 368,
+          "end_line": 368,
+          "kind": "line",
+          "text": "// These builtins take the index lock before changing the index, worktree or refs.",
+          "sha256": "0e90b8e9f5871bdc1274baf88392c5c0f51ea36a1183579cdaff6ba5ca80a303"
+        },
+        {
+          "id": 54,
+          "line": 369,
+          "end_line": 369,
+          "kind": "line",
+          "text": "// switch folds post-checkout hook failures to exit 1, unlike checkout/restore",
+          "sha256": "daf8cfbdbdf086596ed4da0be6812308ed445fdcfafe82f86dd5282021dbb87a"
+        },
+        {
+          "id": 55,
+          "line": 370,
+          "end_line": 370,
+          "kind": "line",
+          "text": "// path operations, whose hooks can return 128 after files have already changed.",
+          "sha256": "704da14fca2046d73d282464a4257758fa84600a4e17d57a3fd3b61ba42f9afa"
+        },
+        {
+          "id": 56,
+          "line": 371,
+          "end_line": 371,
+          "kind": "line",
+          "text": "// Keep commit, update-index, merge, rebase, stash and streaming operations out:",
+          "sha256": "66d77722ba349d0b72a9428b1c1d8aba15e6bbe53183bbd07ac52f14346ffbee"
+        },
+        {
+          "id": 57,
+          "line": 372,
+          "end_line": 372,
+          "kind": "line",
+          "text": "// a lock error there can follow partial work. Interactive modes are excluded too.",
+          "sha256": "c60457c891e308b9bf285def0eb030e240b52af7a71bee1e141053df690d961a"
+        },
+        {
+          "id": 58,
+          "line": 392,
+          "end_line": 392,
+          "kind": "line",
+          "text": "// `.git/index` keeps its previous entries when the new file could not replace it, so",
+          "sha256": "e6c201a690ee96d5188ea566fada6bd80f66be90efca84d162f5efe6c5e2a2cf"
+        },
+        {
+          "id": 59,
+          "line": 393,
+          "end_line": 393,
+          "kind": "line",
+          "text": "// rerunning is safe for the builtins that take the lock before changing anything.",
+          "sha256": "d0012c79ca8c7d496ff6e69bdad8765a6c78d2b050bbe9f2a7ee5fbf3519e584"
+        },
+        {
+          "id": 60,
+          "line": 394,
+          "end_line": 394,
+          "kind": "line",
+          "text": "// switch may already have updated the worktree by then, and `rm` without `--cached`",
+          "sha256": "47e4d3b2ccb9c6e5998cc4ac6ff02d9cdd634c91d615d5433d6c02c00a465348"
+        },
+        {
+          "id": 61,
+          "line": 395,
+          "end_line": 395,
+          "kind": "line",
+          "text": "// has deleted the files before it writes the index.",
+          "sha256": "82162d3a0eabeba6c806640485705562240ea0c4ff0dedc5aa5a691aebafec7f"
+        },
+        {
+          "id": 62,
+          "line": 428,
+          "end_line": 428,
+          "kind": "line",
+          "text": "// A broken pipe just means git stopped reading early; its exit status tells the story.",
+          "sha256": "660f80ae7a7cb7ed395dbfdb67f3313df8294ccf6f1604fb7b5093ad3e9b4b45"
+        },
+        {
+          "id": 63,
+          "line": 443,
+          "end_line": 443,
+          "kind": "line",
+          "text": "/// `git diff` against the working tree rewrites the index when it meets files whose stat data",
+          "sha256": "d86aabd393299bf78a2f503855e4ca51eb3eff77459acca2a9f257d41ed07569"
+        },
+        {
+          "id": 64,
+          "line": 444,
+          "end_line": 444,
+          "kind": "line",
+          "text": "/// is stale (`diff.autoRefreshIndex`), even under `--no-optional-locks`. Like status's",
+          "sha256": "e66d55c64fbafcbcc77752df9b6bdff3512dab1dad2aa78b8ee02b0fa9c0c1c8"
+        },
+        {
+          "id": 65,
+          "line": 445,
+          "end_line": 445,
+          "kind": "line",
+          "text": "/// write-back, that is a side effect of reading: recorded as ours, watchers don't report it as",
+          "sha256": "25080474b07a4656c85b985d9fc4eb8fc7d1dbc1be289aa5160cd68209280491"
+        },
+        {
+          "id": 66,
+          "line": 446,
+          "end_line": 446,
+          "kind": "line",
+          "text": "/// a repository change. Otherwise a view that re-reads on repository changes re-triggers itself,",
+          "sha256": "745329e214bd13641bb3ec90df2cdd789b84cdd866bda4ec8415e5a7d4dd1ba8"
+        },
+        {
+          "id": 67,
+          "line": 447,
+          "end_line": 447,
+          "kind": "line",
+          "text": "/// endlessly where git and gix disagree on stat data (Windows, #4792).",
+          "sha256": "c222436982cde2dc8f683ebbaff260af9127071d0c6f87192f7cdaf669c3ee32"
+        },
+        {
+          "id": 68,
+          "line": 470,
+          "end_line": 470,
+          "kind": "line",
+          "text": "/// The index of the working tree at `root`: `.git/index`, or a linked worktree's own index",
+          "sha256": "4022f03faece35998b58a45fd483d7cf1e86ed55d7e06329e4544aa25cca589e"
+        },
+        {
+          "id": 69,
+          "line": 471,
+          "end_line": 471,
+          "kind": "line",
+          "text": "/// in the gitdir its `.git` file names.",
+          "sha256": "15cc7cf817901fa276a3ec34e0861dd59c37c855cf01c096df8e909b9ea249ea"
+        },
+        {
+          "id": 70,
+          "line": 482,
+          "end_line": 482,
+          "kind": "line",
+          "text": "/// Captures binary/NUL-delimited read output while allowing cancellation to kill git.",
+          "sha256": "939687fd239aedaf45fa35a2521c87d5a7f24aeee5cae7f13b77efe0d2250b57"
+        },
+        {
+          "id": 71,
+          "line": 488,
+          "end_line": 488,
+          "kind": "line",
+          "text": "/// Cancellable capture preserving exit codes for commands with documented non-error states.",
+          "sha256": "71930bd4dca0893580a8fb6be5aa17bf5bfa76c49082f6ed999cb3dc9d1a641b"
+        },
+        {
+          "id": 72,
+          "line": 493,
+          "end_line": 493,
+          "kind": "line",
+          "text": "/// Like `run_cancellable`, feeding `stdin` to git. Revisions and paths passed through",
+          "sha256": "8d4d623479d77455deef7b164dcd34d8d02178e770e44dfb057e4ed64abcc3a1"
+        },
+        {
+          "id": 73,
+          "line": 494,
+          "end_line": 494,
+          "kind": "line",
+          "text": "/// `--stdin` are not bound by the command-line length limit (Windows: ~32K characters).",
+          "sha256": "e618b828a6b4df1b06a3c507ad5bed7b555508adc2b599bf43434a3957b1e64d"
+        },
+        {
+          "id": 74,
+          "line": 514,
+          "end_line": 514,
+          "kind": "line",
+          "text": "/// Options for a `git diff` that reads the working tree in Restricted Mode: git asks a submodule",
+          "sha256": "c77117998a8fa49b5cc657e166f18a95fa0631839cf836451fb42c4a39f96ef1"
+        },
+        {
+          "id": 75,
+          "line": 515,
+          "end_line": 515,
+          "kind": "line",
+          "text": "/// with changes for its own status, and for its own diff when `diff.submodule` says so, and both",
+          "sha256": "5d27e7949c1601183dc3aa785f17548c02a7b55bed56133957f22e04c32473c3"
+        },
+        {
+          "id": 76,
+          "line": 516,
+          "end_line": 516,
+          "kind": "line",
+          "text": "/// run under the submodule's config.",
+          "sha256": "e57412d2f3697567209d39f8783a970107bd81a57a058d507c56595ce166107b"
+        },
+        {
+          "id": 77,
+          "line": 521,
+          "end_line": 521,
+          "kind": "line",
+          "text": "/// Neutralizes repository clean/process filters for a read of working-tree bytes.",
+          "sha256": "ab158cd4477c41f5d48d23b888a01c9cc66ae60c9dbd7c92013257de9394df27"
+        },
+        {
+          "id": 78,
+          "line": 522,
+          "end_line": 522,
+          "kind": "line",
+          "text": "/// Git still applies them with --no-ext-diff and --no-textconv.",
+          "sha256": "f942a76bb47d990cc07f5d65983ebb65374912cea72de5145af49385298ed565"
+        },
+        {
+          "id": 79,
+          "line": 531,
+          "end_line": 531,
+          "kind": "line",
+          "text": "/// `-c` arguments that empty every clean and process filter in `config`, the output of",
+          "sha256": "c03318e5527cb91e7d8e3c69c711adbeecef2ad2e431d364c29a3fecedd79875"
+        },
+        {
+          "id": 80,
+          "line": 532,
+          "end_line": 532,
+          "kind": "line",
+          "text": "/// `git config --null --list`. Fails when one of them cannot be emptied this way: git splits",
+          "sha256": "028b8a30bc0ebea21e472d0181dbb1f60364703fdc0c47d981e23b2de384481d"
+        },
+        {
+          "id": 81,
+          "line": 533,
+          "end_line": 533,
+          "kind": "line",
+          "text": "/// `-c name=value` at the first `=`, and a name that is not UTF-8 does not reach git as it is",
+          "sha256": "f14dd005a5a0c349afe31900ac28203286756e0e3b75f025ca66f703124a357c"
+        },
+        {
+          "id": 82,
+          "line": 534,
+          "end_line": 534,
+          "kind": "line",
+          "text": "/// on every platform.",
+          "sha256": "332cdddfbbbb5be85ad0fc59c41cacdb7c4f7a7f690cd8755f265c7867fb6911"
+        },
+        {
+          "id": 83,
+          "line": 553,
+          "end_line": 553,
+          "kind": "line",
+          "text": "/// Cancellable capture with bounded stdout and stderr; stops git on overflow.",
+          "sha256": "6d8676057d4565e8deb87e6ece1e74ca1f5c528d07f1b3985ccfc7bd09bdbb3c"
+        },
+        {
+          "id": 84,
+          "line": 568,
+          "end_line": 568,
+          "kind": "line",
+          "text": "/// Quiet transport that may still obtain credentials from the IDE's saved store.",
+          "sha256": "b38e97a52adf777813bb9caf51e4ccea316ef84dc10816df8a1884844ff83f13"
+        },
+        {
+          "id": 85,
+          "line": 672,
+          "end_line": 672,
+          "kind": "line",
+          "text": "// A broken pipe just means git stopped reading early; its exit status tells the story.",
+          "sha256": "660f80ae7a7cb7ed395dbfdb67f3313df8294ccf6f1604fb7b5093ad3e9b4b45"
+        },
+        {
+          "id": 86,
+          "line": 677,
+          "end_line": 677,
+          "kind": "line",
+          "text": "// When both readers finish, their senders disconnect the channel and wake the child wait.",
+          "sha256": "a6fbd0f63077c88138650cccc943c07acc0c6de88b30cdb492443f9dfec82e11"
+        },
+        {
+          "id": 87,
+          "line": 769,
+          "end_line": 769,
+          "kind": "line",
+          "text": "// Cancellation and overflow are only noticed between wake-ups, so wait at most one",
+          "sha256": "b9140ab4b161eb04da12d0610285c5310cc0701aca3a99d82b5668c2b4fdb727"
+        },
+        {
+          "id": 88,
+          "line": 770,
+          "end_line": 770,
+          "kind": "line",
+          "text": "// `POLL` for them; the pipes closing ends the wait at once.",
+          "sha256": "fe7147f9be4ff1db8a570350e1bc2a070b51e2d00d92928c3df21740b04bf296"
+        },
+        {
+          "id": 89,
+          "line": 773,
+          "end_line": 773,
+          "kind": "line",
+          "text": "// Reap promptly after EOF, but back off if the child keeps running without its pipes.",
+          "sha256": "9d2df710e279b6d8e6bde428931d6798906e505a3b53787d19de1159315850dc"
+        },
+        {
+          "id": 90,
+          "line": 795,
+          "end_line": 795,
+          "kind": "line",
+          "text": "/// Hands git's stdout to `on_line` one line at a time (each with its `\\n`, if any) instead",
+          "sha256": "10fff8299dafb1e45d63adaca945ebbe98e320a77dcf27ce87f92d41a9481faf"
+        },
+        {
+          "id": 91,
+          "line": 796,
+          "end_line": 796,
+          "kind": "line",
+          "text": "/// of holding it, for output too large to keep; cancellation kills git. Fails like",
+          "sha256": "7f2df67c2058fcc2c354daa408083e9c05c71828a2960c13babc97d5d0f999d8"
+        },
+        {
+          "id": 92,
+          "line": 797,
+          "end_line": 797,
+          "kind": "line",
+          "text": "/// [`run_cancellable`] on a non-zero exit status.",
+          "sha256": "76f82016443086ec7c4d8ce977e992cd8b0e652c34c2f3e7dc08da9d1e77c074"
+        },
+        {
+          "id": 93,
+          "line": 816,
+          "end_line": 816,
+          "kind": "line",
+          "text": "/// Runs git and maps a non-zero exit status to an error carrying git's message.",
+          "sha256": "165e25b7d2ee586426e5fb6203dfe9350b4b0a04b5e41c801d96d72b7b0fcd13"
+        },
+        {
+          "id": 94,
+          "line": 822,
+          "end_line": 822,
+          "kind": "line",
+          "text": "/// [`run`] with extra environment variables.",
+          "sha256": "52d8d2275c6e3d78fa73e16b6c125965b3946dd1cc3f84a5a804cb9c9fafad6d"
+        },
+        {
+          "id": 95,
+          "line": 847,
+          "end_line": 847,
+          "kind": "line",
+          "text": "// Merge/rebase/stash report conflicts on stdout; keep them next to the error.",
+          "sha256": "63468162ce64b147898d7db925238e60314707d9d5751a19f7c692f740ceaa40"
+        },
+        {
+          "id": 96,
+          "line": 893,
+          "end_line": 893,
+          "kind": "line",
+          "text": "/// Runs a (network) command, streaming every progress line to `on_output`.",
+          "sha256": "e98e9186eb2c587214eb3b60937cb8650707e7edac8c2e497ef66be7899d9ea1"
+        },
+        {
+          "id": 97,
+          "line": 894,
+          "end_line": 894,
+          "kind": "line",
+          "text": "///",
+          "sha256": "732c4e9711639ed1436dd90d3951ca347d737084fc0cea250eed823bef07d0f1"
+        },
+        {
+          "id": 98,
+          "line": 895,
+          "end_line": 895,
+          "kind": "line",
+          "text": "/// Lines are split on both `\\r` and `\\n` so git's in-place progress counters arrive",
+          "sha256": "f21840f5cc3aadd0d7d671383382b4071f564f2faf65bdc75dd3a274a34a69f1"
+        },
+        {
+          "id": 99,
+          "line": 896,
+          "end_line": 896,
+          "kind": "line",
+          "text": "/// as separate updates. The child (and, on Unix, its whole process group — ssh,",
+          "sha256": "098f861ec4df8bb99bbc9cf1874e604ded195142e4bd768f5d1d019f6b8d506c"
+        },
+        {
+          "id": 100,
+          "line": 897,
+          "end_line": 897,
+          "kind": "line",
+          "text": "/// remote helpers) is killed promptly once `cancel` fires.",
+          "sha256": "397fdc1ba8a52a7364c11a4a4a8eddad5df473d79a6ec5e987f434f9ad2489db"
+        },
+        {
+          "id": 101,
+          "line": 907,
+          "end_line": 907,
+          "kind": "line",
+          "text": "/// Also feeds machine-readable stdout to the caller, separately from progress and stderr.",
+          "sha256": "b335ac63d6ab98a4b68d25f01a79481acda59bd27d0ee5f5402233983c611419"
+        },
+        {
+          "id": 102,
+          "line": 918,
+          "end_line": 918,
+          "kind": "line",
+          "text": "/// Also feeds Git's ref status lines on stderr to the caller.",
+          "sha256": "cd265c1715820a68cc8c3b0009573c13b9abf4dbb3b6a8ad9872bf7c1be06475"
+        },
+        {
+          "id": 103,
+          "line": 930,
+          "end_line": 930,
+          "kind": "line",
+          "text": "/// [`run_streaming`] with extra environment variables (e.g. a sequence editor).",
+          "sha256": "5f948e92ad608c6483af6b4af0b35c876272ee662b4a3838dd6cd314979ad42a"
+        },
+        {
+          "id": 104,
+          "line": 941,
+          "end_line": 941,
+          "kind": "line",
+          "text": "/// Like `run_streaming_env`, with a predicate for sessions that can stop cooperatively.",
+          "sha256": "38c0f23b75448ad52f4132d5c5d8b44836f3246557bbd650a00374332e998c00"
+        },
+        {
+          "id": 105,
+          "line": 987,
+          "end_line": 987,
+          "kind": "line",
+          "text": "// Keep the tail of stderr and machine-readable failures from stdout.",
+          "sha256": "fb808c35ac8a2074db34e41ee05452464d09e2ebf63ab24fa3662b2f5e187580"
+        },
+        {
+          "id": 106,
+          "line": 1021,
+          "end_line": 1021,
+          "kind": "line",
+          "text": "// Pipes are closed; the process is exiting. Still honour cancellation while waiting.",
+          "sha256": "f0fc66e2193223d5fe366f64ca65bb51e7010ea1461b30aa528ec1905551d337"
+        },
+        {
+          "id": 107,
+          "line": 1135,
+          "end_line": 1135,
+          "kind": "line",
+          "text": "// cancellation discards this command's state",
+          "sha256": "9507b439670d9a11eb2fcc13e6a5c958bf17163dcfbeda425303fd3254c89cf4"
+        },
+        {
+          "id": 108,
+          "line": 1198,
+          "end_line": 1198,
+          "kind": "line",
+          "text": "// The whole list would not have fit one invocation.",
+          "sha256": "41b52eb46cf2cd3d62e07e0927df8c553beaf31a310a02b5b67f353ce064fff1"
+        },
+        {
+          "id": 109,
+          "line": 1239,
+          "end_line": 1239,
+          "kind": "line",
+          "text": "// git started outside an execution scope is restricted and has no signing program, so the",
+          "sha256": "40899e658259ed75e12562ea40a6a2c4a0db01288555bacb42ae0cc31b60545e"
+        },
+        {
+          "id": 110,
+          "line": 1240,
+          "end_line": 1240,
+          "kind": "line",
+          "text": "// user's `commit.gpgsign` must not reach this commit.",
+          "sha256": "92044e58d2365747c683637d5612ca874ad850e42d4046ea9c20d807c0bd7928"
+        },
+        {
+          "id": 111,
+          "line": 1292,
+          "end_line": 1292,
+          "kind": "line",
+          "text": "// Hooks run only in a trusted repository.",
+          "sha256": "84ab4be99b971988beae7513453c9ccf9f08dfe66e283da6bf3784e492ca1384"
+        },
+        {
+          "id": 112,
+          "line": 1315,
+          "end_line": 1315,
+          "kind": "line",
+          "text": "// switch's post-checkout hook can fail after the switch succeeded.",
+          "sha256": "e7e3a311a2b3f337d0f39ed3fd47dd468f681c97c1f679262b440094955ab8fa"
+        },
+        {
+          "id": 113,
+          "line": 1331,
+          "end_line": 1331,
+          "kind": "line",
+          "text": "// Windows cannot rename over `.git/index` while the IDE's own status scan has it",
+          "sha256": "fae3c6ce44381b2a8b937676dd2064066e7e12df5ff80e88be11ea92dadb5bea"
+        },
+        {
+          "id": 114,
+          "line": 1332,
+          "end_line": 1332,
+          "kind": "line",
+          "text": "// open: git then reports a write failure instead of an index.lock conflict.",
+          "sha256": "9f8b62e4aebbaa6811e89524113c78405f2e4a7e40a5823da9f0b90f5f73d2f9"
+        },
+        {
+          "id": 115,
+          "line": 1341,
+          "end_line": 1341,
+          "kind": "line",
+          "text": "// The worktree may already be updated by switch, and `rm` deletes its files before",
+          "sha256": "1cbcb4912b299806951b348c99686d72781a23f500b26574f9b439ce4b594f70"
+        },
+        {
+          "id": 116,
+          "line": 1342,
+          "end_line": 1342,
+          "kind": "line",
+          "text": "// it writes the index, so neither is repeated.",
+          "sha256": "ae561ccb38da4f7085d0f566c414f7f52ae1b28e1b34816e4a5fdefa1f4138bd"
+        },
+        {
+          "id": 117,
+          "line": 1350,
+          "end_line": 1350,
+          "kind": "line",
+          "text": "// The same failure with output on stdout is not this message alone; and a",
+          "sha256": "062a25b9c9588bfd022ec6fb82dbac4ff4503ba3e1c73b0d797d373117a17cb1"
+        },
+        {
+          "id": 118,
+          "line": 1351,
+          "end_line": 1351,
+          "kind": "line",
+          "text": "// different exit code is not git's fatal.",
+          "sha256": "6520fd949243e307b13e54cf348fcbd52512d03e86b279c9c4768c95d3a6bfcd"
+        },
+        {
+          "id": 119,
+          "line": 1399,
+          "end_line": 1399,
+          "kind": "line",
+          "text": "// Both pipes fill at once: a wait that stopped draining one while blocked on the other,",
+          "sha256": "cc0c3e71ae6a614c2547d1929dd3dbc98aedb2fdab6c7706246f1d63a8aaf608"
+        },
+        {
+          "id": 120,
+          "line": 1400,
+          "end_line": 1400,
+          "kind": "line",
+          "text": "// or on the exit, would deadlock here.",
+          "sha256": "0da78da6bfe40e12d3208f7a102a5ff7700e3c0a16b952f34bef529c05d73cd2"
+        }
+      ]
+    },
+    {
       "module": "pluginsandbox",
       "rank": 94,
       "source": "crates/ide-plugin/src/sandbox.rs",

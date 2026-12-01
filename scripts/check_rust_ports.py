@@ -43,6 +43,7 @@ MODULES = (
     "childprocess",
     "languageregistry",
     "toolregistry",
+    "gitcli",
     "pluginsandbox",
     "javacbuild",
 )
@@ -66,6 +67,7 @@ OWNERSHIP_PREFIXES = {
     "childprocess": "childprocess",
     "languageregistry": "languageregistry",
     "toolregistry": "toolregistry",
+    "gitcli": "gitcli",
     "pluginsandbox": "pluginsandbox",
     "javacbuild": "javacbuild",
 }
@@ -113,6 +115,8 @@ NEGATIVE = {
     "languageregistry_moved_config": ("use of moved value", "`config`"),
     "languageregistry_without_ownership": ("languageregistry requires v -ownership",),
     "toolregistry_without_ownership": ("toolregistry requires v -ownership",),
+    "gitcli_moved_command": ("use of moved value", "`cmd.program`"),
+    "gitcli_without_ownership": ("gitcli requires v -ownership",),
     "pluginsandbox_without_ownership": ("pluginsandbox requires v -ownership",),
     "pluginsandbox_moved_path": ("use of moved value", "`resolved`"),
     "javacbuild_moved_step": ("use of moved value", "`step.program`"),
