@@ -317,8 +317,17 @@ pub fn keep_alive(pool &Pool, every time.Duration) {
 fn keep_alive_worker(owner arc.Weak[PoolCell], every time.Duration) {
 	mut weak := owner
 	defer { weak.drop() }
+	started := time.sys_mono_now()
+	// The Rust worker consumes the interval's immediate first tick before pinging.
+	mut next_tick := keep_alive_next_deadline(started, started, every)
 	for {
-		time.sleep(every)
+		mut now := time.sys_mono_now()
+		for now < next_tick {
+			time.sleep(time.Duration(next_tick - now))
+			now = time.sys_mono_now()
+		}
+		// Advance when the tick is consumed, before the ping takes any time.
+		next_tick = keep_alive_next_deadline(next_tick, now, every)
 		mut strong := weak.upgrade() or { return }
 		d := &strong.get().services.get().value
 		handle := strong.get().spec.handle
@@ -329,6 +338,15 @@ fn keep_alive_worker(owner arc.Weak[PoolCell], every time.Duration) {
 		d.pool_ping(&d.context, handle) or {}
 		strong.drop()
 	}
+}
+
+fn keep_alive_next_deadline(scheduled u64, observed u64, every time.Duration) u64 {
+	// Tokio Interval::poll_tick keeps the original cadence for up to 5 ms of
+	// timer jitter; MissedTickBehavior::Delay reschedules from a later tick.
+	if observed > scheduled && observed - scheduled > u64(5 * time.millisecond) {
+		return observed + u64(every)
+	}
+	return scheduled + u64(every)
 }
 
 fn (p &Pool) rows_text(statement string, cap u64) ![][]Cell { return p.rows(&statement, cap) }

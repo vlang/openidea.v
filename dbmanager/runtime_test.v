@@ -1156,6 +1156,28 @@ fn test_history_is_ordered_scoped_and_final_drop_releases_callback_owner() {
 	assert (other.history(&input.id) or { panic(err) }).len == 0
 }
 
+fn test_keep_alive_deadlines_preserve_cadence_and_delay_missed_ticks() {
+	period := 5 * time.second
+	first := keep_alive_next_deadline(0, 0, period)
+	assert first == u64(5 * time.second)
+	second := keep_alive_next_deadline(first, first, period)
+	assert second == u64(10 * time.second)
+	// A one-second ping leaves four seconds until the next five-second tick.
+	ping_finished := first + u64(time.second)
+	assert second - ping_finished == u64(4 * time.second)
+	assert keep_alive_next_deadline(second, second, period) == u64(15 * time.second)
+	// Tokio applies missed-tick behavior only beyond its five-millisecond grace.
+	at_grace := second + u64(5 * time.millisecond)
+	assert keep_alive_next_deadline(second, at_grace, period) == u64(15 * time.second)
+	after_grace := at_grace + 1
+	assert keep_alive_next_deadline(second, after_grace, period) == u64(15 * time.second + 5 * time.millisecond + time.nanosecond)
+	// A slow ping consumes the overdue tick immediately, then establishes a new cadence.
+	rescheduled := keep_alive_next_deadline(second, u64(12 * time.second), period)
+	assert rescheduled == u64(17 * time.second)
+	assert keep_alive_next_deadline(rescheduled, rescheduled, period) == u64(22 * time.second)
+	assert keep_alive_next_deadline(second, u64(42 * time.second), period) == u64(47 * time.second)
+}
+
 fn test_keep_alive_releases_each_upgrade_and_stops_after_pool_close() {
 	mut f := fixture()
 	defer { f.drop() }

@@ -26,7 +26,10 @@ SQL generation reuses the existing `dbsql` translation.
 The history recorder runs on a native worker with an ordered, unbounded queue;
 callbacks run outside the queue's short critical section. Final manager release
 drains the queue. Keep-alive workers retain only a weak pool reference between
-ticks and stop after pool closure or final release. A source invalidation also
+ticks and stop after pool closure or final release. Monotonic deadlines preserve
+the configured cadence while pings run. A tick more than five milliseconds late
+starts a new cadence, matching Tokio's `MissedTickBehavior::Delay`; the first ping
+still waits one interval. A source invalidation also
 prevents a connection already opening with old settings from being published.
 
 `types_d_ownership.v` preserves the selected source's metadata records.
@@ -85,13 +88,15 @@ source or metadata record preserves independent owned strings and containers.
 
 ## Validation
 
-The 26-test native runtime suite exercises the selected source's eight embedded
+The 27-test native runtime suite exercises the selected source's eight embedded
 scenarios against explicit deterministic sibling-engine fixtures. It also checks guarded-script
 rollback, stale transaction modes, protected cursor paging, held-connection
 cancellation/discard, read-only database mutations, default-schema completion
 limits, legacy catalog errors, table metadata fallback, DDL metadata, empty
 DuckDB schemas, source invalidation during connection opening, ordered project
-history and final callback-owner release, and weak keep-alive lifetimes.
+history and final callback-owner release, and weak keep-alive lifetimes. A
+deterministic deadline regression covers ordinary ping duration, the five-millisecond
+missed-tick boundary, and rescheduling after a slow ping without long sleeps.
 
 The credential-store migration and tunnel/JDBC approval implementations in the
 tests are **fixtures for unported sibling engines**. These tests establish
@@ -108,7 +113,7 @@ python3 scripts/audit_rust_ports.py
 
 The ownership fixtures cover independent source/console snapshots, surviving
 manager clones, rejection of source-list reuse after transfer, and the required
-ownership-mode guard. The complete runtime suite also passes an AddressSanitizer
+ownership-mode guard. The preceding 26-test runtime suite also passed an AddressSanitizer
 build with `-ownership -no-skip-unused -gc none` and `detect_leaks=0`; this checks
 invalid memory access and resource lifetimes, not leak freedom. Native builds retain all definitions with
 `-no-skip-unused`; no compiler patch or disabled ownership check is used.
