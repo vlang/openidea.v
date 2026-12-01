@@ -76,18 +76,11 @@ pub fn (m &LspManager) completion(doc u64, pos Pos, trigger ?string, cancel &Can
 			continue
 		}
 		outcome.value = j_null()
-		items := if j_is_array(&reply.value) {
-			j_array(&reply.value)
-		} else {
-			v := field(&reply.value, 'items')
-			j_array(&v)
-		}
-		out.is_incomplete = out.is_incomplete || j_flag(&reply.value, 'isIncomplete')
+		incomplete, items := parse_completion_response(&reply.value)
+		out.is_incomplete = out.is_incomplete || incomplete
+		mut converter := m.response_conv(reply.target.enc(), &snap)
 		for item in items {
-			converted := m.convert('completion_item', &snap, &reply.target, j_clone(&item)) or {
-				outcome.fail(err)
-				continue
-			}
+			converted := completion_item(mut converter, &snap.path, &item, reply.target.server.id)
 			bound := m.external('injections::bound_completion', obj({
 				'doc':  json2.Any(doc)
 				'item': j_clone(&converted)
@@ -131,7 +124,7 @@ fn (m &LspManager) merge_feature_replies(snap &DocSnap, replies []Reply, convert
 				m.note_item(reply.target.server.id, &location)
 			}
 		}
-		out << converted
+		for item in converted { out << j_clone(&item) }
 	}
 	outcome.finish(j_null()) or { return err }
 	return out
@@ -195,7 +188,6 @@ pub fn (m &LspManager) resolve_completion(doc u64, item json2.Any) !json2.Any {
 	return m.convert('overlay_completion', &snap, &t, obj({
 		'original':        item
 		'resolved':        response
-		'overlayTextEdit': json2.Any(false)
 	})) or { return err }
 }
 
@@ -553,7 +545,7 @@ pub fn (m &LspManager) inlay_hints(doc u64, range Range) ![]json2.Any {
 		}), retry: true }
 	}
 	mut out := m.merge_feature_replies(&snap, m.requests(jobs, &token), 'inlay_hints') or { return err }
-	out << m.closing_label_hints(doc, range)
+	for item in m.closing_label_hints(doc, range) { out << j_clone(&item) }
 	out.sort_with_compare(fn (a &json2.Any, b &json2.Any) int {
 		av := field(a, 'position')
 		bv := field(b, 'position')
@@ -627,7 +619,7 @@ fn (m &LspManager) resolving_feature(doc u64, cap string, method string, resolve
 			continue
 		}
 		outcome.value = j_null()
-		out << converted
+		for item in converted { out << j_clone(&item) }
 	}
 	outcome.finish(j_null()) or { return err }
 	return out
@@ -675,7 +667,12 @@ pub fn (m &LspManager) color_presentations(doc u64, color json2.Any) ![]json2.An
 		'range':        range_json(snap.range(&t, json_range(&range)))
 	}), &token, default_timeout) or { return err }
 	m.check_version(doc, snap.version) or { return err }
-	return m.converted_items('color_presentations', &snap, &t, response) or { return err }
+	mut converter := m.response_conv(t.enc(), &snap)
+	mut presentations := []json2.Any{}
+	for raw in j_array(&response) {
+		presentations << color_presentation(mut converter, &snap.path, json_range(&range), &raw)
+	}
+	return presentations
 }
 
 fn request_worker(m LspManager, job RequestJob, token CancellationToken, ch chan Reply) {

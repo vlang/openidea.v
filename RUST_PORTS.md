@@ -31,6 +31,7 @@ the source being translated.
 | 14 | `crates/ide-core/src/settings.rs` | 120,074 | 2,792 | `coresettings` |
 | 15 | `crates/ide-dap/src/lib.rs` | 114,616 | 2,618 | `dapmanager` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
+| 57 | `crates/ide-lsp/src/convert.rs` | 72,606 | 1,746 | `lspmanager` |
 | 60 | `crates/ide-build/src/gradle.rs` | 71,467 | 1,751 | `gradlemodel` |
 | 65 | `crates/ide-core/src/process.rs` | 69,109 | 1,561 | `childprocess` |
 | 67 | `crates/ide-language/src/registry.rs` | 68,963 | 1,525 | `languageregistry` |
@@ -58,6 +59,16 @@ Copilot and Codex. Failed staging retains the previous publication.
 
 The `agentmanager` build and runtime suite cover both ranks 2 and 69. Rank 69
 has its own source inventory and mapping. [Rank 69 mapping](agentmanager/agentskills_translation.json)
+
+## Language server conversions
+
+Rank 57 shares `lspmanager` with rank 4. The manager converts protocol replies
+into IDE coordinates and records, using the document snapshot, other open
+documents, or text read from disk. Completion defaults and resolve requests
+round-trip through the native conversion. Workspace edits retain document
+versions, operation order and non-overlapping changes from additional servers.
+
+[Rank 57 mapping](lspmanager/lspconvert_translation.json)
 
 ## JetBrains run configurations
 

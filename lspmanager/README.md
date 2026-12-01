@@ -74,6 +74,8 @@ rules. Content-modified retries apply to both initial and widened rename
 queries. Java implementations and classified usages retain early results,
 dependency searching and standard-protocol fallback. Incoming call hierarchy,
 references and rename retain their explicit scope-expansion boundaries.
+Rank 57 implements response conversion in this module, including UTF-16
+positions, completion item defaults, and workspace edit version guards.
 
 Virtual-document code preserves server origins, bounded caching, archive
 invalidation, archive/source lookup, attached-source encoding updates and
@@ -95,7 +97,7 @@ server. Its defaults report a missing-dependency error. Supply adapters for:
   receives the actual exit code and returns an optional retry duration. The
   manager does not invent a retry count or silently simulate a successful
   restart when that policy is unavailable.
-- Sibling `convert`, `injections`, `scope`, `pull`, language-specific support,
+- Sibling `injections`, `scope`, `pull`, language-specific support,
   library/archive IO, file-operation filter matching, watcher matching and
   client-handler methods through `Services.external`.
 

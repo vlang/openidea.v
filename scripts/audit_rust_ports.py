@@ -40,6 +40,7 @@ SOURCES = (
     ("coresettings", 14, "crates/ide-core/src/settings.rs", "reference/ide_core_settings.rs"),
     ("dapmanager", 15, "crates/ide-dap/src/lib.rs", "reference/ide_dap_lib.rs"),
     ("dbsql", 36, "crates/ide-db/src/sql.rs", "reference/ide_db_sql.rs"),
+    ("lspconvert", 57, "crates/ide-lsp/src/convert.rs", "reference/ide_lsp_convert.rs"),
     ("gradlemodel", 60, "crates/ide-build/src/gradle.rs", "reference/ide_build_gradle.rs"),
     ("childprocess", 65, "crates/ide-core/src/process.rs", "reference/ide_core_process.rs"),
     ("languageregistry", 67, "crates/ide-language/src/registry.rs", "reference/ide_language_registry.rs"),
@@ -52,7 +53,7 @@ SOURCES = (
 )
 MANIFEST = ROOT / "rust_ports.json"
 # Separately ranked Rust files can share a V module and its build entry point.
-NATIVE_MODULES = {"agentskills": "agentmanager"}
+NATIVE_MODULES = {"agentskills": "agentmanager", "lspconvert": "lspmanager"}
 # The user explicitly excluded web UI and requested native ui2. These reviewed
 # items configure only WebView2/WKWebView and have no native-window behavior.
 # Exact source IDs prevent this exception becoming a blanket escape for logic.

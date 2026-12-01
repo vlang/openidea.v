@@ -460,18 +460,8 @@ pub fn (m &LspManager) text_for_path(path string) ?string {
 	return none
 }
 
-struct Converter implements IClone {
-	manager  LspManager
-	encoding Encoding
-}
-
-fn (m &LspManager) conv(encoding Encoding) Converter {
-	return Converter{ manager: m.clone(), encoding: encoding }
-}
-
-fn (converter &Converter) range(path string, range Range) Range {
-	text := converter.manager.text_for_path(path) or { return range }
-	return Range{ start: convert_position(text.clone(), range.start, converter.encoding, .utf16), end: convert_position(text, range.end, converter.encoding, .utf16) }
+fn (m &LspManager) conv(encoding Encoding) Conv {
+	return Conv{ enc: encoding, manager: m.clone() }
 }
 
 fn (m &LspManager) wait_ready(id u64, timeout time.Duration) ?Target {

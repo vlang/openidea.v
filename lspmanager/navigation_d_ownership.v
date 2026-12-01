@@ -34,38 +34,17 @@ pub fn merge_locations(first []Location, more []Location) []Location {
 }
 
 fn decode_uri(uri string) string {
-	return uri.replace('%20', ' ').replace('%23', '#').replace('%3F', '?').replace('%25', '%')
+	return decode_percent(&uri)
 }
 
 fn parse_location(value &json2.Any) ?Location {
-	uri := j_text(value, 'uri') or { j_text(value, 'targetUri') or { j_text(value, 'path') or { return none } } }
-	r := j_get(value, 'targetSelectionRange') or { field(value, 'range') }
-	range := json_range(&r)
-	if uri.starts_with('file://') { return Location{ path: decode_uri(uri[7..]), range: range } }
-	if uri.contains(':') && !os.is_abs_path(uri) {
-		return Location{ path: uri.clone(), uri: uri, range: range }
-	}
-	return Location{ path: uri, range: range }
+	mut converter := utf16_conv()
+	return converted_location(mut converter, value)
 }
 
 fn (m &LspManager) locations(t &Target, value &json2.Any) []Location {
-	entries := if value is []json2.Any {
-		j_array(value)
-	} else if value is json2.Null {
-		[]json2.Any{}
-	} else {
-		[j_clone(value)]
-	}
-	mut out := []Location{}
-	for item in entries {
-		mut location := parse_location(&item) or { continue }
-		if t.enc() != .utf16 {
-			converter := m.conv(t.enc())
-			location = Location{ path: location.path.clone(), uri: location.uri, range: converter.range(location.path.clone(), location.range) }
-		}
-		out << location
-	}
-	return out
+	mut converter := m.conv(t.enc())
+	return goto_response(mut converter, value)
 }
 
 fn locations_json(locations &[]Location) json2.Any {
@@ -812,22 +791,7 @@ pub fn (m &LspManager) rename(doc u64, pos Pos, new_name string, cancel &Cancell
 }
 
 fn merge_workspace_edits(first json2.Any, more json2.Any) json2.Any {
-	mut out := j_object(&first)
-	a := field(&first, 'files')
-	b := field(&more, 'files')
-	mut files := j_array(&a)
-	for file in j_array(&b) {
-		mut exists := false
-		for current in files {
-			if json_equal(&current, &file) {
-				exists = true
-				break
-			}
-		}
-		if !exists { files << j_clone(&file) }
-	}
-	j_insert(mut out, 'files', arr(files.clone()))
-	return obj(out)
+	return merge_workspace_edit(&first, &more)
 }
 
 fn json_equal(left &json2.Any, right &json2.Any) bool { return *left == *right }

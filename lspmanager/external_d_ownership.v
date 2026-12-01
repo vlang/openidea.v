@@ -41,8 +41,9 @@ pub fn (c &LaunchContext) request(method string, params json2.Any) !json2.Any {
 	if current.generation != c.generation { return cancelled() }
 	if method == 'workspace/applyEdit' {
 		edit := field(&params, 'edit')
+		mut converter := m.conv(current.caps.encoding)
 		return obj({
-			'applied': json2.Any(m.apply_edit(c.server, edit))
+			'applied': json2.Any(m.apply_edit(c.server, workspace_edit(mut converter, &edit)))
 		})
 	}
 	return m.external('handler::ClientHandler::request', obj({
@@ -134,15 +135,6 @@ fn (m &LspManager) side_effect(symbol string, value json2.Any) {
 	m.external(symbol, value) or { m.emit(Event{ kind: 'dependency', value: json2.Any(err.msg()) }) }
 }
 
-fn (m &LspManager) convert(kind string, snap &DocSnap, t &Target, value json2.Any) !json2.Any {
-	return m.external('convert::${kind}', obj({
-		'path':     json2.Any(snap.path.clone())
-		'text':     json2.Any(snap.text.clone())
-		'encoding': json2.Any(t.enc().str())
-		'server':   json2.Any(t.server.id)
-		'value':    value
-	})) or { return err }
-}
 
 // Native transport adapters must honor the supplied deadline and cancellation
 // token. The manager also checks the document generation on both sides of IO.

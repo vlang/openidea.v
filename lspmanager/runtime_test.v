@@ -222,7 +222,6 @@ struct Notice {
 }
 
 fn fixture_external(symbol string, value json2.Any) !json2.Any {
-	if symbol.starts_with('convert::') { return field(&value, 'value') }
 	if symbol == 'virtual_doc::normalize_uris' { return value }
 	if symbol == 'injections::bound_completion' { return field(&value, 'item') }
 	return j_null()
@@ -407,7 +406,6 @@ fn test_rename_retries_the_widened_query() {
 					'queryAgain': json2.Any(true)
 				})
 			}
-			if symbol.starts_with('convert::') { return field(&value, 'value') }
 			if symbol == 'virtual_doc::normalize_uris' { return value }
 			return j_null()
 		}
@@ -416,11 +414,12 @@ fn test_rename_retries_the_widened_query() {
 			count <- n + 1
 			if n in [1, 2] { return cancelled() }
 			return obj({
-				'files': arr([obj({
-					'kind':  json2.Any('edit')
-					'path':  json2.Any('main.go')
-					'round': json2.Any(n)
-				})])
+				'changes': obj({
+					'file:///main.go': arr([obj({
+						'range': range_json(Range{})
+						'newText': json2.Any(n.str())
+					})])
+				})
 			})
 		}
 	}
@@ -433,8 +432,8 @@ fn test_rename_retries_the_widened_query() {
 	calls := <-count
 	count <- calls
 	assert calls == 4
-	round := j_ptr(&result.edit, '/files/0/round') or { panic('missing edit') }
-	assert integer(&round) == 3
+	round := j_ptr(&result.edit, '/files/0/edits/0/newText') or { panic('missing edit') }
+	assert j_string(&round) == ?string('3')
 }
 
 fn test_angular_rename_stays_in_its_native_scope() {
@@ -443,7 +442,6 @@ fn test_angular_rename_stays_in_its_native_scope() {
 	services := Services{
 		external: fn (symbol string, value json2.Any) !json2.Any {
 			assert !symbol.starts_with('scope::') && !symbol.starts_with('go_scope::')
-			if symbol.starts_with('convert::') { return field(&value, 'value') }
 			if symbol == 'virtual_doc::normalize_uris' { return value }
 			return j_null()
 		}
@@ -468,11 +466,19 @@ fn test_launch_context_is_weak_generation_checked_and_delivers_applied_edits() {
 	root := fixture_dir()
 	defer { os.rmdir_all(root.clone()) or {} }
 	manager, id := ready_fixture(root.clone(), Services{ external: fixture_external }, .utf16)
-	manager.set_apply_edit_hook(fn (edit json2.Any) bool { return j_has(&edit, 'files') })
+	manager.set_apply_edit_hook(fn (edit json2.Any) bool {
+		files := array_field(&edit, 'files')
+		return files.len == 1 && txt(&files[0], 'kind') == 'edit'
+	})
 	context := LaunchContext{ manager: manager.cell.downgrade(), server: id, generation: 1 }
 	reply := context.request('workspace/applyEdit', obj({
 		'edit': obj({
-			'files': arr([]json2.Any{})
+			'changes': obj({
+				'file:///main.go': arr([obj({
+					'range': range_json(Range{})
+					'newText': json2.Any('first')
+				})])
+			})
 		})
 	})) or { panic(err) }
 	assert j_flag(&reply, 'applied')
@@ -686,4 +692,33 @@ fn test_routing_uses_the_outermost_matching_json_root_marker() {
 	id := manager.route(&config, 'javascript', os.join_path(child, 'index.js'))
 	routed := manager.server(id) or { panic('missing routed server') }
 	assert routed.root == app
+}
+
+fn test_completion_converts_wire_defaults_in_the_manager() {
+	root := fixture_dir()
+	defer { os.rmdir_all(root.clone()) or {} }
+	services := Services{
+		external: fixture_external
+		notify: fn (_ u64, _ string, _ json2.Any) ! {}
+		request: fn (_ u64, method string, _ json2.Any, _ &CancellationToken, _ time.Duration) !json2.Any {
+			assert method == 'textDocument/completion'
+			return json2.decode[json2.Any](r'{
+				"isIncomplete":true,
+				"itemDefaults":{"editRange":{"start":{"line":0,"character":4},"end":{"line":0,"character":6}},"insertTextFormat":2},
+				"items":[{"label":"call","kind":3,"textEditText":"call(${1:arg})$0"}]
+			}')!
+		}
+	}
+	manager, id := ready_fixture(root.clone(), services, .utf8)
+	path := os.join_path(root.clone(), 'main.go')
+	manager.attach(1, path.clone(), path_uri(path.clone()), 'go', 1, '😀xy', [id])
+	token := new_cancellation_token()
+	got := manager.completion(1, Pos{col: 4}, none, &token)!
+	assert got.is_incomplete && got.items.len == 1
+	item := got.items[0]
+	assert txt(&item, 'insertText') == r'call(${1:arg})$0'
+	assert j_flag(&item, 'isSnippet')
+	assert txt(&item, 'kind') == 'function'
+	range := field(&item, 'replaceRange')
+	assert json_range(&range) == Range{start: Pos{col: 2}, end: Pos{col: 4}}
 }

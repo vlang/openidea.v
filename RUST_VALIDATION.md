@@ -1,5 +1,17 @@
 # Validation of ranked Rust sources
 
+## Rank 57
+
+The LSP converter passed 29 runtime tests on macOS, including all 27 upstream
+cases. The existing LSP manager and host suites and ownership fixtures also
+passed. The converter tests passed under AddressSanitizer with `-gc none`
+and leak detection disabled. They cross-compiled for x86-64 Linux and Windows.
+
+The audit maps 83 functions and four declarations, preserves 51 comments,
+and records zero placeholders for this source. `make all` compiled the bindings
+and all 23 registered Rust translation modules with ownership checking and ran
+their smoke programs.
+
 ## Rank 75
 
 The JetBrains importer passed its ownership type check, native build, smoke
