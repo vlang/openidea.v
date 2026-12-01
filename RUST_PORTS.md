@@ -31,6 +31,7 @@ the source being translated.
 | 14 | `crates/ide-core/src/settings.rs` | 120,074 | 2,792 | `coresettings` |
 | 15 | `crates/ide-dap/src/lib.rs` | 114,616 | 2,618 | `dapmanager` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
+| 80 | `crates/ide-tools/src/registry.rs` | 63,271 | 1,598 | `toolregistry` |
 
 Ranks 10 and later use the exact recorded baseline checkout.
 Only completed ports listed above are registered in the audit and build driver.
@@ -51,6 +52,18 @@ The module has no external placeholders. It is callable independently of the
 unported database manager and does not open connections. The caller owns
 generated SQL. By-value string arguments transfer ownership. Row-edit, DDL
 extras, and completion scope records are explicitly borrowed.
+
+## Tool registry
+
+`toolregistry` preserves 79 tool specifications, including installation
+methods, runtime requirements, version probes, release patterns, and host
+relationships for plugins. Lookups borrow the static registry and asset
+queries return owned results.
+
+The module includes platform asset selection and the bounded executable
+search used by the upstream tests. It embeds the pinned Lombok jar with its
+checksum, license, and source provenance in
+[`toolregistry/assets/lombok`](toolregistry/assets/lombok).
 
 ## Agent manager
 

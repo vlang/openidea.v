@@ -1,0 +1,12 @@
+module main
+
+import toolregistry
+
+fn main() {
+	tool := toolregistry.find('gh') or { panic('missing GitHub CLI') }
+	mut rules := tool.asset_rules()
+	assert rules.len == 6
+	rules.clear()
+	assert tool.asset_rules().len == 6
+	assert tool.method.label() == 'GitHub release'
+}

@@ -1,5 +1,16 @@
 # Validation of ranked Rust sources
 
+## Rank 80
+
+The `toolregistry` type check, full build, smoke program, and runtime tests
+passed with `-ownership -no-skip-unused` on macOS. The suite runs eight
+translated cases covering registry consistency and archive selection, plus a
+checksum test for the bundled Lombok jar. The runtime suite also passed with
+`-gc none`. The ownership fixtures cover reuse of the registry after clearing
+a copied asset list and rejection when ownership is disabled.
+An independent comparison against the pinned Rust registry matched all 79
+specifications, including release rule order and optional fallback methods.
+
 ## Rank 36
 
 The `dbsql` port was checked on macOS using V 0.5.2 at

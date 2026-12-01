@@ -1,0 +1,288 @@
+{
+  "source": "crates/ide-tools/src/registry.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_sha256": "7b06d1d83da6946ad803965d34773a7d6785fb1edd59878d11e39e2231bf16c4",
+  "source_counts": {
+    "functions": 12,
+    "function_bodies": 12,
+    "abstract_functions": 0,
+    "test_functions": 8,
+    "production_functions": 4,
+    "nested_functions": 0,
+    "comments": 75,
+    "declarations": {
+      "const": 8,
+      "enum": 3,
+      "mod": 1,
+      "static": 1,
+      "struct": 1
+    }
+  },
+  "ownership": "Requires v -ownership. Lookup borrows the immutable registry; asset_rules returns an independent copy.",
+  "functions": [
+    {
+      "rust_id": "L71:label",
+      "targets": [
+        {
+          "file": "toolregistry/types_d_ownership.v",
+          "symbol": "Method.label"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L112:asset_rules",
+      "targets": [
+        {
+          "file": "toolregistry/types_d_ownership.v",
+          "symbol": "ToolSpec.asset_rules"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L130:ver",
+      "targets": [
+        {
+          "file": "toolregistry/registry_d_ownership.v",
+          "symbol": "ver"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1398:find",
+      "targets": [
+        {
+          "file": "toolregistry/registry_d_ownership.v",
+          "symbol": "find"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1407:names_are_unique",
+      "targets": [
+        {
+          "file": "toolregistry/runtime_test.v",
+          "symbol": "test_names_are_unique"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1416:registry_names_match_language_configs",
+      "targets": [
+        {
+          "file": "toolregistry/runtime_test.v",
+          "symbol": "test_registry_names_match_language_configs"
+        }
+      ],
+      "status": "translated",
+      "notes": "The test uses all (name, command) pairs extracted from the pinned language TOML files."
+    },
+    {
+      "rust_id": "L1441:plugins_have_a_known_host",
+      "targets": [
+        {
+          "file": "toolregistry/runtime_test.v",
+          "symbol": "test_plugins_have_a_known_host"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1449:every_release_tool_covers_mac_linux_windows",
+      "targets": [
+        {
+          "file": "toolregistry/runtime_test.v",
+          "symbol": "test_every_release_tool_covers_mac_linux_windows"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1460:helm_ls_picks_the_pinned_native_binary",
+      "targets": [
+        {
+          "file": "toolregistry/runtime_test.v",
+          "symbol": "test_helm_ls_picks_the_pinned_native_binary"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1485:kotlin_lsp_runs_its_launcher_rather_than_the_deprecated_wrapper",
+      "targets": [
+        {
+          "file": "toolregistry/runtime_test.v",
+          "symbol": "test_kotlin_lsp_runs_its_launcher_rather_than_the_deprecated_wrapper"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1504:kotlin_lsp_picks_the_native_archive_for_each_platform",
+      "targets": [
+        {
+          "file": "toolregistry/runtime_test.v",
+          "symbol": "test_kotlin_lsp_picks_the_native_archive_for_each_platform"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1548:gh_release_picks_portable_archive_for_every_supported_platform",
+      "targets": [
+        {
+          "file": "toolregistry/runtime_test.v",
+          "symbol": "test_gh_release_picks_portable_archive_for_every_supported_platform"
+        }
+      ],
+      "status": "translated"
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L10:ToolKind",
+      "targets": [
+        {
+          "file": "toolregistry/types_d_ownership.v",
+          "symbol": "ToolKind"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L22:ReleaseSource",
+      "targets": [
+        {
+          "file": "toolregistry/types_d_ownership.v",
+          "symbol": "ReleaseSource"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L40:Method",
+      "targets": [
+        {
+          "file": "toolregistry/types_d_ownership.v",
+          "symbol": "Method"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L94:ToolSpec",
+      "targets": [
+        {
+          "file": "toolregistry/types_d_ownership.v",
+          "symbol": "ToolSpec"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L124:V",
+      "targets": [
+        {
+          "file": "toolregistry/types_d_ownership.v",
+          "symbol": "ToolSpec"
+        },
+        {
+          "file": "toolregistry/registry_d_ownership.v",
+          "symbol": "tools"
+        }
+      ],
+      "status": "inlined",
+      "notes": "Omitting the version field uses the same absent Option<VersionQuery> value."
+    },
+    {
+      "rust_id": "L125:JAVA",
+      "targets": [
+        {
+          "file": "toolregistry/registry_d_ownership.v",
+          "symbol": "java_runtime"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L126:NODE",
+      "targets": [
+        {
+          "file": "toolregistry/registry_d_ownership.v",
+          "symbol": "node_runtime"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L127:ELIXIR",
+      "targets": [
+        {
+          "file": "toolregistry/registry_d_ownership.v",
+          "symbol": "elixir_runtime"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L128:ELIXIR_LS_ASSETS",
+      "targets": [
+        {
+          "file": "toolregistry/registry_d_ownership.v",
+          "symbol": "elixir_ls_assets"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L136:TYPESCRIPT",
+      "targets": [
+        {
+          "file": "toolregistry/registry_d_ownership.v",
+          "symbol": "typescript"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L140:CSS_MODULES_KIT",
+      "targets": [
+        {
+          "file": "toolregistry/registry_d_ownership.v",
+          "symbol": "css_modules_kit"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L142:TOOLS",
+      "targets": [
+        {
+          "file": "toolregistry/registry_d_ownership.v",
+          "symbol": "tools"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1396:PLUGIN_HOSTS",
+      "targets": [
+        {
+          "file": "toolregistry/registry_d_ownership.v",
+          "symbol": "plugin_hosts"
+        }
+      ],
+      "status": "translated"
+    }
+  ],
+  "external_placeholders": [],
+  "native_dependency_adapters": {
+    "crate::platform": "Typed OS and architecture rules and ordered asset selection, including emulation fallback.",
+    "crate::archive::locate": "Bounded native filesystem search retaining ordered candidate priority."
+  },
+  "comment_ledger": "toolregistry/source_comments.v"
+}
