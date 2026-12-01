@@ -143,7 +143,7 @@ pub fn storage_entry_value(entry &[]u8) string {
 	return entry[n + 2..].bytestr()
 }
 
-pub fn decode_entry[^a](bytes &^a []u8) ?&^a []u8 {
+pub fn decode_entry['a](bytes &'a []u8) ?&'a []u8 {
 	if bytes.len < 2 { return none }
 	n := int(bytes[0]) | (int(bytes[1]) << 8)
 	if n > bytes.len - 2 { return none }

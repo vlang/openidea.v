@@ -249,7 +249,7 @@ fn (h &PluginHost) is_loaded_from(dir &string) bool {
 	return false
 }
 
-pub fn (h &^a PluginHost) plugins_dir[^a]() &^a string { return &h.cell.get().plugins_dir }
+pub fn (h &'a PluginHost) plugins_dir['a]() &'a string { return &h.cell.get().plugins_dir }
 
 pub fn (h &PluginHost) ui_snapshot() []UiContribution {
 	state := <-h.cell.get().state

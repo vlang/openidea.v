@@ -26,7 +26,7 @@ ownership-only array-borrow signatures. The native implementation uses:
 - Capacity-one channels holding owned state to implement exclusive mutable access.
   State is returned on all scope exits; cell destructors drain and close it.
 - `&` arguments for borrowed values, `mut` for exclusive mutation, and explicit
-  `^a` lifetimes for returned window and storage-byte views.
+  `'a` lifetimes for returned window and storage-byte views.
 - `Drop` and explicit `defer` cleanup for native resources. Temporary Weak
   upgrades explicitly drop their acquired Arc at scope exit, preventing retained
   strong counts in the pinned compiler. HTTP requests use child

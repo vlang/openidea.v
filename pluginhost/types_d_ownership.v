@@ -545,11 +545,11 @@ fn (p &LoadedPlugin) record_call(elapsed time.Duration, ok bool, healthy bool) {
 	p.cell.get().state <- plugin_state
 }
 
-pub fn (p &^a LoadedPlugin) id[^a]() &^a string { return &p.cell.get().pkg.manifest.id }
+pub fn (p &'a LoadedPlugin) id['a]() &'a string { return &p.cell.get().pkg.manifest.id }
 
-fn (p &^a LoadedPlugin) manifest[^a]() &^a Manifest { return &p.cell.get().pkg.manifest }
+fn (p &'a LoadedPlugin) manifest['a]() &'a Manifest { return &p.cell.get().pkg.manifest }
 
-fn (p &^a LoadedPlugin) dir[^a]() &^a string { return &p.cell.get().pkg.dir }
+fn (p &'a LoadedPlugin) dir['a]() &'a string { return &p.cell.get().pkg.dir }
 
 pub fn (p &LoadedPlugin) status() PluginStatus {
 	state := <-p.cell.get().state

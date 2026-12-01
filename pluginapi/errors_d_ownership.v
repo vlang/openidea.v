@@ -51,7 +51,7 @@ pub fn background() Scope { return Scope{} }
 pub fn window_scope(window string) Scope { return Scope{ window: window, present: true } }
 
 // Rust from_window<'a> returns the input borrow, preserving its explicit lifetime.
-pub fn from_window[^a](scope &^a Scope, what &string) !&^a string {
+pub fn from_window['a](scope &'a Scope, what &string) !&'a string {
 	if !scope.present { return invalid('can only ${*what} from a command the user invoked') }
 	return &scope.window
 }

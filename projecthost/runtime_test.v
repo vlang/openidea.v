@@ -42,8 +42,9 @@ struct TestFixture {
 }
 
 fn make_fixture(label string) TestFixture {
-	root := os.join_path(os.temp_dir(), 'openidea-projecthost-${label}-${rand.uuid_v4()}')
-	os.mkdir_all(root.clone()) or { panic(err) }
+	dir := os.join_path(os.temp_dir(), 'openidea-projecthost-${label}-${rand.uuid_v4()}')
+	os.mkdir_all(dir.clone()) or { panic(err) }
+	root := os.real_path(dir)
 	journal := chan TestJournal{cap: 1}
 	journal <- TestJournal{}
 	services := Services{

@@ -695,7 +695,7 @@ pub fn (api &PluginApi) clone() PluginApi {
 	return PluginApi{ pkg: api.pkg.clone(), shared: api.shared.clone() }
 }
 
-pub fn (api &^a PluginApi) id[^a]() &^a string { return &api.pkg.manifest.id }
+pub fn (api &'a PluginApi) id['a]() &'a string { return &api.pkg.manifest.id }
 
 fn (api &PluginApi) require_api(what &string, minor int) ! {
 	if api.pkg.manifest.api_minor < minor {

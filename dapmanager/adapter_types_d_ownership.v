@@ -255,7 +255,7 @@ pub fn (h &BackendHandle) clone() BackendHandle {
 
 pub fn (h &BackendHandle) present() bool { return h.cells.len > 0 }
 
-pub fn (h &^a BackendHandle) context[^a]() !&^a BackendContext {
+pub fn (h &'a BackendHandle) context['a]() !&'a BackendContext {
 	if h.cells.len == 0 { return failure(.unavailable, 'backend unavailable') }
 	return &h.cells[0].get().context
 }

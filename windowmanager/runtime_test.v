@@ -19,7 +19,7 @@ fn take(state &WindowsState, label string) Launch {
 fn temp_dir() string {
 	path := os.join_path(os.temp_dir(), 'openidea-window-${time.now().unix_nano()}')
 	os.mkdir_all(path) or { panic(err) }
-	return path
+	return os.real_path(path)
 }
 
 fn test_diff_window_identity_keeps_revisions_distinct_and_ignores_reveal_line() {
