@@ -1,5 +1,6 @@
 module javacbuild
 
+import childprocess
 import gradlemodel
 import maven
 import os
@@ -206,6 +207,36 @@ fi
 		assert module_classpath_without_build(&root, &model, &app, false, &cache, &cancel)! == first
 		assert read(&root, 'calls.txt')!.split_into_lines().len == 1
 		assert module_classpath(&root, &model, &app, false, none, &cache, &cancel)!.ends_with('repo/runtime-v2.jar')
+	}
+
+	fn test_maven_probe_and_cache_use_the_project_environment() ! {
+		root := temp_workspace()!
+		defer { os.rmdir_all(root) or {} }
+		fixture(&root)!
+		mark_app_packaging_pom(&root)!
+		model := maven_wrapper(&root, r'
+set -u
+printf x >> calls.txt
+mkdir -p app/target repo
+jar="$PWD/repo/$OPENIDEA_PROBE_CLASSPATH.jar"
+: > "$jar"
+printf "%s" "$jar" > "app/$probe"
+')!
+		defer { childprocess.set_project_env(&root, []childprocess.Change{}) }
+		app := os.join_path(root, 'app')
+		cache := os.join_path(root, 'cache')
+		mut cancel := new_cancellation_token()
+		defer { cancel.drop() }
+		for value in ['before', 'after'] {
+			childprocess.set_project_env(&root, [childprocess.Change{
+				name: 'OPENIDEA_PROBE_CLASSPATH'
+				value: ?string(value.clone())
+			}])
+			cp := module_classpath(&root, &model, &app, false, none, &cache, &cancel)!
+			assert cp.ends_with('/repo/${value}.jar')
+			assert module_classpath(&root, &model, &app, false, none, &cache, &cancel)! == cp
+		}
+		assert read(&root, 'calls.txt')! == 'xx'
 	}
 
 	fn test_classpath_probe_writes_one_file_per_module_and_reads_the_compiled_one() ! {

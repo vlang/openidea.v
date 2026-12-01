@@ -2,7 +2,7 @@
 
 The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
-`vcscommands`, `coresettings`, `dapmanager`, `dbsql`, `gradlemodel`, `languageregistry`,
+`vcscommands`, `coresettings`, `dapmanager`, `dbsql`, `gradlemodel`, `childprocess`, `languageregistry`,
 `toolregistry`, `pluginsandbox`, and `javacbuild` modules require **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces

@@ -12,6 +12,7 @@ Allocator double-free diagnostics fail the gate even if a process exits zero.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -39,6 +40,7 @@ MODULES = (
     "dapmanager",
     "dbsql",
     "gradlemodel",
+    "childprocess",
     "languageregistry",
     "toolregistry",
     "pluginsandbox",
@@ -61,6 +63,7 @@ OWNERSHIP_PREFIXES = {
     "dapmanager": "dapmanager",
     "dbsql": "dbsql",
     "gradlemodel": "gradlemodel",
+    "childprocess": "childprocess",
     "languageregistry": "languageregistry",
     "toolregistry": "toolregistry",
     "pluginsandbox": "pluginsandbox",
@@ -105,6 +108,8 @@ NEGATIVE = {
     "dbsql_without_ownership": ("dbsql requires v -ownership",),
     "gradlemodel_moved_settings": ("use of moved value", "`model`"),
     "gradlemodel_without_ownership": ("gradlemodel requires v -ownership",),
+    "childprocess_moved_vars": ("use of moved value", "`vars`"),
+    "childprocess_without_ownership": ("childprocess requires v -ownership",),
     "languageregistry_moved_config": ("use of moved value", "`config`"),
     "languageregistry_without_ownership": ("languageregistry requires v -ownership",),
     "toolregistry_without_ownership": ("toolregistry requires v -ownership",),
@@ -241,7 +246,11 @@ def main() -> int:
     # Retain results for independently verified subsets instead of overwriting
     # the evidence when the remaining modules are checked later.
     selected = "-".join(args.modules)
-    (output / f"{args.mode}_{selected}_results.json").write_text(report_text, encoding="utf-8")
+    filename = f"{args.mode}_{selected}_results.json"
+    if len(filename.encode("utf-8")) > 255:
+        fingerprint = hashlib.sha256(selected.encode("utf-8")).hexdigest()[:16]
+        filename = f"{args.mode}_modules_{fingerprint}_results.json"
+    (output / filename).write_text(report_text, encoding="utf-8")
     return 0 if success else 1
 
 

@@ -1,5 +1,20 @@
 # Validation of ranked Rust sources
 
+## Rank 65
+
+The `childprocess` and `javacbuild` type checks, builds, smoke programs,
+runtime suites and ownership fixtures passed on macOS. The process suite
+also passed under `-gc none` and AddressSanitizer. The Maven regression
+exercises a project environment change in both the spawned probe and its
+cached classpath. The smoke program and process suite cross-compiled for
+x86-64 Linux and Windows. Windows registry, batch launch and job runtime
+checks require a Windows host.
+
+The audit maps 93 functions and 15 declarations, preserves 229 comments and
+records zero placeholders for the selected source. `make all` built the
+bindings and all 21 registered Rust ports with ownership checking, then ran
+each port's smoke program.
+
 ## Rank 60
 
 The `gradlemodel` runtime suite passed all 30 translated tests on macOS.

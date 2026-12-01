@@ -1,5 +1,6 @@
 module javacbuild
 
+import childprocess
 import os
 import strings
 import time
@@ -32,18 +33,27 @@ fn program_path(program &string, cwd &string, env &map[string]string) string {
 	if program.contains('/') || program.contains('\\') {
 		return os.join_path(*cwd, *program)
 	}
-	mut search := os.getenv('PATH')
+	path_key := 'PATH'
+	mut search := childprocess.host_var_os_in(cwd, &path_key) or { '' }
+	pathext_key := 'PATHEXT'
+	mut pathext := childprocess.host_var_os_in(cwd, &pathext_key)
+	windows := $if windows { true } $else { false }
 	for key, value in env {
-		if key.to_upper_ascii() == 'PATH' {
+		if key == 'PATH' || (windows && key.to_upper_ascii() == 'PATH') {
 			search = value.clone()
-			break
+		}
+		if windows && key.to_upper_ascii() == 'PATHEXT' {
+			pathext = value.clone()
 		}
 	}
-	for dir in search.split(classpath_separator()) {
+	names := childprocess.executable_names(program, windows, pathext)
+	for dir in childprocess.path_entries(&search, windows) {
 		base := child_path(cwd, &dir)
-		path := os.join_path(base, *program)
-		if os.is_file(path) && os.is_executable(path) {
-			return path.clone()
+		for name in names {
+			candidate := os.join_path(base, name)
+			if os.is_file(candidate) && (windows || os.is_executable(candidate)) {
+				return candidate.clone()
+			}
 		}
 	}
 	return program.clone()
@@ -53,36 +63,31 @@ fn new_probe_process(program &string, args &[]string, cwd &string, env &map[stri
 	path := program_path(program, cwd, env)
 	mut process := os.new_process(path.clone())
 	process.set_args(args.clone())
-	$if !windows {
-		if os.is_file(path) && !os.is_executable(path) {
-			process.filename = '/bin/sh'
-			mut shell_args := [path.clone()]
-			shell_args << args.clone()
-			process.set_args(shell_args)
-		}
+	if childprocess.needs_sh(&path) {
+		process.filename = '/bin/sh'
+		mut shell_args := [path.clone()]
+		shell_args << args.clone()
+		process.set_args(shell_args)
 	}
-	mut environment := os.environ()
-	for key, value in env {
-		$if windows {
-			for old in environment.keys() {
-				if old != key && old.to_upper_ascii() == key.to_upper_ascii() {
-					environment.delete(old)
-				}
-			}
-		}
-		environment[key] = value.clone()
-	}
-	process.set_environment(environment)
+	explicit := probe_environment(env)
 	process.set_work_folder(cwd.clone())
+	childprocess.prepare(mut process, &explicit)
 	$if windows {
 		process.set_stdin_path('NUL')
 	} $else {
 		process.set_stdin_path('/dev/null')
 	}
 	process.set_redirect_stdio_merged()
-	process.use_pgroup = true
-	process.create_no_window = true
+	childprocess.own_group(mut process)
 	return process
+}
+
+fn probe_environment(env &map[string]string) []childprocess.Change {
+	mut explicit := []childprocess.Change{cap: env.len}
+	for key, value in env {
+		explicit << childprocess.Change{ name: key.clone(), value: ?string(value.clone()) }
+	}
+	return explicit
 }
 
 fn feed_probe_output(chunk &string, mut pending strings.Builder, mut output ProbeOutput) {
@@ -122,8 +127,7 @@ fn run_probe(program &string, args &[]string, cwd &string, env &map[string]strin
 	for {
 		if cancel.is_cancelled() {
 			if !exited {
-				process.signal_pgkill()
-				process.wait()
+				childprocess.kill_tree(mut process)
 			}
 			return problem(.cancelled, 'cancelled')
 		}

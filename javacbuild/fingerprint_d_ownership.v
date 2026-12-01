@@ -1,5 +1,6 @@
 module javacbuild
 
+import childprocess
 import crypto.sha256
 import x.json2
 import maven
@@ -24,8 +25,9 @@ fn fingerprint_maven_launch(root &string, model &maven.MavenModel, target &Singl
 	}
 	mut inputs := maven.launch_inputs(root, &projects, local_repo) or { return '' }
 	cwd := child_path(root, &target.top.dir)
-	invocation := launch_environment(&target.top.env)
-	program := program_path(&target.top.command, &cwd, &target.top.env)
+	explicit := probe_environment(&target.top.env)
+	invocation := childprocess.prepared_environment(&cwd, &explicit)
+	program := program_path(&target.top.command, &cwd, &invocation)
 	collect_launch_inputs(root, &cwd, &program, &target.top.options, &invocation, mut inputs)
 	mut digest := sha256.new()
 	defer {
@@ -59,14 +61,6 @@ fn fingerprint_maven_launch(root &string, model &maven.MavenModel, target &Singl
 	}
 	encoded := digest.sum([]u8{}).hex()
 	return encoded
-}
-
-fn launch_environment(env &map[string]string) map[string]string {
-	mut merged := os.environ()
-	for key, value in env {
-		merged[key] = value.clone()
-	}
-	return merged
 }
 
 fn collect_launch_inputs(root &string, cwd &string, program &string, options &[]string, env &map[string]string, mut inputs []string) {

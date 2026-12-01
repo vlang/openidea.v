@@ -32,6 +32,7 @@ the source being translated.
 | 15 | `crates/ide-dap/src/lib.rs` | 114,616 | 2,618 | `dapmanager` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
 | 60 | `crates/ide-build/src/gradle.rs` | 71,467 | 1,751 | `gradlemodel` |
+| 65 | `crates/ide-core/src/process.rs` | 69,109 | 1,561 | `childprocess` |
 | 67 | `crates/ide-language/src/registry.rs` | 68,963 | 1,525 | `languageregistry` |
 | 80 | `crates/ide-tools/src/registry.rs` | 63,271 | 1,598 | `toolregistry` |
 | 94 | `crates/ide-plugin/src/sandbox.rs` | 55,716 | 1,205 | `pluginsandbox` |
@@ -69,6 +70,18 @@ The module preserves the distinction between automatic discovery and an empty
 explicit linkage list. It follows local applied scripts with cycle detection
 and the upstream traversal limits. Running Gradle sync and publishing its report
 belong to the build sync driver.
+
+## Child processes
+
+`childprocess` prepares tool environments from the host, login shell, overlay,
+proxy settings, and the deepest containing project. The caller can override
+or remove any variable. The module removes AppImage mount entries from Linux
+child environments and compacts oversized Windows batch search paths.
+
+Unix launches use a process group for termination. Windows callers can use
+descendant snapshots and job objects. Owned Windows handles are closed through
+`Drop`. Maven and Gradle classpath probes use the shared launch helpers, and
+Maven fingerprints its inherited environment when checking a cached classpath.
 
 ## Language registry
 

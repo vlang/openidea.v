@@ -1,0 +1,13 @@
+module main
+
+import childprocess
+
+fn main() {
+	vars := [childprocess.Variable{name: 'TEST_LOGIN'.to_owned(), value: 'original'.to_owned()}]
+	childprocess.set_shell_env(vars.clone())
+	mut snapshot := childprocess.login_env() or { panic('no login variables') }
+	snapshot.clear()
+	assert vars.len == 1
+	current := childprocess.login_env() or { panic('no login variables') }
+	assert current == vars
+}

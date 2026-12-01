@@ -96171,6 +96171,3859 @@
       ]
     },
     {
+      "module": "childprocess",
+      "rank": 65,
+      "source": "crates/ide-core/src/process.rs",
+      "snapshot": "reference/ide_core_process.rs",
+      "bytes": 69109,
+      "lines": 1561,
+      "sha256": "d654fbdf2139f47f431faa8e1b092c637fbff4ea35cacd5523becb7344151c65",
+      "summary": {
+        "functions": 93,
+        "function_bodies": 93,
+        "abstract_functions": 0,
+        "test_functions": 36,
+        "production_functions": 57,
+        "nested_functions": 3,
+        "comments": 229,
+        "declarations": {
+          "const": 8,
+          "mod": 5,
+          "static": 2,
+          "struct": 3,
+          "type": 2
+        }
+      },
+      "functions": [
+        {
+          "id": "L28:prepare",
+          "name": "prepare",
+          "line": 28,
+          "end_line": 38,
+          "has_body": true,
+          "signature": "pub fn prepare(cmd: &mut Command) -> &mut Command",
+          "body_sha256": "27046da790b646f684fd3c48af9e35cf7e76a2927daff13a3d2ccf1ce8253e0e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "prepare",
+          "is_test": false
+        },
+        {
+          "id": "L41:compact_batch_path",
+          "name": "compact_batch_path",
+          "line": 41,
+          "end_line": 72,
+          "has_body": true,
+          "signature": "#[cfg(windows)]\nfn compact_batch_path(cmd: &mut Command)",
+          "body_sha256": "81ca6be94c1bbf0206d783279848735b6d290f87aae25c6f2ad6e43eb3de12b2",
+          "attributes": [
+            "[cfg(windows)]"
+          ],
+          "scope": [],
+          "qualified_name": "compact_batch_path",
+          "is_test": false
+        },
+        {
+          "id": "L77:own_group",
+          "name": "own_group",
+          "line": 77,
+          "end_line": 84,
+          "has_body": true,
+          "signature": "pub fn own_group(cmd: &mut Command) -> &mut Command",
+          "body_sha256": "eb0407802cf1c1cc36d92cd0754480398c28e5efb8a157c661dc7f15c7336c95",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "own_group",
+          "is_test": false
+        },
+        {
+          "id": "L91:kill_tree",
+          "name": "kill_tree",
+          "line": 91,
+          "end_line": 98,
+          "has_body": true,
+          "signature": "pub fn kill_tree(child: &mut Child)",
+          "body_sha256": "e0fe713ce5c997df176013784731dc20c2471c69ddb903554a7111ae866b902c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "kill_tree",
+          "is_test": false
+        },
+        {
+          "id": "L104:kill_tree_of",
+          "name": "kill_tree_of",
+          "line": 104,
+          "end_line": 116,
+          "has_body": true,
+          "signature": "pub fn kill_tree_of(pid: u32)",
+          "body_sha256": "7211985a8c32109c7d3095bd51151416e84d1c9810abac8dfff4bb1e65c82a56",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "kill_tree_of",
+          "is_test": false
+        },
+        {
+          "id": "L120:process_alive",
+          "name": "process_alive",
+          "line": 120,
+          "end_line": 159,
+          "has_body": true,
+          "signature": "pub fn process_alive(pid: u32) -> bool",
+          "body_sha256": "c22708b592278e772af407cf0d468a70e68936b04f3a589b3dc81dbd2765f960",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "process_alive",
+          "is_test": false
+        },
+        {
+          "id": "L164:process_tree",
+          "name": "process_tree",
+          "line": 164,
+          "end_line": 185,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\npub fn process_tree(pid: i32) -> Vec<i32>",
+          "body_sha256": "7eff91e673968054202ae110957dc319038e027d6f2324667bc7d94d4af7c4cd",
+          "attributes": [
+            "[cfg(unix)]"
+          ],
+          "scope": [],
+          "qualified_name": "process_tree",
+          "is_test": false
+        },
+        {
+          "id": "L188:descendants",
+          "name": "descendants",
+          "line": 188,
+          "end_line": 209,
+          "has_body": true,
+          "signature": "pub fn descendants(pid: u32) -> Vec<u32>",
+          "body_sha256": "e76c40bf9ed020fbe455d3cb825c06c58a05c3d15983b38f73a61ec9b919e7b7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "descendants",
+          "is_test": false
+        },
+        {
+          "id": "L215:terminate_tree",
+          "name": "terminate_tree",
+          "line": 215,
+          "end_line": 226,
+          "has_body": true,
+          "signature": "pub fn terminate_tree(child: &mut Child, grace: Duration)",
+          "body_sha256": "4751ef18a9d93e02ff6faf593d173e28207f17cd459f9c8b42cb19b56a496632",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "terminate_tree",
+          "is_test": false
+        },
+        {
+          "id": "L229:signal_group",
+          "name": "signal_group",
+          "line": 229,
+          "end_line": 237,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\nfn signal_group(child: &Child, signal: libc::c_int)",
+          "body_sha256": "bd4ece6d3365828abca8b3f73414706eb9131656d7b534990cec131bd6d24192",
+          "attributes": [
+            "[cfg(unix)]"
+          ],
+          "scope": [],
+          "qualified_name": "signal_group",
+          "is_test": false
+        },
+        {
+          "id": "L252:taskkill_tree_of",
+          "name": "taskkill_tree_of",
+          "line": 252,
+          "end_line": 268,
+          "has_body": true,
+          "signature": "#[cfg(windows)]\nfn taskkill_tree_of(pid: u32)",
+          "body_sha256": "bb4a3fad8e1ac728013d1dfaf9db15294fbda645d26f1a86119c1a57109f13b0",
+          "attributes": [
+            "[cfg(windows)]"
+          ],
+          "scope": [],
+          "qualified_name": "taskkill_tree_of",
+          "is_test": false
+        },
+        {
+          "id": "L290:capture",
+          "name": "capture",
+          "line": 290,
+          "end_line": 294,
+          "has_body": true,
+          "signature": "pub fn capture(pid: u32) -> Self",
+          "body_sha256": "ca70ac68f1e3bdbe4809c9605f6c2f721158714fc885cf04b0fa531631e7e825",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_tree",
+              "line": 271
+            },
+            {
+              "kind": "impl",
+              "name": "ProcessTree",
+              "line": 289,
+              "trait": null
+            }
+          ],
+          "qualified_name": "windows_tree::ProcessTree::capture",
+          "is_test": false
+        },
+        {
+          "id": "L296:is_running",
+          "name": "is_running",
+          "line": 296,
+          "end_line": 303,
+          "has_body": true,
+          "signature": "pub fn is_running(&self) -> bool",
+          "body_sha256": "614dfa3325ea605c43450d1368c49ff0fcdd46604a3eee2ec3e4048ef0065f92",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_tree",
+              "line": 271
+            },
+            {
+              "kind": "impl",
+              "name": "ProcessTree",
+              "line": 289,
+              "trait": null
+            }
+          ],
+          "qualified_name": "windows_tree::ProcessTree::is_running",
+          "is_test": false
+        },
+        {
+          "id": "L306:terminate",
+          "name": "terminate",
+          "line": 306,
+          "end_line": 311,
+          "has_body": true,
+          "signature": "pub fn terminate(&self)",
+          "body_sha256": "4ae5aaa4e4536fd481a34abe55a5b693cc0842f5b05bd2a70eb9cf763222ed30",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_tree",
+              "line": 271
+            },
+            {
+              "kind": "impl",
+              "name": "ProcessTree",
+              "line": 289,
+              "trait": null
+            }
+          ],
+          "qualified_name": "windows_tree::ProcessTree::terminate",
+          "is_test": false
+        },
+        {
+          "id": "L317:descendants",
+          "name": "descendants",
+          "line": 317,
+          "end_line": 319,
+          "has_body": true,
+          "signature": "pub(super) fn descendants(root: u32) -> Vec<OwnedHandle>",
+          "body_sha256": "6a88a63d1accd25bd15a5e1d7eb344dd6bd9245b805f999c501a03e5f9763382",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_tree",
+              "line": 271
+            }
+          ],
+          "qualified_name": "windows_tree::descendants",
+          "is_test": false
+        },
+        {
+          "id": "L321:descendants_with",
+          "name": "descendants_with",
+          "line": 321,
+          "end_line": 340,
+          "has_body": true,
+          "signature": "fn descendants_with(root: u32, access: u32) -> Vec<OwnedHandle>",
+          "body_sha256": "e8a5d7098e77f1c951c6b208aef7f3c2cf81bcfb1637efd98f95bbbcb82329ee",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_tree",
+              "line": 271
+            }
+          ],
+          "qualified_name": "windows_tree::descendants_with",
+          "is_test": false
+        },
+        {
+          "id": "L342:wait_all",
+          "name": "wait_all",
+          "line": 342,
+          "end_line": 349,
+          "has_body": true,
+          "signature": "pub(super) fn wait_all(processes: &[OwnedHandle], within: Duration)",
+          "body_sha256": "8c8c652640dc6b7343d6465f0ea6995c4f035750784a0974bc73bd44b7cad53b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_tree",
+              "line": 271
+            }
+          ],
+          "qualified_name": "windows_tree::wait_all",
+          "is_test": false
+        },
+        {
+          "id": "L352:processes",
+          "name": "processes",
+          "line": 352,
+          "end_line": 369,
+          "has_body": true,
+          "signature": "fn processes() -> Vec<(u32, u32)>",
+          "body_sha256": "b2fcabf666d828b0b8413e133fbc9de45940a0576472e0ac72c0c38ec78371ce",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_tree",
+              "line": 271
+            }
+          ],
+          "qualified_name": "windows_tree::processes",
+          "is_test": false
+        },
+        {
+          "id": "L371:open",
+          "name": "open",
+          "line": 371,
+          "end_line": 373,
+          "has_body": true,
+          "signature": "fn open(pid: u32) -> Option<OwnedHandle>",
+          "body_sha256": "61ca832b90d4d5aa2a233993d0a75c66ee72f553ae418d8f1d4c523562e0d8bc",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_tree",
+              "line": 271
+            }
+          ],
+          "qualified_name": "windows_tree::open",
+          "is_test": false
+        },
+        {
+          "id": "L375:open_with",
+          "name": "open_with",
+          "line": 375,
+          "end_line": 380,
+          "has_body": true,
+          "signature": "fn open_with(pid: u32, access: u32) -> Option<OwnedHandle>",
+          "body_sha256": "b72f615c165cbb711b0064523e96ab9966fba7f193ef31823e112cc662abb269",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_tree",
+              "line": 271
+            }
+          ],
+          "qualified_name": "windows_tree::open_with",
+          "is_test": false
+        },
+        {
+          "id": "L383:started",
+          "name": "started",
+          "line": 383,
+          "end_line": 389,
+          "has_body": true,
+          "signature": "fn started(process: &OwnedHandle) -> Option<u64>",
+          "body_sha256": "5bde44c820fdaf595c4c1dd48733ec577c353217c362941ac45ada76c0736874",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_tree",
+              "line": 271
+            }
+          ],
+          "qualified_name": "windows_tree::started",
+          "is_test": false
+        },
+        {
+          "id": "L423:for_child",
+          "name": "for_child",
+          "line": 423,
+          "end_line": 426,
+          "has_body": true,
+          "signature": "pub fn for_child(child: &std::process::Child) -> Option<Job>",
+          "body_sha256": "b5aa727e06cef554832a7a97abbdb30722b169d101b097464bcaf07140952566",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_job",
+              "line": 400
+            },
+            {
+              "kind": "impl",
+              "name": "Job",
+              "line": 419,
+              "trait": null
+            }
+          ],
+          "qualified_name": "windows_job::Job::for_child",
+          "is_test": false
+        },
+        {
+          "id": "L432:for_pid",
+          "name": "for_pid",
+          "line": 432,
+          "end_line": 442,
+          "has_body": true,
+          "signature": "pub fn for_pid(pid: u32) -> Option<Job>",
+          "body_sha256": "fe101480614cc4f700b313b4131f691b6eb3d449176beca0a0ef404475bc6c11",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_job",
+              "line": 400
+            },
+            {
+              "kind": "impl",
+              "name": "Job",
+              "line": 419,
+              "trait": null
+            }
+          ],
+          "qualified_name": "windows_job::Job::for_pid",
+          "is_test": false
+        },
+        {
+          "id": "L444:from_handle",
+          "name": "from_handle",
+          "line": 444,
+          "end_line": 496,
+          "has_body": true,
+          "signature": "fn from_handle(handle: RawHandle) -> Option<Job>",
+          "body_sha256": "c6bad5b8298f4469d2b515fdff1f916c20e330132f2e56c5153df33f022d0617",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_job",
+              "line": 400
+            },
+            {
+              "kind": "impl",
+              "name": "Job",
+              "line": 419,
+              "trait": null
+            }
+          ],
+          "qualified_name": "windows_job::Job::from_handle",
+          "is_test": false
+        },
+        {
+          "id": "L501:assign_pid",
+          "name": "assign_pid",
+          "line": 501,
+          "end_line": 513,
+          "has_body": true,
+          "signature": "pub fn assign_pid(&self, pid: u32) -> bool",
+          "body_sha256": "72a097ba140a3dabfdcd62bc27cadd1452a3b7abaeeff7dfb819c1a6f572493f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_job",
+              "line": 400
+            },
+            {
+              "kind": "impl",
+              "name": "Job",
+              "line": 419,
+              "trait": null
+            }
+          ],
+          "qualified_name": "windows_job::Job::assign_pid",
+          "is_test": false
+        },
+        {
+          "id": "L516:contains_pid",
+          "name": "contains_pid",
+          "line": 516,
+          "end_line": 528,
+          "has_body": true,
+          "signature": "pub fn contains_pid(&self, pid: u32) -> bool",
+          "body_sha256": "ede463aa2dd3274401accb80126eedfb809908fb6a76354ee0a205f348c027ef",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_job",
+              "line": 400
+            },
+            {
+              "kind": "impl",
+              "name": "Job",
+              "line": 419,
+              "trait": null
+            }
+          ],
+          "qualified_name": "windows_job::Job::contains_pid",
+          "is_test": false
+        },
+        {
+          "id": "L534:terminate",
+          "name": "terminate",
+          "line": 534,
+          "end_line": 537,
+          "has_body": true,
+          "signature": "pub fn terminate(&self) -> bool",
+          "body_sha256": "bb1833778fd8bc71b965cffb9cdb919e843173afac27497da1a82c8876579a63",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_job",
+              "line": 400
+            },
+            {
+              "kind": "impl",
+              "name": "Job",
+              "line": 419,
+              "trait": null
+            }
+          ],
+          "qualified_name": "windows_job::Job::terminate",
+          "is_test": false
+        },
+        {
+          "id": "L542:is_running",
+          "name": "is_running",
+          "line": 542,
+          "end_line": 566,
+          "has_body": true,
+          "signature": "pub fn is_running(&self) -> bool",
+          "body_sha256": "593cb2383b24550b7620697ffb841f0ecb33151cc66b609e069d33abb4a1907b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_job",
+              "line": 400
+            },
+            {
+              "kind": "impl",
+              "name": "Job",
+              "line": 419,
+              "trait": null
+            }
+          ],
+          "qualified_name": "windows_job::Job::is_running",
+          "is_test": false
+        },
+        {
+          "id": "L582:host_env",
+          "name": "host_env",
+          "line": 582,
+          "end_line": 600,
+          "has_body": true,
+          "signature": "pub fn host_env(cmd: &mut Command) -> &mut Command",
+          "body_sha256": "b2fb6bffe1b32c63ec2a95da90c2448cfcd08b5eafd12413217f009167dce31f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "host_env",
+          "is_test": false
+        },
+        {
+          "id": "L605:host_env_fixes",
+          "name": "host_env_fixes",
+          "line": 605,
+          "end_line": 607,
+          "has_body": true,
+          "signature": "pub fn host_env_fixes() -> Vec<(OsString, Option<OsString>)>",
+          "body_sha256": "b63a4d7c095c8fb3699688040a8b2756b378f3e6fd42ee1770215730366e17fb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "host_env_fixes",
+          "is_test": false
+        },
+        {
+          "id": "L610:host_env_fixes_in",
+          "name": "host_env_fixes_in",
+          "line": 610,
+          "end_line": 612,
+          "has_body": true,
+          "signature": "pub fn host_env_fixes_in(dir: &Path) -> Vec<(OsString, Option<OsString>)>",
+          "body_sha256": "9102592cd17363cbfb6124feb6fc74347f0cc3287b417b20079b0a7d484d5d13",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "host_env_fixes_in",
+          "is_test": false
+        },
+        {
+          "id": "L616:host_vars",
+          "name": "host_vars",
+          "line": 616,
+          "end_line": 618,
+          "has_body": true,
+          "signature": "pub fn host_vars() -> impl Iterator<Item = (OsString, OsString)>",
+          "body_sha256": "b0e1e8a11b4b020b189e4bcd138efd241967f7c1fbdbae3caf667e60bcf0934e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "host_vars",
+          "is_test": false
+        },
+        {
+          "id": "L621:host_vars_in",
+          "name": "host_vars_in",
+          "line": 621,
+          "end_line": 623,
+          "has_body": true,
+          "signature": "pub fn host_vars_in(dir: &Path) -> impl Iterator<Item = (OsString, OsString)>",
+          "body_sha256": "a524178814dce26f4fdcbf111e8798a08ca853e84b8a46e9e081c51b20ca67e2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "host_vars_in",
+          "is_test": false
+        },
+        {
+          "id": "L627:host_var_os",
+          "name": "host_var_os",
+          "line": 627,
+          "end_line": 629,
+          "has_body": true,
+          "signature": "pub fn host_var_os(key: impl AsRef<OsStr>) -> Option<OsString>",
+          "body_sha256": "0ed3158aaed9168ede2fb1133c2ceb9d9d5078ff08f5f6c072b25719210b2701",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "host_var_os",
+          "is_test": false
+        },
+        {
+          "id": "L632:host_var_os_in",
+          "name": "host_var_os_in",
+          "line": 632,
+          "end_line": 634,
+          "has_body": true,
+          "signature": "pub fn host_var_os_in(dir: &Path, key: impl AsRef<OsStr>) -> Option<OsString>",
+          "body_sha256": "d7d54e6e30315d42df3d3623507e7c6a96d2f3a751cb15a3b904d4f68bd428bd",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "host_var_os_in",
+          "is_test": false
+        },
+        {
+          "id": "L636:host_var_os_for",
+          "name": "host_var_os_for",
+          "line": 636,
+          "end_line": 641,
+          "has_body": true,
+          "signature": "fn host_var_os_for(dir: Option<&Path>, key: &OsStr) -> Option<OsString>",
+          "body_sha256": "7583d46717e2a4444d14def6bfd28b52f8dc0a304b875b47c9000483e1325d40",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "host_var_os_for",
+          "is_test": false
+        },
+        {
+          "id": "L644:apply_changes",
+          "name": "apply_changes",
+          "line": 644,
+          "end_line": 660,
+          "has_body": true,
+          "signature": "fn apply_changes(\n    mut vars: Vec<(OsString, OsString)>,\n    changes: &[(OsString, Option<OsString>)],\n) -> Vec<(OsString, OsString)>",
+          "body_sha256": "c75f6fe79c5b34f566a11436a7a02391a0e7bb855d629c4e437797d477b214e1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "apply_changes",
+          "is_test": false
+        },
+        {
+          "id": "L664:child_env_changes",
+          "name": "child_env_changes",
+          "line": 664,
+          "end_line": 679,
+          "has_body": true,
+          "signature": "fn child_env_changes(dir: Option<&Path>) -> Vec<(OsString, Option<OsString>)>",
+          "body_sha256": "a990de5941a7a37669ee83abdbc289776aeac04c525d4a627e2872763d91730e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "child_env_changes",
+          "is_test": false
+        },
+        {
+          "id": "L682:appimage_fixes",
+          "name": "appimage_fixes",
+          "line": 682,
+          "end_line": 687,
+          "has_body": true,
+          "signature": "fn appimage_fixes() -> Vec<(OsString, Option<OsString>)>",
+          "body_sha256": "c4aecd14a8664bc1646cad085318ba39d7e4ea5e0b3ceca7068c9844c7adb278",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "appimage_fixes",
+          "is_test": false
+        },
+        {
+          "id": "L698:appimage_env_fixes",
+          "name": "appimage_env_fixes",
+          "line": 698,
+          "end_line": 733,
+          "has_body": true,
+          "signature": "fn appimage_env_fixes(vars: &[(OsString, OsString)]) -> Vec<(OsString, Option<OsString>)>",
+          "body_sha256": "8873289a1ba64fb59c31091851c2f19d83a8fc5ea1d7fded5c8b438bcc485a0d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "appimage_env_fixes",
+          "is_test": false
+        },
+        {
+          "id": "L743:set_shell_env",
+          "name": "set_shell_env",
+          "line": 743,
+          "end_line": 745,
+          "has_body": true,
+          "signature": "pub fn set_shell_env(vars: Vec<(OsString, OsString)>)",
+          "body_sha256": "d3289d16f52e44d761a5d869bb32a159fd5769e39df7b24ecfccf913bce15e64",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "set_shell_env",
+          "is_test": false
+        },
+        {
+          "id": "L748:login_env",
+          "name": "login_env",
+          "line": 748,
+          "end_line": 750,
+          "has_body": true,
+          "signature": "pub fn login_env() -> Option<Vars>",
+          "body_sha256": "c0b8bc43f502113ba065f56591af365725443baf844d8a914c5047eabe128bed",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "login_env",
+          "is_test": false
+        },
+        {
+          "id": "L756:shell_env",
+          "name": "shell_env",
+          "line": 756,
+          "end_line": 758,
+          "has_body": true,
+          "signature": "pub fn shell_env() -> impl Iterator<Item = (OsString, OsString)>",
+          "body_sha256": "a25f9b15d61f297119cf6a6de8368352b6d885401e52589a54e702efe11596a9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "shell_env",
+          "is_test": false
+        },
+        {
+          "id": "L762:shell_env_in",
+          "name": "shell_env_in",
+          "line": 762,
+          "end_line": 764,
+          "has_body": true,
+          "signature": "pub fn shell_env_in(dir: &Path) -> impl Iterator<Item = (OsString, OsString)>",
+          "body_sha256": "b4fa8370b1b4710cb30a6b2386e60f805ca966f2111cfcfdd8bb7729c34b7d9c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "shell_env_in",
+          "is_test": false
+        },
+        {
+          "id": "L766:shell_env_for",
+          "name": "shell_env_for",
+          "line": 766,
+          "end_line": 780,
+          "has_body": true,
+          "signature": "fn shell_env_for(dir: Option<&Path>) -> impl Iterator<Item = (OsString, OsString)>",
+          "body_sha256": "473b9870a29f99a912df8208c22f9962f1d002422b59e1c217fecc457ffc4be7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "shell_env_for",
+          "is_test": false
+        },
+        {
+          "id": "L786:set_env_overlay",
+          "name": "set_env_overlay",
+          "line": 786,
+          "end_line": 788,
+          "has_body": true,
+          "signature": "pub fn set_env_overlay(changes: Vec<(OsString, Option<OsString>)>)",
+          "body_sha256": "d696af122941521f4f07df84d48de22cd7fab1f612c90122737859c93c239c35",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "set_env_overlay",
+          "is_test": false
+        },
+        {
+          "id": "L791:env_overlay",
+          "name": "env_overlay",
+          "line": 791,
+          "end_line": 793,
+          "has_body": true,
+          "signature": "pub fn env_overlay() -> Changes",
+          "body_sha256": "4cb7b7e600c22d4ef77155e1e35e5aa7a50bc2f6eb582cf682d1d5c75e65555c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "env_overlay",
+          "is_test": false
+        },
+        {
+          "id": "L800:executable_names",
+          "name": "executable_names",
+          "line": 800,
+          "end_line": 816,
+          "has_body": true,
+          "signature": "pub fn executable_names(name: &str, windows: bool, pathext: Option<&str>) -> Vec<String>",
+          "body_sha256": "50603a31fa1ad4a3ca25e0af2d32123ac4eb1f4f5beaf247d617e1ddbb48d23b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "executable_names",
+          "is_test": false
+        },
+        {
+          "id": "L819:find_executable_in",
+          "name": "find_executable_in",
+          "line": 819,
+          "end_line": 829,
+          "has_body": true,
+          "signature": "pub fn find_executable_in(\n    name: &str,\n    search: &OsStr,\n    windows: bool,\n    pathext: Option<&str>,\n) -> Option<std::path::PathBuf>",
+          "body_sha256": "631070aef3cc44ce1f15ff43f78f5b63367b7c84716fad1ccd2ad6edd3e7a7b9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "find_executable_in",
+          "is_test": false
+        },
+        {
+          "id": "L834:needs_sh",
+          "name": "needs_sh",
+          "line": 834,
+          "end_line": 850,
+          "has_body": true,
+          "signature": "pub fn needs_sh(program: &std::path::Path) -> bool",
+          "body_sha256": "f30c90dedf6a83b7c7e4916aaaeeef6f5c24c4f120ee4a9e7147cd6b902f3cd2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "needs_sh",
+          "is_test": false
+        },
+        {
+          "id": "L853:find_executable",
+          "name": "find_executable",
+          "line": 853,
+          "end_line": 856,
+          "has_body": true,
+          "signature": "pub fn find_executable(name: &str, search: &OsStr) -> Option<std::path::PathBuf>",
+          "body_sha256": "f9a9a99ebecd31df1fc17cc48f2533f3a55c25e994c8d977dcad8d76dd31f7e4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "find_executable",
+          "is_test": false
+        },
+        {
+          "id": "L864:user_path",
+          "name": "user_path",
+          "line": 864,
+          "end_line": 881,
+          "has_body": true,
+          "signature": "#[cfg(windows)]\npub fn user_path() -> Option<OsString>",
+          "body_sha256": "2fc1514d7a5d8ebe7840f0dfd751411f2820f9422abd265eb0d80c4b00c9f3b5",
+          "attributes": [
+            "[cfg(windows)]"
+          ],
+          "scope": [],
+          "qualified_name": "user_path",
+          "is_test": false
+        },
+        {
+          "id": "L868:wide",
+          "name": "wide",
+          "line": 868,
+          "end_line": 870,
+          "has_body": true,
+          "signature": "fn wide(s: &str) -> Vec<u16>",
+          "body_sha256": "b061dbcba3f5c984abdbcb17ad1e1fc6d4fed9f4e709e57fa2c749867c2efc80",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "function",
+              "name": "user_path",
+              "line": 864
+            }
+          ],
+          "qualified_name": "user_path::wide",
+          "is_test": false
+        },
+        {
+          "id": "L893:read_registry_string",
+          "name": "read_registry_string",
+          "line": 893,
+          "end_line": 922,
+          "has_body": true,
+          "signature": "#[cfg(windows)]\nfn read_registry_string(key: windows_sys::Win32::System::Registry::HKEY, name: &[u16]) -> Option<String>",
+          "body_sha256": "8cf8af4613b94af7641ae8cc351ecce3f2626897d93e43b36f946bf7adea3631",
+          "attributes": [
+            "[cfg(windows)]"
+          ],
+          "scope": [],
+          "qualified_name": "read_registry_string",
+          "is_test": false
+        },
+        {
+          "id": "L926:user_path",
+          "name": "user_path",
+          "line": 926,
+          "end_line": 928,
+          "has_body": true,
+          "signature": "#[cfg(not(windows))]\npub fn user_path() -> Option<OsString>",
+          "body_sha256": "d129dc5465aa4136dfd03ea4e8025c438709f48daeaf8646ce8499ef1cd24394",
+          "attributes": [
+            "[cfg(not(windows))]"
+          ],
+          "scope": [],
+          "qualified_name": "user_path",
+          "is_test": false
+        },
+        {
+          "id": "L931:with_user_path",
+          "name": "with_user_path",
+          "line": 931,
+          "end_line": 933,
+          "has_body": true,
+          "signature": "pub fn with_user_path(path: &OsStr) -> OsString",
+          "body_sha256": "1b2926b7822f954af755548f33481e765ef6c298da37805232daf7fa36f04365",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "with_user_path",
+          "is_test": false
+        },
+        {
+          "id": "L935:append_path_entries",
+          "name": "append_path_entries",
+          "line": 935,
+          "end_line": 943,
+          "has_body": true,
+          "signature": "fn append_path_entries(path: &OsStr, extra: &OsStr) -> OsString",
+          "body_sha256": "eced12d92bfcf959be0fc088cecce793e9e14a13dfa018d5c5aa3d336c583a0d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "append_path_entries",
+          "is_test": false
+        },
+        {
+          "id": "L950:process_alive_tells_live_from_dead_pids",
+          "name": "process_alive_tells_live_from_dead_pids",
+          "line": 950,
+          "end_line": 965,
+          "has_body": true,
+          "signature": "#[test]\n    fn process_alive_tells_live_from_dead_pids()",
+          "body_sha256": "1b9231ecfec708481fa798c57298d4693c1bb89397adb535dc61e8842967b22e",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::process_alive_tells_live_from_dead_pids",
+          "is_test": true
+        },
+        {
+          "id": "L969:batch_launch_keeps_runtime_paths_when_cmd_would_drop_path",
+          "name": "batch_launch_keeps_runtime_paths_when_cmd_would_drop_path",
+          "line": 969,
+          "end_line": 1003,
+          "has_body": true,
+          "signature": "#[cfg(windows)]\n    #[test]\n    fn batch_launch_keeps_runtime_paths_when_cmd_would_drop_path()",
+          "body_sha256": "4b6922f7884910d0e2de6f06d95a14429693b290a91d15c75bcfbf09f08b0be3",
+          "attributes": [
+            "[cfg(windows)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::batch_launch_keeps_runtime_paths_when_cmd_would_drop_path",
+          "is_test": true
+        },
+        {
+          "id": "L1007:process_alive_rejects_ids_that_are_not_a_single_process",
+          "name": "process_alive_rejects_ids_that_are_not_a_single_process",
+          "line": 1007,
+          "end_line": 1009,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn process_alive_rejects_ids_that_are_not_a_single_process()",
+          "body_sha256": "76082870493aae200f5db6598354c9a32166999eb8ae2c9355491a8dd66a4d83",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::process_alive_rejects_ids_that_are_not_a_single_process",
+          "is_test": true
+        },
+        {
+          "id": "L1013:kill_tree_of_reaches_what_the_child_started",
+          "name": "kill_tree_of_reaches_what_the_child_started",
+          "line": 1013,
+          "end_line": 1031,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn kill_tree_of_reaches_what_the_child_started()",
+          "body_sha256": "2e477eb4220d10aacf9bc096cd28bbed9d6f817a486ebf73efc9b66a4f11ffd8",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::kill_tree_of_reaches_what_the_child_started",
+          "is_test": true
+        },
+        {
+          "id": "L1035:user_path_reads_the_current_users_path",
+          "name": "user_path_reads_the_current_users_path",
+          "line": 1035,
+          "end_line": 1042,
+          "has_body": true,
+          "signature": "#[cfg(windows)]\n    #[test]\n    fn user_path_reads_the_current_users_path()",
+          "body_sha256": "16df59efd98845d42a37f54422d42bd3d7e6ee9ea5153da3902e9264c3b7076d",
+          "attributes": [
+            "[cfg(windows)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::user_path_reads_the_current_users_path",
+          "is_test": true
+        },
+        {
+          "id": "L1046:registry_strings_expand_and_stay_terminator_free",
+          "name": "registry_strings_expand_and_stay_terminator_free",
+          "line": 1046,
+          "end_line": 1132,
+          "has_body": true,
+          "signature": "#[cfg(windows)]\n    #[test]\n    fn registry_strings_expand_and_stay_terminator_free()",
+          "body_sha256": "5817d3156758e542925f45e39300c92bf4a1e013ecf091efbca436dd0392e613",
+          "attributes": [
+            "[cfg(windows)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::registry_strings_expand_and_stay_terminator_free",
+          "is_test": true
+        },
+        {
+          "id": "L1053:wide",
+          "name": "wide",
+          "line": 1053,
+          "end_line": 1055,
+          "has_body": true,
+          "signature": "fn wide(s: &str) -> Vec<u16>",
+          "body_sha256": "d7d67cd7d06ee3198710e0f4f4ee91f8395aaafa77b242816be0f63c73fa7cd7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            },
+            {
+              "kind": "function",
+              "name": "registry_strings_expand_and_stay_terminator_free",
+              "line": 1046
+            }
+          ],
+          "qualified_name": "tests::registry_strings_expand_and_stay_terminator_free::wide",
+          "is_test": true
+        },
+        {
+          "id": "L1064:drop",
+          "name": "drop",
+          "line": 1064,
+          "end_line": 1074,
+          "has_body": true,
+          "signature": "fn drop(&mut self)",
+          "body_sha256": "356d4297edeeda0e33aaf18b24517a85fb7dd0bcaaea67a264018cd645a4a0b5",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            },
+            {
+              "kind": "function",
+              "name": "registry_strings_expand_and_stay_terminator_free",
+              "line": 1046
+            },
+            {
+              "kind": "impl",
+              "name": "TestState",
+              "line": 1063,
+              "trait": "Drop"
+            }
+          ],
+          "qualified_name": "tests::registry_strings_expand_and_stay_terminator_free::TestState::drop",
+          "is_test": true
+        },
+        {
+          "id": "L1135:append_path_entries_keeps_the_order_and_adds_what_is_missing",
+          "name": "append_path_entries_keeps_the_order_and_adds_what_is_missing",
+          "line": 1135,
+          "end_line": 1139,
+          "has_body": true,
+          "signature": "#[test]\n    fn append_path_entries_keeps_the_order_and_adds_what_is_missing()",
+          "body_sha256": "91e94c2c808496f075eec0abf0bb417b31e68e27597282e161626895da86f408",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::append_path_entries_keeps_the_order_and_adds_what_is_missing",
+          "is_test": true
+        },
+        {
+          "id": "L1142:shell_env_adds_only_what_the_process_lacks_and_the_overlay_wins",
+          "name": "shell_env_adds_only_what_the_process_lacks_and_the_overlay_wins",
+          "line": 1142,
+          "end_line": 1177,
+          "has_body": true,
+          "signature": "#[test]\n    fn shell_env_adds_only_what_the_process_lacks_and_the_overlay_wins()",
+          "body_sha256": "479f9d94499962b94ee3d99ca2ca1b952f6534f6521fdfc9340e0bd0073aa889",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::shell_env_adds_only_what_the_process_lacks_and_the_overlay_wins",
+          "is_test": true
+        },
+        {
+          "id": "L1180:a_child_inside_a_project_gets_its_environment",
+          "name": "a_child_inside_a_project_gets_its_environment",
+          "line": 1180,
+          "end_line": 1218,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_child_inside_a_project_gets_its_environment()",
+          "body_sha256": "dc6b577321a199e2e2e0302d8f93011010ceead95610d072478120723e1e7dbc",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::a_child_inside_a_project_gets_its_environment",
+          "is_test": true
+        },
+        {
+          "id": "L1221:changes_apply_in_order",
+          "name": "changes_apply_in_order",
+          "line": 1221,
+          "end_line": 1227,
+          "has_body": true,
+          "signature": "#[test]\n    fn changes_apply_in_order()",
+          "body_sha256": "11d6652f731d2894ea6af8305dcef1f35cb8e04f38790428d3cd23f8349faa35",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::changes_apply_in_order",
+          "is_test": true
+        },
+        {
+          "id": "L1229:env",
+          "name": "env",
+          "line": 1229,
+          "end_line": 1231,
+          "has_body": true,
+          "signature": "fn env(pairs: &[(&str, &str)]) -> Vec<(OsString, OsString)>",
+          "body_sha256": "722b53760bb971a4d2ce823a1202fc7dcf6f5838ea440ac07e605d8fff1dbcff",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::env",
+          "is_test": true
+        },
+        {
+          "id": "L1233:fixes",
+          "name": "fixes",
+          "line": 1233,
+          "end_line": 1238,
+          "has_body": true,
+          "signature": "fn fixes(pairs: &[(&str, &str)]) -> Vec<(String, Option<String>)>",
+          "body_sha256": "60a83ec9dd8d023ac227c68185a9a57b4e402cc57a3991c615c83f8b2268023b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::fixes",
+          "is_test": true
+        },
+        {
+          "id": "L1240:fix",
+          "name": "fix",
+          "line": 1240,
+          "end_line": 1242,
+          "has_body": true,
+          "signature": "fn fix(name: &str, value: Option<&str>) -> (String, Option<String>)",
+          "body_sha256": "02f89d33149db345e79fe0b49a468df073839f351ba92caa64893e493315cfef",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::fix",
+          "is_test": true
+        },
+        {
+          "id": "L1245:appimage_entries_are_dropped_and_host_entries_kept",
+          "name": "appimage_entries_are_dropped_and_host_entries_kept",
+          "line": 1245,
+          "end_line": 1266,
+          "has_body": true,
+          "signature": "#[test]\n    fn appimage_entries_are_dropped_and_host_entries_kept()",
+          "body_sha256": "1adf67c0b23314c027ae6a4ba6cdfcd85060027cd9fe5909f669c937ccf889e0",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::appimage_entries_are_dropped_and_host_entries_kept",
+          "is_test": true
+        },
+        {
+          "id": "L1269:entries_of_a_previous_updates_mount_are_dropped",
+          "name": "entries_of_a_previous_updates_mount_are_dropped",
+          "line": 1269,
+          "end_line": 1287,
+          "has_body": true,
+          "signature": "#[test]\n    fn entries_of_a_previous_updates_mount_are_dropped()",
+          "body_sha256": "a46c0ffedaa792e86353959876df0f7f50f43234e0268949e8e044ffd0cdd79f",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::entries_of_a_previous_updates_mount_are_dropped",
+          "is_test": true
+        },
+        {
+          "id": "L1290:variables_left_empty_are_removed",
+          "name": "variables_left_empty_are_removed",
+          "line": 1290,
+          "end_line": 1321,
+          "has_body": true,
+          "signature": "#[test]\n    fn variables_left_empty_are_removed()",
+          "body_sha256": "e42e74bed07d2a699d31982619647457a2f3e75a6336cc726a1254a1d09a34f9",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::variables_left_empty_are_removed",
+          "is_test": true
+        },
+        {
+          "id": "L1324:a_saved_original_value_wins",
+          "name": "a_saved_original_value_wins",
+          "line": 1324,
+          "end_line": 1336,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_saved_original_value_wins()",
+          "body_sha256": "7aa2aa39cf561ee2e9f73ec642f3bad3bd52b0fdf979344977dae1432f3c87a4",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::a_saved_original_value_wins",
+          "is_test": true
+        },
+        {
+          "id": "L1339:outside_an_appimage_nothing_changes",
+          "name": "outside_an_appimage_nothing_changes",
+          "line": 1339,
+          "end_line": 1344,
+          "has_body": true,
+          "signature": "#[test]\n    fn outside_an_appimage_nothing_changes()",
+          "body_sha256": "8aa8342a6dd789192afed74716bebaafc670781fe2cedea2413a84381b8946df",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::outside_an_appimage_nothing_changes",
+          "is_test": true
+        },
+        {
+          "id": "L1347:host_env_keeps_what_the_call_site_set",
+          "name": "host_env_keeps_what_the_call_site_set",
+          "line": 1347,
+          "end_line": 1352,
+          "has_body": true,
+          "signature": "#[test]\n    fn host_env_keeps_what_the_call_site_set()",
+          "body_sha256": "6832231a1d20c8e5bedbe792e5c50986e2bf81103f68d580dcd2f36cfe834107",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::host_env_keeps_what_the_call_site_set",
+          "is_test": true
+        },
+        {
+          "id": "L1355:unix_uses_the_name_as_is",
+          "name": "unix_uses_the_name_as_is",
+          "line": 1355,
+          "end_line": 1357,
+          "has_body": true,
+          "signature": "#[test]\n    fn unix_uses_the_name_as_is()",
+          "body_sha256": "01736e5b430ea2e5658e2fd8285e1edd6219c018b1f70c57e5f70ee262f2b4af",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::unix_uses_the_name_as_is",
+          "is_test": true
+        },
+        {
+          "id": "L1360:windows_appends_pathext_extensions",
+          "name": "windows_appends_pathext_extensions",
+          "line": 1360,
+          "end_line": 1372,
+          "has_body": true,
+          "signature": "#[test]\n    fn windows_appends_pathext_extensions()",
+          "body_sha256": "ce0a9958f0bc2b811150c7c8a179f76b5f7dddb52708cbc15acea22a1f35a237",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::windows_appends_pathext_extensions",
+          "is_test": true
+        },
+        {
+          "id": "L1375:finds_batch_files_and_skips_extensionless_scripts_on_windows",
+          "name": "finds_batch_files_and_skips_extensionless_scripts_on_windows",
+          "line": 1375,
+          "end_line": 1391,
+          "has_body": true,
+          "signature": "#[test]\n    fn finds_batch_files_and_skips_extensionless_scripts_on_windows()",
+          "body_sha256": "7d85e9bd41442a33cc65fc40105788574ea8b71c405064696c3b1c2e253802ab",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::finds_batch_files_and_skips_extensionless_scripts_on_windows",
+          "is_test": true
+        },
+        {
+          "id": "L1394:find_executable_finds_bare_names_on_the_given_path",
+          "name": "find_executable_finds_bare_names_on_the_given_path",
+          "line": 1394,
+          "end_line": 1410,
+          "has_body": true,
+          "signature": "#[test]\n    fn find_executable_finds_bare_names_on_the_given_path()",
+          "body_sha256": "2d3541ed9af90d515b6292cb5597b74cc76dd912bee560d545455feb60eb9f91",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::find_executable_finds_bare_names_on_the_given_path",
+          "is_test": true
+        },
+        {
+          "id": "L1414:process_tree_lists_the_child_of_a_shell",
+          "name": "process_tree_lists_the_child_of_a_shell",
+          "line": 1414,
+          "end_line": 1429,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn process_tree_lists_the_child_of_a_shell()",
+          "body_sha256": "5a5e3e5eacd62434ea12237cfb7b7554e9ecd8716af13e22b4ccf7876a7b9fb7",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            }
+          ],
+          "qualified_name": "tests::process_tree_lists_the_child_of_a_shell",
+          "is_test": true
+        },
+        {
+          "id": "L1439:start",
+          "name": "start",
+          "line": 1439,
+          "end_line": 1449,
+          "has_body": true,
+          "signature": "fn start(script: &str, ready: &Path) -> Child",
+          "body_sha256": "b477705cdc2839f30556a11624257f11279c48a4ef390f57fa5e543eaa273772",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "kill_tests",
+              "line": 1433
+            }
+          ],
+          "qualified_name": "kill_tests::start",
+          "is_test": true
+        },
+        {
+          "id": "L1451:assert_gone",
+          "name": "assert_gone",
+          "line": 1451,
+          "end_line": 1458,
+          "has_body": true,
+          "signature": "fn assert_gone(pid: libc::pid_t)",
+          "body_sha256": "8bab4e9daec148f77938d3261ea3de778ba53815ab11f246487edda237c9e7d8",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "kill_tests",
+              "line": 1433
+            }
+          ],
+          "qualified_name": "kill_tests::assert_gone",
+          "is_test": true
+        },
+        {
+          "id": "L1461:kill_tree_kills_what_the_child_started",
+          "name": "kill_tree_kills_what_the_child_started",
+          "line": 1461,
+          "end_line": 1470,
+          "has_body": true,
+          "signature": "#[test]\n    fn kill_tree_kills_what_the_child_started()",
+          "body_sha256": "67c712c325114d7e90386a60cf05827387c39a7f3614f577355225b332aa847e",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "kill_tests",
+              "line": 1433
+            }
+          ],
+          "qualified_name": "kill_tests::kill_tree_kills_what_the_child_started",
+          "is_test": true
+        },
+        {
+          "id": "L1473:terminate_tree_lets_the_child_clean_up",
+          "name": "terminate_tree_lets_the_child_clean_up",
+          "line": 1473,
+          "end_line": 1485,
+          "has_body": true,
+          "signature": "#[test]\n    fn terminate_tree_lets_the_child_clean_up()",
+          "body_sha256": "a3d1ed3fcb1fb1ef63f39a65785987b59e4450d381e28a72e6b750edeb4e01ed",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "kill_tests",
+              "line": 1433
+            }
+          ],
+          "qualified_name": "kill_tests::terminate_tree_lets_the_child_clean_up",
+          "is_test": true
+        },
+        {
+          "id": "L1488:terminate_tree_still_kills_a_child_that_ignores_sigterm",
+          "name": "terminate_tree_still_kills_a_child_that_ignores_sigterm",
+          "line": 1488,
+          "end_line": 1497,
+          "has_body": true,
+          "signature": "#[test]\n    fn terminate_tree_still_kills_a_child_that_ignores_sigterm()",
+          "body_sha256": "8fe752f10038f8483a10b038cd481715ace555434d35909084059d591b71bba3",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "kill_tests",
+              "line": 1433
+            }
+          ],
+          "qualified_name": "kill_tests::terminate_tree_still_kills_a_child_that_ignores_sigterm",
+          "is_test": true
+        },
+        {
+          "id": "L1509:launch_tree",
+          "name": "launch_tree",
+          "line": 1509,
+          "end_line": 1517,
+          "has_body": true,
+          "signature": "fn launch_tree() -> (std::process::Child, Job, ProcessTree)",
+          "body_sha256": "da6b172715a517c917757f15526a96ba618b5565dfe25c8c4b4ae3179b54c627",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "job_tests",
+              "line": 1501
+            }
+          ],
+          "qualified_name": "job_tests::launch_tree",
+          "is_test": true
+        },
+        {
+          "id": "L1521:assert_gone",
+          "name": "assert_gone",
+          "line": 1521,
+          "end_line": 1527,
+          "has_body": true,
+          "signature": "fn assert_gone(tree: &ProcessTree)",
+          "body_sha256": "17f277446c2da244f5f9e5f96c79069030e4648a00e600501737c2e953cf6977",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "job_tests",
+              "line": 1501
+            }
+          ],
+          "qualified_name": "job_tests::assert_gone",
+          "is_test": true
+        },
+        {
+          "id": "L1530:job_terminates_the_tree_the_root_started",
+          "name": "job_terminates_the_tree_the_root_started",
+          "line": 1530,
+          "end_line": 1539,
+          "has_body": true,
+          "signature": "#[test]\n    fn job_terminates_the_tree_the_root_started()",
+          "body_sha256": "c7ce6c43c5d8199b6db940260be3361aaef88b7048b12638f7c21c58841a148f",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "job_tests",
+              "line": 1501
+            }
+          ],
+          "qualified_name": "job_tests::job_terminates_the_tree_the_root_started",
+          "is_test": true
+        },
+        {
+          "id": "L1542:a_later_spawned_root_joins_the_job",
+          "name": "a_later_spawned_root_joins_the_job",
+          "line": 1542,
+          "end_line": 1553,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_later_spawned_root_joins_the_job()",
+          "body_sha256": "066019926bad31de740a68f894601f67f122f23956ad18a26337e87dceb9e4a9",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "job_tests",
+              "line": 1501
+            }
+          ],
+          "qualified_name": "job_tests::a_later_spawned_root_joins_the_job",
+          "is_test": true
+        },
+        {
+          "id": "L1556:a_dead_pid_makes_no_job",
+          "name": "a_dead_pid_makes_no_job",
+          "line": 1556,
+          "end_line": 1560,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_dead_pid_makes_no_job()",
+          "body_sha256": "e896e8c6a96f3548b99e80e1f320215d3ed265cb163a14bff244b1aff379e63d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "job_tests",
+              "line": 1501
+            }
+          ],
+          "qualified_name": "job_tests::a_dead_pid_makes_no_job",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L9:ASKPASS_PORT_ENV",
+          "name": "ASKPASS_PORT_ENV",
+          "kind": "const",
+          "line": 9,
+          "end_line": 9,
+          "attributes": [],
+          "signature": "pub const ASKPASS_PORT_ENV: &str = \"OPENIDEA_ASKPASS_PORT\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "ASKPASS_PORT_ENV",
+          "is_test": false
+        },
+        {
+          "id": "L11:ASKPASS_SILENT_ENV",
+          "name": "ASKPASS_SILENT_ENV",
+          "kind": "const",
+          "line": 11,
+          "end_line": 11,
+          "attributes": [],
+          "signature": "pub const ASKPASS_SILENT_ENV: &str = \"OPENIDEA_ASKPASS_SILENT\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "ASKPASS_SILENT_ENV",
+          "is_test": false
+        },
+        {
+          "id": "L17:CREATE_NO_WINDOW",
+          "name": "CREATE_NO_WINDOW",
+          "kind": "const",
+          "line": 17,
+          "end_line": 17,
+          "attributes": [],
+          "signature": "pub const CREATE_NO_WINDOW: u32 = 0x0800_0000",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "CREATE_NO_WINDOW",
+          "is_test": false
+        },
+        {
+          "id": "L46:CMD_ENV_LIMIT",
+          "name": "CMD_ENV_LIMIT",
+          "kind": "const",
+          "line": 46,
+          "end_line": 46,
+          "attributes": [],
+          "signature": "const CMD_ENV_LIMIT: usize = 8191",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "compact_batch_path",
+              "line": 41
+            }
+          ],
+          "qualified_name": "compact_batch_path::CMD_ENV_LIMIT",
+          "is_test": false
+        },
+        {
+          "id": "L241:TREE_EXIT_WAIT",
+          "name": "TREE_EXIT_WAIT",
+          "kind": "const",
+          "line": 241,
+          "end_line": 241,
+          "attributes": [
+            "[cfg(windows)]"
+          ],
+          "signature": "#[cfg(windows)]\nconst TREE_EXIT_WAIT: Duration = Duration::from_secs(5)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "TREE_EXIT_WAIT",
+          "is_test": false
+        },
+        {
+          "id": "L271:windows_tree",
+          "name": "windows_tree",
+          "kind": "mod",
+          "line": 271,
+          "end_line": 390,
+          "attributes": [
+            "[cfg(windows)]"
+          ],
+          "signature": "#[cfg(windows)]\nmod windows_tree",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "windows_tree",
+          "is_test": false
+        },
+        {
+          "id": "L285:ProcessTree",
+          "name": "ProcessTree",
+          "kind": "struct",
+          "line": 285,
+          "end_line": 287,
+          "attributes": [],
+          "signature": "pub struct ProcessTree",
+          "has_body": true,
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_tree",
+              "line": 271
+            }
+          ],
+          "qualified_name": "windows_tree::ProcessTree",
+          "is_test": false
+        },
+        {
+          "id": "L400:windows_job",
+          "name": "windows_job",
+          "kind": "mod",
+          "line": 400,
+          "end_line": 568,
+          "attributes": [
+            "[cfg(windows)]"
+          ],
+          "signature": "#[cfg(windows)]\nmod windows_job",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "windows_job",
+          "is_test": false
+        },
+        {
+          "id": "L417:Job",
+          "name": "Job",
+          "kind": "struct",
+          "line": 417,
+          "end_line": 417,
+          "attributes": [],
+          "signature": "pub struct Job(OwnedHandle)",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "windows_job",
+              "line": 400
+            }
+          ],
+          "qualified_name": "windows_job::Job",
+          "is_test": false
+        },
+        {
+          "id": "L690:APPIMAGE_LAUNCH_VARS",
+          "name": "APPIMAGE_LAUNCH_VARS",
+          "kind": "const",
+          "line": 690,
+          "end_line": 690,
+          "attributes": [],
+          "signature": "const APPIMAGE_LAUNCH_VARS: [&str; 4] = [\"APPDIR\", \"APPIMAGE\", \"ARGV0\", \"OWD\"]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "APPIMAGE_LAUNCH_VARS",
+          "is_test": false
+        },
+        {
+          "id": "L735:Vars",
+          "name": "Vars",
+          "kind": "type",
+          "line": 735,
+          "end_line": 735,
+          "attributes": [],
+          "signature": "type Vars = Arc<Vec<(OsString, OsString)>>",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "Vars",
+          "is_test": false
+        },
+        {
+          "id": "L736:Changes",
+          "name": "Changes",
+          "kind": "type",
+          "line": 736,
+          "end_line": 736,
+          "attributes": [],
+          "signature": "type Changes = Arc<Vec<(OsString, Option<OsString>)>>",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "Changes",
+          "is_test": false
+        },
+        {
+          "id": "L738:SHELL_ENV",
+          "name": "SHELL_ENV",
+          "kind": "static",
+          "line": 738,
+          "end_line": 738,
+          "attributes": [],
+          "signature": "static SHELL_ENV: RwLock<Option<Vars>> = RwLock::new(None)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "SHELL_ENV",
+          "is_test": false
+        },
+        {
+          "id": "L739:OVERLAY",
+          "name": "OVERLAY",
+          "kind": "static",
+          "line": 739,
+          "end_line": 739,
+          "attributes": [],
+          "signature": "static OVERLAY: RwLock<Option<Changes>> = RwLock::new(None)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "OVERLAY",
+          "is_test": false
+        },
+        {
+          "id": "L795:DEFAULT_PATHEXT",
+          "name": "DEFAULT_PATHEXT",
+          "kind": "const",
+          "line": 795,
+          "end_line": 795,
+          "attributes": [],
+          "signature": "const DEFAULT_PATHEXT: &str = \".COM;.EXE;.BAT;.CMD\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "DEFAULT_PATHEXT",
+          "is_test": false
+        },
+        {
+          "id": "L897:FLAGS",
+          "name": "FLAGS",
+          "kind": "const",
+          "line": 897,
+          "end_line": 897,
+          "attributes": [],
+          "signature": "const FLAGS: u32 = RRF_RT_REG_SZ | RRF_RT_REG_EXPAND_SZ",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "read_registry_string",
+              "line": 893
+            }
+          ],
+          "qualified_name": "read_registry_string::FLAGS",
+          "is_test": false
+        },
+        {
+          "id": "L946:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 946,
+          "end_line": 1430,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        },
+        {
+          "id": "L1057:TestState",
+          "name": "TestState",
+          "kind": "struct",
+          "line": 1057,
+          "end_line": 1062,
+          "attributes": [],
+          "signature": "struct TestState",
+          "has_body": true,
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 946
+            },
+            {
+              "kind": "function",
+              "name": "registry_strings_expand_and_stay_terminator_free",
+              "line": 1046
+            }
+          ],
+          "qualified_name": "tests::registry_strings_expand_and_stay_terminator_free::TestState",
+          "is_test": true
+        },
+        {
+          "id": "L1433:kill_tests",
+          "name": "kill_tests",
+          "kind": "mod",
+          "line": 1433,
+          "end_line": 1498,
+          "attributes": [
+            "[cfg(all(test,unix))]"
+          ],
+          "signature": "#[cfg(all(test, unix))]\nmod kill_tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "kill_tests",
+          "is_test": true
+        },
+        {
+          "id": "L1501:job_tests",
+          "name": "job_tests",
+          "kind": "mod",
+          "line": 1501,
+          "end_line": 1561,
+          "attributes": [
+            "[cfg(all(test,windows))]"
+          ],
+          "signature": "#[cfg(all(test, windows))]\nmod job_tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "job_tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Child-process helpers shared by every crate that spawns tools.",
+          "sha256": "80c3249a5060fa167e56598a91497eb7446024a3d94bff550aec548d162275cf"
+        },
+        {
+          "id": 2,
+          "line": 10,
+          "end_line": 10,
+          "kind": "line",
+          "text": "/// The IDE's askpass helper may answer with saved credentials only.",
+          "sha256": "66a057b076a74269229d080c377724eef1236b5028154fdb88176e4740c28b06"
+        },
+        {
+          "id": 3,
+          "line": 15,
+          "end_line": 15,
+          "kind": "line",
+          "text": "/// Windows `CREATE_NO_WINDOW` creation flag, for call sites that combine it",
+          "sha256": "5400112c5202ca964ed15a6d1d5f1fa9eade1fa14f45acbb5856cd76433bd3c3"
+        },
+        {
+          "id": 4,
+          "line": 16,
+          "end_line": 16,
+          "kind": "line",
+          "text": "/// with other flags (and then call [`host_env`] themselves). Prefer [`prepare`] otherwise.",
+          "sha256": "fa6242bb0d05b8052c28bf6020ba2233c621b32a7ad9e3bca09f3281c2e8823d"
+        },
+        {
+          "id": 5,
+          "line": 19,
+          "end_line": 19,
+          "kind": "line",
+          "text": "/// Readies `cmd` for spawning any child (java, node, curl, git, a language server, ...).",
+          "sha256": "751e54d92fbb4ea984920d9b1c73e027d511575a00e86d37a7bfbf1921c83782"
+        },
+        {
+          "id": 6,
+          "line": 20,
+          "end_line": 20,
+          "kind": "line",
+          "text": "/// For a `tokio::process::Command`, pass `cmd.as_std_mut()`.",
+          "sha256": "3e0abfdffafcee7ecea688843a0c32cb0893b0444b3ba066bd4dfbe1a1debcce"
+        },
+        {
+          "id": 7,
+          "line": 21,
+          "end_line": 21,
+          "kind": "line",
+          "text": "///",
+          "sha256": "732c4e9711639ed1436dd90d3951ca347d737084fc0cea250eed823bef07d0f1"
+        },
+        {
+          "id": 8,
+          "line": 22,
+          "end_line": 22,
+          "kind": "line",
+          "text": "/// - Windows: release builds use the GUI subsystem, so without `CREATE_NO_WINDOW` every",
+          "sha256": "944d547fe4d32d00e2cb70c10c2de7aff3cfe7caa24674bcc4ff40b2d247c48e"
+        },
+        {
+          "id": 9,
+          "line": 23,
+          "end_line": 23,
+          "kind": "line",
+          "text": "///   console child flashes a `cmd` window. Batch files also need a PATH small enough for cmd.",
+          "sha256": "6ce9e1e04fa9da5d725e0b7ce664504e67011d6ac62e75e1ba6ce2c270c3fb7e"
+        },
+        {
+          "id": 10,
+          "line": 24,
+          "end_line": 24,
+          "kind": "line",
+          "text": "/// - Linux AppImage, reloaded and project variables: see [`host_env`].",
+          "sha256": "32e7934a7bb65b85f49c26a4fbe9975a87e58e4ed61ccfff5f0f68577bbf3ce7"
+        },
+        {
+          "id": 11,
+          "line": 25,
+          "end_line": 25,
+          "kind": "line",
+          "text": "///",
+          "sha256": "732c4e9711639ed1436dd90d3951ca347d737084fc0cea250eed823bef07d0f1"
+        },
+        {
+          "id": 12,
+          "line": 26,
+          "end_line": 26,
+          "kind": "line",
+          "text": "/// Explicit variables take precedence over the host environment. Call after setting",
+          "sha256": "866a51dd6e759fd593d2c6a4bb7c9f74af64a777a3455822346dae4441448996"
+        },
+        {
+          "id": 13,
+          "line": 27,
+          "end_line": 27,
+          "kind": "line",
+          "text": "/// `current_dir` and any explicit `PATH`, and before `env_clear`.",
+          "sha256": "fa80e935652cf229f3ec2a168cfaccb13f2767db437bc55a49074ed8b3b1788b"
+        },
+        {
+          "id": 14,
+          "line": 45,
+          "end_line": 45,
+          "kind": "line",
+          "text": "// Rust runs these files through cmd.exe, which drops inherited variables over this limit.",
+          "sha256": "5843637083cf76bb76380bb5bba5ab968c0b1b359bd3e7c81917a470af2b5e00"
+        },
+        {
+          "id": 15,
+          "line": 57,
+          "end_line": 57,
+          "kind": "line",
+          "text": "// The IDE includes possible locations of as-yet uninstalled tools. Prune paths that are",
+          "sha256": "0e483f78e5a7fda5c6a1bbdae8f1d79ca45f775c2aacf649dd766fb479e1a643"
+        },
+        {
+          "id": 16,
+          "line": 58,
+          "end_line": 58,
+          "kind": "line",
+          "text": "// missing now, keeping search precedence and leaving UNC and relative paths alone.",
+          "sha256": "998f8e15122d0ed8da75dff8f76302c9f7c26a8e9d3f4e8a11abb9866f1cec06"
+        },
+        {
+          "id": 17,
+          "line": 74,
+          "end_line": 74,
+          "kind": "line",
+          "text": "/// Starts the child as the leader of its own process group on Unix, so [`kill_tree`] and",
+          "sha256": "deab55c3c67ebbcfe6504187697c0e9be333f6b6cd83dae946046b4cc43f18ec"
+        },
+        {
+          "id": 18,
+          "line": 75,
+          "end_line": 75,
+          "kind": "line",
+          "text": "/// [`terminate_tree`] reach what it starts in turn (`gh` → `git`, `npm` → `node`, `mvnw` →",
+          "sha256": "875c3cbae5269db013827ca39368240163e6c34d909a1f0f28bdd0bb108a54e9"
+        },
+        {
+          "id": 19,
+          "line": 76,
+          "end_line": 76,
+          "kind": "line",
+          "text": "/// the JVM). A no-op elsewhere: on Windows the tree is found from the child's process id.",
+          "sha256": "58f323e176b28751a82e53101f1f50d035f7fd1a269ebdcc0e9b250bfcbc3d4e"
+        },
+        {
+          "id": 20,
+          "line": 86,
+          "end_line": 86,
+          "kind": "line",
+          "text": "/// Kills the child and everything it started, then reaps it.",
+          "sha256": "bde2223419a02ffcf0afd580a525e7eeace9bb5a24ef226f91ac53434a53e211"
+        },
+        {
+          "id": 21,
+          "line": 87,
+          "end_line": 87,
+          "kind": "line",
+          "text": "///",
+          "sha256": "732c4e9711639ed1436dd90d3951ca347d737084fc0cea250eed823bef07d0f1"
+        },
+        {
+          "id": 22,
+          "line": 88,
+          "end_line": 88,
+          "kind": "line",
+          "text": "/// - Unix: `SIGKILL` to its process group, so spawn it with [`own_group`].",
+          "sha256": "20cf8290fb6de61115eac85dcf3438468266348cffbd1a585ffdf618e80d91f9"
+        },
+        {
+          "id": 23,
+          "line": 89,
+          "end_line": 89,
+          "kind": "line",
+          "text": "/// - Windows: `taskkill /T /F`, which walks the tree from the child's process id, then a",
+          "sha256": "dd14a2f804944c7bb36568c8624c90bfd35e92277640a19cd6117181715a41ce"
+        },
+        {
+          "id": 24,
+          "line": 90,
+          "end_line": 90,
+          "kind": "line",
+          "text": "///   wait for what the child started to be gone.",
+          "sha256": "50c2b1ff4477b5510a3042f43cd2cfcf29cc1a6bf0bb6df2c8f0dc27894cecb2"
+        },
+        {
+          "id": 25,
+          "line": 100,
+          "end_line": 100,
+          "kind": "line",
+          "text": "/// [`kill_tree`] for a child known by its process id (a `tokio` child): `SIGKILL` to its",
+          "sha256": "54be95248bf26a4d3d1c1c552eeb642a6fc8ea3d58cf811d90e12b28b3ac2205"
+        },
+        {
+          "id": 26,
+          "line": 101,
+          "end_line": 101,
+          "kind": "line",
+          "text": "/// process group (spawn it with [`own_group`]) or `taskkill /T /F` and a wait for what the",
+          "sha256": "ec1bb7f0a191f0ed7c10a1649e3ac7d4ffd6b1e26cce56632c40e39bc13accd8"
+        },
+        {
+          "id": 27,
+          "line": 102,
+          "end_line": 102,
+          "kind": "line",
+          "text": "/// child started to be gone. Call it before the child is reaped, so the id still names it.",
+          "sha256": "263a4d04ec5c38296c122baa4d6edd8c36a498ed29bba95205c30dffe1c1e35e"
+        },
+        {
+          "id": 28,
+          "line": 103,
+          "end_line": 103,
+          "kind": "line",
+          "text": "/// The child itself is left to its owner to kill and reap.",
+          "sha256": "a21e2f97e39e1c847d32826c7f148935d6fc636e83b9ddfb88dcf3f77dc272b6"
+        },
+        {
+          "id": 29,
+          "line": 107,
+          "end_line": 107,
+          "kind": "line",
+          "text": "// SAFETY: plain syscall; see `signal_group`.",
+          "sha256": "5d7339fc32c9c2ba40518b27786e01c67a405ad755995911568e5dddaf6c3fcd"
+        },
+        {
+          "id": 30,
+          "line": 118,
+          "end_line": 118,
+          "kind": "line",
+          "text": "/// Whether a process with this id exists. PID reuse makes this conservative: a reused id keeps",
+          "sha256": "1c10a1a9c15ecd5d2702dc6ae71f9814734bfeb25f2af503d3ec1d03544ac323"
+        },
+        {
+          "id": 31,
+          "line": 119,
+          "end_line": 119,
+          "kind": "line",
+          "text": "/// whatever was tied to the old process alive, a live process is never reported dead.",
+          "sha256": "010f2a921fcde8b1d2d20425ff0f5fa0172a7679cd935e9d9c49bb8bdcdaa79e"
+        },
+        {
+          "id": 32,
+          "line": 121,
+          "end_line": 121,
+          "kind": "line",
+          "text": "// `kill(0, 0)` would signal the caller's own process group.",
+          "sha256": "4b9728166e6251e55febdabac6555171032ed3090e980e5ef4c17f80140638bb"
+        },
+        {
+          "id": 33,
+          "line": 127,
+          "end_line": 127,
+          "kind": "line",
+          "text": "// Above `i32::MAX` the id would wrap to a negative value, which `kill` reads as a group.",
+          "sha256": "5fa9739fc1f61abf33a7876ec0cef01ffc6003bee2f38f707dfd770d9d2f5cd7"
+        },
+        {
+          "id": 34,
+          "line": 129,
+          "end_line": 129,
+          "kind": "line",
+          "text": "// SAFETY: signal 0 delivers nothing; it only checks that the process exists and is reachable.",
+          "sha256": "5cf98f68ff06791b90160c209d5588dca46dd968beab83f3c5af1253e3aed3da"
+        },
+        {
+          "id": 35,
+          "line": 140,
+          "end_line": 140,
+          "kind": "line",
+          "text": "// SAFETY: plain call; a non-null result is a process handle owned by this function.",
+          "sha256": "d8ce9103c2e81bd449f63d2d539fcb57e377190002d48d7c20faa9c4c258e4ce"
+        },
+        {
+          "id": 36,
+          "line": 143,
+          "end_line": 143,
+          "kind": "line",
+          "text": "// A process we may not open still exists.",
+          "sha256": "d8a0e38ee9e3cb1cd0e66e8e8829bd2bd9f95c6535b27f3647a4e697c0f212a2"
+        },
+        {
+          "id": 37,
+          "line": 144,
+          "end_line": 144,
+          "kind": "line",
+          "text": "// SAFETY: reads the thread's last error, set by the call above.",
+          "sha256": "7cd341be524b6c09beb7ee4e9a31ece0a56973815508a69381e4ec77e58672df"
+        },
+        {
+          "id": 38,
+          "line": 147,
+          "end_line": 147,
+          "kind": "line",
+          "text": "// SAFETY: `handle` is valid and nobody else owns it.",
+          "sha256": "74861617a87bda1a92036518fb58789419911516cf3ca4163aee1f119a644eed"
+        },
+        {
+          "id": 39,
+          "line": 150,
+          "end_line": 150,
+          "kind": "line",
+          "text": "// SAFETY: a live process handle opened with query access; one out-parameter.",
+          "sha256": "bce30bc81d6dae74d66bc1d786da08899b245a0299701d455d7ac6b6e9a229ed"
+        },
+        {
+          "id": 40,
+          "line": 152,
+          "end_line": 152,
+          "kind": "line",
+          "text": "// A handle that cannot be queried is not evidence that the process is gone.",
+          "sha256": "b52b164c94bdc6fa4b9ffaf71ba2e5e9e93aebba2f5a33dd40af93f872eff777"
+        },
+        {
+          "id": 41,
+          "line": 161,
+          "end_line": 161,
+          "kind": "line",
+          "text": "/// The program and everything it started: an adapter may report the launcher shell, whose",
+          "sha256": "9332ab3003563fef2330539cc45594bc265f3271d45cf31628646ae6bc2e0112"
+        },
+        {
+          "id": 42,
+          "line": 162,
+          "end_line": 162,
+          "kind": "line",
+          "text": "/// child is the debugged program, so stopping only the reported pid leaves the program alive.",
+          "sha256": "3cfe3a6de7310180d2aea753b6fffa0aa20e6826e9346e6e43a7e3802a3dd5fe"
+        },
+        {
+          "id": 43,
+          "line": 187,
+          "end_line": 187,
+          "kind": "line",
+          "text": "/// Every process `pid` started, directly or not, parents before their children.",
+          "sha256": "e0f47e2de85f14cdb6896df00790c9a728acb52985a8c2d5a0d0f4b79a4f6bb8"
+        },
+        {
+          "id": 44,
+          "line": 199,
+          "end_line": 199,
+          "kind": "line",
+          "text": "// SAFETY: a live process handle opened with query access.",
+          "sha256": "a4b0b4b356169064aeb7377c8423e3f74bfd76d4aa9a122c7c9ec3f7c4e11d41"
+        },
+        {
+          "id": 45,
+          "line": 211,
+          "end_line": 211,
+          "kind": "line",
+          "text": "/// [`kill_tree`] that first asks the group to exit: `SIGTERM`, then `grace`, then `SIGKILL`.",
+          "sha256": "2cb032d585756affc94cbdb87278318cd7e284bd145b7ddc9243a6289e47ee49"
+        },
+        {
+          "id": 46,
+          "line": 212,
+          "end_line": 212,
+          "kind": "line",
+          "text": "/// Git removes its `index.lock` on `SIGTERM`, where `SIGKILL` leaves it behind and the next",
+          "sha256": "2f174763620296742095e1232204cda576e61bf9f24abc7b8b340b4fdc6375e7"
+        },
+        {
+          "id": 47,
+          "line": 213,
+          "end_line": 213,
+          "kind": "line",
+          "text": "/// git command fails. Windows has no such signal to send from outside the child's console,",
+          "sha256": "bb081fbaebeb485a2404f6bd9daca816c3fff3a2458b306fa5f7acb8f3f76138"
+        },
+        {
+          "id": 48,
+          "line": 214,
+          "end_line": 214,
+          "kind": "line",
+          "text": "/// so there it is [`kill_tree`].",
+          "sha256": "48bdfe760974bf95f1b7fe42dadff3995c98d61ad06cae6b5777baa966389fc0"
+        },
+        {
+          "id": 49,
+          "line": 219,
+          "end_line": 219,
+          "kind": "line",
+          "text": "// Sleep rather than `try_wait`: the child stays unreaped, so its process id (and the",
+          "sha256": "23a83b7ecf3431ce46e960aedcdb840eca3c90962286fb275729cc133bd47e9f"
+        },
+        {
+          "id": 50,
+          "line": 220,
+          "end_line": 220,
+          "kind": "line",
+          "text": "// group id) cannot be reused before the `SIGKILL` below.",
+          "sha256": "7dc84a43b9e7112df194ad7d2723dfe62bf9c324bdb39ae2c1c23cdd37a31f98"
+        },
+        {
+          "id": 51,
+          "line": 231,
+          "end_line": 231,
+          "kind": "line",
+          "text": "// SAFETY: plain syscall. The child is not reaped yet, so `-pid` is still its group (or",
+          "sha256": "6c0de0f30ddcffadb8b575811cb40873205feb5e8072eaa4f12f8b003c4339f6"
+        },
+        {
+          "id": 52,
+          "line": 232,
+          "end_line": 232,
+          "kind": "line",
+          "text": "// no group at all when it was not spawned with `own_group`, and the call fails).",
+          "sha256": "0979f5d3f3326b12c6d8fb34327d1b6320e07fc94493f0bac18456bfaf67c9db"
+        },
+        {
+          "id": 53,
+          "line": 239,
+          "end_line": 239,
+          "kind": "line",
+          "text": "/// How long killing a tree waits for the processes the child started to be gone.",
+          "sha256": "43ddce0ac060ded6f54814b306fb792f586ce4d9e0e6e5ad140143f8659346a6"
+        },
+        {
+          "id": 54,
+          "line": 248,
+          "end_line": 248,
+          "kind": "line",
+          "text": "/// `taskkill /T /F` from `pid`, then waits (up to [`TREE_EXIT_WAIT`]) until what the child",
+          "sha256": "7ec0ea32f853c9fe4ae3d09736a2283107cc741c1b4bad4d4c4a6ee4ac1be583"
+        },
+        {
+          "id": 55,
+          "line": 249,
+          "end_line": 249,
+          "kind": "line",
+          "text": "/// started is gone: termination is asynchronous, and until a process is gone the files it",
+          "sha256": "50ef5ec27936fa2eee4c6f017b152507790d434feb183b782aac1a15cbbc11f0"
+        },
+        {
+          "id": 56,
+          "line": 250,
+          "end_line": 250,
+          "kind": "line",
+          "text": "/// holds open can't be opened or deleted. The child itself is left to its owner to reap.",
+          "sha256": "a0d85eff76ca199fcff947bc9059fc82256301aae549cc9685f62650a6819ea9"
+        },
+        {
+          "id": 57,
+          "line": 254,
+          "end_line": 254,
+          "kind": "line",
+          "text": "// When the child started nothing, killing it alone is the whole job:",
+          "sha256": "25ae1c3dbcbd6ff8b8134092d261b897928d25d818fb22d04c626de25c790354"
+        },
+        {
+          "id": 58,
+          "line": 255,
+          "end_line": 255,
+          "kind": "line",
+          "text": "// `taskkill` would be a process spawn (measured at ~0.7 s here) for the",
+          "sha256": "18be7588b441affd7cab417a7c361c566b553f484a16d7dfdde5775023115438"
+        },
+        {
+          "id": 59,
+          "line": 256,
+          "end_line": 256,
+          "kind": "line",
+          "text": "// same outcome, and the callers kill the child themselves.",
+          "sha256": "834691738d95180a170486519d8dd72fa1e3883a7702695a84760934b4ec43a5"
+        },
+        {
+          "id": 60,
+          "line": 284,
+          "end_line": 284,
+          "kind": "line",
+          "text": "/// Owned handles to a program and its current descendants, retained even if its launcher exits.",
+          "sha256": "a00bb8d365fad7769f6ab7d77858e1f1b72963638ba699ff4c6e2a636ef7d07a"
+        },
+        {
+          "id": 61,
+          "line": 298,
+          "end_line": 298,
+          "kind": "line",
+          "text": "// SAFETY: an owned process handle opened with SYNCHRONIZE access.",
+          "sha256": "9597afa002a00f11ba6bfa64ce75b539a98f3bf0c5cc043e4af7c3f044ceb27d"
+        },
+        {
+          "id": 62,
+          "line": 305,
+          "end_line": 305,
+          "kind": "line",
+          "text": "/// Requests termination children first; poll `is_running` until termination completes.",
+          "sha256": "51469b664d5fdf42c1b81bdca4940464726d121d934bb42649aa8aa431212298"
+        },
+        {
+          "id": 63,
+          "line": 308,
+          "end_line": 308,
+          "kind": "line",
+          "text": "// SAFETY: an owned process handle opened with TERMINATE access, never a reused pid.",
+          "sha256": "df2eb3d589e46506f238d5684a62e0996665006323f2de3f35d859e257ae6185"
+        },
+        {
+          "id": 64,
+          "line": 314,
+          "end_line": 314,
+          "kind": "line",
+          "text": "/// Every process `root` started, directly or not, opened so it can be waited for. A",
+          "sha256": "b4fc51cbd2786d2aa8bc88cd4527b37ac91f5368d79e12ed9ebe6b3f351e7055"
+        },
+        {
+          "id": 65,
+          "line": 315,
+          "end_line": 315,
+          "kind": "line",
+          "text": "/// parent's id is reused once it is gone, so a process counts only if it started after",
+          "sha256": "67c6b3687c7ed985b6ec47bdeb54b77f571768f4e5c46b2c21a9b5282c640766"
+        },
+        {
+          "id": 66,
+          "line": 316,
+          "end_line": 316,
+          "kind": "line",
+          "text": "/// its parent.",
+          "sha256": "949c5a5b54394ee614d25cf378c2f03c837bd2e170ae17471d8740b76d9a94c1"
+        },
+        {
+          "id": 67,
+          "line": 346,
+          "end_line": 346,
+          "kind": "line",
+          "text": "// SAFETY: a live process handle opened with SYNCHRONIZE access.",
+          "sha256": "d6b5b316735ad3a758f6a8f0e2b7f17258012f477fb8170fb16ac58bec78cc08"
+        },
+        {
+          "id": 68,
+          "line": 351,
+          "end_line": 351,
+          "kind": "line",
+          "text": "/// (process id, parent process id) of every running process.",
+          "sha256": "d9c0fd68671cbdc50f948160561a5afb29843240d899683aff682e833744728e"
+        },
+        {
+          "id": 69,
+          "line": 354,
+          "end_line": 354,
+          "kind": "line",
+          "text": "// SAFETY: a snapshot handle owned here and an entry sized as the API requires.",
+          "sha256": "2c43c4166265b18bbe7be5314f3a76c19033691d244e7bf0e7e6c08f235d657a"
+        },
+        {
+          "id": 70,
+          "line": 376,
+          "end_line": 376,
+          "kind": "line",
+          "text": "// SAFETY: plain call; a non-null result is a process handle owned by the caller.",
+          "sha256": "3e40ccbbc00a8aa0fe12b44678a923fa2c89ddc7e10659909d71bec299874e3b"
+        },
+        {
+          "id": 71,
+          "line": 378,
+          "end_line": 378,
+          "kind": "line",
+          "text": "// SAFETY: as above.",
+          "sha256": "8a4c2e3dba79fac0070a1cf8d8e601ac26c4fe814a63edc71f8fbb2106da6590"
+        },
+        {
+          "id": 72,
+          "line": 382,
+          "end_line": 382,
+          "kind": "line",
+          "text": "/// When the process started, in 100 ns ticks since 1601.",
+          "sha256": "db0ab3b087aedf51f4ae3fec61680166aa05fe365d96b2696ed4fb5db4c21830"
+        },
+        {
+          "id": 73,
+          "line": 386,
+          "end_line": 386,
+          "kind": "line",
+          "text": "// SAFETY: a live process handle opened with query access; four out-parameters.",
+          "sha256": "13ecf0a97df871f36bc9d152a4249775afca2f31b73c87e042c030fd25645afd"
+        },
+        {
+          "id": 74,
+          "line": 392,
+          "end_line": 392,
+          "kind": "line",
+          "text": "/// A kernel job object over one launched process tree. Everything a launch starts joins",
+          "sha256": "a63f81ce190bd05ba613f7521a65ec979809f47054ad45b2ba64c069ae3664cc"
+        },
+        {
+          "id": 75,
+          "line": 393,
+          "end_line": 393,
+          "kind": "line",
+          "text": "/// the job by inheritance, so [`Job::terminate`] ends the whole tree — also processes",
+          "sha256": "f5afcaad4729a79a2797179a911ae05cbdd57b6949afdc2eee46c4b375cbb08f"
+        },
+        {
+          "id": 76,
+          "line": 394,
+          "end_line": 394,
+          "kind": "line",
+          "text": "/// started after the launch's snapshot was taken, orphans of a launcher that already",
+          "sha256": "a061ff8cc0cad060866988ee7abdbc0ecd1961a8bc24499eaac9788ba542cbfd"
+        },
+        {
+          "id": 77,
+          "line": 395,
+          "end_line": 395,
+          "kind": "line",
+          "text": "/// exited (where a `taskkill /T /F` from the tracked pid no longer finds them), and",
+          "sha256": "4aa128a4956bf8fa74fe3fbdf96ad369c5f5946d43f387715b4de19e20fc641c"
+        },
+        {
+          "id": 78,
+          "line": 396,
+          "end_line": 396,
+          "kind": "line",
+          "text": "/// processes born in the window a process-enumeration kill would miss. Spawns assign",
+          "sha256": "fc518894409c44c62a77f4774289adadb023e858f397637908538cd7494d325e"
+        },
+        {
+          "id": 79,
+          "line": 397,
+          "end_line": 397,
+          "kind": "line",
+          "text": "/// their root right after it starts; when the assignment fails (an enclosing job that",
+          "sha256": "566da69603ca54b13e5085c7cb7c057a3ae3756294fe766acf8218e7dd950194"
+        },
+        {
+          "id": 80,
+          "line": 398,
+          "end_line": 398,
+          "kind": "line",
+          "text": "/// disallows nesting, an already-exited pid), callers fall back to `taskkill /T /F`.",
+          "sha256": "048e01dfe9ee620b95a0128dbfa9525f8bddcd191d8768519ac8d11dced63883"
+        },
+        {
+          "id": 81,
+          "line": 414,
+          "end_line": 414,
+          "kind": "line",
+          "text": "/// A job object holding one launch's processes. The handle is kept open for the",
+          "sha256": "8d3f998a1bf9be2c0d712eee7abdd2b3aa5ba2d4012fe3231d16fd87f066ac5d"
+        },
+        {
+          "id": 82,
+          "line": 415,
+          "end_line": 415,
+          "kind": "line",
+          "text": "/// launch's lifetime: `KILL_ON_JOB_CLOSE` ends anything still in the job when the",
+          "sha256": "e04a1dca33cf50fa63bffaa7dec1dd51790906e22473e6f629f190735c07727e"
+        },
+        {
+          "id": 83,
+          "line": 416,
+          "end_line": 416,
+          "kind": "line",
+          "text": "/// launch record (a run entry, a debug session) is finally dropped.",
+          "sha256": "426f0367cb53ef9c91cddcb0fbe6846f90fd320f00807e0db9d36231f611e91a"
+        },
+        {
+          "id": 84,
+          "line": 420,
+          "end_line": 420,
+          "kind": "line",
+          "text": "/// Takes the just-started `child` into a new job, so everything it starts is in",
+          "sha256": "c87f0c76e121fff9307f7259ebbfb779e2e1f7a127c51b8907b817b238fe51df"
+        },
+        {
+          "id": 85,
+          "line": 421,
+          "end_line": 421,
+          "kind": "line",
+          "text": "/// there too. `None` when the job could not be made or the process rejected the",
+          "sha256": "f9c8f0210b602e3979ace3f490b2e3e08f44f4413ce71d759525f8a3eb3f8a6c"
+        },
+        {
+          "id": 86,
+          "line": 422,
+          "end_line": 422,
+          "kind": "line",
+          "text": "/// assignment (callers fall back to `taskkill /T /F` from the child's pid).",
+          "sha256": "bbb8d8df66e664d825783d2f0138f9a236ba80d100d14e54ebbf3e87269ad4dd"
+        },
+        {
+          "id": 87,
+          "line": 424,
+          "end_line": 424,
+          "kind": "line",
+          "text": "// SAFETY: the child's own handle is a live process handle.",
+          "sha256": "2fb98e7c410a666ca81322486248ed0dd67a5888195e6fcc71c570896968b723"
+        },
+        {
+          "id": 88,
+          "line": 428,
+          "end_line": 428,
+          "kind": "line",
+          "text": "/// [`Job::for_child`] for a process known by its id (a PTY child, a follow-up run,",
+          "sha256": "465733f263b2a422b0ac555ace60ca15fdfb710fc56d2dbf6c9f6baede7d599d"
+        },
+        {
+          "id": 89,
+          "line": 429,
+          "end_line": 429,
+          "kind": "line",
+          "text": "/// a `tokio` child). `None` when the id no longer names an openable process — a",
+          "sha256": "b2b585922bad6112d86d6a42ec75c4c3de80f65069e0fbaf8b598211f1b6a01f"
+        },
+        {
+          "id": 90,
+          "line": 430,
+          "end_line": 430,
+          "kind": "line",
+          "text": "/// caller that holds the child cannot have had it reaped, so this is a dead or",
+          "sha256": "58f26dec60b7fd60142745a3c9b3840f0e9f1bff145d915971ea77048f12d088"
+        },
+        {
+          "id": 91,
+          "line": 431,
+          "end_line": 431,
+          "kind": "line",
+          "text": "/// already-gone launch.",
+          "sha256": "93fc978370e0a587b235bc47a5636d1e0e7e9240006a25a3c6f13400e2657734"
+        },
+        {
+          "id": 92,
+          "line": 433,
+          "end_line": 433,
+          "kind": "line",
+          "text": "// SAFETY: plain call; a non-null result is a process handle owned by the caller.",
+          "sha256": "3e40ccbbc00a8aa0fe12b44678a923fa2c89ddc7e10659909d71bec299874e3b"
+        },
+        {
+          "id": 93,
+          "line": 434,
+          "end_line": 434,
+          "kind": "line",
+          "text": "// Assignment needs `SET_QUOTA | TERMINATE` on the process.",
+          "sha256": "390ce8d1b1fe5706be76273730c7b449c1608998dc76ce1065fb02a38eee068b"
+        },
+        {
+          "id": 94,
+          "line": 439,
+          "end_line": 439,
+          "kind": "line",
+          "text": "// SAFETY: the handle was just opened and is owned here.",
+          "sha256": "9fa40ab4c8c3058cbc68cfdbb8b6413f02ce5d263f137fc2f52c1fbb81a831f2"
+        },
+        {
+          "id": 95,
+          "line": 445,
+          "end_line": 445,
+          "kind": "line",
+          "text": "// SAFETY: plain calls; a non-null result is a job handle owned by the caller.",
+          "sha256": "a4d776b625e4b3cd6eae2dbde2a37accf04a24400c165adc6b881440141f55e8"
+        },
+        {
+          "id": 96,
+          "line": 450,
+          "end_line": 450,
+          "kind": "line",
+          "text": "// SAFETY: the job handle is owned here and `limits` is sized as the API requires.",
+          "sha256": "ab50bf380d843a2892053d5238632eee7cbb9f91b5b718b5d36425e089131fc2"
+        },
+        {
+          "id": 97,
+          "line": 477,
+          "end_line": 477,
+          "kind": "line",
+          "text": "// SAFETY: the job handle is owned here and `limits` is sized as the API requires.",
+          "sha256": "ab50bf380d843a2892053d5238632eee7cbb9f91b5b718b5d36425e089131fc2"
+        },
+        {
+          "id": 98,
+          "line": 489,
+          "end_line": 489,
+          "kind": "line",
+          "text": "// SAFETY: the process handle belongs to the just-spawned child and outlives",
+          "sha256": "0d594a485234624cc1e7ee887464f3d5daa2931fe840a712de419ed4b9993993"
+        },
+        {
+          "id": 99,
+          "line": 490,
+          "end_line": 490,
+          "kind": "line",
+          "text": "// this call; the job handle is owned here.",
+          "sha256": "eeba69fc4c5751577900f7aee3c59c2434c58c61da901f78f7eb7daafad5f931"
+        },
+        {
+          "id": 100,
+          "line": 498,
+          "end_line": 498,
+          "kind": "line",
+          "text": "/// Adds another just-started root of the same launch to the job (a Go build's",
+          "sha256": "9cf727773196118563f5c8dde590cc9dced444eb2e0a9029b01af48cb05db7b6"
+        },
+        {
+          "id": 101,
+          "line": 499,
+          "end_line": 499,
+          "kind": "line",
+          "text": "/// follow-up run, a JVM a debug session starts itself). `false` when it did not",
+          "sha256": "e7f01d0a8930d01a2ff8ff9bf4397832c311941c6fb7333f43c128f97f485b30"
+        },
+        {
+          "id": 102,
+          "line": 500,
+          "end_line": 500,
+          "kind": "line",
+          "text": "/// take; the process then relies on its own kill.",
+          "sha256": "56aec5c753035d6a0e9c97f06971c3dc401deda982f2dc4f0e4ae04f08909d8c"
+        },
+        {
+          "id": 103,
+          "line": 502,
+          "end_line": 502,
+          "kind": "line",
+          "text": "// SAFETY: plain call; the handle is opened only to assign it, and the job",
+          "sha256": "43d7f13f44a6d117e345748eb999a7976cef581a1e1c7957acc651cf81ddd759"
+        },
+        {
+          "id": 104,
+          "line": 503,
+          "end_line": 503,
+          "kind": "line",
+          "text": "// handle is owned and valid.",
+          "sha256": "a32ea6ba4b7a9925bcf014c484cbd6414d1497e0388c67f280b17dcfb3cf3e47"
+        },
+        {
+          "id": 105,
+          "line": 508,
+          "end_line": 508,
+          "kind": "line",
+          "text": "// SAFETY: both handles are valid for the duration of the call.",
+          "sha256": "ac9cad1c32cf154c2e7762ebbb58b81295aadad73023b9889c69369c797785f6"
+        },
+        {
+          "id": 106,
+          "line": 510,
+          "end_line": 510,
+          "kind": "line",
+          "text": "// SAFETY: the process handle was opened above and is owned here.",
+          "sha256": "78bab0680fceb332547a183af9cbed8a6dd6322d5bda5a5336f7d431c47716fe"
+        },
+        {
+          "id": 107,
+          "line": 515,
+          "end_line": 515,
+          "kind": "line",
+          "text": "/// Whether the running process belongs to this specific launch's job.",
+          "sha256": "f81a2b39e9fa6aabfa5a637934c4aa25ee6a025919162a4e5ed8870114d8a4ac"
+        },
+        {
+          "id": 108,
+          "line": 517,
+          "end_line": 517,
+          "kind": "line",
+          "text": "// SAFETY: a non-null result is a process handle owned by this call.",
+          "sha256": "4d93f52359a60d42c5d3f641044cb7c15060914e3a49fb3c2bcf2cf386666aec"
+        },
+        {
+          "id": 109,
+          "line": 522,
+          "end_line": 522,
+          "kind": "line",
+          "text": "// SAFETY: the process handle was just opened above and the job handle is owned here.",
+          "sha256": "342bea4a96ec4917e2ef1b5f4da7d2e03362f2e5a20782a2c51b5a1e739738be"
+        },
+        {
+          "id": 110,
+          "line": 525,
+          "end_line": 525,
+          "kind": "line",
+          "text": "// SAFETY: both handles remain valid and `contained` is a writable BOOL.",
+          "sha256": "04795de87655f7223d76d2a7b63583d05368ed57b019da7bc6ed152e7e91c1e4"
+        },
+        {
+          "id": 111,
+          "line": 530,
+          "end_line": 530,
+          "kind": "line",
+          "text": "/// Terminates every process in the job. `false` when the call failed (the job",
+          "sha256": "53cedb3ae43b5429975bf54600b832a10301d58e34f41ef20f49e63897c03a08"
+        },
+        {
+          "id": 112,
+          "line": 531,
+          "end_line": 531,
+          "kind": "line",
+          "text": "/// handle is invalid): callers then fall back to `taskkill /T /F`. Termination is",
+          "sha256": "10493a014b8e258901eec211705c89fdee4f3bf434f6b454cca1d4eb4ccd70ee"
+        },
+        {
+          "id": 113,
+          "line": 532,
+          "end_line": 532,
+          "kind": "line",
+          "text": "/// asynchronous; poll [`Job::is_running`] (bounded by [`TREE_EXIT_WAIT`]) until",
+          "sha256": "70669172d9fddbf5f27b79b6b712f30c41da6252bf591baa48803bf7eee7705a"
+        },
+        {
+          "id": 114,
+          "line": 533,
+          "end_line": 533,
+          "kind": "line",
+          "text": "/// the tree is gone.",
+          "sha256": "fb5728741fbaa366cb926b5800ceb20a4cc0410e50b95574c96adfe1dd4cebaf"
+        },
+        {
+          "id": 115,
+          "line": 535,
+          "end_line": 535,
+          "kind": "line",
+          "text": "// SAFETY: a job handle owned here.",
+          "sha256": "a3e996642a1279d9afb3bb6083a60e9824db0fc9fa322aec4c7cf83d528c3589"
+        },
+        {
+          "id": 116,
+          "line": 539,
+          "end_line": 539,
+          "kind": "line",
+          "text": "/// Whether any process of the launch is still in the job. When the job's state",
+          "sha256": "f99fed2ee4aaa8470c2c39917ce3d0a21680d8ea7b402633d99fee0612de7c37"
+        },
+        {
+          "id": 117,
+          "line": 540,
+          "end_line": 540,
+          "kind": "line",
+          "text": "/// cannot be read, reports gone: waits on this must not wedge, and a kill via",
+          "sha256": "2f87cf74707a1783fb0d230de3c3e46f483dd3ee2ea11805992f55e392d5c1a2"
+        },
+        {
+          "id": 118,
+          "line": 541,
+          "end_line": 541,
+          "kind": "line",
+          "text": "/// [`Job::terminate`] does not depend on the answer.",
+          "sha256": "33fd41bb07609ca2227077ee75cf729a6297b1609eb0afefed6002056eec3629"
+        },
+        {
+          "id": 119,
+          "line": 543,
+          "end_line": 543,
+          "kind": "line",
+          "text": "// A list of one is the common case; `ERROR_MORE_DATA` says the real list is",
+          "sha256": "27f24e6a8682412404dfce446211724d562283ea294199cced7d230962ecf97d"
+        },
+        {
+          "id": 120,
+          "line": 544,
+          "end_line": 544,
+          "kind": "line",
+          "text": "// longer, which means there are processes.",
+          "sha256": "7385a5298ac3fda5c2f5e93ed5a324f6e293e0118733cb948d70f8f418220bc6"
+        },
+        {
+          "id": 121,
+          "line": 551,
+          "end_line": 551,
+          "kind": "line",
+          "text": "// SAFETY: the job handle is owned here and `list` is sized as the API requires.",
+          "sha256": "b42fa07ff75256bd5469831cd0f213ea6d46cfeb9489b0a736d558510a6aa314"
+        },
+        {
+          "id": 122,
+          "line": 570,
+          "end_line": 570,
+          "kind": "line",
+          "text": "/// Gives `cmd` the host's environment back when the IDE runs from an AppImage. `AppRun` and",
+          "sha256": "68808081d5f55340098079b78f36b5cba8dc4fe58b86540ad4788aea9e4c51e6"
+        },
+        {
+          "id": 123,
+          "line": 571,
+          "end_line": 571,
+          "kind": "line",
+          "text": "/// its hooks point `LD_LIBRARY_PATH`, `PATH`, `XDG_DATA_DIRS`, `GIO_MODULE_DIR`, `GTK_PATH`,",
+          "sha256": "4a7f279dcc2ad20c9d9c2d5451e15290c935a6ee3937b22ef059a4c44c216d25"
+        },
+        {
+          "id": 124,
+          "line": 572,
+          "end_line": 572,
+          "kind": "line",
+          "text": "/// `GST_PLUGIN_*`, ... into the mounted image for the IDE itself; a host program that",
+          "sha256": "d43dd4bc1d7ce8379390099ac3403aeb3989c32f7581817a57c6ad69985798a4"
+        },
+        {
+          "id": 125,
+          "line": 573,
+          "end_line": 573,
+          "kind": "line",
+          "text": "/// inherits them loads the image's (older) libraries and plugins next to its own, e.g.",
+          "sha256": "c767b34ccd20d3e2add75ee5ade55b05e02e0ddda983555da494633cbe7e1ffb"
+        },
+        {
+          "id": 126,
+          "line": 574,
+          "end_line": 574,
+          "kind": "line",
+          "text": "/// `curl: symbol lookup error ... nghttp2_...`. The IDE process keeps its environment",
+          "sha256": "ff357011653eafe8254edd140317e292114c29454103a82ce3717b5e2ae518d8"
+        },
+        {
+          "id": 127,
+          "line": 575,
+          "end_line": 575,
+          "kind": "line",
+          "text": "/// (WebKit and GTK still need it). Then applies the [`set_env_overlay`] variables and",
+          "sha256": "46286620c261f434c76ebb99d4b53bf744c78e4f0ebcdc8bd23727725ae860d1"
+        },
+        {
+          "id": 128,
+          "line": 576,
+          "end_line": 576,
+          "kind": "line",
+          "text": "/// those of a manual HTTP proxy ([`crate::proxy_settings::ProxySettings::child_env`]),",
+          "sha256": "e765813caf85568eb52c9c3435cd44b1390351158ce0663d003cc484d4041a1f"
+        },
+        {
+          "id": 129,
+          "line": 577,
+          "end_line": 577,
+          "kind": "line",
+          "text": "/// and the login shell's variables this process lacks ([`shell_env`]: an app started from",
+          "sha256": "e88391d56a661b7c226081025eba8be8ff7d4abbd4a72463f3582c6543009121"
+        },
+        {
+          "id": 130,
+          "line": 578,
+          "end_line": 578,
+          "kind": "line",
+          "text": "/// Finder/Dock doesn't have what rc files export, such as `GOPATH`, `JAVA_HOME` or",
+          "sha256": "b163ea6f55fadc82872daa13ec78dea54bb7e2125d16d42f7dc19e111c3cbd5a"
+        },
+        {
+          "id": 131,
+          "line": 579,
+          "end_line": 579,
+          "kind": "line",
+          "text": "/// `MAVEN_OPTS`). A child whose `current_dir` is inside a project also gets the project's",
+          "sha256": "50735b008e5945420e499f34874dd1963faac5248f85b898a4b7c639855a41ba"
+        },
+        {
+          "id": 132,
+          "line": 580,
+          "end_line": 580,
+          "kind": "line",
+          "text": "/// environment ([`crate::project_env`]), so set it first. Variables the call site has",
+          "sha256": "70d5b0caf32cbec10598742ec156e52451bdb683ca24b9144e4d8a638c3d9e60"
+        },
+        {
+          "id": 133,
+          "line": 581,
+          "end_line": 581,
+          "kind": "line",
+          "text": "/// already set are kept.",
+          "sha256": "d571a3d45d152f78270f6055ceb9a31da45afb9ff0fe298b15d84418361c1a73"
+        },
+        {
+          "id": 134,
+          "line": 602,
+          "end_line": 602,
+          "kind": "line",
+          "text": "/// The [`host_env`] changes as `(name, value)` pairs, `None` meaning \"remove\", for spawners",
+          "sha256": "e089615724dded529bf2b0fcf35788eaa83c9b8963c524e56d205cd9fc296e8d"
+        },
+        {
+          "id": 135,
+          "line": 603,
+          "end_line": 603,
+          "kind": "line",
+          "text": "/// that are not a `std::process::Command` (a PTY `CommandBuilder`). Apply before the call",
+          "sha256": "0c094048292a9f571e971e73d9e8d5c5edcb52a9d94307052f7e820d35eb5fc9"
+        },
+        {
+          "id": 136,
+          "line": 604,
+          "end_line": 604,
+          "kind": "line",
+          "text": "/// site's own variables. Empty outside an AppImage without an overlay.",
+          "sha256": "4e79af5eff6e4ef65f7f7cd5a902591f093849f1e6cc16658470f55575d669b3"
+        },
+        {
+          "id": 137,
+          "line": 609,
+          "end_line": 609,
+          "kind": "line",
+          "text": "/// [`host_env_fixes`] for a child started in `dir`, the environment of the project holding it included.",
+          "sha256": "c87e0ef4250aaa5efc37a3715a4b324015a39947270b86e38ef6b44fdaa02882"
+        },
+        {
+          "id": 138,
+          "line": 614,
+          "end_line": 614,
+          "kind": "line",
+          "text": "/// This process's environment as a child should inherit it (see [`host_env`]), for call",
+          "sha256": "f45e535ad6fdfac754aec429be2778555e4ca56b063b8338b2be264631b4ebbc"
+        },
+        {
+          "id": 139,
+          "line": 615,
+          "end_line": 615,
+          "kind": "line",
+          "text": "/// sites that build a child's environment from the IDE's own instead of inheriting it.",
+          "sha256": "263121c460cfc5c6ad71673be62ca968f564fca055111bdf13d329aad57593c0"
+        },
+        {
+          "id": 140,
+          "line": 620,
+          "end_line": 620,
+          "kind": "line",
+          "text": "/// [`host_vars`] for a child started in `dir`.",
+          "sha256": "559fc3acc4c4d9820be3562cb4b1bced1dd0af4aa2493cf5cc645998b9dec9f4"
+        },
+        {
+          "id": 141,
+          "line": 625,
+          "end_line": 625,
+          "kind": "line",
+          "text": "/// [`std::env::var_os`] as a child should see it (see [`host_env`]), the login shell's value",
+          "sha256": "2eb8b501bbdf297df227d7738008b83472711a48b972c3fac63c48b4c676160c"
+        },
+        {
+          "id": 142,
+          "line": 626,
+          "end_line": 626,
+          "kind": "line",
+          "text": "/// included when this process lacks the variable.",
+          "sha256": "92ff1fa501f5675a5b05aa387800e51ea302a491eaf940d9e41ac91a23322f05"
+        },
+        {
+          "id": 143,
+          "line": 631,
+          "end_line": 631,
+          "kind": "line",
+          "text": "/// [`host_var_os`] for a child started in `dir`.",
+          "sha256": "37cf93cf752e8c3100015b06e40e539e2430502b79a0b8e8a23e42b595f21d13"
+        },
+        {
+          "id": 144,
+          "line": 643,
+          "end_line": 643,
+          "kind": "line",
+          "text": "/// `vars` with `changes` applied (`None` removes), new names appended.",
+          "sha256": "de895d39888d547921516f4b6f30ea36409579e48d2d0a8f743ea08372c6688a"
+        },
+        {
+          "id": 145,
+          "line": 662,
+          "end_line": 662,
+          "kind": "line",
+          "text": "/// The AppImage fixes, the overlay, the manual proxy's, then those of the project holding",
+          "sha256": "220d728174a56502dfdfd1eab71823314f17d2c883a542a29b925adde18216d4"
+        },
+        {
+          "id": 146,
+          "line": 663,
+          "end_line": 663,
+          "kind": "line",
+          "text": "/// `dir` (a later one wins); one entry per name.",
+          "sha256": "e7f88aefc5f186deb6e5a69446e6a647b8080b48ff2c8638eab25dbf3f1343e0"
+        },
+        {
+          "id": 147,
+          "line": 669,
+          "end_line": 669,
+          "kind": "line",
+          "text": "// A manual HTTP proxy reaches tools that read `HTTP_PROXY` (language servers, git, curl).",
+          "sha256": "d5a9b332c9598cf2f05947146adcf2af838ea7e0f6e99f651a9923aee3e4339d"
+        },
+        {
+          "id": 148,
+          "line": 681,
+          "end_line": 681,
+          "kind": "line",
+          "text": "/// Read on every call, not cached: startup rewrites `PATH` (login shell, managed tools).",
+          "sha256": "b78bb4179a9ef1241ff0e1a8616a1066bf84ce594ad65f432bc528e3daf3f28f"
+        },
+        {
+          "id": 149,
+          "line": 689,
+          "end_line": 689,
+          "kind": "line",
+          "text": "/// Variables the AppImage runtime sets to describe the IDE's own launch.",
+          "sha256": "c12ae8ae2e7531ee47f448ff5cdc5f922b0308a1989ca0b22c2d046ea8e6f0b2"
+        },
+        {
+          "id": 150,
+          "line": 692,
+          "end_line": 692,
+          "kind": "line",
+          "text": "/// What to change in `vars` (an environment) so a child sees the host's environment rather",
+          "sha256": "a57d1af72b5283b6cc4bbf8d06d2501c0bc4c2acf4acc63fa88704b2a7f8528a"
+        },
+        {
+          "id": 151,
+          "line": 693,
+          "end_line": 693,
+          "kind": "line",
+          "text": "/// than the AppImage's: every `:`-separated entry inside `$APPDIR` — or inside *any*",
+          "sha256": "595be7c45141e61b5b25770146f0f635c24910d395660c154228425e257694c9"
+        },
+        {
+          "id": 152,
+          "line": 694,
+          "end_line": 694,
+          "kind": "line",
+          "text": "/// AppImage mount, since an in-app update restart inherits the previous mount's entries",
+          "sha256": "6568c1f8525dd3efd162aee702dd9133ba5a8d6821e55c5e5be1d63b3638e717"
+        },
+        {
+          "id": 153,
+          "line": 695,
+          "end_line": 695,
+          "kind": "line",
+          "text": "/// alongside the new one — is dropped (a saved `<NAME>_ORIG` wins when present),",
+          "sha256": "1b9147d0e120ff5085359958dbc2c74589d1277eb104e9c39e7a9b58cb69fe55"
+        },
+        {
+          "id": 154,
+          "line": 696,
+          "end_line": 696,
+          "kind": "line",
+          "text": "/// variables left empty are removed, and so are the runtime's own launch variables.",
+          "sha256": "1dd317a80da17924a11fd79dd98f02f623e572e97e72f40095cc57356045b6c6"
+        },
+        {
+          "id": 155,
+          "line": 697,
+          "end_line": 697,
+          "kind": "line",
+          "text": "/// Nothing changes when `APPDIR` is not set.",
+          "sha256": "7aa4da626a632ca96cccdf2eee42bc9b2ed9fd9e8ebca455a9560cd7aad235ee"
+        },
+        {
+          "id": 156,
+          "line": 707,
+          "end_line": 707,
+          "kind": "line",
+          "text": "// AppImages extract to `/tmp/.mount_<name>`; an entry under another mount is",
+          "sha256": "830c44358ee4391d8524f42a3c049313693a7b88f771ffe22c1fc3fcf1c454d7"
+        },
+        {
+          "id": 157,
+          "line": 708,
+          "end_line": 708,
+          "kind": "line",
+          "text": "// another image's (e.g. the pre-update one a restart inherited), never the host's.",
+          "sha256": "d331ed590a14339836c10849f503435050f63328bbb4eb8e7daf1c9ff7acf0ce"
+        },
+        {
+          "id": 158,
+          "line": 725,
+          "end_line": 725,
+          "kind": "line",
+          "text": "// linuxdeploy-plugin-gtk exports `GTK_THEME=\"$APPIMAGE_GTK_THEME\"`, usually empty.",
+          "sha256": "276a86bf978dae77d86012c339c84ad0175aac25ce04294482373a7b0dcffd91"
+        },
+        {
+          "id": 159,
+          "line": 741,
+          "end_line": 741,
+          "kind": "line",
+          "text": "/// Records the login shell's environment: read at startup off the main thread, and again",
+          "sha256": "278b9a753a0406f740c622b5384039758b93cdd96a2eb999e026284cb8c79b5b"
+        },
+        {
+          "id": 160,
+          "line": 742,
+          "end_line": 742,
+          "kind": "line",
+          "text": "/// by Reload Environment.",
+          "sha256": "00a299b21fb498ba62c8231b4188e7adfded7c92b3cf5c880a097bc84f6a78b0"
+        },
+        {
+          "id": 161,
+          "line": 747,
+          "end_line": 747,
+          "kind": "line",
+          "text": "/// The login shell's environment as last read, all of it (`None` until it has been read).",
+          "sha256": "ea5f6b59c99df951d91653c48cb7145ad52a92917308c6cf1cefd4033146b3c9"
+        },
+        {
+          "id": 162,
+          "line": 752,
+          "end_line": 752,
+          "kind": "line",
+          "text": "/// The login shell's variables this process lacks: an app started from Finder/Dock gets only",
+          "sha256": "b77adbeda4bef778639484f476bfc71da3e2d9b5965995115ea5900bf8f3057d"
+        },
+        {
+          "id": 163,
+          "line": 753,
+          "end_line": 753,
+          "kind": "line",
+          "text": "/// PATH from the shell, not what rc files export (API keys and provider switches, SDK homes...).",
+          "sha256": "ea20a9c31e475478910d6aeaa04d1556cc966a09e350c54c5c2dcbcfd530afd7"
+        },
+        {
+          "id": 164,
+          "line": 754,
+          "end_line": 754,
+          "kind": "line",
+          "text": "/// Apply before a call site's own variables so those win. Empty until the shell has been read.",
+          "sha256": "e7faf1522472e7187615eaa8d07662229202bea2973d66a9f8879f16360bac9b"
+        },
+        {
+          "id": 165,
+          "line": 755,
+          "end_line": 755,
+          "kind": "line",
+          "text": "/// Names the overlay sets are left out: [`host_env`] gives them their value.",
+          "sha256": "be1ddb7bd98f9fe82c7d851453685e03952f5b7229694c8b0f5b93a1ca4300dc"
+        },
+        {
+          "id": 166,
+          "line": 760,
+          "end_line": 760,
+          "kind": "line",
+          "text": "/// [`shell_env`] for a child started in `dir`: names the environment of the project holding",
+          "sha256": "40caf75d23029fe1e79a98ef0dba7e13114096b08d807e4c5d0d7b779820e636"
+        },
+        {
+          "id": 167,
+          "line": 761,
+          "end_line": 761,
+          "kind": "line",
+          "text": "/// it sets are left out too.",
+          "sha256": "b8f9d5938170317bc308823a3f0e9bdba9e355d16391a11df19937381d80b1a3"
+        },
+        {
+          "id": 168,
+          "line": 782,
+          "end_line": 782,
+          "kind": "line",
+          "text": "/// Variables every child process gets on top of this process's environment (`None`: removed)",
+          "sha256": "fc8cd68941f6ebba38f81905d99284bfffcb8454465a4ac4912b71a413281e75"
+        },
+        {
+          "id": 169,
+          "line": 783,
+          "end_line": 783,
+          "kind": "line",
+          "text": "/// unless its call site sets them: an environment re-read after startup (this process's own",
+          "sha256": "d6a655ba8c79356dded93604179aaacaaeba9487e802f70a862b0795df2d7689"
+        },
+        {
+          "id": 170,
+          "line": 784,
+          "end_line": 784,
+          "kind": "line",
+          "text": "/// can't change safely once threads run) and the project's (`remoteEnv`). Replaces the",
+          "sha256": "cc1c120f815417f81939bc0776d859acafcf282cef828b0e13d400ee040c5d85"
+        },
+        {
+          "id": 171,
+          "line": 785,
+          "end_line": 785,
+          "kind": "line",
+          "text": "/// previous overlay; children already running keep what they started with.",
+          "sha256": "b6cd4636f5d56fde8c4744bf994dcaee057eb11c8f6a91bf5bc6e5d43f44ab5d"
+        },
+        {
+          "id": 172,
+          "line": 790,
+          "end_line": 790,
+          "kind": "line",
+          "text": "/// The current [`set_env_overlay`] variables.",
+          "sha256": "f667ffb9899881153b25640fd5d6df157cf1faa3a6e8eb911974da82c35dfb08"
+        },
+        {
+          "id": 173,
+          "line": 797,
+          "end_line": 797,
+          "kind": "line",
+          "text": "/// File names an executable `name` may have on disk. Unix: the name itself. Windows: the",
+          "sha256": "145b8a4545716b1a7daa92117872499976cfe1782d1e53218b24cffbb12162f0"
+        },
+        {
+          "id": 174,
+          "line": 798,
+          "end_line": 798,
+          "kind": "line",
+          "text": "/// name when it already ends in a `PATHEXT` extension, else the name with each",
+          "sha256": "1ef9f470b763c94c29471a29d1f07cbb8b8c909f9898f3ef4589a3ea9c32b72b"
+        },
+        {
+          "id": 175,
+          "line": 799,
+          "end_line": 799,
+          "kind": "line",
+          "text": "/// extension (an extensionless file is not executable there).",
+          "sha256": "524c70c51dc6bbbe79022b278e7f790c639674697979ce854e7f0fe716beae8d"
+        },
+        {
+          "id": 176,
+          "line": 818,
+          "end_line": 818,
+          "kind": "line",
+          "text": "/// First `search` directory holding `name` (see [`executable_names`]).",
+          "sha256": "dd85a5f55315e03a4975f8f689b4b226b41e7a03191e4257c3b478f41f10c657"
+        },
+        {
+          "id": 177,
+          "line": 831,
+          "end_line": 831,
+          "kind": "line",
+          "text": "/// Whether `program` is a script to start as `/bin/sh <program>`: on Unix, a `#!` script",
+          "sha256": "446a0f0f60c820eb7b568c2e534f689808906d1ec998c7241c7b68c1b2f4f035"
+        },
+        {
+          "id": 178,
+          "line": 832,
+          "end_line": 832,
+          "kind": "line",
+          "text": "/// without the execute bit — a `mvnw` / `gradlew` committed from Windows or unpacked from a",
+          "sha256": "8b0e542f0b3b0a0bcfd418d641b70dbc20459d3d4a7fcb27d2a018b3eb0c660e"
+        },
+        {
+          "id": 179,
+          "line": 833,
+          "end_line": 833,
+          "kind": "line",
+          "text": "/// zip — which `exec` refuses with `EACCES`. The file's mode is left alone, as other IDEs do.",
+          "sha256": "22cc5e86a578f433130e00a01e8f8a45e95218ae50f04b9c100ddf9ccf699125"
+        },
+        {
+          "id": 180,
+          "line": 852,
+          "end_line": 852,
+          "kind": "line",
+          "text": "/// [`find_executable_in`] for this platform (`PATHEXT` from the environment).",
+          "sha256": "80f63852fd6e35f54c93c2e7b94820d581e63751fcdcde521bca19eb088dc9df"
+        },
+        {
+          "id": 181,
+          "line": 858,
+          "end_line": 858,
+          "kind": "line",
+          "text": "/// The user's own `PATH` entries on Windows (`HKCU\\Environment`), the part of the",
+          "sha256": "f41dc31fa85bd09ce32b4f66fb24e7fa4211e448555a492f005b8c29110b18fb"
+        },
+        {
+          "id": 182,
+          "line": 859,
+          "end_line": 859,
+          "kind": "line",
+          "text": "/// merged `PATH` a process may not inherit — an IDE started before the variable was",
+          "sha256": "1f91fca1c89f3effc1a538822b8957186a7479dde063091911beed2d8deb7c43"
+        },
+        {
+          "id": 183,
+          "line": 860,
+          "end_line": 860,
+          "kind": "line",
+          "text": "/// edited, or as a different user, sees only the machine entries. `%VAR%` references",
+          "sha256": "76f4ed6dc16f9b013da739a7bbba415d6cb0a54a963bedf3cb63a4a2848ac2d4"
+        },
+        {
+          "id": 184,
+          "line": 861,
+          "end_line": 861,
+          "kind": "line",
+          "text": "/// (`REG_EXPAND_SZ`) are expanded against the current environment. `None` elsewhere:",
+          "sha256": "07e976d440f1069d05ab66920a20d0bb93dd2ce470eac78f065904d6ff97c30c"
+        },
+        {
+          "id": 185,
+          "line": 862,
+          "end_line": 862,
+          "kind": "line",
+          "text": "/// there a login shell already supplies the user's whole `PATH`.",
+          "sha256": "46906f1d1d08af8dd7a969f61a5a2af2fe85d95d9ee1183930ce12e02a6f14ad"
+        },
+        {
+          "id": 186,
+          "line": 883,
+          "end_line": 883,
+          "kind": "line",
+          "text": "/// The string of value `name` under open `key`: `REG_SZ` as-is, `REG_EXPAND_SZ` expanded",
+          "sha256": "fbd193cd234d74b4a5d052481f5898be06002c3bdeadb0643f5899f56402e0b5"
+        },
+        {
+          "id": 187,
+          "line": 884,
+          "end_line": 884,
+          "kind": "line",
+          "text": "/// against the current environment. `None` when the value is missing or unreadable.",
+          "sha256": "43f542a63258b2534df0cbeaf784b5e15ffd997637fc5443e43fb0ce737734cd"
+        },
+        {
+          "id": 188,
+          "line": 885,
+          "end_line": 885,
+          "kind": "line",
+          "text": "///",
+          "sha256": "732c4e9711639ed1436dd90d3951ca347d737084fc0cea250eed823bef07d0f1"
+        },
+        {
+          "id": 189,
+          "line": 886,
+          "end_line": 886,
+          "kind": "line",
+          "text": "/// A `REG_EXPAND_SZ` value's first size query reports the unexpanded size, so a value",
+          "sha256": "76840ae09ba6692fe3249d33128d9bf9c2a518bbaf88aa6ab801163c90834f66"
+        },
+        {
+          "id": 190,
+          "line": 887,
+          "end_line": 887,
+          "kind": "line",
+          "text": "/// that grows when expanded is re-read at the size the failed call reports. And the",
+          "sha256": "1042a06fd139aca6e1085e52c27560de88cfb3121fe955494181d37c54af017f"
+        },
+        {
+          "id": 191,
+          "line": 888,
+          "end_line": 888,
+          "kind": "line",
+          "text": "/// terminating NUL can leak into the read buffer with a stray UTF-16 unit behind it —",
+          "sha256": "30d776ac6655e209ad24212cb3e9b98b65a5f29ff4832d68de84de41496befb3"
+        },
+        {
+          "id": 192,
+          "line": 889,
+          "end_line": 889,
+          "kind": "line",
+          "text": "/// seen with a `REG_EXPAND_SZ` user `Path`, where it made `env::set_var(\"PATH\", …)`",
+          "sha256": "ec6130023e1af0de586548a4e9835bb900507bbf6eea691c3435b303c807b569"
+        },
+        {
+          "id": 193,
+          "line": 890,
+          "end_line": 890,
+          "kind": "line",
+          "text": "/// panic with \"strings passed to WinAPI cannot contain NULs\" — so the text is cut at",
+          "sha256": "8daef6b0b084c9e7a383726f8c2b8bc6a0e0a2bc2958273cbd591d935f813778"
+        },
+        {
+          "id": 194,
+          "line": 891,
+          "end_line": 891,
+          "kind": "line",
+          "text": "/// the first NUL, not just stripped of trailing ones.",
+          "sha256": "dedb5259de70c5434b1a635a1a82a33d90745da28e1f708893b5cff1bbb1a7e8"
+        },
+        {
+          "id": 195,
+          "line": 900,
+          "end_line": 900,
+          "kind": "line",
+          "text": "// SAFETY: `name` is NUL-terminated and the size query writes only `kind` and `len`.",
+          "sha256": "eb8c94b5b112fb39a674c6c8ace283ecc886acadfc29e0c8fdce308b62b2acbe"
+        },
+        {
+          "id": 196,
+          "line": 908,
+          "end_line": 908,
+          "kind": "line",
+          "text": "// SAFETY: as above; the buffer holds at least the `len` bytes the call may write.",
+          "sha256": "b7167f1cecd8dbf655e8913fe86affe74cb67bdc137701343cf625d5fe20ffc1"
+        },
+        {
+          "id": 197,
+          "line": 924,
+          "end_line": 924,
+          "kind": "line",
+          "text": "/// The user's own `PATH` entries; `None` outside Windows (see the Windows impl).",
+          "sha256": "b04e9ac17d8729f956265945d2b857a70454770e4f14553d3267a078c8412baf"
+        },
+        {
+          "id": 198,
+          "line": 930,
+          "end_line": 930,
+          "kind": "line",
+          "text": "/// `path` followed by the [`user_path`] entries it lacks.",
+          "sha256": "b02024647403cb934a9fc61fe65e2189faf2f171a8431e7e400eb181b897f0f0"
+        },
+        {
+          "id": 199,
+          "line": 1025,
+          "end_line": 1025,
+          "kind": "line",
+          "text": "// Reparented to init once its parent is gone, which reaps it.",
+          "sha256": "6956b9ccdf926afb7905f7f79f80d92603476e996fdff202a2fde4cfb171539e"
+        },
+        {
+          "id": 200,
+          "line": 1036,
+          "end_line": 1036,
+          "kind": "line",
+          "text": "// This host has a user `Path` only when the test account set one; either way the call",
+          "sha256": "87d9fc031e76909e2443392490164db026987ac03c1de2ccd77935b8396c4ac3"
+        },
+        {
+          "id": 201,
+          "line": 1037,
+          "end_line": 1037,
+          "kind": "line",
+          "text": "// must not fail, and a present value is a non-empty `;`-joined list of directories.",
+          "sha256": "64e867a0300ce538bff5cb5e2bdef6b8a82b730c371063aa9f0f8814a632036e"
+        },
+        {
+          "id": 202,
+          "line": 1065,
+          "end_line": 1065,
+          "kind": "line",
+          "text": "// SAFETY: the key belongs to this test; Windows environment mutation is safe.",
+          "sha256": "c007710ecabc36cbcad890a5246e990981eb4ade332cb7362eb881d3ed40446d"
+        },
+        {
+          "id": 203,
+          "line": 1095,
+          "end_line": 1095,
+          "kind": "line",
+          "text": "// SAFETY: Windows permits environment mutation. No other test uses this process-specific name.",
+          "sha256": "39e45e4c39f0743fed065e369c88c8a6158d9a49a9b4e6ff0b6932e0e0152a35"
+        },
+        {
+          "id": 204,
+          "line": 1098,
+          "end_line": 1098,
+          "kind": "line",
+          "text": "// SAFETY: `key` is open for writing and `data` holds `data.len() * 2` bytes.",
+          "sha256": "236cb052f2159133a3db19adf3b36151f15f1ac7512ea9c4dce89ff0b644ce9d"
+        },
+        {
+          "id": 205,
+          "line": 1117,
+          "end_line": 1117,
+          "kind": "line",
+          "text": "// Reproduce the reported interior terminator followed by a stale UTF-16 unit.",
+          "sha256": "cbf084ad093f7fc9ad2dcbf21857a89fc2c5376a2926d38ff01bf912a76e9db1"
+        },
+        {
+          "id": 206,
+          "line": 1126,
+          "end_line": 1126,
+          "kind": "line",
+          "text": "// Longer than its unexpanded form: needs the re-read at the expanded size.",
+          "sha256": "6c469e3bb9a9300eb93a1edb6e6ea4420a7b7bb58bbc8555641573c67ea635bd"
+        },
+        {
+          "id": 207,
+          "line": 1147,
+          "end_line": 1147,
+          "kind": "line",
+          "text": "// The overlay (process-wide too, hence the same test).",
+          "sha256": "3aa3bddcf65eef75c79a7c870592c1ced00ccbdce8e6653fd40e4c509b853121"
+        },
+        {
+          "id": 208,
+          "line": 1163,
+          "end_line": 1163,
+          "kind": "line",
+          "text": "// Every child gets what the login shell exports and the IDE process lacks (a Finder",
+          "sha256": "ef32be33ce507f904d0d03dec605a0f0125f7d1641ae2bee29cdef677447bf21"
+        },
+        {
+          "id": 209,
+          "line": 1164,
+          "end_line": 1164,
+          "kind": "line",
+          "text": "// launch: `GOPATH`, `JAVA_HOME`...), unless the call site sets it.",
+          "sha256": "3a1c16e5ac50b7c1c52663e8b2b70d3d85585488a27c1b1e828fcbd097bcacdf"
+        },
+        {
+          "id": 210,
+          "line": 1182,
+          "end_line": 1182,
+          "kind": "line",
+          "text": "// Absolute on the platform: the search path drops relative entries.",
+          "sha256": "cb73aadc0819b309fd3659142a06a0cbee6b81807851fbc5bc8ea36e71eb2969"
+        },
+        {
+          "id": 211,
+          "line": 1209,
+          "end_line": 1209,
+          "kind": "line",
+          "text": "// Spawners that build the environment themselves (PTYs, runs) and `PATH` lookups.",
+          "sha256": "f9be57958d72308de4b38a58d5480bcdef001444642f95be5884bc28f1064296"
+        },
+        {
+          "id": 212,
+          "line": 1270,
+          "end_line": 1270,
+          "kind": "line",
+          "text": "// An in-app update restart inherits the old mount's entries: a child's curl",
+          "sha256": "90a68dc0a9f036a41e37e388b7bc50a57005d7a37dc3a1d63f51e5d58af5c472"
+        },
+        {
+          "id": 213,
+          "line": 1271,
+          "end_line": 1271,
+          "kind": "line",
+          "text": "// must not load the old image's libraries (they can still be mounted).",
+          "sha256": "eb8fac1c92fc7ec86ac1754ef1ad771e1ddc468f5b165528121b8e90c96a684f"
+        },
+        {
+          "id": 214,
+          "line": 1291,
+          "end_line": 1291,
+          "kind": "line",
+          "text": "// AppRun prepends to an unset variable, leaving a trailing `:`; hooks set single paths.",
+          "sha256": "3e02165a244a1c22758e6f3909591b6233a4c03f1f66dbcaf83836cc18511a0a"
+        },
+        {
+          "id": 215,
+          "line": 1367,
+          "end_line": 1367,
+          "kind": "line",
+          "text": "// Already has an executable extension (any case): only that file.",
+          "sha256": "18cefd171c3a4fcb078309f50592fd9a8894eef7cb582543512352544f796fd5"
+        },
+        {
+          "id": 216,
+          "line": 1370,
+          "end_line": 1370,
+          "kind": "line",
+          "text": "// A dot that is not an executable extension (`clang++`, `python3.12`).",
+          "sha256": "eebf62385fba156f2415b1a41b7a28bf11282c39b8f0c118f78b9dfe92e4d39d"
+        },
+        {
+          "id": 217,
+          "line": 1381,
+          "end_line": 1381,
+          "kind": "line",
+          "text": "// `node_modules/.bin` style: a POSIX script next to its `.cmd` shim.",
+          "sha256": "382e66e1cc46e696a3e68723fb1ae7db959bb59a6b365d805c66d1a54f356f28"
+        },
+        {
+          "id": 218,
+          "line": 1404,
+          "end_line": 1404,
+          "kind": "line",
+          "text": "// The `.cmd` shim wins over a POSIX script `Command` can't start.",
+          "sha256": "9a9c8c3cf6946d00c5f542a5821a65f88fe1275c883872bca0cb18bed55ee6e4"
+        },
+        {
+          "id": 219,
+          "line": 1419,
+          "end_line": 1419,
+          "kind": "line",
+          "text": "// The shell forks `sleep` after it starts, so the tree grows a moment later.",
+          "sha256": "aa9855d167be6528bb47c7fcf1705baaebb161e8b2b6df350854d2519c019e7b"
+        },
+        {
+          "id": 220,
+          "line": 1438,
+          "end_line": 1438,
+          "kind": "line",
+          "text": "/// Runs `script` in `sh` as its own group's leader and waits for it to write `ready`.",
+          "sha256": "69fa0c3af3404c217ddbd495180459dcbe2ee125d12b29087734744c983c8a81"
+        },
+        {
+          "id": 221,
+          "line": 1453,
+          "end_line": 1453,
+          "kind": "line",
+          "text": "// SAFETY: signal 0 only checks that the process exists.",
+          "sha256": "0d39a90b94f735c6ce074cac5e59e6ea39196a4ea4a4c02ec851fabb2e3976fb"
+        },
+        {
+          "id": 222,
+          "line": 1507,
+          "end_line": 1507,
+          "kind": "line",
+          "text": "/// `cmd` that keeps a `ping` grandchild for a minute, like a launcher that started an",
+          "sha256": "31583852a67c2e6bc25b6bfe08ad1d29d86bbeecbe95c13ec175ee1500808d1b"
+        },
+        {
+          "id": 223,
+          "line": 1508,
+          "end_line": 1508,
+          "kind": "line",
+          "text": "/// application: the job must reach both.",
+          "sha256": "0cd71bba5ad3aa0944f8ee5d95909fb16f249607d8a5b25a9994ab550f76b5c5"
+        },
+        {
+          "id": 224,
+          "line": 1519,
+          "end_line": 1519,
+          "kind": "line",
+          "text": "/// Termination is asynchronous: the job reports its processes gone while their",
+          "sha256": "4e9242483e2d8a86f7f1ad0f84648a469309188287b8810366d4907e26864eab"
+        },
+        {
+          "id": 225,
+          "line": 1520,
+          "end_line": 1520,
+          "kind": "line",
+          "text": "/// handles still wait, so wait on the handles (the reused-pid-proof oracle).",
+          "sha256": "4c0b64d2c68c9ee56157b15272979cb23ab38efb604ec31a4ffe456246fb1cb1"
+        },
+        {
+          "id": 226,
+          "line": 1534,
+          "end_line": 1534,
+          "kind": "line",
+          "text": "// The captured tree's handles survive the root's death, so the wait below is the",
+          "sha256": "0f9a24f233044ccd8723e4e945ee7d2567699833be120c2ecb5b3ec98f9cba77"
+        },
+        {
+          "id": 227,
+          "line": 1535,
+          "end_line": 1535,
+          "kind": "line",
+          "text": "// grandchild's, not a reused pid's.",
+          "sha256": "7578fdac4607c96373db9d1a27f01661cbfc9df309a65863a2262fd7900a300d"
+        },
+        {
+          "id": 228,
+          "line": 1557,
+          "end_line": 1557,
+          "kind": "line",
+          "text": "// An id of a process this test cannot open (or that does not exist) gives no job,",
+          "sha256": "c0da4c88492cfc9b327ca6945c41a80aaa3b14d34d67d0f1ca9dd4779aeb9aed"
+        },
+        {
+          "id": 229,
+          "line": 1558,
+          "end_line": 1558,
+          "kind": "line",
+          "text": "// which is the callers' cue for the `taskkill /T /F` fallback.",
+          "sha256": "c679778aceffb6831db07cd6c8ed78e62ce20c7e1e32b2c634cd4abb5fb9ac3e"
+        }
+      ]
+    },
+    {
       "module": "languageregistry",
       "rank": 67,
       "source": "crates/ide-language/src/registry.rs",
