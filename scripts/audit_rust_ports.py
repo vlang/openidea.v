@@ -47,13 +47,14 @@ SOURCES = (
     ("agentskills", 69, "crates/ide-agent/src/skills.rs", "reference/ide_agent_skills.rs"),
     ("runimport", 75, "crates/ide-run/src/import/jetbrains.rs", "reference/ide_run_import_jetbrains.rs"),
     ("toolregistry", 80, "crates/ide-tools/src/registry.rs", "reference/ide_tools_registry.rs"),
+    ("lspserver", 87, "crates/ide-lsp/src/server.rs", "reference/ide_lsp_server.rs"),
     ("gitcli", 89, "crates/ide-vcs/src/cli.rs", "reference/ide_vcs_cli.rs"),
     ("pluginsandbox", 94, "crates/ide-plugin/src/sandbox.rs", "reference/ide_plugin_sandbox.rs"),
     ("javacbuild", 97, "crates/ide-build/src/compile/single.rs", "reference/ide_build_compile_single.rs"),
 )
 MANIFEST = ROOT / "rust_ports.json"
 # Separately ranked Rust files can share a V module and its build entry point.
-NATIVE_MODULES = {"agentskills": "agentmanager", "lspconvert": "lspmanager"}
+NATIVE_MODULES = {"agentskills": "agentmanager", "lspconvert": "lspmanager", "lspserver": "lspmanager"}
 # The user explicitly excluded web UI and requested native ui2. These reviewed
 # items configure only WebView2/WKWebView and have no native-window behavior.
 # Exact source IDs prevent this exception becoming a blanket escape for logic.

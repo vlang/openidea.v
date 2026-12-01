@@ -324,16 +324,33 @@ pub mut:
 	indexing    bool
 	stderr      []string
 	start_error string
+	resolved_binary ?string
 	watch_roots []string
 	watchers    json2.Any = json2.Any([]json2.Any{})
 	diagnostics map[string][]json2.Any
-	transient   map[string]u64
+	progress    map[string]Progress
 	start_token CancellationToken = new_cancellation_token()
+	java_autobuild_suspended bool
+	external_loading u64
+mut:
+	conn        ?Conn
+	phase       Phase
+	phase_epoch u64
+	restarting  bool
+	ready_since ?u64
+	launch_error string
+	launch_error_generation ?u64
+	initialized ?Running
+	has_effective bool
+	java_ready bool
+	import_state ?json2.Any
+	transient map[string]Transient
+	pushed map[string][]json2.Any
+	pulled map[string]Pulled
+	pulls map[string]u64
+	published map[string]u64
+	published_epoch u64
 }
-
-fn (s &Server) running() bool { return s.status in [.ready, .busy] }
-
-fn (s &Server) gave_up() bool { return s.status in [.missing, .misconfigured, .crashed] }
 
 struct Target implements IClone {
 	server Server

@@ -158,11 +158,7 @@ fn did_change_content(sync_kind SyncKind, in_sync bool, key u8, events &map[u8][
 }
 
 fn (m &LspManager) user_did_open(server &Server, path string, uri string, params json2.Any) {
-	mut current := m.server(server.id) or { return }
-	transient := current.transient[path] or { u64(0) }
-	if transient == server.generation {
-		current.transient.delete(path)
-		m.save_server(current)
+	if m.update_transient(server.id, server.generation, &path, .take) {
 		m.notify(&Target{ server: server.clone() }, 'textDocument/didClose', obj({
 			'textDocument': obj({
 				'uri': json2.Any(uri)
@@ -465,12 +461,14 @@ fn (m &LspManager) conv(encoding Encoding) Conv {
 }
 
 fn (m &LspManager) wait_ready(id u64, timeout time.Duration) ?Target {
-	until := time.now().add(timeout)
+	started := time.sys_mono_now()
 	for {
 		s := m.server(id) or { return none }
-		if s.running() { return Target{ server: s } }
-		if s.status != .starting || time.now() >= until { return none }
-		time.sleep(5 * time.millisecond)
+		if s.current_phase() != .starting {
+			return if s.running() { ?Target(Target{server: s.clone()}) } else { none }
+		}
+		if elapsed_since(time.sys_mono_now(), started) >= timeout { return none }
+		wait_server_tick(started, timeout)
 	}
 	return none
 }

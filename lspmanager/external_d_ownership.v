@@ -10,9 +10,10 @@ pub struct LaunchResult {
 pub:
 	peer u64
 	pid  ?int
+	binary ?string
 }
 
-pub struct ClosedDecision {
+pub struct ClosedDecision implements IClone {
 pub:
 	active      bool         = true
 	retry_after ?time.Duration
@@ -38,7 +39,7 @@ pub fn (c &LaunchContext) request(method string, params json2.Any) !json2.Any {
 	defer { cell.drop() }
 	m := LspManager{ cell: cell.clone() }
 	current := m.server(c.server) or { return cancelled() }
-	if current.generation != c.generation { return cancelled() }
+	if !current.is_live(c.generation) { return cancelled() }
 	if method == 'workspace/applyEdit' {
 		edit := field(&params, 'edit')
 		mut converter := m.conv(current.caps.encoding)
@@ -59,7 +60,11 @@ pub fn (c &LaunchContext) notify(method string, params json2.Any) ! {
 	defer { cell.drop() }
 	m := LspManager{ cell: cell.clone() }
 	current := m.server(c.server) or { return cancelled() }
-	if current.generation != c.generation { return cancelled() }
+	if !current.is_live(c.generation) { return cancelled() }
+	if method == 'textDocument/publishDiagnostics' {
+		m.receive_diagnostics(&current, &params)
+		return
+	}
 	m.external('handler::ClientHandler::notification', obj({
 		'server':     json2.Any(c.server)
 		'generation': json2.Any(c.generation)
@@ -72,13 +77,20 @@ pub fn (c &LaunchContext) stderr(line string) {
 	mut cell := c.manager.upgrade() or { return }
 	defer { cell.drop() }
 	m := LspManager{ cell: cell.clone() }
-	mut current := m.server(c.server) or { return }
-	if current.generation != c.generation { return }
-	current.stderr << line.clone()
-	if current.stderr.len > 200 { current.stderr.delete(0) }
-	m.save_server(current)
-	m.emit(Event{ kind: 'language-server-stderr', server: c.server, value: json2.Any(line) })
+	mut state := <-m.cell.get().state
+	mut current := (state.servers[c.server] or {
+		m.cell.get().state <- state
+		return
+	}).clone()
+	if current.is_live(c.generation) && current.push_stderr(c.generation, line.clone()) {
+		state.queue_event(Event{ kind: 'language-server-stderr', server: c.server, value: json2.Any(line) })
+		state.servers[c.server] = current
+	}
+	m.cell.get().state <- state
+	m.publish_server(c.server)
 }
+
+pub type CloseObserver = fn (&Server, u64, ?int) !ClosedDecision
 
 pub struct Services {
 pub:
@@ -88,7 +100,7 @@ pub:
 	notify    fn (u64, string, json2.Any) !           = missing_notify
 	kill      fn (u64, bool) !                        = missing_kill
 	closed    fn (u64, time.Duration) !int            = missing_closed
-	on_closed fn (&Server, u64, ?int) !ClosedDecision = missing_on_closed
+	on_closed ?CloseObserver
 	// Calls unported sibling modules by their exact Rust symbol. Returned values
 	// retain their original serde JSON shape at this explicit FFI-like boundary.
 	external fn (string, json2.Any) !json2.Any = missing_external
@@ -97,10 +109,6 @@ pub:
 
 fn missing_launch(_ &LanguageServerConfig, _ string, _ &CancellationToken, _ LaunchContext) !LaunchResult {
 	return failure(.unavailable, 'missing dependency: ide_lsp::launch::Launcher')
-}
-
-fn missing_on_closed(_ &Server, _ u64, _ ?int) !ClosedDecision {
-	return failure(.unavailable, 'missing dependency: ide_lsp::server::Server::on_closed')
 }
 
 fn unavailable_launcher(_ &LanguageServerConfig, _ string) bool { return false }

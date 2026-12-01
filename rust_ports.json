@@ -109533,6 +109533,3324 @@
       ]
     },
     {
+      "module": "lspserver",
+      "rank": 87,
+      "source": "crates/ide-lsp/src/server.rs",
+      "snapshot": "reference/ide_lsp_server.rs",
+      "bytes": 59267,
+      "lines": 1442,
+      "sha256": "7d097052e4dd960f076e8ba92f756177b5e4ba10560f2725079a0dd7dd19ac23",
+      "summary": {
+        "functions": 97,
+        "function_bodies": 97,
+        "abstract_functions": 0,
+        "test_functions": 20,
+        "production_functions": 77,
+        "nested_functions": 0,
+        "comments": 142,
+        "declarations": {
+          "const": 5,
+          "enum": 2,
+          "mod": 1,
+          "static": 1,
+          "struct": 6
+        }
+      },
+      "functions": [
+        {
+          "id": "L91:silent",
+          "name": "silent",
+          "line": 91,
+          "end_line": 93,
+          "has_body": true,
+          "signature": "pub fn silent(&self, stale: Duration) -> bool",
+          "body_sha256": "c9669efba0e9bcf07b9e7a188c749852567feaf6f11c3672a6bb66703800d4da",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Progress",
+              "line": 87,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Progress::silent",
+          "is_test": false
+        },
+        {
+          "id": "L162:new",
+          "name": "new",
+          "line": 162,
+          "end_line": 208,
+          "has_body": true,
+          "signature": "pub fn new(config: LanguageServerConfig, root: PathBuf, language: LanguageId) -> Self",
+          "body_sha256": "ca05c7b43ec135c5c8c9a23a0978b2ff4c66ed46671c8b37a23fb909d4cb941c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::new",
+          "is_test": false
+        },
+        {
+          "id": "L211:effective_config",
+          "name": "effective_config",
+          "line": 211,
+          "end_line": 219,
+          "has_body": true,
+          "signature": "pub fn effective_config(&self) -> LanguageServerConfig",
+          "body_sha256": "c4b57b4ce845d76398848d31fcc2d5105f4d91463022198d8a470ab406b9542d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::effective_config",
+          "is_test": false
+        },
+        {
+          "id": "L222:display_name",
+          "name": "display_name",
+          "line": 222,
+          "end_line": 224,
+          "has_body": true,
+          "signature": "pub fn display_name(&self) -> Option<String>",
+          "body_sha256": "69d555a6771df0ed75c85ae48e9f1e1dd5b813faffbca42bcdee6fe761161c2d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::display_name",
+          "is_test": false
+        },
+        {
+          "id": "L226:set_effective_config",
+          "name": "set_effective_config",
+          "line": 226,
+          "end_line": 231,
+          "has_body": true,
+          "signature": "pub fn set_effective_config(&self, generation: u64, config: LanguageServerConfig)",
+          "body_sha256": "457a36bd5d36c2c6be67683bb3d23107dee496236047a05cf2979868f38a86c4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::set_effective_config",
+          "is_test": false
+        },
+        {
+          "id": "L233:set_resolved_binary",
+          "name": "set_resolved_binary",
+          "line": 233,
+          "end_line": 240,
+          "has_body": true,
+          "signature": "pub fn set_resolved_binary(&self, generation: u64, binary: Option<PathBuf>) -> bool",
+          "body_sha256": "d2d520da967b1bcd373888a58c6a4bda4cfd64f85585d5a087b9f5b71428d5c3",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::set_resolved_binary",
+          "is_test": false
+        },
+        {
+          "id": "L242:add_language",
+          "name": "add_language",
+          "line": 242,
+          "end_line": 247,
+          "has_body": true,
+          "signature": "pub fn add_language(&self, language: &LanguageId)",
+          "body_sha256": "449c0d72840f9a1b0ebe7b788aefcf66bf7537892976a5ef4c37c074c0cd95dd",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::add_language",
+          "is_test": false
+        },
+        {
+          "id": "L249:languages",
+          "name": "languages",
+          "line": 249,
+          "end_line": 251,
+          "has_body": true,
+          "signature": "pub fn languages(&self) -> Vec<LanguageId>",
+          "body_sha256": "be06be19538fbc80ba47e96a0825825b6fcbb76e74d557c38a3da7bfc8e958c8",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::languages",
+          "is_test": false
+        },
+        {
+          "id": "L256:begin_start",
+          "name": "begin_start",
+          "line": 256,
+          "end_line": 272,
+          "has_body": true,
+          "signature": "pub fn begin_start(&self) -> Option<u64>",
+          "body_sha256": "4ae0262ae88cfe2eae67f6aa255728ef4b736d69d5bb6bc9886312ac140730c8",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::begin_start",
+          "is_test": false
+        },
+        {
+          "id": "L276:set_import_state",
+          "name": "set_import_state",
+          "line": 276,
+          "end_line": 281,
+          "has_body": true,
+          "signature": "pub(crate) fn set_import_state(&self, generation: u64, state: crate::kotlin_lsp::ImportState)",
+          "body_sha256": "83f006c6ed17bc5ae1f46784a42bfee95f96d604623612310e7980ad5640b502",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::set_import_state",
+          "is_test": false
+        },
+        {
+          "id": "L286:fail_start",
+          "name": "fail_start",
+          "line": 286,
+          "end_line": 304,
+          "has_body": true,
+          "signature": "pub fn fail_start(\n        &self,\n        generation: u64,\n        conn: Conn,\n        sink: &SharedSink,\n        status: ServerStatus,\n        message: Option<String>,\n    ) -> bool",
+          "body_sha256": "d16a9e454523652093e11d37ee57d42a1f90f6a42f2953479f6d4b27b06a6d4b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::fail_start",
+          "is_test": false
+        },
+        {
+          "id": "L307:mark_ready",
+          "name": "mark_ready",
+          "line": 307,
+          "end_line": 316,
+          "has_body": true,
+          "signature": "pub fn mark_ready(&self, generation: u64, run: Running) -> bool",
+          "body_sha256": "475481c08bf2833f2d0555bbd62be2a82567f8a7f30a72e5f9c030691be17282",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::mark_ready",
+          "is_test": false
+        },
+        {
+          "id": "L319:set_start_error",
+          "name": "set_start_error",
+          "line": 319,
+          "end_line": 321,
+          "has_body": true,
+          "signature": "pub fn set_start_error(&self, generation: u64, reason: String)",
+          "body_sha256": "e8cd65a2eb77149d3debd40ec075f13ce419fae29a47fce55916f4dc17f8dcba",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::set_start_error",
+          "is_test": false
+        },
+        {
+          "id": "L324:announce_ready",
+          "name": "announce_ready",
+          "line": 324,
+          "end_line": 329,
+          "has_body": true,
+          "signature": "pub fn announce_ready(&self, generation: u64)",
+          "body_sha256": "9479a6f0177ec28c88c2f0a813281023f7e4082ef69be06e898495aed5a1f2ec",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::announce_ready",
+          "is_test": false
+        },
+        {
+          "id": "L331:running",
+          "name": "running",
+          "line": 331,
+          "end_line": 336,
+          "has_body": true,
+          "signature": "pub fn running(&self) -> Option<Running>",
+          "body_sha256": "dfb559df54f8d01cc96011b25eb62a367406e32fe78ceb58bd48ac611c159acd",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::running",
+          "is_test": false
+        },
+        {
+          "id": "L338:is_starting",
+          "name": "is_starting",
+          "line": 338,
+          "end_line": 340,
+          "has_body": true,
+          "signature": "pub fn is_starting(&self) -> bool",
+          "body_sha256": "bf3b003052eec58e91643ddc3d0957023483acceb2800063a5dc9faa94e9016b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::is_starting",
+          "is_test": false
+        },
+        {
+          "id": "L345:gave_up",
+          "name": "gave_up",
+          "line": 345,
+          "end_line": 347,
+          "has_body": true,
+          "signature": "pub fn gave_up(&self) -> bool",
+          "body_sha256": "b1ccd2ec4d5de0cae72d4f62be70efaaa5e925fcd90d848307383532c176cc60",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::gave_up",
+          "is_test": false
+        },
+        {
+          "id": "L350:instance",
+          "name": "instance",
+          "line": 350,
+          "end_line": 352,
+          "has_body": true,
+          "signature": "pub fn instance(&self) -> Option<Running>",
+          "body_sha256": "ae775814fd0732b9a12f65c1713f718b8cd8d11c81eef358ded57a8687cfbbdd",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::instance",
+          "is_test": false
+        },
+        {
+          "id": "L355:initialized_gen",
+          "name": "initialized_gen",
+          "line": 355,
+          "end_line": 357,
+          "has_body": true,
+          "signature": "pub fn initialized_gen(&self, generation: u64) -> Option<Running>",
+          "body_sha256": "029d1530ec666967b6236b1f682820267d4bf458c23bf6c1a49ea1b1167c30cb",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::initialized_gen",
+          "is_test": false
+        },
+        {
+          "id": "L359:set_initializing",
+          "name": "set_initializing",
+          "line": 359,
+          "end_line": 366,
+          "has_body": true,
+          "signature": "pub fn set_initializing(&self, run: Running) -> bool",
+          "body_sha256": "1f22566d5adf06d818798a49a30699deaf05fb6e00228e00dbbd05a0f22541b6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::set_initializing",
+          "is_test": false
+        },
+        {
+          "id": "L369:running_gen",
+          "name": "running_gen",
+          "line": 369,
+          "end_line": 371,
+          "has_body": true,
+          "signature": "pub fn running_gen(&self, generation: u64) -> Option<Running>",
+          "body_sha256": "5b2035daecf729ef979f0fdc18ad44c4022addd8584f03841de53a09acaec79c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::running_gen",
+          "is_test": false
+        },
+        {
+          "id": "L375:is_live",
+          "name": "is_live",
+          "line": 375,
+          "end_line": 378,
+          "has_body": true,
+          "signature": "pub fn is_live(&self, generation: u64) -> bool",
+          "body_sha256": "20cde3e5c7a9f133965c94b5fa26024f7d5bc58af1f0cf4b3e2343d861698b4f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::is_live",
+          "is_test": false
+        },
+        {
+          "id": "L381:wait_ready",
+          "name": "wait_ready",
+          "line": 381,
+          "end_line": 403,
+          "has_body": true,
+          "signature": "pub async fn wait_ready(&self, timeout: Duration) -> Option<Running>",
+          "body_sha256": "04b1e36b85fe8daed7f0273d73e8de1a3b6061015cc58d98bedc9e165c59ef38",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::wait_ready",
+          "is_test": false
+        },
+        {
+          "id": "L407:begin_stop",
+          "name": "begin_stop",
+          "line": 407,
+          "end_line": 441,
+          "has_body": true,
+          "signature": "pub fn begin_stop(&self, sink: &SharedSink, final_stop: bool) -> Option<Running>",
+          "body_sha256": "a976862cee76b85bd65b74e918abb5788ea4a33db67023c25ed034c841434868",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::begin_stop",
+          "is_test": false
+        },
+        {
+          "id": "L444:start_token",
+          "name": "start_token",
+          "line": 444,
+          "end_line": 446,
+          "has_body": true,
+          "signature": "pub fn start_token(&self) -> CancellationToken",
+          "body_sha256": "c798e6d7981aa921b3e89748e19ca95619106b98a379d990f85f1ec09942701a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::start_token",
+          "is_test": false
+        },
+        {
+          "id": "L448:end_stop",
+          "name": "end_stop",
+          "line": 448,
+          "end_line": 459,
+          "has_body": true,
+          "signature": "pub fn end_stop(&self, generation: u64, sink: &SharedSink)",
+          "body_sha256": "7ac8616d0d691db6914c33b3d650e1e90d8902cfc11d82b155a6dc28b50516f1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::end_stop",
+          "is_test": false
+        },
+        {
+          "id": "L463:on_closed",
+          "name": "on_closed",
+          "line": 463,
+          "end_line": 498,
+          "has_body": true,
+          "signature": "pub fn on_closed(&self, generation: u64, sink: &SharedSink, code: Option<i32>) -> Option<Option<Duration>>",
+          "body_sha256": "b3298e70dc387f0801fcc6f8c89e7909c33bd743af2ff7ef50ee133c11bfc68c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::on_closed",
+          "is_test": false
+        },
+        {
+          "id": "L500:is_idle_gen",
+          "name": "is_idle_gen",
+          "line": 500,
+          "end_line": 503,
+          "has_body": true,
+          "signature": "pub fn is_idle_gen(&self, generation: u64) -> bool",
+          "body_sha256": "4931c349fbd4c17d8c9f6f30eacc6359ea567d4d8f52ae4f7f7f852ccf9ead48",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::is_idle_gen",
+          "is_test": false
+        },
+        {
+          "id": "L509:record_crash",
+          "name": "record_crash",
+          "line": 509,
+          "end_line": 518,
+          "has_body": true,
+          "signature": "pub fn record_crash(&self) -> Option<Duration>",
+          "body_sha256": "410c654812478c34eb22e1897bb69d9864cff1e31b87bd8d230fb11636f28376",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::record_crash",
+          "is_test": false
+        },
+        {
+          "id": "L520:reset_for_restart",
+          "name": "reset_for_restart",
+          "line": 520,
+          "end_line": 526,
+          "has_body": true,
+          "signature": "pub fn reset_for_restart(&self)",
+          "body_sha256": "69486784bfd66e428574109ce61374bbd81c254e2706fe142ebf21dd84ee5278",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::reset_for_restart",
+          "is_test": false
+        },
+        {
+          "id": "L530:status",
+          "name": "status",
+          "line": 530,
+          "end_line": 532,
+          "has_body": true,
+          "signature": "pub fn status(&self) -> ServerStatus",
+          "body_sha256": "db6cd2ffac4e5ba165d5b411e8c581eb2aeef30b45590514d3427626aa90b37d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::status",
+          "is_test": false
+        },
+        {
+          "id": "L534:status_message",
+          "name": "status_message",
+          "line": 534,
+          "end_line": 536,
+          "has_body": true,
+          "signature": "pub fn status_message(&self) -> Option<String>",
+          "body_sha256": "4c81a7b09228e5a7323c41ad5df9a42a8253111f9981296cfae51dea5bbd57f1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::status_message",
+          "is_test": false
+        },
+        {
+          "id": "L538:queue_status",
+          "name": "queue_status",
+          "line": 538,
+          "end_line": 551,
+          "has_body": true,
+          "signature": "fn queue_status(&self, st: &mut State, status: ServerStatus, message: Option<String>)",
+          "body_sha256": "88286d08d9d5af6aff72b18ae689b278db1669b7aac1574dfd5bf2cf8da2608f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::queue_status",
+          "is_test": false
+        },
+        {
+          "id": "L553:queue_cleanup",
+          "name": "queue_cleanup",
+          "line": 553,
+          "end_line": 573,
+          "has_body": true,
+          "signature": "fn queue_cleanup(&self, st: &mut State)",
+          "body_sha256": "7526d8cb90f4acd3db05da39f6176dc043c99fb1497417efce25638c8c21364f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::queue_cleanup",
+          "is_test": false
+        },
+        {
+          "id": "L575:emit",
+          "name": "emit",
+          "line": 575,
+          "end_line": 578,
+          "has_body": true,
+          "signature": "pub fn emit(&self, sink: &SharedSink, event: IdeEvent)",
+          "body_sha256": "57d663eeea92ac7f952bcd7a84487c2a54418d23c5172a2239860de29eb2600d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::emit",
+          "is_test": false
+        },
+        {
+          "id": "L582:publish",
+          "name": "publish",
+          "line": 582,
+          "end_line": 597,
+          "has_body": true,
+          "signature": "fn publish(&self, sink: &SharedSink)",
+          "body_sha256": "f2df54f35dc0ca12fa2624057833aec1cb94bdc70446244af4882bc11283d69d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::publish",
+          "is_test": false
+        },
+        {
+          "id": "L599:starting_status",
+          "name": "starting_status",
+          "line": 599,
+          "end_line": 609,
+          "has_body": true,
+          "signature": "pub fn starting_status(&self, generation: u64, sink: &SharedSink) -> Option<CancellationToken>",
+          "body_sha256": "dbddc2ab298d2b93ee955664d578bd22bec66ffc0bd985031e5af0904c6b267e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::starting_status",
+          "is_test": false
+        },
+        {
+          "id": "L612:refresh_busy_status",
+          "name": "refresh_busy_status",
+          "line": 612,
+          "end_line": 621,
+          "has_body": true,
+          "signature": "pub fn refresh_busy_status(&self, sink: &SharedSink)",
+          "body_sha256": "694ecf7fcfef7680e4514f2da942ebad73ac91345de8e70335f5596fd7ff1d37",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::refresh_busy_status",
+          "is_test": false
+        },
+        {
+          "id": "L625:is_busy",
+          "name": "is_busy",
+          "line": 625,
+          "end_line": 627,
+          "has_body": true,
+          "signature": "pub fn is_busy(&self) -> bool",
+          "body_sha256": "07924917221ba35f951749467f706e814fbde06550d6d9694f15edb959befbc2",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::is_busy",
+          "is_test": false
+        },
+        {
+          "id": "L632:is_loading",
+          "name": "is_loading",
+          "line": 632,
+          "end_line": 634,
+          "has_body": true,
+          "signature": "pub fn is_loading(&self) -> bool",
+          "body_sha256": "0b35e226cea5bdad229ff6126331b6a70e6255b3fc55509722615f51671f8df2",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::is_loading",
+          "is_test": false
+        },
+        {
+          "id": "L638:set_loading",
+          "name": "set_loading",
+          "line": 638,
+          "end_line": 644,
+          "has_body": true,
+          "signature": "pub fn set_loading(&self, sink: &SharedSink, loading: bool)",
+          "body_sha256": "1ac11a2b61c29b574f3e8ee6e2c9ea0b8133a99a46a3fa726ce786e7807dfc0d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::set_loading",
+          "is_test": false
+        },
+        {
+          "id": "L649:indexing",
+          "name": "indexing",
+          "line": 649,
+          "end_line": 654,
+          "has_body": true,
+          "signature": "pub fn indexing(&self) -> bool",
+          "body_sha256": "6dabfc5db80d5d9bc518c2f176d837e0108b9682619aa690064c8f96e54b32d6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::indexing",
+          "is_test": false
+        },
+        {
+          "id": "L657:set_java_ready",
+          "name": "set_java_ready",
+          "line": 657,
+          "end_line": 660,
+          "has_body": true,
+          "signature": "pub fn set_java_ready(&self)",
+          "body_sha256": "aec813449d1f4c88fbd3786da5bfc8ea2eb71d6aa35f68ae7a7e3ed707c1a7f2",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::set_java_ready",
+          "is_test": false
+        },
+        {
+          "id": "L663:has_progress",
+          "name": "has_progress",
+          "line": 663,
+          "end_line": 665,
+          "has_body": true,
+          "signature": "pub fn has_progress(&self, token: &str) -> bool",
+          "body_sha256": "e0edb2ae2c5ac0b9f2a9a2bae55de0a9a48014a46feed2a957cba70c401dc9bf",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::has_progress",
+          "is_test": false
+        },
+        {
+          "id": "L668:progress_silent",
+          "name": "progress_silent",
+          "line": 668,
+          "end_line": 670,
+          "has_body": true,
+          "signature": "pub fn progress_silent(&self, token: &str, stale: Duration) -> bool",
+          "body_sha256": "bbcb37065b2d854753f5623bd818ac87e7402e32b07b6c705b50a0659349061f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::progress_silent",
+          "is_test": false
+        },
+        {
+          "id": "L673:progress_ended",
+          "name": "progress_ended",
+          "line": 673,
+          "end_line": 675,
+          "has_body": true,
+          "signature": "pub fn progress_ended(&self)",
+          "body_sha256": "418f5063cbd684a025f1dd94ed7a5f7d8f0a3ab7a4ef202158057c9b3ef6563f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::progress_ended",
+          "is_test": false
+        },
+        {
+          "id": "L677:phase_ended",
+          "name": "phase_ended",
+          "line": 677,
+          "end_line": 682,
+          "has_body": true,
+          "signature": "fn phase_ended(&self)",
+          "body_sha256": "50e828630aea3be579d015d872dc20d42cd3ea64ebe1fdf6098a68504952601e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::phase_ended",
+          "is_test": false
+        },
+        {
+          "id": "L685:phase_notified",
+          "name": "phase_notified",
+          "line": 685,
+          "end_line": 687,
+          "has_body": true,
+          "signature": "pub fn phase_notified(&self) -> tokio::sync::futures::Notified<'_>",
+          "body_sha256": "d1526c4139fd19ff9b46c3f579f48e120b47a3c6ac136762c43d32d95ded7292",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::phase_notified",
+          "is_test": false
+        },
+        {
+          "id": "L690:wait_indexed",
+          "name": "wait_indexed",
+          "line": 690,
+          "end_line": 703,
+          "has_body": true,
+          "signature": "pub async fn wait_indexed(&self, timeout: Duration, cancel: &CancellationToken) -> bool",
+          "body_sha256": "b18ad62f35b3e50b8af4a193b8ad44015ce8f5a26ff4570456a550d91cf7fdc5",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::wait_indexed",
+          "is_test": false
+        },
+        {
+          "id": "L708:wait_idle",
+          "name": "wait_idle",
+          "line": 708,
+          "end_line": 721,
+          "has_body": true,
+          "signature": "pub async fn wait_idle(&self, timeout: Duration, cancel: &CancellationToken) -> bool",
+          "body_sha256": "8c3bdc88e21dd876b7a143509905c8ecdbd2362b3a756e785f9687facb482426",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::wait_idle",
+          "is_test": false
+        },
+        {
+          "id": "L727:hold_transient",
+          "name": "hold_transient",
+          "line": 727,
+          "end_line": 743,
+          "has_body": true,
+          "signature": "pub fn hold_transient(&self, path: &Path, generation: u64) -> bool",
+          "body_sha256": "1f8452469fe59e10a30cfc3114aad22241c21b418b4453609824b299f96513e5",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::hold_transient",
+          "is_test": false
+        },
+        {
+          "id": "L747:release_transient",
+          "name": "release_transient",
+          "line": 747,
+          "end_line": 765,
+          "has_body": true,
+          "signature": "pub fn release_transient(&self, path: &Path, generation: u64) -> bool",
+          "body_sha256": "57530fad3565bd2c0478e1542a2c526efcb8a26e8ee988281c1fce353f34f45e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::release_transient",
+          "is_test": false
+        },
+        {
+          "id": "L769:take_transient",
+          "name": "take_transient",
+          "line": 769,
+          "end_line": 780,
+          "has_body": true,
+          "signature": "pub fn take_transient(&self, path: &Path, generation: u64) -> bool",
+          "body_sha256": "1c3628cda39ba7461d075dc88d84d752e1ee445b07975f6751afc8deae7c0cbf",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::take_transient",
+          "is_test": false
+        },
+        {
+          "id": "L784:suppresses_diagnostics",
+          "name": "suppresses_diagnostics",
+          "line": 784,
+          "end_line": 789,
+          "has_body": true,
+          "signature": "pub fn suppresses_diagnostics(&self, path: &Path) -> bool",
+          "body_sha256": "be1fcc04055928e3652284cbdfb799dfcd9aae5e6abc77419413fb6ad79ba6c6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::suppresses_diagnostics",
+          "is_test": false
+        },
+        {
+          "id": "L791:watch_transient_diagnostics",
+          "name": "watch_transient_diagnostics",
+          "line": 791,
+          "end_line": 797,
+          "has_body": true,
+          "signature": "pub(crate) fn watch_transient_diagnostics(&self, path: &Path) -> watch::Receiver<Vec<lsp::Diagnostic>>",
+          "body_sha256": "aa80fa45175324711aed04741ddf5ab24a939cb1479b063fc249065c1354cd19",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::watch_transient_diagnostics",
+          "is_test": false
+        },
+        {
+          "id": "L800:redirect_transient_diagnostics",
+          "name": "redirect_transient_diagnostics",
+          "line": 800,
+          "end_line": 817,
+          "has_body": true,
+          "signature": "pub(crate) fn redirect_transient_diagnostics(\n        &self,\n        path: &Path,\n        generation: u64,\n        version: Option<i32>,\n        items: &mut Vec<lsp::Diagnostic>,\n    ) -> bool",
+          "body_sha256": "7e4b40fb71282d1dab53e6fb52ae8a193c47de2b42ea5a2213ecd735ccd89cbd",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::redirect_transient_diagnostics",
+          "is_test": false
+        },
+        {
+          "id": "L821:push_stderr",
+          "name": "push_stderr",
+          "line": 821,
+          "end_line": 831,
+          "has_body": true,
+          "signature": "pub fn push_stderr(&self, generation: u64, line: String)",
+          "body_sha256": "a5f8d0aaf4e02d4cb46da606232458e2ff7d9eb79e8b1952362492488b33414d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::push_stderr",
+          "is_test": false
+        },
+        {
+          "id": "L833:stderr_tail",
+          "name": "stderr_tail",
+          "line": 833,
+          "end_line": 837,
+          "has_body": true,
+          "signature": "pub fn stderr_tail(&self, n: usize) -> String",
+          "body_sha256": "8343c2d2ab88e6d7441d122c3cb8896c611f190cf41cbb0ed3dce12c61bf8922",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::stderr_tail",
+          "is_test": false
+        },
+        {
+          "id": "L841:reported_expired_build",
+          "name": "reported_expired_build",
+          "line": 841,
+          "end_line": 843,
+          "has_body": true,
+          "signature": "fn reported_expired_build(&self) -> bool",
+          "body_sha256": "5ec2f8f68702851dcc6ec10c63118be112f7f435688eaf40f5752748e7e193f7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::reported_expired_build",
+          "is_test": false
+        },
+        {
+          "id": "L845:take_progress",
+          "name": "take_progress",
+          "line": 845,
+          "end_line": 850,
+          "has_body": true,
+          "signature": "pub fn take_progress(&self) -> Vec<(TaskId, String)>",
+          "body_sha256": "610825180a71cae8f72fa39e32ffae6e822d0e0f79c85f47227d7a02b439101b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::take_progress",
+          "is_test": false
+        },
+        {
+          "id": "L853:set_diagnostics",
+          "name": "set_diagnostics",
+          "line": 853,
+          "end_line": 856,
+          "has_body": true,
+          "signature": "pub fn set_diagnostics(&self, path: PathBuf, items: Vec<lsp::Diagnostic>) -> Vec<lsp::Diagnostic>",
+          "body_sha256": "c2eb533ac94340008a6d6c991ae54b4d0295b3bd4e2a5b521c8e1136983860ba",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::set_diagnostics",
+          "is_test": false
+        },
+        {
+          "id": "L861:set_obsolete_diagnostics",
+          "name": "set_obsolete_diagnostics",
+          "line": 861,
+          "end_line": 870,
+          "has_body": true,
+          "signature": "pub fn set_obsolete_diagnostics(&self, path: PathBuf, items: Vec<lsp::Diagnostic>) -> Vec<lsp::Diagnostic>",
+          "body_sha256": "146fac323271ea6f5774dbbdf59915d95683296a04ba3f45e06620c6b3abd1de",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::set_obsolete_diagnostics",
+          "is_test": false
+        },
+        {
+          "id": "L874:set_pulled",
+          "name": "set_pulled",
+          "line": 874,
+          "end_line": 889,
+          "has_body": true,
+          "signature": "pub fn set_pulled(\n        &self,\n        path: PathBuf,\n        result_id: Option<String>,\n        items: Option<Vec<lsp::Diagnostic>>,\n    ) -> Vec<lsp::Diagnostic>",
+          "body_sha256": "bdb8185de9c9cea04949bc5718fea037478e67c810759d37d9df7b6b6f00f495",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::set_pulled",
+          "is_test": false
+        },
+        {
+          "id": "L892:clear_pulled",
+          "name": "clear_pulled",
+          "line": 892,
+          "end_line": 896,
+          "has_body": true,
+          "signature": "pub fn clear_pulled(&self, path: &Path) -> Option<Vec<lsp::Diagnostic>>",
+          "body_sha256": "6375137fb355307e303434a5172649bf5a001981d0e387d44f04795e977e0c2d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::clear_pulled",
+          "is_test": false
+        },
+        {
+          "id": "L899:pulled_result_id",
+          "name": "pulled_result_id",
+          "line": 899,
+          "end_line": 901,
+          "has_body": true,
+          "signature": "pub fn pulled_result_id(&self, path: &Path) -> Option<String>",
+          "body_sha256": "470538c7e0250edd5fa807e2fbcc24bb63bc74c56cc7b83d563290aa724691aa",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::pulled_result_id",
+          "is_test": false
+        },
+        {
+          "id": "L904:next_pull",
+          "name": "next_pull",
+          "line": 904,
+          "end_line": 909,
+          "has_body": true,
+          "signature": "pub fn next_pull(&self, path: &Path) -> u64",
+          "body_sha256": "f6c27e3a23cc0db8c87c1644a166e86949dc925425c26e6acd0538cc0caa373a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::next_pull",
+          "is_test": false
+        },
+        {
+          "id": "L911:is_latest_pull",
+          "name": "is_latest_pull",
+          "line": 911,
+          "end_line": 913,
+          "has_body": true,
+          "signature": "pub fn is_latest_pull(&self, path: &Path, id: u64) -> bool",
+          "body_sha256": "9792a507d1403026d97043c512f63b9db97c05ad18f2f57998b9312de9fab8ea",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::is_latest_pull",
+          "is_test": false
+        },
+        {
+          "id": "L915:combine",
+          "name": "combine",
+          "line": 915,
+          "end_line": 931,
+          "has_body": true,
+          "signature": "fn combine(&self, path: PathBuf) -> Vec<lsp::Diagnostic>",
+          "body_sha256": "30ba18c5510f0c9df04e84abe1839e6fc281f4cf8b34a151ff98a5e085f774cf",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::combine",
+          "is_test": false
+        },
+        {
+          "id": "L934:last_published",
+          "name": "last_published",
+          "line": 934,
+          "end_line": 936,
+          "has_body": true,
+          "signature": "pub fn last_published(&self, path: &Path) -> Option<Instant>",
+          "body_sha256": "5647c51784351bbe4893058de4ed1c907e5823438acdbc8cf39223310250311d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::last_published",
+          "is_test": false
+        },
+        {
+          "id": "L938:diagnostics_for",
+          "name": "diagnostics_for",
+          "line": 938,
+          "end_line": 940,
+          "has_body": true,
+          "signature": "pub fn diagnostics_for(&self, path: &Path) -> Vec<lsp::Diagnostic>",
+          "body_sha256": "48dac354443efdaea15df5e0b2799edeba031784639449d3a927fc8ce71c5d90",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::diagnostics_for",
+          "is_test": false
+        },
+        {
+          "id": "L943:diagnostics_snapshot",
+          "name": "diagnostics_snapshot",
+          "line": 943,
+          "end_line": 946,
+          "has_body": true,
+          "signature": "pub fn diagnostics_snapshot(&self) -> Vec<(PathBuf, lsp::Diagnostic)>",
+          "body_sha256": "9ee7ec6d3ecb1a4c71d889ad77aab18b58be8bf8b41d1dc9d9084bcb3a04dd56",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::diagnostics_snapshot",
+          "is_test": false
+        },
+        {
+          "id": "L949:diagnostics_by_path",
+          "name": "diagnostics_by_path",
+          "line": 949,
+          "end_line": 951,
+          "has_body": true,
+          "signature": "pub fn diagnostics_by_path(&self) -> Vec<(PathBuf, Vec<lsp::Diagnostic>)>",
+          "body_sha256": "b0f5169f32baf03712aab650d847b06cf45930f287c2d69845071220a5451ca4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::diagnostics_by_path",
+          "is_test": false
+        },
+        {
+          "id": "L953:take_diagnostic_paths",
+          "name": "take_diagnostic_paths",
+          "line": 953,
+          "end_line": 959,
+          "has_body": true,
+          "signature": "pub fn take_diagnostic_paths(&self) -> Vec<PathBuf>",
+          "body_sha256": "d108c06b634e4bba7674201e18e845a2d86348cc4a2466b871af29e9d05932ad",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Server::take_diagnostic_paths",
+          "is_test": false
+        },
+        {
+          "id": "L969:set_or_remove",
+          "name": "set_or_remove",
+          "line": 969,
+          "end_line": 975,
+          "has_body": true,
+          "signature": "fn set_or_remove(map: &mut HashMap<PathBuf, Vec<lsp::Diagnostic>>, path: PathBuf, items: Vec<lsp::Diagnostic>)",
+          "body_sha256": "1344dedbac898f2fb0b93d904924ae5e2311381096fc13ed6683b4ae9166d286",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "set_or_remove",
+          "is_test": false
+        },
+        {
+          "id": "L980:crash_excerpt",
+          "name": "crash_excerpt",
+          "line": 980,
+          "end_line": 990,
+          "has_body": true,
+          "signature": "pub(crate) fn crash_excerpt(lines: &[&str], n: usize) -> String",
+          "body_sha256": "a07e17c8303855d259d2c17a907c9d59de67b4e0ba29f8f6f6ff4ded10b2ceee",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "crash_excerpt",
+          "is_test": false
+        },
+        {
+          "id": "L992:is_error_headline",
+          "name": "is_error_headline",
+          "line": 992,
+          "end_line": 997,
+          "has_body": true,
+          "signature": "fn is_error_headline(line: &str) -> bool",
+          "body_sha256": "80a20130bc7f5ecec254046f7643e431a7d26f10a58d62104b1e6641f47f0f76",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_error_headline",
+          "is_test": false
+        },
+        {
+          "id": "L999:is_expired_build_line",
+          "name": "is_expired_build_line",
+          "line": 999,
+          "end_line": 1001,
+          "has_body": true,
+          "signature": "fn is_expired_build_line(line: &str) -> bool",
+          "body_sha256": "40e608efadfc6acde723d5c1dd9ac5597c2b8041f41c5d8dbe2823f4bd013642",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_expired_build_line",
+          "is_test": false
+        },
+        {
+          "id": "L1008:retirement_events_preserve_successor_diagnostics_on_the_same_path",
+          "name": "retirement_events_preserve_successor_diagnostics_on_the_same_path",
+          "line": 1008,
+          "end_line": 1056,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn retirement_events_preserve_successor_diagnostics_on_the_same_path()",
+          "body_sha256": "e6b1b9e9375d2610870d483aca11b4c3dfe2d1a68b68e4112bffe16e5a9df4c2",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::retirement_events_preserve_successor_diagnostics_on_the_same_path",
+          "is_test": true
+        },
+        {
+          "id": "L1058:server",
+          "name": "server",
+          "line": 1058,
+          "end_line": 1061,
+          "has_body": true,
+          "signature": "fn server() -> Server",
+          "body_sha256": "0eb59491d93be1777bc058f80bf743871497edbad6b854c1429b645570f0dcb1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::server",
+          "is_test": true
+        },
+        {
+          "id": "L1064:a_progress_task_turns_silent_once_its_reports_stop",
+          "name": "a_progress_task_turns_silent_once_its_reports_stop",
+          "line": 1064,
+          "end_line": 1084,
+          "has_body": true,
+          "signature": "#[tokio::test(start_paused = true)]\n    async fn a_progress_task_turns_silent_once_its_reports_stop()",
+          "body_sha256": "717ba113548552fa1ec67fb7951261ba440c93eb5642afa1a026e0e85ac1f9c5",
+          "attributes": [
+            "[tokio::test(start_paused=true)]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::a_progress_task_turns_silent_once_its_reports_stop",
+          "is_test": true
+        },
+        {
+          "id": "L1087:a_stalled_progress_task_does_not_keep_the_server_busy",
+          "name": "a_stalled_progress_task_does_not_keep_the_server_busy",
+          "line": 1087,
+          "end_line": 1104,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_stalled_progress_task_does_not_keep_the_server_busy()",
+          "body_sha256": "57e35e727927c162a26e812c823acaf1fd2364d8708128dab242a2ed0c6d0c21",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::a_stalled_progress_task_does_not_keep_the_server_busy",
+          "is_test": true
+        },
+        {
+          "id": "L1107:only_time_spent_ready_counts_as_uptime",
+          "name": "only_time_spent_ready_counts_as_uptime",
+          "line": 1107,
+          "end_line": 1125,
+          "has_body": true,
+          "signature": "#[test]\n    fn only_time_spent_ready_counts_as_uptime()",
+          "body_sha256": "f51a63d4daea01fdaa4577f3fd41ff896a64fe72c9b9874e001e440cedc94ade",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::only_time_spent_ready_counts_as_uptime",
+          "is_test": true
+        },
+        {
+          "id": "L1128:an_instance_is_live_from_its_start_until_it_is_retired",
+          "name": "an_instance_is_live_from_its_start_until_it_is_retired",
+          "line": 1128,
+          "end_line": 1136,
+          "has_body": true,
+          "signature": "#[test]\n    fn an_instance_is_live_from_its_start_until_it_is_retired()",
+          "body_sha256": "b873fc8fc56e42e31b03e3b1017c29f8b2eb3af48c53d9ec7719ee51d77bca09",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::an_instance_is_live_from_its_start_until_it_is_retired",
+          "is_test": true
+        },
+        {
+          "id": "L1139:crashes_of_short_lived_instances_exhaust_the_budget_whatever_the_spacing",
+          "name": "crashes_of_short_lived_instances_exhaust_the_budget_whatever_the_spacing",
+          "line": 1139,
+          "end_line": 1150,
+          "has_body": true,
+          "signature": "#[test]\n    fn crashes_of_short_lived_instances_exhaust_the_budget_whatever_the_spacing()",
+          "body_sha256": "bae47ad303cdbfa68cc7da4ed92a7e5f6539c076b9308ffc6a03e50b283f5140",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::crashes_of_short_lived_instances_exhaust_the_budget_whatever_the_spacing",
+          "is_test": true
+        },
+        {
+          "id": "L1153:a_stable_run_resets_the_budget",
+          "name": "a_stable_run_resets_the_budget",
+          "line": 1153,
+          "end_line": 1160,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_stable_run_resets_the_budget()",
+          "body_sha256": "85a2040571b1abcc66ff00ab10a66970627bf3d3541513d068a6d31a1ef351ac",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::a_stable_run_resets_the_budget",
+          "is_test": true
+        },
+        {
+          "id": "L1163:external_build_suspends_only_the_effective_autobuild_setting",
+          "name": "external_build_suspends_only_the_effective_autobuild_setting",
+          "line": 1163,
+          "end_line": 1173,
+          "has_body": true,
+          "signature": "#[test]\n    fn external_build_suspends_only_the_effective_autobuild_setting()",
+          "body_sha256": "4db942cf8539a8864d0a2b21ed8214bf185331a29f12e49a0af5c0dfdfae281d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::external_build_suspends_only_the_effective_autobuild_setting",
+          "is_test": true
+        },
+        {
+          "id": "L1176:a_failed_start_reports_its_status_before_waiters_wake",
+          "name": "a_failed_start_reports_its_status_before_waiters_wake",
+          "line": 1176,
+          "end_line": 1193,
+          "has_body": true,
+          "signature": "#[tokio::test(flavor = \"multi_thread\")]\n    async fn a_failed_start_reports_its_status_before_waiters_wake()",
+          "body_sha256": "ec65f81bcfe8e9f366ed6bfbf58a2888fc40b65e48f99b180468ab03eccb114e",
+          "attributes": [
+            "[tokio::test(flavor=\"multi_thread\")]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::a_failed_start_reports_its_status_before_waiters_wake",
+          "is_test": true
+        },
+        {
+          "id": "L1196:an_expired_build_is_not_restarted",
+          "name": "an_expired_build_is_not_restarted",
+          "line": 1196,
+          "end_line": 1218,
+          "has_body": true,
+          "signature": "#[test]\n    fn an_expired_build_is_not_restarted()",
+          "body_sha256": "03bf5fa1d7c043fda42d37c7e49ba776c6417243cac7ab7c09bc8cd57f3f5f3f",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::an_expired_build_is_not_restarted",
+          "is_test": true
+        },
+        {
+          "id": "L1221:a_superseded_start_is_not_announced",
+          "name": "a_superseded_start_is_not_announced",
+          "line": 1221,
+          "end_line": 1228,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_superseded_start_is_not_announced()",
+          "body_sha256": "8a13dacbafe7af4e4d13d042c14301c0b08abd3c39c790056dfcc8d198af12dc",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::a_superseded_start_is_not_announced",
+          "is_test": true
+        },
+        {
+          "id": "L1231:final_stop_cancels_pending_restarts_in_every_phase",
+          "name": "final_stop_cancels_pending_restarts_in_every_phase",
+          "line": 1231,
+          "end_line": 1259,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn final_stop_cancels_pending_restarts_in_every_phase()",
+          "body_sha256": "cc5aeb43d0e9160b0a1a0e0cac38bd5affb749af111615e3b4f3894e699b8463",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::final_stop_cancels_pending_restarts_in_every_phase",
+          "is_test": true
+        },
+        {
+          "id": "L1262:failure_publication_can_restart_without_overwriting_the_new_phase",
+          "name": "failure_publication_can_restart_without_overwriting_the_new_phase",
+          "line": 1262,
+          "end_line": 1286,
+          "has_body": true,
+          "signature": "#[test]\n    fn failure_publication_can_restart_without_overwriting_the_new_phase()",
+          "body_sha256": "f23521f1f748a9c2b28026da65a0374d178ebe40fe9bde81cf608754484bf9df",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::failure_publication_can_restart_without_overwriting_the_new_phase",
+          "is_test": true
+        },
+        {
+          "id": "L1289:retirement_callbacks_cannot_clear_successor_state",
+          "name": "retirement_callbacks_cannot_clear_successor_state",
+          "line": 1289,
+          "end_line": 1325,
+          "has_body": true,
+          "signature": "#[test]\n    fn retirement_callbacks_cannot_clear_successor_state()",
+          "body_sha256": "26b3f3a918841b3a4a76da67f943dc4a1f4425b74fc785829efa7cedaccad19b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::retirement_callbacks_cannot_clear_successor_state",
+          "is_test": true
+        },
+        {
+          "id": "L1328:a_start_keeps_its_cancel_token_when_publication_restarts_it",
+          "name": "a_start_keeps_its_cancel_token_when_publication_restarts_it",
+          "line": 1328,
+          "end_line": 1350,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_start_keeps_its_cancel_token_when_publication_restarts_it()",
+          "body_sha256": "517a41e9b0f48e711981dc441f225e488df17102dd81d300d425b5b52e02ca29",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::a_start_keeps_its_cancel_token_when_publication_restarts_it",
+          "is_test": true
+        },
+        {
+          "id": "L1353:abandoned_start_cannot_replace_successor_launch_metadata",
+          "name": "abandoned_start_cannot_replace_successor_launch_metadata",
+          "line": 1353,
+          "end_line": 1371,
+          "has_body": true,
+          "signature": "#[test]\n    fn abandoned_start_cannot_replace_successor_launch_metadata()",
+          "body_sha256": "bbc6e4533a9f4b1bf7274a17385babf8a9dad355b9be5be94120db9417158fc1",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::abandoned_start_cannot_replace_successor_launch_metadata",
+          "is_test": true
+        },
+        {
+          "id": "L1374:crash_report_quotes_only_the_crashed_instance_without_colour_codes",
+          "name": "crash_report_quotes_only_the_crashed_instance_without_colour_codes",
+          "line": 1374,
+          "end_line": 1384,
+          "has_body": true,
+          "signature": "#[test]\n    fn crash_report_quotes_only_the_crashed_instance_without_colour_codes()",
+          "body_sha256": "10ad2ba48e0512556e109e66d88097fa16acdd5e5b7bf0938e7f900c4addc8e7",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::crash_report_quotes_only_the_crashed_instance_without_colour_codes",
+          "is_test": true
+        },
+        {
+          "id": "L1387:intentional_close_is_retired_only_by_the_stop_owner",
+          "name": "intentional_close_is_retired_only_by_the_stop_owner",
+          "line": 1387,
+          "end_line": 1403,
+          "has_body": true,
+          "signature": "#[test]\n    fn intentional_close_is_retired_only_by_the_stop_owner()",
+          "body_sha256": "f1d4aa83d9b6df970266c9a79b875e78bdc7cb20423a12d774db3283fea7c867",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::intentional_close_is_retired_only_by_the_stop_owner",
+          "is_test": true
+        },
+        {
+          "id": "L1406:crash_excerpt_keeps_the_exception_line",
+          "name": "crash_excerpt_keeps_the_exception_line",
+          "line": 1406,
+          "end_line": 1441,
+          "has_body": true,
+          "signature": "#[test]\n    fn crash_excerpt_keeps_the_exception_line()",
+          "body_sha256": "54b4b73e9e6cc701c0e0268d5118a4ed8a9f7dedbfd1a0746ffb3eb9bff12bd0",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1004
+            }
+          ],
+          "qualified_name": "tests::crash_excerpt_keeps_the_exception_line",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L17:STABLE_UPTIME",
+          "name": "STABLE_UPTIME",
+          "kind": "const",
+          "line": 17,
+          "end_line": 17,
+          "attributes": [],
+          "signature": "const STABLE_UPTIME: Duration = Duration::from_secs(180)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "STABLE_UPTIME",
+          "is_test": false
+        },
+        {
+          "id": "L18:MAX_RESTARTS",
+          "name": "MAX_RESTARTS",
+          "kind": "const",
+          "line": 18,
+          "end_line": 18,
+          "attributes": [],
+          "signature": "const MAX_RESTARTS: usize = 3",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_RESTARTS",
+          "is_test": false
+        },
+        {
+          "id": "L19:STDERR_LINES",
+          "name": "STDERR_LINES",
+          "kind": "const",
+          "line": 19,
+          "end_line": 19,
+          "attributes": [],
+          "signature": "const STDERR_LINES: usize = 50",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "STDERR_LINES",
+          "is_test": false
+        },
+        {
+          "id": "L22:TRANSIENT_GRACE",
+          "name": "TRANSIENT_GRACE",
+          "kind": "const",
+          "line": 22,
+          "end_line": 22,
+          "attributes": [],
+          "signature": "const TRANSIENT_GRACE: Duration = Duration::from_secs(3)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "TRANSIENT_GRACE",
+          "is_test": false
+        },
+        {
+          "id": "L26:Running",
+          "name": "Running",
+          "kind": "struct",
+          "line": 26,
+          "end_line": 32,
+          "attributes": [
+            "[derive(Clone)]"
+          ],
+          "signature": "#[derive(Clone)]\npub struct Running",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Running",
+          "is_test": false
+        },
+        {
+          "id": "L34:Conn",
+          "name": "Conn",
+          "kind": "enum",
+          "line": 34,
+          "end_line": 43,
+          "attributes": [],
+          "signature": "pub enum Conn",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Conn",
+          "is_test": false
+        },
+        {
+          "id": "L46:Phase",
+          "name": "Phase",
+          "kind": "enum",
+          "line": 46,
+          "end_line": 50,
+          "attributes": [
+            "[derive(Clone,Copy,Debug,PartialEq,Eq)]"
+          ],
+          "signature": "#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub enum Phase",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Phase",
+          "is_test": false
+        },
+        {
+          "id": "L52:State",
+          "name": "State",
+          "kind": "struct",
+          "line": 52,
+          "end_line": 58,
+          "attributes": [],
+          "signature": "struct State",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "State",
+          "is_test": false
+        },
+        {
+          "id": "L62:Transient",
+          "name": "Transient",
+          "kind": "struct",
+          "line": 62,
+          "end_line": 70,
+          "attributes": [],
+          "signature": "struct Transient",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Transient",
+          "is_test": false
+        },
+        {
+          "id": "L72:Progress",
+          "name": "Progress",
+          "kind": "struct",
+          "line": 72,
+          "end_line": 85,
+          "attributes": [],
+          "signature": "pub struct Progress",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Progress",
+          "is_test": false
+        },
+        {
+          "id": "L96:Server",
+          "name": "Server",
+          "kind": "struct",
+          "line": 96,
+          "end_line": 159,
+          "attributes": [],
+          "signature": "pub struct Server",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Server",
+          "is_test": false
+        },
+        {
+          "id": "L905:NEXT",
+          "name": "NEXT",
+          "kind": "static",
+          "line": 905,
+          "end_line": 905,
+          "attributes": [],
+          "signature": "static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1)",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Server",
+              "line": 161,
+              "trait": null
+            },
+            {
+              "kind": "function",
+              "name": "next_pull",
+              "line": 904
+            }
+          ],
+          "qualified_name": "Server::next_pull::NEXT",
+          "is_test": false
+        },
+        {
+          "id": "L964:Pulled",
+          "name": "Pulled",
+          "kind": "struct",
+          "line": 964,
+          "end_line": 967,
+          "attributes": [
+            "[derive(Default)]"
+          ],
+          "signature": "#[derive(Default)]\nstruct Pulled",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Pulled",
+          "is_test": false
+        },
+        {
+          "id": "L981:MAX_LINES",
+          "name": "MAX_LINES",
+          "kind": "const",
+          "line": 981,
+          "end_line": 981,
+          "attributes": [],
+          "signature": "const MAX_LINES: usize = 12",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "crash_excerpt",
+              "line": 980
+            }
+          ],
+          "qualified_name": "crash_excerpt::MAX_LINES",
+          "is_test": false
+        },
+        {
+          "id": "L1004:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 1004,
+          "end_line": 1442,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! One configured server for a `(name, root)` pair and the state of its current instance.",
+          "sha256": "042af72778ce87eaff36e3289671fc3c2a7d718e02aaeb075897153ae93a5891"
+        },
+        {
+          "id": 2,
+          "line": 16,
+          "end_line": 16,
+          "kind": "line",
+          "text": "/// An instance that stayed up this long ran fine: earlier crashes no longer count.",
+          "sha256": "e553b7f3499d81b2e9956ee9c0d3ee87636a9bee526926ae5d985d74594bea4e"
+        },
+        {
+          "id": 3,
+          "line": 20,
+          "end_line": 20,
+          "kind": "line",
+          "text": "/// Diagnostics a server publishes for a transiently opened file shortly after",
+          "sha256": "61da8b38e309eaf5adca4b3568fff116aebf0467116d06167b52435613ebf92f"
+        },
+        {
+          "id": 4,
+          "line": 21,
+          "end_line": 21,
+          "kind": "line",
+          "text": "/// its `didClose` (analysis that was already running) are dropped too.",
+          "sha256": "7f7523cd89badbdb5bbaf2711c99fcb1fe97ff7b0c7aaba2201dc3c73f8adc62"
+        },
+        {
+          "id": 5,
+          "line": 24,
+          "end_line": 24,
+          "kind": "line",
+          "text": "/// A live, initialized instance.",
+          "sha256": "5cac8c80c6e5a16b3167a74105f2d1b45388b20dc579da263c8794dc2ab7a907"
+        },
+        {
+          "id": 6,
+          "line": 30,
+          "end_line": 30,
+          "kind": "line",
+          "text": "/// `workspace/didChangeWatchedFiles` registrations.",
+          "sha256": "314d2bdf6a56c8a2f1dd5af3ac5cb1294cca1fdf56ae05046bab2fd4dcd1d376"
+        },
+        {
+          "id": 7,
+          "line": 39,
+          "end_line": 39,
+          "kind": "line",
+          "text": "/// Binary not found; restart re-checks.",
+          "sha256": "6cae2f65ff73dc095539cb332fd2bfe20ed48a98120593b6e41f522226fee6e5"
+        },
+        {
+          "id": 8,
+          "line": 41,
+          "end_line": 41,
+          "kind": "line",
+          "text": "/// Gave up (spawn failure or repeated crashes); restart re-checks.",
+          "sha256": "6c28ef01d385e34b0314ca0e6e5e2639b5faff42aaa330eeaee71693cb6e0465"
+        },
+        {
+          "id": 9,
+          "line": 60,
+          "end_line": 60,
+          "kind": "line",
+          "text": "/// A file opened on the server by the client itself (not by the user) for the",
+          "sha256": "597c923ade93cf3724749f84230d66d7065e17fdebe4fbb81625757b85f7bd35"
+        },
+        {
+          "id": 10,
+          "line": 61,
+          "end_line": 61,
+          "kind": "line",
+          "text": "/// duration of a request, e.g. to widen a references search.",
+          "sha256": "a097f852d65cbb5b0c9aa2d9de1a7343a0cd66f1a9b95dc4ec8c6e3dc41717a5"
+        },
+        {
+          "id": 11,
+          "line": 63,
+          "end_line": 63,
+          "kind": "line",
+          "text": "/// Requests holding the file open.",
+          "sha256": "18e77922977c1d6155290d92e132f0553184d244c5e3a4abee1e7f4b79ded036"
+        },
+        {
+          "id": 12,
+          "line": 66,
+          "end_line": 66,
+          "kind": "line",
+          "text": "/// The user opened the file meanwhile: its `didOpen` replaced ours.",
+          "sha256": "a649b98823d689408a20146beccf503fbf127f6996cb3365da99f907902f484b"
+        },
+        {
+          "id": 13,
+          "line": 76,
+          "end_line": 76,
+          "kind": "line",
+          "text": "/// Set while the server accepts `window/workDoneProgress/cancel` for it.",
+          "sha256": "64cddea7f5bafceec64fde6e33a78cc58e06bf5eabb077e81acd2cdb8b77a5de"
+        },
+        {
+          "id": 14,
+          "line": 78,
+          "end_line": 78,
+          "kind": "line",
+          "text": "/// When the server last reported on this token; a task that stops reporting is stuck.",
+          "sha256": "0970a58005af79994e67fd57a492e95a8720b99d5a2fcbb8ef8f6126d4c6c4d9"
+        },
+        {
+          "id": 15,
+          "line": 80,
+          "end_line": 80,
+          "kind": "line",
+          "text": "/// Last percentage, so a stalled task does not lose its bar.",
+          "sha256": "60018922faeaea136010e1f98aee641bc006b07c02cd75b1fd98cd213ded9ae0"
+        },
+        {
+          "id": 16,
+          "line": 82,
+          "end_line": 82,
+          "kind": "line",
+          "text": "/// Marked after the stale window of silence. The task stays visible, but no longer",
+          "sha256": "79dc7ea855b18d1fc908627e69022eaa183a1b67d90e10cfca8a31d1170fe819"
+        },
+        {
+          "id": 17,
+          "line": 83,
+          "end_line": 83,
+          "kind": "line",
+          "text": "/// counts as busy: the work may resume and finish in the same task.",
+          "sha256": "40170af05c3bcea30ce146049f1eb412deb172ec468d00714b94c4ec00f68acc"
+        },
+        {
+          "id": 18,
+          "line": 88,
+          "end_line": 88,
+          "kind": "line",
+          "text": "/// Nothing came for `stale` and the task is not already marked: the work behind it is",
+          "sha256": "75d198ee8b26e7e0c2efa88eab884b315039964b39d156895147f5054ba8c05d"
+        },
+        {
+          "id": 19,
+          "line": 89,
+          "end_line": 89,
+          "kind": "line",
+          "text": "/// blocked on something that never answers (an HTTP read with no response header, Maven",
+          "sha256": "ab1eb10828cb0bfddbe131a27958054aa292bf1c7ee599e11ca5a24e8ce19978"
+        },
+        {
+          "id": 20,
+          "line": 90,
+          "end_line": 90,
+          "kind": "line",
+          "text": "/// waiting for a repository). Its task must not hold the IDE while that lasts.",
+          "sha256": "b1631e32da3b1898732bd90bdd78366587efb50f0174c0286bfda89b1dd2c597"
+        },
+        {
+          "id": 21,
+          "line": 100,
+          "end_line": 100,
+          "kind": "line",
+          "text": "/// Configuration from the language definition.",
+          "sha256": "2828ea04631ae9626637d33b8cfcc90eaca6b631acfcd5517bb79bd9b55415fb"
+        },
+        {
+          "id": 22,
+          "line": 102,
+          "end_line": 102,
+          "kind": "line",
+          "text": "/// `config` with the settings hook applied, as the current instance was launched.",
+          "sha256": "a21f699e8dc455e17a3b6b17898013d8e8a79f3451512d48386208e601f07d2c"
+        },
+        {
+          "id": 23,
+          "line": 107,
+          "end_line": 107,
+          "kind": "line",
+          "text": "/// The instance being initialized, from `initialized` until ready: registrations",
+          "sha256": "da9e86757e38efadbd449fa5029e82d3676e70a2b93ef551b8bc66c6f410a85a"
+        },
+        {
+          "id": 24,
+          "line": 108,
+          "end_line": 108,
+          "kind": "line",
+          "text": "/// sent right after `initialized` must not be lost.",
+          "sha256": "81aed0813cda37da0850af7981e9218800e8a42298cfdbe8a72bc1615a20c348"
+        },
+        {
+          "id": 25,
+          "line": 110,
+          "end_line": 110,
+          "kind": "line",
+          "text": "/// Fired when the instance being started is abandoned (stop / restart while starting).",
+          "sha256": "8a6c1ba5910908eedd18d066cb94a6d92e2930213b51b01a36e45da8642febdb"
+        },
+        {
+          "id": 26,
+          "line": 114,
+          "end_line": 114,
+          "kind": "line",
+          "text": "/// Consecutive crashes of short-lived instances.",
+          "sha256": "10a24a8d91efb0eb8631ec149f3ec0996cbddbd2d71e9ff50104dbf5df1d3455"
+        },
+        {
+          "id": 27,
+          "line": 116,
+          "end_line": 116,
+          "kind": "line",
+          "text": "/// When the current instance became ready: only time spent running counts as uptime,",
+          "sha256": "8daa53efd8cee4e1a9c30e06e9fa04106a0ec517f6dca976b70868a9e6c63dea"
+        },
+        {
+          "id": 28,
+          "line": 117,
+          "end_line": 117,
+          "kind": "line",
+          "text": "/// not the time spent starting (an `initialize` that hangs for minutes is not a stable run).",
+          "sha256": "f6aebbfd9b3182221b16465c2b24a983335049cf45a2f1292dcf0aedd853d05f"
+        },
+        {
+          "id": 29,
+          "line": 119,
+          "end_line": 119,
+          "kind": "line",
+          "text": "/// Why the current instance's `initialize` failed, for the crash report.",
+          "sha256": "91e7d456337c8d5dfbe69d9f64a387d1bc9cb3c699edec2043a75fec3b3f6679"
+        },
+        {
+          "id": 30,
+          "line": 123,
+          "end_line": 123,
+          "kind": "line",
+          "text": "/// What the editor shows per path: the pushed and the pulled diagnostics together.",
+          "sha256": "f97e878d924519f4beb46b944949fd3eec1e9beaafd62befec9b56cdad42eab4"
+        },
+        {
+          "id": 31,
+          "line": 125,
+          "end_line": 125,
+          "kind": "line",
+          "text": "/// `publishDiagnostics` per path.",
+          "sha256": "c79a78bb34ef9b4aff14f81be325f34c323e6e347c359c68c75f4f52e9115b11"
+        },
+        {
+          "id": 32,
+          "line": 127,
+          "end_line": 127,
+          "kind": "line",
+          "text": "/// `textDocument/diagnostic` reports per path, and the latest pull asked for each.",
+          "sha256": "be33f607aaf12c3f656ce17392a9650460336c2a7c34a0496dc378aa27cf0f0f"
+        },
+        {
+          "id": 33,
+          "line": 130,
+          "end_line": 130,
+          "kind": "line",
+          "text": "/// When diagnostics were last published per path (empty lists included).",
+          "sha256": "0dafb1f3286a62f5513c3353a0a9f9a86f424d0382960a957575c54b3774ac55"
+        },
+        {
+          "id": 34,
+          "line": 132,
+          "end_line": 132,
+          "kind": "line",
+          "text": "/// Woken on every `publishDiagnostics` (Inspect Code waits on it).",
+          "sha256": "0ea3bfe93ee45614ee1d3818a34fb5a82b28c111499ce34e70a36332c0dac543"
+        },
+        {
+          "id": 35,
+          "line": 134,
+          "end_line": 134,
+          "kind": "line",
+          "text": "/// Woken when an empty answer stops being suspect (see [`Server::indexing`]).",
+          "sha256": "ece6bb72e1f4d99831644e5e84903b8b5915c9598f331312ab43336c48e9e588"
+        },
+        {
+          "id": 36,
+          "line": 136,
+          "end_line": 136,
+          "kind": "line",
+          "text": "/// `experimental/serverStatus` (rust-analyzer): `None` until the server sends",
+          "sha256": "0bfda45d862277ee407449b543b796ae6328c8d38151d001509e0e79ca57947a"
+        },
+        {
+          "id": 37,
+          "line": 137,
+          "end_line": 137,
+          "kind": "line",
+          "text": "/// one, then whether it is still loading the project.",
+          "sha256": "9dea781f9f0d283430f3e421ef7b49dd0b80be4ad017c8410bc4ea085b3fd37c"
+        },
+        {
+          "id": 38,
+          "line": 139,
+          "end_line": 139,
+          "kind": "line",
+          "text": "/// Woken whenever a `$/progress` task ends or the server's loading state changes.",
+          "sha256": "2edc76476215fcf1dc05dbe010d9847cbda8cd687f33119afff46a2146829526"
+        },
+        {
+          "id": 39,
+          "line": 143,
+          "end_line": 143,
+          "kind": "line",
+          "text": "/// Classpath folders still missing after a full build (a module without output), so a",
+          "sha256": "1b3ae4f41db093352145797bfff47755f23c8250d9b0a5e0c13a0e1565db6862"
+        },
+        {
+          "id": 40,
+          "line": 144,
+          "end_line": 144,
+          "kind": "line",
+          "text": "/// launch rebuilds for a missing output folder only once.",
+          "sha256": "18081e9a50e5b0b70ca4102b7741b6dcdfaee487bb42ae67be6204a35b92c50d"
+        },
+        {
+          "id": 41,
+          "line": 146,
+          "end_line": 146,
+          "kind": "line",
+          "text": "/// JDT retirement waits for launch and initialization cleanup, even before `Ready`.",
+          "sha256": "4cf33f8db292c64c77fb9b1faaca6622bab74d081e8b8847626fa7fcc2efa0fd"
+        },
+        {
+          "id": 42,
+          "line": 152,
+          "end_line": 152,
+          "kind": "line",
+          "text": "/// The instance whose just registered external project is loading, until an open file's",
+          "sha256": "07606d139451c69adb3ad3ce3451b928a3fed1a0c8669ffa900a6d9d99f86240"
+        },
+        {
+          "id": 43,
+          "line": 153,
+          "end_line": 153,
+          "kind": "line",
+          "text": "/// diagnostics arrive (0: none).",
+          "sha256": "4361a065b0a30ea22c3876e425df06c47390d1eb7e3e1a8c0e6c489383b237b2"
+        },
+        {
+          "id": 44,
+          "line": 155,
+          "end_line": 155,
+          "kind": "line",
+          "text": "/// jdtls sent `ServiceReady` on this instance: the project is imported.",
+          "sha256": "b0e8dfa93c1573cdf2b9e36815f429623fa1109edc8b825878a3225c1e0830ca"
+        },
+        {
+          "id": 45,
+          "line": 157,
+          "end_line": 157,
+          "kind": "line",
+          "text": "/// kotlin-lsp's project import as the current instance last reported it.",
+          "sha256": "a27426d7a814ecd2d0414e6429ced84ca71fa3e62a681f1dc6be0f459dd1d24e"
+        },
+        {
+          "id": 46,
+          "line": 210,
+          "end_line": 210,
+          "kind": "line",
+          "text": "/// Configuration of the current (or last) instance; the base config before the first launch.",
+          "sha256": "58d4600824e8998ba1a6ee1ea0b0eb70d8e8c2672af47b010d6072328f7f6662"
+        },
+        {
+          "id": 47,
+          "line": 221,
+          "end_line": 221,
+          "kind": "line",
+          "text": "/// The configured server's display name for the current (or last) instance.",
+          "sha256": "121ecd4825358586f9ba4bd1887723289b88c52518ba4c6d096f0f31ce369824"
+        },
+        {
+          "id": 48,
+          "line": 253,
+          "end_line": 253,
+          "kind": "line",
+          "text": "// ---- instance state machine ----",
+          "sha256": "25ceb622f02dff440388d7ca1dfe529c237fab9064f8cad73aead790ebe81dca"
+        },
+        {
+          "id": 49,
+          "line": 255,
+          "end_line": 255,
+          "kind": "line",
+          "text": "/// Idle → Starting; returns the new generation.",
+          "sha256": "d8c446633ea2fdf2347f28d752b3df2b393f5108506c42f4f52240ab2b6147d8"
+        },
+        {
+          "id": 50,
+          "line": 267,
+          "end_line": 267,
+          "kind": "line",
+          "text": "// A crash report quotes only this instance's output, not its predecessors'.",
+          "sha256": "823f9648b630766354a02aa2d5c62fdd1d40de8ec1b161489ff52e8b07690690"
+        },
+        {
+          "id": 51,
+          "line": 274,
+          "end_line": 274,
+          "kind": "line",
+          "text": "/// Publishes instance `generation`'s import state unless a newer start replaced it; checked",
+          "sha256": "6c2f32e81f9ef76e64a0a5d94a836eb47497d777978c2c70435744e1c8248068"
+        },
+        {
+          "id": 52,
+          "line": 275,
+          "end_line": 275,
+          "kind": "line",
+          "text": "/// under the state lock so it cannot land after [`Self::begin_start`]'s reset.",
+          "sha256": "b030665480b3f3cca43dacc37b8b4ecc167113b5b76ac5d4d58b36fb359d7ed2"
+        },
+        {
+          "id": 53,
+          "line": 283,
+          "end_line": 283,
+          "kind": "line",
+          "text": "/// Starting → Missing/Failed, publishing the status the failed start reports",
+          "sha256": "8e4038d2d86748f1251b6ce98db4f5933e28212075dc42d52ca7d627f68c03de"
+        },
+        {
+          "id": 54,
+          "line": 284,
+          "end_line": 284,
+          "kind": "line",
+          "text": "/// before waiters wake: a request that wakes on `Phase::Down` reads the status",
+          "sha256": "9ef2a19c98f69b6aa71390b257739caa92461f9b3d40b76c11ee5aadc80b9e5d"
+        },
+        {
+          "id": 55,
+          "line": 285,
+          "end_line": 285,
+          "kind": "line",
+          "text": "/// to say why it has no server, and must not still see `Starting`.",
+          "sha256": "9466a23cca02f4ac440c3ee8679424a035203562c16cfec79751bfbcc3b8a9e6"
+        },
+        {
+          "id": 56,
+          "line": 306,
+          "end_line": 306,
+          "kind": "line",
+          "text": "/// Starting → Ready. False when the start was superseded or cancelled.",
+          "sha256": "acbdb438b5146d84c9cbdd8145852682217011460759cdfddbe1f35ae12a68ab"
+        },
+        {
+          "id": 57,
+          "line": 318,
+          "end_line": 318,
+          "kind": "line",
+          "text": "/// Records why instance `generation` failed to initialize, so its crash report says so.",
+          "sha256": "72fea70992156310392b3646a8916fbdd2f7353736aa79324ca4dbcdccf8569b"
+        },
+        {
+          "id": 58,
+          "line": 323,
+          "end_line": 323,
+          "kind": "line",
+          "text": "/// Wakes requests waiting for the instance (after status and documents are in place).",
+          "sha256": "fabb6d358f198245c09fe64bb61825a63aef6d3cd3e4b3c223c85564a36f863d"
+        },
+        {
+          "id": 59,
+          "line": 342,
+          "end_line": 342,
+          "kind": "line",
+          "text": "/// The server will not run until something changes: its binary is missing, its",
+          "sha256": "816835eeca7fa5e817b109d32deeb18d24a8d964d55fcbe462bcaeb4571d2c3a"
+        },
+        {
+          "id": 60,
+          "line": 343,
+          "end_line": 343,
+          "kind": "line",
+          "text": "/// configuration can't launch it, or it crashed too often (or its build expired).",
+          "sha256": "828da4666e6379d53c1f341a40d4dac0e18b6acd97f68162038690774f71ca14"
+        },
+        {
+          "id": 61,
+          "line": 344,
+          "end_line": 344,
+          "kind": "line",
+          "text": "/// Servers that crashed and are about to restart are not given up on.",
+          "sha256": "e90d08b0ddb84bf63733e7b62024f0745f7f56c7d1e697c0c90457f1e23b8bdc"
+        },
+        {
+          "id": 62,
+          "line": 349,
+          "end_line": 349,
+          "kind": "line",
+          "text": "/// The instance told `initialized`, ready or not.",
+          "sha256": "da4f479de596726a0a076f8581ea2bdd7b806aff9f7bebdbd65d9fa84e12ea66"
+        },
+        {
+          "id": 63,
+          "line": 354,
+          "end_line": 354,
+          "kind": "line",
+          "text": "/// Generation `generation` once it was told `initialized`, ready or not.",
+          "sha256": "e50f2a63ba8b77bc915ffff14cc4f63d24445c8d48568e6913ba6c90e5337670"
+        },
+        {
+          "id": 64,
+          "line": 368,
+          "end_line": 368,
+          "kind": "line",
+          "text": "/// The running instance if it is still generation `generation`.",
+          "sha256": "b59af898a7e8ba9ce5b0c6047c8030205264f48a46e9e95888295e668f4985b7"
+        },
+        {
+          "id": 65,
+          "line": 373,
+          "end_line": 373,
+          "kind": "line",
+          "text": "/// Instance `generation` is starting or running: not stopped, crashed or replaced.",
+          "sha256": "23d080323473f07675367ee734bc0f2dfe2a95366459d0616745836d6874674d"
+        },
+        {
+          "id": 66,
+          "line": 374,
+          "end_line": 374,
+          "kind": "line",
+          "text": "/// Work it reports before it is ready (a Gradle import answers `initialize` late) still counts.",
+          "sha256": "dc39b42ee4eedd749e125c204398e165d50c832c1e2ea845412b31c85611071c"
+        },
+        {
+          "id": 67,
+          "line": 380,
+          "end_line": 380,
+          "kind": "line",
+          "text": "/// Waits through startup or a planned restart; returns the instance once ready.",
+          "sha256": "7700371e527dc096b118cca740d99df695b19afb2a7aa053345382d62cfa0f99"
+        },
+        {
+          "id": 68,
+          "line": 387,
+          "end_line": 387,
+          "kind": "line",
+          "text": "// Read both under the writer's lock: a restart can begin just after a wakeup.",
+          "sha256": "56b98ed3a00b79666d0320b5c562eecdd934dfde99777f3a6743f9fdf07f8a3d"
+        },
+        {
+          "id": 69,
+          "line": 405,
+          "end_line": 405,
+          "kind": "line",
+          "text": "/// Ready → Stopping, returning the instance to shut down. An in-flight",
+          "sha256": "8915472b0712d740b95c556f0ed0c34e805209791574aba12647b9d4811e1f65"
+        },
+        {
+          "id": 70,
+          "line": 406,
+          "end_line": 406,
+          "kind": "line",
+          "text": "/// start is abandoned instead.",
+          "sha256": "5b7233f842d8299bc0fd6322c3586cc39ecffa62e2a2e0b5283561c34cb99cb3"
+        },
+        {
+          "id": 71,
+          "line": 420,
+          "end_line": 420,
+          "kind": "line",
+          "text": "// invalidates the in-flight start",
+          "sha256": "a89a9280c7cdb61a2061a99f0ab7b195236e50e0f829583dcd064e6f48cc14e3"
+        },
+        {
+          "id": 72,
+          "line": 443,
+          "end_line": 443,
+          "kind": "line",
+          "text": "/// Cancelled when the current start is abandoned.",
+          "sha256": "66ba8bfa0dcd9814c0bcb90be827b7c79ffde1525875f8b78d407af5e5d776b8"
+        },
+        {
+          "id": 73,
+          "line": 461,
+          "end_line": 461,
+          "kind": "line",
+          "text": "/// Retires a crashed instance before another generation can start. Intentional",
+          "sha256": "d8eece9bd2ddb6752131ffa569d897a29cdeb2dad6171325d880e2e9a806dae8"
+        },
+        {
+          "id": 74,
+          "line": 462,
+          "end_line": 462,
+          "kind": "line",
+          "text": "/// closes belong to `end_stop`; a late supervisor must not clear its successor.",
+          "sha256": "2e26e2f212058a0fb341555e72a9fc5466106abab17fe10e4235b9725a5eef8e"
+        },
+        {
+          "id": 75,
+          "line": 481,
+          "end_line": 481,
+          "kind": "line",
+          "text": "// Starting the same build again can't help: only an update can.",
+          "sha256": "b57ecdb70b960b051cf6af51bafc2ea5353782facaf03de9f7919aacde99174d"
+        },
+        {
+          "id": 76,
+          "line": 505,
+          "end_line": 505,
+          "kind": "line",
+          "text": "/// Records a crash; returns the backoff before restarting, or `None` once",
+          "sha256": "ae330e9be31fc963d9ae0f9556cfab94d2e55ad3862470f49d211a152e7276f3"
+        },
+        {
+          "id": 77,
+          "line": 506,
+          "end_line": 506,
+          "kind": "line",
+          "text": "/// [`MAX_RESTARTS`] instances in a row died before running [`STABLE_UPTIME`]",
+          "sha256": "8c04db19cc0c6ca60b144839a28ff21f3761636f703b48d67c4107c4cd34ae90"
+        },
+        {
+          "id": 78,
+          "line": 507,
+          "end_line": 507,
+          "kind": "line",
+          "text": "/// (a server that crashes on every start, however slowly, is not restarted forever).",
+          "sha256": "2d52b80d0f10be629f5b617d1d269d2b4f03303baff2792290659c4c2900440c"
+        },
+        {
+          "id": 79,
+          "line": 508,
+          "end_line": 508,
+          "kind": "line",
+          "text": "/// An instance that never became ready has run for no time at all.",
+          "sha256": "ff4d9adc5f0cacdceef502ae7442ea7a782900795b2bf95c37eb9209bb96e89e"
+        },
+        {
+          "id": 80,
+          "line": 528,
+          "end_line": 528,
+          "kind": "line",
+          "text": "// ---- status ----",
+          "sha256": "eef082b797ac5c3f5fbf4ebb2454497ed014eb8c6fe63baa1182365ec8db5447"
+        },
+        {
+          "id": 81,
+          "line": 580,
+          "end_line": 580,
+          "kind": "line",
+          "text": "/// One drainer preserves event order, including when a sink reenters",
+          "sha256": "3ff7aa3b5d0456a1ecf5ca9160588648729caf4f09c17dba0e72fe20225b0800"
+        },
+        {
+          "id": 82,
+          "line": 581,
+          "end_line": 581,
+          "kind": "line",
+          "text": "/// the server. No state or manager lock is held across an external callback.",
+          "sha256": "e06f13bc4310804ed7cce11f25303cf55facf8d9049dce4d99b51c4e21a2a8e4"
+        },
+        {
+          "id": 83,
+          "line": 611,
+          "end_line": 611,
+          "kind": "line",
+          "text": "/// Ready ⇄ Busy depending on active `$/progress` tokens.",
+          "sha256": "d728799ad36f91dbdc7b83c26cf14de698dc95733b444d1ead55e0677c58000a"
+        },
+        {
+          "id": 84,
+          "line": 623,
+          "end_line": 623,
+          "kind": "line",
+          "text": "/// Whether the server reports work in progress (indexing, analysis). A task marked",
+          "sha256": "7656f3569aa6e444447a677bba839a506714850210d3963a07c2ccdaebf2586e"
+        },
+        {
+          "id": 85,
+          "line": 624,
+          "end_line": 624,
+          "kind": "line",
+          "text": "/// stuck stays visible but no longer holds the server busy.",
+          "sha256": "40cc416352c1cdd3c313f2b8aaf7f4308e2348d7dbbac06e95a03db341b9a378"
+        },
+        {
+          "id": 86,
+          "line": 629,
+          "end_line": 629,
+          "kind": "line",
+          "text": "/// Whether the server says it is still loading the project, so an empty",
+          "sha256": "4c886c1cf7eb6913aa4f525e65386854321f15ccbacb74eacbdf330fc17151e5"
+        },
+        {
+          "id": 87,
+          "line": 630,
+          "end_line": 630,
+          "kind": "line",
+          "text": "/// answer may not be final. Only `serverStatus` tells: `$/progress` also",
+          "sha256": "18c4570943c9b060fad213df6ff27dbf1b13ca5a0607e2a5b0bc5c4f00782871"
+        },
+        {
+          "id": 88,
+          "line": 631,
+          "end_line": 631,
+          "kind": "line",
+          "text": "/// covers background work (indexing, builds) during which answers are final.",
+          "sha256": "21f13943430aba5c5d8e42699fffc670395562d1b606a4a2771dcef2851d5203"
+        },
+        {
+          "id": 89,
+          "line": 636,
+          "end_line": 636,
+          "kind": "line",
+          "text": "/// Records `experimental/serverStatus`: `quiescent` false while the project loads (also",
+          "sha256": "b38579df23471430a1451b4abd98055bbee3b4fbc6c74c77f514aeb039896843"
+        },
+        {
+          "id": 90,
+          "line": 637,
+          "end_line": 637,
+          "kind": "line",
+          "text": "/// set while vtsls loads an external project, see `external_project`).",
+          "sha256": "1efef29d7c9ecccd21058ca00458384b990c0d298662023a03743d399c0f59c2"
+        },
+        {
+          "id": 91,
+          "line": 646,
+          "end_line": 646,
+          "kind": "line",
+          "text": "/// Whether an empty search answer may only mean the server has not indexed the project",
+          "sha256": "d355ffd8d01fa89ecfffca0d6536dfbd098e463d360c1d77664e7ba1af826eac"
+        },
+        {
+          "id": 92,
+          "line": 647,
+          "end_line": 647,
+          "kind": "line",
+          "text": "/// yet. jdtls' searches wait for its index themselves, and the progress it reports once",
+          "sha256": "96a7d732c684262e677fcd796c07aabc7fb8e8433df4215fff71ea349d6ae9ab"
+        },
+        {
+          "id": 93,
+          "line": 648,
+          "end_line": 648,
+          "kind": "line",
+          "text": "/// the project is imported is background work (builds, validation): only the import counts.",
+          "sha256": "73ea93d083800328199adef32b7cbc3f13dc75bb25a31508b7bb9f1d7b1aa975"
+        },
+        {
+          "id": 94,
+          "line": 656,
+          "end_line": 656,
+          "kind": "line",
+          "text": "/// Records jdtls' `ServiceReady`.",
+          "sha256": "185448cfd51dcf4c004501289c975c088d5b3dd866727564cf5a874b8dcdbacf"
+        },
+        {
+          "id": 95,
+          "line": 662,
+          "end_line": 662,
+          "kind": "line",
+          "text": "/// Whether progress token `token` is still running on this instance.",
+          "sha256": "1f8010aa82a60eb6da94845358aeb1c882468f5472b65354e4265e27cafec372"
+        },
+        {
+          "id": 96,
+          "line": 667,
+          "end_line": 667,
+          "kind": "line",
+          "text": "/// Whether token `token` has reported nothing for `stale`.",
+          "sha256": "2ee1c03ff7a5fbbd41228d7169d04b52269f932ac04bf0342da0b7e21c43a70a"
+        },
+        {
+          "id": 97,
+          "line": 672,
+          "end_line": 672,
+          "kind": "line",
+          "text": "/// Called after a `$/progress` task ended.",
+          "sha256": "f1da2cc6266f5d91b43a4fb9e8ed2f38832b0a95a30956aad714feb00708d50e"
+        },
+        {
+          "id": 98,
+          "line": 684,
+          "end_line": 684,
+          "kind": "line",
+          "text": "/// Woken when the next loading phase ends.",
+          "sha256": "89143c4c2d3e06bda136dc67ac593769b9f1fe0623781d4d68836a0f1a4369e1"
+        },
+        {
+          "id": 99,
+          "line": 689,
+          "end_line": 689,
+          "kind": "line",
+          "text": "/// Waits until [`Server::indexing`] ends; false on timeout or cancellation.",
+          "sha256": "7884220463bc0406fdcd40ecd480d3f2d020e529aaa4e45cdac16c0fd66aacdf"
+        },
+        {
+          "id": 100,
+          "line": 705,
+          "end_line": 705,
+          "kind": "line",
+          "text": "/// Waits until no `$/progress` task is active, background work included (jdtls' builds,",
+          "sha256": "12d5b1914fb6ac9877e0c12cd48553458b7fb70741b5e9ae3d600fb59f8d2331"
+        },
+        {
+          "id": 101,
+          "line": 706,
+          "end_line": 706,
+          "kind": "line",
+          "text": "/// rust-analyzer's `cargo check`), unlike [`Server::wait_indexed`]; false on timeout or",
+          "sha256": "382316d29f73dcec4493c136b0ceb450c46af907576667382c7b6f5c1d548ab5"
+        },
+        {
+          "id": 102,
+          "line": 707,
+          "end_line": 707,
+          "kind": "line",
+          "text": "/// cancellation.",
+          "sha256": "30d7c314f97ab9fe73b5a34234d6a2223f2ed7445b20420000311a454fb5759f"
+        },
+        {
+          "id": 103,
+          "line": 723,
+          "end_line": 723,
+          "kind": "line",
+          "text": "// ---- transiently opened files ----",
+          "sha256": "1e3584c4d8892200bce2cbb04e14a1305b8bdd3afab539e422771a1e93a5a806"
+        },
+        {
+          "id": 104,
+          "line": 725,
+          "end_line": 725,
+          "kind": "line",
+          "text": "/// Registers a holder of the transient file `path` on instance `generation`;",
+          "sha256": "dd920a9420208ffff617906da8afe57a7039aa185b7318202e54d1852f52b85f"
+        },
+        {
+          "id": 105,
+          "line": 726,
+          "end_line": 726,
+          "kind": "line",
+          "text": "/// true when the caller must send `didOpen` (first holder).",
+          "sha256": "953fc775a4c2444b8a94765aca92f1fab2e0ae88e1c296abd14187b3ad6b22b6"
+        },
+        {
+          "id": 106,
+          "line": 745,
+          "end_line": 745,
+          "kind": "line",
+          "text": "/// Drops a holder of `path`; true when the caller must send `didClose`",
+          "sha256": "fe3c45b7f95470728d4c679849dcd6a3e9f1e8ed9df6f0ed88d7b6d22b97cde8"
+        },
+        {
+          "id": 107,
+          "line": 746,
+          "end_line": 746,
+          "kind": "line",
+          "text": "/// (last holder, same instance, and the user did not open the file meanwhile).",
+          "sha256": "674634a0ed10a39dc8f63428c14010aa38fa598c13c4ae6bbe0f1bef6578f08f"
+        },
+        {
+          "id": 108,
+          "line": 767,
+          "end_line": 767,
+          "kind": "line",
+          "text": "/// The user opens `path` on instance `generation`: true when a transient",
+          "sha256": "e1b1168f37c82bbae5939f0503ff0d2ba62fc8ec6a80212bccd5bc53aee3f537"
+        },
+        {
+          "id": 109,
+          "line": 768,
+          "end_line": 768,
+          "kind": "line",
+          "text": "/// copy is open there and must be closed before the user's `didOpen`.",
+          "sha256": "a852c4c91047a7a625ccd296cdb85b52deaa16e93b1460b7d1e54aa136f3e3d4"
+        },
+        {
+          "id": 110,
+          "line": 782,
+          "end_line": 782,
+          "kind": "line",
+          "text": "/// Whether diagnostics published for `path` belong to a transient copy",
+          "sha256": "1bbe8b5b5a7682177de9580c292041508f169a765e3a843a45f681fc6b1c8e96"
+        },
+        {
+          "id": 111,
+          "line": 783,
+          "end_line": 783,
+          "kind": "line",
+          "text": "/// and must not reach the Problems view.",
+          "sha256": "77debd7c848c320441aeb4ae245258e95d77722d2b1f3499bda8f36f8de36fb1"
+        },
+        {
+          "id": 112,
+          "line": 799,
+          "end_line": 799,
+          "kind": "line",
+          "text": "/// Delivers a snapshot report privately. Other transient files discard their reports.",
+          "sha256": "893c6efe2d8ef6d4103d59bebe05b2c1b1a0b9917fedf34ffd633a52b8019f87"
+        },
+        {
+          "id": 113,
+          "line": 819,
+          "end_line": 819,
+          "kind": "line",
+          "text": "// ---- bookkeeping ----",
+          "sha256": "3d4ce8530b28c245bcde2f86eff565ee21b5d459b4facb171bb036636593cd59"
+        },
+        {
+          "id": 114,
+          "line": 839,
+          "end_line": 839,
+          "kind": "line",
+          "text": "/// JetBrains preview builds (kotlin-lsp) refuse to run past their expiry date and",
+          "sha256": "d32488cda843bcabadb0a50487c2d57a758314a2b96c96b1aa1073297c623d0a"
+        },
+        {
+          "id": 115,
+          "line": 840,
+          "end_line": 840,
+          "kind": "line",
+          "text": "/// exit with \"This build of kotlin-server has expired\".",
+          "sha256": "8cc6b5599882e1006895c6d6e6fce223fa7bde1b260d6fc448236a894b26c3cd"
+        },
+        {
+          "id": 116,
+          "line": 852,
+          "end_line": 852,
+          "kind": "line",
+          "text": "/// Records the diagnostics the server pushed for `path`; returns what the file now shows.",
+          "sha256": "d5b9e0ddf402d0c832f4a0558f5563f3f848e3996173419375e6b88b8bd756fb"
+        },
+        {
+          "id": 117,
+          "line": 858,
+          "end_line": 858,
+          "kind": "line",
+          "text": "/// [`Server::set_diagnostics`] for a publication tagged with a document version older than",
+          "sha256": "1e17e5fbeeae6812fb2b7f49df13f72bd2610a50366e356aebd1dadc4dc40d35"
+        },
+        {
+          "id": 118,
+          "line": 859,
+          "end_line": 859,
+          "kind": "line",
+          "text": "/// the text the server has now: shown, but not an answer for the current text, so",
+          "sha256": "c834dfd70fcdcbac59bbda17a9a7b8abc9081f22e576166b21a2a2f5744dac85"
+        },
+        {
+          "id": 119,
+          "line": 860,
+          "end_line": 860,
+          "kind": "line",
+          "text": "/// [`Server::last_published`] keeps its time.",
+          "sha256": "f67bfb4fe5d59f150e6799ded06baa3f40d0625f8bc317633e3b2e34f634f86a"
+        },
+        {
+          "id": 120,
+          "line": 872,
+          "end_line": 872,
+          "kind": "line",
+          "text": "/// Records a pulled report for `path` (`None` items: unchanged since `result_id`'s",
+          "sha256": "47527bedd042ca3219d74c65ff9dbb9066dfab3c2b6f35937db58e1dc7b1f518"
+        },
+        {
+          "id": 121,
+          "line": 873,
+          "end_line": 873,
+          "kind": "line",
+          "text": "/// predecessor); returns what the file now shows.",
+          "sha256": "f818ca9f4ed630b203bb8d2719efea39acbd68d5054d1b34df3b7ffd0ba77ff1"
+        },
+        {
+          "id": 122,
+          "line": 891,
+          "end_line": 891,
+          "kind": "line",
+          "text": "/// Forgets the pulled report of a closed file; `None` when there was none.",
+          "sha256": "eed3ffa1abf14f04388f470d7f281a2737020ac637decf1f416d2797783cc6ab"
+        },
+        {
+          "id": 123,
+          "line": 898,
+          "end_line": 898,
+          "kind": "line",
+          "text": "/// The `resultId` of the last report pulled for `path`.",
+          "sha256": "920e40f4beeddd28c7565ddc253576a11287275554e8b64accc0190eb993f766"
+        },
+        {
+          "id": 124,
+          "line": 903,
+          "end_line": 903,
+          "kind": "line",
+          "text": "/// Starts a pull for `path`, superseding earlier ones; see [`Server::is_latest_pull`].",
+          "sha256": "b48c1bcab59caaf611bcb667c35acf5c43f88a2c575ab4dec28f2c3afe45b532"
+        },
+        {
+          "id": 125,
+          "line": 933,
+          "end_line": 933,
+          "kind": "line",
+          "text": "/// When diagnostics for `path` were last published by this server.",
+          "sha256": "fb0916f9022e664154b00012b8136128efc077853440fc01ed530be5b043d7f1"
+        },
+        {
+          "id": 126,
+          "line": 942,
+          "end_line": 942,
+          "kind": "line",
+          "text": "/// Every published diagnostic, by file.",
+          "sha256": "3ea4f431261a0eb00099d537798d806f346fef59f4351dfd11b87e259021d88b"
+        },
+        {
+          "id": 127,
+          "line": 948,
+          "end_line": 948,
+          "kind": "line",
+          "text": "/// The current diagnostics of each file that has some.",
+          "sha256": "468a910cdcc4ece0528051f03ef1e2cbbd12a51e077a25391ef758797476d11e"
+        },
+        {
+          "id": 128,
+          "line": 962,
+          "end_line": 962,
+          "kind": "line",
+          "text": "/// A file's last `textDocument/diagnostic` report.",
+          "sha256": "c81023babf40f07292d121b6791ab82125cc4c4c7729418512f6bc1afcea01a4"
+        },
+        {
+          "id": 129,
+          "line": 977,
+          "end_line": 977,
+          "kind": "line",
+          "text": "/// The last `n` stderr lines, led by the exception headline: Node.js / Python /",
+          "sha256": "e192331b2339c0de2144e3b6e0be3a71ccdb84540313d826e30d7be91dcf7478"
+        },
+        {
+          "id": 130,
+          "line": 978,
+          "end_line": 978,
+          "kind": "line",
+          "text": "/// JVM crashes print the error first and a stack after it, so a plain tail",
+          "sha256": "76347b6ca448f8e00ed097a773fb0c8b109e7fd9a37a4a18f8eff04f1382d1a6"
+        },
+        {
+          "id": 131,
+          "line": 979,
+          "end_line": 979,
+          "kind": "line",
+          "text": "/// shows frames without saying what went wrong.",
+          "sha256": "606f74ff707fe1db455f41a9b698e1475448420202da3224aa42f08a8c093c42"
+        },
+        {
+          "id": 132,
+          "line": 1078,
+          "end_line": 1078,
+          "kind": "line",
+          "text": "// A report puts the task back to work, whatever it was doing.",
+          "sha256": "c09f0bbf226507a81859fd571dfba062bcf0708ea8c3e0649d15fff8b6b69795"
+        },
+        {
+          "id": 133,
+          "line": 1111,
+          "end_line": 1111,
+          "kind": "line",
+          "text": "// Never ready: crashes after a slow start count however long the start took.",
+          "sha256": "4d070dde56352c310de10934752687ceb38400ee15866241ef91ad1059bdb717"
+        },
+        {
+          "id": 134,
+          "line": 1142,
+          "end_line": 1142,
+          "kind": "line",
+          "text": "// Even crashes spread minutes apart count while each instance dies young.",
+          "sha256": "f556685fa1b568e3c72ca9114ea12595f2f4b98c3114ee384c9a811800b33741"
+        },
+        {
+          "id": 135,
+          "line": 1177,
+          "end_line": 1177,
+          "kind": "line",
+          "text": "// The race behind \"jdtls is not ready (Starting)\": a request woken by the",
+          "sha256": "7d7cd210cad08ed62720b83b303535bce1c8ad3de1f7a201b2631015ac92793e"
+        },
+        {
+          "id": 136,
+          "line": 1178,
+          "end_line": 1178,
+          "kind": "line",
+          "text": "// phase change reads the status to say why it has no server, so the status",
+          "sha256": "e1993fa4e0ca90a90fa117e314f283dec267e65b5ddb2583025ffaf37e05d1bc"
+        },
+        {
+          "id": 137,
+          "line": 1179,
+          "end_line": 1179,
+          "kind": "line",
+          "text": "// must already be the failure's.",
+          "sha256": "ce32ccae78d45add0eecd559828a9658963f99ab3305511cd7cb1cb967a651ba"
+        },
+        {
+          "id": 138,
+          "line": 1209,
+          "end_line": 1209,
+          "kind": "line",
+          "text": "// A manual restart (after an update) starts it again.",
+          "sha256": "bd917fb789e6f17ece444cea44a4b367ace1e61319d9552aded89cbb39924d21"
+        },
+        {
+          "id": 139,
+          "line": 1213,
+          "end_line": 1213,
+          "kind": "line",
+          "text": "// Any other crash is restarted.",
+          "sha256": "54b5cae8754cc76e4528b7474f84ec119d1f818f957dd05eb1518fc91727cca4"
+        },
+        {
+          "id": 140,
+          "line": 1225,
+          "end_line": 1225,
+          "kind": "line",
+          "text": "// abandons the start and invalidates its generation",
+          "sha256": "b8709a74177e0d6179f9828234a395cf4a608f402c621ce9c513f10f1e0b41a6"
+        },
+        {
+          "id": 141,
+          "line": 1407,
+          "end_line": 1407,
+          "kind": "line",
+          "text": "// Node.js 24 crash of vue-language-server (issue #25), verbatim shape.",
+          "sha256": "0b647f83b98fed9f5f6d9b11ce3b8d1daadc0cafb42e933abc0331f0fe615074"
+        },
+        {
+          "id": 142,
+          "line": 1439,
+          "end_line": 1439,
+          "kind": "line",
+          "text": "// \"Error\" in prose is not a headline.",
+          "sha256": "3d69efe410401f7ca4f0feea1c74d8f6f39308c267cd50f751fe57a78bb0b85d"
+        }
+      ]
+    },
+    {
       "module": "gitcli",
       "rank": 89,
       "source": "crates/ide-vcs/src/cli.rs",

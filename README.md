@@ -1,11 +1,11 @@
 # OpenIDEA in V
 
-This repository translates 26 selected files in the size-ranked Rust/TypeScript sources of
+This repository translates 27 selected files in the size-ranked Rust/TypeScript sources of
 [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) at commit
 [`37e2e250e935cbf0f8db9d00535bae027d5045f3`](https://github.com/l0ng-ai/openidea/commit/37e2e250e935cbf0f8db9d00535bae027d5045f3)
 to native V. The exact selected sources and ranks are listed below.
 
-Together they contain 87,647 source lines. Their native modules are
+Together they contain 89,089 source lines. Their native modules are
 `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
 `vcscommands`, `coresettings`, `dapmanager`, `dbsql`, `gradlemodel`, `childprocess`, `languageregistry`, `runimport`, `toolregistry`,
@@ -56,6 +56,7 @@ harnesses. The pinned checkout has **2,886 eligible files** after excluding
 | 69 | 68,395 | 1,520 | `crates/ide-agent/src/skills.rs` |
 | 75 | 66,105 | 1,414 | `crates/ide-run/src/import/jetbrains.rs` |
 | 80 | 63,271 | 1,598 | `crates/ide-tools/src/registry.rs` |
+| 87 | 59,267 | 1,442 | `crates/ide-lsp/src/server.rs` |
 | 89 | 57,295 | 1,445 | `crates/ide-vcs/src/cli.rs` |
 | 94 | 55,716 | 1,205 | `crates/ide-plugin/src/sandbox.rs` |
 | 97 | 54,988 | 1,107 | `crates/ide-build/src/compile/single.rs` |
@@ -89,7 +90,7 @@ for repeatable generation and independent audits.
 | `cmd/openidea` | Optional native demonstration using the real V `ui2` module |
 | `agentmanager/` | Agent lifecycle, persistence, sessions, permissions and VCS from rank 2, plus skill discovery, policy and staging from rank 69 |
 | `pluginapi/` | Plugin host/workspace API, storage/secrets, process streaming, prompts, events and native UI boundaries from rank 3 |
-| `lspmanager/` | Language server/document lifecycle, merged requests, navigation, virtual documents and reconfiguration from rank 4, plus protocol conversion from rank 57 |
+| `lspmanager/` | Language server/document lifecycle, merged requests, navigation, virtual documents and reconfiguration from rank 4, plus protocol conversion and server state from ranks 57 and 87 |
 | `maven/` | POM parsing, parent/BOM/property resolution, reactor discovery, plugin goals, dependency trees and navigation from rank 5 |
 | `pluginhost/` | Plugin discovery, consent, installation, activation, actor calls, events, crash recovery and native UI data from rank 6 |
 | `windowmanager/` | Project and auxiliary-window launch routing, lifecycle, geometry, focus and coordinated close from rank 7, using native ui2 service boundaries |
@@ -134,8 +135,8 @@ The completed ports at ranks 13, 14, 15 add 359 named functions and
 931 comments. Ranks 36, 67 and 80 add 136 named functions and 232 comments. Ranks
 60, 94 and 97 add 182 functions and 315 comments. Ranks 65 and 69 add 154
 functions and 354 comments. Ranks 75 and 89 add 148 functions and 242 comments.
-Rank 57 adds 83 functions and 51 comments. The Rust inventory contains
-**3,266 named functions/signatures and 5,533 comments**.
+Ranks 57 and 87 add 180 functions and 193 comments. The Rust inventory contains
+**3,363 named functions/signatures and 5,675 comments**.
 Twelve browser-only functions/tests
 from rank 7 are documented UI exclusions; they are not counted as translated
 bodies. Four WebKit-only helper declarations are excluded on the same basis.

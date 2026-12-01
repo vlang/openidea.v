@@ -38,6 +38,7 @@ the source being translated.
 | 69 | `crates/ide-agent/src/skills.rs` | 68,395 | 1,520 | `agentmanager` |
 | 75 | `crates/ide-run/src/import/jetbrains.rs` | 66,105 | 1,414 | `runimport` |
 | 80 | `crates/ide-tools/src/registry.rs` | 63,271 | 1,598 | `toolregistry` |
+| 87 | `crates/ide-lsp/src/server.rs` | 59,267 | 1,442 | `lspmanager` |
 | 89 | `crates/ide-vcs/src/cli.rs` | 57,295 | 1,445 | `gitcli` |
 | 94 | `crates/ide-plugin/src/sandbox.rs` | 55,716 | 1,205 | `pluginsandbox` |
 | 97 | `crates/ide-build/src/compile/single.rs` | 54,988 | 1,107 | `javacbuild` |
@@ -69,6 +70,20 @@ round-trip through the native conversion. Workspace edits retain document
 versions, operation order and non-overlapping changes from additional servers.
 
 [Rank 57 mapping](lspmanager/lspconvert_translation.json)
+
+## Language server state
+
+Rank 87 shares `lspmanager` with ranks 4 and 57. Startup, readiness, retirement
+and crash backoff use the current generation of each server. A stable run resets
+the crash budget, and expired builds wait for a manual restart. Progress and
+retired diagnostics are delivered in order even if the event sink reenters
+the manager.
+
+The manager tracks pushed and pulled diagnostics in server coordinates and
+publishes UTF-16 locations to the IDE. Transient documents can receive a private
+diagnostic snapshot.
+
+[Rank 87 mapping](lspmanager/lspserver_translation.json)
 
 ## JetBrains run configurations
 

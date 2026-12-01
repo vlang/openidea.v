@@ -90,9 +90,9 @@ fn (m &LspManager) open_for_file_op(t &Target, moves &[]FileMove) []string {
 			if language !in t.server.languages { continue }
 			text := os.read_file(file) or { continue }
 			uri := path_uri(file.clone())
-			mut server := m.server(t.server.id) or { return []string{} }
-			server.transient[file.clone()] = t.server.generation
-			m.save_server(server)
+			if !m.update_transient(t.server.id, t.server.generation, &file, .hold) {
+				return [file.clone()]
+			}
 			m.notify(t, 'textDocument/didOpen', obj({
 				'textDocument': obj({
 					'uri':        json2.Any(uri)
@@ -109,10 +109,7 @@ fn (m &LspManager) open_for_file_op(t &Target, moves &[]FileMove) []string {
 
 fn (m &LspManager) close_transient(t &Target, paths []string) {
 	for path in paths {
-		mut server := m.server(t.server.id) or { continue }
-		if (server.transient[path] or { u64(0) }) != t.server.generation { continue }
-		server.transient.delete(path.clone())
-		m.save_server(server)
+		if !m.update_transient(t.server.id, t.server.generation, &path, .release) { continue }
 		m.notify(t, 'textDocument/didClose', obj({
 			'textDocument': obj({
 				'uri': json2.Any(path_uri(path.clone()))

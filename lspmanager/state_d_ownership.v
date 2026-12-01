@@ -2,6 +2,7 @@ module lspmanager
 
 import languagemarkers
 import os
+import strings
 import sync.arc
 import time
 import x.json2
@@ -14,6 +15,8 @@ struct AppliedEdit implements IClone {
 struct ManagerState {
 mut:
 	servers         map[u64]Server
+	server_events   map[u64]ServerEvents
+	next_pull       u64 = 1
 	order           []u64
 	next_server     u64 = 1
 	docs            map[u64]DocState
@@ -358,7 +361,7 @@ fn (m &LspManager) server_for(config &LanguageServerConfig, language string, pat
 		if s := state.servers[id] {
 			if s.name == config.name && s.root == root {
 				mut next := s.clone()
-				if language !in next.languages { next.languages << language.clone() }
+				next.add_language(&language)
 				state.servers[id] = next
 				return id
 			}
@@ -366,7 +369,7 @@ fn (m &LspManager) server_for(config &LanguageServerConfig, language string, pat
 	}
 	id := state.next_server
 	state.next_server++
-	state.servers[id] = Server{ id: id, name: config.name.clone(), root: root, config: config.clone(), effective: config.clone(), languages: [language] }
+	state.servers[id] = new_server(id, config, root, language)
 	state.order << id
 	return id
 }
@@ -477,7 +480,34 @@ fn json_strings(value &json2.Any) []string {
 }
 
 fn path_uri(path string) string {
-	return 'file://' + path.replace('%', '%25').replace(' ', '%20').replace('#', '%23').replace('?', '%3F')
+	mut normalized := path.clone()
+	mut share := false
+	$if windows {
+		normalized = path.replace('\\', '/')
+		if normalized.starts_with('//?/UNC/') {
+			normalized = normalized[8..]
+			share = true
+		} else if normalized.starts_with('//?/') {
+			normalized = normalized[4..]
+		} else if normalized.starts_with('//') {
+			normalized = normalized[2..]
+			share = true
+		}
+	}
+	mut out := strings.new_builder(normalized.len + 8)
+	out.write_string('file://')
+	if !share && !normalized.starts_with('/') { out.write_u8(`/`) }
+	hex := '0123456789ABCDEF'
+	for byte in normalized {
+		if byte < 0x20 || byte >= 0x7f || r' "#%<>?[\]^`{|}'.contains_u8(byte) {
+			out.write_u8(`%`)
+			out.write_u8(hex[byte >> 4])
+			out.write_u8(hex[byte & 15])
+		} else {
+			out.write_u8(byte)
+		}
+	}
+	return out.str()
 }
 
 fn now_ms() i64 { return time.now().unix_milli() }

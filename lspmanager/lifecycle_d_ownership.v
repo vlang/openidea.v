@@ -22,14 +22,10 @@ fn (m &LspManager) ensure_started(id u64) {
 		m.cell.get().state <- state
 		return
 	}).clone()
-	if current.status !in [.idle, .stopped] {
+	generation := current.begin_start() or {
 		m.cell.get().state <- state
 		return
 	}
-	current.generation++
-	current.status = .starting
-	current.start_token = new_cancellation_token()
-	generation := current.generation
 	state.servers[id] = current
 	m.cell.get().state <- state
 	if !os.is_dir(server.root) {
@@ -43,7 +39,7 @@ fn start_worker(m LspManager, id u64, generation u64) { m.run_instance(id, gener
 
 fn (m &LspManager) live_generation(id u64, generation u64) bool {
 	server := m.server(id) or { return false }
-	return server.generation == generation && server.status == .starting && !server.start_token.is_cancelled()
+	return server.generation == generation && server.is_starting() && !server.start_token.is_cancelled()
 }
 
 fn (m &LspManager) startup_failure(id u64, generation u64, status ServerStatus, message string) {
@@ -52,25 +48,21 @@ fn (m &LspManager) startup_failure(id u64, generation u64, status ServerStatus, 
 		m.cell.get().state <- state
 		return
 	}).clone()
-	if s.generation != generation || s.status != .starting {
+	if !s.fail_start(generation, if status == .missing { .missing } else { .failed }) {
 		m.cell.get().state <- state
 		return
 	}
-	s.status = status
-	s.start_error = message.clone()
+	state.queue_status(mut s, status, message)
 	state.servers[id] = s
 	m.cell.get().state <- state
-	m.emit(Event{ kind: 'language-server-status', server: id, value: obj({
-		'status':  json2.Any(status.str())
-		'message': json2.Any(message)
-	}) })
+	m.publish_server(id)
 	m.fallbacks_take_over()
 }
 
 fn (m &LspManager) run_instance(id u64, generation u64) {
 	original := m.server(id) or { return }
 	if !m.live_generation(id, generation) { return }
-	m.emit(Event{ kind: 'language-server-status', server: id, value: json2.Any('starting') })
+	if !m.publish_starting(id, generation) { return }
 	m.side_effect('ide_core::project_env::wait', json2.Any(original.root.clone()))
 	mut config := m.configured(&original)
 	if !m.cell.get().execution_allowed.load() || original.start_token.is_cancelled() { return }
@@ -112,11 +104,10 @@ fn (m &LspManager) run_instance(id u64, generation u64) {
 		m.cell.get().services.kill(launched.peer, original.name == 'jdtls' && launched.pid != none) or {}
 		return
 	}
-	mut server := m.server(id) or { return }
-	server.peer = launched.peer
-	server.pid = launched.pid
-	server.effective = config
-	m.save_server(server.clone())
+	mut server := m.register_launch(id, generation, &config, &launched) or {
+		m.cell.get().services.kill(launched.peer, original.name == 'jdtls' && launched.pid != none) or {}
+		return
+	}
 	target := Target{ server: server.clone() }
 	mut params := m.initialize_params(&server)
 	if server.name == 'jdtls' {
@@ -136,7 +127,7 @@ fn (m &LspManager) run_instance(id u64, generation u64) {
 		}
 	}
 	response := m.call(&target, 'initialize', params, &server.start_token, initialize_timeout) or {
-		m.startup_failure(id, generation, .crashed, 'initialize failed (${err.msg()})')
+		m.record_start_error(id, generation, 'initialize failed (${err.msg()})')
 		m.kill_peer(&server)
 		m.on_instance_closed(id, generation, none)
 		return
@@ -157,7 +148,10 @@ fn (m &LspManager) run_instance(id u64, generation u64) {
 			server.caps.raw = obj(raw)
 		}
 	}
-	server.status = .ready
+	if !m.register_initializing(id, &server) {
+		m.kill_peer(&server)
+		return
+	}
 	m.notify(&target, 'initialized', obj({}))
 	all := all_settings(&server.effective)
 	settings := if all is json2.Null { obj({}) } else { j_clone(&all) }
@@ -171,20 +165,20 @@ fn (m &LspManager) run_instance(id u64, generation u64) {
 	// The document gate publishes readiness and opens documents atomically with edits.
 	_ = <-m.cell.get().document_gate
 	mut locked := <-m.cell.get().state
-	if current := locked.servers[id] {
-		if current.generation != generation || current.start_token.is_cancelled() {
-			m.cell.get().state <- locked
-			m.cell.get().document_gate <- true
-			m.kill_peer(&server)
-			return
-		}
-	} else {
+	mut current := (locked.servers[id] or {
+		m.cell.get().state <- locked
+		m.cell.get().document_gate <- true
+		m.kill_peer(&server)
+		return
+	}).clone()
+	run := server.running_snapshot()
+	if current.start_token.is_cancelled() || !current.mark_ready(generation, &run) {
 		m.cell.get().state <- locked
 		m.cell.get().document_gate <- true
 		m.kill_peer(&server)
 		return
 	}
-	locked.servers[id] = server.clone()
+	locked.servers[id] = current.clone()
 	mut opened := []u64{}
 	mut notifications := []json2.Any{}
 	keys := locked.docs.keys()
@@ -201,7 +195,7 @@ fn (m &LspManager) run_instance(id u64, generation u64) {
 		locked.docs[doc] = d
 	}
 	m.cell.get().state <- locked
-	ready := Target{ server: server.clone() }
+	ready := Target{ server: current.clone() }
 	for notification in notifications {
 		m.notify(&ready, 'textDocument/didOpen', j_clone(&notification))
 	}
@@ -217,7 +211,7 @@ fn (m &LspManager) run_instance(id u64, generation u64) {
 		'vue_navigation::check_vue_navigation'] {
 		m.side_effect(symbol.clone(), json2.Any(id))
 	}
-	m.emit(Event{ kind: 'language-server-status', server: id, value: json2.Any('ready') })
+	if !m.publish_ready(id, generation) { return }
 	m.spawn_supervisor(id, generation, server.peer)
 }
 
@@ -237,26 +231,25 @@ fn supervisor_worker(weak arc.Weak[ManagerCell], services Services, id u64, gene
 
 fn (m &LspManager) on_instance_closed(id u64, generation u64, code ?int) {
 	if m.cell.get().shutting_down.load() { return }
-	original := m.server(id) or { return }
-	if original.generation != generation || original.status == .stopped { return }
-	decision := m.cell.get().services.on_closed(&original, generation, code) or { ClosedDecision{ message: err.msg() } }
-	if !decision.active { return }
+	mut override := ?ClosedDecision(none)
+	if observer := m.cell.get().services.on_closed {
+		original := m.server(id) or { return }
+		if !original.is_live(generation) { return }
+		override = observer(&original, generation, code) or { ClosedDecision{message: err.msg()} }
+	}
 	mut state := <-m.cell.get().state
 	mut server := (state.servers[id] or {
 		m.cell.get().state <- state
 		return
 	}).clone()
-	if server.generation != generation || server.status == .stopped {
+	decision := state.on_closed(mut server, generation, code, override) or {
 		m.cell.get().state <- state
 		return
 	}
-	server.peer = 0
-	server.restarts++
-	server.status = if decision.retry_after != none { .idle } else { decision.status }
-	server.start_error = decision.message.clone()
 	root := server.root.clone()
 	state.servers[id] = server
 	m.cell.get().state <- state
+	m.publish_server(id)
 	m.file_watch_roots_changed()
 	if !os.is_dir(root) {
 		m.forget([id])
@@ -265,7 +258,7 @@ fn (m &LspManager) on_instance_closed(id u64, generation u64, code ?int) {
 	if delay := decision.retry_after {
 		time.sleep(delay)
 		current := m.server(id) or { return }
-		if current.generation == generation && current.status == .idle { m.ensure_started(id) }
+		if current.is_idle_gen(generation) && current.status != .stopped { m.ensure_started(id) }
 	} else {
 		m.fallbacks_take_over()
 	}
@@ -516,11 +509,14 @@ pub fn (m &LspManager) set_execution_allowed(allowed bool) {
 }
 
 fn (m &LspManager) reset_server(id u64) {
-	mut s := m.server(id) or { return }
-	s.status = .idle
-	s.restarts = 0
-	s.start_error = ''
-	m.save_server(s)
+	mut state := <-m.cell.get().state
+	mut server := (state.servers[id] or {
+		m.cell.get().state <- state
+		return
+	}).clone()
+	server.reset_for_restart()
+	state.servers[id] = server
+	m.cell.get().state <- state
 }
 
 pub fn (m &LspManager) reconfigure_soon() { spawn reconfigure_worker(m.clone()) }
@@ -546,9 +542,7 @@ pub fn (m &LspManager) reconfigure() {
 		mut b := s.effective.clone()
 		b.settings = j_null()
 		if s.running() && a == b && !source_paths_removed(&s.effective, &next) {
-			mut updated := s.clone()
-			updated.effective = next.clone()
-			m.save_server(updated)
+			if !m.update_effective(s.id, s.generation, &next) { continue }
 			m.notify(&Target{ server: s.clone() }, 'workspace/didChangeConfiguration', obj({
 				'settings': all_settings(&next)
 			}))
@@ -623,24 +617,25 @@ pub fn (m &LspManager) stop(id u64) ! {
 }
 
 fn (m &LspManager) stop_instance(id u64, final_stop bool) {
-	mut server := m.server(id) or { return }
-	server.start_token.cancel()
-	server.status = if final_stop { .stopped } else { .idle }
-	m.save_server(server.clone())
-	if server.peer == 0 { return }
-	if server.pid == none && server.effective.connect != none {
-		m.kill_peer(&server)
-	} else {
-		m.side_effect('external_project::close_external_project', json2.Any(id))
-		token := new_cancellation_token()
-		m.cell.get().services.request(server.peer, 'shutdown', j_null(), &token, 3 * time.second) or {}
-		m.cell.get().services.notify(server.peer, 'exit', j_null()) or {}
-		m.cell.get().services.closed(server.peer, 3 * time.second) or {}
-		m.kill_peer(&server)
+	configured := m.server(id) or { return }
+	transition, exists := m.stop_state(id, final_stop)
+	if !exists { return }
+	if run := transition.run {
+		if run.peer != 0 {
+			if !transition.starting && !(run.pid == none && configured.effective.connect != none) {
+				m.side_effect('external_project::close_external_project', json2.Any(id))
+				token := new_cancellation_token()
+				m.cell.get().services.request(run.peer, 'shutdown', j_null(), &token, 3 * time.second) or {}
+				m.cell.get().services.notify(run.peer, 'exit', j_null()) or {}
+				m.cell.get().services.closed(run.peer, 3 * time.second) or {}
+			}
+			m.cell.get().services.kill(run.peer, is_local_jdtls(&configured.config) && run.pid != none) or {}
+		}
+		m.finish_stop(id, run.generation)
 	}
-	server.peer = 0
-	server.pid = none
-	m.save_server(server)
+	// Stop callers may still own the reconfiguration gate. A sink can itself
+	// request reconfiguration, so run the event drainer on another thread.
+	spawn publish_server_worker(m.clone(), id)
 	m.file_watch_roots_changed()
 }
 
@@ -662,8 +657,8 @@ fn stop_worker(m LspManager, id u64) { m.stop_instance(id, true) }
 
 pub fn (m &LspManager) resend_diagnostics() {
 	for server in m.all_servers() {
-		for path, items in server.diagnostics {
-			m.emit(Event{ kind: 'diagnostics', server: server.id, path: path.clone(), source: server.name.clone(), value: arr(items.clone()) })
+		for path, _ in server.diagnostics {
+			m.resend_diagnostic_path(server.id, server.generation, &path)
 		}
 	}
 }

@@ -1,5 +1,19 @@
 # Validation of ranked Rust sources
 
+## Rank 87
+
+The server state suite passed 22 tests on macOS, including the 19 upstream
+cases and coverage of pushed, pulled and transient diagnostics. The LSP manager
+and host builds, runtime suites and ownership fixtures passed as well. The
+server state suite passed under AddressSanitizer with `-gc none` and leak
+detection disabled, and cross-compiled for x86-64 Linux and Windows.
+
+The audit maps 97 functions and 14 declarations, preserves all 142 comments
+and records zero placeholders for this source. The default parallel build hit
+a V compiler crash while generating project host C code. `make all` with
+`VFLAGS=-no-parallel` built the bindings and all 23 Rust modules with ownership
+checking and ran their smoke programs.
+
 ## Rank 57
 
 The LSP converter passed 29 runtime tests on macOS, including all 27 upstream
