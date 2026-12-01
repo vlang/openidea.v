@@ -96660,6 +96660,2213 @@
       ]
     },
     {
+      "module": "pluginsandbox",
+      "rank": 94,
+      "source": "crates/ide-plugin/src/sandbox.rs",
+      "snapshot": "reference/ide_plugin_sandbox.rs",
+      "bytes": 55716,
+      "lines": 1205,
+      "sha256": "4f7ebcf7a5602c86d8bb77f69a8bb0146715a688ee8bcae86bee681d24064716",
+      "summary": {
+        "functions": 62,
+        "function_bodies": 62,
+        "abstract_functions": 0,
+        "test_functions": 32,
+        "production_functions": 30,
+        "nested_functions": 0,
+        "comments": 114,
+        "declarations": {
+          "const": 4,
+          "enum": 3,
+          "mod": 2,
+          "type": 1
+        }
+      },
+      "functions": [
+        {
+          "id": "L30:judge",
+          "name": "judge",
+          "line": 30,
+          "end_line": 37,
+          "has_body": true,
+          "signature": "fn judge(path: &Path, bases: &[&Path]) -> Lexical",
+          "body_sha256": "1c577eaf1d3f8c0f72b60cb21efe8f525f66c16dd5354987de74d4a907042c93",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "judge",
+          "is_test": false
+        },
+        {
+          "id": "L43:lexical_parts",
+          "name": "lexical_parts",
+          "line": 43,
+          "end_line": 83,
+          "has_body": true,
+          "signature": "fn lexical_parts(path: &Path) -> Option<(Vec<String>, bool)>",
+          "body_sha256": "1477b8df7676326d87f5945ce55b9a89700e06068ed913a18b239d94dc19264d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "lexical_parts",
+          "is_test": false
+        },
+        {
+          "id": "L87:names_device",
+          "name": "names_device",
+          "line": 87,
+          "end_line": 95,
+          "has_body": true,
+          "signature": "fn names_device(name: &str) -> bool",
+          "body_sha256": "2d10fc2c8d57dfa9ece2c4a1f5da0b47e4254f3bcc7e7de2f970689396838412",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "names_device",
+          "is_test": false
+        },
+        {
+          "id": "L97:refused",
+          "name": "refused",
+          "line": 97,
+          "end_line": 99,
+          "has_body": true,
+          "signature": "fn refused(path: &str) -> String",
+          "body_sha256": "afb2003bae2720d822fe1b70ea27d595ff4ae501e547fe096a5bdab4992dfd4f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "refused",
+          "is_test": false
+        },
+        {
+          "id": "L104:joined_path",
+          "name": "joined_path",
+          "line": 104,
+          "end_line": 116,
+          "has_body": true,
+          "signature": "fn joined_path(root: &Path, path: &str) -> Result<Option<(PathBuf, PathBuf)>, String>",
+          "body_sha256": "4a36a2fe8859b713d5740f71b3b227b3d222ab3b769232228151cbac2c766e33",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "joined_path",
+          "is_test": false
+        },
+        {
+          "id": "L120:resolve_in_root",
+          "name": "resolve_in_root",
+          "line": 120,
+          "end_line": 129,
+          "has_body": true,
+          "signature": "pub fn resolve_in_root(root: &Path, path: &str) -> Result<PathBuf, String>",
+          "body_sha256": "f3316b3d59b3d25357e76eebb5855511a6a0e27fe50d284ecadbc158d795f56d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_in_root",
+          "is_test": false
+        },
+        {
+          "id": "L136:resolve_in_roots",
+          "name": "resolve_in_roots",
+          "line": 136,
+          "end_line": 152,
+          "has_body": true,
+          "signature": "pub fn resolve_in_roots(roots: &[PathBuf], path: &str) -> Result<PathBuf, String>",
+          "body_sha256": "a4b4e7fbeb0ff7cf14be8cf3cf4cbcb679b89cdacef436dced5df399e81bab3f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_in_roots",
+          "is_test": false
+        },
+        {
+          "id": "L163:resolve_background_document_in_root",
+          "name": "resolve_background_document_in_root",
+          "line": 163,
+          "end_line": 191,
+          "has_body": true,
+          "signature": "pub fn resolve_background_document_in_root(root: &Path, path: &str) -> Result<PathBuf, String>",
+          "body_sha256": "eadb943f8e3f6f5650624f2609f42db26da02618a95550ea6bc29496727d029c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_background_document_in_root",
+          "is_test": false
+        },
+        {
+          "id": "L194:resolve_background_document_in_roots",
+          "name": "resolve_background_document_in_roots",
+          "line": 194,
+          "end_line": 196,
+          "has_body": true,
+          "signature": "pub fn resolve_background_document_in_roots(roots: &[PathBuf], path: &str) -> Result<PathBuf, String>",
+          "body_sha256": "83f8bc61ebcf1a85c2c6fa3a54b3347a9ed949cfd497f2632299216b1e683a30",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_background_document_in_roots",
+          "is_test": false
+        },
+        {
+          "id": "L198:is_link_or_reparse",
+          "name": "is_link_or_reparse",
+          "line": 198,
+          "end_line": 207,
+          "has_body": true,
+          "signature": "fn is_link_or_reparse(metadata: &std::fs::Metadata) -> bool",
+          "body_sha256": "bfbecfd0063e84a2763082bb59f98a80c2b81ab8ee631317b9bb01c40effd343",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_link_or_reparse",
+          "is_test": false
+        },
+        {
+          "id": "L209:background_control_name",
+          "name": "background_control_name",
+          "line": 209,
+          "end_line": 213,
+          "has_body": true,
+          "signature": "fn background_control_name(name: &std::ffi::OsStr) -> bool",
+          "body_sha256": "717bcd507e0229d301b74ded2b3e997819cfbc476f3912ef9a053c01169b7007",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "background_control_name",
+          "is_test": false
+        },
+        {
+          "id": "L219:inside_root",
+          "name": "inside_root",
+          "line": 219,
+          "end_line": 224,
+          "has_body": true,
+          "signature": "pub fn inside_root(root: &Path, path: &str) -> Result<bool, String>",
+          "body_sha256": "36158b76146d604fd08683b901d83223e6f6ef1713843b24afe000b6ee54e18d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "inside_root",
+          "is_test": false
+        },
+        {
+          "id": "L228:inside_roots",
+          "name": "inside_roots",
+          "line": 228,
+          "end_line": 241,
+          "has_body": true,
+          "signature": "pub fn inside_roots(roots: &[PathBuf], path: &str) -> Result<bool, String>",
+          "body_sha256": "9ee28382c8c821e1d370f6511891f133e38394d2f1eacfe8323d99f55231c33a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "inside_roots",
+          "is_test": false
+        },
+        {
+          "id": "L245:innermost_root",
+          "name": "innermost_root",
+          "line": 245,
+          "end_line": 266,
+          "has_body": true,
+          "signature": "pub(crate) fn innermost_root(roots: Vec<PathBuf>, path: &Path) -> Option<PathBuf>",
+          "body_sha256": "47d761c323a87edec76e2db92ea1755c3a0545da96264aec442d3ebbbfc41ef2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "innermost_root",
+          "is_test": false
+        },
+        {
+          "id": "L272:resolve_new_in_root",
+          "name": "resolve_new_in_root",
+          "line": 272,
+          "end_line": 309,
+          "has_body": true,
+          "signature": "pub fn resolve_new_in_root(root: &Path, path: &str) -> Result<PathBuf, String>",
+          "body_sha256": "5a65b6d5be07187518bdfdb7167c7e33b2866f04ea91fbe6d07d7c927b8a3db6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_new_in_root",
+          "is_test": false
+        },
+        {
+          "id": "L313:resolve_writable_in_root",
+          "name": "resolve_writable_in_root",
+          "line": 313,
+          "end_line": 325,
+          "has_body": true,
+          "signature": "pub fn resolve_writable_in_root(root: &Path, path: &str) -> Result<PathBuf, String>",
+          "body_sha256": "9782a09303ce4d08cfdd5aaf92431e35146bc60740da3961d9ce90e49b61704a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_writable_in_root",
+          "is_test": false
+        },
+        {
+          "id": "L328:resolve_writable_in_roots",
+          "name": "resolve_writable_in_roots",
+          "line": 328,
+          "end_line": 330,
+          "has_body": true,
+          "signature": "pub fn resolve_writable_in_roots(roots: &[PathBuf], path: &str) -> Result<PathBuf, String>",
+          "body_sha256": "0b8342ba18fa1ad3446328386b3ee70103683cfe757d71d09ffd3574774a40ef",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_writable_in_roots",
+          "is_test": false
+        },
+        {
+          "id": "L333:resolve_new_in_roots",
+          "name": "resolve_new_in_roots",
+          "line": 333,
+          "end_line": 335,
+          "has_body": true,
+          "signature": "pub fn resolve_new_in_roots(roots: &[PathBuf], path: &str) -> Result<PathBuf, String>",
+          "body_sha256": "ea7b6631e5b0ee9e33e8bc2d3dd644f7653fe0f76ada7a93cb6986207c72f291",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_new_in_roots",
+          "is_test": false
+        },
+        {
+          "id": "L339:first_root_resolving",
+          "name": "first_root_resolving",
+          "line": 339,
+          "end_line": 349,
+          "has_body": true,
+          "signature": "fn first_root_resolving(\n    roots: &[PathBuf],\n    path: &str,\n    resolve: fn(&Path, &str) -> Result<PathBuf, String>,\n) -> Result<PathBuf, String>",
+          "body_sha256": "596eabb822b1e11b41f6340cdd0baaa8f91ae4dc40fd4b3dfcf205d70aed503e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "first_root_resolving",
+          "is_test": false
+        },
+        {
+          "id": "L351:resolve_write_target",
+          "name": "resolve_write_target",
+          "line": 351,
+          "end_line": 377,
+          "has_body": true,
+          "signature": "fn resolve_write_target(path: &Path, links_left: usize) -> Result<PathBuf, std::io::Error>",
+          "body_sha256": "18937536891f009ddf2ec498e262d9b3b963393cea418036d18a694bc0eb9be6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_write_target",
+          "is_test": false
+        },
+        {
+          "id": "L380:read_text",
+          "name": "read_text",
+          "line": 380,
+          "end_line": 390,
+          "has_body": true,
+          "signature": "pub fn read_text(real: &Path) -> Result<String, String>",
+          "body_sha256": "860ccce058b5e54f26f239661d168ee4a52ec6c49d3f05049504f1749132320d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "read_text",
+          "is_test": false
+        },
+        {
+          "id": "L394:read_bytes",
+          "name": "read_bytes",
+          "line": 394,
+          "end_line": 403,
+          "has_body": true,
+          "signature": "pub fn read_bytes(real: &Path) -> Result<Vec<u8>, String>",
+          "body_sha256": "b4fdb3f59dbf6a3462a7143b84d4b9d7f45fc5d00ec19a5f06585030f6a88b49",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "read_bytes",
+          "is_test": false
+        },
+        {
+          "id": "L415:expand_tilde",
+          "name": "expand_tilde",
+          "line": 415,
+          "end_line": 430,
+          "has_body": true,
+          "signature": "fn expand_tilde(path: &str) -> PathBuf",
+          "body_sha256": "ca4150577fd6437beccad0bdd9e748b92f3dc42389de7ae521ad98ee27d8f235",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "expand_tilde",
+          "is_test": false
+        },
+        {
+          "id": "L440:capability",
+          "name": "capability",
+          "line": 440,
+          "end_line": 445,
+          "has_body": true,
+          "signature": "fn capability(self, plain: String) -> Capability",
+          "body_sha256": "ee57d4c9ec29507b5ca521f142e83e0884bfee845f72982b5a5c947feec15fb0",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Wanted",
+              "line": 439,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Wanted::capability",
+          "is_test": false
+        },
+        {
+          "id": "L448:prefix",
+          "name": "prefix",
+          "line": 448,
+          "end_line": 453,
+          "has_body": true,
+          "signature": "fn prefix(self) -> &'static str",
+          "body_sha256": "f9e1ddbab051c6ebd52e1b28df0868aa56f25c4f24a0dead784c9619c61cdd4d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Wanted",
+              "line": 439,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Wanted::prefix",
+          "is_test": false
+        },
+        {
+          "id": "L462:resolve_granted",
+          "name": "resolve_granted",
+          "line": 462,
+          "end_line": 464,
+          "has_body": true,
+          "signature": "pub fn resolve_granted(granted: &[Capability], path: &str) -> Result<PathBuf, Refusal>",
+          "body_sha256": "9feb522a3651f4e5f3de0880c5d860ba381d62ce940aa480ee0a10af7c35ad82",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_granted",
+          "is_test": false
+        },
+        {
+          "id": "L472:resolve_writable",
+          "name": "resolve_writable",
+          "line": 472,
+          "end_line": 474,
+          "has_body": true,
+          "signature": "pub fn resolve_writable(granted: &[Capability], path: &str) -> Result<PathBuf, Refusal>",
+          "body_sha256": "61e95ca1e8e93c8958507c42f1a084f3733a4219570d42409d919ca323ae9593",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_writable",
+          "is_test": false
+        },
+        {
+          "id": "L476:resolve",
+          "name": "resolve",
+          "line": 476,
+          "end_line": 530,
+          "has_body": true,
+          "signature": "fn resolve(granted: &[Capability], path: &str, wanted: Wanted) -> Result<PathBuf, Refusal>",
+          "body_sha256": "6ddcc314254d49ee204dc2190c98b24ccf076e59a46d8a673ef513b36febba06",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve",
+          "is_test": false
+        },
+        {
+          "id": "L533:resolve_unsaved",
+          "name": "resolve_unsaved",
+          "line": 533,
+          "end_line": 540,
+          "has_body": true,
+          "signature": "fn resolve_unsaved(asked: &Path) -> Result<PathBuf, String>",
+          "body_sha256": "069e2a2686d83b36f22f19f931c1e46710d6d083bdb7e37b05b6fb2d95e4f287",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_unsaved",
+          "is_test": false
+        },
+        {
+          "id": "L543:strip_verbatim",
+          "name": "strip_verbatim",
+          "line": 543,
+          "end_line": 545,
+          "has_body": true,
+          "signature": "fn strip_verbatim(path: &Path) -> String",
+          "body_sha256": "0b1e2e112e9f36c2d15afbbf394ea031606e52d1356a3480e89bad7a5cd1255e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "strip_verbatim",
+          "is_test": false
+        },
+        {
+          "id": "L554:grant_paths_simplify_drive_paths_and_preserve_unc_prefixes",
+          "name": "grant_paths_simplify_drive_paths_and_preserve_unc_prefixes",
+          "line": 554,
+          "end_line": 559,
+          "has_body": true,
+          "signature": "#[cfg(windows)]\n    #[test]\n    fn grant_paths_simplify_drive_paths_and_preserve_unc_prefixes()",
+          "body_sha256": "fc398a82c6b394c97f0b515708dc96c6f27111e463b7bb179b51dd8586309214",
+          "attributes": [
+            "[cfg(windows)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::grant_paths_simplify_drive_paths_and_preserve_unc_prefixes",
+          "is_test": true
+        },
+        {
+          "id": "L563:resolvers_return_plain_paths_for_plain_and_verbatim_inputs",
+          "name": "resolvers_return_plain_paths_for_plain_and_verbatim_inputs",
+          "line": 563,
+          "end_line": 604,
+          "has_body": true,
+          "signature": "#[cfg(windows)]\n    #[test]\n    fn resolvers_return_plain_paths_for_plain_and_verbatim_inputs()",
+          "body_sha256": "552989df4f76fdcd377b20ac612fa4b90dd3afb7d8f578ab89d320876dac2d72",
+          "attributes": [
+            "[cfg(windows)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::resolvers_return_plain_paths_for_plain_and_verbatim_inputs",
+          "is_test": true
+        },
+        {
+          "id": "L607:confines_reads_to_root",
+          "name": "confines_reads_to_root",
+          "line": 607,
+          "end_line": 628,
+          "has_body": true,
+          "signature": "#[test]\n    fn confines_reads_to_root()",
+          "body_sha256": "3d4ac858a10d4f480219ca6fc0de6d3135167d5174c9676d89f703d14df4c5ba",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::confines_reads_to_root",
+          "is_test": true
+        },
+        {
+          "id": "L631:inside_root_covers_missing_paths",
+          "name": "inside_root_covers_missing_paths",
+          "line": 631,
+          "end_line": 649,
+          "has_body": true,
+          "signature": "#[test]\n    fn inside_root_covers_missing_paths()",
+          "body_sha256": "77097ddc00c6f113bce557c8cd8799fa29a697591f3b881f70cb99e4b236e03a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::inside_root_covers_missing_paths",
+          "is_test": true
+        },
+        {
+          "id": "L652:group",
+          "name": "group",
+          "line": 652,
+          "end_line": 663,
+          "has_body": true,
+          "signature": "fn group(tmp: &tempfile::TempDir) -> (PathBuf, PathBuf, Vec<PathBuf>)",
+          "body_sha256": "13db1ba9362644ab9759a9f73c0ffb9b756fc1eee7ada9ad943a6f157c9e6f3e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::group",
+          "is_test": true
+        },
+        {
+          "id": "L666:member_roots_accept_their_files_and_the_container_still_confines",
+          "name": "member_roots_accept_their_files_and_the_container_still_confines",
+          "line": 666,
+          "end_line": 704,
+          "has_body": true,
+          "signature": "#[test]\n    fn member_roots_accept_their_files_and_the_container_still_confines()",
+          "body_sha256": "e0053444e002dfc8f39b2c8cc65525a9bbfcf6d3f83d442ac38139d1be705387",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::member_roots_accept_their_files_and_the_container_still_confines",
+          "is_test": true
+        },
+        {
+          "id": "L707:new_and_writable_paths_accept_members",
+          "name": "new_and_writable_paths_accept_members",
+          "line": 707,
+          "end_line": 723,
+          "has_body": true,
+          "signature": "#[test]\n    fn new_and_writable_paths_accept_members()",
+          "body_sha256": "7ba26a571d5fb590ef701dfc9b2f70eac42883cf754f4b9c1d6f0efbe716b7d8",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::new_and_writable_paths_accept_members",
+          "is_test": true
+        },
+        {
+          "id": "L726:new_paths_are_confined_to_root",
+          "name": "new_paths_are_confined_to_root",
+          "line": 726,
+          "end_line": 738,
+          "has_body": true,
+          "signature": "#[test]\n    fn new_paths_are_confined_to_root()",
+          "body_sha256": "b82042ada6a10938d4d6d07a14087fe63372fe8bfbaa9f610e791d4c2526bd1b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::new_paths_are_confined_to_root",
+          "is_test": true
+        },
+        {
+          "id": "L744:writes_cannot_reach_git_metadata",
+          "name": "writes_cannot_reach_git_metadata",
+          "line": 744,
+          "end_line": 767,
+          "has_body": true,
+          "signature": "#[test]\n    fn writes_cannot_reach_git_metadata()",
+          "body_sha256": "41a41f76d5b46930c9aa978a8d14cfac568d58911e44e0e7e7ba081123551f39",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::writes_cannot_reach_git_metadata",
+          "is_test": true
+        },
+        {
+          "id": "L770:background_document_edits_are_relative_and_exclude_control_directories",
+          "name": "background_document_edits_are_relative_and_exclude_control_directories",
+          "line": 770,
+          "end_line": 786,
+          "has_body": true,
+          "signature": "#[test]\n    fn background_document_edits_are_relative_and_exclude_control_directories()",
+          "body_sha256": "be1d77f8c73b3449f2a4e96731d6cc5d125494c4c1940c4cb8620b7882f94210",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::background_document_edits_are_relative_and_exclude_control_directories",
+          "is_test": true
+        },
+        {
+          "id": "L789:git_folder_is_recognised_under_every_spelling_that_opens_it",
+          "name": "git_folder_is_recognised_under_every_spelling_that_opens_it",
+          "line": 789,
+          "end_line": 806,
+          "has_body": true,
+          "signature": "#[test]\n    fn git_folder_is_recognised_under_every_spelling_that_opens_it()",
+          "body_sha256": "f7fee6dbd474fce260983ffe060a3c44d465807bf9a6c2154165d59da45fdf7a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::git_folder_is_recognised_under_every_spelling_that_opens_it",
+          "is_test": true
+        },
+        {
+          "id": "L810:a_symlink_is_named_not_followed",
+          "name": "a_symlink_is_named_not_followed",
+          "line": 810,
+          "end_line": 821,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn a_symlink_is_named_not_followed()",
+          "body_sha256": "1afde2d12337183b88025883cf2884b182e6a89088f53017826e4f9a001dc5be",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::a_symlink_is_named_not_followed",
+          "is_test": true
+        },
+        {
+          "id": "L825:background_document_edits_refuse_final_and_ancestor_symlinks",
+          "name": "background_document_edits_refuse_final_and_ancestor_symlinks",
+          "line": 825,
+          "end_line": 838,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn background_document_edits_refuse_final_and_ancestor_symlinks()",
+          "body_sha256": "07c947244412aea65e41d3baeef2dcd7466d905688ed99b83e46f9d7e8dd83aa",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::background_document_edits_refuse_final_and_ancestor_symlinks",
+          "is_test": true
+        },
+        {
+          "id": "L842:writable_paths_follow_existing_and_dangling_symlinks",
+          "name": "writable_paths_follow_existing_and_dangling_symlinks",
+          "line": 842,
+          "end_line": 877,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn writable_paths_follow_existing_and_dangling_symlinks()",
+          "body_sha256": "5c03c3906da195c4f6d26ed893ab017e5bef42d3069d50b2f8ef4ff7afe7ce5d",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::writable_paths_follow_existing_and_dangling_symlinks",
+          "is_test": true
+        },
+        {
+          "id": "L881:writable_grants_confine_dangling_symlink_targets",
+          "name": "writable_grants_confine_dangling_symlink_targets",
+          "line": 881,
+          "end_line": 895,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn writable_grants_confine_dangling_symlink_targets()",
+          "body_sha256": "ec09426f4bed3a550901b0de0e7448abfca8107500d619546a815b8828378c2c",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::writable_grants_confine_dangling_symlink_targets",
+          "is_test": true
+        },
+        {
+          "id": "L899:entry_operations_do_not_follow_outside_symlinks",
+          "name": "entry_operations_do_not_follow_outside_symlinks",
+          "line": 899,
+          "end_line": 914,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn entry_operations_do_not_follow_outside_symlinks()",
+          "body_sha256": "c2fcd785e75055d17fe13b270612d0a1ab25be710fe82e389d25f9c6a19e565e",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::entry_operations_do_not_follow_outside_symlinks",
+          "is_test": true
+        },
+        {
+          "id": "L918:symlinks_cannot_escape",
+          "name": "symlinks_cannot_escape",
+          "line": 918,
+          "end_line": 930,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn symlinks_cannot_escape()",
+          "body_sha256": "ef352e8834f6cd6c420e4142f511b69ee8fd6144ca5ec108d4c51fb7bdcb6ad5",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::symlinks_cannot_escape",
+          "is_test": true
+        },
+        {
+          "id": "L933:rejects_binary",
+          "name": "rejects_binary",
+          "line": 933,
+          "end_line": 938,
+          "has_body": true,
+          "signature": "#[test]\n    fn rejects_binary()",
+          "body_sha256": "1f8b2355a330bccc3bf9edc2c25ff0f5171cd0dc224d8797cbfbe9f5daf02241",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::rejects_binary",
+          "is_test": true
+        },
+        {
+          "id": "L941:read_bytes_returns_the_exact_bytes_up_to_the_cap",
+          "name": "read_bytes_returns_the_exact_bytes_up_to_the_cap",
+          "line": 941,
+          "end_line": 957,
+          "has_body": true,
+          "signature": "#[test]\n    fn read_bytes_returns_the_exact_bytes_up_to_the_cap()",
+          "body_sha256": "49eb03d49bbb1fab102531f407809c1f3c45fccb3fc19f165e7feb1bde885b0a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::read_bytes_returns_the_exact_bytes_up_to_the_cap",
+          "is_test": true
+        },
+        {
+          "id": "L961:grant_for",
+          "name": "grant_for",
+          "line": 961,
+          "end_line": 963,
+          "has_body": true,
+          "signature": "fn grant_for(dir: &Path) -> Capability",
+          "body_sha256": "4df70f0589a5537af8bedd9f52067f90f428b5af3716039bf5ca8b22115429cd",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::grant_for",
+          "is_test": true
+        },
+        {
+          "id": "L965:text_at",
+          "name": "text_at",
+          "line": 965,
+          "end_line": 969,
+          "has_body": true,
+          "signature": "fn text_at(dir: &Path, name: &str, body: &str) -> PathBuf",
+          "body_sha256": "10fb9e1060ed72c28eb18ff9935ebc26079f5cdf2b3c95c8e46fb4a600e95072",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::text_at",
+          "is_test": true
+        },
+        {
+          "id": "L972:a_file_outside_every_grant_is_denied_naming_the_capability",
+          "name": "a_file_outside_every_grant_is_denied_naming_the_capability",
+          "line": 972,
+          "end_line": 984,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_file_outside_every_grant_is_denied_naming_the_capability()",
+          "body_sha256": "4e2aaf54c70d2a18040d95a2226749b98b79b60c8f009b24874ca7ec587a0c23",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::a_file_outside_every_grant_is_denied_naming_the_capability",
+          "is_test": true
+        },
+        {
+          "id": "L987:a_grant_covers_what_is_under_it_but_not_a_sibling_with_its_prefix",
+          "name": "a_grant_covers_what_is_under_it_but_not_a_sibling_with_its_prefix",
+          "line": 987,
+          "end_line": 1003,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_grant_covers_what_is_under_it_but_not_a_sibling_with_its_prefix()",
+          "body_sha256": "b42161d2446eef996e6958b8e4d4e1868e3ab04d044842db66c646377e20d49d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::a_grant_covers_what_is_under_it_but_not_a_sibling_with_its_prefix",
+          "is_test": true
+        },
+        {
+          "id": "L1007:a_grant_declared_through_a_symlinked_directory_covers_its_files",
+          "name": "a_grant_declared_through_a_symlinked_directory_covers_its_files",
+          "line": 1007,
+          "end_line": 1018,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn a_grant_declared_through_a_symlinked_directory_covers_its_files()",
+          "body_sha256": "e37c349d29da877da66f79603f59c108c778b3bf76a7b8af1e5a71937c6f39b7",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::a_grant_declared_through_a_symlinked_directory_covers_its_files",
+          "is_test": true
+        },
+        {
+          "id": "L1021:a_granted_symlink_target_must_still_be_covered",
+          "name": "a_granted_symlink_target_must_still_be_covered",
+          "line": 1021,
+          "end_line": 1043,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_granted_symlink_target_must_still_be_covered()",
+          "body_sha256": "8a6012e0787423f63c3afb39fef49bf41fc006cd47cafc9de1e01a0da72df4db",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::a_granted_symlink_target_must_still_be_covered",
+          "is_test": true
+        },
+        {
+          "id": "L1046:a_path_must_be_absolute_and_exist",
+          "name": "a_path_must_be_absolute_and_exist",
+          "line": 1046,
+          "end_line": 1053,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_path_must_be_absolute_and_exist()",
+          "body_sha256": "53d08682c0aa3dcf786a43a8f5028868ec704659b0917da7c0887e2e040ba9ad",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::a_path_must_be_absolute_and_exist",
+          "is_test": true
+        },
+        {
+          "id": "L1056:a_root_grant_is_refused",
+          "name": "a_root_grant_is_refused",
+          "line": 1056,
+          "end_line": 1065,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_root_grant_is_refused()",
+          "body_sha256": "5dff4a0e8f278d898c959cee2079272daf1e21e65ea40d82f9350875f4120dfc",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::a_root_grant_is_refused",
+          "is_test": true
+        },
+        {
+          "id": "L1068:a_tilde_starts_at_the_users_home",
+          "name": "a_tilde_starts_at_the_users_home",
+          "line": 1068,
+          "end_line": 1081,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_tilde_starts_at_the_users_home()",
+          "body_sha256": "cb596f65e96e6523537fa8f9a017a998cfc2a2cb8ecc733de2af7dd3983a7212",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::a_tilde_starts_at_the_users_home",
+          "is_test": true
+        },
+        {
+          "id": "L1095:spellings",
+          "name": "spellings",
+          "line": 1095,
+          "end_line": 1104,
+          "has_body": true,
+          "signature": "fn spellings(name: &str) -> [String; 6]",
+          "body_sha256": "c89aec50c9231fc6a71033b6b4408700adc3fd336f40db06964227cdbb796d2a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            },
+            {
+              "kind": "mod",
+              "name": "windows_paths",
+              "line": 1087
+            }
+          ],
+          "qualified_name": "tests::windows_paths::spellings",
+          "is_test": true
+        },
+        {
+          "id": "L1127:pipe_and_network_paths_are_refused_without_being_opened",
+          "name": "pipe_and_network_paths_are_refused_without_being_opened",
+          "line": 1127,
+          "end_line": 1159,
+          "has_body": true,
+          "signature": "#[test]\n        fn pipe_and_network_paths_are_refused_without_being_opened()",
+          "body_sha256": "ce68c122576617e63f720845dccb50059da41ee92ef4d13eb80e179079b521c2",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            },
+            {
+              "kind": "mod",
+              "name": "windows_paths",
+              "line": 1087
+            }
+          ],
+          "qualified_name": "tests::windows_paths::pipe_and_network_paths_are_refused_without_being_opened",
+          "is_test": true
+        },
+        {
+          "id": "L1162:streams_and_device_names_are_refused",
+          "name": "streams_and_device_names_are_refused",
+          "line": 1162,
+          "end_line": 1179,
+          "has_body": true,
+          "signature": "#[test]\n        fn streams_and_device_names_are_refused()",
+          "body_sha256": "215538e7062a1a0106575239efe2455b520f6eccd8c3777381631d97e418f671",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            },
+            {
+              "kind": "mod",
+              "name": "windows_paths",
+              "line": 1087
+            }
+          ],
+          "qualified_name": "tests::windows_paths::streams_and_device_names_are_refused",
+          "is_test": true
+        },
+        {
+          "id": "L1182:a_share_path_is_resolved_only_under_a_root_on_that_share",
+          "name": "a_share_path_is_resolved_only_under_a_root_on_that_share",
+          "line": 1182,
+          "end_line": 1203,
+          "has_body": true,
+          "signature": "#[test]\n        fn a_share_path_is_resolved_only_under_a_root_on_that_share()",
+          "body_sha256": "c68f0757d041a82978bc41f8f043185325f2d904b61a31be83ffcb6e9f0af29c",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            },
+            {
+              "kind": "mod",
+              "name": "windows_paths",
+              "line": 1087
+            }
+          ],
+          "qualified_name": "tests::windows_paths::a_share_path_is_resolved_only_under_a_root_on_that_share",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L10:MAX_LIST_ENTRIES",
+          "name": "MAX_LIST_ENTRIES",
+          "kind": "const",
+          "line": 10,
+          "end_line": 10,
+          "attributes": [],
+          "signature": "pub const MAX_LIST_ENTRIES: usize = 4096",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_LIST_ENTRIES",
+          "is_test": false
+        },
+        {
+          "id": "L12:MAX_READ_BYTES",
+          "name": "MAX_READ_BYTES",
+          "kind": "const",
+          "line": 12,
+          "end_line": 12,
+          "attributes": [],
+          "signature": "pub const MAX_READ_BYTES: u64 = 16 << 20",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_READ_BYTES",
+          "is_test": false
+        },
+        {
+          "id": "L14:MAX_WRITE_BYTES",
+          "name": "MAX_WRITE_BYTES",
+          "kind": "const",
+          "line": 14,
+          "end_line": 14,
+          "attributes": [],
+          "signature": "pub const MAX_WRITE_BYTES: usize = 16 << 20",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_WRITE_BYTES",
+          "is_test": false
+        },
+        {
+          "id": "L20:Lexical",
+          "name": "Lexical",
+          "kind": "enum",
+          "line": 20,
+          "end_line": 27,
+          "attributes": [
+            "[derive(Clone,Copy,Debug,PartialEq,Eq)]"
+          ],
+          "signature": "#[derive(Clone, Copy, Debug, PartialEq, Eq)]\nenum Lexical",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Lexical",
+          "is_test": false
+        },
+        {
+          "id": "L407:Refusal",
+          "name": "Refusal",
+          "kind": "enum",
+          "line": 407,
+          "end_line": 412,
+          "attributes": [
+            "[derive(Clone,Debug,PartialEq,Eq)]"
+          ],
+          "signature": "#[derive(Clone, Debug, PartialEq, Eq)]\npub enum Refusal",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Refusal",
+          "is_test": false
+        },
+        {
+          "id": "L434:Wanted",
+          "name": "Wanted",
+          "kind": "enum",
+          "line": 434,
+          "end_line": 437,
+          "attributes": [
+            "[derive(Clone,Copy,Debug,PartialEq,Eq)]"
+          ],
+          "signature": "#[derive(Clone, Copy, Debug, PartialEq, Eq)]\nenum Wanted",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Wanted",
+          "is_test": false
+        },
+        {
+          "id": "L548:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 548,
+          "end_line": 1205,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        },
+        {
+          "id": "L1087:windows_paths",
+          "name": "windows_paths",
+          "kind": "mod",
+          "line": 1087,
+          "end_line": 1204,
+          "attributes": [
+            "[cfg(windows)]"
+          ],
+          "signature": "#[cfg(windows)]\n    mod windows_paths",
+          "has_body": true,
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            }
+          ],
+          "qualified_name": "tests::windows_paths",
+          "is_test": true
+        },
+        {
+          "id": "L1107:Resolver",
+          "name": "Resolver",
+          "kind": "type",
+          "line": 1107,
+          "end_line": 1107,
+          "attributes": [],
+          "signature": "type Resolver = (&'static str, fn(&Path, &str) -> bool)",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            },
+            {
+              "kind": "mod",
+              "name": "windows_paths",
+              "line": 1087
+            }
+          ],
+          "qualified_name": "tests::windows_paths::Resolver",
+          "is_test": true
+        },
+        {
+          "id": "L1109:RESOLVERS",
+          "name": "RESOLVERS",
+          "kind": "const",
+          "line": 1109,
+          "end_line": 1124,
+          "attributes": [],
+          "signature": "const RESOLVERS: [Resolver; 11] = [\n            (\"resolve_in_root\", |root, path| resolve_in_root(root, path).is_ok()),\n            (\"resolve_in_roots\", |root, path| resolve_in_roots(&[root.to_path_buf()], path).is_ok()),\n            (\"inside_root\", |root, path| inside_root(root, path).unwrap_or(false)),\n            (\"inside_roots\", |root, path| inside_roots(&[root.to_path_buf()], path).unwrap_or(false)),\n            (\"resolve_new_in_root\", |root, path| resolve_new_in_root(root, path).is_ok()),\n            (\"resolve_new_in_roots\", |root, path| resolve_new_in_roots(&[root.to_path_buf()], path).is_ok()),\n            (\"resolve_writable_in_root\", |root, path| resolve_writable_in_root(root, path).is_ok()),\n            (\"resolve_writable_in_roots\", |root, path| resolve_writable_in_roots(&[root.to_path_buf()], path).is_ok()),\n            (\"resolve_granted\", |root, path| resolve_granted(&[grant_for(root)], path).is_ok()),\n            (\"resolve_writable\", |root, path| {\n                resolve_writable(&[Capability::FsWrite(strip_verbatim(&dunce::canonicalize(root).unwrap()))], path)\n                    .is_ok()\n            }),\n            (\"project_of\", |root, path| innermost_root(vec![root.to_path_buf()], Path::new(path)).is_some()),\n        ]",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 548
+            },
+            {
+              "kind": "mod",
+              "name": "windows_paths",
+              "line": 1087
+            }
+          ],
+          "qualified_name": "tests::windows_paths::RESOLVERS",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Capability checks for host functions that touch the file system.",
+          "sha256": "56f30fe3f124cb03da8e712352e6851bf9a167058aeed42dda1f9a11e2ee2871"
+        },
+        {
+          "id": 2,
+          "line": 8,
+          "end_line": 8,
+          "kind": "line",
+          "text": "/// Largest file `read-file` returns.",
+          "sha256": "e9fb0c298307aff6ad52c44d7b1d07a4720461c07d53e136ea4d48ef2d2cd730"
+        },
+        {
+          "id": 3,
+          "line": 9,
+          "end_line": 9,
+          "kind": "line",
+          "text": "/// The most entries `fs.read-dir` hands over: the same cap as `find-files`.",
+          "sha256": "cc9d2b51fb334a10bd0a2f3e838b45fab1f39ba2d79785ba3ac9373970c96709"
+        },
+        {
+          "id": 4,
+          "line": 13,
+          "end_line": 13,
+          "kind": "line",
+          "text": "/// The largest file \fs.write may write, in bytes.",
+          "sha256": "149db9df9a59bd073edf37824e0d50f9b3f95f1f14951bb455f53f84a6e2485e"
+        },
+        {
+          "id": 5,
+          "line": 16,
+          "end_line": 16,
+          "kind": "line",
+          "text": "/// What a requested path is, judged from its text alone — before anything opens it. On",
+          "sha256": "afd06d51c145586d7bd53ceaca800109631d9fb04bcb5b71ab2adb2113274db5"
+        },
+        {
+          "id": 6,
+          "line": 17,
+          "end_line": 17,
+          "kind": "line",
+          "text": "/// Windows even resolving a path opens it, and opening a network or pipe path connects to",
+          "sha256": "8b1d9fdcf97c9fe5bd251d286863277637338aa5a9b6e5c0d9f5433284cd7bb5"
+        },
+        {
+          "id": 7,
+          "line": 18,
+          "end_line": 18,
+          "kind": "line",
+          "text": "/// that host or pipe, so every resolver asks this first and checks the real path after.",
+          "sha256": "e1effc1cab251cf964432fe8558021f77029810d9e937c6dac22847373ce2a3e"
+        },
+        {
+          "id": 8,
+          "line": 21,
+          "end_line": 21,
+          "kind": "line",
+          "text": "/// A local path, or a network path under one of the allowed bases.",
+          "sha256": "1df9c6f920daee0998cf103df2842cf68045ce486064a42881334c7ae9fbc798"
+        },
+        {
+          "id": 9,
+          "line": 23,
+          "end_line": 23,
+          "kind": "line",
+          "text": "/// A network path outside every allowed base.",
+          "sha256": "69eeb2eef33dd2e21850ecf48e8bbfd43d2aaf87a85db6db80e014d4822e05f6"
+        },
+        {
+          "id": 10,
+          "line": 25,
+          "end_line": 25,
+          "kind": "line",
+          "text": "/// A device, pipe or file stream, which is never a file a plugin may use.",
+          "sha256": "5683211201430c1f4f4137d8979627554d3bd75efb5382659b176e4958f65a40"
+        },
+        {
+          "id": 11,
+          "line": 29,
+          "end_line": 29,
+          "kind": "line",
+          "text": "/// Judges `path` against `bases` (absolute paths a resolver allows) from the text alone.",
+          "sha256": "0d2342219edf28909a2aaa7373124377139f3cdda00603e5eb2d0c97337f39a2"
+        },
+        {
+          "id": 12,
+          "line": 39,
+          "end_line": 39,
+          "kind": "line",
+          "text": "/// `path` split into comparable parts, `.` and `..` applied, a verbatim drive or share",
+          "sha256": "5b702c7c13a26d68749627a975e0d6d1fa576fedea4d5262fb907e64906d9273"
+        },
+        {
+          "id": 13,
+          "line": 40,
+          "end_line": 40,
+          "kind": "line",
+          "text": "/// spelled like the plain one and, on Windows, case-folded; with whether it names a network",
+          "sha256": "c4f6c0686325f06fd971e8e0afb7b88c9b0198ad277ae5e80f43bfccfd86df4d"
+        },
+        {
+          "id": 14,
+          "line": 41,
+          "end_line": 41,
+          "kind": "line",
+          "text": "/// location. `None` for a device or pipe (`\\\\.\\…`, `\\\\?\\GLOBALROOT\\…`, `NUL`, `COM1`) or an",
+          "sha256": "3c6f04202acafcab1f22f6d082d1e1988dff828275e20e72cfb338d5a514943b"
+        },
+        {
+          "id": 15,
+          "line": 42,
+          "end_line": 42,
+          "kind": "line",
+          "text": "/// NTFS stream (`a.txt:s`).",
+          "sha256": "a238f11a9cc27079d4d420ff57a2d26079ddaa0382d5e147db83c5fde4e3676f"
+        },
+        {
+          "id": 16,
+          "line": 85,
+          "end_line": 85,
+          "kind": "line",
+          "text": "/// A name Windows opens as a device in every folder (`NUL`, `COM1`, `con.txt`): what comes",
+          "sha256": "a8ca21d24ebd5b37a074bb0348ec11e5e7a24fb20d6798f4f8c01e062639a904"
+        },
+        {
+          "id": 17,
+          "line": 86,
+          "end_line": 86,
+          "kind": "line",
+          "text": "/// before the first `.`, trailing spaces ignored.",
+          "sha256": "36db94624aee4ddb06313c76c862b73c399cff5fd385714b58ab8926fe2018d0"
+        },
+        {
+          "id": 18,
+          "line": 101,
+          "end_line": 101,
+          "kind": "line",
+          "text": "/// The canonical `root` and the absolute form of `path` (absolute, or relative to `root`) —",
+          "sha256": "377c4e32f5da1af8d675e9f2c4c0aa8d3fb7c84659e965d5c086daef58213755"
+        },
+        {
+          "id": 19,
+          "line": 102,
+          "end_line": 102,
+          "kind": "line",
+          "text": "/// before any symlink or existence check — when [`judge`] lets it be resolved inside `root`.",
+          "sha256": "fbaa4db1d97f5612bc69a489e2f16638f31a593367b6d482d0e7ae3262afb15b"
+        },
+        {
+          "id": 20,
+          "line": 103,
+          "end_line": 103,
+          "kind": "line",
+          "text": "/// `Ok(None)` for a network path outside `root`.",
+          "sha256": "ffbe7efcfedff36948c8a19c078761c2f0a82ea40ad4939d7bbf7f360fff683a"
+        },
+        {
+          "id": 21,
+          "line": 118,
+          "end_line": 118,
+          "kind": "line",
+          "text": "/// Resolves `path` (absolute, or relative to `root`) and checks that the real",
+          "sha256": "7dcf4d771236f1245a7030e4eb760cf21c94c87610a3a84845b4fd4da54666ca"
+        },
+        {
+          "id": 22,
+          "line": 119,
+          "end_line": 119,
+          "kind": "line",
+          "text": "/// path — after following `..` and symlinks — stays inside `root`.",
+          "sha256": "6d80d2247ffbba4519472ddafcbaa735d325d2fac55cdf1a363fd1b1f3a354e7"
+        },
+        {
+          "id": 23,
+          "line": 131,
+          "end_line": 131,
+          "kind": "line",
+          "text": "/// [`resolve_in_root`] over several roots: the project root and, for a project",
+          "sha256": "6b67564d763fe6e46a5c2b340b5db010f90339f84e7e88f1143b0b4a6acb9d47"
+        },
+        {
+          "id": 24,
+          "line": 132,
+          "end_line": 132,
+          "kind": "line",
+          "text": "/// window group, its member roots. `roots` is tried in order (the project root",
+          "sha256": "f724f94f28a57875090d3538a53f38fc6bfcd06d66b99cb6c4507cc5bb2d7ea3"
+        },
+        {
+          "id": 25,
+          "line": 133,
+          "end_line": 133,
+          "kind": "line",
+          "text": "/// first), and the first root that contains `path` wins; a relative path may",
+          "sha256": "6c3ed515cdb8c1742f1186ef734afb7b2937fefd6876760ca8f45e9c75a395c3"
+        },
+        {
+          "id": 26,
+          "line": 134,
+          "end_line": 134,
+          "kind": "line",
+          "text": "/// name a file of any member. When no root contains it, the project root's",
+          "sha256": "a109b30afeb230a9534ffed4fedfa1d82a5f68ee8462f5789c04b0d3d731fd32"
+        },
+        {
+          "id": 27,
+          "line": 135,
+          "end_line": 135,
+          "kind": "line",
+          "text": "/// refusal is the error, as if there had been no members at all.",
+          "sha256": "ed88abd02aacd5efba86ae16e3e852f1944b44c07450f3bf952880a3a8bb517c"
+        },
+        {
+          "id": 28,
+          "line": 154,
+          "end_line": 154,
+          "kind": "line",
+          "text": "/// Resolves an already-open document for a background edit without following a",
+          "sha256": "c314419585d5a446bcf66e63cdea1b89deadff4d111cd88bc524d355d87d5f71"
+        },
+        {
+          "id": 29,
+          "line": 155,
+          "end_line": 155,
+          "kind": "line",
+          "text": "/// symbolic link, junction, or other Windows reparse point.  Unlike ordinary",
+          "sha256": "43e7b06e5db7bb5aa51dbcb9f9dc03bd809370d5309786ad0f0c555fd4196544"
+        },
+        {
+          "id": 30,
+          "line": 156,
+          "end_line": 156,
+          "kind": "line",
+          "text": "/// project reads, background edits may have originated with another machine:",
+          "sha256": "8924e5d178fa9dc221dda5db5dc2ef6c96402dea17bcd52f8017de9569105239"
+        },
+        {
+          "id": 31,
+          "line": 157,
+          "end_line": 157,
+          "kind": "line",
+          "text": "/// accepting a link would let that machine change an unexpected file when the",
+          "sha256": "f1b1b650a503045fec8e57ada2680b27e72333e3e9ef1366f11d04f4d4d46d12"
+        },
+        {
+          "id": 32,
+          "line": 158,
+          "end_line": 158,
+          "kind": "line",
+          "text": "/// user later saves the editor buffer.",
+          "sha256": "b723f3b90dafd8acca7ee90305114b9d5972dd852d9090d8d2259b5191f7371b"
+        },
+        {
+          "id": 33,
+          "line": 159,
+          "end_line": 159,
+          "kind": "line",
+          "text": "///",
+          "sha256": "732c4e9711639ed1436dd90d3951ca347d737084fc0cea250eed823bef07d0f1"
+        },
+        {
+          "id": 34,
+          "line": 160,
+          "end_line": 160,
+          "kind": "line",
+          "text": "/// The input is deliberately project-relative.  Existing path components are",
+          "sha256": "3b22443c47be951ec47f6b76e8bbe8699f815067a49fd56fdadf6ceea201e056"
+        },
+        {
+          "id": 35,
+          "line": 161,
+          "end_line": 161,
+          "kind": "line",
+          "text": "/// examined with `symlink_metadata` from the canonical project root; no",
+          "sha256": "ec11dd22723be80abb524097e53ee59b4a676f5071754e06acd3c820821bd510"
+        },
+        {
+          "id": 36,
+          "line": 162,
+          "end_line": 162,
+          "kind": "line",
+          "text": "/// canonicalization happens after the walk, so a link is never traversed.",
+          "sha256": "4be77c9a6c1a9d548506b38a9e5af41d8aaf1f0612c9a75e66d4ed843159b32b"
+        },
+        {
+          "id": 37,
+          "line": 193,
+          "end_line": 193,
+          "kind": "line",
+          "text": "/// [`resolve_background_document_in_root`] over a workspace group's roots.",
+          "sha256": "f661674a3adc56b0225ee2b60d9113a8710022d38fd9ac7eb08797e0a356f4aa"
+        },
+        {
+          "id": 38,
+          "line": 202,
+          "end_line": 202,
+          "kind": "line",
+          "text": "// FILE_ATTRIBUTE_REPARSE_POINT",
+          "sha256": "0508fae7eaa4336ff11da87f7393a4585cb83300d70c38b82d479c0dc1ee83e8"
+        },
+        {
+          "id": 39,
+          "line": 215,
+          "end_line": 215,
+          "kind": "line",
+          "text": "/// Whether `path` (absolute, or relative to `root`) lands inside `root`,",
+          "sha256": "de03ef72b605b8b73b6beb50755b90043e1ccc42a191c9952cbd4e97b7e3122f"
+        },
+        {
+          "id": 40,
+          "line": 216,
+          "end_line": 216,
+          "kind": "line",
+          "text": "/// without requiring it to exist: `Ok(true)` also for a missing path, so",
+          "sha256": "2873731199483f7f9eb7316f40553c96ee2173638682a1c27d5cf0c9120777ea"
+        },
+        {
+          "id": 41,
+          "line": 217,
+          "end_line": 217,
+          "kind": "line",
+          "text": "/// callers distinguish \"outside\" from \"absent\". Existing symlinks are",
+          "sha256": "1096e8c16ea4f2831913ccd0dc5a5e6250627795c6d00e96a5a3eada25f6d5e2"
+        },
+        {
+          "id": 42,
+          "line": 218,
+          "end_line": 218,
+          "kind": "line",
+          "text": "/// followed; a missing tail is judged at its would-be location.",
+          "sha256": "270f00cf2881eefcd3091421a1e567668dd8235ae5f882d42f48bc444dbf43cf"
+        },
+        {
+          "id": 43,
+          "line": 226,
+          "end_line": 226,
+          "kind": "line",
+          "text": "/// [`inside_root`] over several roots, as [`resolve_in_roots`] does: a path is",
+          "sha256": "24a788a397d518b4a218523fbc11c3814eb99999d0355570c0d2554e83ab7d97"
+        },
+        {
+          "id": 44,
+          "line": 227,
+          "end_line": 227,
+          "kind": "line",
+          "text": "/// inside when any of them contains it.",
+          "sha256": "f7e1859842ff115d70473b8aab12d077a1d22ea15621c1ee87b9030e3bf8e3db"
+        },
+        {
+          "id": 45,
+          "line": 243,
+          "end_line": 243,
+          "kind": "line",
+          "text": "/// The most specific of `roots` containing `path` (absolute, and possibly not existing yet),",
+          "sha256": "55dea84115b00059aba1661ab382ee9cc1742d240f60758ddbc4b7154a8b11a0"
+        },
+        {
+          "id": 46,
+          "line": 244,
+          "end_line": 244,
+          "kind": "line",
+          "text": "/// judged where it really lands. A network path outside every root is not resolved at all.",
+          "sha256": "235d573d6f3b9975e0d3ecd6c0fc1f57dc6187786e41e9c2f5d44076b1316e76"
+        },
+        {
+          "id": 47,
+          "line": 268,
+          "end_line": 268,
+          "kind": "line",
+          "text": "/// Like [`resolve_in_root`] for a path that may not exist yet (a file about to",
+          "sha256": "a3dd3008f99ce35e1fda5972944a310cc1f1fdfa8284ada365a83a8f42f6eb80"
+        },
+        {
+          "id": 48,
+          "line": 269,
+          "end_line": 269,
+          "kind": "line",
+          "text": "/// be created) or that names a symlink itself (to delete or rename it): the",
+          "sha256": "9f58ec0ba1e6c74341d05a75adf7ea0884cf6680751c1243fd79d5568a25588d"
+        },
+        {
+          "id": 49,
+          "line": 270,
+          "end_line": 270,
+          "kind": "line",
+          "text": "/// directory part is resolved through symlinks, the final name is kept as is,",
+          "sha256": "5c2ae1d151d7dea0980ac620fe522b1d97727b4c5e5da702de8a03127779c6d4"
+        },
+        {
+          "id": 50,
+          "line": 271,
+          "end_line": 271,
+          "kind": "line",
+          "text": "/// and the result must stay inside `root`.",
+          "sha256": "23cdabe347bfed16349a7887a95222cee829c1ca7a1627d3f0e87a0ffa33ef9d"
+        },
+        {
+          "id": 51,
+          "line": 311,
+          "end_line": 311,
+          "kind": "line",
+          "text": "/// Resolves a content write's destination, including existing and dangling",
+          "sha256": "1bf0bb6fdab0d3209b00704c5e08cf6055892998369f43c7235b01e918058081"
+        },
+        {
+          "id": 52,
+          "line": 312,
+          "end_line": 312,
+          "kind": "line",
+          "text": "/// symlinks in the final component. Entry operations use [`resolve_new_in_root`].",
+          "sha256": "f33a37c959c2ff43a63c9501f422b647e0d4c8adb5d285d8f1f36b0642b565b9"
+        },
+        {
+          "id": 53,
+          "line": 327,
+          "end_line": 327,
+          "kind": "line",
+          "text": "/// [`resolve_writable_in_root`] over several roots, as [`resolve_in_roots`] does.",
+          "sha256": "e0ff3b2187325849df59c42713a519710870ab485957c690ae3dd382777e2f04"
+        },
+        {
+          "id": 54,
+          "line": 332,
+          "end_line": 332,
+          "kind": "line",
+          "text": "/// [`resolve_new_in_root`] over several roots, as [`resolve_in_roots`] does.",
+          "sha256": "ef4afda3271a12e7f0ce3f9104daea0c82843a00778a1151d19866ce6fd31af2"
+        },
+        {
+          "id": 55,
+          "line": 337,
+          "end_line": 337,
+          "kind": "line",
+          "text": "/// `resolve` against the project root, then each member; the project root's refusal when none",
+          "sha256": "1a127cad25fe5b3ddbc09789360ad618aa010fdf914ec203fe8a01c91be49191"
+        },
+        {
+          "id": 56,
+          "line": 338,
+          "end_line": 338,
+          "kind": "line",
+          "text": "/// accepts `path`.",
+          "sha256": "89b5bb21449715045b8b7646be6423403effb3c7a68d01758f792c79d22f6bf4"
+        },
+        {
+          "id": 57,
+          "line": 379,
+          "end_line": 379,
+          "kind": "line",
+          "text": "/// Reads a UTF-8 file that `resolve_in_root` already approved.",
+          "sha256": "bf3675237c70ba13636f2609f8ebe9cdda23115cdc6b1a7d1764ff60c5e2f64e"
+        },
+        {
+          "id": 58,
+          "line": 392,
+          "end_line": 392,
+          "kind": "line",
+          "text": "/// Reads the bytes of a file that `resolve_in_root` already approved: binary",
+          "sha256": "eb159d11dae68e737e9f7e9542ea5c695a6b94de9dec844ca890accdbc349ca0"
+        },
+        {
+          "id": 59,
+          "line": 393,
+          "end_line": 393,
+          "kind": "line",
+          "text": "/// content is fine, the size cap is the same as [`read_text`]'s.",
+          "sha256": "859ad23b7885937365ba4490f63fd9dd23330d8777576acce4f23fdd6bb42a68"
+        },
+        {
+          "id": 60,
+          "line": 405,
+          "end_line": 405,
+          "kind": "line",
+          "text": "/// Why a read outside the project was refused.",
+          "sha256": "e239155f491f611eba8638956be2486fd9d2c7a77356b61551eb176ce8982b2c"
+        },
+        {
+          "id": 61,
+          "line": 408,
+          "end_line": 408,
+          "kind": "line",
+          "text": "/// No `fs.read:<path>` grant covers the file; names the capability to declare.",
+          "sha256": "2f4bb6c7b9aee866fb4d75c77239450c52e7d01bcaae6c2081a0384e09acba0d"
+        },
+        {
+          "id": 62,
+          "line": 410,
+          "end_line": 410,
+          "kind": "line",
+          "text": "/// The path cannot be read as asked.",
+          "sha256": "2cbc15bd5c55eb9787953253b5a4dfa583b5652e4602418db2b0251c29612a83"
+        },
+        {
+          "id": 63,
+          "line": 414,
+          "end_line": 414,
+          "kind": "line",
+          "text": "/// Expands a leading `~` or `~/` to the user's home; everything else as written.",
+          "sha256": "a3b8dd467305159b1370c17ab75c796db2f0d88dbce6ee792e8be92783fec976"
+        },
+        {
+          "id": 64,
+          "line": 432,
+          "end_line": 432,
+          "kind": "line",
+          "text": "/// Which grant a path is resolved against.",
+          "sha256": "12b20a30aed73d175561ffa7045d30e027a8c6d79ab986e48370d34982062158"
+        },
+        {
+          "id": 65,
+          "line": 447,
+          "end_line": 447,
+          "kind": "line",
+          "text": "/// `fs.read` / `fs.write`, for messages.",
+          "sha256": "8b7f63697d635884e5bd49a4be02516307b07cbeefed1eabc45d18b5bc70793a"
+        },
+        {
+          "id": 66,
+          "line": 456,
+          "end_line": 456,
+          "kind": "line",
+          "text": "/// The real path of `path` when an `fs.read:<path>` grant covers it.",
+          "sha256": "5df6f451fe06b3cf69e79d86bf3e5aa62f5399cd0387018e97923fa1073c4183"
+        },
+        {
+          "id": 67,
+          "line": 457,
+          "end_line": 457,
+          "kind": "line",
+          "text": "///",
+          "sha256": "732c4e9711639ed1436dd90d3951ca347d737084fc0cea250eed823bef07d0f1"
+        },
+        {
+          "id": 68,
+          "line": 458,
+          "end_line": 458,
+          "kind": "line",
+          "text": "/// The grant is compared with the **real** path, so a symlink pointing out of",
+          "sha256": "c30a74470dc93edc29d785b44e0198797e7e578d0de13aba28b6d59e3c136a27"
+        },
+        {
+          "id": 69,
+          "line": 459,
+          "end_line": 459,
+          "kind": "line",
+          "text": "/// a granted tree is refused, and `fs.read:/srv/app` covers `/srv/app/x` but",
+          "sha256": "feb26c83738d331978422511f920b84c1bfab5de9c4775663f221606b39e503a"
+        },
+        {
+          "id": 70,
+          "line": 460,
+          "end_line": 460,
+          "kind": "line",
+          "text": "/// not `/srv/application`. Windows' `\\\\?\\` prefix (what `canonicalize` adds)",
+          "sha256": "c9ca2a7578e8ff34efda4b185317168cb8d2c776d75ccbc7a58e5d323252fee0"
+        },
+        {
+          "id": 71,
+          "line": 461,
+          "end_line": 461,
+          "kind": "line",
+          "text": "/// is stripped from the file side so a manifest may spell `C:\\Program Files\\X`.",
+          "sha256": "452076d32d3db1a50d67f7f392c60647d8930c018e3fbea4dd22c41defedada8"
+        },
+        {
+          "id": 72,
+          "line": 466,
+          "end_line": 466,
+          "kind": "line",
+          "text": "/// The real path `path` would be written to, when an `fs.write:<path>` grant",
+          "sha256": "01b97c019622aa20d77a72742b1a00c933dd7b15b9b92bcef4e73cea628da605"
+        },
+        {
+          "id": 73,
+          "line": 467,
+          "end_line": 467,
+          "kind": "line",
+          "text": "/// covers it.",
+          "sha256": "7f8995756651f87f0ab40a0503ee13dae3319284e4805ff79809b43f7ff78041"
+        },
+        {
+          "id": 74,
+          "line": 468,
+          "end_line": 468,
+          "kind": "line",
+          "text": "///",
+          "sha256": "732c4e9711639ed1436dd90d3951ca347d737084fc0cea250eed823bef07d0f1"
+        },
+        {
+          "id": 75,
+          "line": 469,
+          "end_line": 469,
+          "kind": "line",
+          "text": "/// Missing paths and dangling links are resolved to their target location;",
+          "sha256": "b4b18a69188b6d331725c2b8f65b2127e24f766e5be7017975c8a94e5dc7467a"
+        },
+        {
+          "id": 76,
+          "line": 470,
+          "end_line": 470,
+          "kind": "line",
+          "text": "/// an existing file (or link) is followed first. The destination's directory",
+          "sha256": "f0da9d2efe3a9a35c2c30d9a87f733200cefdfa98fe0f42836fcb3b3467f61ca"
+        },
+        {
+          "id": 77,
+          "line": 471,
+          "end_line": 471,
+          "kind": "line",
+          "text": "/// must exist.",
+          "sha256": "4e6971988fcfb6d61a9b12d6cbfadfd279629160bfecb98a66a574dad41e1361"
+        },
+        {
+          "id": 78,
+          "line": 511,
+          "end_line": 511,
+          "kind": "line",
+          "text": "// The grant is compared where it really is too: `/tmp/x` is `/private/tmp/x`",
+          "sha256": "342db6c3aafd691adf165f6ff81923ff21c85c7a236b8c8e7caf6e8466ed359b"
+        },
+        {
+          "id": 79,
+          "line": 512,
+          "end_line": 512,
+          "kind": "line",
+          "text": "// on macOS, and `~` is the home directory.",
+          "sha256": "52741536103ca6e96a586d2d68691f8bff8403a2ec70be767499c80c3ef57e87"
+        },
+        {
+          "id": 80,
+          "line": 520,
+          "end_line": 520,
+          "kind": "line",
+          "text": "// A directory that is its own parent is a root: `/`, `C:\\`.",
+          "sha256": "7f65f2ab3f435c960780d0a26c97c55729ab953c562284505f54a5a46575844f"
+        },
+        {
+          "id": 81,
+          "line": 532,
+          "end_line": 532,
+          "kind": "line",
+          "text": "/// Where `asked` would be created, including a dangling link's target.",
+          "sha256": "721041cde114ea63c93bd8fd43c8cec97e6dd7831667156b23d2e52a018a12cc"
+        },
+        {
+          "id": 82,
+          "line": 542,
+          "end_line": 542,
+          "kind": "line",
+          "text": "/// Simplifies Windows drive paths only when the plain form preserves their meaning.",
+          "sha256": "48273e31ce3d4322309814af1267cdf10983b0718ad7481b3fb22133fb8dc3cc"
+        },
+        {
+          "id": 83,
+          "line": 651,
+          "end_line": 651,
+          "kind": "line",
+          "text": "/// A project window group: the container root and its member roots.",
+          "sha256": "ad0fc1a303370e90dac48c03a9d861089ff5406f63850c8931e3e99b1a5aa3fd"
+        },
+        {
+          "id": 84,
+          "line": 677,
+          "end_line": 677,
+          "kind": "line",
+          "text": "// A member's absolute file resolves through its member root.",
+          "sha256": "f142a9081572a97cd0dde3f57d6cac0e6816e943fa096bcf709555beed8cc94d"
+        },
+        {
+          "id": 85,
+          "line": 679,
+          "end_line": 679,
+          "kind": "line",
+          "text": "// The container's own files still resolve as before.",
+          "sha256": "83eb648b487bb17d2cb9b442774c99b5a855c452ac28c056f7627dfd83ff32d3"
+        },
+        {
+          "id": 86,
+          "line": 682,
+          "end_line": 682,
+          "kind": "line",
+          "text": "// A missing path is `no such file`, wherever it would land.",
+          "sha256": "7c961f3555b533fc318d22141ce0bb097954130b9094f7879584340020d85507"
+        },
+        {
+          "id": 87,
+          "line": 688,
+          "end_line": 688,
+          "kind": "line",
+          "text": "// Outside every root is refused with the container's refusal.",
+          "sha256": "230a6ec86c446bc03f8da7224898db309a2c344287176e9d3a628d1adc7dafd6"
+        },
+        {
+          "id": 88,
+          "line": 694,
+          "end_line": 694,
+          "kind": "line",
+          "text": "// `inside_roots` accepts member paths, including missing ones, and",
+          "sha256": "025d8fa76c4e65e43ab781f8efec34d6729852baf25bb8e5afcc08a6c1bb6bad"
+        },
+        {
+          "id": 89,
+          "line": 695,
+          "end_line": 695,
+          "kind": "line",
+          "text": "// refuses what no root contains.",
+          "sha256": "9dd99c09b62413a2f2dd95c435a81ff1b549767983c93cb21fc19ca652c05b75"
+        },
+        {
+          "id": 90,
+          "line": 700,
+          "end_line": 700,
+          "kind": "line",
+          "text": "// No members: exactly the single-root behaviour.",
+          "sha256": "47f9432321f60d3acc0787bf9659305431994cd2c12b3c44ba46a2900368f80a"
+        },
+        {
+          "id": 91,
+          "line": 740,
+          "end_line": 740,
+          "kind": "line",
+          "text": "/// Advisory #4: a content write may not reach git's own `.git` metadata, which git runs as",
+          "sha256": "eedc5192ac32e3403c7efee9459db0852fc4d6074d46a95526f559f2dffb7ee9"
+        },
+        {
+          "id": 92,
+          "line": 741,
+          "end_line": 741,
+          "kind": "line",
+          "text": "/// code (hooks, `gpg.program`, filters). The `.git` folder is inside the project root, so the",
+          "sha256": "6e40184e25f77d87727dfa053f56433a91ab4f393f1a73e05d25e8ad1698a3ae"
+        },
+        {
+          "id": 93,
+          "line": 742,
+          "end_line": 742,
+          "kind": "line",
+          "text": "/// root confinement alone does not stop it.",
+          "sha256": "54d78510c576339baac6e0096cd2cd5d0f07f099ba798fc72d31b1a041e20ca7"
+        },
+        {
+          "id": 94,
+          "line": 750,
+          "end_line": 750,
+          "kind": "line",
+          "text": "// An ordinary write is fine; each refusal below is the `.git` rule.",
+          "sha256": "4c43d1f8fa2dd5f947d8d1bf8c449f4f49657f9e9c355019083347d15883b1b4"
+        },
+        {
+          "id": 95,
+          "line": 804,
+          "end_line": 804,
+          "kind": "line",
+          "text": "// A project opened from inside a git folder is git's own files all the way down.",
+          "sha256": "1fa19d891733e3b74fd9536a4f2653077eb443c17527bbe0a26102079815fa5f"
+        },
+        {
+          "id": 96,
+          "line": 943,
+          "end_line": 943,
+          "kind": "line",
+          "text": "// The bytes binary files carry survive, where read_text refuses them.",
+          "sha256": "8f0516098b0b2827ed7ec8e6147e71fb4b226ac9b8404b4cf4d058b868e225a4"
+        },
+        {
+          "id": 97,
+          "line": 948,
+          "end_line": 948,
+          "kind": "line",
+          "text": "// A directory is not a file; the size cap is read_text's.",
+          "sha256": "1943703c6d613039374564d3f6b076515bf5b6d838b192fa6cab71cdf636b579"
+        },
+        {
+          "id": 98,
+          "line": 959,
+          "end_line": 959,
+          "kind": "line",
+          "text": "/// The grant a manifest author would write for `dir`: the plain path, no",
+          "sha256": "71c488dc7fbee60f43ba5ac9e87750b732fe2481352ab1bae4a58b9c8b0c1ade"
+        },
+        {
+          "id": 99,
+          "line": 960,
+          "end_line": 960,
+          "kind": "line",
+          "text": "/// `\\\\?\\` prefix.",
+          "sha256": "7012fe097ae0b5703fbd260483b44b92ac1f767c332fc7127a16fd5e8a0ab714"
+        },
+        {
+          "id": 100,
+          "line": 980,
+          "end_line": 980,
+          "kind": "line",
+          "text": "// A grant on another tree does not cover it either.",
+          "sha256": "8d5b4be02e1c721daa358c6d0924805d1dd41512ff19449e85a8e1458ee0e592"
+        },
+        {
+          "id": 101,
+          "line": 995,
+          "end_line": 995,
+          "kind": "line",
+          "text": "// The directory itself, asked for explicitly, is covered too.",
+          "sha256": "8ccbae7f8435f2932c6c8ace96b0e2d17dc1af9def856875a0191dfcf3840ddf"
+        },
+        {
+          "id": 102,
+          "line": 998,
+          "end_line": 998,
+          "kind": "line",
+          "text": "// `/x/seeyon` must not cover `/x/seeyon-old/app.properties`.",
+          "sha256": "815a53cd04537e249c26578a32b7249eed9f2dae54afd71466976c570b371487"
+        },
+        {
+          "id": 103,
+          "line": 1008,
+          "end_line": 1008,
+          "kind": "line",
+          "text": "// `/tmp/tool` on macOS is `/private/tmp/tool`: the grant is resolved too.",
+          "sha256": "636ba6345eda69d2fb64d50acd718616d358435614c738f53e0d6075343047bf"
+        },
+        {
+          "id": 104,
+          "line": 1022,
+          "end_line": 1022,
+          "kind": "line",
+          "text": "// The grant is compared with the real path, so a link inside a granted",
+          "sha256": "036d305e1e3349c2a6e9f46e3dc361597a23073aa51fcd33b39ff199cad33b7d"
+        },
+        {
+          "id": 105,
+          "line": 1023,
+          "end_line": 1023,
+          "kind": "line",
+          "text": "// tree cannot be used to read outside it.",
+          "sha256": "28a9c31d962c4f5e90b02d2d2eddff945097ee56ebba62a4ce8668c65c8e37f2"
+        },
+        {
+          "id": 106,
+          "line": 1037,
+          "end_line": 1037,
+          "kind": "line",
+          "text": "// Creating symlinks needs a privilege tests do not have; hard links",
+          "sha256": "36511a882fa1e0763e3e8a82d5a46ff12567d0b51a622b1c21340961e3279ac6"
+        },
+        {
+          "id": 107,
+          "line": 1038,
+          "end_line": 1038,
+          "kind": "line",
+          "text": "// to the same file are covered by the parent directory anyway, so",
+          "sha256": "dcbf09cd7704ec53916f0f7e63484b48c315511015e0db9c6156cfc9b760d983"
+        },
+        {
+          "id": 108,
+          "line": 1039,
+          "end_line": 1039,
+          "kind": "line",
+          "text": "// only the textual check is exercised here.",
+          "sha256": "c1d4b21dff7f6c1d5be4d3ee804933a8cbcbfe550a86d8b93e3beda44286f4fc"
+        },
+        {
+          "id": 109,
+          "line": 1083,
+          "end_line": 1083,
+          "kind": "line",
+          "text": "/// Resolving a path must not open what it names before the path is known to be allowed:",
+          "sha256": "16b78ecc0c2d0c985ce76720ecce0722e94769d6bd2ef37042706c73452e9ff1"
+        },
+        {
+          "id": 110,
+          "line": 1084,
+          "end_line": 1084,
+          "kind": "line",
+          "text": "/// on Windows, opening a pipe or network path (even only to canonicalize it) connects to",
+          "sha256": "5fd611de57f56ec300b684d5e58a55c144a575c6b9f0b2481a45d876ff1e1c00"
+        },
+        {
+          "id": 111,
+          "line": 1085,
+          "end_line": 1085,
+          "kind": "line",
+          "text": "/// that pipe or host. Streams and reserved device names are never project files.",
+          "sha256": "1faf94fff4257fddb5d067e7ad044837669cd48be2f8621622057ecb923711df"
+        },
+        {
+          "id": 112,
+          "line": 1093,
+          "end_line": 1093,
+          "kind": "line",
+          "text": "/// Every spelling of the local pipe `name` that Windows opens: device, verbatim, object",
+          "sha256": "7aff30665e59b7cbf586051734dc66ab0eeae00d069d0cb7bbcba2a96f49da08"
+        },
+        {
+          "id": 113,
+          "line": 1094,
+          "end_line": 1094,
+          "kind": "line",
+          "text": "/// manager and network (through the SMB redirector, as a remote host would be reached).",
+          "sha256": "3891689509daedef6baae4f335071b01818f7bb896577afac369a6d8d7215226"
+        },
+        {
+          "id": 114,
+          "line": 1106,
+          "end_line": 1106,
+          "kind": "line",
+          "text": "/// Each resolver, as `(name, accepts root path)`.",
+          "sha256": "00a37ce795cc17c5dcead14207615d5ede64fe704beb57e6ef97c102e3431f6a"
+        }
+      ]
+    },
+    {
       "module": "javacbuild",
       "rank": 97,
       "source": "crates/ide-build/src/compile/single.rs",

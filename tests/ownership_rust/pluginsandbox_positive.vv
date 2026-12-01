@@ -1,0 +1,17 @@
+module main
+
+import os
+import pluginsandbox
+
+fn consume(path string) {
+	assert os.is_dir(path)
+}
+
+fn main() {
+	root := os.getwd()
+	path := '.'
+	resolved := pluginsandbox.resolve_in_root(&root, &path) or { panic(err) }
+	consume(resolved.clone())
+	assert resolved == os.real_path(root.clone())
+	assert pluginsandbox.inside_root(&root, &path) or { false }
+}

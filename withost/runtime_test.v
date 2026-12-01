@@ -301,16 +301,23 @@ fn test_file_stat_uses_lstat_and_native_binary_reads_are_bounded() {
 	defer { os.rmdir_all(dir.clone()) or {} }
 	path := os.join_path(dir.clone(), 'binary')
 	os.write_file_array(path.clone(), [u8(0), 1, 255]) or { panic(err) }
-	sandbox := SandboxServices{
-		resolve: fn (_ &HostContext, _ ResolveKind, _ &[]string, _ &[]Capability, path &string) !string {
-			return path.clone()
-		}
-	}
-	mut s := new_store('test'.to_owned(), HostApi{}, sandbox, [], Limits{})
+	mut s := new_store('test'.to_owned(), HostApi{}, SandboxServices{}, [
+		Capability{kind: .fs_read, value: dir.clone()},
+	], Limits{})
 	bytes := s.fs_read_bytes(path.clone()) or { panic(err) }
 	assert bytes == [u8(0), 1, 255]
 	stat := s.fs_stat(path.clone()) or { panic(err) }
 	assert stat.kind == .file && stat.size == 3
+	roots := [dir.clone()]
+	assert s.sandbox.inside(&s.sandbox.context, &roots, &path) or { false }
+	ungranted := os.join_path(os.vtmp_dir(), 'withost-sibling-${os.getpid()}')
+	os.write_file(ungranted.clone(), 'other') or { panic(err) }
+	defer { os.rm(ungranted.clone()) or {} }
+	if _ := s.fs_read_bytes(ungranted.clone()) {
+		assert false
+	} else {
+		assert err.code() == int(ErrorKind.denied)
+	}
 	$if !windows {
 		link := os.join_path(dir.clone(), 'link')
 		os.symlink(path.clone(), link.clone()) or { panic(err) }

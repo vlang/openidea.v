@@ -171,9 +171,9 @@ pub fn (s &StoreData) set_window_status_item(id string, item StatusItem) ! {
 }
 
 pub fn (s &StoreData) set_status_item_menu(id string, item StatusItem, menu []StatusMenuEntry) ! {
-	checked := s.status_item_with_menu(item, menu) or { return err }
+	checked_item := s.status_item_with_menu(item, menu) or { return err }
 	key := clip(id, 64)
-	s.host.get().status_item(&s.host.get().context, &key, checked) or { return err }
+	s.host.get().status_item(&s.host.get().context, &key, checked_item) or { return err }
 }
 
 pub fn (s &StoreData) set_window_status_item_menu(id string, item StatusItem, menu []StatusMenuEntry) ! {

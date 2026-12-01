@@ -33,6 +33,7 @@ the source being translated.
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
 | 67 | `crates/ide-language/src/registry.rs` | 68,963 | 1,525 | `languageregistry` |
 | 80 | `crates/ide-tools/src/registry.rs` | 63,271 | 1,598 | `toolregistry` |
+| 94 | `crates/ide-plugin/src/sandbox.rs` | 55,716 | 1,205 | `pluginsandbox` |
 | 97 | `crates/ide-build/src/compile/single.rs` | 54,988 | 1,107 | `javacbuild` |
 
 Ranks 10 and later use the exact recorded baseline checkout.
@@ -81,6 +82,13 @@ The module includes platform asset selection and the bounded executable
 search used by the upstream tests. It embeds the pinned Lombok jar with its
 checksum, license, and source provenance in
 [`toolregistry/assets/lombok`](toolregistry/assets/lombok).
+
+`pluginsandbox` confines plugin filesystem operations to project roots or
+declared grants. It distinguishes entry operations from writes through
+symlinks, checks background edits against symlinks and control directories,
+and rejects disallowed Windows paths before resolving them. Text and binary
+reads enforce the source byte limit. The WIT host uses the native sandbox by
+default for resolution, containment, and both read methods.
 
 `javacbuild` plans single-file Java compilation from linked Maven and Gradle
 models. Maven uses the native `maven` port to select modules, resolve reactor

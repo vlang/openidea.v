@@ -1,0 +1,747 @@
+{
+  "source": "crates/ide-plugin/src/sandbox.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_sha256": "4f7ebcf7a5602c86d8bb77f69a8bb0146715a688ee8bcae86bee681d24064716",
+  "source_counts": {
+    "functions": 62,
+    "function_bodies": 62,
+    "abstract_functions": 0,
+    "test_functions": 32,
+    "production_functions": 30,
+    "nested_functions": 0,
+    "comments": 114,
+    "declarations": {
+      "const": 4,
+      "enum": 3,
+      "mod": 2,
+      "type": 1
+    }
+  },
+  "ownership": "Requires v -ownership. Resolvers borrow roots and requests, return owned paths or diagnostics, and close files and native handles at the point of use.",
+  "functions": [
+    {
+      "rust_id": "L30:judge",
+      "targets": [
+        {
+          "file": "pluginsandbox/paths_d_ownership.v",
+          "symbol": "judge"
+        }
+      ],
+      "status": "translated",
+      "notes": "Native calls select the platform path grammar before accessing the filesystem. Windows lexical decisions are also exercised on Unix."
+    },
+    {
+      "rust_id": "L43:lexical_parts",
+      "targets": [
+        {
+          "file": "pluginsandbox/paths_d_ownership.v",
+          "symbol": "lexical_parts"
+        }
+      ],
+      "status": "translated",
+      "notes": "Windows UNC and device prefixes and DOS device and stream names are classified before filesystem access. Unix preserves literal backslashes."
+    },
+    {
+      "rust_id": "L87:names_device",
+      "targets": [
+        {
+          "file": "pluginsandbox/paths_d_ownership.v",
+          "symbol": "names_device"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L97:refused",
+      "targets": [
+        {
+          "file": "pluginsandbox/paths_d_ownership.v",
+          "symbol": "refused"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L104:joined_path",
+      "targets": [
+        {
+          "file": "pluginsandbox/paths_d_ownership.v",
+          "symbol": "joined_path"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L120:resolve_in_root",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "resolve_in_root"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L136:resolve_in_roots",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "resolve_in_roots"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L163:resolve_background_document_in_root",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "resolve_background_document_in_root"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L194:resolve_background_document_in_roots",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "resolve_background_document_in_roots"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L198:is_link_or_reparse",
+      "targets": [
+        {
+          "file": "pluginsandbox/native_d_ownership.c.v",
+          "symbol": "is_link_or_reparse"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L209:background_control_name",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "background_control_name"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L219:inside_root",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "inside_root"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L228:inside_roots",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "inside_roots"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L245:innermost_root",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "innermost_root"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L272:resolve_new_in_root",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "resolve_new_in_root"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L313:resolve_writable_in_root",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "resolve_writable_in_root"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L328:resolve_writable_in_roots",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "resolve_writable_in_roots"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L333:resolve_new_in_roots",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "resolve_new_in_roots"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L339:first_root_resolving",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "first_root_resolving"
+        },
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "resolve_members"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L351:resolve_write_target",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "resolve_write_target"
+        },
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "resolve_missing_write"
+        }
+      ],
+      "status": "translated",
+      "notes": "Delegates missing paths to the native recursive link and parent resolver. Windows opens reparse points directly when a link target must be read."
+    },
+    {
+      "rust_id": "L380:read_text",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "read_text"
+        }
+      ],
+      "status": "translated",
+      "notes": "Uses the binary size bound and validates UTF-8 before returning text."
+    },
+    {
+      "rust_id": "L394:read_bytes",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "read_bytes"
+        }
+      ],
+      "status": "translated",
+      "notes": "Streams bounded chunks so a file that grows after the metadata check still cannot exceed the read cap."
+    },
+    {
+      "rust_id": "L415:expand_tilde",
+      "targets": [
+        {
+          "file": "pluginsandbox/grants_d_ownership.v",
+          "symbol": "expand_tilde"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L440:capability",
+      "targets": [
+        {
+          "file": "pluginsandbox/grants_d_ownership.v",
+          "symbol": "Wanted.capability"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L448:prefix",
+      "targets": [
+        {
+          "file": "pluginsandbox/grants_d_ownership.v",
+          "symbol": "Wanted.prefix"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L462:resolve_granted",
+      "targets": [
+        {
+          "file": "pluginsandbox/grants_d_ownership.v",
+          "symbol": "resolve_granted"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L472:resolve_writable",
+      "targets": [
+        {
+          "file": "pluginsandbox/grants_d_ownership.v",
+          "symbol": "resolve_writable"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L476:resolve",
+      "targets": [
+        {
+          "file": "pluginsandbox/grants_d_ownership.v",
+          "symbol": "resolve"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L533:resolve_unsaved",
+      "targets": [
+        {
+          "file": "pluginsandbox/grants_d_ownership.v",
+          "symbol": "resolve_unsaved"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L543:strip_verbatim",
+      "targets": [
+        {
+          "file": "pluginsandbox/paths_d_ownership.v",
+          "symbol": "strip_verbatim"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L554:grant_paths_simplify_drive_paths_and_preserve_unc_prefixes",
+      "targets": [
+        {
+          "file": "pluginsandbox/windows_test.v",
+          "symbol": "test_grant_paths_simplify_drive_paths_and_preserve_unc_prefixes"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L563:resolvers_return_plain_paths_for_plain_and_verbatim_inputs",
+      "targets": [
+        {
+          "file": "pluginsandbox/windows_test.v",
+          "symbol": "test_resolvers_return_plain_paths_for_plain_and_verbatim_inputs"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L607:confines_reads_to_root",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_confines_reads_to_root"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L631:inside_root_covers_missing_paths",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_inside_root_covers_missing_paths"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L652:group",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "group"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L666:member_roots_accept_their_files_and_the_container_still_confines",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_member_roots_accept_their_files_and_the_container_still_confines"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L707:new_and_writable_paths_accept_members",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_new_and_writable_paths_accept_members"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L726:new_paths_are_confined_to_root",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_new_paths_are_confined_to_root"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L744:writes_cannot_reach_git_metadata",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_writes_cannot_reach_git_metadata"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L770:background_document_edits_are_relative_and_exclude_control_directories",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_background_document_edits_are_relative_and_exclude_control_directories"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L789:git_folder_is_recognised_under_every_spelling_that_opens_it",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_git_folder_is_recognised_under_every_spelling_that_opens_it"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L810:a_symlink_is_named_not_followed",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_a_symlink_is_named_not_followed"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L825:background_document_edits_refuse_final_and_ancestor_symlinks",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_background_document_edits_refuse_final_and_ancestor_symlinks"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L842:writable_paths_follow_existing_and_dangling_symlinks",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_writable_paths_follow_existing_and_dangling_symlinks"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L881:writable_grants_confine_dangling_symlink_targets",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_writable_grants_confine_dangling_symlink_targets"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L899:entry_operations_do_not_follow_outside_symlinks",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_entry_operations_do_not_follow_outside_symlinks"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L918:symlinks_cannot_escape",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_symlinks_cannot_escape"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L933:rejects_binary",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_rejects_binary"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L941:read_bytes_returns_the_exact_bytes_up_to_the_cap",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_read_bytes_returns_the_exact_bytes_up_to_the_cap"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L961:grant_for",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "grant_for"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L965:text_at",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "text_at"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L972:a_file_outside_every_grant_is_denied_naming_the_capability",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_a_file_outside_every_grant_is_denied_naming_the_capability"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L987:a_grant_covers_what_is_under_it_but_not_a_sibling_with_its_prefix",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_a_grant_covers_what_is_under_it_but_not_a_sibling_with_its_prefix"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1007:a_grant_declared_through_a_symlinked_directory_covers_its_files",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_a_grant_declared_through_a_symlinked_directory_covers_its_files"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1021:a_granted_symlink_target_must_still_be_covered",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_a_granted_symlink_target_must_still_be_covered"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1046:a_path_must_be_absolute_and_exist",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_a_path_must_be_absolute_and_exist"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1056:a_root_grant_is_refused",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_a_root_grant_is_refused"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1068:a_tilde_starts_at_the_users_home",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "test_a_tilde_starts_at_the_users_home"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1095:spellings",
+      "targets": [
+        {
+          "file": "pluginsandbox/windows_test.v",
+          "symbol": "spellings"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1127:pipe_and_network_paths_are_refused_without_being_opened",
+      "targets": [
+        {
+          "file": "pluginsandbox/windows_test.v",
+          "symbol": "test_pipe_and_network_paths_are_refused_without_being_opened"
+        },
+        {
+          "file": "pluginsandbox/windows_test.v",
+          "symbol": "accepts"
+        }
+      ],
+      "status": "translated",
+      "notes": "Exercises the pre-I/O lexical decisions for all pipe spellings on both platforms. On Windows it also routes those requests through every native resolver. The fixture does not set up a live pipe server."
+    },
+    {
+      "rust_id": "L1162:streams_and_device_names_are_refused",
+      "targets": [
+        {
+          "file": "pluginsandbox/windows_test.v",
+          "symbol": "test_streams_and_device_names_are_refused"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1182:a_share_path_is_resolved_only_under_a_root_on_that_share",
+      "targets": [
+        {
+          "file": "pluginsandbox/windows_test.v",
+          "symbol": "test_a_share_path_is_resolved_only_under_a_root_on_that_share"
+        }
+      ],
+      "status": "translated"
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L10:MAX_LIST_ENTRIES",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "max_list_entries"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L12:MAX_READ_BYTES",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "max_read_bytes"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L14:MAX_WRITE_BYTES",
+      "targets": [
+        {
+          "file": "pluginsandbox/roots_d_ownership.v",
+          "symbol": "max_write_bytes"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L20:Lexical",
+      "targets": [
+        {
+          "file": "pluginsandbox/paths_d_ownership.v",
+          "symbol": "Lexical"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L407:Refusal",
+      "targets": [
+        {
+          "file": "pluginsandbox/grants_d_ownership.v",
+          "symbol": "Refusal"
+        }
+      ],
+      "status": "translated",
+      "notes": "The native IError record encodes the denied and invalid variants and owns the diagnostic text."
+    },
+    {
+      "rust_id": "L434:Wanted",
+      "targets": [
+        {
+          "file": "pluginsandbox/grants_d_ownership.v",
+          "symbol": "Wanted"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1107:Resolver",
+      "targets": [
+        {
+          "file": "pluginsandbox/sandbox_test.v",
+          "symbol": "RootResolver"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1109:RESOLVERS",
+      "targets": [
+        {
+          "file": "pluginsandbox/windows_test.v",
+          "symbol": "resolvers"
+        }
+      ],
+      "status": "translated",
+      "notes": "The names in the table select the matching native operations in accepts when running Windows fixtures."
+    }
+  ],
+  "external_placeholders": [],
+  "comment_ledger": "pluginsandbox/source_comments.v"
+}

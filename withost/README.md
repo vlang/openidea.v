@@ -16,6 +16,8 @@ snapshot, budgets and the guest resource table. All code requires `-ownership`.
 Native records retain the source wire fields: dependency graph status and parent
 indices, diagnostic code/tags/server attribution, optional content-diff sides,
 command overrides, invocation settings scope and command chains are preserved.
+The default sandbox delegates path resolution, containment, and text and
+binary reads to the native `pluginsandbox` port.
 
 Each WIT interface becomes named `StoreData` methods. Prefixes disambiguate Rust
 trait methods with the same name, such as `project_read_file`, `fs_read_file`,

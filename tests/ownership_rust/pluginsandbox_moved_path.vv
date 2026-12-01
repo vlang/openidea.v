@@ -1,0 +1,16 @@
+module main
+
+import os
+import pluginsandbox
+
+fn consume(path string) {
+	println(path)
+}
+
+fn main() {
+	root := os.getwd()
+	path := '.'
+	resolved := pluginsandbox.resolve_in_root(&root, &path) or { panic(err) }
+	consume(resolved)
+	println(resolved)
+}

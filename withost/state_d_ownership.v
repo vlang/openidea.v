@@ -1,6 +1,7 @@
 module withost
 
 import os
+import pluginsandbox
 import sync.arc
 import time
 
@@ -31,9 +32,9 @@ pub const host_io_unwind_grace = 250 * time.millisecond
 pub const max_view_message = 8 << 20
 pub const max_lsp_method = 256
 pub const max_lsp_params = 1 << 20
-pub const max_read_bytes = 16 << 20
-pub const max_write_bytes = 16 << 20
-pub const max_list_entries = 4096
+pub const max_read_bytes = pluginsandbox.max_read_bytes
+pub const max_write_bytes = pluginsandbox.max_write_bytes
+pub const max_list_entries = pluginsandbox.max_list_entries
 
 pub enum ErrorKind {
 	denied
@@ -141,26 +142,14 @@ pub fn (c &CancelToken) is_set() bool { return c.state.load() }
 pub struct SandboxServices {
 pub:
 	context        HostContext = EmptyHostContext{}
-	resolve        fn (&HostContext, ResolveKind, &[]string, &[]Capability, &string) !string = missing_resolve
-	inside         fn (&HostContext, &[]string, &string) !bool  = missing_inside
-	read_text      fn (&HostContext, &string) !string           = missing_read_text
-	read_bytes     fn (&HostContext, &string) ![]u8             = missing_read_bytes
+	resolve        fn (&HostContext, ResolveKind, &[]string, &[]Capability, &string) !string = native_sandbox_resolve
+	inside         fn (&HostContext, &[]string, &string) !bool  = native_sandbox_inside
+	read_text      fn (&HostContext, &string) !string           = native_sandbox_read_text
+	read_bytes     fn (&HostContext, &string) ![]u8             = native_sandbox_read_bytes
 	net_capability fn (&HostContext, &string, bool) !Capability = missing_net_capability
 	validate_ipc   fn (&HostContext, &string, bool) !           = adapter_validate_ipc
 	expand_ipc     fn (&HostContext, &string) !string           = adapter_expand_ipc
 }
-
-fn missing_resolve(_ &HostContext, _ ResolveKind, _ &[]string, _ &[]Capability, _ &string) !string {
-	return missing('sandbox.resolve')
-}
-
-fn missing_inside(_ &HostContext, _ &[]string, _ &string) !bool {
-	return missing('sandbox.inside_root')
-}
-
-fn missing_read_text(_ &HostContext, _ &string) !string { return missing('sandbox.read_text') }
-
-fn missing_read_bytes(_ &HostContext, _ &string) ![]u8 { return missing('sandbox.read_bytes') }
 
 fn missing_net_capability(_ &HostContext, _ &string, _ bool) !Capability {
 	return missing('types.net_capability')

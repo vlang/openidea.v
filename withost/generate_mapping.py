@@ -87,8 +87,7 @@ def generate() -> tuple[str, str]:
         if name.startswith('missing_host_'):
             op = name.removeprefix('missing_host_')
             external.append({'rust_symbol':'crate::runtime::HostApi::'+op,'reason':'Imported host service implementation, supplied by the IDE host adapter.','behavior':'The default fails explicitly for this exact operation; no engine work is simulated.','targets':[target(name)]})
-    for name, symbol in [('missing_resolve','sandbox path resolution'),('missing_inside','sandbox inside_root'),('missing_read_text','sandbox read_text'),('missing_read_bytes','sandbox read_bytes'),('missing_net_capability','types URL/host normalization')]:
-        external.append({'rust_symbol':symbol,'reason':'Imported selected-file dependency whose full policy is defined in another Rust source.','behavior':'The default reports unavailable. The callback must retain canonicalization, symlink, root and URL policy, and receives complete typed input.','targets':[target(name)]})
+    external.append({'rust_symbol':'types URL/host normalization','reason':'Imported selected-file dependency whose full policy is defined in another Rust source.','behavior':'The default reports unavailable. The callback receives complete typed input and supplies URL and host normalization.','targets':[target('missing_net_capability')]})
     result = {'schema':1,'source':SOURCE,'upstream_commit':UPSTREAM_COMMIT,'module':'withost','comment_ledger':'withost/source_comments.v','functions':functions,'declarations':declarations,'external_placeholders':external}
     ledger = comment_ledger({'module':'withost','source':SOURCE,**inventory})
     return json.dumps(result,ensure_ascii=False,indent=2)+'\n', ledger

@@ -1,11 +1,25 @@
 # Validation of ranked Rust sources
 
+## Rank 94
+
+The `pluginsandbox` type check, full build, smoke program, and ownership fixtures
+passed on macOS. The runtime suites ran 26 translated cases and a regression
+for Unix filenames with literal backslashes. The filesystem cases also passed
+under `-gc none` and AddressSanitizer. The WIT host suite passed with its default
+filesystem callbacks and exercises a granted read and an out-of-grant refusal.
+
+The Windows native module and both test suites cross-compiled to x86-64.
+Windows lexical path cases ran on macOS. The Windows filesystem fixtures
+require Windows to run, and the pipe cases check refusal without a live pipe
+server. The source audit maps 62 functions and eight declarations and preserves
+all 114 comments.
+
 ## Rank 97
 
 The `javacbuild` ownership check, full module build, and smoke program passed on
 macOS with V 0.5.2 at `675daad`. Eleven translated tests and a regression for
 overlapping probes exercise local Maven and Gradle wrapper fixtures. They passed
-with both the default allocator and `-gc none`. The Windows target passed type checking. The ownership
+with both the default allocator and `-gc none`. The Windows x86-64 smoke program cross-compiled. The ownership
 fixtures check independent clones, shared cancellation, and the expected
 rejections for a moved build step and a build without `-ownership`.
 

@@ -40,6 +40,7 @@ MODULES = (
     "dbsql",
     "languageregistry",
     "toolregistry",
+    "pluginsandbox",
     "javacbuild",
 )
 OWNERSHIP_PREFIXES = {
@@ -60,6 +61,7 @@ OWNERSHIP_PREFIXES = {
     "dbsql": "dbsql",
     "languageregistry": "languageregistry",
     "toolregistry": "toolregistry",
+    "pluginsandbox": "pluginsandbox",
     "javacbuild": "javacbuild",
 }
 NEGATIVE = {
@@ -102,6 +104,8 @@ NEGATIVE = {
     "languageregistry_moved_config": ("use of moved value", "`config`"),
     "languageregistry_without_ownership": ("languageregistry requires v -ownership",),
     "toolregistry_without_ownership": ("toolregistry requires v -ownership",),
+    "pluginsandbox_without_ownership": ("pluginsandbox requires v -ownership",),
+    "pluginsandbox_moved_path": ("use of moved value", "`resolved`"),
     "javacbuild_moved_step": ("use of moved value", "`step.program`"),
     "javacbuild_without_ownership": ("javacbuild requires v -ownership",),
 }

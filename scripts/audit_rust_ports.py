@@ -42,6 +42,7 @@ SOURCES = (
     ("dbsql", 36, "crates/ide-db/src/sql.rs", "reference/ide_db_sql.rs"),
     ("languageregistry", 67, "crates/ide-language/src/registry.rs", "reference/ide_language_registry.rs"),
     ("toolregistry", 80, "crates/ide-tools/src/registry.rs", "reference/ide_tools_registry.rs"),
+    ("pluginsandbox", 94, "crates/ide-plugin/src/sandbox.rs", "reference/ide_plugin_sandbox.rs"),
     ("javacbuild", 97, "crates/ide-build/src/compile/single.rs", "reference/ide_build_compile_single.rs"),
 )
 MANIFEST = ROOT / "rust_ports.json"
@@ -546,7 +547,7 @@ def audit_comments(port: dict, path: Path) -> None:
     comments: list[str] = []
     ids: list[int] = []
     current: list[str] | None = None
-    for line in text[start:].splitlines()[1:]:
+    for line in text[start:].split("\n")[1:]:
         if line == "// END UPSTREAM COMMENT AUDIT": break
         marker = re.fullmatch(r"// @upstream-comment (\d+)", line)
         if marker:
