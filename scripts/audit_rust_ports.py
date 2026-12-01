@@ -40,6 +40,7 @@ SOURCES = (
     ("coresettings", 14, "crates/ide-core/src/settings.rs", "reference/ide_core_settings.rs"),
     ("dapmanager", 15, "crates/ide-dap/src/lib.rs", "reference/ide_dap_lib.rs"),
     ("dbsql", 36, "crates/ide-db/src/sql.rs", "reference/ide_db_sql.rs"),
+    ("languageregistry", 67, "crates/ide-language/src/registry.rs", "reference/ide_language_registry.rs"),
     ("toolregistry", 80, "crates/ide-tools/src/registry.rs", "reference/ide_tools_registry.rs"),
 )
 MANIFEST = ROOT / "rust_ports.json"

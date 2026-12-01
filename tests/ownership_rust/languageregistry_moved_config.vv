@@ -1,0 +1,10 @@
+module main
+
+import languageregistry
+
+fn main() {
+	config := languageregistry.LanguageConfig{id: 'rust'.to_owned(), name: 'Rust'.to_owned()}
+	registry := languageregistry.from_configs([config])
+	assert registry.all().len == 1
+	println(config.id)
+}

@@ -2,8 +2,8 @@
 
 The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
-`vcscommands`, `coresettings`, `dapmanager`, `dbsql`, and `toolregistry`
-modules require **`v -ownership`**.
+`vcscommands`, `coresettings`, `dapmanager`, `dbsql`, `languageregistry`, and
+`toolregistry` modules require **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
 a compile error when the ownership build option is absent. The ordinary core

@@ -93700,6 +93700,1908 @@
       ]
     },
     {
+      "module": "languageregistry",
+      "rank": 67,
+      "source": "crates/ide-language/src/registry.rs",
+      "snapshot": "reference/ide_language_registry.rs",
+      "bytes": 68963,
+      "lines": 1525,
+      "sha256": "e24962ac9697aca935103b34c6dbeb3f8b95d5f1b23a71460f253bed552bf07e",
+      "summary": {
+        "functions": 61,
+        "function_bodies": 61,
+        "abstract_functions": 0,
+        "test_functions": 41,
+        "production_functions": 20,
+        "nested_functions": 0,
+        "comments": 67,
+        "declarations": {
+          "const": 2,
+          "enum": 1,
+          "mod": 1,
+          "struct": 4
+        }
+      },
+      "functions": [
+        {
+          "id": "L135:from_settings",
+          "name": "from_settings",
+          "line": 135,
+          "end_line": 147,
+          "has_body": true,
+          "signature": "pub fn from_settings(files: &FileSettings, root: Option<&Path>) -> Self",
+          "body_sha256": "13c6b2d562f0457e70b58716614d13638ac2e3e44aadc904e10761734381916d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "FileTypes",
+              "line": 133,
+              "trait": null
+            }
+          ],
+          "qualified_name": "FileTypes::from_settings",
+          "is_test": false
+        },
+        {
+          "id": "L170:classify",
+          "name": "classify",
+          "line": 170,
+          "end_line": 177,
+          "has_body": true,
+          "signature": "fn classify(pattern: &str) -> Pattern<'_>",
+          "body_sha256": "d0923e775ce1c7abb8e5dc588f9fe8b3aca319545f39ae4af296468b13e98328",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "classify",
+          "is_test": false
+        },
+        {
+          "id": "L180:build",
+          "name": "build",
+          "line": 180,
+          "end_line": 235,
+          "has_body": true,
+          "signature": "fn build(languages: &[LanguageConfig], file_types: &FileTypes) -> Self",
+          "body_sha256": "924d54d20dc32ca8f952db682a81c3890a1af24adcba93916ea3970e51466f54",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tables",
+              "line": 179,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tables::build",
+          "is_test": false
+        },
+        {
+          "id": "L239:hashbang_runs",
+          "name": "hashbang_runs",
+          "line": 239,
+          "end_line": 242,
+          "has_body": true,
+          "signature": "fn hashbang_runs(line: &str, interpreter: &str) -> bool",
+          "body_sha256": "65dbb1ee07ee1264a3f04470bf98c30559555802089a9a4ba666afec1e6a8bc5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "hashbang_runs",
+          "is_test": false
+        },
+        {
+          "id": "L247:load",
+          "name": "load",
+          "line": 247,
+          "end_line": 264,
+          "has_body": true,
+          "signature": "pub fn load(user_dir: Option<&Path>) -> IdeResult<Self>",
+          "body_sha256": "20365e06c5a1199d274bd434fa118e73d89437ac03cf3ca4207b7d5de1c2d81a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LanguageRegistry",
+              "line": 244,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LanguageRegistry::load",
+          "is_test": false
+        },
+        {
+          "id": "L267:from_configs",
+          "name": "from_configs",
+          "line": 267,
+          "end_line": 283,
+          "has_body": true,
+          "signature": "pub fn from_configs(configs: Vec<LanguageConfig>) -> Self",
+          "body_sha256": "59dbf586aa78a6849fd1a02ad6c8d5b537c98594ac980e5f86d0d833c0989959",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LanguageRegistry",
+              "line": 244,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LanguageRegistry::from_configs",
+          "is_test": false
+        },
+        {
+          "id": "L288:attach_plugins",
+          "name": "attach_plugins",
+          "line": 288,
+          "end_line": 292,
+          "has_body": true,
+          "signature": "pub fn attach_plugins(&self, plugins: Arc<PluginLanguages>)",
+          "body_sha256": "47c024a0d17f66d059193506c351949a608b83d7ba8c850858fa052952288531",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LanguageRegistry",
+              "line": 244,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LanguageRegistry::attach_plugins",
+          "is_test": false
+        },
+        {
+          "id": "L295:fork",
+          "name": "fork",
+          "line": 295,
+          "end_line": 301,
+          "has_body": true,
+          "signature": "pub fn fork(&self) -> Self",
+          "body_sha256": "216ac57ff521d7e1a60ffdeb06728aec72d5e3c8aaba0d4c4bb23460aeb56b53",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LanguageRegistry",
+              "line": 244,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LanguageRegistry::fork",
+          "is_test": false
+        },
+        {
+          "id": "L304:state",
+          "name": "state",
+          "line": 304,
+          "end_line": 319,
+          "has_body": true,
+          "signature": "fn state(&self) -> Arc<State>",
+          "body_sha256": "79ec2aa760842f2d3b1ecff13df09c6aaa8664dfd9d8df1bf6628728010f6eb3",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LanguageRegistry",
+              "line": 244,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LanguageRegistry::state",
+          "is_test": false
+        },
+        {
+          "id": "L321:build",
+          "name": "build",
+          "line": 321,
+          "end_line": 343,
+          "has_body": true,
+          "signature": "fn build(&self, file_types: &FileTypes, revision: Option<u64>) -> State",
+          "body_sha256": "a7c7659f41f9868a3a3edd6a0814b48d31d2f103d3d9204ffda088045abbd607",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LanguageRegistry",
+              "line": 244,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LanguageRegistry::build",
+          "is_test": false
+        },
+        {
+          "id": "L346:snapshot",
+          "name": "snapshot",
+          "line": 346,
+          "end_line": 350,
+          "has_body": true,
+          "signature": "pub fn snapshot(&self) -> Self",
+          "body_sha256": "af82eefa37150b56311872ff72adeaa8ad2b199444387fce0f3eec3bc6cbb21d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LanguageRegistry",
+              "line": 244,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LanguageRegistry::snapshot",
+          "is_test": false
+        },
+        {
+          "id": "L353:set_file_types",
+          "name": "set_file_types",
+          "line": 353,
+          "end_line": 362,
+          "has_body": true,
+          "signature": "pub fn set_file_types(&self, file_types: FileTypes) -> bool",
+          "body_sha256": "35d0a9ce23cefb59b9c1a69378948c315c28e7828d38e20abfcd6968a6bc4345",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LanguageRegistry",
+              "line": 244,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LanguageRegistry::set_file_types",
+          "is_test": false
+        },
+        {
+          "id": "L365:all",
+          "name": "all",
+          "line": 365,
+          "end_line": 367,
+          "has_body": true,
+          "signature": "pub fn all(&self) -> Vec<LanguageConfig>",
+          "body_sha256": "c3f415aeb0e925d3e70407623267aa6e7f3ae4694e0bda596e90919e72d9d1a1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LanguageRegistry",
+              "line": 244,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LanguageRegistry::all",
+          "is_test": false
+        },
+        {
+          "id": "L369:get",
+          "name": "get",
+          "line": 369,
+          "end_line": 371,
+          "has_body": true,
+          "signature": "pub fn get(&self, id: &LanguageId) -> Option<LanguageConfig>",
+          "body_sha256": "1c293d366b282af4465c5ca721fb67bdb0c9e5b21bae28648d0c023322d4753e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LanguageRegistry",
+              "line": 244,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LanguageRegistry::get",
+          "is_test": false
+        },
+        {
+          "id": "L377:framework_ui_mode",
+          "name": "framework_ui_mode",
+          "line": 377,
+          "end_line": 385,
+          "has_body": true,
+          "signature": "pub fn framework_ui_mode(&self, language: &LanguageId, path: &Path, project_root: Option<&Path>) -> Option<String>",
+          "body_sha256": "163c4c362a812a0279b92acee5d136f0dbeb32830ce8cb12c579420185541f8c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LanguageRegistry",
+              "line": 244,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LanguageRegistry::framework_ui_mode",
+          "is_test": false
+        },
+        {
+          "id": "L389:is_framework_marker",
+          "name": "is_framework_marker",
+          "line": 389,
+          "end_line": 394,
+          "has_body": true,
+          "signature": "pub fn is_framework_marker(&self, path: &Path) -> bool",
+          "body_sha256": "c230676ba9d6d31185ffa28a256fa5df46cd2fe637b1b253aa44205142c3b5f0",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LanguageRegistry",
+              "line": 244,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LanguageRegistry::is_framework_marker",
+          "is_test": false
+        },
+        {
+          "id": "L400:detect",
+          "name": "detect",
+          "line": 400,
+          "end_line": 442,
+          "has_body": true,
+          "signature": "pub fn detect(&self, path: &Path, first_line: Option<&str>) -> LanguageId",
+          "body_sha256": "2a85233273911a457443d875f4c077778cbc18a1696ee7444d1dcbc460483e20",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LanguageRegistry",
+              "line": 244,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LanguageRegistry::detect",
+          "is_test": false
+        },
+        {
+          "id": "L446:is_framework_file",
+          "name": "is_framework_file",
+          "line": 446,
+          "end_line": 460,
+          "has_body": true,
+          "signature": "fn is_framework_file(files: &crate::FrameworkFiles, path: &Path) -> bool",
+          "body_sha256": "db240a177a826b17022511e92fe753239d9756a34a5ee0332a2418f9e97cf2ce",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_framework_file",
+          "is_test": false
+        },
+        {
+          "id": "L463:wildcard_match",
+          "name": "wildcard_match",
+          "line": 463,
+          "end_line": 485,
+          "has_body": true,
+          "signature": "fn wildcard_match(pattern: &str, name: &str) -> bool",
+          "body_sha256": "3791ff03f1135b7e7e59bf6c5dfc327f4b55b1207a2244be6fe52134a96a0b45",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "wildcard_match",
+          "is_test": false
+        },
+        {
+          "id": "L487:parse",
+          "name": "parse",
+          "line": 487,
+          "end_line": 489,
+          "has_body": true,
+          "signature": "fn parse(src: &str) -> Result<LanguageConfig, String>",
+          "body_sha256": "b0c021d57c56df27b9ca90a11c0ade6bd75ef90280ef69580c4392e88a9ac731",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse",
+          "is_test": false
+        },
+        {
+          "id": "L660:reg",
+          "name": "reg",
+          "line": 660,
+          "end_line": 662,
+          "has_body": true,
+          "signature": "fn reg() -> LanguageRegistry",
+          "body_sha256": "fd4627614fc6b24ff4764f3183e40d0a838eabd3c2fd4572b2dd9959d88959bd",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::reg",
+          "is_test": true
+        },
+        {
+          "id": "L664:detect",
+          "name": "detect",
+          "line": 664,
+          "end_line": 666,
+          "has_body": true,
+          "signature": "fn detect(reg: &LanguageRegistry, path: &str) -> String",
+          "body_sha256": "bbd4f95ff7383257ae8d8ed9366612ec615a0bbdbbaabec20df33ed3ec279015",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::detect",
+          "is_test": true
+        },
+        {
+          "id": "L669:builtins_parse_and_detect",
+          "name": "builtins_parse_and_detect",
+          "line": 669,
+          "end_line": 691,
+          "has_body": true,
+          "signature": "#[test]\n    fn builtins_parse_and_detect()",
+          "body_sha256": "aa7f85f3c0b6a5c7c11e1eb1aae4fd82d2479dca7c5e00dfe37bdfcaa76f767a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::builtins_parse_and_detect",
+          "is_test": true
+        },
+        {
+          "id": "L694:rainbow_bracket_nodes_reach_the_ui",
+          "name": "rainbow_bracket_nodes_reach_the_ui",
+          "line": 694,
+          "end_line": 705,
+          "has_body": true,
+          "signature": "#[test]\n    fn rainbow_bracket_nodes_reach_the_ui()",
+          "body_sha256": "a35196653825a3a65b45d05c79c29e4f6172a733c639fdb2da295c0d4dcdf705",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::rainbow_bracket_nodes_reach_the_ui",
+          "is_test": true
+        },
+        {
+          "id": "L708:alternative_servers_are_fallbacks",
+          "name": "alternative_servers_are_fallbacks",
+          "line": 708,
+          "end_line": 726,
+          "has_body": true,
+          "signature": "#[test]\n    fn alternative_servers_are_fallbacks()",
+          "body_sha256": "23deabd206de9f6062b7199759be65d5250c0a9fdd15c58ef760b0f2cbd6ad6d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::alternative_servers_are_fallbacks",
+          "is_test": true
+        },
+        {
+          "id": "L729:angular_server_joins_typescript_and_html_in_angular_projects",
+          "name": "angular_server_joins_typescript_and_html_in_angular_projects",
+          "line": 729,
+          "end_line": 758,
+          "has_body": true,
+          "signature": "#[test]\n    fn angular_server_joins_typescript_and_html_in_angular_projects()",
+          "body_sha256": "1c07d3b4278fdfde0a4187dc4c364b5bab4607843484555cd9f2db0674812393",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::angular_server_joins_typescript_and_html_in_angular_projects",
+          "is_test": true
+        },
+        {
+          "id": "L761:oxlint_serves_js_files_only_below_its_config",
+          "name": "oxlint_serves_js_files_only_below_its_config",
+          "line": 761,
+          "end_line": 776,
+          "has_body": true,
+          "signature": "#[test]\n    fn oxlint_serves_js_files_only_below_its_config()",
+          "body_sha256": "b709ec805bf4bb1b8dec6316f17b1d41fdeae195c3e19e557d7adabf88024c66",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::oxlint_serves_js_files_only_below_its_config",
+          "is_test": true
+        },
+        {
+          "id": "L779:biome_lints_files_below_its_config_or_installation",
+          "name": "biome_lints_files_below_its_config_or_installation",
+          "line": 779,
+          "end_line": 804,
+          "has_body": true,
+          "signature": "#[test]\n    fn biome_lints_files_below_its_config_or_installation()",
+          "body_sha256": "14bed79b4b4639ef0e50563639a598c78e306adac5620fac97f8473382b424a9",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::biome_lints_files_below_its_config_or_installation",
+          "is_test": true
+        },
+        {
+          "id": "L807:eslint_serves_js_files_only_below_its_config",
+          "name": "eslint_serves_js_files_only_below_its_config",
+          "line": 807,
+          "end_line": 831,
+          "has_body": true,
+          "signature": "#[test]\n    fn eslint_serves_js_files_only_below_its_config()",
+          "body_sha256": "f17dab42b093fa6c38c35c25ea8dbbe806dd34560c69f764d90cf8103f3386d2",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::eslint_serves_js_files_only_below_its_config",
+          "is_test": true
+        },
+        {
+          "id": "L834:tailwind_serves_web_files_only_in_tailwind_projects",
+          "name": "tailwind_serves_web_files_only_in_tailwind_projects",
+          "line": 834,
+          "end_line": 858,
+          "has_body": true,
+          "signature": "#[test]\n    fn tailwind_serves_web_files_only_in_tailwind_projects()",
+          "body_sha256": "34e5b30ce47bc28f9c0109245fe6c5f7ba445675f7f675dbeac6dd562b905de3",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::tailwind_serves_web_files_only_in_tailwind_projects",
+          "is_test": true
+        },
+        {
+          "id": "L861:sourcekit_lsp_serves_xcode_projects",
+          "name": "sourcekit_lsp_serves_xcode_projects",
+          "line": 861,
+          "end_line": 875,
+          "has_body": true,
+          "signature": "#[test]\n    fn sourcekit_lsp_serves_xcode_projects()",
+          "body_sha256": "60b47d56d081bbe1d313bfadb390afa13102972bbf06e9bd45879e0d205c49aa",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::sourcekit_lsp_serves_xcode_projects",
+          "is_test": true
+        },
+        {
+          "id": "L878:stylelint_serves_style_sheets_only_below_its_config",
+          "name": "stylelint_serves_style_sheets_only_below_its_config",
+          "line": 878,
+          "end_line": 902,
+          "has_body": true,
+          "signature": "#[test]\n    fn stylelint_serves_style_sheets_only_below_its_config()",
+          "body_sha256": "0a6b3803d51bca729c5687c4787f614444a97e261a2427d82772b045e91f3975",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::stylelint_serves_style_sheets_only_below_its_config",
+          "is_test": true
+        },
+        {
+          "id": "L905:laravel_lsp_serves_php_files_only_below_artisan",
+          "name": "laravel_lsp_serves_php_files_only_below_artisan",
+          "line": 905,
+          "end_line": 934,
+          "has_body": true,
+          "signature": "#[test]\n    fn laravel_lsp_serves_php_files_only_below_artisan()",
+          "body_sha256": "4cc750f0abf555064055083e4532eba3972bfbcc3cf0ed65ec92712c91d41a04",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::laravel_lsp_serves_php_files_only_below_artisan",
+          "is_test": true
+        },
+        {
+          "id": "L937:pylsp_adds_only_rope_refactorings_to_python",
+          "name": "pylsp_adds_only_rope_refactorings_to_python",
+          "line": 937,
+          "end_line": 947,
+          "has_body": true,
+          "signature": "#[test]\n    fn pylsp_adds_only_rope_refactorings_to_python()",
+          "body_sha256": "5d5e25c69112f6800329ef7ad7d7c58ca7bf3c6980f2b83814f0ca349d0d08f5",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::pylsp_adds_only_rope_refactorings_to_python",
+          "is_test": true
+        },
+        {
+          "id": "L950:ruff_serves_python_files_only_below_its_config",
+          "name": "ruff_serves_python_files_only_below_its_config",
+          "line": 950,
+          "end_line": 973,
+          "has_body": true,
+          "signature": "#[test]\n    fn ruff_serves_python_files_only_below_its_config()",
+          "body_sha256": "ca10be4f6d80ad9472dccb7f39d3dd15d1a39e73cbb8ed0da92c03210c6f0802",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::ruff_serves_python_files_only_below_its_config",
+          "is_test": true
+        },
+        {
+          "id": "L976:angular_projects_use_framework_modes",
+          "name": "angular_projects_use_framework_modes",
+          "line": 976,
+          "end_line": 995,
+          "has_body": true,
+          "signature": "#[test]\n    fn angular_projects_use_framework_modes()",
+          "body_sha256": "f26d0c7da2b6d215171fe7e219615bdae7968648d26f13525787c95a8de2fb51",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::angular_projects_use_framework_modes",
+          "is_test": true
+        },
+        {
+          "id": "L998:spring_template_folders_make_html_thymeleaf",
+          "name": "spring_template_folders_make_html_thymeleaf",
+          "line": 998,
+          "end_line": 1012,
+          "has_body": true,
+          "signature": "#[test]\n    fn spring_template_folders_make_html_thymeleaf()",
+          "body_sha256": "14295ab768bbe89db774765a6d6de9cfcd0d5acf1b0951eb047711a82d950e49",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::spring_template_folders_make_html_thymeleaf",
+          "is_test": true
+        },
+        {
+          "id": "L1015:django_projects_make_html_in_templates_folders_templates",
+          "name": "django_projects_make_html_in_templates_folders_templates",
+          "line": 1015,
+          "end_line": 1032,
+          "has_body": true,
+          "signature": "#[test]\n    fn django_projects_make_html_in_templates_folders_templates()",
+          "body_sha256": "658ccba63fc09380ce908b3dfc4d57e0cd80d3cc3a1970a7feaa20b4e251ce06",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::django_projects_make_html_in_templates_folders_templates",
+          "is_test": true
+        },
+        {
+          "id": "L1035:jinja_templates_are_html_only_by_inner_extension",
+          "name": "jinja_templates_are_html_only_by_inner_extension",
+          "line": 1035,
+          "end_line": 1047,
+          "has_body": true,
+          "signature": "#[test]\n    fn jinja_templates_are_html_only_by_inner_extension()",
+          "body_sha256": "7f57c93d2f79f564006fafba70cfa2d35dc9213ae053b1e3d467810e264ef0f8",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::jinja_templates_are_html_only_by_inner_extension",
+          "is_test": true
+        },
+        {
+          "id": "L1050:helm_charts_make_yaml_and_notes_in_templates_folders_helm_templates",
+          "name": "helm_charts_make_yaml_and_notes_in_templates_folders_helm_templates",
+          "line": 1050,
+          "end_line": 1086,
+          "has_body": true,
+          "signature": "#[test]\n    fn helm_charts_make_yaml_and_notes_in_templates_folders_helm_templates()",
+          "body_sha256": "e38198acd07ffed7b887f1ba0d819da9805ac736533c5f980efbb3ac5f4e5d83",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::helm_charts_make_yaml_and_notes_in_templates_folders_helm_templates",
+          "is_test": true
+        },
+        {
+          "id": "L1089:standalone_go_templates_are_detected_by_extension",
+          "name": "standalone_go_templates_are_detected_by_extension",
+          "line": 1089,
+          "end_line": 1102,
+          "has_body": true,
+          "signature": "#[test]\n    fn standalone_go_templates_are_detected_by_extension()",
+          "body_sha256": "c53c3d0b3c680be193d7ab567ab030d32dc6c3915210d5fb31f998e4a8fa1b5b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::standalone_go_templates_are_detected_by_extension",
+          "is_test": true
+        },
+        {
+          "id": "L1105:the_django_fixture_has_templates_and_a_page",
+          "name": "the_django_fixture_has_templates_and_a_page",
+          "line": 1105,
+          "end_line": 1114,
+          "has_body": true,
+          "signature": "#[test]\n    fn the_django_fixture_has_templates_and_a_page()",
+          "body_sha256": "65cf2226f7a2d1c0b799c4335b4abb9d44af06aa839303ef80db67d407b53bc0",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::the_django_fixture_has_templates_and_a_page",
+          "is_test": true
+        },
+        {
+          "id": "L1119:templates_spelt_differently_from_the_project_use_framework_modes",
+          "name": "templates_spelt_differently_from_the_project_use_framework_modes",
+          "line": 1119,
+          "end_line": 1146,
+          "has_body": true,
+          "signature": "#[test]\n    fn templates_spelt_differently_from_the_project_use_framework_modes()",
+          "body_sha256": "6ca61f867b45e2c6d28efe05f01e9276e62b72f480064bded19d0d40b50c228e",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::templates_spelt_differently_from_the_project_use_framework_modes",
+          "is_test": true
+        },
+        {
+          "id": "L1149:markers_outside_the_project_do_not_make_angular_templates",
+          "name": "markers_outside_the_project_do_not_make_angular_templates",
+          "line": 1149,
+          "end_line": 1160,
+          "has_body": true,
+          "signature": "#[test]\n    fn markers_outside_the_project_do_not_make_angular_templates()",
+          "body_sha256": "80bba3b37cd7bc16c932cf57a8f04ce2ed733ef333ee54cc9d04a3e78480360f",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::markers_outside_the_project_do_not_make_angular_templates",
+          "is_test": true
+        },
+        {
+          "id": "L1163:every_builtin_file_is_registered_and_parses",
+          "name": "every_builtin_file_is_registered_and_parses",
+          "line": 1163,
+          "end_line": 1201,
+          "has_body": true,
+          "signature": "#[test]\n    fn every_builtin_file_is_registered_and_parses()",
+          "body_sha256": "e5fbe9fc3a07779eacb4d26d139f68815d238434c620f766f08e33f6685f1125",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::every_builtin_file_is_registered_and_parses",
+          "is_test": true
+        },
+        {
+          "id": "L1204:ids_are_unique",
+          "name": "ids_are_unique",
+          "line": 1204,
+          "end_line": 1210,
+          "has_body": true,
+          "signature": "#[test]\n    fn ids_are_unique()",
+          "body_sha256": "22d27e6f9641fadc584b11f5841b74664cc23fc3022190fcb444af1ad6ea7bfd",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::ids_are_unique",
+          "is_test": true
+        },
+        {
+          "id": "L1213:extensions_and_filenames_do_not_collide",
+          "name": "extensions_and_filenames_do_not_collide",
+          "line": 1213,
+          "end_line": 1229,
+          "has_body": true,
+          "signature": "#[test]\n    fn extensions_and_filenames_do_not_collide()",
+          "body_sha256": "180da5dbda43678e7d0437ad9e811ad17982898cd5d5277a51c3c90a3bbb32ee",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::extensions_and_filenames_do_not_collide",
+          "is_test": true
+        },
+        {
+          "id": "L1232:ui_modes_exist_in_codemirror_language_data",
+          "name": "ui_modes_exist_in_codemirror_language_data",
+          "line": 1232,
+          "end_line": 1240,
+          "has_body": true,
+          "signature": "#[test]\n    fn ui_modes_exist_in_codemirror_language_data()",
+          "body_sha256": "3b6e940a23ad86914b4fed2582ee419289d537c702dd2c286755502a0b933591",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::ui_modes_exist_in_codemirror_language_data",
+          "is_test": true
+        },
+        {
+          "id": "L1243:tree_sitter_names_are_bundled",
+          "name": "tree_sitter_names_are_bundled",
+          "line": 1243,
+          "end_line": 1251,
+          "has_body": true,
+          "signature": "#[test]\n    fn tree_sitter_names_are_bundled()",
+          "body_sha256": "66d6bc1103df4ef17c84ffd08aa8203440a9903b96d98c164a58c8497be6e878",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::tree_sitter_names_are_bundled",
+          "is_test": true
+        },
+        {
+          "id": "L1254:detects_the_catalogue",
+          "name": "detects_the_catalogue",
+          "line": 1254,
+          "end_line": 1357,
+          "has_body": true,
+          "signature": "#[test]\n    fn detects_the_catalogue()",
+          "body_sha256": "b2ca3b04c6005140f90aae7d1600554770ebe5297123625c6eb65fd71e8d3fd2",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::detects_the_catalogue",
+          "is_test": true
+        },
+        {
+          "id": "L1360:avalonia_xaml_is_xml_with_its_own_server",
+          "name": "avalonia_xaml_is_xml_with_its_own_server",
+          "line": 1360,
+          "end_line": 1367,
+          "has_body": true,
+          "signature": "#[test]\n    fn avalonia_xaml_is_xml_with_its_own_server()",
+          "body_sha256": "75516d26c4ce589c61831b1d8cb387a22c2a49cb38cb9f83445a3277951b0703",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::avalonia_xaml_is_xml_with_its_own_server",
+          "is_test": true
+        },
+        {
+          "id": "L1370:gdscript_definition",
+          "name": "gdscript_definition",
+          "line": 1370,
+          "end_line": 1388,
+          "has_body": true,
+          "signature": "#[test]\n    fn gdscript_definition()",
+          "body_sha256": "7721a17318abc263d55723aea7d0cb1801707ec38916d3f187398f2376899265",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::gdscript_definition",
+          "is_test": true
+        },
+        {
+          "id": "L1391:go_enables_semantic_tokens_when_the_server_initializes",
+          "name": "go_enables_semantic_tokens_when_the_server_initializes",
+          "line": 1391,
+          "end_line": 1402,
+          "has_body": true,
+          "signature": "#[test]\n    fn go_enables_semantic_tokens_when_the_server_initializes()",
+          "body_sha256": "d2dd349a37dfc49aa6bb0433895d03e2d2cf55c837fdafccdb08b033fea16f1b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::go_enables_semantic_tokens_when_the_server_initializes",
+          "is_test": true
+        },
+        {
+          "id": "L1405:indented_sass_has_its_own_server",
+          "name": "indented_sass_has_its_own_server",
+          "line": 1405,
+          "end_line": 1418,
+          "has_body": true,
+          "signature": "#[test]\n    fn indented_sass_has_its_own_server()",
+          "body_sha256": "232d8c2ec3cc346bd67fe8b6c5b5743790dcd726dadb4910d124da26dc738886",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::indented_sass_has_its_own_server",
+          "is_test": true
+        },
+        {
+          "id": "L1421:astro_server_leaves_typescript_sdk_resolution_to_the_launcher",
+          "name": "astro_server_leaves_typescript_sdk_resolution_to_the_launcher",
+          "line": 1421,
+          "end_line": 1426,
+          "has_body": true,
+          "signature": "#[test]\n    fn astro_server_leaves_typescript_sdk_resolution_to_the_launcher()",
+          "body_sha256": "b013c4c924c2f8719bbec2d3043d2e26c9f5139e690e643286ef01af634df6f7",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::astro_server_leaves_typescript_sdk_resolution_to_the_launcher",
+          "is_test": true
+        },
+        {
+          "id": "L1429:detects_shebangs",
+          "name": "detects_shebangs",
+          "line": 1429,
+          "end_line": 1445,
+          "has_body": true,
+          "signature": "#[test]\n    fn detects_shebangs()",
+          "body_sha256": "02e3959e250de58c257a6a0b5f3bfa694569d5869ac48d74a53e85fe222447d5",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::detects_shebangs",
+          "is_test": true
+        },
+        {
+          "id": "L1448:wildcard_matching",
+          "name": "wildcard_matching",
+          "line": 1448,
+          "end_line": 1460,
+          "has_body": true,
+          "signature": "#[test]\n    fn wildcard_matching()",
+          "body_sha256": "c2a25fe8ab3006355dcc03c54e23480c548eb59914e428947110d3f750defabc",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::wildcard_matching",
+          "is_test": true
+        },
+        {
+          "id": "L1462:assoc",
+          "name": "assoc",
+          "line": 1462,
+          "end_line": 1465,
+          "has_body": true,
+          "signature": "fn assoc(patterns: &[&str], removed: &[&str], hashbangs: &[&str]) -> FileTypeAssociation",
+          "body_sha256": "5a94880355b4f4784905b271e424985bf7d4a4575339b2866ec7ed5ddfb42718",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::assoc",
+          "is_test": true
+        },
+        {
+          "id": "L1468:user_file_types_add_remove_and_win",
+          "name": "user_file_types_add_remove_and_win",
+          "line": 1468,
+          "end_line": 1491,
+          "has_body": true,
+          "signature": "#[test]\n    fn user_file_types_add_remove_and_win()",
+          "body_sha256": "2eea3b3cbf6028f42faca8b8ce3dcc3edb1a73e59388001b9b798206a3d5f1a8",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::user_file_types_add_remove_and_win",
+          "is_test": true
+        },
+        {
+          "id": "L1494:override_file_type_per_file",
+          "name": "override_file_type_per_file",
+          "line": 1494,
+          "end_line": 1510,
+          "has_body": true,
+          "signature": "#[test]\n    fn override_file_type_per_file()",
+          "body_sha256": "51ff48f8e99aae406e7488a0ef358fb6b4ff622f86b8e199d6b36cebe63fc751",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::override_file_type_per_file",
+          "is_test": true
+        },
+        {
+          "id": "L1513:user_overrides_replace_builtins",
+          "name": "user_overrides_replace_builtins",
+          "line": 1513,
+          "end_line": 1524,
+          "has_body": true,
+          "signature": "#[test]\n    fn user_overrides_replace_builtins()",
+          "body_sha256": "0afa4f69dbb41cc7dabaf84cb5eac5a0de5f550ed674295487b1690e440649a5",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::user_overrides_replace_builtins",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L11:BUILTIN",
+          "name": "BUILTIN",
+          "kind": "const",
+          "line": 11,
+          "end_line": 104,
+          "attributes": [],
+          "signature": "const BUILTIN: &[(&str, &str)] = &[\n    (\"arduino\", include_str!(\"../../../languages/arduino.toml\")),\n    (\"asciidoc\", include_str!(\"../../../languages/asciidoc.toml\")),\n    (\"astro\", include_str!(\"../../../languages/astro.toml\")),\n    (\"axaml\", include_str!(\"../../../languages/axaml.toml\")),\n    (\"bat\", include_str!(\"../../../languages/bat.toml\")),\n    (\"c\", include_str!(\"../../../languages/c.toml\")),\n    (\"clojure\", include_str!(\"../../../languages/clojure.toml\")),\n    (\"cmake\", include_str!(\"../../../languages/cmake.toml\")),\n    (\"cpp\", include_str!(\"../../../languages/cpp.toml\")),\n    (\"csharp\", include_str!(\"../../../languages/csharp.toml\")),\n    (\"css\", include_str!(\"../../../languages/css.toml\")),\n    (\"d\", include_str!(\"../../../languages/d.toml\")),\n    (\"dart\", include_str!(\"../../../languages/dart.toml\")),\n    (\"diff\", include_str!(\"../../../languages/diff.toml\")),\n    (\"django-html\", include_str!(\"../../../languages/django-html.toml\")),\n    (\"dockerfile\", include_str!(\"../../../languages/dockerfile.toml\")),\n    (\"dotenv\", include_str!(\"../../../languages/dotenv.toml\")),\n    (\"elixir\", include_str!(\"../../../languages/elixir.toml\")),\n    (\"erb\", include_str!(\"../../../languages/erb.toml\")),\n    (\"erlang\", include_str!(\"../../../languages/erlang.toml\")),\n    (\"freemarker\", include_str!(\"../../../languages/freemarker.toml\")),\n    (\"fsharp\", include_str!(\"../../../languages/fsharp.toml\")),\n    (\"gitattributes\", include_str!(\"../../../languages/gitattributes.toml\")),\n    (\"gdscript\", include_str!(\"../../../languages/gdscript.toml\")),\n    (\"gdshader\", include_str!(\"../../../languages/gdshader.toml\")),\n    (\"go\", include_str!(\"../../../languages/go.toml\")),\n    (\"gotmpl\", include_str!(\"../../../languages/gotmpl.toml\")),\n    (\"gherkin\", include_str!(\"../../../languages/gherkin.toml\")),\n    (\"gomod\", include_str!(\"../../../languages/gomod.toml\")),\n    (\"gowork\", include_str!(\"../../../languages/gowork.toml\")),\n    (\"godot-resource\", include_str!(\"../../../languages/godot-resource.toml\")),\n    (\"graphql\", include_str!(\"../../../languages/graphql.toml\")),\n    (\"groovy\", include_str!(\"../../../languages/groovy.toml\")),\n    (\"haskell\", include_str!(\"../../../languages/haskell.toml\")),\n    (\"hcl\", include_str!(\"../../../languages/hcl.toml\")),\n    (\"helm-template\", include_str!(\"../../../languages/helm-template.toml\")),\n    (\"html\", include_str!(\"../../../languages/html.toml\")),\n    (\"http\", include_str!(\"../../../languages/http.toml\")),\n    (\"ignore\", include_str!(\"../../../languages/ignore.toml\")),\n    (\"ini\", include_str!(\"../../../languages/ini.toml\")),\n    (\"java\", include_str!(\"../../../languages/java.toml\")),\n    (\"jinja\", include_str!(\"../../../languages/jinja.toml\")),\n    (\"jinja-html\", include_str!(\"../../../languages/jinja-html.toml\")),\n    (\"javascript\", include_str!(\"../../../languages/javascript.toml\")),\n    (\"javascriptreact\", include_str!(\"../../../languages/javascriptreact.toml\")),\n    (\"json\", include_str!(\"../../../languages/json.toml\")),\n    (\"jsonc\", include_str!(\"../../../languages/jsonc.toml\")),\n    (\"jsp\", include_str!(\"../../../languages/jsp.toml\")),\n    (\"julia\", include_str!(\"../../../languages/julia.toml\")),\n    (\"kotlin\", include_str!(\"../../../languages/kotlin.toml\")),\n    (\"latex\", include_str!(\"../../../languages/latex.toml\")),\n    (\"less\", include_str!(\"../../../languages/less.toml\")),\n    (\"log\", include_str!(\"../../../languages/log.toml\")),\n    (\"lua\", include_str!(\"../../../languages/lua.toml\")),\n    (\"makefile\", include_str!(\"../../../languages/makefile.toml\")),\n    (\"markdown\", include_str!(\"../../../languages/markdown.toml\")),\n    (\"mdx\", include_str!(\"../../../languages/mdx.toml\")),\n    (\"nix\", include_str!(\"../../../languages/nix.toml\")),\n    (\"objective-c\", include_str!(\"../../../languages/objective-c.toml\")),\n    (\"objective-cpp\", include_str!(\"../../../languages/objective-cpp.toml\")),\n    (\"ocaml\", include_str!(\"../../../languages/ocaml.toml\")),\n    (\"ocaml-interface\", include_str!(\"../../../languages/ocaml-interface.toml\")),\n    (\"perl\", include_str!(\"../../../languages/perl.toml\")),\n    (\"php\", include_str!(\"../../../languages/php.toml\")),\n    (\"plaintext\", include_str!(\"../../../languages/plaintext.toml\")),\n    (\"powershell\", include_str!(\"../../../languages/powershell.toml\")),\n    (\"prisma\", include_str!(\"../../../languages/prisma.toml\")),\n    (\"properties\", include_str!(\"../../../languages/properties.toml\")),\n    (\"proto\", include_str!(\"../../../languages/proto.toml\")),\n    (\"python\", include_str!(\"../../../languages/python.toml\")),\n    (\"r\", include_str!(\"../../../languages/r.toml\")),\n    (\"restructuredtext\", include_str!(\"../../../languages/restructuredtext.toml\")),\n    (\"ruby\", include_str!(\"../../../languages/ruby.toml\")),\n    (\"rust\", include_str!(\"../../../languages/rust.toml\")),\n    (\"sass\", include_str!(\"../../../languages/sass.toml\")),\n    (\"scala\", include_str!(\"../../../languages/scala.toml\")),\n    (\"scss\", include_str!(\"../../../languages/scss.toml\")),\n    (\"shellscript\", include_str!(\"../../../languages/shellscript.toml\")),\n    (\"slint\", include_str!(\"../../../languages/slint.toml\")),\n    (\"sql\", include_str!(\"../../../languages/sql.toml\")),\n    (\"svelte\", include_str!(\"../../../languages/svelte.toml\")),\n    (\"swift\", include_str!(\"../../../languages/swift.toml\")),\n    (\"terraform\", include_str!(\"../../../languages/terraform.toml\")),\n    (\"terraform-vars\", include_str!(\"../../../languages/terraform-vars.toml\")),\n    (\"toml\", include_str!(\"../../../languages/toml.toml\")),\n    (\"typescript\", include_str!(\"../../../languages/typescript.toml\")),\n    (\"typescriptreact\", include_str!(\"../../../languages/typescriptreact.toml\")),\n    (\"typst\", include_str!(\"../../../languages/typst.toml\")),\n    (\"vue\", include_str!(\"../../../languages/vue.toml\")),\n    (\"xml\", include_str!(\"../../../languages/xml.toml\")),\n    (\"yaml\", include_str!(\"../../../languages/yaml.toml\")),\n    (\"zig\", include_str!(\"../../../languages/zig.toml\")),\n]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "BUILTIN",
+          "is_test": false
+        },
+        {
+          "id": "L106:LanguageRegistry",
+          "name": "LanguageRegistry",
+          "kind": "struct",
+          "line": 106,
+          "end_line": 113,
+          "attributes": [],
+          "signature": "pub struct LanguageRegistry",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "LanguageRegistry",
+          "is_test": false
+        },
+        {
+          "id": "L116:State",
+          "name": "State",
+          "kind": "struct",
+          "line": 116,
+          "end_line": 121,
+          "attributes": [],
+          "signature": "struct State",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "State",
+          "is_test": false
+        },
+        {
+          "id": "L126:FileTypes",
+          "name": "FileTypes",
+          "kind": "struct",
+          "line": 126,
+          "end_line": 131,
+          "attributes": [
+            "[derive(Clone,Debug,Default,PartialEq)]"
+          ],
+          "signature": "#[derive(Clone, Debug, Default, PartialEq)]\npub struct FileTypes",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "FileTypes",
+          "is_test": false
+        },
+        {
+          "id": "L151:Tables",
+          "name": "Tables",
+          "kind": "struct",
+          "line": 151,
+          "end_line": 160,
+          "attributes": [
+            "[derive(Default)]"
+          ],
+          "signature": "#[derive(Default)]\nstruct Tables",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Tables",
+          "is_test": false
+        },
+        {
+          "id": "L163:Pattern",
+          "name": "Pattern",
+          "kind": "enum",
+          "line": 163,
+          "end_line": 168,
+          "attributes": [],
+          "signature": "enum Pattern<'a>",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Pattern",
+          "is_test": false
+        },
+        {
+          "id": "L492:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 492,
+          "end_line": 1525,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        },
+        {
+          "id": "L498:UI_MODES",
+          "name": "UI_MODES",
+          "kind": "const",
+          "line": 498,
+          "end_line": 658,
+          "attributes": [],
+          "signature": "const UI_MODES: &[&str] = &[\n        \"AsciiDoc\",\n        \"Batch\",\n        \"C\",\n        \"C++\",\n        \"CQL\",\n        \"CSS\",\n        \"Go\",\n        \"Go Template\",\n        \"HTML\",\n        \"Java\",\n        \"JavaScript\",\n        \"Jinja\",\n        \"Jinja HTML\",\n        \"JSON\",\n        \"JSX\",\n        \"LESS\",\n        \"Liquid\",\n        \"MariaDB SQL\",\n        \"Markdown\",\n        \"MS SQL\",\n        \"MySQL\",\n        \"PHP\",\n        \"PLSQL\",\n        \"PostgreSQL\",\n        \"Python\",\n        \"Rust\",\n        \"Sass\",\n        \"SCSS\",\n        \"SQL\",\n        \"SQLite\",\n        \"TSX\",\n        \"TypeScript\",\n        \"WebAssembly\",\n        \"XML\",\n        \"YAML\",\n        \"APL\",\n        \"PGP\",\n        \"ASN.1\",\n        \"Asterisk\",\n        \"Brainfuck\",\n        \"Cobol\",\n        \"C#\",\n        \"Django Template\",\n        \"Clojure\",\n        \"ClojureScript\",\n        \"Closure Stylesheets (GSS)\",\n        \"CMake\",\n        \"CoffeeScript\",\n        \"Common Lisp\",\n        \"Cypher\",\n        \"Cython\",\n        \"Crystal\",\n        \"D\",\n        \"Dart\",\n        \"diff\",\n        \"Dockerfile\",\n        \"DTD\",\n        \"Dylan\",\n        \"EBNF\",\n        \"ECL\",\n        \"edn\",\n        \"Eiffel\",\n        \"Elm\",\n        \"Erlang\",\n        \"Esper\",\n        \"Factor\",\n        \"FCL\",\n        \"Forth\",\n        \"Fortran\",\n        \"F#\",\n        \"Gas\",\n        \"Gherkin\",\n        \"Groovy\",\n        \"Haskell\",\n        \"Haxe\",\n        \"Helm Template\",\n        \"HXML\",\n        \"HTTP\",\n        \"IDL\",\n        \"JSON-LD\",\n        \"Julia\",\n        \"Kotlin\",\n        \"LiveScript\",\n        \"Log\",\n        \"Lua\",\n        \"mIRC\",\n        \"Mathematica\",\n        \"Modelica\",\n        \"MUMPS\",\n        \"Mbox\",\n        \"Nginx\",\n        \"NSIS\",\n        \"NTriples\",\n        \"Objective-C\",\n        \"Objective-C++\",\n        \"OCaml\",\n        \"Octave\",\n        \"Oz\",\n        \"Pascal\",\n        \"Perl\",\n        \"Pig\",\n        \"PowerShell\",\n        \"Properties files\",\n        \"ProtoBuf\",\n        \"Pug\",\n        \"Puppet\",\n        \"Q\",\n        \"R\",\n        \"RPM Changes\",\n        \"RPM Spec\",\n        \"reStructuredText\",\n        \"Ruby\",\n        \"SAS\",\n        \"Scala\",\n        \"Scheme\",\n        \"Shell\",\n        \"Sieve\",\n        \"Smalltalk\",\n        \"Solr\",\n        \"SML\",\n        \"SPARQL\",\n        \"Spreadsheet\",\n        \"Squirrel\",\n        \"Stylus\",\n        \"Swift\",\n        \"sTeX\",\n        \"LaTeX\",\n        \"SystemVerilog\",\n        \"Tcl\",\n        \"Textile\",\n        \"TiddlyWiki\",\n        \"Tiki wiki\",\n        \"TOML\",\n        \"Troff\",\n        \"TTCN\",\n        \"TTCN_CFG\",\n        \"Turtle\",\n        \"Typst\",\n        \"Web IDL\",\n        \"VB.NET\",\n        \"VBScript\",\n        \"Velocity\",\n        \"Verilog\",\n        \"VHDL\",\n        \"XQuery\",\n        \"Yacas\",\n        \"Z80\",\n        \"MscGen\",\n        \"Xù\",\n        \"MsGenny\",\n        \"Vue\",\n        \"Angular Template\",\n        \"Angular TypeScript\",\n        \"Thymeleaf\",\n        \"ERB\",\n        \"JSP\",\n        \"FreeMarker\",\n        \"Astro\",\n        \"GoMod\",\n    ]",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 492
+            }
+          ],
+          "qualified_name": "tests::UI_MODES",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 10,
+          "end_line": 10,
+          "kind": "line",
+          "text": "/// Built-in definitions, embedded at compile time. Add new languages here.",
+          "sha256": "c2e5cbc1b5d6f769d522d54c0a8c71e75ffce6620f9b73ff657b77655e61fe37"
+        },
+        {
+          "id": 2,
+          "line": 107,
+          "end_line": 107,
+          "kind": "line",
+          "text": "/// Built-in definitions and the user's `languages/*.toml`.",
+          "sha256": "712f3ca2d1998309ace778a3bb4daf879b7a4df5be6ae189c5c5ca1d89e3c5df"
+        },
+        {
+          "id": 3,
+          "line": 109,
+          "end_line": 109,
+          "kind": "line",
+          "text": "/// Languages of enabled plugins, shared by every fork; `base` wins on id clashes.",
+          "sha256": "67cbfdf597f350ba422e36e823bb267d083921c582a08ad60acae6799582009d"
+        },
+        {
+          "id": 4,
+          "line": 115,
+          "end_line": 115,
+          "kind": "line",
+          "text": "/// The effective definitions and their lookup tables (the user's file types applied).",
+          "sha256": "261c3fb0111b972f3eca7f201ef9e9173e2f0ba087eeff66b0868e5eb4021c99"
+        },
+        {
+          "id": 5,
+          "line": 119,
+          "end_line": 119,
+          "kind": "line",
+          "text": "/// [`PluginLanguages::revision`] they were built from.",
+          "sha256": "33623ad70cb6d39d7042249d79995ae164ae1f7ef91912d60236167a8e6445d3"
+        },
+        {
+          "id": 6,
+          "line": 123,
+          "end_line": 123,
+          "kind": "line",
+          "text": "/// The user's file type associations (Settings › Editor › File Types) and",
+          "sha256": "b707523890363d0a02eb8450b8378e54483cc703fe3b04fa4ea4c49e72997749"
+        },
+        {
+          "id": 7,
+          "line": 124,
+          "end_line": 124,
+          "kind": "line",
+          "text": "/// per-file overrides (Override File Type), resolved for one project.",
+          "sha256": "43bc0155a4a13367f6c6fc060283ab53981aa52c82167ac4f3adbd265423a7be"
+        },
+        {
+          "id": 8,
+          "line": 127,
+          "end_line": 127,
+          "kind": "line",
+          "text": "/// Language id → patterns added to / removed from its definition.",
+          "sha256": "b3c964d4419f147e4fd5a09daf2bff4f99161a61d8f49610ece1a6a330b7a142"
+        },
+        {
+          "id": 9,
+          "line": 129,
+          "end_line": 129,
+          "kind": "line",
+          "text": "/// Absolute path → language id.",
+          "sha256": "b4299e541e331b6949dc2f80ff7112207e8fac5677d0a205592952ed1b094eea"
+        },
+        {
+          "id": 10,
+          "line": 134,
+          "end_line": 134,
+          "kind": "line",
+          "text": "/// From `files.fileTypes` / `files.fileTypeOverrides`; relative override paths resolve against `root`.",
+          "sha256": "eb61f9f2fa9a8e58dcc6bfb626b978b20c48373510b89a21c5c9ee5f14dbd365"
+        },
+        {
+          "id": 11,
+          "line": 154,
+          "end_line": 154,
+          "kind": "line",
+          "text": "/// File-name patterns with wildcards, e.g. `Dockerfile.*`, `tsconfig.*.json`; the user's first.",
+          "sha256": "7deab8efd8b1556faf0069c45040df7869b648053e6db8a9916b9afbbedc6d11"
+        },
+        {
+          "id": 12,
+          "line": 156,
+          "end_line": 156,
+          "kind": "line",
+          "text": "/// Interpreter names of user hashbang patterns.",
+          "sha256": "5dfb37e2a6bd2ba61108c8caa4072734458b01f1fc01895481b959919da3c22e"
+        },
+        {
+          "id": 13,
+          "line": 162,
+          "end_line": 162,
+          "kind": "line",
+          "text": "/// How a file name pattern is looked up.",
+          "sha256": "98d3101cf8323ef78caf78dc9fcbe10ae437e695946d0449a62236b30c7760d6"
+        },
+        {
+          "id": 14,
+          "line": 164,
+          "end_line": 164,
+          "kind": "line",
+          "text": "/// `*.ext` (lower-cased).",
+          "sha256": "ab0cc3780adb650cd1be93792c6807f81e9cde361c74c3836ce92b27e42c81f4"
+        },
+        {
+          "id": 15,
+          "line": 209,
+          "end_line": 209,
+          "kind": "line",
+          "text": "// The user's patterns win over the definitions'.",
+          "sha256": "43c5745558ba9411a127fc5ed22a2c4af1a0e1042182fa61b0f2ebeecab09900"
+        },
+        {
+          "id": 16,
+          "line": 228,
+          "end_line": 228,
+          "kind": "line",
+          "text": "// More specific (longer) patterns first: `tsconfig.*.json` before `*.json`-like ones.",
+          "sha256": "4d1bb1a590d4c902ab06de529467b627acee5d057acc19767a7980679371ad10"
+        },
+        {
+          "id": 17,
+          "line": 238,
+          "end_line": 238,
+          "kind": "line",
+          "text": "/// Whether the `#!` line runs `interpreter` (`#!/usr/bin/env node`, `#!/bin/node -x` for `node`).",
+          "sha256": "159eee2b5c13db349c40ed4c8267e6419591b65615bb948052954cd3f7434377"
+        },
+        {
+          "id": 18,
+          "line": 245,
+          "end_line": 245,
+          "kind": "line",
+          "text": "/// Loads the built-in definitions plus `*.toml` overrides from `user_dir`",
+          "sha256": "5f1d18ea263447f52feb8c5118ffddc2fe20d3078a998812f5027c4cd3dc8a81"
+        },
+        {
+          "id": 19,
+          "line": 246,
+          "end_line": 246,
+          "kind": "line",
+          "text": "/// (a user file with the same `id` replaces the built-in one).",
+          "sha256": "0a24fc1dcdd2a2d1440b76534aed95876c65bb2469da78269b8bbad6c73284e1"
+        },
+        {
+          "id": 20,
+          "line": 266,
+          "end_line": 266,
+          "kind": "line",
+          "text": "/// Builds a registry from explicit configs; later entries override earlier ones by id.",
+          "sha256": "ea54bceb614a2c810d82e8075dff2afef2a73440847621a358ce5e88d5acb7d4"
+        },
+        {
+          "id": 21,
+          "line": 285,
+          "end_line": 285,
+          "kind": "line",
+          "text": "/// Adds the languages of enabled plugins (once, before projects fork the",
+          "sha256": "b18b5850c8780f7ba921d97863dc923a42236183befd3aca57fb51d2d3083d65"
+        },
+        {
+          "id": 22,
+          "line": 286,
+          "end_line": 286,
+          "kind": "line",
+          "text": "/// registry). They follow the store: installing, disabling or changing a",
+          "sha256": "02f10955229dc6f443008449350bd3a166daa18a446ecfdc56d1af7fe7461853"
+        },
+        {
+          "id": 23,
+          "line": 287,
+          "end_line": 287,
+          "kind": "line",
+          "text": "/// grant takes effect on the next lookup in every fork.",
+          "sha256": "97595d01cf52b4080e4d543e0d51b84b69de6e9db73318804daa47d845c4de2d"
+        },
+        {
+          "id": 24,
+          "line": 294,
+          "end_line": 294,
+          "kind": "line",
+          "text": "/// A registry with the same definitions and no user file types (one per project).",
+          "sha256": "a2d2af5fc5ccd584ee6561132f801231cb429ebe0451807d07626aecafe7dd68"
+        },
+        {
+          "id": 25,
+          "line": 303,
+          "end_line": 303,
+          "kind": "line",
+          "text": "/// The current effective state, rebuilt when the plugin languages changed.",
+          "sha256": "2c8448fb95fc25df450d76ba31f82609631837e52ab198b5639bc54fa0eb4d9a"
+        },
+        {
+          "id": 26,
+          "line": 326,
+          "end_line": 326,
+          "kind": "line",
+          "text": "// A plugin adds languages; it can't take over a built-in or user",
+          "sha256": "06188e123f331ea90ceeb92c6a154b6a8148b90754a328b037d457efe686b4a0"
+        },
+        {
+          "id": 27,
+          "line": 327,
+          "end_line": 327,
+          "kind": "line",
+          "text": "// definition's id, extensions or file names (File Types can).",
+          "sha256": "e10cc2d310df31042ca7f81e186282cf26e98eec4ae9b5d4c27809b6be886394"
+        },
+        {
+          "id": 28,
+          "line": 345,
+          "end_line": 345,
+          "kind": "line",
+          "text": "/// A copy with the same definitions and file types (to compare detection before / after a change).",
+          "sha256": "467b1cbde023ddc4483f5c39ca0fb232a5f1b1b619aeb924d9eade42825f16cb"
+        },
+        {
+          "id": 29,
+          "line": 352,
+          "end_line": 352,
+          "kind": "line",
+          "text": "/// Applies the user's file types; returns whether they changed.",
+          "sha256": "b333071fb14ff041ccfd893864af7f3e58d9536a4df51897da2e375a8842de55"
+        },
+        {
+          "id": 30,
+          "line": 364,
+          "end_line": 364,
+          "kind": "line",
+          "text": "/// Built-in, user and plugin definitions.",
+          "sha256": "eea683a10502592f8f05eea75ea46afc99d245632cb813118af0b66a87b481ff"
+        },
+        {
+          "id": 31,
+          "line": 373,
+          "end_line": 373,
+          "kind": "line",
+          "text": "/// The `framework-ui-modes` mode of a `language` file at `path`: the first",
+          "sha256": "2d9f791bbfd22628dc0ba46b925ef8181c98c98f8ad09cf80bb1d40d8071ea90"
+        },
+        {
+          "id": 32,
+          "line": 374,
+          "end_line": 374,
+          "kind": "line",
+          "text": "/// whose root marker is in a directory above it, up to `project_root` (any",
+          "sha256": "fde044bfeacb00c1958191d6d85158b8507e81660ddfe817b191c971aa28d35a"
+        },
+        {
+          "id": 33,
+          "line": 375,
+          "end_line": 375,
+          "kind": "line",
+          "text": "/// directory without one: loose files). `None` keeps the language's own",
+          "sha256": "53744bc46a1d9383a6eb61b80921782603df9829984f3fa9df19f8f97d6f6335"
+        },
+        {
+          "id": 34,
+          "line": 376,
+          "end_line": 376,
+          "kind": "line",
+          "text": "/// `ui-mode`.",
+          "sha256": "f69aa6914dc58a375a47381c936d6a2a0a5919b4bc5baee586939b4fb3f28f55"
+        },
+        {
+          "id": 35,
+          "line": 387,
+          "end_line": 387,
+          "kind": "line",
+          "text": "/// Creating or removing `path` can change a file's `framework_ui_mode` or its",
+          "sha256": "58b57d685fe50718b2e60a1f76f9f1bbc63dc758ea4244551197fea277a12b3b"
+        },
+        {
+          "id": 36,
+          "line": 388,
+          "end_line": 388,
+          "kind": "line",
+          "text": "/// language (`framework-files`): it is a framework's root marker.",
+          "sha256": "2bd8834196b1bc4d4f497a262306109675de7246ee7e866f6b8e1588783bac39"
+        },
+        {
+          "id": 37,
+          "line": 396,
+          "end_line": 396,
+          "kind": "line",
+          "text": "/// Detects by Override File Type, exact file name, then file-name pattern",
+          "sha256": "6cfc52ae130b6d720565cf9002716bb397d40920ed25f83f9a2a146ccc5f218b"
+        },
+        {
+          "id": 38,
+          "line": 397,
+          "end_line": 397,
+          "kind": "line",
+          "text": "/// (`Dockerfile.*`), then extension (longest compound first, e.g. `d.ts`),",
+          "sha256": "40f73f006d603b7753e0447f9797134166449c58fdd6eec77bf4482eeb54cf80"
+        },
+        {
+          "id": 39,
+          "line": 398,
+          "end_line": 398,
+          "kind": "line",
+          "text": "/// then hashbang / first line; falls back to plaintext. The user's patterns",
+          "sha256": "4b9304501d058f72bc9313722163705aef409201964e71739840037b00d26421"
+        },
+        {
+          "id": 40,
+          "line": 399,
+          "end_line": 399,
+          "kind": "line",
+          "text": "/// win over the definitions'.",
+          "sha256": "13d210e2c2507a4de46394370298ab15564ff596d4ea686828d99574ea529455"
+        },
+        {
+          "id": 41,
+          "line": 445,
+          "end_line": 445,
+          "kind": "line",
+          "text": "/// `path` has a listed extension and lies under a matching folder with a root marker.",
+          "sha256": "25ac66eb30ad7a944644f2deb8586c84cbbd576a89e7d7cf77d33980ff060fa2"
+        },
+        {
+          "id": 42,
+          "line": 462,
+          "end_line": 462,
+          "kind": "line",
+          "text": "/// `*` matches any (possibly empty) run of characters, `?` exactly one; everything else is literal.",
+          "sha256": "72ff0726443e9f976511fbf7f04f9ed064f14f5bbb55f83b00df452de24a3f54"
+        },
+        {
+          "id": 43,
+          "line": 467,
+          "end_line": 467,
+          "kind": "line",
+          "text": "// Position after the last `*` and the name position it is matched up to.",
+          "sha256": "e2c0eaaaee19f320f8ba841482d33a49d173360157b7721ae5333f966fc12eb7"
+        },
+        {
+          "id": 44,
+          "line": 496,
+          "end_line": 496,
+          "kind": "line",
+          "text": "/// `name`s exported by `@codemirror/language-data` or built into `src/editor/core/cm/languages.ts`",
+          "sha256": "92d8492aee7b79e2d599ff5022e45a6effedd4cdb50ff1650ba2b8cc98fba21e"
+        },
+        {
+          "id": 45,
+          "line": 497,
+          "end_line": 497,
+          "kind": "line",
+          "text": "/// (the UI resolves `ui-mode` against these).",
+          "sha256": "a4b6cfe73a58a71c6ad0eccf04a514a436f4663881b41becda7f5870a78e80e3"
+        },
+        {
+          "id": 46,
+          "line": 703,
+          "end_line": 703,
+          "kind": "line",
+          "text": "// Definitions without the table, as most are, get none.",
+          "sha256": "b9ea7fc5cef0da88204db4238b94afabfeb80d9d053504c8aaa3c89424dd9ccd"
+        },
+        {
+          "id": 47,
+          "line": 734,
+          "end_line": 734,
+          "kind": "line",
+          "text": "// After the TypeScript fallback (an available server before it would hide",
+          "sha256": "701a04206d4449bd488e77333645918080e935d4f8f41274f0b046d6a4107b9d"
+        },
+        {
+          "id": 48,
+          "line": 735,
+          "end_line": 735,
+          "kind": "line",
+          "text": "// it); before the HTML server (hover, rename and symbols take the first).",
+          "sha256": "835024c760c24f9cf12f6b15a57a8c060bc512f2e9d8fb6c0d2cf40c861986d5"
+        },
+        {
+          "id": 49,
+          "line": 797,
+          "end_line": 797,
+          "kind": "line",
+          "text": "// Reformat Code runs `biome format`: the server's formatting would race the language's own.",
+          "sha256": "fb1f56fd1fe61f13d0fb5a996a6d61681751c1891e8dfcfff3ff4ab1f323fd99"
+        },
+        {
+          "id": 50,
+          "line": 824,
+          "end_line": 824,
+          "kind": "line",
+          "text": "// The server reads `experimental.useFlatConfig` and fails every request without the object.",
+          "sha256": "8d70b8f1a4ee739ecc676385f8a8c5da665fc11c68670b4a737132b340ad8f3e"
+        },
+        {
+          "id": 51,
+          "line": 848,
+          "end_line": 848,
+          "kind": "line",
+          "text": "// Last: the language's own servers answer hover first.",
+          "sha256": "b56ca35109cb201ca173f99a234efb1eaeb68f633fc6ec8448fa06e6d090a81b"
+        },
+        {
+          "id": 52,
+          "line": 894,
+          "end_line": 894,
+          "kind": "line",
+          "text": "// The server lints only the languages in `validate` (CSS alone by default).",
+          "sha256": "6ea5f2777276edd686015efa0fa6256be04e9c5cd0837374f23fc1bb08cf2339"
+        },
+        {
+          "id": 53,
+          "line": 909,
+          "end_line": 909,
+          "kind": "line",
+          "text": "// After the fallback: hover, rename and symbols stay with Intelephense.",
+          "sha256": "304091d39d9e8a923ffcaa218ec8c42592f60989c1d05b5797859cdc1cc228d4"
+        },
+        {
+          "id": 54,
+          "line": 911,
+          "end_line": 911,
+          "kind": "line",
+          "text": "// Phoxite answers the Laravel strings itself.",
+          "sha256": "cf58e2600712e3ae70f6fe3c57e1fc5e59d0ad70e13485e742c799a0d9495772"
+        },
+        {
+          "id": 55,
+          "line": 914,
+          "end_line": 914,
+          "kind": "line",
+          "text": "// DEVSENSE runs without Node or PHP of its own (the npm launcher needs Node) and",
+          "sha256": "f65ea7cf6bcc3aa88b372d9b17ec4d484ceb6aad8a863bdc983c9676b2b06556"
+        },
+        {
+          "id": 56,
+          "line": 915,
+          "end_line": 915,
+          "kind": "line",
+          "text": "// answers the Laravel strings itself. https://docs.devsense.com/other/lsp/docs/",
+          "sha256": "89648a0b64bf78fae32145f3acb61839eb61010649d2f31ac94862c61fb96bee"
+        },
+        {
+          "id": 57,
+          "line": 922,
+          "end_line": 922,
+          "kind": "line",
+          "text": "// Its `lsp` command takes no options and speaks over stdio; `--stdio` stops it at startup.",
+          "sha256": "ab9b9c20f907faa3050e1780f479cac13b2070f7441a9f4fa6a06ad51ab091a2"
+        },
+        {
+          "id": 58,
+          "line": 954,
+          "end_line": 954,
+          "kind": "line",
+          "text": "// After the fallbacks: hover, rename and symbols stay with the type checker.",
+          "sha256": "769b53efc6c3893568eb51ed1b6da35b59ef3cf845f2d4515008664b6746c2e1"
+        },
+        {
+          "id": 59,
+          "line": 1028,
+          "end_line": 1028,
+          "kind": "line",
+          "text": "// No `manage.py` above this `templates` folder.",
+          "sha256": "55b632c9dd020f546165d3ddb52e9c1d76661c86f1cde92d744a631c67919f9d"
+        },
+        {
+          "id": 60,
+          "line": 1044,
+          "end_line": 1044,
+          "kind": "line",
+          "text": "// The HTML server only serves the HTML ones.",
+          "sha256": "e3eb47ceebcde822268459869018a7f6705c6dfd90f35e1df43771dfa08b7fa6"
+        },
+        {
+          "id": 61,
+          "line": 1112,
+          "end_line": 1112,
+          "kind": "line",
+          "text": "// No `[debugger]` of its own: `find_config` would take it for debugpy instead of Python's.",
+          "sha256": "fef3d2773db48e28c3b34d31f22b75daaeb9320987be6ca1540099157fadfc5d"
+        },
+        {
+          "id": 62,
+          "line": 1116,
+          "end_line": 1116,
+          "kind": "line",
+          "text": "/// #4061: the project root is canonical; a template reached under another",
+          "sha256": "b9eb002303f2b23efaba3083555db63237ef66ca7cd0b2acd01262252d3bbe46"
+        },
+        {
+          "id": 63,
+          "line": 1117,
+          "end_line": 1117,
+          "kind": "line",
+          "text": "/// spelling of it is still the project's.",
+          "sha256": "cebb57a24e468c27dcfc12bc4f3bdd7f8a7718c65168880a1c3357c978a1fa93"
+        },
+        {
+          "id": 64,
+          "line": 1135,
+          "end_line": 1135,
+          "kind": "line",
+          "text": "// Only on a case-insensitive disk (macOS, Windows): `develop` for `Develop`.",
+          "sha256": "5c641c52a443860a7845e4e026ac07073cd03cdf4db0459e7fb1d41800e89eca"
+        },
+        {
+          "id": 65,
+          "line": 1143,
+          "end_line": 1143,
+          "kind": "line",
+          "text": "// Still nothing for files that are elsewhere under every spelling.",
+          "sha256": "690588b02c567f1d3529e5477600fbe5000d86111a37ac5b750651cd89ca120f"
+        },
+        {
+          "id": 66,
+          "line": 1152,
+          "end_line": 1152,
+          "kind": "line",
+          "text": "// A stray `~/node_modules/@angular/core` above an unrelated project.",
+          "sha256": "6f41a0c65331829be61766c6d397ca03b80032dd6d521c54dca53ed74a2e1495"
+        },
+        {
+          "id": 67,
+          "line": 1157,
+          "end_line": 1157,
+          "kind": "line",
+          "text": "// Loose files (LightEdit) have no project to stop at.",
+          "sha256": "0f91b20265818356d45d9adcc05e447656365cf78df873dadddfd09a96e78d31"
+        }
+      ]
+    },
+    {
       "module": "toolregistry",
       "rank": 80,
       "source": "crates/ide-tools/src/registry.rs",

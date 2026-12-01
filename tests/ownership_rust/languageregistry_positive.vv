@@ -1,0 +1,19 @@
+module main
+
+import languageregistry
+
+fn main() {
+	config := languageregistry.LanguageConfig{
+		id: 'rust'.to_owned()
+		name: 'Rust'.to_owned()
+		extensions: ['rs'.to_owned()]
+	}
+	registry := languageregistry.from_configs([config.clone()])
+	assert config.id == 'rust'
+	path := 'main.RS'.to_owned()
+	assert registry.detect(&path, none) == 'rust'
+	snapshot := registry.fork()
+	registry.set_file_types(languageregistry.FileTypes{overrides: {path.clone(): 'plaintext'}})
+	assert snapshot.detect(&path, none) == 'rust'
+	assert path == 'main.RS'
+}

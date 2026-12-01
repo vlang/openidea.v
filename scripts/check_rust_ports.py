@@ -38,6 +38,7 @@ MODULES = (
     "coresettings",
     "dapmanager",
     "dbsql",
+    "languageregistry",
     "toolregistry",
 )
 OWNERSHIP_PREFIXES = {
@@ -56,6 +57,7 @@ OWNERSHIP_PREFIXES = {
     "coresettings": "coresettings",
     "dapmanager": "dapmanager",
     "dbsql": "dbsql",
+    "languageregistry": "languageregistry",
     "toolregistry": "toolregistry",
 }
 NEGATIVE = {
@@ -95,6 +97,8 @@ NEGATIVE = {
     "dapmanager_without_ownership": ("dapmanager requires v -ownership",),
     "dbsql_moved_query_input": ("use of moved value", "`table`"),
     "dbsql_without_ownership": ("dbsql requires v -ownership",),
+    "languageregistry_moved_config": ("use of moved value", "`config`"),
+    "languageregistry_without_ownership": ("languageregistry requires v -ownership",),
     "toolregistry_without_ownership": ("toolregistry requires v -ownership",),
 }
 LIMITATIONS = {

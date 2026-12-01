@@ -69,11 +69,15 @@ pub fn lsp_implementations(host &Host, window &string, request u64, doc u64, pos
 	host.end_request(request)
 	if d := plugin_providers(host, window, doc, .implementation) {
 		r := provider_server(&result) or { return err }
-		mut merged := r.grouped_locations.clone()
-		for merged.len < positions.len { merged << []Location{} }
+		mut merged := [][]Location{cap: positions.len}
 		for i, pos in positions {
 			found := plugin_call(&p, PluginRequest{ op: .implementation, document: d.clone(), pos: pos }, &token)
-			merged[i] = merge_language_locations(merged[i].clone(), &found.locations)
+			server := if i < r.grouped_locations.len {
+				r.grouped_locations[i].clone()
+			} else {
+				[]Location{}
+			}
+			merged << merge_language_locations(server, &found.locations)
 		}
 		return merged
 	}

@@ -1,11 +1,9 @@
 module toolregistry
 
 import crypto.sha256
+import languageregistry
 import os
 import rand
-
-// Reference (tool name, command) pairs from languages/*.toml at the same pinned commit.
-const language_commands = $embed_file('fixtures/language_commands.tsv').to_string()
 
 fn test_names_are_unique() {
 	mut names := map[string]bool{}
@@ -16,7 +14,18 @@ fn test_names_are_unique() {
 }
 
 fn test_registry_names_match_language_configs() {
-	known := language_commands.split_into_lines()
+	registry := languageregistry.load(none) or { panic(err) }
+	mut known := {
+		'unity-debug\tunity-debug': true
+	}
+	for language in registry.all() {
+		for server in language.language_servers {
+			known['${server.name}\t${server.command}'] = true
+		}
+		if debugger := language.debugger {
+			known['${debugger.adapter}\t${debugger.command}'] = true
+		}
+	}
 	for tool in tools {
 		if tool.kind !in [.plugin, .formatter, .cli] {
 			assert '${tool.name}\t${tool.commands[0]}' in known

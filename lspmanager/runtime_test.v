@@ -662,3 +662,28 @@ fn test_startup_runs_language_hooks_before_publishing_ready_generation() {
 		}
 	}
 }
+
+fn test_routing_uses_the_outermost_matching_json_root_marker() {
+	dir := fixture_dir()
+	defer { os.rmdir_all(dir.clone()) or {} }
+	root := os.real_path(dir)
+	app := os.join_path(root, 'app')
+	child := os.join_path(app, 'child')
+	os.mkdir_all(child.clone()) or { panic(err) }
+	os.write_file(os.join_path(app.clone(), 'package.json'), '{"eslintConfig":{"root":true}}') or {
+		panic(err)
+	}
+	os.write_file(os.join_path(child.clone(), 'package.json'), '{"eslintConfig":{}}') or {
+		panic(err)
+	}
+	manager := new(root, [])
+	config := LanguageServerConfig{
+		name: 'eslint'
+		command: 'vscode-eslint-language-server'
+		root_markers: ['package.json#eslintConfig']
+		require_root_marker: true
+	}
+	id := manager.route(&config, 'javascript', os.join_path(child, 'index.js'))
+	routed := manager.server(id) or { panic('missing routed server') }
+	assert routed.root == app
+}

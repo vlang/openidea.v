@@ -31,6 +31,7 @@ the source being translated.
 | 14 | `crates/ide-core/src/settings.rs` | 120,074 | 2,792 | `coresettings` |
 | 15 | `crates/ide-dap/src/lib.rs` | 114,616 | 2,618 | `dapmanager` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
+| 67 | `crates/ide-language/src/registry.rs` | 68,963 | 1,525 | `languageregistry` |
 | 80 | `crates/ide-tools/src/registry.rs` | 63,271 | 1,598 | `toolregistry` |
 
 Ranks 10 and later use the exact recorded baseline checkout.
@@ -52,6 +53,21 @@ The module has no external placeholders. It is callable independently of the
 unported database manager and does not open connections. The caller owns
 generated SQL. By-value string arguments transfer ownership. Row-edit, DDL
 extras, and completion scope records are explicitly borrowed.
+
+## Language registry
+
+`languageregistry` embeds the 92 pinned language TOML files and loads user
+overrides by language id. Lookup checks exact file overrides, names, globs,
+framework folders, compound extensions, and first-line rules in source
+order. Project forks retain the shared, revisioned plugin overlay. Plugin
+servers and debuggers are included when the granting host supplies matching
+approved process pins.
+
+The registry uses checked V ownership, native TOML decoding and
+`regex.pcre`. `languagemarkers` implements glob, TOML table, and JSONC key
+markers for the registry and `lspmanager` routing.
+The tool registry tests check their command names against the native language
+definitions.
 
 ## Tool registry
 

@@ -1,5 +1,6 @@
 module lspmanager
 
+import languagemarkers
 import os
 import sync.arc
 import time
@@ -324,19 +325,6 @@ fn (m &LspManager) in_project_spelling(path string) string {
 	return path
 }
 
-fn marked_root(project string, path string, markers []string) ?string {
-	if !path_under(path, project) { return none }
-	mut dir := if os.is_dir(path) { path.clone() } else { os.dir(path) }
-	for {
-		for marker in markers { if os.exists(os.join_path(dir, marker)) { return dir.clone() } }
-		if dir == project { break }
-		parent := os.dir(dir.clone())
-		if parent == dir || !path_under(parent, project) { break }
-		dir = parent.clone()
-	}
-	return none
-}
-
 pub fn (m &LspManager) route(config &LanguageServerConfig, language string, path string) u64 {
 	return m.server_for(config, language, path)
 }
@@ -348,7 +336,7 @@ fn (m &LspManager) server_for(config &LanguageServerConfig, language string, pat
 	mut root := if forced {
 		m.project_root()
 	} else {
-		marked_root(project.clone(), path.clone(), config.root_markers.clone()) or { ''.to_owned() }
+		languagemarkers.marked_root(project.clone(), &path, &config.root_markers) or { ''.to_owned() }
 	}
 	mut state := <-m.cell.get().state
 	defer { m.cell.get().state <- state }
@@ -417,7 +405,7 @@ fn (m &LspManager) servers_for(language string, path string) []u64 {
 	mut replaced := []string{}
 	for config in m.language_servers(language.clone()) {
 		if (config.fallback && available_before) || config.name in replaced { continue }
-		if config.require_root_marker && marked_root(m.project_root_for(spelling.clone()), spelling.clone(), config.root_markers.clone()) == none {
+		if config.require_root_marker && languagemarkers.marked_root(m.project_root_for(spelling.clone()), &spelling, &config.root_markers) == none {
 			continue
 		}
 		id := m.server_for(&config, language.clone(), spelling.clone())

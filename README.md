@@ -1,14 +1,14 @@
 # OpenIDEA in V
 
-This repository translates 17 selected files in the size-ranked Rust/TypeScript sources of
+This repository translates 18 selected files in the size-ranked Rust/TypeScript sources of
 [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) at commit
 [`37e2e250e935cbf0f8db9d00535bae027d5045f3`](https://github.com/l0ng-ai/openidea/commit/37e2e250e935cbf0f8db9d00535bae027d5045f3)
 to native V. The exact selected sources and ranks are listed below.
 
-Together they contain 74,373 source lines. Their native modules are
+Together they contain 75,898 source lines. Their native modules are
 `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
-`vcscommands`, `coresettings`, `dapmanager`, `dbsql`, `toolregistry`.
+`vcscommands`, `coresettings`, `dapmanager`, `dbsql`, `languageregistry`, `toolregistry`.
 All require `v -ownership`. Browser-only WebKit/WebView2 setup from rank 7
 is explicitly excluded under the native `ui2` requirement; its original comments
 remain in the audit. Imported modules that have not been ported have explicit
@@ -48,6 +48,7 @@ harnesses. The pinned checkout has **2,886 eligible files** after excluding
 | 14 | 120,074 | 2,792 | `crates/ide-core/src/settings.rs` |
 | 15 | 114,616 | 2,618 | `crates/ide-dap/src/lib.rs` |
 | 36 | 84,912 | 1,568 | `crates/ide-db/src/sql.rs` |
+| 67 | 68,963 | 1,525 | `crates/ide-language/src/registry.rs` |
 | 80 | 63,271 | 1,598 | `crates/ide-tools/src/registry.rs` |
 
 The exclusion rules are recorded in `source.json` and enforced by both the
@@ -92,6 +93,7 @@ for repeatable generation and independent audits.
 | `coresettings/` | Complete settings data and defaults, strict JSON codecs, tolerant field readers, theme migration, tool and formatter lookup, Maven options and project exclusions from rank 14 |
 | `dapmanager/` | Debugger launch and configuration, owner-scoped breakpoints, session lifecycle and cancellation, stack and variable requests, stepping, memory and JVM service coordination from rank 15 |
 | `dbsql/` | Dialect-specific database catalog queries, completion, pagination, row edits and DDL from rank 36 |
+| `languageregistry/` | Embedded language definitions, file type detection, framework markers, and the revisioned plugin language overlay from rank 67 |
 | `toolregistry/` | Installable tool declarations, release asset selection, fallback methods and bundled artifacts from rank 80 |
 | `rust_ports.json` | Exact Rust function/declaration/comment inventory and source provenance |
 | Each Rust module’s `translation.json` | Source functions mapped to actual V definitions; reviewed browser-only exclusions and external placeholders are identified separately |
@@ -114,8 +116,8 @@ implementation remain part of its translation and audit. Ranks 4–6 add 515
 function bodies and 1,089 comments. Ranks 7–9 add 470 named functions and 967
 comments. Ranks 10–12 add 605 named functions/signatures and 518 comments.
 The completed ports at ranks 13, 14, 15 add 359 named functions and
-931 comments. Ranks 36 and 80 add 75 named functions and 165 comments. The Rust
-inventory contains **2,638 named functions/signatures and 4,504 comments**.
+931 comments. Ranks 36, 67 and 80 add 136 named functions and 232 comments. The
+Rust inventory contains **2,699 named functions/signatures and 4,571 comments**.
 Twelve browser-only functions/tests
 from rank 7 are documented UI exclusions; they are not counted as translated
 bodies. Four WebKit-only helper declarations are excluded on the same basis.

@@ -1,5 +1,18 @@
 # Validation of ranked Rust sources
 
+## Rank 67
+
+The `languageregistry` type check, full build, and smoke program passed with
+`-ownership -no-skip-unused` on macOS. The 92 embedded TOML definitions match
+the pinned checkout byte for byte. The 42 native regression cases include
+the 38 upstream scenarios and cover file detection, framework roots, user
+overrides, and plugin revisions. The suite also passed with `-gc none`.
+
+The ownership fixtures exercise cloning a configuration before transfer,
+rejection of moved configuration reuse, and the ownership-mode module guard.
+The LSP routing and tool registry suites exercise the new shared marker and
+language-definition code through their normal entry points.
+
 ## Rank 80
 
 The `toolregistry` type check, full build, smoke program, and runtime tests
@@ -26,7 +39,7 @@ The `dbsql` port was checked on macOS using V 0.5.2 at
 - A differential run against the pinned Rust source returned byte-identical
   text for 220 cases across the seven SQL dialects.
 
-## Current completed ports
+## Ranks 13–15
 
 The completed ports at ranks 13, 14, 15 were checked from the integrated main
 checkout on **2026-12-01** using unmodified V compiler
@@ -43,8 +56,8 @@ to `37e2e250e935cbf0f8db9d00535bae027d5045f3`; `top100.txt` is unchanged.
 | 14 | `coresettings` | 86 / 86 | 84 | 476 / 476 |
 | 15 | `dapmanager` | 112 / 112 | 34 | 311 / 311 |
 
-These ports add **8,860 Rust lines, 359 named functions and
-931 comments**. The complete Rust inventory now contains
+These ports added **8,860 Rust lines, 359 named functions and
+931 comments**. At that checkpoint, the Rust inventory contained
 **2,563 named functions/signatures and 4,339 comments**.
 The 12 reviewed browser-only function exclusions remain confined to rank 7.
 Inventory includes test-only helpers and abstract signatures where present;
