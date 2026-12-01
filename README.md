@@ -1,14 +1,14 @@
 # OpenIDEA in V
 
-This repository translates 20 selected files in the size-ranked Rust/TypeScript sources of
+This repository translates 21 selected files in the size-ranked Rust/TypeScript sources of
 [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) at commit
 [`37e2e250e935cbf0f8db9d00535bae027d5045f3`](https://github.com/l0ng-ai/openidea/commit/37e2e250e935cbf0f8db9d00535bae027d5045f3)
 to native V. The exact selected sources and ranks are listed below.
 
-Together they contain 78,210 source lines. Their native modules are
+Together they contain 79,961 source lines. Their native modules are
 `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
-`vcscommands`, `coresettings`, `dapmanager`, `dbsql`, `languageregistry`, `toolregistry`,
+`vcscommands`, `coresettings`, `dapmanager`, `dbsql`, `gradlemodel`, `languageregistry`, `toolregistry`,
 `pluginsandbox`, `javacbuild`.
 All require `v -ownership`. Browser-only WebKit/WebView2 setup from rank 7
 is explicitly excluded under the native `ui2` requirement; its original comments
@@ -49,6 +49,7 @@ harnesses. The pinned checkout has **2,886 eligible files** after excluding
 | 14 | 120,074 | 2,792 | `crates/ide-core/src/settings.rs` |
 | 15 | 114,616 | 2,618 | `crates/ide-dap/src/lib.rs` |
 | 36 | 84,912 | 1,568 | `crates/ide-db/src/sql.rs` |
+| 60 | 71,467 | 1,751 | `crates/ide-build/src/gradle.rs` |
 | 67 | 68,963 | 1,525 | `crates/ide-language/src/registry.rs` |
 | 80 | 63,271 | 1,598 | `crates/ide-tools/src/registry.rs` |
 | 94 | 55,716 | 1,205 | `crates/ide-plugin/src/sandbox.rs` |
@@ -96,6 +97,7 @@ for repeatable generation and independent audits.
 | `coresettings/` | Complete settings data and defaults, strict JSON codecs, tolerant field readers, theme migration, tool and formatter lookup, Maven options and project exclusions from rank 14 |
 | `dapmanager/` | Debugger launch and configuration, owner-scoped breakpoints, session lifecycle and cancellation, stack and variable requests, stepping, memory and JVM service coordination from rank 15 |
 | `dbsql/` | Dialect-specific database catalog queries, completion, pagination, row edits and DDL from rank 36 |
+| `gradlemodel/` | Gradle build discovery, project linkage, script parsing and sync model data from rank 60 |
 | `languageregistry/` | Embedded language definitions, file type detection, framework markers, and the revisioned plugin language overlay from rank 67 |
 | `toolregistry/` | Installable tool declarations, release asset selection, fallback methods and bundled artifacts from rank 80 |
 | `pluginsandbox/` | Plugin filesystem capability checks, project path confinement, and bounded reads from rank 94 |
@@ -122,8 +124,8 @@ function bodies and 1,089 comments. Ranks 7–9 add 470 named functions and 967
 comments. Ranks 10–12 add 605 named functions/signatures and 518 comments.
 The completed ports at ranks 13, 14, 15 add 359 named functions and
 931 comments. Ranks 36, 67 and 80 add 136 named functions and 232 comments. Ranks
-94 and 97 add 102 functions and 204 comments. The Rust inventory contains
-**2,801 named functions/signatures and 4,775 comments**.
+60, 94 and 97 add 182 functions and 315 comments. The Rust inventory contains
+**2,881 named functions/signatures and 4,886 comments**.
 Twelve browser-only functions/tests
 from rank 7 are documented UI exclusions; they are not counted as translated
 bodies. Four WebKit-only helper declarations are excluded on the same basis.

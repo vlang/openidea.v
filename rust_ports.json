@@ -93700,6 +93700,2477 @@
       ]
     },
     {
+      "module": "gradlemodel",
+      "rank": 60,
+      "source": "crates/ide-build/src/gradle.rs",
+      "snapshot": "reference/ide_build_gradle.rs",
+      "bytes": 71467,
+      "lines": 1751,
+      "sha256": "545e638b6714796ae91a5157e51fd910f757ff9df0ec29145807e42737a2135c",
+      "summary": {
+        "functions": 80,
+        "function_bodies": 80,
+        "abstract_functions": 0,
+        "test_functions": 30,
+        "production_functions": 50,
+        "nested_functions": 0,
+        "comments": 111,
+        "declarations": {
+          "const": 7,
+          "enum": 1,
+          "mod": 1,
+          "static": 1,
+          "struct": 7,
+          "type": 1
+        }
+      },
+      "functions": [
+        {
+          "id": "L65:task",
+          "name": "task",
+          "line": 65,
+          "end_line": 67,
+          "has_body": true,
+          "signature": "fn task(group: &str, name: &str) -> GradleTask",
+          "body_sha256": "5d27a737ad7562c7a10d6c3223a1828cbbb34dd8028fbcc6bad06580c882ec88",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "task",
+          "is_test": false
+        },
+        {
+          "id": "L70:strip_comments",
+          "name": "strip_comments",
+          "line": 70,
+          "end_line": 113,
+          "has_body": true,
+          "signature": "fn strip_comments(text: &str) -> String",
+          "body_sha256": "e54cdbbb1f6f94ed4ea965985d1c42db38fe454db5a5a7f854de9124ba77fff6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "strip_comments",
+          "is_test": false
+        },
+        {
+          "id": "L116:literals",
+          "name": "literals",
+          "line": 116,
+          "end_line": 125,
+          "has_body": true,
+          "signature": "fn literals(s: &str) -> Vec<String>",
+          "body_sha256": "70a4e1103714bc3f5ea7a700066527927c9946a8a5ea6b2daca9d26c7e5c6bc6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "literals",
+          "is_test": false
+        },
+        {
+          "id": "L129:include_args",
+          "name": "include_args",
+          "line": 129,
+          "end_line": 141,
+          "has_body": true,
+          "signature": "fn include_args(after: &str) -> Vec<String>",
+          "body_sha256": "f4c8f7bda395c1e45250043f0bfe99f5fdbed66a53a9d9a3eae334f941dd2cd3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "include_args",
+          "is_test": false
+        },
+        {
+          "id": "L156:parse_settings",
+          "name": "parse_settings",
+          "line": 156,
+          "end_line": 210,
+          "has_body": true,
+          "signature": "pub fn parse_settings(text: &str) -> Settings",
+          "body_sha256": "43406a3bbba17ae83e1cc727f37ba553feb9bf1c3e8de130325790b75d9de5bc",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_settings",
+          "is_test": false
+        },
+        {
+          "id": "L213:normalize",
+          "name": "normalize",
+          "line": 213,
+          "end_line": 225,
+          "has_body": true,
+          "signature": "pub(crate) fn normalize(p: &Path) -> PathBuf",
+          "body_sha256": "8233956c1f7adfe4505a8ea6a0086cb0eda5e4a7c40783a7125a61e9adbf7647",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "normalize",
+          "is_test": false
+        },
+        {
+          "id": "L228:build_dir",
+          "name": "build_dir",
+          "line": 228,
+          "end_line": 230,
+          "has_body": true,
+          "signature": "pub fn build_dir(root: &Path) -> Option<PathBuf>",
+          "body_sha256": "8e6c3d4517928cd86ac147a7db4701f7efde23cb4d928d5e31f432a02896902e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "build_dir",
+          "is_test": false
+        },
+        {
+          "id": "L242:build_dirs",
+          "name": "build_dirs",
+          "line": 242,
+          "end_line": 251,
+          "has_body": true,
+          "signature": "fn build_dirs(root: &Path) -> Vec<PathBuf>",
+          "body_sha256": "442a6594383c63bd1d1b84b3b04271a3c9be5419c7fbf6f03d33dd04dcc1564d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "build_dirs",
+          "is_test": false
+        },
+        {
+          "id": "L253:cached_build_dirs",
+          "name": "cached_build_dirs",
+          "line": 253,
+          "end_line": 259,
+          "has_body": true,
+          "signature": "fn cached_build_dirs(root: &Path) -> Vec<PathBuf>",
+          "body_sha256": "31a153d50e6c95ed505d3534cdadd58ff237e97dcb9aa77a893b2d6cde86b1a0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "cached_build_dirs",
+          "is_test": false
+        },
+        {
+          "id": "L263:forget_build_dirs",
+          "name": "forget_build_dirs",
+          "line": 263,
+          "end_line": 267,
+          "has_body": true,
+          "signature": "pub fn forget_build_dirs(root: &Path)",
+          "body_sha256": "0541bd7aecf7f99e21bc582f072891a9d3fdc0ba310cbdadaa3f91f3332a9686",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "forget_build_dirs",
+          "is_test": false
+        },
+        {
+          "id": "L269:wrapper",
+          "name": "wrapper",
+          "line": 269,
+          "end_line": 275,
+          "has_body": true,
+          "signature": "fn wrapper(dir: &Path) -> String",
+          "body_sha256": "872b28498913d299d81f4d05481aee00ba934cb7c1e3140741869ac594c3e7bf",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "wrapper",
+          "is_test": false
+        },
+        {
+          "id": "L277:rel",
+          "name": "rel",
+          "line": 277,
+          "end_line": 279,
+          "has_body": true,
+          "signature": "fn rel(root: &Path, p: &Path) -> String",
+          "body_sha256": "34bc893116808ebdfe8656abd5e680b3a3bbdc019f4c4b16169c845344ad976a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "rel",
+          "is_test": false
+        },
+        {
+          "id": "L282:default_tasks",
+          "name": "default_tasks",
+          "line": 282,
+          "end_line": 324,
+          "has_body": true,
+          "signature": "pub fn default_tasks(is_root: bool, script: &str) -> Vec<GradleTask>",
+          "body_sha256": "2f866ebff41353281425b8c7faf6d8d2daab6899095bc5e3d2648ceb37a16bd7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "default_tasks",
+          "is_test": false
+        },
+        {
+          "id": "L327:read_first",
+          "name": "read_first",
+          "line": 327,
+          "end_line": 329,
+          "has_body": true,
+          "signature": "fn read_first(d: &Path, names: &[&str]) -> Option<(String, String)>",
+          "body_sha256": "2161520dc2e8e4c8998c88acb94efb233dde97301cf48698c63c7cd8e9098a1c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "read_first",
+          "is_test": false
+        },
+        {
+          "id": "L333:project_at",
+          "name": "project_at",
+          "line": 333,
+          "end_line": 345,
+          "has_body": true,
+          "signature": "fn project_at(root: &Path, path: String, name: String, pdir: &Path) -> GradleProject",
+          "body_sha256": "291a25239e8da2e790fc7316030d7005404660f05d26780cac7ca60190df7069",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "project_at",
+          "is_test": false
+        },
+        {
+          "id": "L397:parse_reported_projects",
+          "name": "parse_reported_projects",
+          "line": 397,
+          "end_line": 399,
+          "has_body": true,
+          "signature": "pub fn parse_reported_projects(output: &str) -> Vec<ReportedProject>",
+          "body_sha256": "40dac15a181262ec4c5c9a5d2a0e738959c182118db4bfb1f89950f7dc110570",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_reported_projects",
+          "is_test": false
+        },
+        {
+          "id": "L402:reported_source_roots",
+          "name": "reported_source_roots",
+          "line": 402,
+          "end_line": 425,
+          "has_body": true,
+          "signature": "pub fn reported_source_roots(reported: &[ReportedProject]) -> Vec<(PathBuf, ReportedRoot, PathBuf)>",
+          "body_sha256": "9ef68d52b1cbade4a187e7afb51358114686be2ea721239f272976fe85c686f6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "reported_source_roots",
+          "is_test": false
+        },
+        {
+          "id": "L439:merge_reported_projects",
+          "name": "merge_reported_projects",
+          "line": 439,
+          "end_line": 467,
+          "has_body": true,
+          "signature": "pub fn merge_reported_projects(root: &Path, model: &mut GradleModel, reported: &[ReportedProject])",
+          "body_sha256": "8825d59eb79daab7d041dd1314e61c4ca4761ae08d7def863de6e56e0c3a353d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "merge_reported_projects",
+          "is_test": false
+        },
+        {
+          "id": "L471:external_roots",
+          "name": "external_roots",
+          "line": 471,
+          "end_line": 482,
+          "has_body": true,
+          "signature": "pub fn external_roots<'a>(root: &Path, dirs: impl IntoIterator<Item = &'a str>) -> Vec<PathBuf>",
+          "body_sha256": "c67669681a1ec1a262a73857edbfc7800ab74d811d85cdd1996699cecddc89d9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "external_roots",
+          "is_test": false
+        },
+        {
+          "id": "L484:load",
+          "name": "load",
+          "line": 484,
+          "end_line": 487,
+          "has_body": true,
+          "signature": "pub fn load(root: &Path) -> Option<GradleModel>",
+          "body_sha256": "53b93bb30fbf19a38097e7e70664f085d7f8269b523dc98329551cf6c0c5d05d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "load",
+          "is_test": false
+        },
+        {
+          "id": "L490:load_build",
+          "name": "load_build",
+          "line": 490,
+          "end_line": 515,
+          "has_body": true,
+          "signature": "pub fn load_build(root: &Path, dir: &Path) -> Option<GradleModel>",
+          "body_sha256": "722667b7eb7397e31778ad0711b324bb929626628c3ad4aff923bb0f3cb44ece",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "load_build",
+          "is_test": false
+        },
+        {
+          "id": "L518:normalize_linked_projects",
+          "name": "normalize_linked_projects",
+          "line": 518,
+          "end_line": 532,
+          "has_body": true,
+          "signature": "pub fn normalize_linked_projects(root: &Path, dirs: &[String]) -> ide_core::IdeResult<Vec<String>>",
+          "body_sha256": "9119bfe87fde7b8aa8ad732c23d275b627b123e4b731ffcbca417caf8c98cd11",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "normalize_linked_projects",
+          "is_test": false
+        },
+        {
+          "id": "L536:linked_project_key",
+          "name": "linked_project_key",
+          "line": 536,
+          "end_line": 541,
+          "has_body": true,
+          "signature": "pub fn linked_project_key(root: &Path, dir: &str) -> String",
+          "body_sha256": "35914131ae108c00bbd423f7238746d8a07b183e2248275de482bf2c6ad3aa5f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "linked_project_key",
+          "is_test": false
+        },
+        {
+          "id": "L544:linked_dirs",
+          "name": "linked_dirs",
+          "line": 544,
+          "end_line": 546,
+          "has_body": true,
+          "signature": "pub(crate) fn linked_dirs(root: &Path, settings: &ide_core::settings::GradleSettings) -> Vec<String>",
+          "body_sha256": "c554e3277ea5b1bfcb27c063e06e0b70e71f6ce727c1913ab904398db621d475",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "linked_dirs",
+          "is_test": false
+        },
+        {
+          "id": "L549:linked_dirs_cached",
+          "name": "linked_dirs_cached",
+          "line": 549,
+          "end_line": 551,
+          "has_body": true,
+          "signature": "pub(crate) fn linked_dirs_cached(root: &Path, settings: &ide_core::settings::GradleSettings) -> Vec<String>",
+          "body_sha256": "024bb4ed86419e0994c249efbd9ad5ded04e9adb6115e1801c66b409f446d9c5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "linked_dirs_cached",
+          "is_test": false
+        },
+        {
+          "id": "L553:linked_dirs_from",
+          "name": "linked_dirs_from",
+          "line": 553,
+          "end_line": 574,
+          "has_body": true,
+          "signature": "fn linked_dirs_from(\n    root: &Path,\n    settings: &ide_core::settings::GradleSettings,\n    discover: fn(&Path) -> Vec<PathBuf>,\n) -> Vec<String>",
+          "body_sha256": "00e464a767bc54f86af2a6f3f680ca295b1d9ba8bdf2f505289038d8d86bf1fc",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "linked_dirs_from",
+          "is_test": false
+        },
+        {
+          "id": "L576:load_linked",
+          "name": "load_linked",
+          "line": 576,
+          "end_line": 578,
+          "has_body": true,
+          "signature": "pub fn load_linked(root: &Path, settings: &ide_core::settings::GradleSettings) -> Vec<GradleModel>",
+          "body_sha256": "8de8e26a367a02c6efc4cd42d64ec0694401e628374f9faa22138c3decb29363",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "load_linked",
+          "is_test": false
+        },
+        {
+          "id": "L581:cache_dir",
+          "name": "cache_dir",
+          "line": 581,
+          "end_line": 587,
+          "has_body": true,
+          "signature": "pub fn cache_dir(cache: &Path, build_dir: &str) -> PathBuf",
+          "body_sha256": "87787ba07df382300dfd2f956eafcec801b9ffdc929083b77e5650b70a660259",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "cache_dir",
+          "is_test": false
+        },
+        {
+          "id": "L590:script_java_version",
+          "name": "script_java_version",
+          "line": 590,
+          "end_line": 603,
+          "has_body": true,
+          "signature": "pub fn script_java_version(text: &str) -> Option<u32>",
+          "body_sha256": "0557119120d7111208206fbc0f56d8251588deb3eda7c0f52c4e0dded8377c55",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "script_java_version",
+          "is_test": false
+        },
+        {
+          "id": "L622:is_dependency_configuration",
+          "name": "is_dependency_configuration",
+          "line": 622,
+          "end_line": 631,
+          "has_body": true,
+          "signature": "fn is_dependency_configuration(name: &str) -> bool",
+          "body_sha256": "b7d488d956350712e88a561782ec213ba5c5aaed4e784129fb610fe97f24ac43",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_dependency_configuration",
+          "is_test": false
+        },
+        {
+          "id": "L638:script_dependencies",
+          "name": "script_dependencies",
+          "line": 638,
+          "end_line": 673,
+          "has_body": true,
+          "signature": "pub fn script_dependencies(text: &str, properties: &BTreeMap<String, String>) -> Vec<(String, String, String)>",
+          "body_sha256": "99d0adcb5aba6ac5511de1658484fa2133e60afd9ab9373f9cc8e3a5e9c27875",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "script_dependencies",
+          "is_test": false
+        },
+        {
+          "id": "L676:statements",
+          "name": "statements",
+          "line": 676,
+          "end_line": 694,
+          "has_body": true,
+          "signature": "fn statements(line: &str) -> Vec<&str>",
+          "body_sha256": "c8a765676d07d4e3eaad8a437fa88cca3e75466b84dd501db246078ee1ca517c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "statements",
+          "is_test": false
+        },
+        {
+          "id": "L698:applied_scripts",
+          "name": "applied_scripts",
+          "line": 698,
+          "end_line": 725,
+          "has_body": true,
+          "signature": "pub fn applied_scripts(text: &str) -> Vec<String>",
+          "body_sha256": "623c1391cc90500c0146cf4c1c51c9d3a529687611323977a115f5d570fa2620",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "applied_scripts",
+          "is_test": false
+        },
+        {
+          "id": "L728:script_properties",
+          "name": "script_properties",
+          "line": 728,
+          "end_line": 772,
+          "has_body": true,
+          "signature": "pub fn script_properties(text: &str) -> BTreeMap<String, String>",
+          "body_sha256": "dc83aca426f14fe9fdb0a80cfb3942236450920ca2fd383ae1f59dfe2d7f5be9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "script_properties",
+          "is_test": false
+        },
+        {
+          "id": "L774:file_properties",
+          "name": "file_properties",
+          "line": 774,
+          "end_line": 788,
+          "has_body": true,
+          "signature": "pub(crate) fn file_properties(build_dir: &Path) -> BTreeMap<String, String>",
+          "body_sha256": "328ddeff82ff0fc54ec5aeaa0efe83301f9426443e32fba5c7c7cace28f0b523",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "file_properties",
+          "is_test": false
+        },
+        {
+          "id": "L792:scripts_of",
+          "name": "scripts_of",
+          "line": 792,
+          "end_line": 821,
+          "has_body": true,
+          "signature": "pub fn scripts_of(root: &Path, project_dir: &Path, build_dir: &Path, build_file: &Path) -> Vec<(PathBuf, String)>",
+          "body_sha256": "6df821ebc354761731b4b3237e8f351938d38e5f7e29dc32caff0e2a20af1872",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "scripts_of",
+          "is_test": false
+        },
+        {
+          "id": "L824:resolve_script",
+          "name": "resolve_script",
+          "line": 824,
+          "end_line": 848,
+          "has_body": true,
+          "signature": "fn resolve_script(spec: &str, script: &Path, project_dir: &Path, build_dir: &Path) -> Option<PathBuf>",
+          "body_sha256": "dba48fc45458693b2748ebf7ad0aaf0de9e87631799cfba102c84a94d713f17a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_script",
+          "is_test": false
+        },
+        {
+          "id": "L850:project_build_dir",
+          "name": "project_build_dir",
+          "line": 850,
+          "end_line": 853,
+          "has_body": true,
+          "signature": "pub(crate) fn project_build_dir(root: &Path, model: &GradleModel, project: &GradleProject) -> PathBuf",
+          "body_sha256": "aacd838713789704637e602b2991e6f73f27529e9ffa1a322290fb28e3e7b319",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "project_build_dir",
+          "is_test": false
+        },
+        {
+          "id": "L857:interpolate",
+          "name": "interpolate",
+          "line": 857,
+          "end_line": 910,
+          "has_body": true,
+          "signature": "fn interpolate(value: &str, properties: &BTreeMap<String, String>) -> String",
+          "body_sha256": "75e871116479f0d93e6c5f58b8f9c37c715740f75af3c44f9752b1143bc174a1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "interpolate",
+          "is_test": false
+        },
+        {
+          "id": "L913:starts_word",
+          "name": "starts_word",
+          "line": 913,
+          "end_line": 915,
+          "has_body": true,
+          "signature": "fn starts_word(text: &str, index: usize) -> bool",
+          "body_sha256": "7cdc0eab119f604abcff5b412ff9076478f8b88b9916f184f49d1182bc41b5f1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "starts_word",
+          "is_test": false
+        },
+        {
+          "id": "L918:code_words",
+          "name": "code_words",
+          "line": 918,
+          "end_line": 934,
+          "has_body": true,
+          "signature": "fn code_words(text: &str) -> Vec<(usize, &str)>",
+          "body_sha256": "6ba105e8a9f740bd1e5eef4199f5d1777ed950489f9a547f6b2e5a31c9ffde4c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "code_words",
+          "is_test": false
+        },
+        {
+          "id": "L936:identifier",
+          "name": "identifier",
+          "line": 936,
+          "end_line": 939,
+          "has_body": true,
+          "signature": "fn identifier(text: &str) -> (&str, &str)",
+          "body_sha256": "a1163b829f4897a1a350ec443881b1a3380ff26e918dbf35413796953fe4a621",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "identifier",
+          "is_test": false
+        },
+        {
+          "id": "L941:assigned_literal",
+          "name": "assigned_literal",
+          "line": 941,
+          "end_line": 947,
+          "has_body": true,
+          "signature": "fn assigned_literal(text: &str) -> Option<String>",
+          "body_sha256": "4cbecc439eac854c8ea2c42b9d71efaa8f0b0090003ef7b0633ef33d9527dad3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "assigned_literal",
+          "is_test": false
+        },
+        {
+          "id": "L950:literal",
+          "name": "literal",
+          "line": 950,
+          "end_line": 970,
+          "has_body": true,
+          "signature": "fn literal(s: &str) -> Option<(String, usize)>",
+          "body_sha256": "c73fd44d92f90d61738aa6ec7753dee85e52c6320e6ae93ce7084504b720d27c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "literal",
+          "is_test": false
+        },
+        {
+          "id": "L973:matching_brace",
+          "name": "matching_brace",
+          "line": 973,
+          "end_line": 993,
+          "has_body": true,
+          "signature": "fn matching_brace(text: &str) -> Option<usize>",
+          "body_sha256": "e04151cb3d787fdffbadd51ec3de90b0c290f789f5d66bddc1676bb30964ec32",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "matching_brace",
+          "is_test": false
+        },
+        {
+          "id": "L996:assignments",
+          "name": "assignments",
+          "line": 996,
+          "end_line": 1005,
+          "has_body": true,
+          "signature": "fn assignments(text: &str) -> Vec<(String, String)>",
+          "body_sha256": "6ac6ac29b2e9313ed77389f8b33b918945bef9923b298aeb8b84ade9f0b9139b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "assignments",
+          "is_test": false
+        },
+        {
+          "id": "L1008:build_files",
+          "name": "build_files",
+          "line": 1008,
+          "end_line": 1043,
+          "has_body": true,
+          "signature": "pub fn build_files(root: &Path, model: &GradleModel) -> Vec<PathBuf>",
+          "body_sha256": "a98f098e228125571827672d5bffae440242275f8a265b2e0f3c022da6192129",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "build_files",
+          "is_test": false
+        },
+        {
+          "id": "L1047:script_fingerprint",
+          "name": "script_fingerprint",
+          "line": 1047,
+          "end_line": 1049,
+          "has_body": true,
+          "signature": "pub(crate) fn script_fingerprint(text: &str) -> String",
+          "body_sha256": "a5a89c09bc56af1bf05c2aaa9878612a13c1d9500bd963a2abea7886855b6b4d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "script_fingerprint",
+          "is_test": false
+        },
+        {
+          "id": "L1053:parse_tasks",
+          "name": "parse_tasks",
+          "line": 1053,
+          "end_line": 1087,
+          "has_body": true,
+          "signature": "pub fn parse_tasks(output: &str) -> Vec<(String, GradleTask)>",
+          "body_sha256": "11dfcf7240ad3f3dda89f978db805344516fce2c35df5aa83f8908af5c1408c8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_tasks",
+          "is_test": false
+        },
+        {
+          "id": "L1090:has_war_plugin",
+          "name": "has_war_plugin",
+          "line": 1090,
+          "end_line": 1093,
+          "has_body": true,
+          "signature": "pub(crate) fn has_war_plugin(script: &str) -> bool",
+          "body_sha256": "1dc6e08d29df699f8e039cc82b7251895a87ac3db72f4de66e382b9ba9c95ef9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "has_war_plugin",
+          "is_test": false
+        },
+        {
+          "id": "L1098:discovered_builds_are_reused_until_forgotten",
+          "name": "discovered_builds_are_reused_until_forgotten",
+          "line": 1098,
+          "end_line": 1116,
+          "has_body": true,
+          "signature": "#[test]\n    fn discovered_builds_are_reused_until_forgotten()",
+          "body_sha256": "a994ce8d32d79980d198df456ab89431003e55474e0dba4f7dbfb516dd8d0c7f",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::discovered_builds_are_reused_until_forgotten",
+          "is_test": true
+        },
+        {
+          "id": "L1119:default_linkage_discovers_all_shallow_builds",
+          "name": "default_linkage_discovers_all_shallow_builds",
+          "line": 1119,
+          "end_line": 1153,
+          "has_body": true,
+          "signature": "#[test]\n    fn default_linkage_discovers_all_shallow_builds()",
+          "body_sha256": "2c8486647a7a7c437540377ed5a85cd1b40daa14fbd29a6120539a4ad9ea835c",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::default_linkage_discovers_all_shallow_builds",
+          "is_test": true
+        },
+        {
+          "id": "L1157:default_linkage_does_not_follow_symlinks",
+          "name": "default_linkage_does_not_follow_symlinks",
+          "line": 1157,
+          "end_line": 1165,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn default_linkage_does_not_follow_symlinks()",
+          "body_sha256": "2dbd8ae9b4628af7f05eaa47f43e031a76bbb3bf91876590172a620df40269b7",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::default_linkage_does_not_follow_symlinks",
+          "is_test": true
+        },
+        {
+          "id": "L1168:a_path_from_the_ui_finds_the_saved_link",
+          "name": "a_path_from_the_ui_finds_the_saved_link",
+          "line": 1168,
+          "end_line": 1189,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_path_from_the_ui_finds_the_saved_link()",
+          "body_sha256": "0f9fd5c8dd44b83d360c9ce061407c4b2607cc031736534f1790793ef28e3f73",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::a_path_from_the_ui_finds_the_saved_link",
+          "is_test": true
+        },
+        {
+          "id": "L1192:explicit_linkage_preserves_default_discovery_and_can_unlink_every_build",
+          "name": "explicit_linkage_preserves_default_discovery_and_can_unlink_every_build",
+          "line": 1192,
+          "end_line": 1214,
+          "has_body": true,
+          "signature": "#[test]\n    fn explicit_linkage_preserves_default_discovery_and_can_unlink_every_build()",
+          "body_sha256": "16121ffd272a57c4130b37f0bb29deb0b38bc955d455d1e1e76241f4275eba7d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::explicit_linkage_preserves_default_discovery_and_can_unlink_every_build",
+          "is_test": true
+        },
+        {
+          "id": "L1218:linked_directories_deduplicate_symlinks_and_keep_external_builds",
+          "name": "linked_directories_deduplicate_symlinks_and_keep_external_builds",
+          "line": 1218,
+          "end_line": 1228,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn linked_directories_deduplicate_symlinks_and_keep_external_builds()",
+          "body_sha256": "421ae4569bca932e14520065b4f51eaca3a323ccdd693b5c9bc05bfd3d27b130",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::linked_directories_deduplicate_symlinks_and_keep_external_builds",
+          "is_test": true
+        },
+        {
+          "id": "L1230:script_dependencies_read_string_and_map_notations",
+          "name": "script_dependencies_read_string_and_map_notations",
+          "line": 1230,
+          "end_line": 1259,
+          "has_body": true,
+          "signature": "#[test]\n    fn script_dependencies_read_string_and_map_notations()",
+          "body_sha256": "5528ef45495682c3918f3122498cd73b1dfc8ce648e0aea54f2e83c6edc16d3d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::script_dependencies_read_string_and_map_notations",
+          "is_test": true
+        },
+        {
+          "id": "L1262:applied_scripts_read_groovy_and_kotlin_forms",
+          "name": "applied_scripts_read_groovy_and_kotlin_forms",
+          "line": 1262,
+          "end_line": 1281,
+          "has_body": true,
+          "signature": "#[test]\n    fn applied_scripts_read_groovy_and_kotlin_forms()",
+          "body_sha256": "24a4699504507b258a30db8b5c5b636eca44b814864c96664a3593aca7eb0cc6",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::applied_scripts_read_groovy_and_kotlin_forms",
+          "is_test": true
+        },
+        {
+          "id": "L1284:ext_values_fill_in_dependency_versions",
+          "name": "ext_values_fill_in_dependency_versions",
+          "line": 1284,
+          "end_line": 1312,
+          "has_body": true,
+          "signature": "#[test]\n    fn ext_values_fill_in_dependency_versions()",
+          "body_sha256": "40d0fd0b30ae6c94f2866de448186dd753cb0ea387d5bc838509bdd9a6f87820",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::ext_values_fill_in_dependency_versions",
+          "is_test": true
+        },
+        {
+          "id": "L1315:extra_properties_support_brackets_and_kotlin_delegates",
+          "name": "extra_properties_support_brackets_and_kotlin_delegates",
+          "line": 1315,
+          "end_line": 1330,
+          "has_body": true,
+          "signature": "#[test]\n    fn extra_properties_support_brackets_and_kotlin_delegates()",
+          "body_sha256": "fab33e1c8151af8a03362ef194d8821db268ffa9663dd9ff78464b92d399ef2b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::extra_properties_support_brackets_and_kotlin_delegates",
+          "is_test": true
+        },
+        {
+          "id": "L1333:parsers_ignore_apply_and_ext_inside_strings",
+          "name": "parsers_ignore_apply_and_ext_inside_strings",
+          "line": 1333,
+          "end_line": 1341,
+          "has_body": true,
+          "signature": "#[test]\n    fn parsers_ignore_apply_and_ext_inside_strings()",
+          "body_sha256": "0469491e7e017cff6fdea3ca56368b44dbef434b4fa969824b696a07dcf8c8e8",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::parsers_ignore_apply_and_ext_inside_strings",
+          "is_test": true
+        },
+        {
+          "id": "L1344:dependency_statements_preserve_interpolation_and_escaped_quotes",
+          "name": "dependency_statements_preserve_interpolation_and_escaped_quotes",
+          "line": 1344,
+          "end_line": 1359,
+          "has_body": true,
+          "signature": "#[test]\n    fn dependency_statements_preserve_interpolation_and_escaped_quotes()",
+          "body_sha256": "d0be92afb766992795e309900f48651fcf620d0e27636bf902e719301cdc4cbd",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::dependency_statements_preserve_interpolation_and_escaped_quotes",
+          "is_test": true
+        },
+        {
+          "id": "L1362:dependency_versions_skip_unresolved_names_and_expressions",
+          "name": "dependency_versions_skip_unresolved_names_and_expressions",
+          "line": 1362,
+          "end_line": 1372,
+          "has_body": true,
+          "signature": "#[test]\n    fn dependency_versions_skip_unresolved_names_and_expressions()",
+          "body_sha256": "e8c36fca6362a6b82d7bb1deabfa64e6639752eb113fd6ce54a84f4d3b8b7e7a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::dependency_versions_skip_unresolved_names_and_expressions",
+          "is_test": true
+        },
+        {
+          "id": "L1375:extra_property_references_support_qualified_and_bracket_access",
+          "name": "extra_property_references_support_qualified_and_bracket_access",
+          "line": 1375,
+          "end_line": 1384,
+          "has_body": true,
+          "signature": "#[test]\n    fn extra_property_references_support_qualified_and_bracket_access()",
+          "body_sha256": "484d29728e5cc29908666049eb7b7b3d513d235706c5402781af80a4d74d59d9",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::extra_property_references_support_qualified_and_bracket_access",
+          "is_test": true
+        },
+        {
+          "id": "L1387:applied_scripts_are_read_recursively_and_survive_cycles",
+          "name": "applied_scripts_are_read_recursively_and_survive_cycles",
+          "line": 1387,
+          "end_line": 1401,
+          "has_body": true,
+          "signature": "#[test]\n    fn applied_scripts_are_read_recursively_and_survive_cycles()",
+          "body_sha256": "ed4c65416cdc704dd33af5823a520e94d61686aae746d7ae9d0d74042ff52e4a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::applied_scripts_are_read_recursively_and_survive_cycles",
+          "is_test": true
+        },
+        {
+          "id": "L1404:applied_paths_prefer_the_project_directory",
+          "name": "applied_paths_prefer_the_project_directory",
+          "line": 1404,
+          "end_line": 1415,
+          "has_body": true,
+          "signature": "#[test]\n    fn applied_paths_prefer_the_project_directory()",
+          "body_sha256": "6271caf5f08cd7ad77f2b69df506897376167f986f1cef9176ef0386da3886a8",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::applied_paths_prefer_the_project_directory",
+          "is_test": true
+        },
+        {
+          "id": "L1418:nested_applied_paths_are_relative_to_the_project_directory",
+          "name": "nested_applied_paths_are_relative_to_the_project_directory",
+          "line": 1418,
+          "end_line": 1428,
+          "has_body": true,
+          "signature": "#[test]\n    fn nested_applied_paths_are_relative_to_the_project_directory()",
+          "body_sha256": "044ad97333129bfdf0d1a9eef3ae548b936acbfcb9a27ee14460ddf3d070e52c",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::nested_applied_paths_are_relative_to_the_project_directory",
+          "is_test": true
+        },
+        {
+          "id": "L1431:applied_paths_fall_back_to_the_applying_script_directory",
+          "name": "applied_paths_fall_back_to_the_applying_script_directory",
+          "line": 1431,
+          "end_line": 1441,
+          "has_body": true,
+          "signature": "#[test]\n    fn applied_paths_fall_back_to_the_applying_script_directory()",
+          "body_sha256": "c4fc9f5cd6666fc49b6db7343647d08771ac43d5be0a2e115a150041d61c522b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::applied_paths_fall_back_to_the_applying_script_directory",
+          "is_test": true
+        },
+        {
+          "id": "L1444:applied_paths_resolve_gradle_directory_variables",
+          "name": "applied_paths_resolve_gradle_directory_variables",
+          "line": 1444,
+          "end_line": 1470,
+          "has_body": true,
+          "signature": "#[test]\n    fn applied_paths_resolve_gradle_directory_variables()",
+          "body_sha256": "0163938ae01c32957f573287395897540766b39259cf0636cd2455b30da7e18c",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::applied_paths_resolve_gradle_directory_variables",
+          "is_test": true
+        },
+        {
+          "id": "L1473:applied_scripts_skip_urls_and_missing_files",
+          "name": "applied_scripts_skip_urls_and_missing_files",
+          "line": 1473,
+          "end_line": 1486,
+          "has_body": true,
+          "signature": "#[test]\n    fn applied_scripts_skip_urls_and_missing_files()",
+          "body_sha256": "d49e2792b59252713449066e19097db9195da2223e5d34ca36ffc88d00271fa6",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::applied_scripts_skip_urls_and_missing_files",
+          "is_test": true
+        },
+        {
+          "id": "L1489:applied_scripts_deduplicate_self_application_and_path_aliases",
+          "name": "applied_scripts_deduplicate_self_application_and_path_aliases",
+          "line": 1489,
+          "end_line": 1500,
+          "has_body": true,
+          "signature": "#[test]\n    fn applied_scripts_deduplicate_self_application_and_path_aliases()",
+          "body_sha256": "4ad61e4f310d14e27271a8b7bcd0d2603ed174bb60df0ff067771c15f91f0829",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::applied_scripts_deduplicate_self_application_and_path_aliases",
+          "is_test": true
+        },
+        {
+          "id": "L1504:applied_scripts_deduplicate_symlink_cycles",
+          "name": "applied_scripts_deduplicate_symlink_cycles",
+          "line": 1504,
+          "end_line": 1510,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn applied_scripts_deduplicate_symlink_cycles()",
+          "body_sha256": "a6ea98fb4cb1ce8317bcae2b207b713c7cdd858e8539fe46e668746cb88ddbf8",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::applied_scripts_deduplicate_symlink_cycles",
+          "is_test": true
+        },
+        {
+          "id": "L1513:applied_script_traversal_bounds_depth_and_total_files",
+          "name": "applied_script_traversal_bounds_depth_and_total_files",
+          "line": 1513,
+          "end_line": 1524,
+          "has_body": true,
+          "signature": "#[test]\n    fn applied_script_traversal_bounds_depth_and_total_files()",
+          "body_sha256": "55efdeb337a5afca101879b8aa3dba229b95f8e3408ab4c97297daa21292d346",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::applied_script_traversal_bounds_depth_and_total_files",
+          "is_test": true
+        },
+        {
+          "id": "L1527:applied_scripts_use_their_composite_build_root",
+          "name": "applied_scripts_use_their_composite_build_root",
+          "line": 1527,
+          "end_line": 1544,
+          "has_body": true,
+          "signature": "#[test]\n    fn applied_scripts_use_their_composite_build_root()",
+          "body_sha256": "7a2473b801e89005bbe0894a85050c61c259a8942c2ca7c06802bb5d0ebb3f02",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::applied_scripts_use_their_composite_build_root",
+          "is_test": true
+        },
+        {
+          "id": "L1549:settings_scripts",
+          "name": "settings_scripts",
+          "line": 1549,
+          "end_line": 1567,
+          "has_body": true,
+          "signature": "#[test]\n    fn settings_scripts()",
+          "body_sha256": "55c94c638dc811277f715f12ba111e52b6c34b4522db460a763ac34420556e28",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::settings_scripts",
+          "is_test": true
+        },
+        {
+          "id": "L1570:settings_include_flat_and_project_dirs",
+          "name": "settings_include_flat_and_project_dirs",
+          "line": 1570,
+          "end_line": 1596,
+          "has_body": true,
+          "signature": "#[test]\n    fn settings_include_flat_and_project_dirs()",
+          "body_sha256": "7c898f485682dbe18b03d38d033dae2ec6837e0427849d912db19a2d53f1a1e3",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::settings_include_flat_and_project_dirs",
+          "is_test": true
+        },
+        {
+          "id": "L1599:loads_include_flat_siblings",
+          "name": "loads_include_flat_siblings",
+          "line": 1599,
+          "end_line": 1612,
+          "has_body": true,
+          "signature": "#[test]\n    fn loads_include_flat_siblings()",
+          "body_sha256": "a6d60e697301727f3569fab0765e36535d5173816523e19c4683df9688efce85",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::loads_include_flat_siblings",
+          "is_test": true
+        },
+        {
+          "id": "L1615:task_list_output",
+          "name": "task_list_output",
+          "line": 1615,
+          "end_line": 1656,
+          "has_body": true,
+          "signature": "#[test]\n    fn task_list_output()",
+          "body_sha256": "b5e711b898f28e240b1b764e73e698220991d6caa82a96b7ba4cbe8058d36cd0",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::task_list_output",
+          "is_test": true
+        },
+        {
+          "id": "L1659:loads_projects_and_default_tasks",
+          "name": "loads_projects_and_default_tasks",
+          "line": 1659,
+          "end_line": 1691,
+          "has_body": true,
+          "signature": "#[test]\n    fn loads_projects_and_default_tasks()",
+          "body_sha256": "f52c21a44f0b83e5d2c4f9719d1426ad9eb5a112a8ad006f5da62d36718901fa",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::loads_projects_and_default_tasks",
+          "is_test": true
+        },
+        {
+          "id": "L1694:merges_included_builds_and_build_src_by_identity_path",
+          "name": "merges_included_builds_and_build_src_by_identity_path",
+          "line": 1694,
+          "end_line": 1750,
+          "has_body": true,
+          "signature": "#[test]\n    fn merges_included_builds_and_build_src_by_identity_path()",
+          "body_sha256": "4394f3c57fc54385860825601877d82d5df5af89d3e0286a4fb83b9b3f4d46a7",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1096
+            }
+          ],
+          "qualified_name": "tests::merges_included_builds_and_build_src_by_identity_path",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L13:SETTINGS_FILES",
+          "name": "SETTINGS_FILES",
+          "kind": "const",
+          "line": 13,
+          "end_line": 13,
+          "attributes": [],
+          "signature": "pub const SETTINGS_FILES: &[&str] = &[\"settings.gradle.kts\", \"settings.gradle\"]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "SETTINGS_FILES",
+          "is_test": false
+        },
+        {
+          "id": "L14:BUILD_FILES",
+          "name": "BUILD_FILES",
+          "kind": "const",
+          "line": 14,
+          "end_line": 14,
+          "attributes": [],
+          "signature": "pub const BUILD_FILES: &[&str] = &[\"build.gradle.kts\", \"build.gradle\"]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "BUILD_FILES",
+          "is_test": false
+        },
+        {
+          "id": "L18:GradleModel",
+          "name": "GradleModel",
+          "kind": "struct",
+          "line": 18,
+          "end_line": 32,
+          "attributes": [
+            "[derive(Clone,Debug,Default,PartialEq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct GradleModel",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "GradleModel",
+          "is_test": false
+        },
+        {
+          "id": "L36:GradleProject",
+          "name": "GradleProject",
+          "kind": "struct",
+          "line": 36,
+          "end_line": 54,
+          "attributes": [
+            "[derive(Clone,Debug,Default,PartialEq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct GradleProject",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "GradleProject",
+          "is_test": false
+        },
+        {
+          "id": "L58:GradleTask",
+          "name": "GradleTask",
+          "kind": "struct",
+          "line": 58,
+          "end_line": 63,
+          "attributes": [
+            "[derive(Clone,Debug,Default,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct GradleTask",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "GradleTask",
+          "is_test": false
+        },
+        {
+          "id": "L145:Settings",
+          "name": "Settings",
+          "kind": "struct",
+          "line": 145,
+          "end_line": 152,
+          "attributes": [
+            "[derive(Debug,Default,PartialEq)]"
+          ],
+          "signature": "#[derive(Debug, Default, PartialEq)]\npub struct Settings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Settings",
+          "is_test": false
+        },
+        {
+          "id": "L235:BUILD_DIRS_TTL",
+          "name": "BUILD_DIRS_TTL",
+          "kind": "const",
+          "line": 235,
+          "end_line": 235,
+          "attributes": [],
+          "signature": "const BUILD_DIRS_TTL: Duration = Duration::from_secs(30)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "BUILD_DIRS_TTL",
+          "is_test": false
+        },
+        {
+          "id": "L237:BuildDirsCache",
+          "name": "BuildDirsCache",
+          "kind": "type",
+          "line": 237,
+          "end_line": 237,
+          "attributes": [],
+          "signature": "type BuildDirsCache = HashMap<PathBuf, (Instant, Vec<PathBuf>)>",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "BuildDirsCache",
+          "is_test": false
+        },
+        {
+          "id": "L239:BUILD_DIRS",
+          "name": "BUILD_DIRS",
+          "kind": "static",
+          "line": 239,
+          "end_line": 239,
+          "attributes": [],
+          "signature": "static BUILD_DIRS: Mutex<Option<BuildDirsCache>> = Mutex::new(None)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "BUILD_DIRS",
+          "is_test": false
+        },
+        {
+          "id": "L350:ReportedProject",
+          "name": "ReportedProject",
+          "kind": "struct",
+          "line": 350,
+          "end_line": 367,
+          "attributes": [
+            "[derive(Clone,Debug,Default,PartialEq,Serialize,Deserialize)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]\n#[serde(rename_all = \"camelCase\")]\npub struct ReportedProject",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "ReportedProject",
+          "is_test": false
+        },
+        {
+          "id": "L370:ReportedSourceSet",
+          "name": "ReportedSourceSet",
+          "kind": "struct",
+          "line": 370,
+          "end_line": 383,
+          "attributes": [
+            "[derive(Clone,Debug,Default,PartialEq,Serialize,Deserialize)]"
+          ],
+          "signature": "#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]\npub struct ReportedSourceSet",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "ReportedSourceSet",
+          "is_test": false
+        },
+        {
+          "id": "L387:ProcessedResources",
+          "name": "ProcessedResources",
+          "kind": "struct",
+          "line": 387,
+          "end_line": 392,
+          "attributes": [
+            "[derive(Clone,Debug,Default,PartialEq,Eq,Serialize,Deserialize)]"
+          ],
+          "signature": "#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]\npub struct ProcessedResources",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "ProcessedResources",
+          "is_test": false
+        },
+        {
+          "id": "L394:MODEL_LINE",
+          "name": "MODEL_LINE",
+          "kind": "const",
+          "line": 394,
+          "end_line": 394,
+          "attributes": [],
+          "signature": "const MODEL_LINE: &str = \"@openidea-model\\t\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MODEL_LINE",
+          "is_test": false
+        },
+        {
+          "id": "L429:ReportedRoot",
+          "name": "ReportedRoot",
+          "kind": "enum",
+          "line": 429,
+          "end_line": 435,
+          "attributes": [
+            "[derive(Clone,Copy,Debug,PartialEq,Eq)]"
+          ],
+          "signature": "#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub enum ReportedRoot",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "ReportedRoot",
+          "is_test": false
+        },
+        {
+          "id": "L606:DEPENDENCY_CONFIGURATIONS",
+          "name": "DEPENDENCY_CONFIGURATIONS",
+          "kind": "const",
+          "line": 606,
+          "end_line": 620,
+          "attributes": [],
+          "signature": "const DEPENDENCY_CONFIGURATIONS: &[&str] = &[\n    \"implementation\",\n    \"api\",\n    \"compileOnly\",\n    \"runtimeOnly\",\n    \"compileOnlyApi\",\n    \"annotationProcessor\",\n    \"kapt\",\n    \"ksp\",\n    \"compile\",\n    \"runtime\",\n    \"testCompile\",\n    \"testRuntime\",\n    \"developmentOnly\",\n]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "DEPENDENCY_CONFIGURATIONS",
+          "is_test": false
+        },
+        {
+          "id": "L793:MAX_SCRIPTS",
+          "name": "MAX_SCRIPTS",
+          "kind": "const",
+          "line": 793,
+          "end_line": 793,
+          "attributes": [],
+          "signature": "const MAX_SCRIPTS: usize = 256",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "scripts_of",
+              "line": 792
+            }
+          ],
+          "qualified_name": "scripts_of::MAX_SCRIPTS",
+          "is_test": false
+        },
+        {
+          "id": "L794:MAX_DEPTH",
+          "name": "MAX_DEPTH",
+          "kind": "const",
+          "line": 794,
+          "end_line": 794,
+          "attributes": [],
+          "signature": "const MAX_DEPTH: usize = 32",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "scripts_of",
+              "line": 792
+            }
+          ],
+          "qualified_name": "scripts_of::MAX_DEPTH",
+          "is_test": false
+        },
+        {
+          "id": "L1096:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 1096,
+          "end_line": 1751,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Gradle projects for the Gradle tool window: the project structure from",
+          "sha256": "49982f5be6e0095f31f18e57cd686ca1daa0112802099ec9fc9f616dbcddafe7"
+        },
+        {
+          "id": 2,
+          "line": 2,
+          "end_line": 2,
+          "kind": "line",
+          "text": "//! `settings.gradle(.kts)` (read statically) and the task list from",
+          "sha256": "7b8c5c3cd7ea233be5380c2cc551d71a6f9819af298523ee45d004478fe78145"
+        },
+        {
+          "id": 3,
+          "line": 3,
+          "end_line": 3,
+          "kind": "line",
+          "text": "//! `gradle tasks --all` (after a sync; until then the usual tasks of the",
+          "sha256": "1f1a5e10c9ab1cb5472c54142614fdf1adc85828794e5c63130b2ae24d8969ad"
+        },
+        {
+          "id": 4,
+          "line": 4,
+          "end_line": 4,
+          "kind": "line",
+          "text": "//! applied plugins are shown).",
+          "sha256": "1741f328ea15f2053cc95ba04574ea7244ce5c829e86890248758098c73e50bb"
+        },
+        {
+          "id": 5,
+          "line": 19,
+          "end_line": 19,
+          "kind": "line",
+          "text": "/// Project-relative directory of the build (where `settings.gradle` is); `\"\"` = project root.",
+          "sha256": "ba68c9b36b18ad9f29b1193b23271de4d9f83d3831b49d33db2af660a57c0c59"
+        },
+        {
+          "id": 6,
+          "line": 21,
+          "end_line": 21,
+          "kind": "line",
+          "text": "/// The root project first, then subprojects in `include` order.",
+          "sha256": "be038e451fd1a0018fc802713613d33b97af48a70d663c6a339cd7f776c8ac79"
+        },
+        {
+          "id": 7,
+          "line": 24,
+          "end_line": 24,
+          "kind": "line",
+          "text": "/// `gradlew` of the build (absolute), else `gradle`.",
+          "sha256": "5e872d702b08ee68e0a6451c68bdd5746a8ff1fe99a6f9934a4ca8a954c398e0"
+        },
+        {
+          "id": 8,
+          "line": 26,
+          "end_line": 26,
+          "kind": "line",
+          "text": "/// Environment for runs (`JAVA_HOME`); filled in by the shell.",
+          "sha256": "0bb0dd0b822c7557f68d9e7be982fc6efec2d7829a2c40583bb429b77b808ace"
+        },
+        {
+          "id": 9,
+          "line": 28,
+          "end_line": 28,
+          "kind": "line",
+          "text": "/// When the task list was last read from Gradle (Unix ms); `None` = static defaults.",
+          "sha256": "4f99f09f0181865c08f25257aa722a20318f6ca113d07177fb6c7b10b4d82c92"
+        },
+        {
+          "id": 10,
+          "line": 37,
+          "end_line": 37,
+          "kind": "line",
+          "text": "/// Gradle path: `:` for the root project, `:app`, `:libs:core`; for a project of a",
+          "sha256": "4536a63112d3b260b178ab6585b4ba4453ecc2ab6db88cefea90cafa462099a9"
+        },
+        {
+          "id": 11,
+          "line": 38,
+          "end_line": 38,
+          "kind": "line",
+          "text": "/// nested build its identity path (`:lib:core`), which addresses its tasks from the root.",
+          "sha256": "98315163bfaf8962e48ff7d3719b677adb1cc884e6bcea063d54006bf3d42106"
+        },
+        {
+          "id": 12,
+          "line": 41,
+          "end_line": 41,
+          "kind": "line",
+          "text": "/// Project-relative directory.",
+          "sha256": "752a336abeb83d90bdaf39604eeb053ec90364280d411474b6c9de2f64e66f3c"
+        },
+        {
+          "id": 13,
+          "line": 43,
+          "end_line": 43,
+          "kind": "line",
+          "text": "/// Project-relative build script, if any.",
+          "sha256": "0d01f1ce38b33dbfc1558f7b1ccd47761f48c270b06dbc965b73e83c3824f0bc"
+        },
+        {
+          "id": 14,
+          "line": 46,
+          "end_line": 46,
+          "kind": "line",
+          "text": "/// Configurations Gradle can resolve, or null before Gradle reports the project.",
+          "sha256": "6e49691514c5ecd9caa8f5261d1eb03836ccbbbf80eaa90e01ad336bc74156c1"
+        },
+        {
+          "id": 15,
+          "line": 50,
+          "end_line": 50,
+          "kind": "line",
+          "text": "/// Identity path of the nested build holding the project (`:lib` for `includeBuild`,",
+          "sha256": "72314a0e00a0ee5c9a5536072843f4817ccaee9deb9ee5fb1f990155961a32ef"
+        },
+        {
+          "id": 16,
+          "line": 51,
+          "end_line": 51,
+          "kind": "line",
+          "text": "/// `:buildSrc`); null for the opened build.",
+          "sha256": "5b3c95320af8b7ece2de13b274e3701d8c2424ac17217a94fa90f171a64922ca"
+        },
+        {
+          "id": 17,
+          "line": 60,
+          "end_line": 60,
+          "kind": "line",
+          "text": "/// Lower-case group (`build`, `build setup`, `other`).",
+          "sha256": "9340327e1d3cb7b472da6580f0b1dc7187968b7f6d0d8cbd0329a74740b0408f"
+        },
+        {
+          "id": 18,
+          "line": 69,
+          "end_line": 69,
+          "kind": "line",
+          "text": "/// A Groovy / Kotlin script with `//` and `/* */` comments removed.",
+          "sha256": "5b835b86e16b2b75b8bf2083e5006d9cf58c5fbc635feb601b70fa556fba61ca"
+        },
+        {
+          "id": 19,
+          "line": 115,
+          "end_line": 115,
+          "kind": "line",
+          "text": "/// Quoted string literals in `s`.",
+          "sha256": "16b5ceef575bf24b3ff07bbc7740fb7b48e1180f9bc68301b192d1e6db76221b"
+        },
+        {
+          "id": 20,
+          "line": 127,
+          "end_line": 127,
+          "kind": "line",
+          "text": "/// Arguments of `include(...)` (Kotlin) or `include 'a', 'b'` (Groovy, continued",
+          "sha256": "b9257aa32a65c71aa793f2b83bf095bab110f7c43ba17d74bdf4207ef6c15b0c"
+        },
+        {
+          "id": 21,
+          "line": 128,
+          "end_line": 128,
+          "kind": "line",
+          "text": "/// over lines that end with a comma).",
+          "sha256": "b95ffaf8e4c1718b096a3bdca9691de1df0359a10c46ed7d213497f17a5f42a1"
+        },
+        {
+          "id": 22,
+          "line": 143,
+          "end_line": 143,
+          "kind": "line",
+          "text": "/// What a settings script declares, read statically.",
+          "sha256": "10e41aa68809b494d248ca20628063edc99bd70d730fbccf4a59d21a0051eeaa"
+        },
+        {
+          "id": 23,
+          "line": 147,
+          "end_line": 147,
+          "kind": "line",
+          "text": "/// Included project paths (`:app`), in declaration order.",
+          "sha256": "100fbe98ff5bfb83674829792d9a3fefc81f3e8e73fb46ba40c4df1c96c47ab6"
+        },
+        {
+          "id": 24,
+          "line": 149,
+          "end_line": 149,
+          "kind": "line",
+          "text": "/// Project directories that differ from the default `<path>` under the build",
+          "sha256": "741d313952aa3df1f312abcb05220b5d6e5537c3268a3c08ed1563d14233ab11"
+        },
+        {
+          "id": 25,
+          "line": 150,
+          "end_line": 150,
+          "kind": "line",
+          "text": "/// dir, relative to it: `includeFlat` siblings and literal `projectDir = file(..)`.",
+          "sha256": "b23e1b8f60ec55c41275c0c97c08644ee870e01bfbe9972cabdb960cdb65a2a1"
+        },
+        {
+          "id": 26,
+          "line": 154,
+          "end_line": 154,
+          "kind": "line",
+          "text": "/// The included projects, root project name and directory overrides of a settings script.",
+          "sha256": "ca05a426ea92e54ee079b7a92a6b22d2f4e53f2792f465b5cbfbe25cea6bd92c"
+        },
+        {
+          "id": 27,
+          "line": 155,
+          "end_line": 155,
+          "kind": "line",
+          "text": "/// Interpolated (`\"$m\"`) names and directories cannot be read without Gradle and are skipped.",
+          "sha256": "3da5ecb192b85d8f3d9fec44ee2d0308becbf69e01f1ce8e52ba0edf9f173db4"
+        },
+        {
+          "id": 28,
+          "line": 184,
+          "end_line": 184,
+          "kind": "line",
+          "text": "// `includeFlat 'a'` is the sibling directory `../a` of the root project.",
+          "sha256": "3bee0719bab0a57f11fc5737bc2eeb4207efba4bc4f826d77b08dc0002a35c94"
+        },
+        {
+          "id": 29,
+          "line": 193,
+          "end_line": 193,
+          "kind": "line",
+          "text": "// `project(':a').projectDir = file('../a')`; a later assignment wins, as in Gradle.",
+          "sha256": "75d8ed654ba42286ab96b7fe0e8be6894e87b6c10297675619428d4a44a7289d"
+        },
+        {
+          "id": 30,
+          "line": 212,
+          "end_line": 212,
+          "kind": "line",
+          "text": "/// `a/b/../c` → `a/c`, without touching the filesystem.",
+          "sha256": "47145c110882b153431d5b897d905f50de5b0248122dc4d11267da1edd3b73e8"
+        },
+        {
+          "id": 31,
+          "line": 227,
+          "end_line": 227,
+          "kind": "line",
+          "text": "/// The first automatically discovered build, for callers operating on one build.",
+          "sha256": "d9f9d279ec79b2eacf62d13cc528293526a21117b44f48a4a8760fa9bc4a340c"
+        },
+        {
+          "id": 32,
+          "line": 232,
+          "end_line": 232,
+          "kind": "line",
+          "text": "/// How long [`cached_build_dirs`] reuses a walk. Project roots, content roots and the index",
+          "sha256": "37c01fa3c64d1d41707208ff66f991c1aa613aabb0e87997124321e836b62bf8"
+        },
+        {
+          "id": 33,
+          "line": 233,
+          "end_line": 233,
+          "kind": "line",
+          "text": "/// ask for the builds many times while a project opens; on a network share each walk is",
+          "sha256": "6d49f9dedf7185d8e7fa16272d5996ff268ec85a29174f943b3f64131f0ec6ad"
+        },
+        {
+          "id": 34,
+          "line": 234,
+          "end_line": 234,
+          "kind": "line",
+          "text": "/// thousands of round trips. A build file changing in a project calls [`forget_build_dirs`].",
+          "sha256": "fc57d7b6bd2b8c4d5a21273afabb1aca083d6ac8c1d3fea3f37a0a7c483f9973"
+        },
+        {
+          "id": 35,
+          "line": 241,
+          "end_line": 241,
+          "kind": "line",
+          "text": "/// Walks for builds now; the result also refreshes [`cached_build_dirs`].",
+          "sha256": "1faaa392a0c805844cc1ad28964eba841667a312ecd2a14ae9cb3b300b490681"
+        },
+        {
+          "id": 36,
+          "line": 261,
+          "end_line": 261,
+          "kind": "line",
+          "text": "/// Forgets the discovered Gradle builds of `root`, and of folders above or below it",
+          "sha256": "f1f100b58b156d5e4fdfc09b03aa9e307773680cfdf7098e1f14589a09e5db85"
+        },
+        {
+          "id": 37,
+          "line": 262,
+          "end_line": 262,
+          "kind": "line",
+          "text": "/// (after a build or settings script appeared, changed or was removed there).",
+          "sha256": "7bede4f1bb027e7ab19eeb5c118d9a3bed2ae31122b2a0abbec66e533b94d18f"
+        },
+        {
+          "id": 38,
+          "line": 281,
+          "end_line": 281,
+          "kind": "line",
+          "text": "/// The tasks Gradle's own plugins add, for display before the first sync.",
+          "sha256": "91b483cab026e922237cee10bdfa9dd95016032e52365f78eadb2cca89067f3e"
+        },
+        {
+          "id": 39,
+          "line": 326,
+          "end_line": 326,
+          "kind": "line",
+          "text": "/// Reads the Gradle build under `root` (no Gradle run), or `None` when there is none.",
+          "sha256": "39b4fd3a21a4f89754404ac9c19b202ed9ec19ac8649a7d31dac56fa679434ea"
+        },
+        {
+          "id": 40,
+          "line": 331,
+          "end_line": 331,
+          "kind": "line",
+          "text": "/// The project `path` in `pdir`, with the default tasks of its build script.",
+          "sha256": "203f373f0357667358a545df0d0ddab1b60fd7a0f068860c5dd945ac11299089"
+        },
+        {
+          "id": 41,
+          "line": 332,
+          "end_line": 332,
+          "kind": "line",
+          "text": "/// Outside `root` the directory stays absolute (`rel` falls back).",
+          "sha256": "880c5cf250c6a2c8c17ccd1059195b2ce8184614270c510e42039dd293d0b67a"
+        },
+        {
+          "id": 42,
+          "line": 347,
+          "end_line": 347,
+          "kind": "line",
+          "text": "/// A project as Gradle evaluated it (the sync's init script, `gradle-model.gradle`).",
+          "sha256": "9bcf07a7f32eaea91fdd1ed23dcfab98f204222a560abc6403d9cde936b31b17"
+        },
+        {
+          "id": 43,
+          "line": 352,
+          "end_line": 352,
+          "kind": "line",
+          "text": "/// Absolute, canonical.",
+          "sha256": "26d6239f401a3b922c90ae259747ba4ed2dc2591f9b5ea3f186430981dea3e3e"
+        },
+        {
+          "id": 44,
+          "line": 354,
+          "end_line": 354,
+          "kind": "line",
+          "text": "/// Absolute output folder (`layout.buildDirectory`).",
+          "sha256": "87811bd7232af886410d1e25689ff3a651da8a23a89290ef4b64ab76e8d681f0"
+        },
+        {
+          "id": 45,
+          "line": 361,
+          "end_line": 361,
+          "kind": "line",
+          "text": "/// Toolchain language version, else target compatibility.",
+          "sha256": "a123bb1e0e2f15e831ee9d565f2dd5cf7dbb6b8c9fac5f3692a083a38eea8f8c"
+        },
+        {
+          "id": 46,
+          "line": 364,
+          "end_line": 364,
+          "kind": "line",
+          "text": "/// Identity path of the nested build (included build, buildSrc) reporting the project.",
+          "sha256": "c3f371eaf5f1e8fe1331c2d2884ac5c50cba8809df10af86fdeccf7f8ab8b781"
+        },
+        {
+          "id": 47,
+          "line": 373,
+          "end_line": 373,
+          "kind": "line",
+          "text": "/// Absolute source folders (Java, Kotlin, Groovy, …), which need not exist.",
+          "sha256": "676fe934b077610edb45ab19419b05c3ec204c11035db04aff580fc38ba9e3dc"
+        },
+        {
+          "id": 48,
+          "line": 376,
+          "end_line": 376,
+          "kind": "line",
+          "text": "/// Absolute resource folders.",
+          "sha256": "ccd88ee4ab02c0e264ae4d27f579eef4908496151150faf25b74f0926c0c3617"
+        },
+        {
+          "id": 49,
+          "line": 379,
+          "end_line": 379,
+          "kind": "line",
+          "text": "/// Set when Gradle changes the resources while copying them (filters, `expand`, renames,",
+          "sha256": "e335a783ba782cbcb2745f5a65c39703755a6fcb1686f40090ee75c4ecf4bf7e"
+        },
+        {
+          "id": 50,
+          "line": 380,
+          "end_line": 380,
+          "kind": "line",
+          "text": "/// includes / excludes, extra sources), which the Java language server's copy does not.",
+          "sha256": "9e8fa0dbdfa908dd96dcb9964330ad9c6edd7648c3fd962a5f03127a4c429b44"
+        },
+        {
+          "id": 51,
+          "line": 385,
+          "end_line": 385,
+          "kind": "line",
+          "text": "/// The task that copies a source set's resources, and where it writes them.",
+          "sha256": "9ea88aba895628b39327aa8f5c6c672ad62066f78f5d86298f4bf1d56dd0739c"
+        },
+        {
+          "id": 52,
+          "line": 388,
+          "end_line": 388,
+          "kind": "line",
+          "text": "/// Task name in its project (`processResources`).",
+          "sha256": "a9853913d2c0e48efc9335ff242f79caa18ba9135133e457c72afdbe6be43caa"
+        },
+        {
+          "id": 53,
+          "line": 390,
+          "end_line": 390,
+          "kind": "line",
+          "text": "/// Absolute output folder.",
+          "sha256": "ee90f15a1a76f3f2baa278e2471cb61f37767632dc6aab44a03419ae37bcd197"
+        },
+        {
+          "id": 54,
+          "line": 396,
+          "end_line": 396,
+          "kind": "line",
+          "text": "/// The projects printed by `gradle-model.gradle`; malformed lines are skipped.",
+          "sha256": "c085a3c78db6698fb0a0b9f17111762f23bb084cfb457c8fdf9e683f67286dc3"
+        },
+        {
+          "id": 55,
+          "line": 401,
+          "end_line": 401,
+          "kind": "line",
+          "text": "/// Source roots of the reported source sets: `(absolute folder, role, absolute folder of its project)`.",
+          "sha256": "8db778118331724818978c27ffa4185c21bfae6644cdc6900aac10e590e811f6"
+        },
+        {
+          "id": 56,
+          "line": 413,
+          "end_line": 413,
+          "kind": "line",
+          "text": "// A folder shared by `main` and another set is `main`'s, as in IDEA.",
+          "sha256": "c14cd81d186fd6698dad94b0cfe4476469f35884a9dd8cd688bbec59380f141b"
+        },
+        {
+          "id": 57,
+          "line": 419,
+          "end_line": 419,
+          "kind": "line",
+          "text": "// IDEA excludes the build folder of every module.",
+          "sha256": "2b8eb46817a200d491962f6f6dceddb8cd2e3929f01708cd77288db5d9fa0495"
+        },
+        {
+          "id": 58,
+          "line": 427,
+          "end_line": 427,
+          "kind": "line",
+          "text": "/// Role of a folder a Gradle sync reported.",
+          "sha256": "2995417b62f65263998d721c63725cbb105061424483074da8bfbe12ea262111"
+        },
+        {
+          "id": 59,
+          "line": 437,
+          "end_line": 437,
+          "kind": "line",
+          "text": "/// Replaces the statically read projects with the ones Gradle reported (root first):",
+          "sha256": "c8ac0e55345339ef145a780511dd05274d7fea1f234d3668efeb47f0e91e7f99"
+        },
+        {
+          "id": 60,
+          "line": 438,
+          "end_line": 438,
+          "kind": "line",
+          "text": "/// settings scripts may compute their projects, which no static reading sees.",
+          "sha256": "f5d85077ae753b631d9241a774805ac8fee4ff70c76cc1bda5eaa2d6e0533fc9"
+        },
+        {
+          "id": 61,
+          "line": 452,
+          "end_line": 452,
+          "kind": "line",
+          "text": "// buildSrc is built before the build, never addressable as `:buildSrc:<task>`.",
+          "sha256": "2d3f7d5a8cb1238b48b77d17bc4367de7d5d13723afbc9354295978e80b1f078"
+        },
+        {
+          "id": 62,
+          "line": 461,
+          "end_line": 461,
+          "kind": "line",
+          "text": "// Each build reports its projects when it is evaluated (nested builds first).",
+          "sha256": "5c527f8fe6f30709540d4cd874af2923fb41f8913a0e6f65ce34e433e66dfed0"
+        },
+        {
+          "id": 63,
+          "line": 463,
+          "end_line": 463,
+          "kind": "line",
+          "text": "// One JDK runs the whole build: the newest any module needs.",
+          "sha256": "f0264672f732efe9a19cd30e75870869a498e91d71937427d19486095ce3db84"
+        },
+        {
+          "id": 64,
+          "line": 469,
+          "end_line": 469,
+          "kind": "line",
+          "text": "/// Project directories outside `root`, outermost only (`../svc`, not also `../svc/sources/app`):",
+          "sha256": "6b2f231bda9ee925fc5a578da651c1ef1d414cb96f33235de5e22f0e506a5376"
+        },
+        {
+          "id": 65,
+          "line": 470,
+          "end_line": 470,
+          "kind": "line",
+          "text": "/// the folders IDEA shows as extra top-level module roots.",
+          "sha256": "c2ba00fbb4ffff2838e0b6b0c544b367eb99efdc8f8071807b81d6cf82a13607"
+        },
+        {
+          "id": 66,
+          "line": 489,
+          "end_line": 489,
+          "kind": "line",
+          "text": "/// Loads exactly this build, without searching its child folders.",
+          "sha256": "1d6ef917340036ef757c8708b3bb9b21c4d056518ae78024c25606285e614ab5"
+        },
+        {
+          "id": 67,
+          "line": 491,
+          "end_line": 491,
+          "kind": "line",
+          "text": "// Linked builds are saved with forward slashes; rebuild the path so the launcher",
+          "sha256": "bad9a1e70117e6005ce5a62af7266b229edf3e64daff8d71818294118258db47"
+        },
+        {
+          "id": 68,
+          "line": 492,
+          "end_line": 492,
+          "kind": "line",
+          "text": "// and module folders use the platform's separators.",
+          "sha256": "51308f65586d64ec7fca02f9b77025055b90a40130b7c222af40d1ca35bdf38d"
+        },
+        {
+          "id": 69,
+          "line": 517,
+          "end_line": 517,
+          "kind": "line",
+          "text": "/// Validates user-selected build folders and stores a stable, deduplicated identity.",
+          "sha256": "84a7b5236ae0f298ed92bd4f61a6d148787307076f2740d12a7bf951ed9a62eb"
+        },
+        {
+          "id": 70,
+          "line": 534,
+          "end_line": 534,
+          "kind": "line",
+          "text": "/// The form `normalize_linked_projects` saves `dir` in, also for a folder that no longer",
+          "sha256": "30f3dbe72c3a77cdd69a6e9d185e5bef59ba8f025b2d8021500cc70486f77b17"
+        },
+        {
+          "id": 71,
+          "line": 535,
+          "end_line": 535,
+          "kind": "line",
+          "text": "/// exists, so a path the UI sends (`C:\\…` on Windows) matches the saved entry.",
+          "sha256": "1c112fbde9a0446ee5b993feee522020eafcc48cb83431f6f48efb5207db4b12"
+        },
+        {
+          "id": 72,
+          "line": 543,
+          "end_line": 543,
+          "kind": "line",
+          "text": "/// Linked build identities without reading their scripts, as of now (a sync, a build).",
+          "sha256": "2c3565f186c4aa581c3633bc4097254581f459da7cbb67d12eed65d6996812d8"
+        },
+        {
+          "id": 73,
+          "line": 548,
+          "end_line": 548,
+          "kind": "line",
+          "text": "/// [`linked_dirs`] for hot paths (project and index roots): discovered builds are reused for a while.",
+          "sha256": "69f653186d2484edcc5821c6f14cd7cd9c69dba939fba94b85efecd195ea9aca"
+        },
+        {
+          "id": 74,
+          "line": 580,
+          "end_line": 580,
+          "kind": "line",
+          "text": "/// A build's task paths are local to it, so sync caches must be local to its identity too.",
+          "sha256": "3c9392314f734674ba0ca59ef51ab80094724cbaeff46c8e3e813ded87eb786b"
+        },
+        {
+          "id": 75,
+          "line": 589,
+          "end_line": 589,
+          "kind": "line",
+          "text": "/// `JavaLanguageVersion.of(21)` / `sourceCompatibility = JavaVersion.VERSION_17` in a build script.",
+          "sha256": "feb60d6756dc50b14013a0e46fbb128a752b6559be75d3d60332f8dcdc660464"
+        },
+        {
+          "id": 76,
+          "line": 605,
+          "end_line": 605,
+          "kind": "line",
+          "text": "/// Configurations whose dependencies are libraries (`testFixturesImplementation` ends in one).",
+          "sha256": "caf1e07bd300fa92b93fcb871208704cccc97b2878e3e18c8e876e55dfdaa9c6"
+        },
+        {
+          "id": 77,
+          "line": 633,
+          "end_line": 633,
+          "kind": "line",
+          "text": "/// `(group, artifact, version)` of the external dependencies a build script declares:",
+          "sha256": "084d864e1c3ac741933b907c4d0702e8e5d4b5b59d78c01e0ca517b5d440aa5d"
+        },
+        {
+          "id": 78,
+          "line": 634,
+          "end_line": 634,
+          "kind": "line",
+          "text": "/// `implementation 'g:a:v'`, `api(\"g:a:v:classifier@jar\")`, and the map notation",
+          "sha256": "42c8a9042abfd8ce2aaebefa19d5b38ba458104a5c43a73c19ebb089eb4cd37e"
+        },
+        {
+          "id": 79,
+          "line": 635,
+          "end_line": 635,
+          "kind": "line",
+          "text": "/// `implementation group: 'g', name: 'a', version: 'v'` (Groovy) / `group = \"g\", …` (Kotlin).",
+          "sha256": "d8078a4e967d705a704dd8c4a49bb127d645ce957e609fec9c10e19df3637063"
+        },
+        {
+          "id": 80,
+          "line": 636,
+          "end_line": 636,
+          "kind": "line",
+          "text": "/// Versions written as `${gsonVersion}` are filled in from `properties` (`ext` values, see",
+          "sha256": "e2413596bb375efb05d56db1cd0c2d3e8f7ab1ad260754fb4a45a98c79056cc5"
+        },
+        {
+          "id": 81,
+          "line": 637,
+          "end_line": 637,
+          "kind": "line",
+          "text": "/// [`script_properties`]); ranges, unknown names and catalog aliases (`libs.x`) are skipped.",
+          "sha256": "8e3755aea3bb7b0e0f31726809c2e678b3d2737b0c3caae2af813927067339ac"
+        },
+        {
+          "id": 82,
+          "line": 675,
+          "end_line": 675,
+          "kind": "line",
+          "text": "/// `line` split at `{` and `;` outside quoted strings, so a `${version}` stays in one piece.",
+          "sha256": "f19770a828335aaed7acfc0d5cd9d522d2fad9f27dfaafe1f3964b2573dedb60"
+        },
+        {
+          "id": 83,
+          "line": 696,
+          "end_line": 696,
+          "kind": "line",
+          "text": "/// `apply from: 'x.gradle'` (Groovy) and `apply(from = \"x.gradle.kts\")` (Kotlin DSL)",
+          "sha256": "ebcd0acdae62aa8f854357ec6d3d3e1320407d5dc84054652b9ebca931b7eb8a"
+        },
+        {
+          "id": 84,
+          "line": 697,
+          "end_line": 697,
+          "kind": "line",
+          "text": "/// targets, as written in the script.",
+          "sha256": "495efb28b4d5f5639650833e8cc63a383723cd66bf93e88d652e46f41daea6a2"
+        },
+        {
+          "id": 85,
+          "line": 727,
+          "end_line": 727,
+          "kind": "line",
+          "text": "/// Literal extra properties declared by Groovy's `ext` or Kotlin's `extra`.",
+          "sha256": "c92448a1369e2cda3543fb58d5cc5d278b599d03b074b7153d7f4849c647e253"
+        },
+        {
+          "id": 86,
+          "line": 790,
+          "end_line": 790,
+          "kind": "line",
+          "text": "/// The build script of a project and, recursively, the scripts it applies with `apply from`,",
+          "sha256": "dccbe3ed0555e6a887fc56512fde395808e41096daf4760dfb75bb90e8c9422a"
+        },
+        {
+          "id": 87,
+          "line": 791,
+          "end_line": 791,
+          "kind": "line",
+          "text": "/// read from disk: absolute path and text. Targets that do not exist are skipped.",
+          "sha256": "378c05155491cc84b3da0c533825daa3502851039a18478df663fa55a98b437a"
+        },
+        {
+          "id": 88,
+          "line": 823,
+          "end_line": 823,
+          "kind": "line",
+          "text": "/// Relative targets are project-scoped, with a lenient fallback beside the applying script.",
+          "sha256": "8f47676153853e363032086a3c836bf13d66a91aa1b5d32441a04b5f31251023"
+        },
+        {
+          "id": 89,
+          "line": 855,
+          "end_line": 855,
+          "kind": "line",
+          "text": "/// `2.8.9` for `${gsonVersion}` / `$gsonVersion` / `${ext.gsonVersion}`; unknown names and",
+          "sha256": "0030681325ff02efc110e30f0a3428aaa5167100d26c047b55a868386dcd4b4a"
+        },
+        {
+          "id": 90,
+          "line": 856,
+          "end_line": 856,
+          "kind": "line",
+          "text": "/// expressions are left as written, so ranges and catalogs stay skipped.",
+          "sha256": "179fa131d32dd48a077c68e5c5796f2fd79ca316436b3fe4b2b0fbac470da062"
+        },
+        {
+          "id": 91,
+          "line": 912,
+          "end_line": 912,
+          "kind": "line",
+          "text": "/// Whether `index` starts a whole word in `text` (not `reapply`, `my.apply`).",
+          "sha256": "a48d10b2eb34f40c8b9b410cc573de5ad34a03497f80362f9494a730ccca7401"
+        },
+        {
+          "id": 92,
+          "line": 917,
+          "end_line": 917,
+          "kind": "line",
+          "text": "/// Identifiers outside quoted strings, with their byte positions.",
+          "sha256": "608310ed616d579f14f70793ac2457b6f7b29e378cf0adba8f1550ab5da65a6c"
+        },
+        {
+          "id": 93,
+          "line": 944,
+          "end_line": 944,
+          "kind": "line",
+          "text": "// Do not turn a computed value (`'1.' + suffix`) into a concrete version.",
+          "sha256": "6e65d5ecef2f4cd4299cad900f4efe26f5a138fb214cef381716c77149e2233c"
+        },
+        {
+          "id": 94,
+          "line": 949,
+          "end_line": 949,
+          "kind": "line",
+          "text": "/// The quoted string at the start of `s`, and how many bytes it spans.",
+          "sha256": "87c73d62b84d5918ec96dddfd63640b76c5c0ff70c32c6e257cdad2052fb5f34"
+        },
+        {
+          "id": 95,
+          "line": 972,
+          "end_line": 972,
+          "kind": "line",
+          "text": "/// Byte index of the `}` closing a `{` that was already consumed, ignoring quoted text.",
+          "sha256": "960cae76d144e5d17779bf492fe29e38355fc0f2a1be0d7184cf483a79b363ea"
+        },
+        {
+          "id": 96,
+          "line": 995,
+          "end_line": 995,
+          "kind": "line",
+          "text": "/// `name = 'value'` pairs in `text`.",
+          "sha256": "6a5bacd45ad89afce27370d26be8bebda81772d1a01a425d68e0b5a0597d34a0"
+        },
+        {
+          "id": 97,
+          "line": 1007,
+          "end_line": 1007,
+          "kind": "line",
+          "text": "/// Every settings and build script of the model (for change detection).",
+          "sha256": "45ce857dc806f363563d9eba42ee13074809d2a4ceb5e6dd95a4159d45eb8ad0"
+        },
+        {
+          "id": 98,
+          "line": 1012,
+          "end_line": 1012,
+          "kind": "line",
+          "text": "// Scripts a build script applies are build files too: editing one can change the model.",
+          "sha256": "2bb12021ea06555b1bb6f6e89698c51507d0de6a66fbdaf0bfabbacd9e3a0050"
+        },
+        {
+          "id": 99,
+          "line": 1023,
+          "end_line": 1023,
+          "kind": "line",
+          "text": "// The settings of each nested build (its root project's folder).",
+          "sha256": "476cd276d581a7cfc11ecc72653df861033043b5d0f377757b8259c8dbf7743c"
+        },
+        {
+          "id": 100,
+          "line": 1028,
+          "end_line": 1028,
+          "kind": "line",
+          "text": "// What IDEA's auto-import also watches: properties, the wrapper and version catalogs.",
+          "sha256": "112942dbb98d676373e9c05e04ed0def863aff48749f206d354b46f08a974688"
+        },
+        {
+          "id": 101,
+          "line": 1045,
+          "end_line": 1045,
+          "kind": "line",
+          "text": "/// A build script without comments and with whitespace runs collapsed, so editing a",
+          "sha256": "6a4c65c5a4c390582c75ec7a78f34ffebe5be12eee3b435e9f3959d8714b9eeb"
+        },
+        {
+          "id": 102,
+          "line": 1046,
+          "end_line": 1046,
+          "kind": "line",
+          "text": "/// comment or reformatting does not make a sync stale (IDEA hashes lexer tokens alike).",
+          "sha256": "fca744b7e9b61d5e1b1178449ee9c7d04ab188d352088b2fc8e84470dedf7e8d"
+        },
+        {
+          "id": 103,
+          "line": 1051,
+          "end_line": 1051,
+          "kind": "line",
+          "text": "/// `(project path, task)` from `gradle tasks --all` console output; tasks listed as",
+          "sha256": "eb0828c87cec0659be3c9914c1078a666a70048fb59765641f2b0e1dc614d132"
+        },
+        {
+          "id": 104,
+          "line": 1052,
+          "end_line": 1052,
+          "kind": "line",
+          "text": "/// `app:run` belong to `:app`, unqualified ones to the root project `:`.",
+          "sha256": "0361710e8d9526a92b5ff14deb66ac85b5c2dddfa2e0ca01020f1d7c15699192"
+        },
+        {
+          "id": 105,
+          "line": 1089,
+          "end_line": 1089,
+          "kind": "line",
+          "text": "/// Static fallback until Gradle has reported its tasks.",
+          "sha256": "5c159ce7f50ea0cfb2db63b902be6b497cdbf196963512228565b5b990ca3610"
+        },
+        {
+          "id": 106,
+          "line": 1106,
+          "end_line": 1106,
+          "kind": "line",
+          "text": "// A walk per call is thousands of round trips on a network share.",
+          "sha256": "8dd4c3a0b67cbe0869e6be8c17abdbab50a614c3cff90bab5c63bf2cdfb0dbab"
+        },
+        {
+          "id": 107,
+          "line": 1110,
+          "end_line": 1110,
+          "kind": "line",
+          "text": "// A sync sees a new build at once, and so does every later lookup.",
+          "sha256": "f01eb2e5cc9cbd68b73ca734ffc0d511fa06e9d81e9254e30ebd9b02151a8115"
+        },
+        {
+          "id": 108,
+          "line": 1177,
+          "end_line": 1177,
+          "kind": "line",
+          "text": "// Saved by linking; unlinking may send a native, absolute or non-canonical spelling.",
+          "sha256": "286dc4f5c5e9f156b63dee46a29aae7ecf4a663583675860b599e2a1585bd560"
+        },
+        {
+          "id": 109,
+          "line": 1187,
+          "end_line": 1187,
+          "kind": "line",
+          "text": "// A folder deleted since it was linked still matches its saved entry.",
+          "sha256": "19e6208ca8ead18063a7c0d2f7bc41f369e762669518aae732c870a8c49ecff5"
+        },
+        {
+          "id": 110,
+          "line": 1476,
+          "end_line": 1476,
+          "kind": "line",
+          "text": "// Even a local path resembling a URL must not be read.",
+          "sha256": "091f76318d4bd8db522d0118bc77e37397d7bd370c1c62f6e665eef56ccd5731"
+        },
+        {
+          "id": 111,
+          "line": 1703,
+          "end_line": 1703,
+          "kind": "line",
+          "text": "// In evaluation order, as the init script prints it: nested builds first.",
+          "sha256": "e661bbb42ec60ae8544de5ff8dcb1bcb38085c8ab761a5f5945d4e3f6632933b"
+        }
+      ]
+    },
+    {
       "module": "languageregistry",
       "rank": 67,
       "source": "crates/ide-language/src/registry.rs",

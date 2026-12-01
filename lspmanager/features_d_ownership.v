@@ -189,9 +189,9 @@ pub fn (m &LspManager) resolve_completion(doc u64, item json2.Any) !json2.Any {
 		return item
 	}
 	t := targets[0].clone()
-	params := m.convert('lsp_completion_item', &snap, &t, j_clone(&item)) or { return err }
+	completion_request := m.convert('lsp_completion_item', &snap, &t, j_clone(&item)) or { return err }
 	token := new_cancellation_token()
-	response := m.call(&t, 'completionItem/resolve', params, &token, default_timeout) or { return err }
+	response := m.call(&t, 'completionItem/resolve', completion_request, &token, default_timeout) or { return err }
 	return m.convert('overlay_completion', &snap, &t, obj({
 		'original':        item
 		'resolved':        response

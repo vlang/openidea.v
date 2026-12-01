@@ -4,6 +4,7 @@ import os
 import rand
 import sync.arc
 import crypto.sha256
+import gradlemodel
 import maven
 import sdkapply
 import lspmanager
@@ -301,6 +302,42 @@ fn test_unlinked_roots_remain_plain_files() {
 	roots := linked_roots(&f.root, &settings, &detected)
 	assert roots.roots.len == 1 && roots.roots[0].path == 'b/src/main/java'
 	assert os.is_file(os.join_path(f.root.clone(), 'a/pom.xml'))
+}
+
+fn test_default_services_read_linked_gradle_sync_cache() {
+	f := make_fixture('native-gradle')
+	defer { os.rmdir_all(f.root.clone()) or {} }
+	root := make_dir(os.join_path(f.root.clone(), 'project'))
+	defer { forget_gradle_discovery(&root) }
+	module_path := make_dir(os.join_path(root.clone(), 'tooling', 'app'))
+	sources := make_dir(os.join_path(module_path.clone(), 'src/main/java'))
+	external := make_dir(os.join_path(f.root.clone(), 'external'))
+	cache := os.join_path(f.root.clone(), 'cache')
+	link := 'tooling'
+	cache_path := make_dir(gradlemodel.cache_dir(&cache, &link))
+	os.write_file(os.join_path(root.clone(), 'tooling/settings.gradle'), '') or { panic(err) }
+	report := [gradlemodel.ReportedProject{
+		path: ':app'
+		dir: module_path.clone()
+		source_sets: [gradlemodel.ReportedSourceSet{
+			name: 'main'
+			test: false
+			src: [sources.clone()]
+		}]
+	}, gradlemodel.ReportedProject{path: ':external', dir: external.clone()}]
+	payload := '{"projects":${json2.encode(report)}}'
+	os.write_file(os.join_path(cache_path, 'gradle.json'), payload) or { panic(err) }
+	services := Services{}
+	settings := GradleSettings{}
+	assert services.gradle_projects(&root, &settings) == ['tooling']
+	folders := with_gradle_roots(&root, &cache, &settings, &[]SourceFolder{}, &services)
+	assert folders.len == 1 && folders[0].kind == .source
+	assert folders[0].path == 'tooling/app/src/main/java'
+	assert folders[0].detected_from == ['tooling/app/Gradle']
+	assert services.gradle_external(&root, &cache, &settings) == [external.clone()]
+	disabled := GradleSettings{explicit_links: true}
+	assert services.gradle_projects(&root, &disabled).len == 0
+	assert services.gradle_roots(&root, &cache, &disabled).len == 0
 }
 
 fn test_gradle_sync_roots_keep_the_module_they_belong_to() {

@@ -161,6 +161,7 @@ pub fn (h &Host) open_project(window &string, requested_root &string) !Project {
 	cache := os.join_path(h.cell.get().config.local_data_dir.clone(), 'cache', key.clone())
 	mut project := new_project(root.clone(), window.clone(), cache, h.cell.get().config.config_dir.clone(), h.cell.get().config.local_data_dir.clone(), false, trusted, settings.clone(), services.clone())
 	defer { project.drop() }
+	forget_gradle_discovery(&root)
 	project.ignored(EngineRequest{ op: .forget_gradle, root: root.clone(), window: window.clone() })
 	detected := services.detect_roots(&root)
 	members := member_excludes(&settings, &root, &h.cell.get().config.config_dir, services)

@@ -31,6 +31,7 @@ the source being translated.
 | 14 | `crates/ide-core/src/settings.rs` | 120,074 | 2,792 | `coresettings` |
 | 15 | `crates/ide-dap/src/lib.rs` | 114,616 | 2,618 | `dapmanager` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
+| 60 | `crates/ide-build/src/gradle.rs` | 71,467 | 1,751 | `gradlemodel` |
 | 67 | `crates/ide-language/src/registry.rs` | 68,963 | 1,525 | `languageregistry` |
 | 80 | `crates/ide-tools/src/registry.rs` | 63,271 | 1,598 | `toolregistry` |
 | 94 | `crates/ide-plugin/src/sandbox.rs` | 55,716 | 1,205 | `pluginsandbox` |
@@ -55,6 +56,19 @@ The module has no external placeholders. It is callable independently of the
 unported database manager and does not open connections. The caller owns
 generated SQL. By-value string arguments transfer ownership. Row-edit, DDL
 extras, and completion scope records are explicitly borrowed.
+
+## Gradle projects
+
+`gradlemodel` discovers linked builds, reads Groovy and Kotlin Gradle scripts,
+and merges task and project reports. The Java planner shares its model types.
+The project host uses it for build discovery and reads published Gradle project
+reports for source, resource, excluded and external roots. Maven and Gradle
+share the same bounded filesystem walk for build markers.
+
+The module preserves the distinction between automatic discovery and an empty
+explicit linkage list. It follows local applied scripts with cycle detection
+and the upstream traversal limits. Running Gradle sync and publishing its report
+belong to the build sync driver.
 
 ## Language registry
 

@@ -1,0 +1,14 @@
+module main
+
+import gradlemodel
+
+fn consume(model gradlemodel.Settings) {
+	println(model.includes)
+}
+
+fn main() {
+	script := 'include("app")'
+	model := gradlemodel.parse_settings(&script)
+	consume(model)
+	println(model.includes)
+}

@@ -1,5 +1,6 @@
 module javacbuild
 
+import gradlemodel
 import maven
 import sync.arc
 
@@ -10,20 +11,9 @@ pub mut:
 	gradle []GradleModel
 }
 
-pub struct GradleModel {
-pub mut:
-	dir          string
-	projects     []GradleProject
-	command      string
-	env          map[string]string
-	java_version ?u32
-}
+pub type GradleModel = gradlemodel.GradleModel
 
-pub struct GradleProject {
-pub:
-	dir  string
-	path string
-}
+pub type GradleProject = gradlemodel.GradleProject
 
 pub enum BuildSystem {
 	maven

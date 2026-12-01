@@ -1,0 +1,1040 @@
+{
+  "source": "crates/ide-build/src/gradle.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_sha256": "545e638b6714796ae91a5157e51fd910f757ff9df0ec29145807e42737a2135c",
+  "source_counts": {
+    "functions": 80,
+    "function_bodies": 80,
+    "abstract_functions": 0,
+    "test_functions": 30,
+    "production_functions": 50,
+    "nested_functions": 0,
+    "comments": 111,
+    "declarations": {
+      "const": 7,
+      "enum": 1,
+      "mod": 1,
+      "static": 1,
+      "struct": 7,
+      "type": 1
+    }
+  },
+  "ownership": "Requires v -ownership. Parsers and readers borrow their inputs. Models, scripts and derived paths own their storage, and the discovery cache returns independent path lists under a mutex.",
+  "functions": [
+    {
+      "rust_id": "L65:task",
+      "targets": [
+        {
+          "file": "gradlemodel/model_d_ownership.v",
+          "symbol": "task"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L70:strip_comments",
+      "targets": [
+        {
+          "file": "gradlemodel/lexer_d_ownership.v",
+          "symbol": "strip_comments"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L116:literals",
+      "targets": [
+        {
+          "file": "gradlemodel/lexer_d_ownership.v",
+          "symbol": "literals"
+        }
+      ],
+      "status": "translated",
+      "notes": "Uses a byte-indexed lexer over UTF-8 for escape and interpolation boundaries. Identifier and whitespace rules use Unicode rune categories."
+    },
+    {
+      "rust_id": "L129:include_args",
+      "targets": [
+        {
+          "file": "gradlemodel/settings_d_ownership.v",
+          "symbol": "include_args"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L156:parse_settings",
+      "targets": [
+        {
+          "file": "gradlemodel/settings_d_ownership.v",
+          "symbol": "parse_settings"
+        },
+        {
+          "file": "gradlemodel/settings_d_ownership.v",
+          "symbol": "parse_project_dir"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L213:normalize",
+      "targets": [
+        {
+          "file": "gradlemodel/discovery_d_ownership.v",
+          "symbol": "normalize"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L228:build_dir",
+      "targets": [
+        {
+          "file": "gradlemodel/discovery_d_ownership.v",
+          "symbol": "build_dir"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L242:build_dirs",
+      "targets": [
+        {
+          "file": "gradlemodel/discovery_d_ownership.v",
+          "symbol": "build_dirs"
+        },
+        {
+          "file": "gradlemodel/discovery_d_ownership.v",
+          "symbol": "refresh_build_dirs"
+        }
+      ],
+      "status": "translated",
+      "notes": "Shares the bounded marker walk with Maven discovery and publishes a monotonic-time entry protected by a V mutex."
+    },
+    {
+      "rust_id": "L253:cached_build_dirs",
+      "targets": [
+        {
+          "file": "gradlemodel/discovery_d_ownership.v",
+          "symbol": "cached_build_dirs"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L263:forget_build_dirs",
+      "targets": [
+        {
+          "file": "gradlemodel/discovery_d_ownership.v",
+          "symbol": "forget_build_dirs"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L269:wrapper",
+      "targets": [
+        {
+          "file": "gradlemodel/model_d_ownership.v",
+          "symbol": "wrapper"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L277:rel",
+      "targets": [
+        {
+          "file": "gradlemodel/discovery_d_ownership.v",
+          "symbol": "rel"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L282:default_tasks",
+      "targets": [
+        {
+          "file": "gradlemodel/model_d_ownership.v",
+          "symbol": "default_tasks"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L327:read_first",
+      "targets": [
+        {
+          "file": "gradlemodel/model_d_ownership.v",
+          "symbol": "read_first"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L333:project_at",
+      "targets": [
+        {
+          "file": "gradlemodel/model_d_ownership.v",
+          "symbol": "project_at"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L397:parse_reported_projects",
+      "targets": [
+        {
+          "file": "gradlemodel/model_d_ownership.v",
+          "symbol": "parse_reported_projects"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L402:reported_source_roots",
+      "targets": [
+        {
+          "file": "gradlemodel/model_d_ownership.v",
+          "symbol": "reported_source_roots"
+        }
+      ],
+      "status": "translated",
+      "notes": "Each path, role and declaring project tuple is returned in a named V record."
+    },
+    {
+      "rust_id": "L439:merge_reported_projects",
+      "targets": [
+        {
+          "file": "gradlemodel/model_d_ownership.v",
+          "symbol": "merge_reported_projects"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L471:external_roots",
+      "targets": [
+        {
+          "file": "gradlemodel/discovery_d_ownership.v",
+          "symbol": "external_roots"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L484:load",
+      "targets": [
+        {
+          "file": "gradlemodel/model_d_ownership.v",
+          "symbol": "load"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L490:load_build",
+      "targets": [
+        {
+          "file": "gradlemodel/model_d_ownership.v",
+          "symbol": "load_build"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L518:normalize_linked_projects",
+      "targets": [
+        {
+          "file": "gradlemodel/discovery_d_ownership.v",
+          "symbol": "normalize_linked_projects"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L536:linked_project_key",
+      "targets": [
+        {
+          "file": "gradlemodel/discovery_d_ownership.v",
+          "symbol": "linked_project_key"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L544:linked_dirs",
+      "targets": [
+        {
+          "file": "gradlemodel/discovery_d_ownership.v",
+          "symbol": "linked_dirs"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L549:linked_dirs_cached",
+      "targets": [
+        {
+          "file": "gradlemodel/discovery_d_ownership.v",
+          "symbol": "linked_dirs_cached"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L553:linked_dirs_from",
+      "targets": [
+        {
+          "file": "gradlemodel/discovery_d_ownership.v",
+          "symbol": "linked_dirs_from"
+        }
+      ],
+      "status": "translated",
+      "notes": "Accepts the linked-project list as an optional owned array, preserving absent discovery settings versus an explicitly empty list."
+    },
+    {
+      "rust_id": "L576:load_linked",
+      "targets": [
+        {
+          "file": "gradlemodel/model_d_ownership.v",
+          "symbol": "load_linked"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L581:cache_dir",
+      "targets": [
+        {
+          "file": "gradlemodel/discovery_d_ownership.v",
+          "symbol": "cache_dir"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L590:script_java_version",
+      "targets": [
+        {
+          "file": "gradlemodel/settings_d_ownership.v",
+          "symbol": "script_java_version"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L622:is_dependency_configuration",
+      "targets": [
+        {
+          "file": "gradlemodel/dependencies_d_ownership.v",
+          "symbol": "is_dependency_configuration"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L638:script_dependencies",
+      "targets": [
+        {
+          "file": "gradlemodel/dependencies_d_ownership.v",
+          "symbol": "script_dependencies"
+        },
+        {
+          "file": "gradlemodel/dependencies_d_ownership.v",
+          "symbol": "dependency_coordinate"
+        },
+        {
+          "file": "gradlemodel/dependencies_d_ownership.v",
+          "symbol": "plain_coordinate"
+        }
+      ],
+      "status": "translated",
+      "notes": "The group, artifact and version tuple is returned in a named V record."
+    },
+    {
+      "rust_id": "L676:statements",
+      "targets": [
+        {
+          "file": "gradlemodel/lexer_d_ownership.v",
+          "symbol": "statements"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L698:applied_scripts",
+      "targets": [
+        {
+          "file": "gradlemodel/dependencies_d_ownership.v",
+          "symbol": "applied_scripts"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L728:script_properties",
+      "targets": [
+        {
+          "file": "gradlemodel/dependencies_d_ownership.v",
+          "symbol": "script_properties"
+        },
+        {
+          "file": "gradlemodel/dependencies_d_ownership.v",
+          "symbol": "parse_delegated_property"
+        },
+        {
+          "file": "gradlemodel/dependencies_d_ownership.v",
+          "symbol": "parse_extra_property"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L774:file_properties",
+      "targets": [
+        {
+          "file": "gradlemodel/scripts_d_ownership.v",
+          "symbol": "file_properties"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L792:scripts_of",
+      "targets": [
+        {
+          "file": "gradlemodel/scripts_d_ownership.v",
+          "symbol": "scripts_of"
+        },
+        {
+          "file": "gradlemodel/scripts_d_ownership.v",
+          "symbol": "script_targets"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L824:resolve_script",
+      "targets": [
+        {
+          "file": "gradlemodel/scripts_d_ownership.v",
+          "symbol": "resolve_script"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L850:project_build_dir",
+      "targets": [
+        {
+          "file": "gradlemodel/scripts_d_ownership.v",
+          "symbol": "project_build_dir"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L857:interpolate",
+      "targets": [
+        {
+          "file": "gradlemodel/dependencies_d_ownership.v",
+          "symbol": "interpolate"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L913:starts_word",
+      "targets": [
+        {
+          "file": "gradlemodel/lexer_d_ownership.v",
+          "symbol": "starts_word"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L918:code_words",
+      "targets": [
+        {
+          "file": "gradlemodel/lexer_d_ownership.v",
+          "symbol": "code_words"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L936:identifier",
+      "targets": [
+        {
+          "file": "gradlemodel/lexer_d_ownership.v",
+          "symbol": "identifier"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L941:assigned_literal",
+      "targets": [
+        {
+          "file": "gradlemodel/lexer_d_ownership.v",
+          "symbol": "assigned_literal"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L950:literal",
+      "targets": [
+        {
+          "file": "gradlemodel/lexer_d_ownership.v",
+          "symbol": "literal"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L973:matching_brace",
+      "targets": [
+        {
+          "file": "gradlemodel/lexer_d_ownership.v",
+          "symbol": "matching_brace"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L996:assignments",
+      "targets": [
+        {
+          "file": "gradlemodel/dependencies_d_ownership.v",
+          "symbol": "assignments"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1008:build_files",
+      "targets": [
+        {
+          "file": "gradlemodel/scripts_d_ownership.v",
+          "symbol": "build_files"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1047:script_fingerprint",
+      "targets": [
+        {
+          "file": "gradlemodel/model_d_ownership.v",
+          "symbol": "script_fingerprint"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1053:parse_tasks",
+      "targets": [
+        {
+          "file": "gradlemodel/model_d_ownership.v",
+          "symbol": "parse_tasks"
+        },
+        {
+          "file": "gradlemodel/model_d_ownership.v",
+          "symbol": "parse_task"
+        }
+      ],
+      "status": "translated",
+      "notes": "Each project and task tuple is returned in a named V record."
+    },
+    {
+      "rust_id": "L1090:has_war_plugin",
+      "targets": [
+        {
+          "file": "gradlemodel/model_d_ownership.v",
+          "symbol": "has_war_plugin"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1098:discovered_builds_are_reused_until_forgotten",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_discovered_builds_are_reused_until_forgotten"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1119:default_linkage_discovers_all_shallow_builds",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_default_linkage_discovers_all_shallow_builds"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1157:default_linkage_does_not_follow_symlinks",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_default_linkage_does_not_follow_symlinks"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1168:a_path_from_the_ui_finds_the_saved_link",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_a_path_from_the_ui_finds_the_saved_link"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1192:explicit_linkage_preserves_default_discovery_and_can_unlink_every_build",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_explicit_linkage_preserves_default_discovery_and_can_unlink_every_build"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1218:linked_directories_deduplicate_symlinks_and_keep_external_builds",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_linked_directories_deduplicate_symlinks_and_keep_external_builds"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1230:script_dependencies_read_string_and_map_notations",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_script_dependencies_read_string_and_map_notations"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1262:applied_scripts_read_groovy_and_kotlin_forms",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_applied_scripts_read_groovy_and_kotlin_forms"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1284:ext_values_fill_in_dependency_versions",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_ext_values_fill_in_dependency_versions"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1315:extra_properties_support_brackets_and_kotlin_delegates",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_extra_properties_support_brackets_and_kotlin_delegates"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1333:parsers_ignore_apply_and_ext_inside_strings",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_parsers_ignore_apply_and_ext_inside_strings"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1344:dependency_statements_preserve_interpolation_and_escaped_quotes",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_dependency_statements_preserve_interpolation_and_escaped_quotes"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1362:dependency_versions_skip_unresolved_names_and_expressions",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_dependency_versions_skip_unresolved_names_and_expressions"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1375:extra_property_references_support_qualified_and_bracket_access",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_extra_property_references_support_qualified_and_bracket_access"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1387:applied_scripts_are_read_recursively_and_survive_cycles",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_applied_scripts_are_read_recursively_and_survive_cycles"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1404:applied_paths_prefer_the_project_directory",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_applied_paths_prefer_the_project_directory"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1418:nested_applied_paths_are_relative_to_the_project_directory",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_nested_applied_paths_are_relative_to_the_project_directory"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1431:applied_paths_fall_back_to_the_applying_script_directory",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_applied_paths_fall_back_to_the_applying_script_directory"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1444:applied_paths_resolve_gradle_directory_variables",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_applied_paths_resolve_gradle_directory_variables"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1473:applied_scripts_skip_urls_and_missing_files",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_applied_scripts_skip_urls_and_missing_files"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1489:applied_scripts_deduplicate_self_application_and_path_aliases",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_applied_scripts_deduplicate_self_application_and_path_aliases"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1504:applied_scripts_deduplicate_symlink_cycles",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_applied_scripts_deduplicate_symlink_cycles"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1513:applied_script_traversal_bounds_depth_and_total_files",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_applied_script_traversal_bounds_depth_and_total_files"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1527:applied_scripts_use_their_composite_build_root",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_applied_scripts_use_their_composite_build_root"
+        }
+      ],
+      "status": "translated",
+      "notes": "Checks the composite watch set and dependency discovered from the nested script through the native API that supplies the ranked build module."
+    },
+    {
+      "rust_id": "L1549:settings_scripts",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_settings_scripts"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1570:settings_include_flat_and_project_dirs",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_settings_include_flat_and_project_dirs"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1599:loads_include_flat_siblings",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_loads_include_flat_siblings"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1615:task_list_output",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_task_list_output"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1659:loads_projects_and_default_tasks",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_loads_projects_and_default_tasks"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1694:merges_included_builds_and_build_src_by_identity_path",
+      "targets": [
+        {
+          "file": "gradlemodel/runtime_test.v",
+          "symbol": "test_merges_included_builds_and_build_src_by_identity_path"
+        }
+      ],
+      "status": "translated"
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L13:SETTINGS_FILES",
+      "targets": [
+        {
+          "file": "gradlemodel/types_d_ownership.v",
+          "symbol": "settings_files"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L14:BUILD_FILES",
+      "targets": [
+        {
+          "file": "gradlemodel/types_d_ownership.v",
+          "symbol": "build_files_names"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L18:GradleModel",
+      "targets": [
+        {
+          "file": "gradlemodel/types_d_ownership.v",
+          "symbol": "GradleModel"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L36:GradleProject",
+      "targets": [
+        {
+          "file": "gradlemodel/types_d_ownership.v",
+          "symbol": "GradleProject"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L58:GradleTask",
+      "targets": [
+        {
+          "file": "gradlemodel/types_d_ownership.v",
+          "symbol": "GradleTask"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L145:Settings",
+      "targets": [
+        {
+          "file": "gradlemodel/types_d_ownership.v",
+          "symbol": "Settings"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L235:BUILD_DIRS_TTL",
+      "targets": [
+        {
+          "file": "gradlemodel/discovery_d_ownership.v",
+          "symbol": "build_dirs_ttl"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L237:BuildDirsCache",
+      "targets": [
+        {
+          "file": "gradlemodel/discovery_d_ownership.v",
+          "symbol": "BuildDirsCache"
+        }
+      ],
+      "status": "translated",
+      "notes": "Contains the mutable discovery entries and their mutex; each entry stores the last monotonic refresh time."
+    },
+    {
+      "rust_id": "L239:BUILD_DIRS",
+      "targets": [
+        {
+          "file": "gradlemodel/discovery_d_ownership.v",
+          "symbol": "build_dirs_state"
+        }
+      ],
+      "status": "translated",
+      "notes": "A shared global owns the lock and the native discovery cache."
+    },
+    {
+      "rust_id": "L350:ReportedProject",
+      "targets": [
+        {
+          "file": "gradlemodel/types_d_ownership.v",
+          "symbol": "ReportedProject"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L370:ReportedSourceSet",
+      "targets": [
+        {
+          "file": "gradlemodel/types_d_ownership.v",
+          "symbol": "ReportedSourceSet"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L387:ProcessedResources",
+      "targets": [
+        {
+          "file": "gradlemodel/types_d_ownership.v",
+          "symbol": "ProcessedResources"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L394:MODEL_LINE",
+      "targets": [
+        {
+          "file": "gradlemodel/model_d_ownership.v",
+          "symbol": "model_line"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L429:ReportedRoot",
+      "targets": [
+        {
+          "file": "gradlemodel/types_d_ownership.v",
+          "symbol": "ReportedRoot"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L606:DEPENDENCY_CONFIGURATIONS",
+      "targets": [
+        {
+          "file": "gradlemodel/dependencies_d_ownership.v",
+          "symbol": "dependency_configurations"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L793:MAX_SCRIPTS",
+      "targets": [
+        {
+          "file": "gradlemodel/scripts_d_ownership.v",
+          "symbol": "max_scripts"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L794:MAX_DEPTH",
+      "targets": [
+        {
+          "file": "gradlemodel/scripts_d_ownership.v",
+          "symbol": "max_depth"
+        }
+      ],
+      "status": "translated"
+    }
+  ],
+  "external_placeholders": [],
+  "comment_ledger": "gradlemodel/source_comments.v"
+}

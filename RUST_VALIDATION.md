@@ -1,5 +1,21 @@
 # Validation of ranked Rust sources
 
+## Rank 60
+
+The `gradlemodel` runtime suite passed all 30 translated tests on macOS.
+The tests cover build discovery and invalidation, explicit linkage, Groovy
+and Kotlin parsing, applied-script traversal, composite projects, and task
+reports. The suite also passed with `-gc none` and AddressSanitizer, and
+cross-compiled for x86-64 Windows. The project host suite exercised its
+default service against a published Gradle cache. The Java compilation suite loaded the linked model
+through the native Gradle loader before resolving its classpath.
+
+The ownership fixtures check that parsed models own their contents, reject
+use after transfer, and require `-ownership`. The source audit maps 80
+functions and 17 declarations and preserves all 111 comments. The bindings
+and all native ports built with ownership checking. The database SQL target
+passed on a separate retry after the aggregate build ran out of disk space.
+
 ## Rank 94
 
 The `pluginsandbox` type check, full build, smoke program, and ownership fixtures

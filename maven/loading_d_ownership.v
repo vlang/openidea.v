@@ -1,5 +1,6 @@
 module maven
 
+import buildroots
 import os
 
 fn join_path(root &string, path &string) string {
@@ -18,45 +19,14 @@ fn has_prefix(path &string, root &string) bool {
 	return p == r || p.starts_with(r + '/')
 }
 
-struct SearchDir {
-	dir   string
-	depth int
-}
-
-// Native adapter for ide_core::project_roots::discover: bounded, deterministic,
-// no directory symlinks; src is inspected only when it has its own POM.
 fn top_level_poms(root &string) []string {
-	mut pending := [SearchDir{root.clone(), 0}]
-	mut out := []string{}
-	for pending.len > 0 {
-		item := pending.pop()
-		pom := os.join_path(item.dir.clone(), 'pom.xml')
-		if os.is_file(pom) {
-			out << pom.clone()
-			continue
-		}
-		source := os.join_path(item.dir.clone(), 'src')
-		source_pom := os.join_path(source, 'pom.xml')
-		if os.is_dir(source) && !os.is_link(source) && os.is_file(source_pom) {
-			out << source_pom.clone()
-		}
-		if item.depth >= 3 { continue }
-		mut names := os.ls(item.dir.clone()) or { continue }
-		names.sort()
-		for i := names.len - 1; i >= 0; i-- {
-			name := names[i].clone()
-			if name.starts_with('.') || name in ['src', 'node_modules', 'target', 'build', 'dist',
-				'vendor', 'out', 'bin', 'obj', 'venv'] {
-				continue
-			}
-			dir := os.join_path(item.dir.clone(), name)
-			if os.is_dir(dir) && !os.is_link(dir) {
-				pending << SearchDir{dir.clone(), item.depth + 1}
-			}
-		}
+	markers := ['pom.xml']
+	mut poms := []string{}
+	for dir in buildroots.discover(root, &markers) {
+		poms << os.join_path(dir, 'pom.xml')
 	}
-	out.sort()
-	return out
+	poms.sort()
+	return poms
 }
 
 pub fn is_maven_project(root &string) bool { return top_level_poms(root).len > 0 }

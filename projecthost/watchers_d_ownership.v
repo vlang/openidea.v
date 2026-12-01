@@ -162,6 +162,7 @@ pub fn (p &Project) project_files_changed(batch &FsBatch) {
 		}
 	}
 	if affects {
+		forget_gradle_discovery(&p.cell.get().root)
 		p.ignored(EngineRequest{ op: .forget_gradle, root: p.root(), window: p.window() })
 		fresh := p.cell.get().services.detect_roots(&p.cell.get().root)
 		mut state := <-p.cell.get().state

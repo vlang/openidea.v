@@ -40,6 +40,7 @@ SOURCES = (
     ("coresettings", 14, "crates/ide-core/src/settings.rs", "reference/ide_core_settings.rs"),
     ("dapmanager", 15, "crates/ide-dap/src/lib.rs", "reference/ide_dap_lib.rs"),
     ("dbsql", 36, "crates/ide-db/src/sql.rs", "reference/ide_db_sql.rs"),
+    ("gradlemodel", 60, "crates/ide-build/src/gradle.rs", "reference/ide_build_gradle.rs"),
     ("languageregistry", 67, "crates/ide-language/src/registry.rs", "reference/ide_language_registry.rs"),
     ("toolregistry", 80, "crates/ide-tools/src/registry.rs", "reference/ide_tools_registry.rs"),
     ("pluginsandbox", 94, "crates/ide-plugin/src/sandbox.rs", "reference/ide_plugin_sandbox.rs"),
@@ -518,6 +519,10 @@ def v_symbols(source: str) -> list[dict]:
         elif token.text == "type" and index + 1 < len(tokens) and tokens[index + 1].kind == "identifier":
             result.append({"symbol": tokens[index + 1].text, "name": tokens[index + 1].text,
                            "kind": "type", "line": token.line, "end_line": token.line,
+                           "has_body": False, "body": "", "token_count": 0})
+        elif token.text == "__global" and index + 1 < len(tokens) and tokens[index + 1].kind == "identifier":
+            result.append({"symbol": tokens[index + 1].text, "name": tokens[index + 1].text,
+                           "kind": "global", "line": token.line, "end_line": token.line,
                            "has_body": False, "body": "", "token_count": 0})
         elif token.text == "const" and index + 1 < len(tokens):
             if tokens[index + 1].kind == "identifier":

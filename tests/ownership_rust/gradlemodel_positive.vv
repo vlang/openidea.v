@@ -1,0 +1,14 @@
+module main
+
+import gradlemodel
+
+fn consume(includes []string) {
+	assert includes == [':app', ':lib']
+}
+
+fn main() {
+	script := 'include("app", "lib")'
+	model := gradlemodel.parse_settings(&script)
+	consume(model.includes.clone())
+	assert model.includes == [':app', ':lib']
+}

@@ -1,5 +1,6 @@
 module javacbuild
 
+import gradlemodel
 import maven
 import os
 import rand
@@ -428,16 +429,10 @@ printf "@openidea-compile-cp\t{\"outDir\":\"%s/app/build/classes/java/%s\",\"cla
 ')!
 		wrapper := os.join_path(root, 'gradlew')
 		os.chmod(wrapper.clone(), 0o755)!
-		model := BuildModel{
-			gradle: [
-				GradleModel{
-					command:      wrapper.clone()
-					java_version: u32(11)
-					projects:     [GradleProject{ dir: 'lib', path: ':lib' },
-						GradleProject{ dir: 'app', path: ':app' }]
-				},
-			]
-		}
+		mut resolved := gradlemodel.load(&root) or { return error('missing Gradle build') }
+		defer { gradlemodel.forget_build_dirs(&root) }
+		resolved.java_version = u32(11)
+		model := BuildModel{ gradle: [GradleModel(resolved)] }
 		mut cancel := new_cancellation_token()
 		defer { cancel.drop() }
 		cache := os.join_path(root, 'cache')

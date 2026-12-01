@@ -1,6 +1,5 @@
 module projecthost
 
-import os
 import lspmanager
 import sdkapply
 
@@ -14,8 +13,8 @@ pub:
 	settings        fn (&string, &string) Settings                        = default_settings
 	trusted         fn (&string) !bool                                    = restricted_trust
 	detect_roots    fn (&string) []SourceFolder                           = missing_detect_roots
-	gradle_roots    fn (&string, &string, &GradleSettings) []ReportedRoot = missing_gradle_roots
-	gradle_external fn (&string, &string, &GradleSettings) []string       = missing_gradle_external
+	gradle_roots    fn (&string, &string, &GradleSettings) []ReportedRoot = native_gradle_roots
+	gradle_external fn (&string, &string, &GradleSettings) []string       = native_gradle_external
 	gradle_projects fn (&string, &GradleSettings) []string                = native_gradle_projects
 	walk_skips      fn (&string, &string) bool        = missing_walk_skips
 	discover_repos  fn (&[]string, &Settings) ![]Repo = missing_discover_repos
@@ -70,12 +69,6 @@ fn default_settings(_ &string, _ &string) Settings { return Settings{} }
 fn restricted_trust(_ &string) !bool { return false }
 
 fn missing_detect_roots(_ &string) []SourceFolder { return []SourceFolder{} }
-
-fn missing_gradle_roots(_ &string, _ &string, _ &GradleSettings) []ReportedRoot {
-	return []ReportedRoot{}
-}
-
-fn missing_gradle_external(_ &string, _ &string, _ &GradleSettings) []string { return []string{} }
 
 fn missing_walk_skips(_ &string, _ &string) bool { return false }
 
@@ -160,16 +153,6 @@ fn own_skill_root(root &string) []string { return [root.clone()] }
 fn missing_plugin_skill_dirs(_ &string, _ bool) []string { return []string{} }
 
 fn discard_event(_ &Event) {}
-
-// The imported Gradle discovery can be supplied in full. This native adapter
-// supports explicit links and the opened root without launching Gradle.
-fn native_gradle_projects(root &string, settings &GradleSettings) []string {
-	if settings.explicit_links { return settings.linked_projects.clone() }
-	for name in ['settings.gradle', 'settings.gradle.kts', 'build.gradle', 'build.gradle.kts'] {
-		if os.is_file(os.join_path(root.clone(), name)) { return [''] }
-	}
-	return []string{}
-}
 
 fn emit_warning(services &Services, window &string, root &string, message string) {
 	services.emit(&Event{ kind: .notify, window: window.clone(), root: root.clone(), level: .warning, title: 'Project service unavailable', body: [message] })
