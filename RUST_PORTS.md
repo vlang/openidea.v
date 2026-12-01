@@ -34,6 +34,7 @@ the source being translated.
 | 60 | `crates/ide-build/src/gradle.rs` | 71,467 | 1,751 | `gradlemodel` |
 | 65 | `crates/ide-core/src/process.rs` | 69,109 | 1,561 | `childprocess` |
 | 67 | `crates/ide-language/src/registry.rs` | 68,963 | 1,525 | `languageregistry` |
+| 69 | `crates/ide-agent/src/skills.rs` | 68,395 | 1,520 | `agentmanager` |
 | 80 | `crates/ide-tools/src/registry.rs` | 63,271 | 1,598 | `toolregistry` |
 | 94 | `crates/ide-plugin/src/sandbox.rs` | 55,716 | 1,205 | `pluginsandbox` |
 | 97 | `crates/ide-build/src/compile/single.rs` | 54,988 | 1,107 | `javacbuild` |
@@ -44,6 +45,17 @@ Only completed ports listed above are registered in the audit and build driver.
 Exact source snapshots are committed under `reference/` and identified by
 path and SHA-256 in `rust_ports.json`. The implementation is V; these Rust files
 are provenance for review and do not participate in the build.
+
+## Agent skills
+
+Rank 69 shares `agentmanager`'s skill records, policy hooks and protocol
+delivery types. The default manager discovers skills in workspace, profile
+and plugin directories, applies trust and policy precedence, and filters the
+command menu. Session staging publishes provider-specific trees for Claude,
+Copilot and Codex. Failed staging retains the previous publication.
+
+The `agentmanager` build and runtime suite cover both ranks 2 and 69. Rank 69
+has its own source inventory and mapping. [Rank 69 mapping](agentmanager/agentskills_translation.json)
 
 ## Database SQL
 

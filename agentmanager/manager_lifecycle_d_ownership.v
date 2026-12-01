@@ -533,7 +533,7 @@ pub fn (manager &AgentManager) delete(id string, remove_worktree bool) ! {
 	}
 	os.rm(os.join_path(common.paths.store_dir, '${id}.json')) or {}
 	os.rmdir_all(task.turn_dir()) or {}
-	os.rmdir_all(session_skills_farm(common.paths.store_dir.clone(), id.clone())) or {}
+	remove_skill_farm(&common.paths.store_dir, &id)
 	os.rmdir_all(session_memory_farm(common.paths.store_dir.clone(), id.clone())) or {}
 	if name := saved {
 		mut kept := false

@@ -230,13 +230,13 @@ pub:
 	catalog_learn            fn (string, string, []AgentConfigOption) = external_catalog_learn
 	catalog_evict            fn (string)                         = external_catalog_evict
 	catalog_clear_failed     fn (string)                         = external_catalog_evict
-	discover_hermes_commands fn (&ProviderSpec) []AgentCommand   = external_hermes_commands
-	discover_claude_commands fn (string, ?string) []AgentCommand = external_claude_commands
+	discover_hermes_commands fn (&ProviderSpec) []AgentCommand   = discover_hermes_skills
+	discover_claude_commands fn (string, ?string) []AgentCommand = discover_claude_skills
 	codex_builtin_commands   fn () []AgentCommand                = external_codex_commands
-	resolve_skills           fn ([]string, ?string, SkillsPolicy, ?map[string]AgentSkillMode) []AgentSkillState        = external_resolve_skills
-	stage_skills             fn (string, string, []AgentSkillState, string, ?string) !SkillsDelivery                   = external_stage_skills
+	resolve_skills           fn ([]string, ?string, SkillsPolicy, ?map[string]AgentSkillMode) []AgentSkillState        = discover_and_resolve_skills
+	stage_skills             fn (string, string, []AgentSkillState, string, ?string) !SkillsDelivery                   = stage_skills
 	stage_memory             fn (string, string, MemoryPolicy, ?AgentMemoryOverrides, string, ?string) !MemoryDelivery = external_stage_memory
-	menu_commands            fn ([]AgentCommand, []AgentSkillState) []AgentCommand               = external_menu_commands
+	menu_commands            fn ([]AgentCommand, []AgentSkillState) []AgentCommand               = skill_menu_commands
 	mcp_servers              fn ([]McpServer, string, &Negotiated, &map[string]bool) []json2.Any = external_mcp_servers
 	mcp_off                  fn ([]McpServer, string, &map[string]bool) []string                 = external_mcp_off
 	stdio_command            fn (string, string) []string = external_stdio_command
@@ -334,26 +334,10 @@ fn external_catalog_learn(_ string, _ string, _ []AgentConfigOption) {}
 
 fn external_catalog_evict(_ string) {}
 
-fn external_hermes_commands(_ &ProviderSpec) []AgentCommand { return []AgentCommand{} }
-
-fn external_claude_commands(_ string, _ ?string) []AgentCommand { return []AgentCommand{} }
-
 fn external_codex_commands() []AgentCommand { return []AgentCommand{} }
-
-fn external_resolve_skills(_ []string, _ ?string, _ SkillsPolicy, _ ?map[string]AgentSkillMode) []AgentSkillState {
-	return []AgentSkillState{}
-}
-
-fn external_stage_skills(_ string, _ string, _ []AgentSkillState, _ string, _ ?string) !SkillsDelivery {
-	return error('external skill farm is not installed')
-}
 
 fn external_stage_memory(_ string, _ string, _ MemoryPolicy, _ ?AgentMemoryOverrides, _ string, _ ?string) !MemoryDelivery {
 	return error('external memory farm is not installed')
-}
-
-fn external_menu_commands(commands []AgentCommand, _ []AgentSkillState) []AgentCommand {
-	return commands
 }
 
 fn external_mcp_servers(_ []McpServer, _ string, _ &Negotiated, _ &map[string]bool) []json2.Any {
@@ -485,17 +469,6 @@ fn external_claude_connect(spec &ProviderSpec, cwd string, callbacks ClientCallb
 
 fn external_copilot_connect(spec &ProviderSpec, cwd string, callbacks ClientCallbacks, stderr fn (string)) !Peer {
 	return missing_connector(spec, cwd, callbacks, stderr)
-}
-
-// Exact small path adapters from the imported skills and memory modules.
-fn session_skills_farm(store string, id string) string {
-	mut safe := []u8{}
-	for ch in id.bytes() {
-		if (ch >= `a` && ch <= `z`) || (ch >= `A` && ch <= `Z`) || (ch >= `0` && ch <= `9`) || ch == `-` {
-			safe << ch
-		}
-	}
-	return os.join_path(store, 'session-skills', safe.bytestr())
 }
 
 fn session_memory_farm(store string, id string) string {

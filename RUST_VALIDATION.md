@@ -1,5 +1,18 @@
 # Validation of ranked Rust sources
 
+## Rank 69
+
+The agent manager and language registry runtime suites and ownership fixtures
+passed on macOS. The skills suite exercised discovery, policy precedence,
+staging and menu behavior through the new defaults. It also passed under
+`-gc none` and AddressSanitizer. The suite cross-compiled for x86-64 Linux
+and Windows.
+
+The source audit maps 61 functions and nine declarations, preserves 125
+comments and records zero placeholders for this rank. `make all` built the
+bindings and all 21 native Rust translation modules with ownership checking
+and ran their smoke programs. The agent manager build covers ranks 2 and 69.
+
 ## Rank 65
 
 The `childprocess` and `javacbuild` type checks, builds, smoke programs,

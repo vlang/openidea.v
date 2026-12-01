@@ -43,11 +43,14 @@ SOURCES = (
     ("gradlemodel", 60, "crates/ide-build/src/gradle.rs", "reference/ide_build_gradle.rs"),
     ("childprocess", 65, "crates/ide-core/src/process.rs", "reference/ide_core_process.rs"),
     ("languageregistry", 67, "crates/ide-language/src/registry.rs", "reference/ide_language_registry.rs"),
+    ("agentskills", 69, "crates/ide-agent/src/skills.rs", "reference/ide_agent_skills.rs"),
     ("toolregistry", 80, "crates/ide-tools/src/registry.rs", "reference/ide_tools_registry.rs"),
     ("pluginsandbox", 94, "crates/ide-plugin/src/sandbox.rs", "reference/ide_plugin_sandbox.rs"),
     ("javacbuild", 97, "crates/ide-build/src/compile/single.rs", "reference/ide_build_compile_single.rs"),
 )
 MANIFEST = ROOT / "rust_ports.json"
+# Separately ranked Rust files can share a V module and its build entry point.
+NATIVE_MODULES = {"agentskills": "agentmanager"}
 # The user explicitly excluded web UI and requested native ui2. These reviewed
 # items configure only WebView2/WKWebView and have no native-window behavior.
 # Exact source IDs prevent this exception becoming a blanket escape for logic.
@@ -434,9 +437,11 @@ def inventory(upstream: Path) -> dict:
 
 
 def comment_ledger(port: dict) -> str:
+    module = NATIVE_MODULES.get(port["module"], port["module"])
+    mapping = "translation.json" if module == port["module"] else f"{port['module']}_translation.json"
     lines = [f"// Preserved comments from {port['source']} at {UPSTREAM_COMMIT}.",
-             "// Source declarations and their implementations are indexed in translation.json.",
-             f"module {port['module']}", "", "// BEGIN UPSTREAM COMMENT AUDIT"]
+             f"// Source declarations and their implementations are indexed in {mapping}.",
+             f"module {module}", "", "// BEGIN UPSTREAM COMMENT AUDIT"]
     for comment in port["comments"]:
         lines.append(f"// @upstream-comment {comment['id']}")
         lines.extend("// " + line for line in comment["text"].split("\n"))
@@ -578,6 +583,7 @@ def audit(manifest: dict) -> dict:
     ranking = {int(row[0]): row for row in (line.split("\t") for line in (ROOT / "top100.txt").read_text().splitlines())}
     for port in manifest["ports"]:
         module = port["module"]
+        native_module = NATIVE_MODULES.get(module, module)
         source = (ROOT / port["snapshot"]).read_bytes()
         actual_inventory = rust_inventory(source.decode("utf-8"))
         for field in ("functions", "declarations", "comments", "summary"):
@@ -588,9 +594,10 @@ def audit(manifest: dict) -> dict:
         row = ranking.get(port["rank"], [])
         if row != [str(port["rank"]), str(port["bytes"]), str(port["lines"]), port["source"]]:
             errors.append(f"{module}: selected source differs from top100 rank {port['rank']}")
-        mapping_path = ROOT / module / "translation.json"
+        mapping_name = "translation.json" if native_module == module else f"{module}_translation.json"
+        mapping_path = ROOT / native_module / mapping_name
         if not mapping_path.exists():
-            errors.append(f"{module}: missing translation.json")
+            errors.append(f"{module}: missing {mapping_path.relative_to(ROOT)}")
             ports.append({"module": module, "source": port["summary"], "mapped_functions": 0})
             continue
         mapping = json.loads(mapping_path.read_text(encoding="utf-8"))
@@ -608,8 +615,8 @@ def audit(manifest: dict) -> dict:
                 name = target.get("file", "")
                 symbol = target.get("symbol", "")
                 path = ROOT / name
-                if not name.startswith(module + "/") or not name.endswith(".v") or ".." in Path(name).parts:
-                    errors.append(f"{module}:{owner}: target must be a V file inside {module}/: {name}")
+                if not name.startswith(native_module + "/") or not name.endswith(".v") or ".." in Path(name).parts:
+                    errors.append(f"{module}:{owner}: target must be a V file inside {native_module}/: {name}")
                     continue
                 if not path.is_file():
                     errors.append(f"{module}:{owner}: target file is missing: {name}")

@@ -101926,6 +101926,2142 @@
       ]
     },
     {
+      "module": "agentskills",
+      "rank": 69,
+      "source": "crates/ide-agent/src/skills.rs",
+      "snapshot": "reference/ide_agent_skills.rs",
+      "bytes": 68395,
+      "lines": 1520,
+      "sha256": "675bf2f26abb70a32d7bbd4ccf520470243fe233f6613f05bc0fd5b1b97b9c55",
+      "summary": {
+        "functions": 61,
+        "function_bodies": 61,
+        "abstract_functions": 0,
+        "test_functions": 20,
+        "production_functions": 41,
+        "nested_functions": 0,
+        "comments": 125,
+        "declarations": {
+          "const": 6,
+          "mod": 1,
+          "struct": 2,
+          "type": 1
+        }
+      },
+      "functions": [
+        {
+          "id": "L22:discover",
+          "name": "discover",
+          "line": 22,
+          "end_line": 42,
+          "has_body": true,
+          "signature": "pub(crate) fn discover(cwd: &Path, home: Option<&Path>) -> Vec<AgentCommand>",
+          "body_sha256": "887f6d24417b0caff888cb0d8fc5ac6b849e68024a5ba2799da61749607661d7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "discover",
+          "is_test": false
+        },
+        {
+          "id": "L46:hermes",
+          "name": "hermes",
+          "line": 46,
+          "end_line": 55,
+          "has_body": true,
+          "signature": "pub(crate) fn hermes(profile: &Path) -> Vec<AgentCommand>",
+          "body_sha256": "8b8f52626b7712dcb991b1cda629f2f6e39f5b67f9f8951ce67179256520a6fc",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "hermes",
+          "is_test": false
+        },
+        {
+          "id": "L58:merge",
+          "name": "merge",
+          "line": 58,
+          "end_line": 68,
+          "has_body": true,
+          "signature": "pub(crate) fn merge(first: Vec<AgentCommand>, more: Vec<AgentCommand>) -> Vec<AgentCommand>",
+          "body_sha256": "648db03610aa040e7f7295a4430623dc141c48dda8061407d1e18ef034159e3a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "merge",
+          "is_test": false
+        },
+        {
+          "id": "L70:in_dir",
+          "name": "in_dir",
+          "line": 70,
+          "end_line": 77,
+          "has_body": true,
+          "signature": "fn in_dir(claude: &Path) -> Vec<AgentCommand>",
+          "body_sha256": "26d8f1548b30167a428d0ae63bea61b20afae6dd7fe7608f7aef14a095c49eb2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "in_dir",
+          "is_test": false
+        },
+        {
+          "id": "L79:skills",
+          "name": "skills",
+          "line": 79,
+          "end_line": 94,
+          "has_body": true,
+          "signature": "fn skills(dir: &Path) -> Vec<AgentCommand>",
+          "body_sha256": "61bf65f5a669ce1d49c3ed962f53a8f7e9e122c13e5ff100b7ad8db8e9d2ad52",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "skills",
+          "is_test": false
+        },
+        {
+          "id": "L96:commands",
+          "name": "commands",
+          "line": 96,
+          "end_line": 110,
+          "has_body": true,
+          "signature": "fn commands(dir: &Path, prefix: &str, depth: usize, out: &mut Vec<AgentCommand>)",
+          "body_sha256": "b57809a57d0f43302d459b1dbd45dc4d7e05be64570544c1b8662ef58bd0cb69",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "commands",
+          "is_test": false
+        },
+        {
+          "id": "L112:sorted",
+          "name": "sorted",
+          "line": 112,
+          "end_line": 122,
+          "has_body": true,
+          "signature": "fn sorted(dir: &Path) -> Vec<std::path::PathBuf>",
+          "body_sha256": "41bc8cf01824b3de1fb9e4c5293b60da1a5580adc31411110dd541b5c24b09ad",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "sorted",
+          "is_test": false
+        },
+        {
+          "id": "L124:file_name",
+          "name": "file_name",
+          "line": 124,
+          "end_line": 126,
+          "has_body": true,
+          "signature": "fn file_name(path: &Path) -> Option<String>",
+          "body_sha256": "f15ac7c9146c1cc7720eeb069a7dc66f21538cdc5ba8de7a7dc411794fce746e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "file_name",
+          "is_test": false
+        },
+        {
+          "id": "L135:parse",
+          "name": "parse",
+          "line": 135,
+          "end_line": 187,
+          "has_body": true,
+          "signature": "fn parse(text: &str) -> Self",
+          "body_sha256": "e3315f04d1a534d567dcaddbf90a5b45d6708d39b8111c4a391bcb2f13f5eb1e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Frontmatter",
+              "line": 134,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Frontmatter::parse",
+          "is_test": false
+        },
+        {
+          "id": "L189:get",
+          "name": "get",
+          "line": 189,
+          "end_line": 191,
+          "has_body": true,
+          "signature": "fn get(&self, key: &str) -> Option<&str>",
+          "body_sha256": "ed4b4d29137a98b273dd566eabb38d8ebd83127b95577eb7f0fe2a736b4d17c6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Frontmatter",
+              "line": 134,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Frontmatter::get",
+          "is_test": false
+        },
+        {
+          "id": "L193:list",
+          "name": "list",
+          "line": 193,
+          "end_line": 195,
+          "has_body": true,
+          "signature": "fn list(&self, key: &str) -> Option<&[String]>",
+          "body_sha256": "98e4ef4ed55875743399ab69e51a6a1ab7801ade89419e13dd8e3202f40d59cc",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Frontmatter",
+              "line": 134,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Frontmatter::list",
+          "is_test": false
+        },
+        {
+          "id": "L198:command",
+          "name": "command",
+          "line": 198,
+          "end_line": 214,
+          "has_body": true,
+          "signature": "fn command(&self, name: String, text: &str, source: AgentCommandSource) -> AgentCommand",
+          "body_sha256": "e38e8992d599d07c5a746ce2b46ffd2b0e83c9b089a8c83688da4c2403b63aa7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Frontmatter",
+              "line": 134,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Frontmatter::command",
+          "is_test": false
+        },
+        {
+          "id": "L217:unquote",
+          "name": "unquote",
+          "line": 217,
+          "end_line": 224,
+          "has_body": true,
+          "signature": "fn unquote(value: &str) -> &str",
+          "body_sha256": "d97194d7ae2b0f50e776e64c0d462bb8aa404e009cd914ca1a7e3fafba4d9f68",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "unquote",
+          "is_test": false
+        },
+        {
+          "id": "L226:truncate",
+          "name": "truncate",
+          "line": 226,
+          "end_line": 231,
+          "has_body": true,
+          "signature": "fn truncate(s: &str) -> String",
+          "body_sha256": "c4aa3b084cdcc29ddaad7fef4ec888ff9a53a56ee736cbb4838570abf8f41d64",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "truncate",
+          "is_test": false
+        },
+        {
+          "id": "L236:valid_name",
+          "name": "valid_name",
+          "line": 236,
+          "end_line": 238,
+          "has_body": true,
+          "signature": "fn valid_name(name: &str) -> bool",
+          "body_sha256": "6ea66003e300d2c22a6be70c5800f26430cb3954f785c9ef39d8c3ea72598f96",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "valid_name",
+          "is_test": false
+        },
+        {
+          "id": "L266:discover_skills",
+          "name": "discover_skills",
+          "line": 266,
+          "end_line": 268,
+          "has_body": true,
+          "signature": "pub fn discover_skills(workspace: &Path, home: Option<&Path>) -> Vec<AgentSkill>",
+          "body_sha256": "bc9184cd526c6ccecd7ea1463fd2624243e78e01aad5a9f02f99d0dabf685fc1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "discover_skills",
+          "is_test": false
+        },
+        {
+          "id": "L273:discover_skills_in",
+          "name": "discover_skills_in",
+          "line": 273,
+          "end_line": 275,
+          "has_body": true,
+          "signature": "pub fn discover_skills_in(workspaces: &[PathBuf], home: Option<&Path>) -> Vec<AgentSkill>",
+          "body_sha256": "12143eca8fff3a323d96ef7c67ee2c10edb24bcc3d7f7ab04fa3d3d39b277e00",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "discover_skills_in",
+          "is_test": false
+        },
+        {
+          "id": "L280:discover_skills_with_plugins",
+          "name": "discover_skills_with_plugins",
+          "line": 280,
+          "end_line": 349,
+          "has_body": true,
+          "signature": "pub fn discover_skills_with_plugins(\n    workspaces: &[PathBuf],\n    home: Option<&Path>,\n    plugin_skill_dirs: &[PathBuf],\n) -> Vec<AgentSkill>",
+          "body_sha256": "21f980205abbb0967ecb18260ca1d4bd5946c4509b6d68d2789bff4da59a6980",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "discover_skills_with_plugins",
+          "is_test": false
+        },
+        {
+          "id": "L353:validate_plugin_skill",
+          "name": "validate_plugin_skill",
+          "line": 353,
+          "end_line": 362,
+          "has_body": true,
+          "signature": "pub fn validate_plugin_skill(dir: &Path, folder: &str, text: &str) -> Result<AgentSkill, String>",
+          "body_sha256": "66c27326619a093f726c9768b0f4d7276c0ba57b076b26d43a91193be1697bec",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "validate_plugin_skill",
+          "is_test": false
+        },
+        {
+          "id": "L367:monorepo_subdirs",
+          "name": "monorepo_subdirs",
+          "line": 367,
+          "end_line": 389,
+          "has_body": true,
+          "signature": "fn monorepo_subdirs(root: &Path, max_depth: usize) -> Vec<PathBuf>",
+          "body_sha256": "b7a5b81f72243bbf4dd9a3e5679c19871391d03eae9444a96fe2decb3a0e93d4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "monorepo_subdirs",
+          "is_test": false
+        },
+        {
+          "id": "L394:copilot_installed_plugin_roots",
+          "name": "copilot_installed_plugin_roots",
+          "line": 394,
+          "end_line": 457,
+          "has_body": true,
+          "signature": "fn copilot_installed_plugin_roots(copilot_dir: &Path) -> Vec<(PathBuf, AgentSkillSource)>",
+          "body_sha256": "914a552ed5562a2baabdf1c562cb7cf1c94e5d43570958e5266f994e12cafec6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "copilot_installed_plugin_roots",
+          "is_test": false
+        },
+        {
+          "id": "L459:looks_like_plugin_dir",
+          "name": "looks_like_plugin_dir",
+          "line": 459,
+          "end_line": 466,
+          "has_body": true,
+          "signature": "fn looks_like_plugin_dir(dir: &Path) -> bool",
+          "body_sha256": "38c0abed19ab69f342c4a14362f4d378058e80fbe2879302f5eb7814c92f66c1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "looks_like_plugin_dir",
+          "is_test": false
+        },
+        {
+          "id": "L470:skills_of",
+          "name": "skills_of",
+          "line": 470,
+          "end_line": 506,
+          "has_body": true,
+          "signature": "fn skills_of(root: &Path, source: AgentSkillSource) -> Vec<AgentSkill>",
+          "body_sha256": "75e0ce387766daba6d78642c3cc500d271566cf556fe28cea2c9927fceea581b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "skills_of",
+          "is_test": false
+        },
+        {
+          "id": "L508:parse_skill_file",
+          "name": "parse_skill_file",
+          "line": 508,
+          "end_line": 548,
+          "has_body": true,
+          "signature": "fn parse_skill_file(dir: &Path, folder: &str, text: &str, source: AgentSkillSource) -> AgentSkill",
+          "body_sha256": "50eb4941341da8262588b2994673aa099af33c95116bbe73f5ffe381903c49d7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_skill_file",
+          "is_test": false
+        },
+        {
+          "id": "L550:parse_skill_paths",
+          "name": "parse_skill_paths",
+          "line": 550,
+          "end_line": 570,
+          "has_body": true,
+          "signature": "fn parse_skill_paths(meta: &Frontmatter) -> Vec<String>",
+          "body_sha256": "ec975d8d422c98e60944489d34a0f11c82de8e29276521bbcbbc9057ec03d0ee",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_skill_paths",
+          "is_test": false
+        },
+        {
+          "id": "L575:lookup_mode",
+          "name": "lookup_mode",
+          "line": 575,
+          "end_line": 577,
+          "has_body": true,
+          "signature": "fn lookup_mode(map: &BTreeMap<String, AgentSkillMode>, name: &str) -> Option<AgentSkillMode>",
+          "body_sha256": "3fac4d55cbfbb5f9314f9d43dd386a0a1758aa41328464e1c70c71eaefdadb9c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "lookup_mode",
+          "is_test": false
+        },
+        {
+          "id": "L579:lookup_policy",
+          "name": "lookup_policy",
+          "line": 579,
+          "end_line": 581,
+          "has_body": true,
+          "signature": "fn lookup_policy<'a>(map: &'a Policies, name: &str) -> Option<&'a AgentSkillPolicy>",
+          "body_sha256": "622c93d6faf57cdd77772bac97c3b80be11c171a10d420cdb7c464bbdd06fef7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "lookup_policy",
+          "is_test": false
+        },
+        {
+          "id": "L588:resolve",
+          "name": "resolve",
+          "line": 588,
+          "end_line": 624,
+          "has_body": true,
+          "signature": "pub fn resolve(\n    skills: Vec<AgentSkill>,\n    session: Option<&BTreeMap<String, AgentSkillMode>>,\n    workspace: &Policies,\n    user: &Policies,\n    workspace_trusted: bool,\n) -> Vec<AgentSkillState>",
+          "body_sha256": "201a46d2ae0ba4f8b3b59a013ebd620b613296f504ab091c210264b6cdd6ab05",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve",
+          "is_test": false
+        },
+        {
+          "id": "L661:stage",
+          "name": "stage",
+          "line": 661,
+          "end_line": 754,
+          "has_body": true,
+          "signature": "pub fn stage(\n    farm: &Path,\n    provider: &str,\n    states: &[AgentSkillState],\n    cwd: &Path,\n    home: Option<&Path>,\n) -> std::io::Result<Delivery>",
+          "body_sha256": "62a0432b9bfa199281c49931ad5c4cff208705fed4be097782e50ffec077de16",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "stage",
+          "is_test": false
+        },
+        {
+          "id": "L757:codex_skill_md_path",
+          "name": "codex_skill_md_path",
+          "line": 757,
+          "end_line": 765,
+          "has_body": true,
+          "signature": "fn codex_skill_md_path(skill_dir: &Path) -> String",
+          "body_sha256": "ac94cada118d94409a980cd9b9e2f5bbd66b7abc23405ec586a79067f728f29b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "codex_skill_md_path",
+          "is_test": false
+        },
+        {
+          "id": "L767:direct_link_matches",
+          "name": "direct_link_matches",
+          "line": 767,
+          "end_line": 770,
+          "has_body": true,
+          "signature": "fn direct_link_matches(root: &Path, name: &str, target: &Path) -> bool",
+          "body_sha256": "a043eed840823429f1f615d805a97440258c842e335fdfaba766f8530f6fd541",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "direct_link_matches",
+          "is_test": false
+        },
+        {
+          "id": "L776:native_claude",
+          "name": "native_claude",
+          "line": 776,
+          "end_line": 799,
+          "has_body": true,
+          "signature": "fn native_claude(skill: &AgentSkill, cwd: &Path, home: Option<&Path>) -> bool",
+          "body_sha256": "17723730af58d20d05d0174e6cee1f2493ea2825ccda0e5e4de93eaf222b28e8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "native_claude",
+          "is_test": false
+        },
+        {
+          "id": "L802:native_codex",
+          "name": "native_codex",
+          "line": 802,
+          "end_line": 821,
+          "has_body": true,
+          "signature": "fn native_codex(skill: &AgentSkill, cwd: &Path, home: Option<&Path>) -> bool",
+          "body_sha256": "3ac5bf27bc522442aa17e7d90f821fa7f10b96da1e4985ecbb4b86b5cbdff6a6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "native_codex",
+          "is_test": false
+        },
+        {
+          "id": "L823:is_under",
+          "name": "is_under",
+          "line": 823,
+          "end_line": 825,
+          "has_body": true,
+          "signature": "fn is_under(path: &Path, root: &Path) -> bool",
+          "body_sha256": "cb30fbcfedddc80bf3bdd4f5b52d548201d7cdee6bed2f29ff70617aa4f1364d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_under",
+          "is_test": false
+        },
+        {
+          "id": "L829:link_skill",
+          "name": "link_skill",
+          "line": 829,
+          "end_line": 842,
+          "has_body": true,
+          "signature": "fn link_skill(link: &Path, target: &Path) -> std::io::Result<()>",
+          "body_sha256": "1cea201c940942c70d77857fd73ed9425e204deb28d959aac4d0ccf806abc0de",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "link_skill",
+          "is_test": false
+        },
+        {
+          "id": "L845:copy_dir_all",
+          "name": "copy_dir_all",
+          "line": 845,
+          "end_line": 857,
+          "has_body": true,
+          "signature": "#[cfg(windows)]\nfn copy_dir_all(from: &Path, to: &Path) -> std::io::Result<()>",
+          "body_sha256": "975614132058dd691c66dd4bca6e5658390d5ff3a37267e1fa613b32e84a6203",
+          "attributes": [
+            "[cfg(windows)]"
+          ],
+          "scope": [],
+          "qualified_name": "copy_dir_all",
+          "is_test": false
+        },
+        {
+          "id": "L860:remove_farm",
+          "name": "remove_farm",
+          "line": 860,
+          "end_line": 867,
+          "has_body": true,
+          "signature": "pub fn remove_farm(store_dir: &Path, task: &str)",
+          "body_sha256": "0dc99b8d613f9d40a1be06fa252b807961ab2d94991abd6f4ec6542b6bcda76d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "remove_farm",
+          "is_test": false
+        },
+        {
+          "id": "L870:farm_dir",
+          "name": "farm_dir",
+          "line": 870,
+          "end_line": 872,
+          "has_body": true,
+          "signature": "pub fn farm_dir(store_dir: &Path, task: &str) -> PathBuf",
+          "body_sha256": "fcbf84359c388423b2f89c254b2fe46d6ab32f862ac971721adf9aa54f427434",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "farm_dir",
+          "is_test": false
+        },
+        {
+          "id": "L875:sanitized",
+          "name": "sanitized",
+          "line": 875,
+          "end_line": 877,
+          "has_body": true,
+          "signature": "fn sanitized(id: &str) -> String",
+          "body_sha256": "a613cd8481e3eaff28d1c23d9d5bbae7fda2ce89a81d3a9e13383f46cc8b2eab",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "sanitized",
+          "is_test": false
+        },
+        {
+          "id": "L879:bare_skill_name",
+          "name": "bare_skill_name",
+          "line": 879,
+          "end_line": 881,
+          "has_body": true,
+          "signature": "fn bare_skill_name(name: &str) -> String",
+          "body_sha256": "5d617c13f1ab30e6d5a4c1279f8be6868120a1950d58ae3fceca206def3243f7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "bare_skill_name",
+          "is_test": false
+        },
+        {
+          "id": "L887:menu_commands",
+          "name": "menu_commands",
+          "line": 887,
+          "end_line": 922,
+          "has_body": true,
+          "signature": "pub fn menu_commands(offered: Vec<AgentCommand>, states: &[AgentSkillState]) -> Vec<AgentCommand>",
+          "body_sha256": "766b6993852afde6fead1db94239ac8e0aa1572f766c10173b3660659e7c97e3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "menu_commands",
+          "is_test": false
+        },
+        {
+          "id": "L928:write",
+          "name": "write",
+          "line": 928,
+          "end_line": 931,
+          "has_body": true,
+          "signature": "fn write(path: &Path, text: &str)",
+          "body_sha256": "f6105e7e8f81e517b63d7f651f35e502a15b9f7142f56e2fc0b78593f7a906db",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::write",
+          "is_test": true
+        },
+        {
+          "id": "L933:names",
+          "name": "names",
+          "line": 933,
+          "end_line": 935,
+          "has_body": true,
+          "signature": "fn names(cmds: &[AgentCommand]) -> Vec<&str>",
+          "body_sha256": "9fa71d8e8b712b58158a26ba6b838120e948bbf3b33d0836244028a8237fda1e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::names",
+          "is_test": true
+        },
+        {
+          "id": "L937:cmd",
+          "name": "cmd",
+          "line": 937,
+          "end_line": 945,
+          "has_body": true,
+          "signature": "fn cmd(name: &str, description: &str) -> AgentCommand",
+          "body_sha256": "ea1554309fa4e3b541e80d5c3233dd1e5749b9fc61f0a1a847a74da5362808b6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::cmd",
+          "is_test": true
+        },
+        {
+          "id": "L948:project_and_user_skills_and_commands",
+          "name": "project_and_user_skills_and_commands",
+          "line": 948,
+          "end_line": 993,
+          "has_body": true,
+          "signature": "#[test]\n    fn project_and_user_skills_and_commands()",
+          "body_sha256": "a5e6d34643694cef5f7ed7adb4c8135f69ea38ca2101dddf0d63ef339abc606b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::project_and_user_skills_and_commands",
+          "is_test": true
+        },
+        {
+          "id": "L996:hermes_skills_flat_and_in_categories",
+          "name": "hermes_skills_flat_and_in_categories",
+          "line": 996,
+          "end_line": 1011,
+          "has_body": true,
+          "signature": "#[test]\n    fn hermes_skills_flat_and_in_categories()",
+          "body_sha256": "42a7b461cdb8e0665eb4c9a67be560024cab228da8998b19e68266d497369828",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::hermes_skills_flat_and_in_categories",
+          "is_test": true
+        },
+        {
+          "id": "L1014:nothing_without_claude_dirs",
+          "name": "nothing_without_claude_dirs",
+          "line": 1014,
+          "end_line": 1020,
+          "has_body": true,
+          "signature": "#[test]\n    fn nothing_without_claude_dirs()",
+          "body_sha256": "0e923e9df5ff54a38a445eb6ad194583d6697a749e46817d35597aea2a82997d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::nothing_without_claude_dirs",
+          "is_test": true
+        },
+        {
+          "id": "L1023:walking_up_stops_at_home",
+          "name": "walking_up_stops_at_home",
+          "line": 1023,
+          "end_line": 1032,
+          "has_body": true,
+          "signature": "#[test]\n    fn walking_up_stops_at_home()",
+          "body_sha256": "965740b168dedc969a53f08791dea80a33bde7df0afbcd891ba98c82899919a9",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::walking_up_stops_at_home",
+          "is_test": true
+        },
+        {
+          "id": "L1035:the_agents_entries_win",
+          "name": "the_agents_entries_win",
+          "line": 1035,
+          "end_line": 1046,
+          "has_body": true,
+          "signature": "#[test]\n    fn the_agents_entries_win()",
+          "body_sha256": "9507151c323bc1fbddcc8117a2536c9de1f3f315d95bd19929452b23d020c34e",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::the_agents_entries_win",
+          "is_test": true
+        },
+        {
+          "id": "L1049:frontmatter_edge_cases",
+          "name": "frontmatter_edge_cases",
+          "line": 1049,
+          "end_line": 1057,
+          "has_body": true,
+          "signature": "#[test]\n    fn frontmatter_edge_cases()",
+          "body_sha256": "0d8cc3ad9e7fc46464a0c4b6db01be2e8ca2d3553f0159ae6a9c65254986ffc2",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::frontmatter_edge_cases",
+          "is_test": true
+        },
+        {
+          "id": "L1059:skill",
+          "name": "skill",
+          "line": 1059,
+          "end_line": 1074,
+          "has_body": true,
+          "signature": "fn skill(name: &str, source: AgentSkillSource, root: &Path) -> AgentSkill",
+          "body_sha256": "f15a20fae084739620e641c1116f27c780fd6bffba0de4ab55a5978ec1cb399b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::skill",
+          "is_test": true
+        },
+        {
+          "id": "L1076:policy",
+          "name": "policy",
+          "line": 1076,
+          "end_line": 1078,
+          "has_body": true,
+          "signature": "fn policy(mode: AgentSkillMode) -> Option<AgentSkillPolicy>",
+          "body_sha256": "52467ce0ffd35f6a10070ad54452a79f5847dfcf8b620e7b4b3ad7c8534b70d4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::policy",
+          "is_test": true
+        },
+        {
+          "id": "L1081:hub_discovery_scans_every_root_and_collapses_symlinks",
+          "name": "hub_discovery_scans_every_root_and_collapses_symlinks",
+          "line": 1081,
+          "end_line": 1123,
+          "has_body": true,
+          "signature": "#[test]\n    fn hub_discovery_scans_every_root_and_collapses_symlinks()",
+          "body_sha256": "bee1270b42c69709713edebac976ad0ca11f5bcc0ca6cd664a06c4de2dd77a5d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::hub_discovery_scans_every_root_and_collapses_symlinks",
+          "is_test": true
+        },
+        {
+          "id": "L1126:hub_discovery_validates_and_reports",
+          "name": "hub_discovery_validates_and_reports",
+          "line": 1126,
+          "end_line": 1142,
+          "has_body": true,
+          "signature": "#[test]\n    fn hub_discovery_validates_and_reports()",
+          "body_sha256": "e9d68dacb35f10e00aa0cfdee5e94289bbdf1a54aede8989cdd051697478e7c7",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::hub_discovery_validates_and_reports",
+          "is_test": true
+        },
+        {
+          "id": "L1145:hub_resolution_precedence_and_trust",
+          "name": "hub_resolution_precedence_and_trust",
+          "line": 1145,
+          "end_line": 1175,
+          "has_body": true,
+          "signature": "#[test]\n    fn hub_resolution_precedence_and_trust()",
+          "body_sha256": "ac132fd944de9aa8a654c124f1362b9505087bd1a9cc8fc440c0f67a23a294b6",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::hub_resolution_precedence_and_trust",
+          "is_test": true
+        },
+        {
+          "id": "L1177:listed",
+          "name": "listed",
+          "line": 1177,
+          "end_line": 1182,
+          "has_body": true,
+          "signature": "fn listed(dir: &Path) -> Vec<String>",
+          "body_sha256": "2100636cce7378d6d68a1fd18827c9a0685f168ac8d177bcce7803f9df5cc1b7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::listed",
+          "is_test": true
+        },
+        {
+          "id": "L1185:hub_staging_hands_each_cli_its_own_tree",
+          "name": "hub_staging_hands_each_cli_its_own_tree",
+          "line": 1185,
+          "end_line": 1308,
+          "has_body": true,
+          "signature": "#[test]\n    fn hub_staging_hands_each_cli_its_own_tree()",
+          "body_sha256": "cc4bbdaef16ab91520d6934ce88a3221d7a8f789fd2538309ec5882b2d134b40",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::hub_staging_hands_each_cli_its_own_tree",
+          "is_test": true
+        },
+        {
+          "id": "L1311:hub_menu_filters_off_and_keeps_the_agents_own",
+          "name": "hub_menu_filters_off_and_keeps_the_agents_own",
+          "line": 1311,
+          "end_line": 1345,
+          "has_body": true,
+          "signature": "#[test]\n    fn hub_menu_filters_off_and_keeps_the_agents_own()",
+          "body_sha256": "364e1672286510a2b908fe5211b4dc4c1f334cbc9cf393ebd3db88f4dc9725cc",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::hub_menu_filters_off_and_keeps_the_agents_own",
+          "is_test": true
+        },
+        {
+          "id": "L1348:hub_discovers_copilot_two_level_plugins_categories_monorepos_and_frontmatter_flags",
+          "name": "hub_discovers_copilot_two_level_plugins_categories_monorepos_and_frontmatter_flags",
+          "line": 1348,
+          "end_line": 1420,
+          "has_body": true,
+          "signature": "#[test]\n    fn hub_discovers_copilot_two_level_plugins_categories_monorepos_and_frontmatter_flags()",
+          "body_sha256": "63fc2b85a428d95faae3a3d86de79a045ad5187d9b1d677dfca54e3691d558fd",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::hub_discovers_copilot_two_level_plugins_categories_monorepos_and_frontmatter_flags",
+          "is_test": true
+        },
+        {
+          "id": "L1423:plugin_skills_yield_to_workspace_and_user_and_stage_to_all_clis",
+          "name": "plugin_skills_yield_to_workspace_and_user_and_stage_to_all_clis",
+          "line": 1423,
+          "end_line": 1483,
+          "has_body": true,
+          "signature": "#[test]\n    fn plugin_skills_yield_to_workspace_and_user_and_stage_to_all_clis()",
+          "body_sha256": "b89ff027e3359ad4dd96c2fb98f32c67733608537d954707b8a602625f4db6c5",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::plugin_skills_yield_to_workspace_and_user_and_stage_to_all_clis",
+          "is_test": true
+        },
+        {
+          "id": "L1486:parses_context_fork_and_paths_frontmatter_and_preserves_file_on_stage",
+          "name": "parses_context_fork_and_paths_frontmatter_and_preserves_file_on_stage",
+          "line": 1486,
+          "end_line": 1519,
+          "has_body": true,
+          "signature": "#[test]\n    fn parses_context_fork_and_paths_frontmatter_and_preserves_file_on_stage()",
+          "body_sha256": "a38e4d969b4311f5a8191ac095e06509b1439a89d0f2588d06d0bca88af22015",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 925
+            }
+          ],
+          "qualified_name": "tests::parses_context_fork_and_paths_frontmatter_and_preserves_file_on_stage",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L16:MAX_DESCRIPTION",
+          "name": "MAX_DESCRIPTION",
+          "kind": "const",
+          "line": 16,
+          "end_line": 16,
+          "attributes": [],
+          "signature": "const MAX_DESCRIPTION: usize = 200",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_DESCRIPTION",
+          "is_test": false
+        },
+        {
+          "id": "L18:MAX_DEPTH",
+          "name": "MAX_DEPTH",
+          "kind": "const",
+          "line": 18,
+          "end_line": 18,
+          "attributes": [],
+          "signature": "const MAX_DEPTH: usize = 4",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_DEPTH",
+          "is_test": false
+        },
+        {
+          "id": "L128:Frontmatter",
+          "name": "Frontmatter",
+          "kind": "struct",
+          "line": 128,
+          "end_line": 132,
+          "attributes": [],
+          "signature": "struct Frontmatter",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Frontmatter",
+          "is_test": false
+        },
+        {
+          "id": "L241:MAX_SKILL_DESCRIPTION",
+          "name": "MAX_SKILL_DESCRIPTION",
+          "kind": "const",
+          "line": 241,
+          "end_line": 241,
+          "attributes": [],
+          "signature": "const MAX_SKILL_DESCRIPTION: usize = 1024",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_SKILL_DESCRIPTION",
+          "is_test": false
+        },
+        {
+          "id": "L244:WORKSPACE_ROOTS",
+          "name": "WORKSPACE_ROOTS",
+          "kind": "const",
+          "line": 244,
+          "end_line": 251,
+          "attributes": [],
+          "signature": "const WORKSPACE_ROOTS: &[(&str, AgentSkillSource)] = &[\n    (\".agents/skills\", AgentSkillSource::Workspace),\n    (\".openidea/skills\", AgentSkillSource::Workspace),\n    (\".claude/skills\", AgentSkillSource::ClaudeWorkspace),\n    (\".github/skills\", AgentSkillSource::GithubWorkspace),\n    (\".codex/skills\", AgentSkillSource::CodexWorkspace),\n    (\".cursor/skills\", AgentSkillSource::CursorWorkspace),\n]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "WORKSPACE_ROOTS",
+          "is_test": false
+        },
+        {
+          "id": "L254:HOME_ROOTS",
+          "name": "HOME_ROOTS",
+          "kind": "const",
+          "line": 254,
+          "end_line": 260,
+          "attributes": [],
+          "signature": "const HOME_ROOTS: &[(&str, AgentSkillSource)] = &[\n    (\".agents/skills\", AgentSkillSource::User),\n    (\".claude/skills\", AgentSkillSource::ClaudeUser),\n    (\".copilot/skills\", AgentSkillSource::CopilotUser),\n    (\".codex/skills\", AgentSkillSource::CodexUser),\n    (\".cursor/skills\", AgentSkillSource::CursorUser),\n]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "HOME_ROOTS",
+          "is_test": false
+        },
+        {
+          "id": "L364:SKIP_MONOREPO_DIRS",
+          "name": "SKIP_MONOREPO_DIRS",
+          "kind": "const",
+          "line": 364,
+          "end_line": 365,
+          "attributes": [],
+          "signature": "const SKIP_MONOREPO_DIRS: &[&str] =\n    &[\"node_modules\", \"target\", \"dist\", \"build\", \"out\", \"vendor\", \"coverage\", \".git\", \".openidea\", \".idea\"]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "SKIP_MONOREPO_DIRS",
+          "is_test": false
+        },
+        {
+          "id": "L573:Policies",
+          "name": "Policies",
+          "kind": "type",
+          "line": 573,
+          "end_line": 573,
+          "attributes": [],
+          "signature": "type Policies = BTreeMap<String, AgentSkillPolicy>",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "Policies",
+          "is_test": false
+        },
+        {
+          "id": "L630:Delivery",
+          "name": "Delivery",
+          "kind": "struct",
+          "line": 630,
+          "end_line": 649,
+          "attributes": [
+            "[derive(Clone,Debug,Default,PartialEq,Eq,serde::Serialize,serde::Deserialize)]",
+            "[serde(rename_all=\"camelCase\",default)]"
+          ],
+          "signature": "#[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]\n#[serde(rename_all = \"camelCase\", default)]\npub struct Delivery",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Delivery",
+          "is_test": false
+        },
+        {
+          "id": "L925:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 925,
+          "end_line": 1520,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Slash commands and skills on disk. Claude Code's own discovery (`.claude/skills` and",
+          "sha256": "9ccf0b472a0653db93f474554d9fa7b4d0b5aa4d000bef7e0129c253008e3ed6"
+        },
+        {
+          "id": 2,
+          "line": 2,
+          "end_line": 2,
+          "kind": "line",
+          "text": "//! `.claude/commands` of the working directory tree and `~/.claude`, and a Hermes profile's",
+          "sha256": "0cf3baec1bef61f1adf38677453deaefb35b5f5c9e82650b574fced1c41581cc"
+        },
+        {
+          "id": 3,
+          "line": 3,
+          "end_line": 3,
+          "kind": "line",
+          "text": "//! `skills`) for completion before (or without) a session, plus the multi-level skills hub",
+          "sha256": "41d5ea73e32d7817746bc3359c458782b599e35ef1971001ac0c2ca7eb2cc4ad"
+        },
+        {
+          "id": 4,
+          "line": 4,
+          "end_line": 4,
+          "kind": "line",
+          "text": "//! of #3897: every CLI's skill folders discovered once, deduplicated by canonical path,",
+          "sha256": "6bb75fb5ac9296f27f60fc4d54f8951e6c4210c43fcd58a65636bbaca4074fa2"
+        },
+        {
+          "id": 5,
+          "line": 5,
+          "end_line": 5,
+          "kind": "line",
+          "text": "//! resolved against the `[agents.skills.<name>]` policies of the global and workspace",
+          "sha256": "5b41502dca702303c28b5e06d849ce634a3f6f250c6a06759f535129afc54462"
+        },
+        {
+          "id": 6,
+          "line": 6,
+          "end_line": 6,
+          "kind": "line",
+          "text": "//! settings, and staged into a per-session folder the CLIs each receive their own way.",
+          "sha256": "8aed174122b9cc3a04cf8edf0ceece812b075a75738b133874e88a20145ec2ac"
+        },
+        {
+          "id": 7,
+          "line": 17,
+          "end_line": 17,
+          "kind": "line",
+          "text": "/// Command directories nest this deep at most (`a/b/c.md` → `a:b:c`).",
+          "sha256": "f8456ebbf060a997f133d572643796a5ca28a02db3b7819d7d7322d9fa03a9f3"
+        },
+        {
+          "id": 8,
+          "line": 20,
+          "end_line": 20,
+          "kind": "line",
+          "text": "/// The commands Claude Code finds from `cwd`: nearest directory first, the user's last;",
+          "sha256": "b77e8550d3988be0215ab5deeeb99d426b3c590b8343edd729d01f3a5c0e7ba8"
+        },
+        {
+          "id": 9,
+          "line": 21,
+          "end_line": 21,
+          "kind": "line",
+          "text": "/// the first of a name wins.",
+          "sha256": "8e36774375ed2403227ff1fbcc3bd96b8cacf9c87c9b3939decd20d2367df6f9"
+        },
+        {
+          "id": 10,
+          "line": 44,
+          "end_line": 44,
+          "kind": "line",
+          "text": "/// The skills of a Hermes profile: `<profile>/skills/<skill>` and `<profile>/skills/<category>/<skill>`;",
+          "sha256": "36c7231524c47a436cc2e302e32087befc7f3a869727b7a98ca58e197a7396cf"
+        },
+        {
+          "id": 11,
+          "line": 45,
+          "end_line": 45,
+          "kind": "line",
+          "text": "/// the first of a name wins.",
+          "sha256": "8e36774375ed2403227ff1fbcc3bd96b8cacf9c87c9b3939decd20d2367df6f9"
+        },
+        {
+          "id": 12,
+          "line": 57,
+          "end_line": 57,
+          "kind": "line",
+          "text": "/// `first` (the agent's own list) plus the commands of `more` it lacks.",
+          "sha256": "3884abbb96024cc08483df4219cc3c120d64776bc99ee88e65ae5e806a232acd"
+        },
+        {
+          "id": 13,
+          "line": 185,
+          "end_line": 185,
+          "kind": "line",
+          "text": "// No closing fence: not frontmatter.",
+          "sha256": "d1eeb38aa95488b214940a2cbf2d30630f47acdb6fd37552e6b2cde150a2b000"
+        },
+        {
+          "id": 14,
+          "line": 197,
+          "end_line": 197,
+          "kind": "line",
+          "text": "/// `description`, else the body's first line.",
+          "sha256": "4b81a3059588726852982464b6c626d4c00f7762ab3891274c74bca0a3d08c1e"
+        },
+        {
+          "id": 15,
+          "line": 233,
+          "end_line": 233,
+          "kind": "line",
+          "text": "// ─── The skills hub (#3897): discovery, policy, delivery ────────────────────────────",
+          "sha256": "617302f15326b9b8c78bca39166929441ca02435f74393f862ca152f6e95c2bc"
+        },
+        {
+          "id": 16,
+          "line": 235,
+          "end_line": 235,
+          "kind": "line",
+          "text": "/// A skill's `name` must be this and lowercase letters, digits and hyphens only.",
+          "sha256": "addf119450c835e44e84503dfd1759865103e7486f774da3669757615959c9a3"
+        },
+        {
+          "id": 17,
+          "line": 240,
+          "end_line": 240,
+          "kind": "line",
+          "text": "/// A `SKILL.md`'s description is at most this many characters.",
+          "sha256": "bd84f9fc2996e21e55d90baa84c3125b3d8e27e3e351d553f69a507e1ced229d"
+        },
+        {
+          "id": 18,
+          "line": 243,
+          "end_line": 243,
+          "kind": "line",
+          "text": "/// The workspace folders skills are discovered in, by the source they report.",
+          "sha256": "7fa87bad7bc3933cbbbaf7bbdaab87f091fab5053b7524691c6f144f2e963bb6"
+        },
+        {
+          "id": 19,
+          "line": 253,
+          "end_line": 253,
+          "kind": "line",
+          "text": "/// The home folders skills are discovered in, by the source they report.",
+          "sha256": "34c9345509ff110e9a6279ba026e1654ae2187f4252b2c28dc00740184366f30"
+        },
+        {
+          "id": 20,
+          "line": 262,
+          "end_line": 262,
+          "kind": "line",
+          "text": "/// Every skill found under `workspace` (a project, scanned even for a worktree task, whose",
+          "sha256": "51412e0350418663edbc526fb0737b31d6fb89999f3c079a822c3aa9e749e25b"
+        },
+        {
+          "id": 21,
+          "line": 263,
+          "end_line": 263,
+          "kind": "line",
+          "text": "/// checkout lacks untracked skills) and `home`, in source precedence order, symlinked",
+          "sha256": "d4dd0b27e383380811124db4bbd261d56644dbc422d98fc0cbfbf0e082cd0197"
+        },
+        {
+          "id": 22,
+          "line": 264,
+          "end_line": 264,
+          "kind": "line",
+          "text": "/// duplicates collapsed by canonical path: the first of a path wins, and so does the first",
+          "sha256": "b7e6a20b4bda3d199766879fb58c9e162d87baea95cba7e71ba03de5e2bf1651"
+        },
+        {
+          "id": 23,
+          "line": 265,
+          "end_line": 265,
+          "kind": "line",
+          "text": "/// of a name (the higher source), so a session never sees one skill twice.",
+          "sha256": "8696e6b4f5c8856c34bb331a4c4de00f7442eca7004b6d00fff3b75575b01551"
+        },
+        {
+          "id": 24,
+          "line": 270,
+          "end_line": 270,
+          "kind": "line",
+          "text": "/// Every skill found across `workspaces` (a project and any workspace/monorepo member",
+          "sha256": "a39211c12fd7c608ba3ab84c0adaa5a8e8619e382d04c09d6d20b57453d26e1b"
+        },
+        {
+          "id": 25,
+          "line": 271,
+          "end_line": 271,
+          "kind": "line",
+          "text": "/// folders) and `home`, in source precedence order, symlinked duplicates collapsed by",
+          "sha256": "f1645289bba637e2cfb63a57d3d53059f4be243d642849b63ef7dec1915d98ba"
+        },
+        {
+          "id": 26,
+          "line": 272,
+          "end_line": 272,
+          "kind": "line",
+          "text": "/// canonical path while recording secondary sources in [`AgentSkill::also_in`].",
+          "sha256": "e6901c200bc01328c1f795858cf42de6bd6e907cadc553c09424f9f117d75a2a"
+        },
+        {
+          "id": 27,
+          "line": 277,
+          "end_line": 277,
+          "kind": "line",
+          "text": "/// [`discover_skills_in`] plus the `<dir>` skill folders contributed by enabled OpenIDEA",
+          "sha256": "8850b902996332f754c0fe646ecbce3ac3a85a15d546044feb59075c2fce2ac1"
+        },
+        {
+          "id": 28,
+          "line": 278,
+          "end_line": 278,
+          "kind": "line",
+          "text": "/// plugins (`[[contributes.skills]]`). Workspace and user skills take precedence on a name",
+          "sha256": "8e34ad68b00dcee4d192b7ef3f0b514b12f4211f98d627be2fcc44ba129969a4"
+        },
+        {
+          "id": 29,
+          "line": 279,
+          "end_line": 279,
+          "kind": "line",
+          "text": "/// clash; a plugin skill is never silently renamed.",
+          "sha256": "bf1498a0389fafaf430710752f516abe4b4a000f314cb1db8b1a4d62ff3bc84b"
+        },
+        {
+          "id": 30,
+          "line": 300,
+          "end_line": 300,
+          "kind": "line",
+          "text": "// Nested monorepo packages (up to two levels below each workspace root, e.g. `apps/web`).",
+          "sha256": "b7f41b74b697f2be8f695aaec72d5289d1fcf1f9184a2c5549c37a1d8402c917"
+        },
+        {
+          "id": 31,
+          "line": 351,
+          "end_line": 351,
+          "kind": "line",
+          "text": "/// Validates a plugin-contributed `<folder>/SKILL.md` against the hub's folder-name and",
+          "sha256": "e21adeecccf3954f602a8a8374f016c3c51bffa98a2d54389d7a8c21cec23ac4"
+        },
+        {
+          "id": 32,
+          "line": 352,
+          "end_line": 352,
+          "kind": "line",
+          "text": "/// frontmatter rules (`name` 1–64 `[a-z0-9-]`, matching `folder`, non-empty `description` ≤ 1024 chars).",
+          "sha256": "c793adaf68c1c9f1aa9de31a011f588fe7cd72100767a555f94bae4eb63f3d31"
+        },
+        {
+          "id": 33,
+          "line": 391,
+          "end_line": 391,
+          "kind": "line",
+          "text": "/// Discovers skill roots inside `~/.copilot/installed-plugins`, supporting both Copilot CLI's",
+          "sha256": "ba73413c3c50fe1e37cf039c3ccf73277ccf6e21ea9c79fa498c26af75d1de87"
+        },
+        {
+          "id": 34,
+          "line": 392,
+          "end_line": 392,
+          "kind": "line",
+          "text": "/// 2-level `<marketplace-or-_direct>/<plugin>` layout (and `config.json` `installedPlugins`",
+          "sha256": "ce20f061cf9c4ee351268351b756d5f451892e253351961a070e01703ebe1781"
+        },
+        {
+          "id": 35,
+          "line": 393,
+          "end_line": 393,
+          "kind": "line",
+          "text": "/// enablement) and flat 1-level `<plugin>` folders.",
+          "sha256": "e98497bc64ff6cd9d445619bf1f152d3d723bfd603415c24e3226917c4349433"
+        },
+        {
+          "id": 36,
+          "line": 438,
+          "end_line": 438,
+          "kind": "line",
+          "text": "// 2-level `<marketplace>/<plugin>` or `_direct/<plugin>`.",
+          "sha256": "f9d91f38b23cadc3e0afbc83bba4dc9f6e54ae6f707f0e92b647755e357d2f4d"
+        },
+        {
+          "id": 37,
+          "line": 468,
+          "end_line": 468,
+          "kind": "line",
+          "text": "/// The skills of one root: `<name>/SKILL.md` folders and `<category>/<name>/SKILL.md`",
+          "sha256": "41e63ec423548522f16c2eb0d1c82cfe8601689877359b35996f388aa6ac223b"
+        },
+        {
+          "id": 38,
+          "line": 469,
+          "end_line": 469,
+          "kind": "line",
+          "text": "/// category folders, validated.",
+          "sha256": "055deb4cc79bdcd7b371fa52cc021e53b434063fb98ef7d5aed16f7059e8baae"
+        },
+        {
+          "id": 39,
+          "line": 472,
+          "end_line": 472,
+          "kind": "line",
+          "text": "// Warn when a user drops `SKILL.md` directly inside a `skills/` root instead of `<name>/SKILL.md`.",
+          "sha256": "2105d1317b94b4f8681e94448bd35ba3bfd750e848edae04354172faf6455970"
+        },
+        {
+          "id": 40,
+          "line": 492,
+          "end_line": 492,
+          "kind": "line",
+          "text": "// Category folder (`<root>/<category>/<skill>/SKILL.md`): only entered when `<dir>` itself",
+          "sha256": "8f0fa555a1793181975140f000750c631d9b7c0e86eb7db14338a1479b0a4b6f"
+        },
+        {
+          "id": 41,
+          "line": 493,
+          "end_line": 493,
+          "kind": "line",
+          "text": "// has no `SKILL.md`, so a skill's own subdirectories remain resources rather than skills.",
+          "sha256": "dc21b1dd2cea7638cac9ca3cf324f946c16be473135bbcb2f5417a3c2951516c"
+        },
+        {
+          "id": 42,
+          "line": 572,
+          "end_line": 572,
+          "kind": "line",
+          "text": "/// A skill's mode, as one policy layer of the settings has it.",
+          "sha256": "3eb8058711e71fbdb6ce132e3bdafc99ff1095be892ea1847f204f557eef875e"
+        },
+        {
+          "id": 43,
+          "line": 583,
+          "end_line": 583,
+          "kind": "line",
+          "text": "/// Resolves every skill's mode: a session override, then the workspace's and the user's",
+          "sha256": "1ef47296e5da50fb2f557ebca410e9727445144be0891dc4e28018617a22470e"
+        },
+        {
+          "id": 44,
+          "line": 584,
+          "end_line": 584,
+          "kind": "line",
+          "text": "/// `[agents.skills.<name>]` policy, then the frontmatter default (`slashOnly` when",
+          "sha256": "e8428e20397aa4a1b067d256806e765fb274e6964b82c4c1be24d454bbe05d9c"
+        },
+        {
+          "id": 45,
+          "line": 585,
+          "end_line": 585,
+          "kind": "line",
+          "text": "/// `disable-model-invocation: true`, else `auto`) — with an untrusted workspace able to",
+          "sha256": "1e91861bf3979f47b7811bf7e2ff8e77e44a9325a619f1fe179f8a9c4bf8485f"
+        },
+        {
+          "id": 46,
+          "line": 586,
+          "end_line": 586,
+          "kind": "line",
+          "text": "/// turn skills off only: its own skills stay off (whatever the session chose), and its",
+          "sha256": "8864bc10509e20ae6c14d72f7101c4fdbba44886c0597bbd8ce7ef57743242f9"
+        },
+        {
+          "id": 47,
+          "line": 587,
+          "end_line": 587,
+          "kind": "line",
+          "text": "/// policies hold only when they turn a skill off.",
+          "sha256": "ec21b55b0002a8d1b3eb007cffe7c775c6bf0ec1a26890126b3adc55a8779487"
+        },
+        {
+          "id": 48,
+          "line": 608,
+          "end_line": 608,
+          "kind": "line",
+          "text": "// Workspace trust gates the workspace's own skills, whatever else says.",
+          "sha256": "fcf97ac3a51273e6e63810680e57d056540864ce0263f24e82c1fa0d5a295792"
+        },
+        {
+          "id": 49,
+          "line": 626,
+          "end_line": 626,
+          "kind": "line",
+          "text": "/// What one CLI session receives for its active skills. Sent to the shims in",
+          "sha256": "ac19dd16b739b7af39853f847664cf2b273596c597ab6d5030ef0464f1734909"
+        },
+        {
+          "id": 50,
+          "line": 627,
+          "end_line": 627,
+          "kind": "line",
+          "text": "/// `session/new`'s `_meta.openidea.skills`, so each driver applies its own fields.",
+          "sha256": "6f6e6995e3c5b7bb6668b018f6b100898f52ddfdae6cc003899f69792128a7d0"
+        },
+        {
+          "id": 51,
+          "line": 631,
+          "end_line": 631,
+          "kind": "line",
+          "text": "/// Claude Code: the farm passed as `--add-dir` (its `.claude/skills` holds the staged copies).",
+          "sha256": "e5ed42225b6eba5815c19fcd89aff987340c56c727ed74b291becc614fbcb326"
+        },
+        {
+          "id": 52,
+          "line": 634,
+          "end_line": 634,
+          "kind": "line",
+          "text": "/// Claude Code: the `--settings` JSON with `skillOverrides` (the native skills too).",
+          "sha256": "1e6ceee63e6f07feed5c442c839537a0da140afba71185df5dfe05a2a3cb3a4a"
+        },
+        {
+          "id": 53,
+          "line": 637,
+          "end_line": 637,
+          "kind": "line",
+          "text": "/// Copilot: `skillDirectories` (the farm's `copilot` tree).",
+          "sha256": "97b9f78172d7f538f07120c46449d6bd6a579a5b38907ccfedb6a16de4131b11"
+        },
+        {
+          "id": 54,
+          "line": 640,
+          "end_line": 640,
+          "kind": "line",
+          "text": "/// Copilot: `disabledSkills`, spelled as the skills are.",
+          "sha256": "2cbd1b08d10a489f532e1ff6d6ee6349cece8f3dfe319892fe57517eac7d033c"
+        },
+        {
+          "id": 55,
+          "line": 643,
+          "end_line": 643,
+          "kind": "line",
+          "text": "/// Codex: `skills/extraRoots/set` roots (the farm's `codex` tree).",
+          "sha256": "34ba54b295aee717e2366c2b42a926f93f6f35d9959c575b69b5add2d86b92a5"
+        },
+        {
+          "id": 56,
+          "line": 646,
+          "end_line": 646,
+          "kind": "line",
+          "text": "/// Codex: `skills.config` entries turning skills off by path.",
+          "sha256": "c5f0b445dfda76f2255255db67265050e8d23ff51e11e1e9e81e95e1ec966246"
+        },
+        {
+          "id": 57,
+          "line": 651,
+          "end_line": 651,
+          "kind": "line",
+          "text": "/// Stages the skills a session of `provider` runs with into `farm` — linking (copying on",
+          "sha256": "b304326638d3481e3ca41f776f396c33352ab4cebbe21d4ea175fd2fdf70158e"
+        },
+        {
+          "id": 58,
+          "line": 652,
+          "end_line": 652,
+          "kind": "line",
+          "text": "/// Windows, where directory symlinks need Developer Mode) every active skill folder into",
+          "sha256": "2130352e9b08f5f20b0f99f1185375ad9b7ad5c1d3801ecb61b1a68178d9d19a"
+        },
+        {
+          "id": 59,
+          "line": 653,
+          "end_line": 653,
+          "kind": "line",
+          "text": "/// the CLI's tree — and reports what to hand the CLI. For Claude Code and Codex, skills",
+          "sha256": "06d5e3b1501833d569e19e083327e13cdc091abe368ae6807647cae59739f9b5"
+        },
+        {
+          "id": 60,
+          "line": 654,
+          "end_line": 654,
+          "kind": "line",
+          "text": "/// the CLI discovers natively (its own folders of the working directory and the home) are",
+          "sha256": "ea5c14e04d878e6b6723946aeb68afb3c73c62fe8a285319563fa4b5431dbbb0"
+        },
+        {
+          "id": 61,
+          "line": 655,
+          "end_line": 655,
+          "kind": "line",
+          "text": "/// not staged again so the CLI does not see duplicates. For Copilot (`copilot --headless`),",
+          "sha256": "bdc8af5f08f99428f8e7c538ad4b1b0184b760af605fe28797da23680ed75a40"
+        },
+        {
+          "id": 62,
+          "line": 656,
+          "end_line": 656,
+          "kind": "line",
+          "text": "/// config discovery is off by default (enabling it would also auto-load workspace `.mcp.json`",
+          "sha256": "1f0476d0688422d897fd9bae512536d82c2a03620ee03462c9d3c65b9b4a0cb4"
+        },
+        {
+          "id": 63,
+          "line": 657,
+          "end_line": 657,
+          "kind": "line",
+          "text": "/// outside OpenIDEA's MCP approvals), so every active `Auto` skill is staged into",
+          "sha256": "98a2ccfd5fefa4274ea3d21a149acfab188fac67c89fb779ce31ad60bc49e088"
+        },
+        {
+          "id": 64,
+          "line": 658,
+          "end_line": 658,
+          "kind": "line",
+          "text": "/// `skillDirectories`. Skills `off` are never staged; the CLI's native disable (where it has",
+          "sha256": "90c7d188ffb36cdeae4ea9a80d078a9390d86580898e6291a40e240eebf5478c"
+        },
+        {
+          "id": 65,
+          "line": 659,
+          "end_line": 659,
+          "kind": "line",
+          "text": "/// one) receives their names or paths. An ACP agent gets nothing here: its `/` menu is",
+          "sha256": "4799f7a6761e2f9d8692ff1054b3a873bf37abf78d8661a2cf77568e893e30c6"
+        },
+        {
+          "id": 66,
+          "line": 660,
+          "end_line": 660,
+          "kind": "line",
+          "text": "/// filtered instead.",
+          "sha256": "df3f318a26c6dfd72357428fdd2cdd7c1c5a6a66328e7cab3db8c43c43240b73"
+        },
+        {
+          "id": 67,
+          "line": 670,
+          "end_line": 670,
+          "kind": "line",
+          "text": "// Only the native drivers take the farm, each its own tree; `provider` is their key",
+          "sha256": "d4b56d9e11473b5d2e8f64494e0ef476459e32c48a025a87f966eca6160bd8e6"
+        },
+        {
+          "id": 68,
+          "line": 671,
+          "end_line": 671,
+          "kind": "line",
+          "text": "// (`claude`, `copilot`, `codex`), anything else (an ACP agent) gets the `/` menu filter.",
+          "sha256": "68e2deb0430bb0f5f3fce0a630bad4a673201bd2597687e4852c9927428b36e1"
+        },
+        {
+          "id": 69,
+          "line": 678,
+          "end_line": 678,
+          "kind": "line",
+          "text": "// Restage from scratch: a skill turned off or deleted since the last session must not",
+          "sha256": "54822523fe9897fa0216c67d3da9c468812d02d9e8ecefc3123b37f1f4a640ac"
+        },
+        {
+          "id": 70,
+          "line": 679,
+          "end_line": 679,
+          "kind": "line",
+          "text": "// linger in the tree. Removing a tree removes its links, never the skills they point at.",
+          "sha256": "99c452b2e17b7ce8adc41c3d7cd1626266bd33a8ae15661015ce4cbaf7d23d98"
+        },
+        {
+          "id": 71,
+          "line": 696,
+          "end_line": 696,
+          "kind": "line",
+          "text": "// Claude Code runs a slash-only skill on `/name`, so it has to see the folder;",
+          "sha256": "47fe863ecac80134b567c36bd0040cae7a36a1c2529fe212b71d68720805f3e2"
+        },
+        {
+          "id": 72,
+          "line": 697,
+          "end_line": 697,
+          "kind": "line",
+          "text": "// Copilot and Codex have no slash-only toggle and disable model auto-loading.",
+          "sha256": "f9c4e193bb62bdfb1c08870f5bcdd2eb1e3735fe5e7ec39e29c060b0d8a8ec2e"
+        },
+        {
+          "id": 73,
+          "line": 730,
+          "end_line": 730,
+          "kind": "line",
+          "text": "// Claude Code's `skillOverrides` and Copilot's `disabledSkills` take the names of the",
+          "sha256": "fd838e0bf568410a80cd42c136342acc06b81ec02abae2de7bb7d99e23f84c73"
+        },
+        {
+          "id": 74,
+          "line": 731,
+          "end_line": 731,
+          "kind": "line",
+          "text": "// off and slash-only skills — the native copies included.",
+          "sha256": "836ca6deb0cb4045a81bcaeb5256a7480d041981342c1636e16bf0040ef8ca10"
+        },
+        {
+          "id": 75,
+          "line": 756,
+          "end_line": 756,
+          "kind": "line",
+          "text": "/// Codex `[[skills.config]]` matches `path` against the canonical `SKILL.md` document path.",
+          "sha256": "b51444929c5d4cf88e3578bfed45245300ad8cd9af9c64c92cb8cdc0cc0662a0"
+        },
+        {
+          "id": 76,
+          "line": 762,
+          "end_line": 762,
+          "kind": "line",
+          "text": "// Skill roots are joined as `.agents/skills`; rebuilding from components gives Windows",
+          "sha256": "8af9d739510dd44569f698ae6c84950344745b87108f1e108aa387ae1021420b"
+        },
+        {
+          "id": 77,
+          "line": 763,
+          "end_line": 763,
+          "kind": "line",
+          "text": "// one separator when the path could not be canonicalized.",
+          "sha256": "5b92de7c3855b3a2ad01970fc177129fbebb0c37c1ecbac1cbffdec5301fcc5f"
+        },
+        {
+          "id": 78,
+          "line": 772,
+          "end_line": 772,
+          "kind": "line",
+          "text": "/// Claude Code sees this skill without the farm when `<dir>/.claude/skills/<name>` in `cwd`",
+          "sha256": "a39847f672cf604287376ff4f14f502a1064d327142e680a4f303f958d0cecd4"
+        },
+        {
+          "id": 79,
+          "line": 773,
+          "end_line": 773,
+          "kind": "line",
+          "text": "/// (or `~/.claude/skills/<name>`) already resolves to `skill.path` — including when `.claude/skills/<name>`",
+          "sha256": "b8bddf05debf915a0f681563c51ae22bf3f2a7c5e4e6986a6385fda8c605822b"
+        },
+        {
+          "id": 80,
+          "line": 774,
+          "end_line": 774,
+          "kind": "line",
+          "text": "/// is a symlink to `.agents/skills/<name>`. Category-nested skills are not direct children, so",
+          "sha256": "18a1063d286cffac41d5a718863d5b43a19c23ba829179e51e4fa2ba5136c93e"
+        },
+        {
+          "id": 81,
+          "line": 775,
+          "end_line": 775,
+          "kind": "line",
+          "text": "/// they still get staged flat into the farm.",
+          "sha256": "6173d6dc1e91ec27e46a4971f0bae0556ef9676e5173677138639e8413af3caf"
+        },
+        {
+          "id": 82,
+          "line": 801,
+          "end_line": 801,
+          "kind": "line",
+          "text": "/// Codex natively scans `.codex/skills` and `.agents/skills` in `cwd` and `home`.",
+          "sha256": "5d1fa8ca4978bc53318ab818ff0f8197ef8aa2dbbf923987b4576762fb355fb6"
+        },
+        {
+          "id": 83,
+          "line": 827,
+          "end_line": 827,
+          "kind": "line",
+          "text": "/// Puts `name` into the farm tree: a directory symlink where they work, a copy otherwise",
+          "sha256": "bdbf5152abeae23ad1b66792722cbf8925d7b6a30fcf1125b072f260d182870c"
+        },
+        {
+          "id": 84,
+          "line": 828,
+          "end_line": 828,
+          "kind": "line",
+          "text": "/// (Windows needs Developer Mode for directory symlinks).",
+          "sha256": "2ee5d594213449d269ee8cb2b9bafd8510da6df0f9258a58b7048ec8ca2b8a4f"
+        },
+        {
+          "id": 85,
+          "line": 859,
+          "end_line": 859,
+          "kind": "line",
+          "text": "/// Removes a task's farm (task deleted or archived); missing is fine.",
+          "sha256": "4a8f78e2363ea11889de70a566bb92cf5f53794dc7e44e42cd22c41c3ab1da5c"
+        },
+        {
+          "id": 86,
+          "line": 869,
+          "end_line": 869,
+          "kind": "line",
+          "text": "/// Where a task's staged skills live.",
+          "sha256": "7f1108a5af5297d98af3dd4bcb858a93db000d77156546a929bda274e287cc6a"
+        },
+        {
+          "id": 87,
+          "line": 874,
+          "end_line": 874,
+          "kind": "line",
+          "text": "/// A task id is a uuid, but never trust it with a path segment.",
+          "sha256": "869493572c250868c094425ee72e5f144f96ab107cf265846854d1808147c4c7"
+        },
+        {
+          "id": 88,
+          "line": 883,
+          "end_line": 883,
+          "kind": "line",
+          "text": "/// The `/` menu's skills: active user-invocable skills as commands (the agent's own listing",
+          "sha256": "00fa4ba641fe0e5c1dc66e04332528098c16f6f66e284550c789d5558a39f167"
+        },
+        {
+          "id": 89,
+          "line": 884,
+          "end_line": 884,
+          "kind": "line",
+          "text": "/// wins on a name clash, including Codex's `$name` spelling). `Off` and `user-invocable: false`",
+          "sha256": "2b5f1c7415ee9ee4fcc265ddb3161231bc3238cd8c87896ca21f4df508a57a22"
+        },
+        {
+          "id": 90,
+          "line": 885,
+          "end_line": 885,
+          "kind": "line",
+          "text": "/// skills are actively stripped from `offered` too, so previously cached or CLI-advertised",
+          "sha256": "b2d15df9e0e6fd73aef9cbdb800e002c286985eb9e24690f28fa57cb7f796988"
+        },
+        {
+          "id": 91,
+          "line": 886,
+          "end_line": 886,
+          "kind": "line",
+          "text": "/// entries cannot leak back into OpenIDEA's `/` completion.",
+          "sha256": "7ec2356e5a590186f5e0ec12877c97da376351afa5ac2ae59e3842612b254fb9"
+        },
+        {
+          "id": 92,
+          "line": 950,
+          "end_line": 950,
+          "kind": "line",
+          "text": "// Home is an ancestor of the project, so the walk stops there instead of climbing",
+          "sha256": "cd21b9419dc7a82ea59a7bacb13f573025f6106f61a655a42347c4bc4ec4433c"
+        },
+        {
+          "id": 93,
+          "line": 951,
+          "end_line": 951,
+          "kind": "line",
+          "text": "// past it into the real profile (a temp dir under the user's home holds its skills).",
+          "sha256": "9ee5d2db52ff9f1dfa9125d9f65add43c258863ce920c7e71bc41c665fdd3397"
+        },
+        {
+          "id": 94,
+          "line": 960,
+          "end_line": 960,
+          "kind": "line",
+          "text": "// No frontmatter name: the directory's.",
+          "sha256": "8e44863cc2056717f156b6cd7ed6605b544915d14a595c065037cb428e422dcb"
+        },
+        {
+          "id": 95,
+          "line": 966,
+          "end_line": 966,
+          "kind": "line",
+          "text": "// A parent directory's commands apply too.",
+          "sha256": "d656676e1a2b0d182722ed95f42694fd1f2edd7f53ef079b4da597f57e890020"
+        },
+        {
+          "id": 96,
+          "line": 968,
+          "end_line": 968,
+          "kind": "line",
+          "text": "// The user's: shadowed by the project's skill of the same name.",
+          "sha256": "206cf1094be10c1e3d3824d88ef5e7a6741d62c4da62b606cc5757d1856291a5"
+        },
+        {
+          "id": 97,
+          "line": 1026,
+          "end_line": 1026,
+          "kind": "line",
+          "text": "// Above home: not the user's, and not this project's.",
+          "sha256": "d0c0d10d2f5f66b1171af6d5600897f3e0d29036de4bfd65d714b6260fc1402d"
+        },
+        {
+          "id": 98,
+          "line": 1096,
+          "end_line": 1096,
+          "kind": "line",
+          "text": "// A symlink to `dep` in the home (the same canonical folder): collapsed.",
+          "sha256": "ac6725ff399153f0299de7783f2112e83bac03480bdd0f221eabeeab584c97a9"
+        },
+        {
+          "id": 99,
+          "line": 1102,
+          "end_line": 1102,
+          "kind": "line",
+          "text": "// Hidden folders and files are not skills.",
+          "sha256": "1466c806f110ef388b4421e8858d649d222794fb870f947002f14fee749eb05d"
+        },
+        {
+          "id": 100,
+          "line": 1105,
+          "end_line": 1105,
+          "kind": "line",
+          "text": "// Same name from a lower-precedence source: the workspace one wins.",
+          "sha256": "4b14f39894f031bfa3bd126bd0c65118224921fcd8130b9501ba39e29eceed51"
+        },
+        {
+          "id": 101,
+          "line": 1160,
+          "end_line": 1160,
+          "kind": "line",
+          "text": "// Session > workspace policy > user policy.",
+          "sha256": "d4f833762613dc84e80a4a121b90040e1a370b8964f2a0463930d46ec16a6e26"
+        },
+        {
+          "id": 102,
+          "line": 1165,
+          "end_line": 1165,
+          "kind": "line",
+          "text": "// Without a workspace policy the user's applies.",
+          "sha256": "24be5e05f94a28cbc4e2a557549592ce5b04e23de72e4e69356de9189c001307"
+        },
+        {
+          "id": 103,
+          "line": 1169,
+          "end_line": 1169,
+          "kind": "line",
+          "text": "// Untrusted: the workspace's own skills stay off whatever the session chose, its",
+          "sha256": "e837fb99715c5da36e76d4c99c0664884a228a70f196714cbb2f05996ea8adfe"
+        },
+        {
+          "id": 104,
+          "line": 1170,
+          "end_line": 1170,
+          "kind": "line",
+          "text": "// policies hold only when they turn a skill off, and user skills keep resolving.",
+          "sha256": "cc6ee9e2fccf96d043d3baaa479bd58d3fddffe9eb0ee1d8188ae757dbd907e6"
+        },
+        {
+          "id": 105,
+          "line": 1187,
+          "end_line": 1187,
+          "kind": "line",
+          "text": "// Discovery reports canonical paths (macOS's temp folder is a symlink).",
+          "sha256": "b399fb558ae61cedf8a91380d15554b970bb66a2459e4e936b56487aecb5c5d6"
+        },
+        {
+          "id": 106,
+          "line": 1192,
+          "end_line": 1192,
+          "kind": "line",
+          "text": "// The staged folders must exist: Windows copies them (symlinks need Developer Mode).",
+          "sha256": "163464ce89c393baa76c4dcc19676397deb8cc17fde1d057733e8f1be4ef1fbd"
+        },
+        {
+          "id": 107,
+          "line": 1218,
+          "end_line": 1218,
+          "kind": "line",
+          "text": "// Copilot headless does not run disk config discovery unless explicitly opted in, so",
+          "sha256": "e9fefef67e6575b769a75939e87a61d6aa52f07cdb8a2d4e97d6bbbeaf732878"
+        },
+        {
+          "id": 108,
+          "line": 1219,
+          "end_line": 1219,
+          "kind": "line",
+          "text": "// every active `Auto` skill — including `.github/skills`, `.agents/skills`, `~/.agents/skills`,",
+          "sha256": "83fd061daf74d75ad02c1876a4e9efdf91c21b4171e02a9d44d6a969053a4900"
+        },
+        {
+          "id": 109,
+          "line": 1220,
+          "end_line": 1220,
+          "kind": "line",
+          "text": "// `~/.copilot/installed-plugins`, `.openidea/skills`, and `~/.codex/skills` — must be staged.",
+          "sha256": "72a24ac4294b1f03a78a07b1721a281563b26c16a423242e195971f3d53585a1"
+        },
+        {
+          "id": 110,
+          "line": 1270,
+          "end_line": 1270,
+          "kind": "line",
+          "text": "// A worktree task also stages all active workspace, user, and plugin skills.",
+          "sha256": "04057528ad61ec4c7e6bdb9cd04cb8b855e5afcdc8489c99ee6931ce3a77dcfd"
+        },
+        {
+          "id": 111,
+          "line": 1277,
+          "end_line": 1277,
+          "kind": "line",
+          "text": "// Slash-only reaches Claude as `user-invocable-only`, off as `off`.",
+          "sha256": "43a97e86f25e9a9de95f96cc07a99fa351dd6e34e488e37a0592897c4a0dcc0b"
+        },
+        {
+          "id": 112,
+          "line": 1283,
+          "end_line": 1283,
+          "kind": "line",
+          "text": "// Restaging after a session turned `lint` off drops its link and leaves the skill on disk.",
+          "sha256": "722062a9eeaa5087e81eb026e0823b6bfdef6af57b71d322d488424b2e4814b8"
+        },
+        {
+          "id": 113,
+          "line": 1301,
+          "end_line": 1301,
+          "kind": "line",
+          "text": "// An ACP agent gets no farm.",
+          "sha256": "b49953022be1a5a284f587dfb296c8ec6267a3b8b1068d8802c80f6253dc15f3"
+        },
+        {
+          "id": 114,
+          "line": 1305,
+          "end_line": 1305,
+          "kind": "line",
+          "text": "// The farm goes away with the task.",
+          "sha256": "ae464ebbf94bc52238d2c9b15d3a5d324bff9ceea239a16c9b25a18d4f9e80f6"
+        },
+        {
+          "id": 115,
+          "line": 1331,
+          "end_line": 1331,
+          "kind": "line",
+          "text": "// Even when the agent itself (or cached `known_commands` / Codex `$lint`) already offered",
+          "sha256": "6b8d4cc90497c480fc9d2b49518605864551bc4d40767695ab03745179c5ad77"
+        },
+        {
+          "id": 116,
+          "line": 1332,
+          "end_line": 1332,
+          "kind": "line",
+          "text": "// `lint` or `bg-only`, `menu_commands` strips them, and merges `$tdd` without duplicating `tdd`.",
+          "sha256": "166103e50c8e3daa369cd7c9b12e83f1ee28bf09944afc7f496e66b025d367d3"
+        },
+        {
+          "id": 117,
+          "line": 1354,
+          "end_line": 1354,
+          "kind": "line",
+          "text": "// Category subfolder in `.agents/skills/testing/coverage/SKILL.md`.",
+          "sha256": "dd860a7a430d81b8d618010c1d072603997fcde36bb3f4df73b7344fd340cee3"
+        },
+        {
+          "id": 118,
+          "line": 1359,
+          "end_line": 1359,
+          "kind": "line",
+          "text": "// Nested monorepo subpackage `apps/web/.agents/skills/web-e2e/SKILL.md`.",
+          "sha256": "4641c5a545849b7429fc5c566da9ec4645ac97f8320374748a2e4a09b9779f26"
+        },
+        {
+          "id": 119,
+          "line": 1364,
+          "end_line": 1364,
+          "kind": "line",
+          "text": "// Second workspace member root `ws-b`.",
+          "sha256": "e3751f283bc665b004c94ceca5b8901288bc3a2597ce5ff7cdb95022406c558f"
+        },
+        {
+          "id": 120,
+          "line": 1366,
+          "end_line": 1366,
+          "kind": "line",
+          "text": "// Misplaced top-level `SKILL.md` directly inside `.claude/skills/SKILL.md`.",
+          "sha256": "9c279e38bdbd607b58ba8b93822813c8b667298eea5164238f8092968011c173"
+        },
+        {
+          "id": 121,
+          "line": 1368,
+          "end_line": 1368,
+          "kind": "line",
+          "text": "// Copilot 2-level marketplace & `_direct` plugins + disabled plugin in `config.json`.",
+          "sha256": "cc5319556a5e291a280ad8e5b9828ab9286b8a66ea4697df08a45a3d2379ff52"
+        },
+        {
+          "id": 122,
+          "line": 1405,
+          "end_line": 1405,
+          "kind": "line",
+          "text": "// `disable-model-invocation: true` resolves to `SlashOnly` by default, and because",
+          "sha256": "d66b51e4986d218c4487ca47a6551bc081569737c049b2b5b3d8b61c72cf77c3"
+        },
+        {
+          "id": 123,
+          "line": 1406,
+          "end_line": 1406,
+          "kind": "line",
+          "text": "// `.claude/skills/coverage` symlinks to it in `ws_a`, Claude does not stage a duplicate.",
+          "sha256": "2938f54482d2379b954266ec008596db899f6f022fb0640a9262552e105bb56e"
+        },
+        {
+          "id": 124,
+          "line": 1472,
+          "end_line": 1472,
+          "kind": "line",
+          "text": "// Turning a plugin skill off omits it from every CLI's staged farm.",
+          "sha256": "b564e18fe3f77f6c68c09584b04fb6857dcad0975dcd989660b24fd30f40bb14"
+        },
+        {
+          "id": 125,
+          "line": 1513,
+          "end_line": 1513,
+          "kind": "line",
+          "text": "// Staging passes `SKILL.md` through untouched so native CLIs execute `context: fork` / `paths`.",
+          "sha256": "e3baed1892e985d04e5e02f85efc5b8348c0bf6286c83bc1df42798364761556"
+        }
+      ]
+    },
+    {
       "module": "toolregistry",
       "rank": 80,
       "source": "crates/ide-tools/src/registry.rs",

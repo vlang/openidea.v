@@ -213,17 +213,16 @@ pub fn (manager &AgentManager) commands(provider string, id ?string) ![]AgentCom
 	for command in builtin_commands(actual.clone(), common) {
 		if !offered.any(it.name == command.name) { offered << command.clone() }
 	}
-	if spec := common.spec(actual.clone()) {
-		if spec.id.contains('hermes') {
-			for command in common.ports.discover_hermes_commands(&spec) {
-				if !offered.any(it.name == command.name) { offered << command.clone() }
-			}
+	if actual == 'hermes' || actual.starts_with('hermes-') {
+		found := if spec := common.spec(actual.clone()) {
+			common.ports.discover_hermes_commands(&spec)
+		} else {
+			hermes_skills_for_provider(&actual, common.paths.home_dir)
 		}
-	}
-	if actual in ['claude', 'claude-acp'] {
-		for command in common.ports.discover_claude_commands(cwd, common.paths.home_dir) {
-			if !offered.any(it.name == command.name) { offered << command.clone() }
-		}
+		offered = merge_skill_commands(offered, found)
+	} else if actual in ['claude', 'claude-acp'] {
+		found := common.ports.discover_claude_commands(cwd, common.paths.home_dir)
+		offered = merge_skill_commands(offered, found)
 	}
 	mut states := []AgentSkillState{}
 	if owner := manager.task_for_commands(actual.clone(), id) {
@@ -235,7 +234,7 @@ pub fn (manager &AgentManager) commands(provider string, id ?string) ![]AgentCom
 		}
 		policy := if f := hook { f() } else { SkillsPolicy{} }
 		mut roots := policy.workspace_roots.clone()
-		roots << common.paths.project_root.clone()
+		if roots.len == 0 { roots << common.paths.project_root.clone() }
 		states = common.ports.resolve_skills(roots, common.paths.home_dir, policy, none)
 	}
 	return common.ports.menu_commands(offered, states)

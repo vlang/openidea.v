@@ -60,11 +60,15 @@ runtime. See [tools/README.md](tools/README.md).
 
 ## Imported-module boundaries
 
-The selected Rust file imports provider, JSON-RPC, native CLI, catalog, worktree,
-security, skills, memory, timeline and configuration modules. Their missing
+The selected Rust implementation imports provider, JSON-RPC, native CLI,
+catalog, worktree, security, memory, timeline and configuration modules. Their missing
 implementations are explicit typed boundaries in `ExternalPorts`, `SessionPorts`,
 `Connector` and `PeerHooks`. `translation.json` records each group and the default
 behavior.
+
+The default skill callbacks use the native discovery, policy, staging and
+menu implementation from rank 69. Both ranked files compile through the same
+agent manager module. [Rank 69 mapping](agentskills_translation.json)
 
 A host supplies provider discovery and a connector before actual agents can be
 launched. Default transports and state-changing external operations fail with

@@ -3873,33 +3873,13 @@
       ]
     },
     {
-      "rust_symbol": "skills::{discover_skills_with_plugins,resolve,stage,menu_commands},hermes::commands,native::codex::commands",
-      "reason": "Definition is imported from a sibling crate/module and is outside the selected source file.",
-      "behavior": "Skill discovery, policy resolution and CLI farm writers are imported. Defaults expose no discovered skills, leave offered commands intact and fail staging explicitly. Native task logic supplies roots, trust, per-task policies, exact farm paths and cwd.",
+      "rust_symbol": "native::codex::commands",
+      "reason": "The Codex built-in command list is defined in the unported native Codex module.",
+      "behavior": "Returns no Codex-only builtin commands. Skill discovery and filtering are provided by the native rank 69 port.",
       "targets": [
         {
           "file": "agentmanager/external_boundaries_d_ownership.v",
-          "symbol": "external_hermes_commands"
-        },
-        {
-          "file": "agentmanager/external_boundaries_d_ownership.v",
-          "symbol": "external_claude_commands"
-        },
-        {
-          "file": "agentmanager/external_boundaries_d_ownership.v",
           "symbol": "external_codex_commands"
-        },
-        {
-          "file": "agentmanager/external_boundaries_d_ownership.v",
-          "symbol": "external_resolve_skills"
-        },
-        {
-          "file": "agentmanager/external_boundaries_d_ownership.v",
-          "symbol": "external_stage_skills"
-        },
-        {
-          "file": "agentmanager/external_boundaries_d_ownership.v",
-          "symbol": "external_menu_commands"
         }
       ]
     },

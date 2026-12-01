@@ -1,11 +1,11 @@
 # OpenIDEA in V
 
-This repository translates 22 selected files in the size-ranked Rust/TypeScript sources of
+This repository translates 23 selected files in the size-ranked Rust/TypeScript sources of
 [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) at commit
 [`37e2e250e935cbf0f8db9d00535bae027d5045f3`](https://github.com/l0ng-ai/openidea/commit/37e2e250e935cbf0f8db9d00535bae027d5045f3)
 to native V. The exact selected sources and ranks are listed below.
 
-Together they contain 81,522 source lines. Their native modules are
+Together they contain 83,042 source lines. Their native modules are
 `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
 `vcscommands`, `coresettings`, `dapmanager`, `dbsql`, `gradlemodel`, `childprocess`, `languageregistry`, `toolregistry`,
@@ -52,6 +52,7 @@ harnesses. The pinned checkout has **2,886 eligible files** after excluding
 | 60 | 71,467 | 1,751 | `crates/ide-build/src/gradle.rs` |
 | 65 | 69,109 | 1,561 | `crates/ide-core/src/process.rs` |
 | 67 | 68,963 | 1,525 | `crates/ide-language/src/registry.rs` |
+| 69 | 68,395 | 1,520 | `crates/ide-agent/src/skills.rs` |
 | 80 | 63,271 | 1,598 | `crates/ide-tools/src/registry.rs` |
 | 94 | 55,716 | 1,205 | `crates/ide-plugin/src/sandbox.rs` |
 | 97 | 54,988 | 1,107 | `crates/ide-build/src/compile/single.rs` |
@@ -83,7 +84,7 @@ for repeatable generation and independent audits.
 | `translation.json` | Source-to-V type and command inventory |
 | `cmd/check_bindings` | Executable ownership-build smoke check |
 | `cmd/openidea` | Optional native demonstration using the real V `ui2` module |
-| `agentmanager/` | Agent task lifecycle, persistence, model/session management, recovery, permissions, streaming and VCS orchestration from rank 2 |
+| `agentmanager/` | Agent lifecycle, persistence, sessions, permissions and VCS from rank 2, plus skill discovery, policy and staging from rank 69 |
 | `pluginapi/` | Plugin host/workspace API, storage/secrets, process streaming, prompts, events and native UI boundaries from rank 3 |
 | `lspmanager/` | Language server/document lifecycle, merged requests, navigation, virtual documents, file changes and reconfiguration from rank 4 |
 | `maven/` | POM parsing, parent/BOM/property resolution, reactor discovery, plugin goals, dependency trees and navigation from rank 5 |
@@ -105,7 +106,7 @@ for repeatable generation and independent audits.
 | `pluginsandbox/` | Plugin filesystem capability checks, project path confinement, and bounded reads from rank 94 |
 | `javacbuild/` | Single-file Java compilation plans and classpath resolution for Maven and Gradle from rank 97 |
 | `rust_ports.json` | Exact Rust function/declaration/comment inventory and source provenance |
-| Each Rust module’s `translation.json` | Source functions mapped to actual V definitions; reviewed browser-only exclusions and external placeholders are identified separately |
+| `translation.json` in each Rust module and `agentmanager/agentskills_translation.json` | Source-to-V function mappings, reviewed browser-only exclusions and external placeholders |
 | Each Rust module’s `cmd/check_<module>` | Native ownership build entry points |
 
 The binding port includes the 894 `typedError` command wrappers, the
@@ -126,9 +127,9 @@ function bodies and 1,089 comments. Ranks 7–9 add 470 named functions and 967
 comments. Ranks 10–12 add 605 named functions/signatures and 518 comments.
 The completed ports at ranks 13, 14, 15 add 359 named functions and
 931 comments. Ranks 36, 67 and 80 add 136 named functions and 232 comments. Ranks
-60, 94 and 97 add 182 functions and 315 comments. Rank 65 adds 93 functions
-and 229 comments. The Rust inventory contains **2,974 named functions/signatures
-and 5,115 comments**.
+60, 94 and 97 add 182 functions and 315 comments. Ranks 65 and 69 add 154
+functions and 354 comments. The Rust inventory contains **3,035 named
+functions/signatures and 5,240 comments**.
 Twelve browser-only functions/tests
 from rank 7 are documented UI exclusions; they are not counted as translated
 bodies. Four WebKit-only helper declarations are excluded on the same basis.
