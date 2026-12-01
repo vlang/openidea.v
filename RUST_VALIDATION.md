@@ -1,5 +1,18 @@
 # Validation of ranked Rust sources
 
+## Rank 97
+
+The `javacbuild` ownership check, full module build, and smoke program passed on
+macOS with V 0.5.2 at `675daad`. Eleven translated tests and a regression for
+overlapping probes exercise local Maven and Gradle wrapper fixtures. They passed
+with both the default allocator and `-gc none`. The Windows target passed type checking. The ownership
+fixtures check independent clones, shared cancellation, and the expected
+rejections for a moved build step and a build without `-ownership`.
+
+The source audit maps 40 functions and seven declarations and preserves all 90
+comments. The Rust source and Gradle probe asset match the pinned checkout byte
+for byte.
+
 ## Rank 67
 
 The `languageregistry` type check, full build, and smoke program passed with

@@ -1,0 +1,504 @@
+{
+  "source": "crates/ide-build/src/compile/single.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_sha256": "6effddd137f8cdcb5de42768d6b5d06fac39eea726ce8251da4ee5fe17a51930",
+  "source_counts": {
+    "functions": 40,
+    "function_bodies": 40,
+    "abstract_functions": 0,
+    "test_functions": 13,
+    "production_functions": 27,
+    "nested_functions": 0,
+    "comments": 90,
+    "declarations": {
+      "const": 3,
+      "mod": 1,
+      "struct": 4
+    }
+  },
+  "ownership": "Requires v -ownership. The planner borrows build models and source paths. Plans and classpaths own their contents and cancellation clones share one atomic state.",
+  "functions": [
+    {
+      "rust_id": "L16:is_java_file",
+      "targets": [
+        {
+          "file": "javacbuild/javac_d_ownership.v",
+          "symbol": "is_java_file"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L26:is_test_source",
+      "targets": [
+        {
+          "file": "javacbuild/javac_d_ownership.v",
+          "symbol": "is_test_source"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L31:java_home_major",
+      "targets": [
+        {
+          "file": "javacbuild/javac_d_ownership.v",
+          "symbol": "java_home_major"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L40:release_args",
+      "targets": [
+        {
+          "file": "javacbuild/javac_d_ownership.v",
+          "symbol": "release_args"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L49:join_classpath",
+      "targets": [
+        {
+          "file": "javacbuild/javac_d_ownership.v",
+          "symbol": "join_classpath"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L62:build_javac_step",
+      "targets": [
+        {
+          "file": "javacbuild/javac_d_ownership.v",
+          "symbol": "build_javac_step"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L124:single_file_target",
+      "targets": [
+        {
+          "file": "javacbuild/targets_d_ownership.v",
+          "symbol": "single_file_target"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L155:module_target",
+      "targets": [
+        {
+          "file": "javacbuild/targets_d_ownership.v",
+          "symbol": "module_target"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L174:find_javac",
+      "targets": [
+        {
+          "file": "javacbuild/javac_d_ownership.v",
+          "symbol": "find_javac"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L186:single_file_classpath",
+      "targets": [
+        {
+          "file": "javacbuild/maven_d_ownership.v",
+          "symbol": "single_file_classpath"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L190:single_file_classpath_cancellable",
+      "targets": [
+        {
+          "file": "javacbuild/maven_d_ownership.v",
+          "symbol": "single_file_classpath_cancellable"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L205:module_classpath",
+      "targets": [
+        {
+          "file": "javacbuild/cache_d_ownership.v",
+          "symbol": "module_classpath"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L218:module_classpath_without_build",
+      "targets": [
+        {
+          "file": "javacbuild/cache_d_ownership.v",
+          "symbol": "module_classpath_without_build"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L244:module_classpaths",
+      "targets": [
+        {
+          "file": "javacbuild/cache_d_ownership.v",
+          "symbol": "module_classpaths"
+        }
+      ],
+      "status": "translated",
+      "notes": "Builds a SHA-256 key with the linked Maven input scanner, invocation, environment and JDK files. A cache hit requires a matching native digest."
+    },
+    {
+      "rust_id": "L309:classpath_cache_path",
+      "targets": [
+        {
+          "file": "javacbuild/cache_d_ownership.v",
+          "symbol": "classpath_cache_path"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L319:cache_classpath",
+      "targets": [
+        {
+          "file": "javacbuild/cache_d_ownership.v",
+          "symbol": "cache_classpath"
+        }
+      ],
+      "status": "translated",
+      "notes": "Atomically replaces the existing JSON record with a per-write temporary file in the same directory."
+    },
+    {
+      "rust_id": "L330:classpath_entries_exist",
+      "targets": [
+        {
+          "file": "javacbuild/cache_d_ownership.v",
+          "symbol": "classpath_entries_exist"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L341:classpath",
+      "targets": [
+        {
+          "file": "javacbuild/maven_d_ownership.v",
+          "symbol": "classpath"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L353:classpaths",
+      "targets": [
+        {
+          "file": "javacbuild/maven_d_ownership.v",
+          "symbol": "classpaths"
+        }
+      ],
+      "status": "translated",
+      "notes": "Keeps the Maven argument and output contract. Each invocation adds a unique suffix to the per-module probe filename to isolate overlapping probes, and removes those files afterward."
+    },
+    {
+      "rust_id": "L408:target_classpath",
+      "targets": [
+        {
+          "file": "javacbuild/maven_d_ownership.v",
+          "symbol": "target_classpath"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L445:javac_step",
+      "targets": [
+        {
+          "file": "javacbuild/javac_d_ownership.v",
+          "symbol": "javac_step"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L453:source_roots",
+      "targets": [
+        {
+          "file": "javacbuild/javac_d_ownership.v",
+          "symbol": "source_roots"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L473:compile_file_plan",
+      "targets": [
+        {
+          "file": "javacbuild/maven_d_ownership.v",
+          "symbol": "compile_file_plan"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L478:compile_file_plan_cancellable",
+      "targets": [
+        {
+          "file": "javacbuild/maven_d_ownership.v",
+          "symbol": "compile_file_plan_cancellable"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L495:gradle_for_file",
+      "targets": [
+        {
+          "file": "javacbuild/gradle_d_ownership.v",
+          "symbol": "gradle_for_file"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L518:has_gradle_file_target",
+      "targets": [
+        {
+          "file": "javacbuild/gradle_d_ownership.v",
+          "symbol": "has_gradle_file_target"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L534:gradle_compile_file_plan",
+      "targets": [
+        {
+          "file": "javacbuild/gradle_d_ownership.v",
+          "symbol": "gradle_compile_file_plan"
+        }
+      ],
+      "status": "translated",
+      "notes": "Uses the pinned init script and the linked Gradle project supplied in BuildModel. The bounded native process reader retains the most recent source-set report."
+    },
+    {
+      "rust_id": "L633:write",
+      "targets": [
+        {
+          "file": "javacbuild/single_test.v",
+          "symbol": "write"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L639:fixture",
+      "targets": [
+        {
+          "file": "javacbuild/single_test.v",
+          "symbol": "fixture"
+        }
+      ],
+      "status": "translated",
+      "notes": "Loads the test reactor with the native maven module."
+    },
+    {
+      "rust_id": "L672:target_finds_the_owning_module_and_the_test_scope",
+      "targets": [
+        {
+          "file": "javacbuild/single_test.v",
+          "symbol": "test_target_finds_the_owning_module_and_the_test_scope"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L687:target_rejects_non_java_missing_and_unlinked_files",
+      "targets": [
+        {
+          "file": "javacbuild/single_test.v",
+          "symbol": "test_target_rejects_non_java_missing_and_unlinked_files"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L701:pom_launch_resolves_dependencies_without_compiling_for_no_build",
+      "targets": [
+        {
+          "file": "javacbuild/single_test.v",
+          "symbol": "test_pom_launch_resolves_dependencies_without_compiling_for_no_build"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L740:no_build_keeps_the_last_launch_classpath_after_a_pom_change",
+      "targets": [
+        {
+          "file": "javacbuild/single_test.v",
+          "symbol": "test_no_build_keeps_the_last_launch_classpath_after_a_pom_change"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L775:javac_prefers_the_module_jdk_and_scopes_test_sources",
+      "targets": [
+        {
+          "file": "javacbuild/single_test.v",
+          "symbol": "test_javac_prefers_the_module_jdk_and_scopes_test_sources"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L810:classpath_probe_writes_one_file_per_module_and_reads_the_compiled_one",
+      "targets": [
+        {
+          "file": "javacbuild/single_test.v",
+          "symbol": "test_classpath_probe_writes_one_file_per_module_and_reads_the_compiled_one"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L861:launch_module_classpath_uses_the_matching_dependency_scope",
+      "targets": [
+        {
+          "file": "javacbuild/single_test.v",
+          "symbol": "test_launch_module_classpath_uses_the_matching_dependency_scope"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L919:launch_modules_share_one_classpath_probe",
+      "targets": [
+        {
+          "file": "javacbuild/single_test.v",
+          "symbol": "test_launch_modules_share_one_classpath_probe"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L961:launch_classpath_cache_follows_the_runner_jdk_and_format",
+      "targets": [
+        {
+          "file": "javacbuild/single_test.v",
+          "symbol": "test_launch_classpath_cache_follows_the_runner_jdk_and_format"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1034:javac_step_omits_empty_classpath_and_uses_source_target_on_jdk_8",
+      "targets": [
+        {
+          "file": "javacbuild/single_test.v",
+          "symbol": "test_javac_step_omits_empty_classpath_and_uses_source_target_on_jdk_8"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L1056:gradle_single_file_compiles_with_source_set_classpath_and_siblings",
+      "targets": [
+        {
+          "file": "javacbuild/single_test.v",
+          "symbol": "test_gradle_single_file_compiles_with_source_set_classpath_and_siblings"
+        }
+      ],
+      "status": "translated",
+      "notes": "Provides the linked Gradle model directly and exercises the init-script probe through a local wrapper."
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L11:CP_FILE",
+      "targets": [
+        {
+          "file": "javacbuild/maven_d_ownership.v",
+          "symbol": "cp_file"
+        }
+      ],
+      "status": "translated",
+      "notes": "The fixed per-module base filename is suffixed with a unique probe identifier."
+    },
+    {
+      "rust_id": "L13:CLASSPATH_CACHE_VERSION",
+      "targets": [
+        {
+          "file": "javacbuild/cache_d_ownership.v",
+          "symbol": "classpath_cache_version"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L14:GRADLE_COMPILE_CP_INIT_SCRIPT",
+      "targets": [
+        {
+          "file": "javacbuild/gradle_d_ownership.v",
+          "symbol": "gradle_compile_cp_init_script"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L100:CachedClasspath",
+      "targets": [
+        {
+          "file": "javacbuild/cache_d_ownership.v",
+          "symbol": "CachedClasspath"
+        }
+      ],
+      "status": "translated",
+      "notes": "Reads version 1 Rust JSON cache records for no-build launches. A separate digest field identifies records that can be reused for native build probes."
+    },
+    {
+      "rust_id": "L107:SingleFileTarget",
+      "targets": [
+        {
+          "file": "javacbuild/types_d_ownership.v",
+          "symbol": "SingleFileTarget"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L305:Probe",
+      "targets": [
+        {
+          "file": "javacbuild/cache_d_ownership.v",
+          "symbol": "Probe"
+        }
+      ],
+      "status": "translated"
+    },
+    {
+      "rust_id": "L524:GradleCompileCp",
+      "targets": [
+        {
+          "file": "javacbuild/gradle_d_ownership.v",
+          "symbol": "GradleCompileCp"
+        }
+      ],
+      "status": "translated"
+    }
+  ],
+  "external_placeholders": [],
+  "comment_ledger": "javacbuild/source_comments.v"
+}

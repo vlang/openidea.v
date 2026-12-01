@@ -1,0 +1,21 @@
+module main
+
+import javacbuild
+
+fn consume(step javacbuild.BuildStep) {
+	assert step.program.starts_with('javac')
+}
+
+fn main() {
+	env := map[string]string{}
+	program := javacbuild.find_javac(&env)
+	step := javacbuild.BuildStep{program: program.clone()}
+	consume(step)
+	assert program.starts_with('javac')
+	mut token := javacbuild.new_cancellation_token()
+	defer { token.drop() }
+	mut peer := token.clone()
+	defer { peer.drop() }
+	peer.cancel()
+	assert token.is_cancelled()
+}

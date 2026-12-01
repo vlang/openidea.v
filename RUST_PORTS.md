@@ -33,6 +33,7 @@ the source being translated.
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
 | 67 | `crates/ide-language/src/registry.rs` | 68,963 | 1,525 | `languageregistry` |
 | 80 | `crates/ide-tools/src/registry.rs` | 63,271 | 1,598 | `toolregistry` |
+| 97 | `crates/ide-build/src/compile/single.rs` | 54,988 | 1,107 | `javacbuild` |
 
 Ranks 10 and later use the exact recorded baseline checkout.
 Only completed ports listed above are registered in the audit and build driver.
@@ -80,6 +81,18 @@ The module includes platform asset selection and the bounded executable
 search used by the upstream tests. It embeds the pinned Lombok jar with its
 checksum, license, and source provenance in
 [`toolregistry/assets/lombok`](toolregistry/assets/lombok).
+
+`javacbuild` plans single-file Java compilation from linked Maven and Gradle
+models. Maven uses the native `maven` port to select modules, resolve reactor
+outputs, and track launch inputs. Native cache records add an invocation and
+input digest. Existing version 1 records can still supply a classpath for a
+launch that skips compilation. Probes use unique filenames so concurrent
+invocations can capture their own classpaths.
+
+Gradle writes and runs the pinned source-set init script with the command,
+linked projects and environment supplied by the caller. The resulting plan owns
+its arguments, classpath and source roots. All 27 production functions and the
+11 embedded tests with their two helpers have native implementations.
 
 ## Agent manager
 

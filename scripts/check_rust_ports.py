@@ -40,6 +40,7 @@ MODULES = (
     "dbsql",
     "languageregistry",
     "toolregistry",
+    "javacbuild",
 )
 OWNERSHIP_PREFIXES = {
     "agentmanager": "agent",
@@ -59,6 +60,7 @@ OWNERSHIP_PREFIXES = {
     "dbsql": "dbsql",
     "languageregistry": "languageregistry",
     "toolregistry": "toolregistry",
+    "javacbuild": "javacbuild",
 }
 NEGATIVE = {
     "agent_moved_prompt": ("use of moved value", "`prompt.text`"),
@@ -100,6 +102,8 @@ NEGATIVE = {
     "languageregistry_moved_config": ("use of moved value", "`config`"),
     "languageregistry_without_ownership": ("languageregistry requires v -ownership",),
     "toolregistry_without_ownership": ("toolregistry requires v -ownership",),
+    "javacbuild_moved_step": ("use of moved value", "`step.program`"),
+    "javacbuild_without_ownership": ("javacbuild requires v -ownership",),
 }
 LIMITATIONS = {
     "plugin_move_borrowed_window": ("borrowed",),

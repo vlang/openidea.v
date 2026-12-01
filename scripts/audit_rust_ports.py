@@ -42,6 +42,7 @@ SOURCES = (
     ("dbsql", 36, "crates/ide-db/src/sql.rs", "reference/ide_db_sql.rs"),
     ("languageregistry", 67, "crates/ide-language/src/registry.rs", "reference/ide_language_registry.rs"),
     ("toolregistry", 80, "crates/ide-tools/src/registry.rs", "reference/ide_tools_registry.rs"),
+    ("javacbuild", 97, "crates/ide-build/src/compile/single.rs", "reference/ide_build_compile_single.rs"),
 )
 MANIFEST = ROOT / "rust_ports.json"
 # The user explicitly excluded web UI and requested native ui2. These reviewed

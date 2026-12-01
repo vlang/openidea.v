@@ -1,0 +1,13 @@
+module main
+
+import javacbuild
+
+fn consume(step javacbuild.BuildStep) {
+	println(step.program)
+}
+
+fn main() {
+	step := javacbuild.BuildStep{program: 'javac'.to_owned()}
+	consume(step)
+	println(step.program)
+}

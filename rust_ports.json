@@ -96658,6 +96658,1495 @@
           "sha256": "80c5b084b0ad4efb2a1da5da04de43c4084bf5d0c698e3a04a0da3abca2373b1"
         }
       ]
+    },
+    {
+      "module": "javacbuild",
+      "rank": 97,
+      "source": "crates/ide-build/src/compile/single.rs",
+      "snapshot": "reference/ide_build_compile_single.rs",
+      "bytes": 54988,
+      "lines": 1107,
+      "sha256": "6effddd137f8cdcb5de42768d6b5d06fac39eea726ce8251da4ee5fe17a51930",
+      "summary": {
+        "functions": 40,
+        "function_bodies": 40,
+        "abstract_functions": 0,
+        "test_functions": 13,
+        "production_functions": 27,
+        "nested_functions": 0,
+        "comments": 90,
+        "declarations": {
+          "const": 3,
+          "mod": 1,
+          "struct": 4
+        }
+      },
+      "functions": [
+        {
+          "id": "L16:is_java_file",
+          "name": "is_java_file",
+          "line": 16,
+          "end_line": 24,
+          "has_body": true,
+          "signature": "pub(super) fn is_java_file(file: &Path) -> IdeResult<String>",
+          "body_sha256": "46bb1d2c9c52213431fbc78090d0fd36056f3ab380dcbe88ff0330be42ee7779",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_java_file",
+          "is_test": false
+        },
+        {
+          "id": "L26:is_test_source",
+          "name": "is_test_source",
+          "line": 26,
+          "end_line": 29,
+          "has_body": true,
+          "signature": "pub(super) fn is_test_source(rel: &str) -> bool",
+          "body_sha256": "9b792cd7eb9bb7a74cbb6eb060a84bad62ab7e3132d5a65130f4daf55e28c099",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_test_source",
+          "is_test": false
+        },
+        {
+          "id": "L31:java_home_major",
+          "name": "java_home_major",
+          "line": 31,
+          "end_line": 37,
+          "has_body": true,
+          "signature": "pub(super) fn java_home_major(env: &BTreeMap<String, String>) -> Option<u32>",
+          "body_sha256": "111fe51c922f9042fa5c6e5af663e22dfe410cafd7f15812dca4eafa56280a35",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "java_home_major",
+          "is_test": false
+        },
+        {
+          "id": "L40:release_args",
+          "name": "release_args",
+          "line": 40,
+          "end_line": 47,
+          "has_body": true,
+          "signature": "pub(super) fn release_args(level: Option<u32>, jdk_major: Option<u32>) -> Vec<String>",
+          "body_sha256": "a109990fd5111e74df0e2ff1d7d0d8d1220f6aefc52c71121337f979f48bbc57",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "release_args",
+          "is_test": false
+        },
+        {
+          "id": "L49:join_classpath",
+          "name": "join_classpath",
+          "line": 49,
+          "end_line": 59,
+          "has_body": true,
+          "signature": "pub(super) fn join_classpath(entries: impl IntoIterator<Item = String>) -> String",
+          "body_sha256": "ba8425f072096f0fd3aa3c8e3b39ccb7b4fe79f525644019ac0b0c49fafcd922",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "join_classpath",
+          "is_test": false
+        },
+        {
+          "id": "L62:build_javac_step",
+          "name": "build_javac_step",
+          "line": 62,
+          "end_line": 95,
+          "has_body": true,
+          "signature": "#[allow(clippy::too_many_arguments)]\npub(super) fn build_javac_step(\n    javac: &str,\n    cwd: &Path,\n    out_dir: &Path,\n    classpath: &str,\n    sources: &[PathBuf],\n    release: Vec<String>,\n    file: &Path,\n    env: BTreeMap<String, String>,\n) -> IdeResult<BuildStep>",
+          "body_sha256": "655a9aced591ff0d3502246ef911877f07d849f4761382e033b84a5de5b05ebe",
+          "attributes": [
+            "[allow(clippy::too_many_arguments)]"
+          ],
+          "scope": [],
+          "qualified_name": "build_javac_step",
+          "is_test": false
+        },
+        {
+          "id": "L124:single_file_target",
+          "name": "single_file_target",
+          "line": 124,
+          "end_line": 152,
+          "has_body": true,
+          "signature": "pub fn single_file_target(root: &Path, model: &BuildModel, file: &Path) -> IdeResult<SingleFileTarget>",
+          "body_sha256": "ea460fad392a130b3bc6b226c9fbfe155b9d1ea7fd997791ac57c3fcea91a53e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "single_file_target",
+          "is_test": false
+        },
+        {
+          "id": "L155:module_target",
+          "name": "module_target",
+          "line": 155,
+          "end_line": 171,
+          "has_body": true,
+          "signature": "fn module_target(root: &Path, model: &BuildModel, module: &Path, test: bool) -> IdeResult<SingleFileTarget>",
+          "body_sha256": "b7069a9c460df76ad282db249c2f68a4d3424dc55ab02102b303cd5ae680e629",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "module_target",
+          "is_test": false
+        },
+        {
+          "id": "L174:find_javac",
+          "name": "find_javac",
+          "line": 174,
+          "end_line": 181,
+          "has_body": true,
+          "signature": "pub fn find_javac(env: &BTreeMap<String, String>) -> String",
+          "body_sha256": "a24608ca204991b05b9230a37d2ceebdbb53f3ec1867dbdad8559943c80949fa",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "find_javac",
+          "is_test": false
+        },
+        {
+          "id": "L186:single_file_classpath",
+          "name": "single_file_classpath",
+          "line": 186,
+          "end_line": 188,
+          "has_body": true,
+          "signature": "pub fn single_file_classpath(root: &Path, model: &BuildModel, target: &SingleFileTarget) -> IdeResult<String>",
+          "body_sha256": "01ec8c59a4de813951d2a85c0c84829adb638d5bb3ccd68a6c7e6d3ba5c102a4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "single_file_classpath",
+          "is_test": false
+        },
+        {
+          "id": "L190:single_file_classpath_cancellable",
+          "name": "single_file_classpath_cancellable",
+          "line": 190,
+          "end_line": 198,
+          "has_body": true,
+          "signature": "fn single_file_classpath_cancellable(\n    root: &Path,\n    model: &BuildModel,\n    target: &SingleFileTarget,\n    cancel: &CancellationToken,\n) -> IdeResult<String>",
+          "body_sha256": "737527304bcfa11950e71bf9b24d5de0b69c1c6e395b816ac753f350f8cb8bca",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "single_file_classpath_cancellable",
+          "is_test": false
+        },
+        {
+          "id": "L205:module_classpath",
+          "name": "module_classpath",
+          "line": 205,
+          "end_line": 215,
+          "has_body": true,
+          "signature": "pub fn module_classpath(\n    root: &Path,\n    model: &BuildModel,\n    module: &Path,\n    test: bool,\n    local_repo: Option<PathBuf>,\n    cache: &Path,\n    cancel: &ide_core::CancellationToken,\n) -> IdeResult<String>",
+          "body_sha256": "6a70cf2c430a20451974c8de8717c82a98ee7db95eeee38c4fb038866a1d92b0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "module_classpath",
+          "is_test": false
+        },
+        {
+          "id": "L218:module_classpath_without_build",
+          "name": "module_classpath_without_build",
+          "line": 218,
+          "end_line": 239,
+          "has_body": true,
+          "signature": "pub fn module_classpath_without_build(\n    root: &Path,\n    model: &BuildModel,\n    module: &Path,\n    test: bool,\n    cache: &Path,\n    cancel: &CancellationToken,\n) -> IdeResult<String>",
+          "body_sha256": "4f6544c98ba759ee994d610db92dee2762cf34ae4a83ec82e0ae6f7de961097b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "module_classpath_without_build",
+          "is_test": false
+        },
+        {
+          "id": "L244:module_classpaths",
+          "name": "module_classpaths",
+          "line": 244,
+          "end_line": 302,
+          "has_body": true,
+          "signature": "pub fn module_classpaths(\n    root: &Path,\n    model: &BuildModel,\n    modules: &[PathBuf],\n    test: bool,\n    local_repo: Option<PathBuf>,\n    cache: &Path,\n    cancel: &ide_core::CancellationToken,\n) -> IdeResult<String>",
+          "body_sha256": "3a09750578a57b1d6783888c3fe15a4834d87afa7db9e89b226361095aae8f5c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "module_classpaths",
+          "is_test": false
+        },
+        {
+          "id": "L309:classpath_cache_path",
+          "name": "classpath_cache_path",
+          "line": 309,
+          "end_line": 315,
+          "has_body": true,
+          "signature": "fn classpath_cache_path(root: &Path, cache: &Path, module: &Path, test: bool) -> Option<PathBuf>",
+          "body_sha256": "5db48aef62c94c1b60dd07b7dd13e92562f0337ac87c3149efa31db750d97db1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "classpath_cache_path",
+          "is_test": false
+        },
+        {
+          "id": "L319:cache_classpath",
+          "name": "cache_classpath",
+          "line": 319,
+          "end_line": 325,
+          "has_body": true,
+          "signature": "fn cache_classpath(path: &Path, cached: &CachedClasspath) -> IdeResult<()>",
+          "body_sha256": "042869da8d96741ad05873db151d72f4ef32ed2af09498020e9059d381a5e320",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "cache_classpath",
+          "is_test": false
+        },
+        {
+          "id": "L330:classpath_entries_exist",
+          "name": "classpath_entries_exist",
+          "line": 330,
+          "end_line": 339,
+          "has_body": true,
+          "signature": "fn classpath_entries_exist(root: &Path, classpath: &str) -> bool",
+          "body_sha256": "08d9170cea883d303d3e582cf1cb515c90271477e01ba970c1aba6ac3650d734",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "classpath_entries_exist",
+          "is_test": false
+        },
+        {
+          "id": "L341:classpath",
+          "name": "classpath",
+          "line": 341,
+          "end_line": 350,
+          "has_body": true,
+          "signature": "fn classpath(\n    root: &Path,\n    model: &BuildModel,\n    target: &SingleFileTarget,\n    scope: &str,\n    compile_first: bool,\n    cancel: &CancellationToken,\n) -> IdeResult<String>",
+          "body_sha256": "1c7fcb0d1d552ff055fc6537b4cda51d2a3b0e3a0473eba833540d04451a4da8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "classpath",
+          "is_test": false
+        },
+        {
+          "id": "L353:classpaths",
+          "name": "classpaths",
+          "line": 353,
+          "end_line": 404,
+          "has_body": true,
+          "signature": "fn classpaths(\n    root: &Path,\n    model: &BuildModel,\n    targets: &[&SingleFileTarget],\n    scope: &str,\n    compile_first: bool,\n    cancel: &CancellationToken,\n) -> IdeResult<Vec<String>>",
+          "body_sha256": "4745a981c6193d12cb7cd5c8ca03d8aec7ee0fa49673bdf7865b6f9b1ad6baba",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "classpaths",
+          "is_test": false
+        },
+        {
+          "id": "L408:target_classpath",
+          "name": "target_classpath",
+          "line": 408,
+          "end_line": 442,
+          "has_body": true,
+          "signature": "fn target_classpath(root: &Path, model: &BuildModel, target: &SingleFileTarget) -> IdeResult<String>",
+          "body_sha256": "234b5aace2098f201b20fd065b24b7cc6a6f30846a49886800ba180029fe2eb5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "target_classpath",
+          "is_test": false
+        },
+        {
+          "id": "L445:javac_step",
+          "name": "javac_step",
+          "line": 445,
+          "end_line": 449,
+          "has_body": true,
+          "signature": "pub fn javac_step(target: &SingleFileTarget, file: &Path, classpath: &str, javac: &str) -> IdeResult<BuildStep>",
+          "body_sha256": "8a1fcc29f01ffbbe3f35a5b998d2fe0092247c0601396aa83eb8cab255c3106e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "javac_step",
+          "is_test": false
+        },
+        {
+          "id": "L453:source_roots",
+          "name": "source_roots",
+          "line": 453,
+          "end_line": 470,
+          "has_body": true,
+          "signature": "fn source_roots(target: &SingleFileTarget) -> Vec<PathBuf>",
+          "body_sha256": "6e91021a125aff70d1e93b4cc393098a38410bc5f263dd7314a1401a1045aa18",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "source_roots",
+          "is_test": false
+        },
+        {
+          "id": "L473:compile_file_plan",
+          "name": "compile_file_plan",
+          "line": 473,
+          "end_line": 475,
+          "has_body": true,
+          "signature": "pub fn compile_file_plan(root: &Path, model: &BuildModel, file: &Path) -> IdeResult<BuildPlan>",
+          "body_sha256": "b4d8359c007c047b63e6c0c7fe4fbd1511f9d7adefc42edb43d54bc52feb24d6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "compile_file_plan",
+          "is_test": false
+        },
+        {
+          "id": "L478:compile_file_plan_cancellable",
+          "name": "compile_file_plan_cancellable",
+          "line": 478,
+          "end_line": 493,
+          "has_body": true,
+          "signature": "pub fn compile_file_plan_cancellable(\n    root: &Path,\n    model: &BuildModel,\n    file: &Path,\n    cancel: &CancellationToken,\n) -> IdeResult<BuildPlan>",
+          "body_sha256": "ac553c208d5577d29851e3af3621149e66b1a2c5e4d65e22fafac9428bfb42a3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "compile_file_plan_cancellable",
+          "is_test": false
+        },
+        {
+          "id": "L495:gradle_for_file",
+          "name": "gradle_for_file",
+          "line": 495,
+          "end_line": 515,
+          "has_body": true,
+          "signature": "fn gradle_for_file<'a>(\n    root: &Path,\n    model: &'a BuildModel,\n    file: &Path,\n) -> Option<(&'a crate::GradleModel, &'a crate::GradleProject, PathBuf)>",
+          "body_sha256": "306b9fc761245521cec69bfec75ff9680446d1ff950f41ee0406770144240d0e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "gradle_for_file",
+          "is_test": false
+        },
+        {
+          "id": "L518:has_gradle_file_target",
+          "name": "has_gradle_file_target",
+          "line": 518,
+          "end_line": 520,
+          "has_body": true,
+          "signature": "pub fn has_gradle_file_target(root: &Path, model: &BuildModel, file: &Path) -> bool",
+          "body_sha256": "cee4d9c610d8a490d28e1dd51472895cf1a250dcf8454d3dcaa58da5765d849f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "has_gradle_file_target",
+          "is_test": false
+        },
+        {
+          "id": "L534:gradle_compile_file_plan",
+          "name": "gradle_compile_file_plan",
+          "line": 534,
+          "end_line": 627,
+          "has_body": true,
+          "signature": "pub fn gradle_compile_file_plan(\n    root: &Path,\n    model: &BuildModel,\n    file: &Path,\n    cache: &Path,\n    cancel: &CancellationToken,\n) -> IdeResult<BuildPlan>",
+          "body_sha256": "ab5e3d382e091c8b674f77edf8e905e29d295415b536fe6118da77c9a3a833c6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "gradle_compile_file_plan",
+          "is_test": false
+        },
+        {
+          "id": "L633:write",
+          "name": "write",
+          "line": 633,
+          "end_line": 637,
+          "has_body": true,
+          "signature": "fn write(root: &Path, rel: &str, value: &str)",
+          "body_sha256": "0cc58d464fea227467b0debdc5a8bb3ecfd82801b6789996815801e0e885d956",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 630
+            }
+          ],
+          "qualified_name": "tests::write",
+          "is_test": true
+        },
+        {
+          "id": "L639:fixture",
+          "name": "fixture",
+          "line": 639,
+          "end_line": 669,
+          "has_body": true,
+          "signature": "fn fixture(root: &Path) -> BuildModel",
+          "body_sha256": "9e1f6801901d7d2ef00ee2878670b2c3e4a7ace7a374f3d065b76fc7ae0abab5",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 630
+            }
+          ],
+          "qualified_name": "tests::fixture",
+          "is_test": true
+        },
+        {
+          "id": "L672:target_finds_the_owning_module_and_the_test_scope",
+          "name": "target_finds_the_owning_module_and_the_test_scope",
+          "line": 672,
+          "end_line": 684,
+          "has_body": true,
+          "signature": "#[test]\n    fn target_finds_the_owning_module_and_the_test_scope()",
+          "body_sha256": "d2d0de85c0f0755452e8ec3fd1c972bd0e3ae42da84c41d4469eb95aab80ae91",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 630
+            }
+          ],
+          "qualified_name": "tests::target_finds_the_owning_module_and_the_test_scope",
+          "is_test": true
+        },
+        {
+          "id": "L687:target_rejects_non_java_missing_and_unlinked_files",
+          "name": "target_rejects_non_java_missing_and_unlinked_files",
+          "line": 687,
+          "end_line": 697,
+          "has_body": true,
+          "signature": "#[test]\n    fn target_rejects_non_java_missing_and_unlinked_files()",
+          "body_sha256": "6047901588ea968b8e3269a9788c136bfbf94402d884d75fae0ecdaa695c4177",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 630
+            }
+          ],
+          "qualified_name": "tests::target_rejects_non_java_missing_and_unlinked_files",
+          "is_test": true
+        },
+        {
+          "id": "L701:pom_launch_resolves_dependencies_without_compiling_for_no_build",
+          "name": "pom_launch_resolves_dependencies_without_compiling_for_no_build",
+          "line": 701,
+          "end_line": 736,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn pom_launch_resolves_dependencies_without_compiling_for_no_build()",
+          "body_sha256": "120101c20a34bfdf9efafd6e5fec52f319281101726b2be6e18e786b9bedf9c7",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 630
+            }
+          ],
+          "qualified_name": "tests::pom_launch_resolves_dependencies_without_compiling_for_no_build",
+          "is_test": true
+        },
+        {
+          "id": "L740:no_build_keeps_the_last_launch_classpath_after_a_pom_change",
+          "name": "no_build_keeps_the_last_launch_classpath_after_a_pom_change",
+          "line": 740,
+          "end_line": 772,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn no_build_keeps_the_last_launch_classpath_after_a_pom_change()",
+          "body_sha256": "86a30d06a036088323a3c958b74172132c49a0c24f37a170fd39ec8988095799",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 630
+            }
+          ],
+          "qualified_name": "tests::no_build_keeps_the_last_launch_classpath_after_a_pom_change",
+          "is_test": true
+        },
+        {
+          "id": "L775:javac_prefers_the_module_jdk_and_scopes_test_sources",
+          "name": "javac_prefers_the_module_jdk_and_scopes_test_sources",
+          "line": 775,
+          "end_line": 803,
+          "has_body": true,
+          "signature": "#[test]\n    fn javac_prefers_the_module_jdk_and_scopes_test_sources()",
+          "body_sha256": "5fd9b1ad1ca28ccb3db9dd1c601f50d25a604137fc32241ecbefb2289e467d62",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 630
+            }
+          ],
+          "qualified_name": "tests::javac_prefers_the_module_jdk_and_scopes_test_sources",
+          "is_test": true
+        },
+        {
+          "id": "L810:classpath_probe_writes_one_file_per_module_and_reads_the_compiled_one",
+          "name": "classpath_probe_writes_one_file_per_module_and_reads_the_compiled_one",
+          "line": 810,
+          "end_line": 856,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn classpath_probe_writes_one_file_per_module_and_reads_the_compiled_one()",
+          "body_sha256": "49b0328f636c6d8593be0b4bbcc1b9b46a37e9197a8f7abc1b493aa92a91c204",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 630
+            }
+          ],
+          "qualified_name": "tests::classpath_probe_writes_one_file_per_module_and_reads_the_compiled_one",
+          "is_test": true
+        },
+        {
+          "id": "L861:launch_module_classpath_uses_the_matching_dependency_scope",
+          "name": "launch_module_classpath_uses_the_matching_dependency_scope",
+          "line": 861,
+          "end_line": 913,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn launch_module_classpath_uses_the_matching_dependency_scope()",
+          "body_sha256": "38f587026c957823d03d3f46feca100b20c9008ecdaf85653478ebfefbbd087d",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 630
+            }
+          ],
+          "qualified_name": "tests::launch_module_classpath_uses_the_matching_dependency_scope",
+          "is_test": true
+        },
+        {
+          "id": "L919:launch_modules_share_one_classpath_probe",
+          "name": "launch_modules_share_one_classpath_probe",
+          "line": 919,
+          "end_line": 955,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn launch_modules_share_one_classpath_probe()",
+          "body_sha256": "1016a07ef38d0fa76a2c00407684b5376ebd3b4b6df55a8c657b59d02e46596b",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 630
+            }
+          ],
+          "qualified_name": "tests::launch_modules_share_one_classpath_probe",
+          "is_test": true
+        },
+        {
+          "id": "L961:launch_classpath_cache_follows_the_runner_jdk_and_format",
+          "name": "launch_classpath_cache_follows_the_runner_jdk_and_format",
+          "line": 961,
+          "end_line": 1031,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn launch_classpath_cache_follows_the_runner_jdk_and_format()",
+          "body_sha256": "d31a2d8d77f5e42e0a1620073d8b22187c65db8a083feb58f73f3c1dcecfba8f",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 630
+            }
+          ],
+          "qualified_name": "tests::launch_classpath_cache_follows_the_runner_jdk_and_format",
+          "is_test": true
+        },
+        {
+          "id": "L1034:javac_step_omits_empty_classpath_and_uses_source_target_on_jdk_8",
+          "name": "javac_step_omits_empty_classpath_and_uses_source_target_on_jdk_8",
+          "line": 1034,
+          "end_line": 1052,
+          "has_body": true,
+          "signature": "#[test]\n    fn javac_step_omits_empty_classpath_and_uses_source_target_on_jdk_8()",
+          "body_sha256": "dfd3620617047cdef3985e424389ee7435021c1dff0216fa7ed4de515d66aaa1",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 630
+            }
+          ],
+          "qualified_name": "tests::javac_step_omits_empty_classpath_and_uses_source_target_on_jdk_8",
+          "is_test": true
+        },
+        {
+          "id": "L1056:gradle_single_file_compiles_with_source_set_classpath_and_siblings",
+          "name": "gradle_single_file_compiles_with_source_set_classpath_and_siblings",
+          "line": 1056,
+          "end_line": 1106,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn gradle_single_file_compiles_with_source_set_classpath_and_siblings()",
+          "body_sha256": "bbb25f481730ddbb015544e9ed4cf971b617d1f78f82aef07297cee21c03fff5",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 630
+            }
+          ],
+          "qualified_name": "tests::gradle_single_file_compiles_with_source_set_classpath_and_siblings",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L11:CP_FILE",
+          "name": "CP_FILE",
+          "kind": "const",
+          "line": 11,
+          "end_line": 11,
+          "attributes": [],
+          "signature": "const CP_FILE: &str = \"target/ide-compile-cp.txt\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "CP_FILE",
+          "is_test": false
+        },
+        {
+          "id": "L13:CLASSPATH_CACHE_VERSION",
+          "name": "CLASSPATH_CACHE_VERSION",
+          "kind": "const",
+          "line": 13,
+          "end_line": 13,
+          "attributes": [],
+          "signature": "const CLASSPATH_CACHE_VERSION: u32 = 1",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "CLASSPATH_CACHE_VERSION",
+          "is_test": false
+        },
+        {
+          "id": "L14:GRADLE_COMPILE_CP_INIT_SCRIPT",
+          "name": "GRADLE_COMPILE_CP_INIT_SCRIPT",
+          "kind": "const",
+          "line": 14,
+          "end_line": 14,
+          "attributes": [],
+          "signature": "const GRADLE_COMPILE_CP_INIT_SCRIPT: &str = include_str!(\"../gradle-compile-cp.init.gradle\")",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "GRADLE_COMPILE_CP_INIT_SCRIPT",
+          "is_test": false
+        },
+        {
+          "id": "L100:CachedClasspath",
+          "name": "CachedClasspath",
+          "kind": "struct",
+          "line": 100,
+          "end_line": 104,
+          "attributes": [
+            "[derive(Debug,Deserialize,Serialize)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize, Serialize)]\nstruct CachedClasspath",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "CachedClasspath",
+          "is_test": false
+        },
+        {
+          "id": "L107:SingleFileTarget",
+          "name": "SingleFileTarget",
+          "kind": "struct",
+          "line": 107,
+          "end_line": 121,
+          "attributes": [],
+          "signature": "pub struct SingleFileTarget",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "SingleFileTarget",
+          "is_test": false
+        },
+        {
+          "id": "L305:Probe",
+          "name": "Probe",
+          "kind": "struct",
+          "line": 305,
+          "end_line": 305,
+          "attributes": [],
+          "signature": "struct Probe(SingleFileTarget, Option<LaunchFingerprint>, Option<PathBuf>)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "Probe",
+          "is_test": false
+        },
+        {
+          "id": "L524:GradleCompileCp",
+          "name": "GradleCompileCp",
+          "kind": "struct",
+          "line": 524,
+          "end_line": 531,
+          "attributes": [
+            "[derive(Deserialize)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Deserialize)]\n#[serde(rename_all = \"camelCase\")]\nstruct GradleCompileCp",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "GradleCompileCp",
+          "is_test": false
+        },
+        {
+          "id": "L630:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 630,
+          "end_line": 1107,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Single-file Java compilation with `javac` for the Recompile action (#2476).",
+          "sha256": "8224a0a6d7c17161331c4eeabc23c3bc174855c0cdf4124b06a6df20523b01ba"
+        },
+        {
+          "id": 2,
+          "line": 2,
+          "end_line": 2,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 3,
+          "line": 3,
+          "end_line": 3,
+          "kind": "line",
+          "text": "//! A module build (`-pl … -am`) still walks every upstream module, and packaging",
+          "sha256": "af1cf6f0bb4a59953951e7be9b2afb87648abbb3426c28beb7bfe803d4bd9be7"
+        },
+        {
+          "id": 4,
+          "line": 4,
+          "end_line": 4,
+          "kind": "line",
+          "text": "//! walks the whole reactor; compiling one file only needs that file's module",
+          "sha256": "1f78240ed9c06d982ee36bf36945111b336532349fac3b8d6b794b026b7e7022"
+        },
+        {
+          "id": 5,
+          "line": 5,
+          "end_line": 5,
+          "kind": "line",
+          "text": "//! outputs plus its dependency classpath, which is much faster to assemble.",
+          "sha256": "f1745e1c060dd9d898b8a9de850ede4dd699bbd58f416b9afca83b478d1d4f94"
+        },
+        {
+          "id": 6,
+          "line": 10,
+          "end_line": 10,
+          "kind": "line",
+          "text": "/// Output file of the `dependency:build-classpath` probe, relative to each module.",
+          "sha256": "b8c504eb2b5c318b10b045cedb6da4945352d0cc3daffd34472af02c3e7c9551"
+        },
+        {
+          "id": 7,
+          "line": 12,
+          "end_line": 12,
+          "kind": "line",
+          "text": "// Older records include undeclared reactor test outputs even in runtime classpaths.",
+          "sha256": "b775474c773ab1661e7aa8702776fbcb2712d8a140be19c940aca3584fe24cd1"
+        },
+        {
+          "id": 8,
+          "line": 39,
+          "end_line": 39,
+          "kind": "line",
+          "text": "/// `--release N` from JDK 9 on; older compilers only know `-source` / `-target`.",
+          "sha256": "d7ec7e133e82f3970870a8cda6508c408521ccdc5cbd36f546234e995713723d"
+        },
+        {
+          "id": 9,
+          "line": 74,
+          "end_line": 74,
+          "kind": "line",
+          "text": "// Raw `javac` prints `path:line: error: …`, the same form Gradle forwards.",
+          "sha256": "7687d5e9b4ad298d8166ff97189cb45d2450ddc2f54725df06e414eeab035da2"
+        },
+        {
+          "id": 10,
+          "line": 81,
+          "end_line": 81,
+          "kind": "line",
+          "text": "// Classes of the module that were never built (or are older than their source) are read",
+          "sha256": "29e1c04a7e4119c605606d12e388ca8de0b4fd79ca8e5299355a12c88611b34c"
+        },
+        {
+          "id": 11,
+          "line": 82,
+          "end_line": 82,
+          "kind": "line",
+          "text": "// from its sources; only `file` is written, so a test compile never puts main classes",
+          "sha256": "523babc38e6fdb5aa91779427dc979d8a004573f0d52f58d8e5d96d4fe3cad84"
+        },
+        {
+          "id": 12,
+          "line": 83,
+          "end_line": 83,
+          "kind": "line",
+          "text": "// into test-classes.",
+          "sha256": "f1ec09a47b5b68444345feea58a52ad760c3c83edff67350c3e519c2fd501d8f"
+        },
+        {
+          "id": 13,
+          "line": 97,
+          "end_line": 97,
+          "kind": "line",
+          "text": "/// The last resolved dependency classpath for one module and scope. A fingerprint",
+          "sha256": "ddb66123bde3ce22b9c9512dafc67f6ed8dbdd8303b5dcae3ec4e546f3eee482"
+        },
+        {
+          "id": 14,
+          "line": 98,
+          "end_line": 98,
+          "kind": "line",
+          "text": "/// permits reuse during a build; NoBuild also uses records without one.",
+          "sha256": "1a9140e9d4e19f96a82a0f1fbff804738a989ff8eda53d7d16fb887dd9f57313"
+        },
+        {
+          "id": 15,
+          "line": 106,
+          "end_line": 106,
+          "kind": "line",
+          "text": "/// A `.java` source and the module build that compiles it.",
+          "sha256": "f27214ccd84b7875718e42d9265d6a884afce4802963db8344cf937b5ebb442c"
+        },
+        {
+          "id": 16,
+          "line": 108,
+          "end_line": 108,
+          "kind": "line",
+          "text": "/// Absolute module directory.",
+          "sha256": "a8746f09281d95f391af24bd0331a0e82cdc5c0fb6a513f3f3094e65d5aa56d2"
+        },
+        {
+          "id": 17,
+          "line": 110,
+          "end_line": 110,
+          "kind": "line",
+          "text": "/// The source is under `src/test`: compile to test classes with the test classpath.",
+          "sha256": "740c602ee562fde5f3d3489a5e12a7bf45fee2ac12d6d216b98d14169ba7eb10"
+        },
+        {
+          "id": 18,
+          "line": 112,
+          "end_line": 112,
+          "kind": "line",
+          "text": "/// Absolute `target/classes` (or `target/test-classes`).",
+          "sha256": "46d4d9bda0f1ebaaa5fe44611555791295c825245396b2e016169da30a42932e"
+        },
+        {
+          "id": 19,
+          "line": 114,
+          "end_line": 114,
+          "kind": "line",
+          "text": "/// Reactor root building the module (owns the Maven command and options).",
+          "sha256": "85e5a4d866ecfc0fcf021860ed227eb9836dbf47108fa8b9567a315e8c016295"
+        },
+        {
+          "id": 20,
+          "line": 116,
+          "end_line": 116,
+          "kind": "line",
+          "text": "/// `-pl` value of the module relative to the reactor root; empty when the",
+          "sha256": "74232d0692346e5c305db67b1b18e401bfe10430b71528db6c80a1b7785fdd9d"
+        },
+        {
+          "id": 21,
+          "line": 117,
+          "end_line": 117,
+          "kind": "line",
+          "text": "/// module is the root itself.",
+          "sha256": "ed1b4f904516d9c9ad7b6d778bc097e5db484576feafe7f5eedbef8de3ed1284"
+        },
+        {
+          "id": 22,
+          "line": 119,
+          "end_line": 119,
+          "kind": "line",
+          "text": "/// `maven.compiler.release` (or equivalent) of the module's project.",
+          "sha256": "e6fd6538a90836791a061e8c915f091935b0a3170cfaf08ae85b9c57942d75d4"
+        },
+        {
+          "id": 23,
+          "line": 123,
+          "end_line": 123,
+          "kind": "line",
+          "text": "/// Locates the linked Maven module owning a `.java` source file.",
+          "sha256": "6b0fea34fda11ec6967ff672f05f7c6ba0417c8f7bb22de7aa5441b441a2d7ff"
+        },
+        {
+          "id": 24,
+          "line": 129,
+          "end_line": 129,
+          "kind": "line",
+          "text": "// The innermost project whose directory contains the file owns it; the",
+          "sha256": "03ee37a025a328f3918194002136dcb4b58576e4237f817fcc654a0f49eec186"
+        },
+        {
+          "id": 25,
+          "line": 130,
+          "end_line": 130,
+          "kind": "line",
+          "text": "// aggregator root (`\"\"`) is a prefix of everything, so take the longest match.",
+          "sha256": "a6d0f08a547a596cd5db3373b8ca91ef5b76bd915fb533915da5565223190e4e"
+        },
+        {
+          "id": 26,
+          "line": 139,
+          "end_line": 139,
+          "kind": "line",
+          "text": "// An aggregator owns no sources itself: a file that only matches it",
+          "sha256": "3073f9688eeb967148a30ae2016b780afd7b6fc571b21f92c312aeeba4319d5c"
+        },
+        {
+          "id": 27,
+          "line": 140,
+          "end_line": 140,
+          "kind": "line",
+          "text": "// belongs to no linked module.",
+          "sha256": "0d4f2ea47aa1c233fcaede40fe093c27cbbe3736531430450752ef6b0c49f7a0"
+        },
+        {
+          "id": 28,
+          "line": 148,
+          "end_line": 148,
+          "kind": "line",
+          "text": "// Test sources see the test classpath and compile into test classes.",
+          "sha256": "1cb5868de05547e960ece1e729400ed38734a1f4298b7a114677cfb6c65a1735"
+        },
+        {
+          "id": 29,
+          "line": 154,
+          "end_line": 154,
+          "kind": "line",
+          "text": "/// The Maven reactor target for a launch module whose source file is not known yet.",
+          "sha256": "31e9131297cf1fc6142239dc07aac3e7bf9b5b268074da443519d320283a9246"
+        },
+        {
+          "id": 30,
+          "line": 173,
+          "end_line": 173,
+          "kind": "line",
+          "text": "/// `javac` for the module: its `JAVA_HOME`, else `PATH`.",
+          "sha256": "2bb45953f21d0b56b118935f2dd43238824d79510dde56ffa8674016ff5f0115"
+        },
+        {
+          "id": 31,
+          "line": 183,
+          "end_line": 183,
+          "kind": "line",
+          "text": "/// Dependency classpath of the module: existing reactor class directories plus",
+          "sha256": "4f0a100277cf80236a37d0c9005b3c04c92d793e80c766b3e9ba50c5baafaeac"
+        },
+        {
+          "id": 32,
+          "line": 184,
+          "end_line": 184,
+          "kind": "line",
+          "text": "/// `mvn dependency:build-classpath` (which resolves without compiling anything,",
+          "sha256": "1a720593fe57ed3a9dd78a5eeb9ae86a09815f3a924c426c30226a5248cc9699"
+        },
+        {
+          "id": 33,
+          "line": 185,
+          "end_line": 185,
+          "kind": "line",
+          "text": "/// so `-am` stays cheap). Entries are platform-separated (`;` on Windows).",
+          "sha256": "9ba4c48f3074276b4e9990937c8d310f6c94607e968a800b1c0d7614469e7cdc"
+        },
+        {
+          "id": 34,
+          "line": 200,
+          "end_line": 200,
+          "kind": "line",
+          "text": "/// Runtime (or test) dependency classpath for a launch module.",
+          "sha256": "6ee1e28802fb1a5904fb8e4bf7a4de9cede82893a00f529b9a963fff1ac05c98"
+        },
+        {
+          "id": 35,
+          "line": 201,
+          "end_line": 201,
+          "kind": "line",
+          "text": "///",
+          "sha256": "732c4e9711639ed1436dd90d3951ca347d737084fc0cea250eed823bef07d0f1"
+        },
+        {
+          "id": 36,
+          "line": 202,
+          "end_line": 202,
+          "kind": "line",
+          "text": "/// The Java language server runs on its own JDK, so its Maven model can select a",
+          "sha256": "4daa71d7b4d2ce3a5947a9740712f0f0daa9198a713bb1f1b223744b3519402a"
+        },
+        {
+          "id": 37,
+          "line": 203,
+          "end_line": 203,
+          "kind": "line",
+          "text": "/// different JDK profile and dependency classifier than the project launch. Use the",
+          "sha256": "3c932a17d0fdb3c526a68b55e5b913b54c11a239912a5a45433c787aa6cbe74a"
+        },
+        {
+          "id": 38,
+          "line": 204,
+          "end_line": 204,
+          "kind": "line",
+          "text": "/// same Maven process that builds the module instead.",
+          "sha256": "3101f04a391603a8c3767cbdbf262cb39ff56b0023f23a40deada048a50bbfda"
+        },
+        {
+          "id": 39,
+          "line": 217,
+          "end_line": 217,
+          "kind": "line",
+          "text": "/// Uses the last launch classpath, or probes dependencies without invoking the compile lifecycle.",
+          "sha256": "1e29be27487df193fc0654044277cf46976bc7a1e1b1c688824944e249b29720"
+        },
+        {
+          "id": 40,
+          "line": 241,
+          "end_line": 241,
+          "kind": "line",
+          "text": "/// [`module_classpath`] of `modules[0]`. The other modules, launched together with it",
+          "sha256": "e439591a652d16f8f3875dbf402adcbf040f12130355aa14778fa70742982896"
+        },
+        {
+          "id": 41,
+          "line": 242,
+          "end_line": 242,
+          "kind": "line",
+          "text": "/// (#3971), share its Maven probe when they have no cached classpath, which leaves",
+          "sha256": "c23423ddf19a952dc377970969d9584d712990fa5aa1e34da09c2fde40526ad7"
+        },
+        {
+          "id": 42,
+          "line": 243,
+          "end_line": 243,
+          "kind": "line",
+          "text": "/// theirs cached for their own launches.",
+          "sha256": "4fcf534ff0bf4fb0c2053f143d52615eb473963f9b20bfcabd542489ca93a098"
+        },
+        {
+          "id": 43,
+          "line": 283,
+          "end_line": 283,
+          "kind": "line",
+          "text": "// Another module's failure must not cost this launch its own probe.",
+          "sha256": "5728270967e823380f3d72a496d4ca37fafdf41fa7687a76f53f121ebb98bf0d"
+        },
+        {
+          "id": 44,
+          "line": 304,
+          "end_line": 304,
+          "kind": "line",
+          "text": "/// A module whose classpath the Maven probe resolves, with its cache key and file.",
+          "sha256": "0d826f76a33dc118944e72e58232461d197a7dd2046be818e0b12f893c9fbed4"
+        },
+        {
+          "id": 45,
+          "line": 307,
+          "end_line": 307,
+          "kind": "line",
+          "text": "/// One cache file per module and scope. Mirroring the module path keeps nested",
+          "sha256": "985a0a6caa32ef7d684d93261aa3b3e79e22b98402a725f5851801b6c0dcbe70"
+        },
+        {
+          "id": 46,
+          "line": 308,
+          "end_line": 308,
+          "kind": "line",
+          "text": "/// modules and their different dependency scopes from overwriting each other.",
+          "sha256": "9df4c701ebea13d821e641fb5b970cec943bc823bf59334012746e4daa372417"
+        },
+        {
+          "id": 47,
+          "line": 317,
+          "end_line": 317,
+          "kind": "line",
+          "text": "/// Best-effort cache persistence. A failed write only costs one later Maven",
+          "sha256": "d9e3b270a8f9dc2bf3964f1b2f4e5e4d3ad29592df72bfa58983cadd57e91d41"
+        },
+        {
+          "id": 48,
+          "line": 318,
+          "end_line": 318,
+          "kind": "line",
+          "text": "/// probe, so the launch still succeeds even when the cache directory is unusable.",
+          "sha256": "b859dd1d71787e02004ab1d8af5a30e005f2c5577a91a2f503e142f9a0218aef"
+        },
+        {
+          "id": 49,
+          "line": 327,
+          "end_line": 327,
+          "kind": "line",
+          "text": "/// A cache entry stays valid while every file exists. Maven also emits reactor",
+          "sha256": "6357f7e24bfcf3510183f30e520b561af1e5194154e8126e50b88591b2025042"
+        },
+        {
+          "id": 50,
+          "line": 328,
+          "end_line": 328,
+          "kind": "line",
+          "text": "/// output directories for modules with no classes, which may legitimately never be",
+          "sha256": "bf061652ecc58cb421ae853ba8053be675c202ea8c3e3b958ef232f156c74bff"
+        },
+        {
+          "id": 51,
+          "line": 329,
+          "end_line": 329,
+          "kind": "line",
+          "text": "/// created; the launch snapshot already supplies the module's classes in that case.",
+          "sha256": "e62a017d998454c0f9b4a3b333ce46e412ae0da7b043af5f63e3d8e1172a39d4"
+        },
+        {
+          "id": 52,
+          "line": 331,
+          "end_line": 331,
+          "kind": "line",
+          "text": "// Temp directories on macOS are commonly reached through `/var`, while Maven",
+          "sha256": "6371b39dfe274641587c9dbf2241dbbcea927a44d97a44075440ff600ece6154"
+        },
+        {
+          "id": 53,
+          "line": 332,
+          "end_line": 332,
+          "kind": "line",
+          "text": "// reports the canonical `/private/var` path. Compare against both spellings.",
+          "sha256": "8fd59ec30e139858788b4aee3a30f646e8c4f61a456de5f6b0dd44058d75249e"
+        },
+        {
+          "id": 54,
+          "line": 352,
+          "end_line": 352,
+          "kind": "line",
+          "text": "/// The classpath of each of `targets` (modules of one reactor) from one Maven probe.",
+          "sha256": "8cb1c1d91cbda9216023694eec19e4dfac6d78a36c1039337958c30e7d39adc3"
+        },
+        {
+          "id": 55,
+          "line": 365,
+          "end_line": 365,
+          "kind": "line",
+          "text": "// The reactor root among them builds every module.",
+          "sha256": "ab5c240903dfb7db09e9ce6e2589b668a4bc441679d474f921d939d041c34cb8"
+        },
+        {
+          "id": 56,
+          "line": 379,
+          "end_line": 379,
+          "kind": "line",
+          "text": "// A launch build may only have reached `compile`. Running `compile` in this",
+          "sha256": "be7e2aaf167a48dc4c65ff800c6bc857ef1fd0a4d09f53e07f2007ceffed3e31"
+        },
+        {
+          "id": 57,
+          "line": 380,
+          "end_line": 380,
+          "kind": "line",
+          "text": "// same Maven session lets the dependency plugin resolve Reactor siblings from",
+          "sha256": "7eb6ead90354bbf81d3a6c32d391015ee3c6c71d9a99c23fe43156c4e56778bc"
+        },
+        {
+          "id": 58,
+          "line": 381,
+          "end_line": 381,
+          "kind": "line",
+          "text": "// their target/classes without paying for package-phase plugins.",
+          "sha256": "3fca9e801d7cadd757fe6f10711a58b2e1018196b43965496398f11a5394445a"
+        },
+        {
+          "id": 59,
+          "line": 398,
+          "end_line": 398,
+          "kind": "line",
+          "text": "// Maven reports reactor/dependency failures on stdout, not only stderr.",
+          "sha256": "d1be41af879f86fe69cbfedbbd4cab215ca50cf15c86421b61eda8a97ecda675"
+        },
+        {
+          "id": 60,
+          "line": 406,
+          "end_line": 406,
+          "kind": "line",
+          "text": "/// The classpath of `target` after a probe: its reactor class directories, then",
+          "sha256": "64c69639bb75c74f3c20a24d9b9a9bd6afb13069e01d09233442ec163924bc50"
+        },
+        {
+          "id": 61,
+          "line": 407,
+          "end_line": 407,
+          "kind": "line",
+          "text": "/// the dependencies Maven wrote to the module's probe file.",
+          "sha256": "510f873ad80f3d11515c713d83ba8d25735784978c2fd3ac67992eb12e191dbb"
+        },
+        {
+          "id": 62,
+          "line": 410,
+          "end_line": 410,
+          "kind": "line",
+          "text": "// The module's own classes first: the file almost always uses classes next to it.",
+          "sha256": "5c2978ae734e24024bcbace8483ac74829501e1911e20b45f93ac3ccca259a7e"
+        },
+        {
+          "id": 63,
+          "line": 419,
+          "end_line": 419,
+          "kind": "line",
+          "text": "// Upstream reactor modules first: their freshly built classes shadow",
+          "sha256": "af740ee3dc1bd862724e363bc9eadff43ffae45bfe0511be65138b88ff6ab952"
+        },
+        {
+          "id": 64,
+          "line": 420,
+          "end_line": 420,
+          "kind": "line",
+          "text": "// installed snapshots of the same artifacts.",
+          "sha256": "76ceea7cad4e2f36164aadbfc9ec0638245f03c4a0a88c8f021726d4f6f24655"
+        },
+        {
+          "id": 65,
+          "line": 426,
+          "end_line": 426,
+          "kind": "line",
+          "text": "// A dependency's tests are not exported with its main artifact. Any explicitly",
+          "sha256": "a9cb691cf4074b8654248d3289322911fc94f02df90dc5aacbfd96c3fe6e2767"
+        },
+        {
+          "id": 66,
+          "line": 427,
+          "end_line": 427,
+          "kind": "line",
+          "text": "// declared test artifact is supplied by Maven's resolved classpath below.",
+          "sha256": "59417ffda2a23fe3b9b20614736362811db14a15b866562bbc0e150d222b5f7f"
+        },
+        {
+          "id": 67,
+          "line": 434,
+          "end_line": 434,
+          "kind": "line",
+          "text": "// With `-am` every visited module writes its own file; only this module's counts.",
+          "sha256": "19ed4b863e856ee052b93d0c4f4409d34eebbfb9c6d5ae165ccff7f0abe49704"
+        },
+        {
+          "id": 68,
+          "line": 444,
+          "end_line": 444,
+          "kind": "line",
+          "text": "/// The `javac` step compiling `file` into `target`'s output directory.",
+          "sha256": "e008d3a1df79d85fa66179a60fa1a2443b5730805ea61f5afeb1650e81d4fe22"
+        },
+        {
+          "id": 69,
+          "line": 451,
+          "end_line": 451,
+          "kind": "line",
+          "text": "/// The module's Java source folders that exist, generated ones included; test sources see",
+          "sha256": "c4883085e4ec4503ef14945c441ce0335eb13394253544efd32045b9407d5f78"
+        },
+        {
+          "id": 70,
+          "line": 452,
+          "end_line": 452,
+          "kind": "line",
+          "text": "/// the main ones too.",
+          "sha256": "a057f76024986b4498d0867de8d8d5e8d5d601976dd1328d427173ae6f282c86"
+        },
+        {
+          "id": 71,
+          "line": 472,
+          "end_line": 472,
+          "kind": "line",
+          "text": "/// Resolves the classpath and plans the `javac` invocation for one Java source.",
+          "sha256": "5072f4a2aa51a772ce843e1e7e7588deed20361512aaa572c031fd5c6bdf878f"
+        },
+        {
+          "id": 72,
+          "line": 477,
+          "end_line": 477,
+          "kind": "line",
+          "text": "/// Cancellable [`compile_file_plan`].",
+          "sha256": "4d101b312476144e7f12569d9789bed55c3dc7a1dbe4e7064aace4d4305d3ee8"
+        },
+        {
+          "id": 73,
+          "line": 517,
+          "end_line": 517,
+          "kind": "line",
+          "text": "/// Whether `file` lies inside a linked Gradle project of `model`.",
+          "sha256": "94da1613b3c4f3803ab46c759347c299d86665f22b6593dcd40e1d90082f421d"
+        },
+        {
+          "id": 74,
+          "line": 533,
+          "end_line": 533,
+          "kind": "line",
+          "text": "/// Resolves the compile classpath from Gradle and plans a single-file `javac` step.",
+          "sha256": "164e30be710a4e5c060c5499337b81294277c18bb6e517bd742c02ed3955311a"
+        },
+        {
+          "id": 75,
+          "line": 796,
+          "end_line": 796,
+          "kind": "line",
+          "text": "// Test sources resolve their own and the main sources, without writing them.",
+          "sha256": "0b4f38e273a7dc40533a2f4bee7fddfb2b34964939da58b5ab17649ab8345c8b"
+        },
+        {
+          "id": 76,
+          "line": 801,
+          "end_line": 801,
+          "kind": "line",
+          "text": "// No `JAVA_HOME`: plain `javac` from `PATH`.",
+          "sha256": "053276ad44ca30fa719614030d651385d7870ca54fbace8988da37ea97a85e1f"
+        },
+        {
+          "id": 77,
+          "line": 805,
+          "end_line": 805,
+          "kind": "line",
+          "text": "/// The classpath probe runs the project's Maven command with `-pl … -am`",
+          "sha256": "a162f8e7077f4a49b645c68fc0012d19eb021df18db55359c91dedf1a78bde99"
+        },
+        {
+          "id": 78,
+          "line": 806,
+          "end_line": 806,
+          "kind": "line",
+          "text": "/// `dependency:build-classpath`; the fake `mvnw` below only records its",
+          "sha256": "4b25d26b849feed7d2efcba95fd61d983a2b0ffc36356dfdfffec4d48b1e50e0"
+        },
+        {
+          "id": 79,
+          "line": 807,
+          "end_line": 807,
+          "kind": "line",
+          "text": "/// arguments and writes a canned classpath file for the `-pl` module.",
+          "sha256": "9d280599f4d1f3299796f5587955c996b01006330fbb0b44be3f6e28f65ef251"
+        },
+        {
+          "id": 80,
+          "line": 833,
+          "end_line": 833,
+          "kind": "line",
+          "text": "// Reactor class directories first, so fresh outputs shadow installed snapshots.",
+          "sha256": "9bac684534c64008c1b025593e6739b20f1748b7abc783c06af395d8378a9c43"
+        },
+        {
+          "id": 81,
+          "line": 836,
+          "end_line": 836,
+          "kind": "line",
+          "text": "// The module's own classes come first once they exist.",
+          "sha256": "4d4a9140b8d0b02e68df087bb758762cdae8ea8e2fe838600d931c90171a648d"
+        },
+        {
+          "id": 82,
+          "line": 858,
+          "end_line": 858,
+          "kind": "line",
+          "text": "/// Launches request Maven's matching scope without adding reactor test outputs.",
+          "sha256": "bca255f440b7d79a601b332af6c2399559bc9f45c856ded38231d7d60c7d5d6b"
+        },
+        {
+          "id": 83,
+          "line": 915,
+          "end_line": 915,
+          "kind": "line",
+          "text": "/// Modules launched together resolve their classpaths in one Maven probe and leave",
+          "sha256": "241a9369fcc5d42007f0e6947ecad2db3059d1aadeb3b49b3e39a53a46c227fd"
+        },
+        {
+          "id": 84,
+          "line": 916,
+          "end_line": 916,
+          "kind": "line",
+          "text": "/// the others' cached; a probe another module breaks still resolves the first one.",
+          "sha256": "bb74ab8f2141aa8de2b2daf4f59f7a708629a088ef73c7613d24231f3c70bee8"
+        },
+        {
+          "id": 85,
+          "line": 946,
+          "end_line": 946,
+          "kind": "line",
+          "text": "// A probe another module breaks is retried for the first module alone.",
+          "sha256": "74b72fbda60a272e11ed81477b9d21d329f192495194365bf9a77013778acb26"
+        },
+        {
+          "id": 86,
+          "line": 953,
+          "end_line": 953,
+          "kind": "line",
+          "text": "// The first module's own failure stays its failure.",
+          "sha256": "a9b510b04c623a263605600d88f69428406ebdc0f2bd28a3002541f941841a41"
+        },
+        {
+          "id": 87,
+          "line": 957,
+          "end_line": 957,
+          "kind": "line",
+          "text": "/// The launch classpath follows the Maven runner JDK and is reused until that",
+          "sha256": "3a8d9b3c69268246ae8457343d93e5368b3c7a3b275935072145c31a0e928562"
+        },
+        {
+          "id": 88,
+          "line": 958,
+          "end_line": 958,
+          "kind": "line",
+          "text": "/// build input changes; the probe does not run packaging plugins.",
+          "sha256": "80fd769f1ef4c01c67eadec3ec13ecca7da35f6f3423cac0f7e67bb08bcbe784"
+        },
+        {
+          "id": 89,
+          "line": 969,
+          "end_line": 969,
+          "kind": "line",
+          "text": "// `dependency:build-classpath` reports reactor outputs as absolute paths. Keep",
+          "sha256": "7c9b2195a9ced14f9568f5b01a267daa067ef1ce922494eedd1393348ffef9a9"
+        },
+        {
+          "id": 90,
+          "line": 970,
+          "end_line": 970,
+          "kind": "line",
+          "text": "// the fake probe faithful so the cache's existence check sees the output.",
+          "sha256": "7f511caddb93410bec6bf9fd4e81c95efc5e0f7ddaf4355a1ffe2035a4f1d0fa"
+        }
+      ]
     }
   ]
 }
