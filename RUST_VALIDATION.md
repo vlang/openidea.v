@@ -2,7 +2,7 @@
 
 ## Current completed ports
 
-The completed ports at ranks 14, 15 were checked from the integrated main
+The completed ports at ranks 13, 14, 15 were checked from the integrated main
 checkout on **2026-12-01** using unmodified V compiler
 **`f8d1a90af9e56cb7b3bac851071e6b8845ef38ed`** (V 0.5.2), GCC and
 **`-ownership`**. Native production, runtime-test and positive-fixture builds
@@ -13,12 +13,13 @@ to `37e2e250e935cbf0f8db9d00535bae027d5045f3`; `top100.txt` is unchanged.
 
 | Rank | Native module | Mapped / source functions | Non-module declarations | Preserved / source comments |
 | --- | --- | ---: | ---: | ---: |
+| 13 | `vcscommands` | 161 / 161 | 19 | 144 / 144 |
 | 14 | `coresettings` | 86 / 86 | 84 | 476 / 476 |
 | 15 | `dapmanager` | 112 / 112 | 34 | 311 / 311 |
 
-These ports add **5,410 Rust lines, 198 named functions and
-787 comments**. The complete Rust inventory now contains
-**2,402 named functions/signatures and 4,195 comments**.
+These ports add **8,860 Rust lines, 359 named functions and
+931 comments**. The complete Rust inventory now contains
+**2,563 named functions/signatures and 4,339 comments**.
 The 12 reviewed browser-only function exclusions remain confined to rank 7.
 Inventory includes test-only helpers and abstract signatures where present;
 neither is claimed as an additional production implementation or native test.
@@ -33,6 +34,7 @@ and the complete declaration containing each field default.
 
 | Module | Ownership type-check | Full native build + smoke | Behavioral tests | Positive ownership fixture | Negative ownership fixtures |
 | --- | --- | --- | ---: | --- | --- |
+| `vcscommands` | Pass | Pass | 28 passed | Pass | 2 expected rejections |
 | `coresettings` | Pass | Pass | 43 passed | Pass | 3 expected rejections |
 | `dapmanager` | Pass | Pass | 24 passed | Pass | 2 expected rejections |
 
@@ -58,7 +60,7 @@ operations fail explicitly.
 ```sh
 python3 scripts/audit_rust_ports.py
 python3 scripts/check_rust_ports.py --v /path/to/v --vflags='-cc gcc' \
-  --mode all --modules coresettings dapmanager
+  --mode all --modules vcscommands coresettings dapmanager
 ```
 
 Omit `--modules` to validate every registered Rust module. The previously

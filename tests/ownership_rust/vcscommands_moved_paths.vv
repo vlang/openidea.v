@@ -1,0 +1,12 @@
+module main
+
+import vcscommands
+
+fn main() {
+	mut host := vcscommands.new(vcscommands.HostConfig{})
+	defer { host.drop() }
+	window := 'main'.to_owned()
+	paths := ['/project/file'.to_owned()]
+	vcscommands.vcs_stage(&host, &window, paths) or {}
+	println(paths)
+}

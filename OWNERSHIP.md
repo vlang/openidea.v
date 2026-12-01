@@ -2,7 +2,7 @@
 
 The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
-`coresettings`, `dapmanager` modules require **`v -ownership`**.
+`vcscommands`, `coresettings`, `dapmanager` modules require **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
 a compile error when the ownership build option is absent. The ordinary core
@@ -189,7 +189,7 @@ exercise this supported lifetime discipline.
 
 ## Ranks 13–15 ownership contracts
 
-The completed modules at ranks 14, 15 have independent positive runtime fixtures,
+The completed modules at ranks 13, 14, 15 have independent positive runtime fixtures,
 specific moved-value rejection fixtures and a missing-ownership guard. The shared
 driver rejects unrelated compiler errors as evidence of an expected rejection.
 Their module READMEs describe owned snapshots, explicit dependency contexts and

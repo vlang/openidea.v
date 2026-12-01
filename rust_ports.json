@@ -75598,6 +75598,3897 @@
       ]
     },
     {
+      "module": "vcscommands",
+      "rank": 13,
+      "source": "crates/ide-host/src/ops/vcs/commands.rs",
+      "snapshot": "reference/ide_host_ops_vcs_commands.rs",
+      "bytes": 123955,
+      "lines": 3450,
+      "sha256": "9b38986448fd726c76db972bcf7b2f6f6c7d9a5d4d9a732a9af77ac77e9592d0",
+      "summary": {
+        "functions": 161,
+        "function_bodies": 161,
+        "abstract_functions": 0,
+        "test_functions": 0,
+        "production_functions": 161,
+        "nested_functions": 1,
+        "comments": 144,
+        "declarations": {
+          "const": 2,
+          "enum": 6,
+          "struct": 11
+        }
+      },
+      "functions": [
+        {
+          "id": "L27:external_log_of",
+          "name": "external_log_of",
+          "line": 27,
+          "end_line": 31,
+          "has_body": true,
+          "signature": "fn external_log_of(host: &Host, window: &str, path: &Path) -> Option<std::sync::Arc<Repo>>",
+          "body_sha256": "a33b5e36ad4f41b8ab31c0866f8cf42d9910bdd16bc6f591b38959a103778ff9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "external_log_of",
+          "is_test": false
+        },
+        {
+          "id": "L36:revision_virtual_document",
+          "name": "revision_virtual_document",
+          "line": 36,
+          "end_line": 78,
+          "has_body": true,
+          "signature": "pub async fn revision_virtual_document(\n    host: &Host,\n    window: &str,\n    uri: &str,\n    encoding: Option<&str>,\n) -> IdeResult<ide_lsp::types::VirtualDocument>",
+          "body_sha256": "21cccd4ff7505223f8b46be8d2738571a7c407ae6e0a3ce80d52786eb7c9c86e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "revision_virtual_document",
+          "is_test": false
+        },
+        {
+          "id": "L82:revision_text",
+          "name": "revision_text",
+          "line": 82,
+          "end_line": 128,
+          "has_body": true,
+          "signature": "async fn revision_text(\n    host: &Host,\n    window: &str,\n    path: &Path,\n    rev: &str,\n    encoding: Option<&str>,\n) -> IdeResult<Option<(String, &'static encoding_rs::Encoding, bool)>>",
+          "body_sha256": "f8fa8a5eba006e1c1008b47cc6d782ce7f44f0c9b131cbc30185119a0eaf7cc8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "revision_text",
+          "is_test": false
+        },
+        {
+          "id": "L93:with_repo",
+          "name": "with_repo",
+          "line": 93,
+          "end_line": 105,
+          "has_body": true,
+          "signature": "fn with_repo<T>(\n            project: &Option<std::sync::Arc<Project>>,\n            external: &Option<std::sync::Arc<ide_vcs::Repo>>,\n            path: &Path,\n            f: impl FnOnce(&ide_vcs::Repo) -> IdeResult<T>,\n        ) -> IdeResult<T>",
+          "body_sha256": "3f84f1d253ad68db75b4c7e8ac1c2278bd8b696da49a7baea42074166359af29",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "function",
+              "name": "revision_text",
+              "line": 82
+            }
+          ],
+          "qualified_name": "revision_text::with_repo",
+          "is_test": false
+        },
+        {
+          "id": "L130:new",
+          "name": "new",
+          "line": 130,
+          "end_line": 139,
+          "has_body": true,
+          "signature": "fn new(host: &Host, window: &str, at: Option<&Path>) -> Self",
+          "body_sha256": "3374d7796dac000b2e23fc070c1321146f01b346175595b65de134cfa6a0fd59",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LogAccess",
+              "line": 129,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LogAccess::new",
+          "is_test": false
+        },
+        {
+          "id": "L140:with_log_repo_at",
+          "name": "with_log_repo_at",
+          "line": 140,
+          "end_line": 149,
+          "has_body": true,
+          "signature": "fn with_log_repo_at<T>(&self, at: Option<&Path>, f: impl FnOnce(&Repo) -> IdeResult<T>) -> IdeResult<T>",
+          "body_sha256": "d59d040d728f9b15e113e8096919872f08a062b1770a512c1df5812196fd6577",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LogAccess",
+              "line": 129,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LogAccess::with_log_repo_at",
+          "is_test": false
+        },
+        {
+          "id": "L152:with_log_backend_at",
+          "name": "with_log_backend_at",
+          "line": 152,
+          "end_line": 154,
+          "has_body": true,
+          "signature": "fn with_log_backend_at<T>(&self, at: Option<&Path>, f: impl FnOnce(&dyn Backend) -> IdeResult<T>) -> IdeResult<T>",
+          "body_sha256": "0b0b6247832da7e8453fa35b6ff05458be6d32691087e4a1db1bcfe49f9f0908",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LogAccess",
+              "line": 129,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LogAccess::with_log_backend_at",
+          "is_test": false
+        },
+        {
+          "id": "L409:per_repo",
+          "name": "per_repo",
+          "line": 409,
+          "end_line": 423,
+          "has_body": true,
+          "signature": "fn per_repo(\n    project: &Project,\n    paths: &[PathBuf],\n    recorded: Option<&str>,\n    f: impl Fn(&Repo, &[PathBuf]) -> IdeResult<()>,\n) -> IdeResult<()>",
+          "body_sha256": "2264997faf30e70947dd69f35eb679361a9981ebbf86b3b38d9b3f59c8e17a77",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "per_repo",
+          "is_test": false
+        },
+        {
+          "id": "L426:per_backend",
+          "name": "per_backend",
+          "line": 426,
+          "end_line": 433,
+          "has_body": true,
+          "signature": "fn per_backend(\n    project: &Project,\n    paths: &[PathBuf],\n    recorded: Option<&str>,\n    f: impl Fn(&dyn Backend, &[PathBuf]) -> IdeResult<()>,\n) -> IdeResult<()>",
+          "body_sha256": "21fddf8073030ddf25e8308513127c6f4780b36a1f6c57a7c0247f98c0475760",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "per_backend",
+          "is_test": false
+        },
+        {
+          "id": "L435:with_shelf_batch",
+          "name": "with_shelf_batch",
+          "line": 435,
+          "end_line": 443,
+          "has_body": true,
+          "signature": "fn with_shelf_batch<T>(project: &Project, batch: Option<String>, operation: impl FnOnce() -> T) -> T",
+          "body_sha256": "d6c7ce70e2bfed9186b873c25ba4df501db55eb63d26bc4c81ee08c5b5085d0e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "with_shelf_batch",
+          "is_test": false
+        },
+        {
+          "id": "L460:patch_export_base",
+          "name": "patch_export_base",
+          "line": 460,
+          "end_line": 466,
+          "has_body": true,
+          "signature": "fn patch_export_base(project: &Project, base: PathBuf) -> IdeResult<PathBuf>",
+          "body_sha256": "c3a873386c56c64c6dc47317a17473147789a37af6b996c8cadde8a36e3cee41",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "patch_export_base",
+          "is_test": false
+        },
+        {
+          "id": "L468:export_patch",
+          "name": "export_patch",
+          "line": 468,
+          "end_line": 473,
+          "has_body": true,
+          "signature": "fn export_patch(patch: String, root: &Path, base: Option<&Path>) -> IdeResult<String>",
+          "body_sha256": "e4f346a5d35db39ec2faffe58f13f210aff28967d518f2f0178f032cf824731c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "export_patch",
+          "is_test": false
+        },
+        {
+          "id": "L475:create_staging_patch",
+          "name": "create_staging_patch",
+          "line": 475,
+          "end_line": 511,
+          "has_body": true,
+          "signature": "fn create_staging_patch(\n    project: &Project,\n    entries: Vec<StagingPatchEntry>,\n    reverse: bool,\n    base: Option<&Path>,\n) -> IdeResult<String>",
+          "body_sha256": "ade3d2acde1ceb30d10472c7ea4a58663edcd72efd131fe579406031ff0c5bfa",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "create_staging_patch",
+          "is_test": false
+        },
+        {
+          "id": "L517:shelf_dir",
+          "name": "shelf_dir",
+          "line": 517,
+          "end_line": 519,
+          "has_body": true,
+          "signature": "fn shelf_dir(root: &Path) -> PathBuf",
+          "body_sha256": "241dddb5279a58ea0f027f8dcae116595ec3b8d770cddd59e1c9f606911fd502",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "shelf_dir",
+          "is_test": false
+        },
+        {
+          "id": "L521:keep_private",
+          "name": "keep_private",
+          "line": 521,
+          "end_line": 525,
+          "has_body": true,
+          "signature": "fn keep_private(root: &Path)",
+          "body_sha256": "f7ecdccc4f2ffcf9341802e9d6f122df3c383688bb9ddcece4563f9414410722",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "keep_private",
+          "is_test": false
+        },
+        {
+          "id": "L529:vcs_detected_roots",
+          "name": "vcs_detected_roots",
+          "line": 529,
+          "end_line": 532,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_detected_roots(host: &Host, window: &str) -> IdeResult<Vec<PathBuf>>",
+          "body_sha256": "70397f92fab3e6b4ddc93b4b7de34e7fadc37d8d683e61a7218609147cc63311",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_detected_roots",
+          "is_test": false
+        },
+        {
+          "id": "L536:vcs_roots",
+          "name": "vcs_roots",
+          "line": 536,
+          "end_line": 590,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_roots(host: &Host, window: &str) -> IdeResult<Vec<VcsRoot>>",
+          "body_sha256": "1756ef402515474bdaef8c5547871f3f36d25a2e08e62079fda145ce2e672cac",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_roots",
+          "is_test": false
+        },
+        {
+          "id": "L593:vcs_branch_info",
+          "name": "vcs_branch_info",
+          "line": 593,
+          "end_line": 596,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_branch_info(host: &Host, window: &str, repo: Option<PathBuf>) -> IdeResult<BranchInfo>",
+          "body_sha256": "7d0d10c4c7bf0f90b5cd9ea3192ede08004ce31a524b78ededc3d2db81c74edd",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_branch_info",
+          "is_test": false
+        },
+        {
+          "id": "L599:vcs_check_incoming",
+          "name": "vcs_check_incoming",
+          "line": 599,
+          "end_line": 611,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_check_incoming(\n    host: &Host,\n    window: &str,\n    repo: PathBuf,\n    request: RequestId,\n) -> IdeResult<IncomingRefsReport>",
+          "body_sha256": "432c2150abd11798d9e5cddd61f51637e451fea0f2e6c82fb60e1d2a39ee279f",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_check_incoming",
+          "is_test": false
+        },
+        {
+          "id": "L615:vcs_line_hunks",
+          "name": "vcs_line_hunks",
+          "line": 615,
+          "end_line": 622,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_line_hunks(host: &Host, window: &str, path: PathBuf) -> IdeResult<Vec<LineHunk>>",
+          "body_sha256": "00ff1451a99d07eb638d23dbb2d602833652429c403e81ac6d6b312085f9cf26",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_line_hunks",
+          "is_test": false
+        },
+        {
+          "id": "L625:vcs_staging_line_hunks",
+          "name": "vcs_staging_line_hunks",
+          "line": 625,
+          "end_line": 645,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_staging_line_hunks(\n    host: &Host,\n    window: &str,\n    path: PathBuf,\n    head_path: Option<PathBuf>,\n) -> IdeResult<Option<ide_vcs::StagingLineHunks>>",
+          "body_sha256": "6634fa821d081c36f6acebd8738bea7b4eadd8f4de7b4b129f46eeeb51b12624",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_staging_line_hunks",
+          "is_test": false
+        },
+        {
+          "id": "L648:vcs_file_at",
+          "name": "vcs_file_at",
+          "line": 648,
+          "end_line": 664,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_file_at(host: &Host, window: &str, path: PathBuf, rev: Option<String>) -> IdeResult<Option<String>>",
+          "body_sha256": "5f958f326ecb3e4283dcf836501a5b31c8cdc129d88f0b5b6a70f35df55d3223",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_file_at",
+          "is_test": false
+        },
+        {
+          "id": "L668:vcs_image_at",
+          "name": "vcs_image_at",
+          "line": 668,
+          "end_line": 689,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_image_at(host: &Host, window: &str, path: PathBuf, rev: String) -> IdeResult<Option<String>>",
+          "body_sha256": "2122d06f441c8bac46f4e6be2ad02bddc84b1b73add48e7d9816bb7d920ca4a6",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_image_at",
+          "is_test": false
+        },
+        {
+          "id": "L694:vcs_file_mode",
+          "name": "vcs_file_mode",
+          "line": 694,
+          "end_line": 706,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_file_mode(host: &Host, window: &str, path: PathBuf, rev: Option<String>) -> IdeResult<Option<String>>",
+          "body_sha256": "4d148a4a30a766e22b56648e23ac413a27d73ca0008ee410f96543776509ccba",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_file_mode",
+          "is_test": false
+        },
+        {
+          "id": "L715:vcs_diff_entries",
+          "name": "vcs_diff_entries",
+          "line": 715,
+          "end_line": 740,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_diff_entries(\n    host: &Host,\n    window: &str,\n    entries: Vec<DiffEntryRequest>,\n) -> IdeResult<Vec<Option<DiffEntry>>>",
+          "body_sha256": "e5a34a599b8aa5d80487a1028294de6b268ab3f4c1b203ff706082f2b7c74c8f",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_diff_entries",
+          "is_test": false
+        },
+        {
+          "id": "L743:vcs_blame",
+          "name": "vcs_blame",
+          "line": 743,
+          "end_line": 766,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_blame(\n    host: &Host,\n    window: &str,\n    path: PathBuf,\n    text: Option<String>,\n    revision: Option<String>,\n) -> IdeResult<Vec<BlameLine>>",
+          "body_sha256": "db9b03d231e67a917c96d0473d9479511e328f4539625266149647742f6073fc",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_blame",
+          "is_test": false
+        },
+        {
+          "id": "L771:vcs_block_history",
+          "name": "vcs_block_history",
+          "line": 771,
+          "end_line": 790,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_block_history(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    path: PathBuf,\n    text: Option<String>,\n    lines: (u32, u32),\n) -> IdeResult<BlockHistory>",
+          "body_sha256": "038f53ac81cbc6651ba189f66e418654cbfb5200f6dc6512208577a148ec8a2f",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_block_history",
+          "is_test": false
+        },
+        {
+          "id": "L795:vcs_block_history_summary",
+          "name": "vcs_block_history_summary",
+          "line": 795,
+          "end_line": 814,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_block_history_summary(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    path: PathBuf,\n    text: Option<String>,\n    lines: (u32, u32),\n) -> IdeResult<BlockHistorySummary>",
+          "body_sha256": "ddaa705ea15f0dba3b4dfa826c1dc77f07c356cd6eeb67ab59c70394e0d75035",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_block_history_summary",
+          "is_test": false
+        },
+        {
+          "id": "L818:vcs_block_history_revisions",
+          "name": "vcs_block_history_revisions",
+          "line": 818,
+          "end_line": 837,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_block_history_revisions(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    path: PathBuf,\n    anchor: BlockHistoryAnchor,\n    index: u32,\n    commits: Vec<String>,\n) -> IdeResult<Vec<BlockRevision>>",
+          "body_sha256": "1aa5a0dfeef816fbb72a1fbfb292b3942fbdb70f81526fe92739c347cf9f0bc1",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_block_history_revisions",
+          "is_test": false
+        },
+        {
+          "id": "L841:vcs_block_history_revisions_at",
+          "name": "vcs_block_history_revisions_at",
+          "line": 841,
+          "end_line": 857,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_block_history_revisions_at(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    path: PathBuf,\n    spots: Vec<BlockRevisionSpot>,\n) -> IdeResult<Vec<BlockRevision>>",
+          "body_sha256": "8d75b06ebf4d2e2cd2f8fb8a03236689dbbe9ff7a1056d65b19a5c2a85212593",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_block_history_revisions_at",
+          "is_test": false
+        },
+        {
+          "id": "L860:vcs_log",
+          "name": "vcs_log",
+          "line": 860,
+          "end_line": 876,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_log(host: &Host, window: &str, repo: Option<PathBuf>, query: LogQuery) -> IdeResult<Vec<Commit>>",
+          "body_sha256": "a32c2908656542ec41b78a7ba39751741b57eedb9762a594ed3190925812fc23",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_log",
+          "is_test": false
+        },
+        {
+          "id": "L879:vcs_not_cherry_picked",
+          "name": "vcs_not_cherry_picked",
+          "line": 879,
+          "end_line": 894,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_not_cherry_picked(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    source: String,\n    target: String,\n    request: RequestId,\n) -> IdeResult<Option<Vec<String>>>",
+          "body_sha256": "8f3ba6976321496ce0b54d7f82fccaa081716f868d03916919632338dbed952c",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_not_cherry_picked",
+          "is_test": false
+        },
+        {
+          "id": "L897:vcs_log_refs",
+          "name": "vcs_log_refs",
+          "line": 897,
+          "end_line": 904,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_log_refs(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n) -> IdeResult<std::collections::BTreeMap<String, String>>",
+          "body_sha256": "0bb8096a0a4df051f3afb7e44d2820ff136073f36cdcf11f9babaa8a5a31a3cb",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_log_refs",
+          "is_test": false
+        },
+        {
+          "id": "L907:vcs_log_users",
+          "name": "vcs_log_users",
+          "line": 907,
+          "end_line": 910,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_log_users(host: &Host, window: &str, repo: Option<PathBuf>) -> IdeResult<Vec<String>>",
+          "body_sha256": "edece26d483c2660d1a4beb5a0aeb130f292f4d3ad2ed2cac8b016cbec890587",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_log_users",
+          "is_test": false
+        },
+        {
+          "id": "L913:vcs_open_external_log",
+          "name": "vcs_open_external_log",
+          "line": 913,
+          "end_line": 929,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_open_external_log(host: &Host, window: &str, path: PathBuf) -> IdeResult<ide_core::IpcPath>",
+          "body_sha256": "397752f65a1bee050da356395865cf33bb611bf9fa92fe8eddedae4f59a61be9",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_open_external_log",
+          "is_test": false
+        },
+        {
+          "id": "L932:vcs_log_details",
+          "name": "vcs_log_details",
+          "line": 932,
+          "end_line": 940,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_log_details(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    revision: String,\n) -> IdeResult<LogDetails>",
+          "body_sha256": "e3f7600ab15d15d31c9cbaa396210c5cfef8b58027c43593a7d081521dd338f6",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_log_details",
+          "is_test": false
+        },
+        {
+          "id": "L943:vcs_log_details_batch",
+          "name": "vcs_log_details_batch",
+          "line": 943,
+          "end_line": 961,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_log_details_batch(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    revisions: Vec<String>,\n    request: RequestId,\n) -> IdeResult<Vec<LogDetails>>",
+          "body_sha256": "934afee370c3e98e4fc409a2bdd6fb86f7a2e63576bcba7e7567e8aa729753ec",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_log_details_batch",
+          "is_test": false
+        },
+        {
+          "id": "L965:vcs_invalidate_log_signatures",
+          "name": "vcs_invalidate_log_signatures",
+          "line": 965,
+          "end_line": 974,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_invalidate_log_signatures(host: &Host, window: &str, repo: PathBuf) -> IdeResult<()>",
+          "body_sha256": "b156507835e7addce972889ba8b2534b52bdd1835bf75742b9a79486b44cfbf0",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_invalidate_log_signatures",
+          "is_test": false
+        },
+        {
+          "id": "L977:vcs_revision_children",
+          "name": "vcs_revision_children",
+          "line": 977,
+          "end_line": 986,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_revision_children(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    revision: String,\n    directory: String,\n) -> IdeResult<Vec<String>>",
+          "body_sha256": "486b6dcc518d491ee2bf9e9b4b6c53cdda2b78d6cf0c8d37ff2d0eb556242003",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_revision_children",
+          "is_test": false
+        },
+        {
+          "id": "L989:vcs_revision_files",
+          "name": "vcs_revision_files",
+          "line": 989,
+          "end_line": 997,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_revision_files(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    revision: String,\n) -> IdeResult<Vec<String>>",
+          "body_sha256": "97f713fc470233b54d8789498714e26987d45bad2448508e6fa14b6e2a420f19",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_revision_files",
+          "is_test": false
+        },
+        {
+          "id": "L1000:vcs_commit_files",
+          "name": "vcs_commit_files",
+          "line": 1000,
+          "end_line": 1008,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_commit_files(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    commit: String,\n) -> IdeResult<Vec<ChangedFile>>",
+          "body_sha256": "862ac7d69081a80000e8b379cfa5a01a2ca0c492cb6b08d772ecd7295015f4dc",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_commit_files",
+          "is_test": false
+        },
+        {
+          "id": "L1011:vcs_preview_partial_commit",
+          "name": "vcs_preview_partial_commit",
+          "line": 1011,
+          "end_line": 1019,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_preview_partial_commit(host: &Host, window: &str, file: PartialCommitFile) -> IdeResult<String>",
+          "body_sha256": "a429f875ba51c69d2dacd84b7ccd15c12f1351ea7cced835fc06e06fdd43e182",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_preview_partial_commit",
+          "is_test": false
+        },
+        {
+          "id": "L1022:vcs_commit_crlf_paths",
+          "name": "vcs_commit_crlf_paths",
+          "line": 1022,
+          "end_line": 1040,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_commit_crlf_paths(\n    host: &Host,\n    window: &str,\n    repo: PathBuf,\n    paths: Vec<PathBuf>,\n    options: CommitOptions,\n    request: RequestId,\n) -> IdeResult<Vec<ide_core::IpcPath>>",
+          "body_sha256": "bbe2ebf5c685eb0f70f2bebdb7979bf66260269ab41e79012e5c806706ecd4d1",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_commit_crlf_paths",
+          "is_test": false
+        },
+        {
+          "id": "L1043:vcs_commit_large_files",
+          "name": "vcs_commit_large_files",
+          "line": 1043,
+          "end_line": 1062,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_commit_large_files(\n    host: &Host,\n    window: &str,\n    repo: PathBuf,\n    paths: Vec<PathBuf>,\n    options: CommitOptions,\n    limit: u64,\n    request: RequestId,\n) -> IdeResult<Vec<LargeCommitFile>>",
+          "body_sha256": "37e82e0432db8a9eed1888c196579e801b471a95f3a169bbf23a56783b3b56fa",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_commit_large_files",
+          "is_test": false
+        },
+        {
+          "id": "L1066:vcs_commits_changes",
+          "name": "vcs_commits_changes",
+          "line": 1066,
+          "end_line": 1074,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_commits_changes(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    commits: Vec<String>,\n) -> IdeResult<Vec<RevisionChange>>",
+          "body_sha256": "57a86ef93c5708eae24ebe6349c534a320588abbccfdb9ada6506837b1193b88",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_commits_changes",
+          "is_test": false
+        },
+        {
+          "id": "L1077:vcs_commit_selection_changes",
+          "name": "vcs_commit_selection_changes",
+          "line": 1077,
+          "end_line": 1091,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_commit_selection_changes(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    commits: Vec<String>,\n    request: RequestId,\n) -> IdeResult<Vec<RevisionChange>>",
+          "body_sha256": "d8398eb4a9767dbd6398cc1855b62ff153e5c481640298eda4300ba7fa4a7e55",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_commit_selection_changes",
+          "is_test": false
+        },
+        {
+          "id": "L1094:vcs_branches",
+          "name": "vcs_branches",
+          "line": 1094,
+          "end_line": 1097,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_branches(host: &Host, window: &str, repo: Option<PathBuf>) -> IdeResult<Vec<Branch>>",
+          "body_sha256": "7477448a6c7dd6c14f419b42b644f6bfaea2b74d24e5ac9a063d7c8bb8180d60",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_branches",
+          "is_test": false
+        },
+        {
+          "id": "L1100:vcs_stashes",
+          "name": "vcs_stashes",
+          "line": 1100,
+          "end_line": 1103,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_stashes(host: &Host, window: &str, repo: Option<PathBuf>) -> IdeResult<Vec<Stash>>",
+          "body_sha256": "06af9104401087d2f9641495aa3b7db90ed7c281dafca3e0e0571989b8c099ff",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_stashes",
+          "is_test": false
+        },
+        {
+          "id": "L1106:vcs_stage",
+          "name": "vcs_stage",
+          "line": 1106,
+          "end_line": 1110,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_stage(host: &Host, window: &str, paths: Vec<PathBuf>) -> IdeResult<()>",
+          "body_sha256": "2ef19b66f34d40d2bae104cb13b615258f8996f07894fa1269df49355191e984",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_stage",
+          "is_test": false
+        },
+        {
+          "id": "L1113:vcs_stage_without_content",
+          "name": "vcs_stage_without_content",
+          "line": 1113,
+          "end_line": 1116,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_stage_without_content(host: &Host, window: &str, paths: Vec<PathBuf>) -> IdeResult<()>",
+          "body_sha256": "b5e9953260e2a98ac2e3650f31170071b7919119ef0a55c59be8856dd748bddd",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_stage_without_content",
+          "is_test": false
+        },
+        {
+          "id": "L1119:vcs_ignore_blame_revision",
+          "name": "vcs_ignore_blame_revision",
+          "line": 1119,
+          "end_line": 1132,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_ignore_blame_revision(host: &Host, window: &str, path: PathBuf, commit: String) -> IdeResult<()>",
+          "body_sha256": "9695e75a9660195cf96e36fdc81d534a3086f669ae2bb4e1ebc9084d57363c38",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_ignore_blame_revision",
+          "is_test": false
+        },
+        {
+          "id": "L1135:vcs_add_to_ignore",
+          "name": "vcs_add_to_ignore",
+          "line": 1135,
+          "end_line": 1165,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_add_to_ignore(\n    host: &Host,\n    window: &str,\n    paths: Vec<PathBuf>,\n    destination: IgnoreDestination,\n) -> IdeResult<Vec<ide_core::IpcPath>>",
+          "body_sha256": "fa167231cdaee3863bcea701ad0c893ef5bd6f2c968b192268c627db80adb703",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_add_to_ignore",
+          "is_test": false
+        },
+        {
+          "id": "L1168:vcs_unstage",
+          "name": "vcs_unstage",
+          "line": 1168,
+          "end_line": 1172,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_unstage(host: &Host, window: &str, paths: Vec<PathBuf>) -> IdeResult<()>",
+          "body_sha256": "b339983aebca843eb2aad32eef0782f1fcb48b7d6ce90463cf65f9d831885431",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_unstage",
+          "is_test": false
+        },
+        {
+          "id": "L1175:vcs_stage_patch",
+          "name": "vcs_stage_patch",
+          "line": 1175,
+          "end_line": 1179,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_stage_patch(host: &Host, window: &str, patch: String) -> IdeResult<()>",
+          "body_sha256": "6b2646e6a6dfdcdf1b11173d61305cce0f99f0f83631399e579e8ca8f9c696a3",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_stage_patch",
+          "is_test": false
+        },
+        {
+          "id": "L1182:vcs_stage_formatted_text",
+          "name": "vcs_stage_formatted_text",
+          "line": 1182,
+          "end_line": 1195,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_stage_formatted_text(\n    host: &Host,\n    window: &str,\n    path: PathBuf,\n    before: String,\n    after: String,\n) -> IdeResult<()>",
+          "body_sha256": "fde1d231f22bbfdd04abc11bc9dd8757d7caacb106362ffca0e5b557665a8e7c",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_stage_formatted_text",
+          "is_test": false
+        },
+        {
+          "id": "L1198:vcs_staged_text",
+          "name": "vcs_staged_text",
+          "line": 1198,
+          "end_line": 1208,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_staged_text(host: &Host, window: &str, path: PathBuf) -> IdeResult<Option<StagedText>>",
+          "body_sha256": "fb888ffb6d28129c3cae3fa60748766f4184da5928ee233d25303cf1b1af5194",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_staged_text",
+          "is_test": false
+        },
+        {
+          "id": "L1211:vcs_save_staged_text",
+          "name": "vcs_save_staged_text",
+          "line": 1211,
+          "end_line": 1228,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_save_staged_text(\n    host: &Host,\n    window: &str,\n    path: PathBuf,\n    version: String,\n    text: String,\n) -> IdeResult<String>",
+          "body_sha256": "97c55e46212d364ddbdb1ab45cfeabf846733ecd8a6fd7c2dd646db39c794fb0",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_save_staged_text",
+          "is_test": false
+        },
+        {
+          "id": "L1231:vcs_discard",
+          "name": "vcs_discard",
+          "line": 1231,
+          "end_line": 1235,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_discard(host: &Host, window: &str, paths: Vec<PathBuf>) -> IdeResult<()>",
+          "body_sha256": "cb9dba1ba658b3178a43bb6ea9791d9d06c88a0745e646aa48bd4f562d6c166a",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_discard",
+          "is_test": false
+        },
+        {
+          "id": "L1238:vcs_restore_unstaged",
+          "name": "vcs_restore_unstaged",
+          "line": 1238,
+          "end_line": 1241,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_restore_unstaged(host: &Host, window: &str, paths: Vec<PathBuf>) -> IdeResult<()>",
+          "body_sha256": "b4723960b8762e8be4fb4f4616cfb92eda8cf2eaaac402671b1214faf0373d13",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_restore_unstaged",
+          "is_test": false
+        },
+        {
+          "id": "L1244:vcs_rollback_submodules",
+          "name": "vcs_rollback_submodules",
+          "line": 1244,
+          "end_line": 1262,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_rollback_submodules(\n    host: &Host,\n    window: &str,\n    paths: Vec<PathBuf>,\n    source: SubmoduleRollbackSource,\n    restore_checkout: bool,\n) -> IdeResult<()>",
+          "body_sha256": "091ae71211db687194578c15577f43083fd9978653669f30ac9b1f2daad1ecb5",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_rollback_submodules",
+          "is_test": false
+        },
+        {
+          "id": "L1265:vcs_commit",
+          "name": "vcs_commit",
+          "line": 1265,
+          "end_line": 1281,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_commit(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    message: String,\n    options: CommitOptions,\n) -> IdeResult<String>",
+          "body_sha256": "9c474f73ef461a3c08b132f771bacc2e153252f493dc04f80218575302c0febe",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_commit",
+          "is_test": false
+        },
+        {
+          "id": "L1285:vcs_keep_amend_commit",
+          "name": "vcs_keep_amend_commit",
+          "line": 1285,
+          "end_line": 1289,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_keep_amend_commit(host: &Host, window: &str, repo: PathBuf, commit: String) -> IdeResult<String>",
+          "body_sha256": "1429080b20dc766853ff594e16af9ff586747dfcb61eb99f056d685004016098",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_keep_amend_commit",
+          "is_test": false
+        },
+        {
+          "id": "L1292:vcs_checkout",
+          "name": "vcs_checkout",
+          "line": 1292,
+          "end_line": 1312,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_checkout(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    branch: String,\n    create: bool,\n    options: Option<ide_vcs::CheckoutOptions>,\n    shelf_batch: Option<String>,\n) -> IdeResult<ide_vcs::CheckoutOutcome>",
+          "body_sha256": "8bff7e085d462d1832b879662cd6ca3d5b94ab976752e157227b54612d7a69fd",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_checkout",
+          "is_test": false
+        },
+        {
+          "id": "L1315:vcs_checkout_affected_files",
+          "name": "vcs_checkout_affected_files",
+          "line": 1315,
+          "end_line": 1324,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_checkout_affected_files(\n    host: &Host,\n    window: &str,\n    repositories: Vec<ide_core::IpcPath>,\n    branch: String,\n) -> IdeResult<Vec<(ide_core::IpcPath, Vec<String>)>>",
+          "body_sha256": "528b1bd60a9d43247f0787e9a8563c73709d57646e5c8c4a2eb669686603d421",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_checkout_affected_files",
+          "is_test": false
+        },
+        {
+          "id": "L1326:affected_repo_files",
+          "name": "affected_repo_files",
+          "line": 1326,
+          "end_line": 1340,
+          "has_body": true,
+          "signature": "fn affected_repo_files(\n    project: &Project,\n    repositories: Vec<ide_core::IpcPath>,\n    inspect: impl Fn(&Repo) -> IdeResult<Vec<String>>,\n) -> Vec<(ide_core::IpcPath, Vec<String>)>",
+          "body_sha256": "57c2229200c1e5152bed5ba68cfafc294e99be7532a82406d4e24675926ebac1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "affected_repo_files",
+          "is_test": false
+        },
+        {
+          "id": "L1345:vcs_create_branch",
+          "name": "vcs_create_branch",
+          "line": 1345,
+          "end_line": 1375,
+          "has_body": true,
+          "signature": "#[allow(clippy::too_many_arguments)]\n#[command(trust = trusted)]\npub async fn vcs_create_branch(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    name: String,\n    start: Option<String>,\n    checkout: bool,\n    overwrite: Option<bool>,\n    expected_tip: Option<String>,\n    options: Option<CheckoutOptions>,\n    shelf_batch: Option<String>,\n) -> IdeResult<BranchCreationOutcome>",
+          "body_sha256": "67295ad4ab18ad93ca08b4a39b1e868ae2d48d70a1753d5b96e83adc85aeffa8",
+          "attributes": [
+            "[allow(clippy::too_many_arguments)]",
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_create_branch",
+          "is_test": false
+        },
+        {
+          "id": "L1378:vcs_undo_branch_creation",
+          "name": "vcs_undo_branch_creation",
+          "line": 1378,
+          "end_line": 1395,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_undo_branch_creation(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    name: String,\n    created: BranchCreation,\n    previous_head: Option<HistoryTip>,\n) -> IdeResult<()>",
+          "body_sha256": "de06c350487a996a0e81e96d31336eec7e9aac1c8b40b15db221d3c0e8f292c4",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_undo_branch_creation",
+          "is_test": false
+        },
+        {
+          "id": "L1400:vcs_undo_commit",
+          "name": "vcs_undo_commit",
+          "line": 1400,
+          "end_line": 1404,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_undo_commit(host: &Host, window: &str, repo: Option<PathBuf>, commit: String) -> IdeResult<String>",
+          "body_sha256": "2fefc4ec9214007759903ba323b9a74279e2dba3ce463ca530a5995fa3fd07c8",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_undo_commit",
+          "is_test": false
+        },
+        {
+          "id": "L1409:vcs_reword",
+          "name": "vcs_reword",
+          "line": 1409,
+          "end_line": 1419,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_reword(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    commit: String,\n    message: String,\n) -> IdeResult<ide_vcs::HeadChange>",
+          "body_sha256": "3d5ba832eb80d55360cd0b0957c05343237052055f8ba8b67ac4141c2ac6d9ab",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_reword",
+          "is_test": false
+        },
+        {
+          "id": "L1422:vcs_extract_commit_changes",
+          "name": "vcs_extract_commit_changes",
+          "line": 1422,
+          "end_line": 1437,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_extract_commit_changes(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    commit: String,\n    expected_head: HistoryTip,\n    paths: Vec<PathBuf>,\n    message: String,\n) -> IdeResult<RewrittenCommit>",
+          "body_sha256": "191c38f74ecbe6f96ca5ce472411da4968d30e0e15427b4f80690a465f47d98d",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_extract_commit_changes",
+          "is_test": false
+        },
+        {
+          "id": "L1441:vcs_restore_head",
+          "name": "vcs_restore_head",
+          "line": 1441,
+          "end_line": 1463,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_restore_head(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    before: String,\n    after: String,\n    branch: Option<String>,\n    checkout: Option<HistoryTip>,\n) -> IdeResult<()>",
+          "body_sha256": "4e1587edba39e38e60a5cd7e5b8071951903a81bdf568e32819fd01c6eef3c31",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_restore_head",
+          "is_test": false
+        },
+        {
+          "id": "L1466:vcs_delete_branch",
+          "name": "vcs_delete_branch",
+          "line": 1466,
+          "end_line": 1475,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_delete_branch(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    branch: String,\n) -> IdeResult<ide_vcs::DeletedBranch>",
+          "body_sha256": "3e97cdc2e5ebb7875d0c8073a5c07d5b9423dccd6001d12498ed3804e04ff1ac",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_delete_branch",
+          "is_test": false
+        },
+        {
+          "id": "L1479:vcs_delete_tracking_branch",
+          "name": "vcs_delete_tracking_branch",
+          "line": 1479,
+          "end_line": 1493,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_delete_tracking_branch(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    branch: String,\n    expected_tip: String,\n    expected_upstream: String,\n) -> IdeResult<DeletedBranch>",
+          "body_sha256": "15d9e7eaf3a6b6c6dc556774e8ad5bc0051d5977171a1348bcb074e89cb38bee",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_delete_tracking_branch",
+          "is_test": false
+        },
+        {
+          "id": "L1497:vcs_delete_merged_branch",
+          "name": "vcs_delete_merged_branch",
+          "line": 1497,
+          "end_line": 1507,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_delete_merged_branch(\n    host: &Host,\n    window: &str,\n    repo: PathBuf,\n    branch: String,\n    expected_tip: String,\n) -> IdeResult<ide_vcs::DeletedBranch>",
+          "body_sha256": "218b80b43d7ca340a439ac942042aad543d92d641ad4f748b72f367aa625dc83",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_delete_merged_branch",
+          "is_test": false
+        },
+        {
+          "id": "L1511:vcs_delete_tag",
+          "name": "vcs_delete_tag",
+          "line": 1511,
+          "end_line": 1515,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_delete_tag(host: &Host, window: &str, repo: Option<PathBuf>, name: String) -> IdeResult<DeletedTag>",
+          "body_sha256": "adbfe6b22610c2db9bbc6827871d6c5da905f7dea34e9cce7bf4c30e2e1cb561",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_delete_tag",
+          "is_test": false
+        },
+        {
+          "id": "L1519:vcs_restore_tag",
+          "name": "vcs_restore_tag",
+          "line": 1519,
+          "end_line": 1523,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_restore_tag(host: &Host, window: &str, repo: Option<PathBuf>, deleted: DeletedTag) -> IdeResult<()>",
+          "body_sha256": "d2627f91b5c64f7e623b37812853550c2c20ac7167afe835b9dc176a3d3f4611",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_restore_tag",
+          "is_test": false
+        },
+        {
+          "id": "L1527:vcs_restore_branch",
+          "name": "vcs_restore_branch",
+          "line": 1527,
+          "end_line": 1536,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_restore_branch(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    deleted: ide_vcs::DeletedBranch,\n) -> IdeResult<()>",
+          "body_sha256": "5cc77feffc4e84babd62e8e00b34be40c3b33dc289887b67aac74747992b6743",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_restore_branch",
+          "is_test": false
+        },
+        {
+          "id": "L1539:vcs_rename_branch",
+          "name": "vcs_rename_branch",
+          "line": 1539,
+          "end_line": 1550,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_rename_branch(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    from: String,\n    to: String,\n    unset_upstream: bool,\n) -> IdeResult<()>",
+          "body_sha256": "8761c59828dce5ef656cba71224619faf1219b26b07e18d4bc13f782a1e28ebd",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_rename_branch",
+          "is_test": false
+        },
+        {
+          "id": "L1553:vcs_merge",
+          "name": "vcs_merge",
+          "line": 1553,
+          "end_line": 1571,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_merge(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    branch: String,\n    shelf_batch: Option<String>,\n    smart: bool,\n) -> IdeResult<MergeOutcome>",
+          "body_sha256": "edb0990c92382438bbf550a5121ef57c0ec0509db16526c648553771576ed092",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_merge",
+          "is_test": false
+        },
+        {
+          "id": "L1574:vcs_merge_affected_files",
+          "name": "vcs_merge_affected_files",
+          "line": 1574,
+          "end_line": 1583,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_merge_affected_files(\n    host: &Host,\n    window: &str,\n    repositories: Vec<ide_core::IpcPath>,\n    branch: String,\n) -> IdeResult<Vec<(ide_core::IpcPath, Vec<String>)>>",
+          "body_sha256": "ac7834a7cd58bb8c8e642df335b40b3e19db6d012bbb492baafced94d380c24e",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_merge_affected_files",
+          "is_test": false
+        },
+        {
+          "id": "L1586:vcs_rebase",
+          "name": "vcs_rebase",
+          "line": 1586,
+          "end_line": 1601,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_rebase(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    onto: String,\n    shelf_batch: Option<String>,\n) -> IdeResult<()>",
+          "body_sha256": "15f55c3b1b4ad51d108771afd1eb6a9c98022d08832f238faa897f2e47637835",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_rebase",
+          "is_test": false
+        },
+        {
+          "id": "L1605:vcs_finish_shelf_batch",
+          "name": "vcs_finish_shelf_batch",
+          "line": 1605,
+          "end_line": 1631,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_finish_shelf_batch(\n    host: &Host,\n    window: &str,\n    batch: String,\n    repositories: Vec<Option<PathBuf>>,\n) -> IdeResult<()>",
+          "body_sha256": "cbb5d6ba41485063387c0065b6eeebe68da22121db66e43ff3b6af8da6d84226",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_finish_shelf_batch",
+          "is_test": false
+        },
+        {
+          "id": "L1634:vcs_stash_push",
+          "name": "vcs_stash_push",
+          "line": 1634,
+          "end_line": 1657,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_stash_push(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    message: Option<String>,\n    include_untracked: bool,\n    keep_index: bool,\n    paths: Option<Vec<PathBuf>>,\n) -> IdeResult<()>",
+          "body_sha256": "3294c65df0cafb3da966d9c7d8103d2279f2424104db86331e4f43e72d308af2",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_stash_push",
+          "is_test": false
+        },
+        {
+          "id": "L1660:vcs_stash_apply",
+          "name": "vcs_stash_apply",
+          "line": 1660,
+          "end_line": 1677,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_stash_apply(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    stash: Stash,\n    pop: bool,\n    reinstate_index: bool,\n    branch: Option<String>,\n) -> IdeResult<StashApplyResult>",
+          "body_sha256": "74e50f6d1c7000b416cc25e12d2f74aca5c38b6bd3952157c3d85797f72c3057",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_stash_apply",
+          "is_test": false
+        },
+        {
+          "id": "L1680:vcs_stash_drop",
+          "name": "vcs_stash_drop",
+          "line": 1680,
+          "end_line": 1684,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_stash_drop(host: &Host, window: &str, repo: Option<PathBuf>, stash: Stash) -> IdeResult<u32>",
+          "body_sha256": "e02d8d6c87187cf7c71fdf7f323897b3c69ba6e2e69ac726d6aeb51a44c192c5",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_stash_drop",
+          "is_test": false
+        },
+        {
+          "id": "L1687:vcs_stash_clear",
+          "name": "vcs_stash_clear",
+          "line": 1687,
+          "end_line": 1691,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_stash_clear(host: &Host, window: &str, repo: Option<PathBuf>) -> IdeResult<()>",
+          "body_sha256": "eadab3861aca8dc3592777b359eba305af1ea65cd837121a6a049c97ef4824f5",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_stash_clear",
+          "is_test": false
+        },
+        {
+          "id": "L1695:vcs_default_push_target",
+          "name": "vcs_default_push_target",
+          "line": 1695,
+          "end_line": 1703,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_default_push_target(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    branch: Option<String>,\n) -> IdeResult<Option<DefaultPushTarget>>",
+          "body_sha256": "c8be3ebf0af3467a3cf5f6b92b1e9efa799c658b549ca52a44926db73a489a65",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_default_push_target",
+          "is_test": false
+        },
+        {
+          "id": "L1707:vcs_commit_push_target",
+          "name": "vcs_commit_push_target",
+          "line": 1707,
+          "end_line": 1720,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_commit_push_target(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    request: RequestId,\n    revision: String,\n) -> IdeResult<CommitPushTarget>",
+          "body_sha256": "7ace12d48747620d5cad3b1c7780530f3c21508992ddb00723a20667c9a91e18",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_commit_push_target",
+          "is_test": false
+        },
+        {
+          "id": "L1724:vcs_push_target_choices",
+          "name": "vcs_push_target_choices",
+          "line": 1724,
+          "end_line": 1741,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_push_target_choices(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    request: RequestId,\n    branch: Option<String>,\n    revision: Option<String>,\n) -> IdeResult<PushTargetChoices>",
+          "body_sha256": "8ff433c9e28ea1f2a14d5903b691e443676dbb70138ffc112b2d602b0c5d8f74",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_push_target_choices",
+          "is_test": false
+        },
+        {
+          "id": "L1745:vcs_inspect_push",
+          "name": "vcs_inspect_push",
+          "line": 1745,
+          "end_line": 1760,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_inspect_push(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    request: RequestId,\n    selection: PushSelection,\n    live: bool,\n) -> IdeResult<PushInspection>",
+          "body_sha256": "c7584a58ab302153ac4a5af60ea136e52e24afbf42d90484f02dd3516f79399c",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_inspect_push",
+          "is_test": false
+        },
+        {
+          "id": "L1764:vcs_project_update_plan",
+          "name": "vcs_project_update_plan",
+          "line": 1764,
+          "end_line": 1775,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_project_update_plan(\n    host: &Host,\n    window: &str,\n    roots: Vec<Option<PathBuf>>,\n) -> IdeResult<Vec<ProjectUpdateTarget>>",
+          "body_sha256": "89b962fc4063427e7763e2fa0646974566fbfc296928c4e1fd42e485b998f9a5",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_project_update_plan",
+          "is_test": false
+        },
+        {
+          "id": "L1778:vcs_remote",
+          "name": "vcs_remote",
+          "line": 1778,
+          "end_line": 1897,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_remote(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    request: RequestId,\n    op: RemoteOp,\n    on_output: Channel<String>,\n    shelf_batch: Option<String>,\n) -> IdeResult<Option<RemoteOpReport>>",
+          "body_sha256": "ad6b6eb22e28bc80ec4c389ec1810d3001498ba80ec0541871345d91cc338189",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_remote",
+          "is_test": false
+        },
+        {
+          "id": "L1902:vcs_update_branches",
+          "name": "vcs_update_branches",
+          "line": 1902,
+          "end_line": 1929,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_update_branches(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    request: RequestId,\n    branches: Vec<String>,\n    on_output: Channel<String>,\n    shelf_batch: Option<String>,\n) -> IdeResult<Vec<BranchUpdate>>",
+          "body_sha256": "9d23932e5c4ddedf2e6d0e13640e103a59cad73e7d843c5a035849211afe3b46",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_update_branches",
+          "is_test": false
+        },
+        {
+          "id": "L1933:vcs_conflict_versions",
+          "name": "vcs_conflict_versions",
+          "line": 1933,
+          "end_line": 1937,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_conflict_versions(host: &Host, window: &str, path: PathBuf) -> IdeResult<ide_vcs::MergeVersions>",
+          "body_sha256": "ccd0f5ee4b1eb9b29d6e00dd2dbb78a6b966f39b9d4fb2f723b5de7966f66397",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_conflict_versions",
+          "is_test": false
+        },
+        {
+          "id": "L1940:vcs_accept_conflict_side",
+          "name": "vcs_accept_conflict_side",
+          "line": 1940,
+          "end_line": 1954,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_accept_conflict_side(\n    host: &Host,\n    window: &str,\n    paths: Vec<PathBuf>,\n    side: ide_vcs::ConflictSide,\n) -> IdeResult<()>",
+          "body_sha256": "913851055693c79a56bd6aa826fcaedf36d388f0b1b1084c30f35098ea00e36b",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_accept_conflict_side",
+          "is_test": false
+        },
+        {
+          "id": "L1957:vcs_revert_resolved",
+          "name": "vcs_revert_resolved",
+          "line": 1957,
+          "end_line": 1962,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_revert_resolved(host: &Host, window: &str, paths: Vec<PathBuf>) -> IdeResult<()>",
+          "body_sha256": "b17573b5cac3a70ed49ce44fbecf96263f443e944afa37f673f0eefe19d18d9c",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_revert_resolved",
+          "is_test": false
+        },
+        {
+          "id": "L1965:vcs_diff_text",
+          "name": "vcs_diff_text",
+          "line": 1965,
+          "end_line": 1969,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_diff_text(host: &Host, window: &str, path: PathBuf, staged: bool) -> IdeResult<String>",
+          "body_sha256": "16a753c3f78e13f0c9d968cb96af3b4cdad635c05ebfc414acb7decf84ad86ff",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_diff_text",
+          "is_test": false
+        },
+        {
+          "id": "L1973:vcs_diff_hunks",
+          "name": "vcs_diff_hunks",
+          "line": 1973,
+          "end_line": 1976,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_diff_hunks(old_text: String, new_text: String) -> Vec<LineHunk>",
+          "body_sha256": "787148478c251898cc3b113948b4148eb5f85b2dfd629cb5fa518f31e9ab729d",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_diff_hunks",
+          "is_test": false
+        },
+        {
+          "id": "L1981:vcs_stage_hunks",
+          "name": "vcs_stage_hunks",
+          "line": 1981,
+          "end_line": 1993,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_stage_hunks(host: &Host, window: &str, path: PathBuf, hunks: Vec<u32>) -> IdeResult<()>",
+          "body_sha256": "96dc192a7100fcd738bc572208362af988cb013cec0acd83424c1d9dc238cf0a",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_stage_hunks",
+          "is_test": false
+        },
+        {
+          "id": "L1997:vcs_clone",
+          "name": "vcs_clone",
+          "line": 1997,
+          "end_line": 2020,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_clone(\n    host: &Host,\n    request: RequestId,\n    url: String,\n    dest: PathBuf,\n    depth: Option<u32>,\n    on_output: Channel<String>,\n) -> IdeResult<()>",
+          "body_sha256": "173b83dcde0d4250abc02463dad30ee0728368979bef70c7aec943dc32aa7990",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_clone",
+          "is_test": false
+        },
+        {
+          "id": "L2026:vcs_init",
+          "name": "vcs_init",
+          "line": 2026,
+          "end_line": 2038,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_init(host: &Host, window: &str, dir: PathBuf) -> IdeResult<()>",
+          "body_sha256": "914c953844789f3c52be4ad192215cba8497708d95b41d440c6bb04f27ed8dc9",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_init",
+          "is_test": false
+        },
+        {
+          "id": "L2043:vcs_git_version",
+          "name": "vcs_git_version",
+          "line": 2043,
+          "end_line": 2058,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_git_version(host: &Host, window: &str, path: String) -> IdeResult<GitExecutableInfo>",
+          "body_sha256": "6714f81f27f176eba9e19f08a1edfdc979af10efd745d49e8709ff02f17c2c00",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_git_version",
+          "is_test": false
+        },
+        {
+          "id": "L2062:vcs_detected_git",
+          "name": "vcs_detected_git",
+          "line": 2062,
+          "end_line": 2064,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn vcs_detected_git() -> Option<String>",
+          "body_sha256": "d96ecd49e26acfb339c108e8d0d5119550d1984bf21c5c351c137d7261ac0a29",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_detected_git",
+          "is_test": false
+        },
+        {
+          "id": "L2068:vcs_config_get",
+          "name": "vcs_config_get",
+          "line": 2068,
+          "end_line": 2076,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_config_get(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    key: String,\n) -> IdeResult<Option<String>>",
+          "body_sha256": "1ef9f25be1716efe2251ce8d1d7e712c1a366d15fd6bb43dd9f359e795584631",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_config_get",
+          "is_test": false
+        },
+        {
+          "id": "L2079:vcs_config_get_bool",
+          "name": "vcs_config_get_bool",
+          "line": 2079,
+          "end_line": 2087,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_config_get_bool(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    key: String,\n) -> IdeResult<Option<bool>>",
+          "body_sha256": "d1420f561dd5662e0281d1452eb85566ea23d3ca5d460ac84c25f5f45ae68dbc",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_config_get_bool",
+          "is_test": false
+        },
+        {
+          "id": "L2091:vcs_signing_config",
+          "name": "vcs_signing_config",
+          "line": 2091,
+          "end_line": 2094,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_signing_config(host: &Host, window: &str, repo: PathBuf) -> IdeResult<GitSigningConfig>",
+          "body_sha256": "e150f9625e492df39924689fedbbe682835cd4820488d0dbf419f27c1923eddf",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_signing_config",
+          "is_test": false
+        },
+        {
+          "id": "L2098:vcs_gpg_signing_keys",
+          "name": "vcs_gpg_signing_keys",
+          "line": 2098,
+          "end_line": 2110,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_gpg_signing_keys(\n    host: &Host,\n    window: &str,\n    repo: PathBuf,\n    request: RequestId,\n) -> IdeResult<Vec<GpgSigningKey>>",
+          "body_sha256": "0942d07df6d2d73da161002a6e0dddc54d1295a3b170af91dd3c544aee894724",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_gpg_signing_keys",
+          "is_test": false
+        },
+        {
+          "id": "L2114:vcs_ssh_signing_keys",
+          "name": "vcs_ssh_signing_keys",
+          "line": 2114,
+          "end_line": 2126,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_ssh_signing_keys(\n    host: &Host,\n    window: &str,\n    repo: PathBuf,\n    request: RequestId,\n) -> IdeResult<Vec<SshSigningKey>>",
+          "body_sha256": "c3d0283267bc2b8bf863faf849b593f8005c5766742f3bdd54756f260bd32c0a",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_ssh_signing_keys",
+          "is_test": false
+        },
+        {
+          "id": "L2130:vcs_lfs_status",
+          "name": "vcs_lfs_status",
+          "line": 2130,
+          "end_line": 2137,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_lfs_status(host: &Host, window: &str, repo: PathBuf, request: RequestId) -> IdeResult<LfsStatus>",
+          "body_sha256": "0d1b34d27a1c027d7630ffea473f6d46f20d6c015cdf58f899af3761f21c137e",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_lfs_status",
+          "is_test": false
+        },
+        {
+          "id": "L2141:vcs_edit_signing",
+          "name": "vcs_edit_signing",
+          "line": 2141,
+          "end_line": 2150,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_edit_signing(host: &Host, window: &str, repo: PathBuf, edit: GitSigningEdit) -> IdeResult<()>",
+          "body_sha256": "ee2db89003327ff60b012ba0399bcaa2d8f11950e31223376436ce7120c08d0a",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_edit_signing",
+          "is_test": false
+        },
+        {
+          "id": "L2154:vcs_watch_commit_messages",
+          "name": "vcs_watch_commit_messages",
+          "line": 2154,
+          "end_line": 2166,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_watch_commit_messages(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    request: RequestId,\n    on_messages: Channel<CommitMessages>,\n) -> IdeResult<()>",
+          "body_sha256": "d77eeb9a3222a6dca7577c15b358b8caff24d12aa55679285498e7ef103f05ac",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_watch_commit_messages",
+          "is_test": false
+        },
+        {
+          "id": "L2168:watch_commit_messages",
+          "name": "watch_commit_messages",
+          "line": 2168,
+          "end_line": 2221,
+          "has_body": true,
+          "signature": "async fn watch_commit_messages(\n    project: std::sync::Arc<Project>,\n    repo: Option<PathBuf>,\n    cancel: ide_core::CancellationToken,\n    on_messages: Channel<CommitMessages>,\n) -> IdeResult<()>",
+          "body_sha256": "6cea1198755fb582a99a12c86b6c352b51e382cc03ae5fecd2dd6927f657d22b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "watch_commit_messages",
+          "is_test": false
+        },
+        {
+          "id": "L2226:vcs_set_user_identity",
+          "name": "vcs_set_user_identity",
+          "line": 2226,
+          "end_line": 2237,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_set_user_identity(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    name: String,\n    email: String,\n    global: bool,\n) -> IdeResult<()>",
+          "body_sha256": "8c5c1ce0095c5a8503d8a3bd77956932dc68baf35a8c3ba218e4d693dab4456e",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_set_user_identity",
+          "is_test": false
+        },
+        {
+          "id": "L2240:vcs_review_apply_commit",
+          "name": "vcs_review_apply_commit",
+          "line": 2240,
+          "end_line": 2251,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_review_apply_commit(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    request: RequestId,\n) -> IdeResult<Option<ApplyCommitReview>>",
+          "body_sha256": "f764e34e00bcaef764090e5a2c2b9e89b5d471dbd51ed9feeb5db4e914b77050",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_review_apply_commit",
+          "is_test": false
+        },
+        {
+          "id": "L2254:vcs_format_apply_commit",
+          "name": "vcs_format_apply_commit",
+          "line": 2254,
+          "end_line": 2277,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_format_apply_commit(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    checkpoint: String,\n    edits: Vec<StagedTextEdit>,\n    request: RequestId,\n) -> IdeResult<ApplyCommitReview>",
+          "body_sha256": "32cc01b8cbc1e78288e150bd979dfd26b7b6f4171f6db52b1c2cb37dd5708cc8",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_format_apply_commit",
+          "is_test": false
+        },
+        {
+          "id": "L2282:vcs_operation",
+          "name": "vcs_operation",
+          "line": 2282,
+          "end_line": 2372,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_operation(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    request: RequestId,\n    op: GitOperation,\n    on_output: Channel<String>,\n) -> IdeResult<Option<GitOperationResult>>",
+          "body_sha256": "3d2a78a800134c40912ece77ea72e8522bd52915e8006ad7fa4e995bd5eda781",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_operation",
+          "is_test": false
+        },
+        {
+          "id": "L2375:vcs_create_tag",
+          "name": "vcs_create_tag",
+          "line": 2375,
+          "end_line": 2388,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_create_tag(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    name: String,\n    commit: String,\n    message: Option<String>,\n    force: bool,\n) -> IdeResult<()>",
+          "body_sha256": "f969d7d0289f57a1819f008386f97b3a34df811722a15d51dcc1d03cab6c5617",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_create_tag",
+          "is_test": false
+        },
+        {
+          "id": "L2391:vcs_tags",
+          "name": "vcs_tags",
+          "line": 2391,
+          "end_line": 2394,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_tags(host: &Host, window: &str, repo: Option<PathBuf>) -> IdeResult<Vec<String>>",
+          "body_sha256": "6184634ae133c7eb05589b93819dfd8bbb4d98e9a0d0ed1c4a9c27bf7e28d67e",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_tags",
+          "is_test": false
+        },
+        {
+          "id": "L2398:vcs_merge_with",
+          "name": "vcs_merge_with",
+          "line": 2398,
+          "end_line": 2411,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_merge_with(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    branches: Vec<String>,\n    options: MergeOptions,\n) -> IdeResult<MergeOutcome>",
+          "body_sha256": "0e931442821548756e568fb9af6c3a7603de4e96c452b8a89694de7b239dc8a0",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_merge_with",
+          "is_test": false
+        },
+        {
+          "id": "L2415:vcs_rebase_with",
+          "name": "vcs_rebase_with",
+          "line": 2415,
+          "end_line": 2429,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_rebase_with(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    upstream: Option<String>,\n    options: RebaseOptions,\n) -> IdeResult<()>",
+          "body_sha256": "4957ef264daaad7abddf0ca57c58797f91c01c3a0833845a2cf9def2dcafc540",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_rebase_with",
+          "is_test": false
+        },
+        {
+          "id": "L2433:vcs_rebase_with_editor",
+          "name": "vcs_rebase_with_editor",
+          "line": 2433,
+          "end_line": 2471,
+          "has_body": true,
+          "signature": "#[allow(clippy::too_many_arguments)]\n#[command(trust = trusted)]\npub async fn vcs_rebase_with_editor(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    operation: RebaseEditorOperation,\n    request: RequestId,\n    on_output: Channel<String>,\n    on_edit: Channel<RebaseEditorPrompt>,\n    expected_rebase: Option<RebaseState>,\n) -> IdeResult<Option<HistoryTip>>",
+          "body_sha256": "757a9a9cfdacd9c41ce03e089cb2937b05a78590816c9fd6036f14972cb21e30",
+          "attributes": [
+            "[allow(clippy::too_many_arguments)]",
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_rebase_with_editor",
+          "is_test": false
+        },
+        {
+          "id": "L2473:check_rebase_state",
+          "name": "check_rebase_state",
+          "line": 2473,
+          "end_line": 2480,
+          "has_body": true,
+          "signature": "fn check_rebase_state(repo: &Repo, expected: Option<&RebaseState>) -> IdeResult<()>",
+          "body_sha256": "f19bc1b1c47060883a465248b3d579b674ce1310a784514054b9e852fa91d1a5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "check_rebase_state",
+          "is_test": false
+        },
+        {
+          "id": "L2483:vcs_rebase_editor_reply",
+          "name": "vcs_rebase_editor_reply",
+          "line": 2483,
+          "end_line": 2492,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub fn vcs_rebase_editor_reply(\n    host: &Host,\n    window: &str,\n    request: RequestId,\n    index: u32,\n    reply: Option<RebaseEditorReply>,\n) -> IdeResult<()>",
+          "body_sha256": "46f55c924b3213ccfaa068fa434723db1f95b0098ae0b62d4fb38ba583e6e3d8",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_rebase_editor_reply",
+          "is_test": false
+        },
+        {
+          "id": "L2496:vcs_has_commit",
+          "name": "vcs_has_commit",
+          "line": 2496,
+          "end_line": 2499,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_has_commit(host: &Host, window: &str, repo: Option<PathBuf>, revision: String) -> IdeResult<bool>",
+          "body_sha256": "c55fbd9890a86c4499fe60ef95f76604c412dba673785b45934864b53ec7c936",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_has_commit",
+          "is_test": false
+        },
+        {
+          "id": "L2502:vcs_remotes",
+          "name": "vcs_remotes",
+          "line": 2502,
+          "end_line": 2515,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_remotes(host: &Host, window: &str, repo: Option<PathBuf>) -> IdeResult<Vec<Remote>>",
+          "body_sha256": "c254f14e121cd6f631c31617dce526959947102e0695fe0ebbd231d80e1b7795",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_remotes",
+          "is_test": false
+        },
+        {
+          "id": "L2518:vcs_edit_remote",
+          "name": "vcs_edit_remote",
+          "line": 2518,
+          "end_line": 2528,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_edit_remote(host: &Host, window: &str, repo: Option<PathBuf>, edit: RemoteEdit) -> IdeResult<()>",
+          "body_sha256": "e405b6285b6f573785116bc31fac1f8cebee83336ef62875b3e8907f5d063268",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_edit_remote",
+          "is_test": false
+        },
+        {
+          "id": "L2531:vcs_worktrees",
+          "name": "vcs_worktrees",
+          "line": 2531,
+          "end_line": 2534,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_worktrees(host: &Host, window: &str, repo: Option<PathBuf>) -> IdeResult<Vec<Worktree>>",
+          "body_sha256": "b5a33d46d23958d43877bb1e971023bb259050077e0e84c409652f13857cbd46",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_worktrees",
+          "is_test": false
+        },
+        {
+          "id": "L2544:vcs_worktree_include",
+          "name": "vcs_worktree_include",
+          "line": 2544,
+          "end_line": 2553,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_worktree_include(host: &Host, window: &str, repo: Option<PathBuf>) -> IdeResult<WorktreeInclude>",
+          "body_sha256": "6d6e853c752b23460b6b8dd1ce77833cf7967c6e3a89e5bfb93088ea651e2e80",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_worktree_include",
+          "is_test": false
+        },
+        {
+          "id": "L2556:vcs_set_worktree_locked",
+          "name": "vcs_set_worktree_locked",
+          "line": 2556,
+          "end_line": 2566,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_set_worktree_locked(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    path: PathBuf,\n    locked: bool,\n) -> IdeResult<()>",
+          "body_sha256": "5c15bfaee0c8ab010b3ba6819fb81667b091ced1000b0b7f6c26cf1743af22f7",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_set_worktree_locked",
+          "is_test": false
+        },
+        {
+          "id": "L2569:vcs_prune_worktrees",
+          "name": "vcs_prune_worktrees",
+          "line": 2569,
+          "end_line": 2578,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_prune_worktrees(host: &Host, window: &str, repo: Option<PathBuf>) -> IdeResult<()>",
+          "body_sha256": "a8d556543846c6361095d838c10d12c330ba78d5f7e82c002685544841668229",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_prune_worktrees",
+          "is_test": false
+        },
+        {
+          "id": "L2596:vcs_add_worktree",
+          "name": "vcs_add_worktree",
+          "line": 2596,
+          "end_line": 2640,
+          "has_body": true,
+          "signature": "#[allow(clippy::too_many_arguments)]\n#[command(trust = trusted)]\npub async fn vcs_add_worktree(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    path: PathBuf,\n    commitish: String,\n    new_branch: Option<String>,\n    copy_config: Option<bool>,\n    setup: Option<WorktreeSetup>,\n) -> IdeResult<WorktreeCreation>",
+          "body_sha256": "6db4a730c4acf05f79b0003ddb472fb2d1f7b57d783de209b434e7eae51b1711",
+          "attributes": [
+            "[allow(clippy::too_many_arguments)]",
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_add_worktree",
+          "is_test": false
+        },
+        {
+          "id": "L2643:vcs_remove_worktree",
+          "name": "vcs_remove_worktree",
+          "line": 2643,
+          "end_line": 2668,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_remove_worktree(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    path: PathBuf,\n    force: bool,\n) -> IdeResult<()>",
+          "body_sha256": "81b64bf470fc18053e6c54e800d299a65a4ed3acc294f8152af57d53d0bdea9e",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_remove_worktree",
+          "is_test": false
+        },
+        {
+          "id": "L2671:vcs_move_worktree",
+          "name": "vcs_move_worktree",
+          "line": 2671,
+          "end_line": 2688,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_move_worktree(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    path: PathBuf,\n    to: PathBuf,\n) -> IdeResult<()>",
+          "body_sha256": "fcc4e6b327e8ff91dfe0118f2e0c1bfd9e3e988c49315471314055d06cd0aa3c",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_move_worktree",
+          "is_test": false
+        },
+        {
+          "id": "L2691:vcs_compare_scope",
+          "name": "vcs_compare_scope",
+          "line": 2691,
+          "end_line": 2694,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_compare_scope(host: &Host, window: &str, paths: Vec<PathBuf>) -> IdeResult<CompareScope>",
+          "body_sha256": "4433928355f00255a5688825168fa0c1e3844dedf8b96bce28b2c67619cd305e",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_compare_scope",
+          "is_test": false
+        },
+        {
+          "id": "L2697:vcs_compare_paths",
+          "name": "vcs_compare_paths",
+          "line": 2697,
+          "end_line": 2711,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_compare_paths(\n    host: &Host,\n    window: &str,\n    paths: Vec<PathBuf>,\n    revision: String,\n    repositories: Option<Vec<PathBuf>>,\n    request: RequestId,\n) -> IdeResult<CompareResult>",
+          "body_sha256": "6a0335ed2cee78727d8957729c896705b8ce51011a9b1ac5372d19e228cddbf2",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_compare_paths",
+          "is_test": false
+        },
+        {
+          "id": "L2715:vcs_diff_with_worktree",
+          "name": "vcs_diff_with_worktree",
+          "line": 2715,
+          "end_line": 2723,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_diff_with_worktree(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    rev: String,\n) -> IdeResult<Vec<ChangedFile>>",
+          "body_sha256": "3b9eaf16a1436f2a8921920f7a27bc4e35b46ed309ad97cae8936270f4c41832",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_diff_with_worktree",
+          "is_test": false
+        },
+        {
+          "id": "L2727:vcs_diff_revisions",
+          "name": "vcs_diff_revisions",
+          "line": 2727,
+          "end_line": 2736,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_diff_revisions(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    from: String,\n    to: String,\n) -> IdeResult<Vec<ChangedFile>>",
+          "body_sha256": "ebb0552e289c026eb359cc51f8ab6828595a62365e4b77594a7f44d8f52ec512",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_diff_revisions",
+          "is_test": false
+        },
+        {
+          "id": "L2741:vcs_diff_numstat",
+          "name": "vcs_diff_numstat",
+          "line": 2741,
+          "end_line": 2751,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_diff_numstat(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    from: String,\n    to: String,\n    paths: Vec<String>,\n) -> IdeResult<Vec<FileLineStats>>",
+          "body_sha256": "20d631ebd500d3cb5ff464da95a3ef590d8a783a4e64df5c187bbd1983cac92b",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_diff_numstat",
+          "is_test": false
+        },
+        {
+          "id": "L2755:vcs_has_hook",
+          "name": "vcs_has_hook",
+          "line": 2755,
+          "end_line": 2758,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_has_hook(host: &Host, window: &str, repo: Option<PathBuf>, name: String) -> IdeResult<bool>",
+          "body_sha256": "8b06a2b4c4d09f505664611731ab62783f14bd96c87e86befd8d6f5c13fd177f",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_has_hook",
+          "is_test": false
+        },
+        {
+          "id": "L2762:vcs_merge_base",
+          "name": "vcs_merge_base",
+          "line": 2762,
+          "end_line": 2772,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_merge_base(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    a: String,\n    b: String,\n) -> IdeResult<Option<String>>",
+          "body_sha256": "dfc7a2109587b6d3d88d708158b9e1e27f105deada3a78577f41540d40a2e112",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_merge_base",
+          "is_test": false
+        },
+        {
+          "id": "L2775:vcs_create_patch",
+          "name": "vcs_create_patch",
+          "line": 2775,
+          "end_line": 2816,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_create_patch(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    source: PatchSource,\n    base: Option<PathBuf>,\n) -> IdeResult<String>",
+          "body_sha256": "162ffe1be845582dce7e53843ea098066f046d6d5a209c611feff3a28d15b8e0",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_create_patch",
+          "is_test": false
+        },
+        {
+          "id": "L2819:vcs_pending_patch",
+          "name": "vcs_pending_patch",
+          "line": 2819,
+          "end_line": 2836,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_pending_patch(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    options: CommitOptions,\n) -> IdeResult<String>",
+          "body_sha256": "e4bde26e75a5ea5618649a75d401a95cadbb706214f0016dd20c29440960d232",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_pending_patch",
+          "is_test": false
+        },
+        {
+          "id": "L2855:mapped_patch",
+          "name": "mapped_patch",
+          "line": 2855,
+          "end_line": 2867,
+          "has_body": true,
+          "signature": "fn mapped_patch(\n    project: &Project,\n    repo: Option<&Path>,\n    base: Option<&Path>,\n    patch: &str,\n    paths: Option<&[String]>,\n    mappings: &[PatchPathMapping],\n) -> IdeResult<MappedPatch>",
+          "body_sha256": "f5e882b4261ad8ce0994d74f02084f7cb4c5732ff0ae4e527742d74bf66d1706",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "mapped_patch",
+          "is_test": false
+        },
+        {
+          "id": "L2870:vcs_patch_preview",
+          "name": "vcs_patch_preview",
+          "line": 2870,
+          "end_line": 2940,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_patch_preview(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    patch: String,\n    target: Option<PatchTarget>,\n    mappings: Option<Vec<PatchPathMapping>>,\n) -> IdeResult<PatchPreview>",
+          "body_sha256": "ce002e0937a8cf20f8634b6a270ce9e1abd9e7d4685cf009a5beadd7d9368e23",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_patch_preview",
+          "is_test": false
+        },
+        {
+          "id": "L2943:vcs_patch_file_diff",
+          "name": "vcs_patch_file_diff",
+          "line": 2943,
+          "end_line": 2984,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_patch_file_diff(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    base: Option<PathBuf>,\n    patch: String,\n    path: String,\n    mappings: Option<Vec<PatchPathMapping>>,\n) -> IdeResult<PatchFileDiff>",
+          "body_sha256": "8d285bacabc9df6c95432647d0af71f755d0b4f232bd55ae8f3c11ed6d342668",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_patch_file_diff",
+          "is_test": false
+        },
+        {
+          "id": "L2987:vcs_apply_patch",
+          "name": "vcs_apply_patch",
+          "line": 2987,
+          "end_line": 3003,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_apply_patch(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    patch: String,\n    paths: Option<Vec<String>>,\n) -> IdeResult<ApplyOutcome>",
+          "body_sha256": "293318332da22db6e3f35140699bd44659a0c736136ab58d676fa65bd3c53535",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_apply_patch",
+          "is_test": false
+        },
+        {
+          "id": "L3020:apply_patch_groups",
+          "name": "apply_patch_groups",
+          "line": 3020,
+          "end_line": 3045,
+          "has_body": true,
+          "signature": "fn apply_patch_groups<T>(\n    project: &Project,\n    groups: Vec<T>,\n    root: impl Fn(&T) -> &Path,\n    apply: impl Fn(&T, &Repo) -> IdeResult<ApplyOutcome>,\n) -> IdeResult<ProjectPatchOutcome>",
+          "body_sha256": "57d0c5b0c191de89aad4c465a95f7f90dbfffb1e270c01017fad3f4fe3e161d8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "apply_patch_groups",
+          "is_test": false
+        },
+        {
+          "id": "L3048:vcs_apply_project_patch",
+          "name": "vcs_apply_project_patch",
+          "line": 3048,
+          "end_line": 3062,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_apply_project_patch(\n    host: &Host,\n    window: &str,\n    base: PathBuf,\n    patch: String,\n    paths: Option<Vec<String>>,\n) -> IdeResult<ProjectPatchOutcome>",
+          "body_sha256": "93d2090e190259cb25f1b708a375b7eb09a991c9495fa211b57aa24d27697ffd",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_apply_project_patch",
+          "is_test": false
+        },
+        {
+          "id": "L3065:vcs_apply_mapped_patch",
+          "name": "vcs_apply_mapped_patch",
+          "line": 3065,
+          "end_line": 3082,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_apply_mapped_patch(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    base: Option<PathBuf>,\n    patch: String,\n    paths: Option<Vec<String>>,\n    mappings: Vec<PatchPathMapping>,\n) -> IdeResult<ProjectPatchOutcome>",
+          "body_sha256": "350c3d143dbfb545b427fdc5d94ec6ac0dd1f4f887a50303fc8ff6abc86fe570",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_apply_mapped_patch",
+          "is_test": false
+        },
+        {
+          "id": "L3086:vcs_shelve",
+          "name": "vcs_shelve",
+          "line": 3086,
+          "end_line": 3118,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_shelve(host: &Host, window: &str, name: String, paths: Vec<PathBuf>) -> IdeResult<ShelvedChangeList>",
+          "body_sha256": "9bec753dec2d3121f428f31f0d9d77bb9f9cbb84e77c03b419a6f2987b2dd4b3",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_shelve",
+          "is_test": false
+        },
+        {
+          "id": "L3121:vcs_shelves",
+          "name": "vcs_shelves",
+          "line": 3121,
+          "end_line": 3134,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_shelves(host: &Host, window: &str) -> IdeResult<Vec<ShelvedChangeList>>",
+          "body_sha256": "b82a2cd9a7ac1c0b057682d38d837677847ae7af86ac5361a68173861887ac0b",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_shelves",
+          "is_test": false
+        },
+        {
+          "id": "L3139:vcs_unshelve",
+          "name": "vcs_unshelve",
+          "line": 3139,
+          "end_line": 3167,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_unshelve(\n    host: &Host,\n    window: &str,\n    id: String,\n    remove: bool,\n    path: Option<String>,\n) -> IdeResult<ApplyOutcome>",
+          "body_sha256": "2aec8ebe985a709494778f6267e41d5055842135c260e385c1f0a07201bc6883",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_unshelve",
+          "is_test": false
+        },
+        {
+          "id": "L3170:vcs_shelf_delete",
+          "name": "vcs_shelf_delete",
+          "line": 3170,
+          "end_line": 3173,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_shelf_delete(host: &Host, window: &str, id: String, path: Option<String>) -> IdeResult<()>",
+          "body_sha256": "8559d991c725087b6abff0474aebcf7ea00c6546d922ac258d37d70bdbd09e49",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_shelf_delete",
+          "is_test": false
+        },
+        {
+          "id": "L3176:vcs_shelf_rename",
+          "name": "vcs_shelf_rename",
+          "line": 3176,
+          "end_line": 3179,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_shelf_rename(host: &Host, window: &str, id: String, name: String) -> IdeResult<()>",
+          "body_sha256": "a317845a4c011c3d8d187002bbc39fad902ff7a8107c5422053e0246aa016afe",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_shelf_rename",
+          "is_test": false
+        },
+        {
+          "id": "L3182:vcs_shelf_patch",
+          "name": "vcs_shelf_patch",
+          "line": 3182,
+          "end_line": 3203,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_shelf_patch(\n    host: &Host,\n    window: &str,\n    id: String,\n    path: Option<String>,\n    base: Option<PathBuf>,\n) -> IdeResult<String>",
+          "body_sha256": "98f16c53f232c7a56cb0efe959ab732ffecbbcc6ef3cd3a751647f790848e2f5",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_shelf_patch",
+          "is_test": false
+        },
+        {
+          "id": "L3206:vcs_shelf_diff",
+          "name": "vcs_shelf_diff",
+          "line": 3206,
+          "end_line": 3217,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_shelf_diff(host: &Host, window: &str, id: String) -> IdeResult<Vec<ide_vcs::shelf::ShelfDiffFile>>",
+          "body_sha256": "c3748d631dbc91bbb107a449a6172f953b7617c8ae86ad65fc6a2f05d07f9823",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_shelf_diff",
+          "is_test": false
+        },
+        {
+          "id": "L3220:vcs_shelf_import",
+          "name": "vcs_shelf_import",
+          "line": 3220,
+          "end_line": 3237,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn vcs_shelf_import(\n    host: &Host,\n    window: &str,\n    repo: Option<PathBuf>,\n    name: String,\n    patch: String,\n) -> IdeResult<()>",
+          "body_sha256": "57b35f8fbb8e746fd83f945a97afc59cb4fb25abb409b85af577aac0cb37c6ba",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_shelf_import",
+          "is_test": false
+        },
+        {
+          "id": "L3240:vcs_changelists_load",
+          "name": "vcs_changelists_load",
+          "line": 3240,
+          "end_line": 3244,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_changelists_load(host: &Host, window: &str) -> IdeResult<ChangelistState>",
+          "body_sha256": "be8a3e5a9b047c11c159fcf47e629217261e52874f84e10261872df8c8dfd7d9",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_changelists_load",
+          "is_test": false
+        },
+        {
+          "id": "L3249:vcs_changelists_save",
+          "name": "vcs_changelists_save",
+          "line": 3249,
+          "end_line": 3253,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub fn vcs_changelists_save(host: &Host, window: &str, changelists: ChangelistState) -> IdeResult<()>",
+          "body_sha256": "85626a2f2d50530cbcd7cd4f6d871d18b2b41e17dba4722c6f1fe5a660ae9b28",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_changelists_save",
+          "is_test": false
+        },
+        {
+          "id": "L3257:vcs_write_patch",
+          "name": "vcs_write_patch",
+          "line": 3257,
+          "end_line": 3287,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_write_patch(\n    host: &Host,\n    window: &str,\n    path: PathBuf,\n    patch: String,\n    encoding: Option<String>,\n) -> IdeResult<()>",
+          "body_sha256": "63a6f4d4aed73b93df3d5b6315aca1fec1bc3b45ee0f2721dac96465903de46f",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_write_patch",
+          "is_test": false
+        },
+        {
+          "id": "L3291:vcs_read_patch",
+          "name": "vcs_read_patch",
+          "line": 3291,
+          "end_line": 3305,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn vcs_read_patch(host: &Host, window: &str, path: PathBuf) -> IdeResult<String>",
+          "body_sha256": "41358c16bb465344c28740001b965da0c2b81525140daa3a4ec9229c4f72bc9a",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "vcs_read_patch",
+          "is_test": false
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L21:LogAccess",
+          "name": "LogAccess",
+          "kind": "struct",
+          "line": 21,
+          "end_line": 25,
+          "attributes": [],
+          "signature": "struct LogAccess",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "LogAccess",
+          "is_test": false
+        },
+        {
+          "id": "L43:Target",
+          "name": "Target",
+          "kind": "struct",
+          "line": 43,
+          "end_line": 47,
+          "attributes": [
+            "[derive(Deserialize)]"
+          ],
+          "signature": "#[derive(Deserialize)]\n    struct Target",
+          "has_body": true,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "revision_virtual_document",
+              "line": 36
+            }
+          ],
+          "qualified_name": "revision_virtual_document::Target",
+          "is_test": false
+        },
+        {
+          "id": "L160:VcsRoot",
+          "name": "VcsRoot",
+          "kind": "struct",
+          "line": 160,
+          "end_line": 193,
+          "attributes": [
+            "[derive(Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct VcsRoot",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "VcsRoot",
+          "is_test": false
+        },
+        {
+          "id": "L197:RemoteOp",
+          "name": "RemoteOp",
+          "kind": "enum",
+          "line": 197,
+          "end_line": 310,
+          "attributes": [
+            "[derive(Clone,Serialize,Deserialize,Type)]",
+            "[serde(tag=\"op\",rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Serialize, Deserialize, Type)]\n#[serde(tag = \"op\", rename_all = \"camelCase\")]\npub enum RemoteOp",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "RemoteOp",
+          "is_test": false
+        },
+        {
+          "id": "L314:RemoteOpReport",
+          "name": "RemoteOpReport",
+          "kind": "enum",
+          "line": 314,
+          "end_line": 317,
+          "attributes": [
+            "[derive(Serialize,Deserialize,Type)]",
+            "[serde(untagged)]"
+          ],
+          "signature": "#[derive(Serialize, Deserialize, Type)]\n#[serde(untagged)]\npub enum RemoteOpReport",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "RemoteOpReport",
+          "is_test": false
+        },
+        {
+          "id": "L321:GitExecutableInfo",
+          "name": "GitExecutableInfo",
+          "kind": "struct",
+          "line": 321,
+          "end_line": 326,
+          "attributes": [
+            "[derive(Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct GitExecutableInfo",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "GitExecutableInfo",
+          "is_test": false
+        },
+        {
+          "id": "L332:GitOperation",
+          "name": "GitOperation",
+          "kind": "enum",
+          "line": 332,
+          "end_line": 392,
+          "attributes": [
+            "[derive(Clone,Serialize,Deserialize,Type)]",
+            "[serde(tag=\"op\",rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Serialize, Deserialize, Type)]\n#[serde(tag = \"op\", rename_all = \"camelCase\")]\npub enum GitOperation",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "GitOperation",
+          "is_test": false
+        },
+        {
+          "id": "L396:GitOperationResult",
+          "name": "GitOperationResult",
+          "kind": "enum",
+          "line": 396,
+          "end_line": 406,
+          "attributes": [
+            "[derive(Clone,Serialize,Deserialize,Type)]",
+            "[serde(untagged)]"
+          ],
+          "signature": "#[derive(Clone, Serialize, Deserialize, Type)]\n#[serde(untagged)]\npub enum GitOperationResult",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "GitOperationResult",
+          "is_test": false
+        },
+        {
+          "id": "L449:PatchSource",
+          "name": "PatchSource",
+          "kind": "enum",
+          "line": 449,
+          "end_line": 458,
+          "attributes": [
+            "[derive(Clone,Serialize,Deserialize,Type)]",
+            "[serde(tag=\"from\",rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Serialize, Deserialize, Type)]\n#[serde(tag = \"from\", rename_all = \"camelCase\")]\npub enum PatchSource",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "PatchSource",
+          "is_test": false
+        },
+        {
+          "id": "L515:PRIVATE_ENTRIES",
+          "name": "PRIVATE_ENTRIES",
+          "kind": "const",
+          "line": 515,
+          "end_line": 515,
+          "attributes": [],
+          "signature": "const PRIVATE_ENTRIES: [&str; 2] = [\"/shelf/\", \"/changelists.json\"]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "PRIVATE_ENTRIES",
+          "is_test": false
+        },
+        {
+          "id": "L709:DiffEntryRequest",
+          "name": "DiffEntryRequest",
+          "kind": "struct",
+          "line": 709,
+          "end_line": 712,
+          "attributes": [
+            "[derive(Serialize,Deserialize,Type)]"
+          ],
+          "signature": "#[derive(Serialize, Deserialize, Type)]\npub struct DiffEntryRequest",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "DiffEntryRequest",
+          "is_test": false
+        },
+        {
+          "id": "L2538:WorktreeInclude",
+          "name": "WorktreeInclude",
+          "kind": "struct",
+          "line": 2538,
+          "end_line": 2541,
+          "attributes": [
+            "[derive(Clone,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct WorktreeInclude",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "WorktreeInclude",
+          "is_test": false
+        },
+        {
+          "id": "L2582:WorktreeSetup",
+          "name": "WorktreeSetup",
+          "kind": "struct",
+          "line": 2582,
+          "end_line": 2585,
+          "attributes": [
+            "[derive(Debug,Clone,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct WorktreeSetup",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "WorktreeSetup",
+          "is_test": false
+        },
+        {
+          "id": "L2589:WorktreeCreation",
+          "name": "WorktreeCreation",
+          "kind": "struct",
+          "line": 2589,
+          "end_line": 2592,
+          "attributes": [
+            "[derive(Debug,Clone,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct WorktreeCreation",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "WorktreeCreation",
+          "is_test": false
+        },
+        {
+          "id": "L2827:MAX_PATCH",
+          "name": "MAX_PATCH",
+          "kind": "const",
+          "line": 2827,
+          "end_line": 2827,
+          "attributes": [],
+          "signature": "const MAX_PATCH: usize = 1 << 20",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "vcs_pending_patch",
+              "line": 2819
+            }
+          ],
+          "qualified_name": "vcs_pending_patch::MAX_PATCH",
+          "is_test": false
+        },
+        {
+          "id": "L2840:PatchTarget",
+          "name": "PatchTarget",
+          "kind": "enum",
+          "line": 2840,
+          "end_line": 2843,
+          "attributes": [
+            "[derive(Clone,Copy,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub enum PatchTarget",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "PatchTarget",
+          "is_test": false
+        },
+        {
+          "id": "L2847:PatchPreview",
+          "name": "PatchPreview",
+          "kind": "struct",
+          "line": 2847,
+          "end_line": 2853,
+          "attributes": [
+            "[derive(Serialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Serialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct PatchPreview",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "PatchPreview",
+          "is_test": false
+        },
+        {
+          "id": "L3007:ProjectPatchFailure",
+          "name": "ProjectPatchFailure",
+          "kind": "struct",
+          "line": 3007,
+          "end_line": 3010,
+          "attributes": [
+            "[derive(Serialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Serialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct ProjectPatchFailure",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "ProjectPatchFailure",
+          "is_test": false
+        },
+        {
+          "id": "L3014:ProjectPatchOutcome",
+          "name": "ProjectPatchOutcome",
+          "kind": "struct",
+          "line": 3014,
+          "end_line": 3018,
+          "attributes": [
+            "[derive(Serialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Serialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct ProjectPatchOutcome",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "ProjectPatchOutcome",
+          "is_test": false
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 20,
+          "end_line": 20,
+          "kind": "line",
+          "text": "/// Read-only repository access also works in a standalone log window.",
+          "sha256": "ae1c85b806c9d3057328b70c741292cf8174634daa2d77b17531ac0932159eea"
+        },
+        {
+          "id": 2,
+          "line": 33,
+          "end_line": 33,
+          "kind": "line",
+          "text": "/// Immutable Git objects exposed through the editor's ordinary read-only VFS.",
+          "sha256": "81283e35b185373fbbe96e865efce009470a41e9524071bc3ca7716af9d0b864"
+        },
+        {
+          "id": 3,
+          "line": 34,
+          "end_line": 34,
+          "kind": "line",
+          "text": "/// `encoding` re-decodes the blob with it (\"Reload with Encoding\") instead of",
+          "sha256": "c1041c8b5b396b75781f124c2956fd906ea7a99a893055c6750141d17ed0dc2c"
+        },
+        {
+          "id": 4,
+          "line": 35,
+          "end_line": 35,
+          "kind": "line",
+          "text": "/// the project's detection.",
+          "sha256": "51f12ebeafc8405091b87b6b2368fd5be971a3ffdff23a41c8cf0dee79988e22"
+        },
+        {
+          "id": 5,
+          "line": 80,
+          "end_line": 80,
+          "kind": "line",
+          "text": "/// Revision text with the charset it was decoded with and whether a matching",
+          "sha256": "17c498e35b4f43ce8e77cfc43a193eb2ba0daf6f6cb5cbba319a390c8f28a6ae"
+        },
+        {
+          "id": 6,
+          "line": 81,
+          "end_line": 81,
+          "kind": "line",
+          "text": "/// BOM was stripped; `None` when the file is absent at the revision.",
+          "sha256": "c4b92f41b0c2902cb3177b0fc171a8a04395629937cff2e6f3a805bdaefa3010"
+        },
+        {
+          "id": 7,
+          "line": 151,
+          "end_line": 151,
+          "kind": "line",
+          "text": "/// `with_log_repo_at` through the backend-agnostic Changes-view surface.",
+          "sha256": "77409a2f8fb804554a43cd7271e6e05f414bedfe5a84302a03a3c076f0eb7150"
+        },
+        {
+          "id": 8,
+          "line": 157,
+          "end_line": 157,
+          "kind": "line",
+          "text": "/// A repository of the project (IDEA's VCS root).",
+          "sha256": "25f7be2a619f42758a1ca977baf93136b330e6c75020a743f2a47bd99a6ee0c6"
+        },
+        {
+          "id": 9,
+          "line": 161,
+          "end_line": 161,
+          "kind": "line",
+          "text": "/// Worktree root.",
+          "sha256": "44ac79da6e943bc6d1ade31adea375e2b52b463c1a5e87f60da964ea55af2577"
+        },
+        {
+          "id": 10,
+          "line": 163,
+          "end_line": 163,
+          "kind": "line",
+          "text": "/// Root representing all mapped worktrees of the same Git repository in branch lists.",
+          "sha256": "411988c2a205ce825ff7499750c5732662676ae842e1c6a346c65b536359b871"
+        },
+        {
+          "id": 11,
+          "line": 165,
+          "end_line": 165,
+          "kind": "line",
+          "text": "/// Merge / rebase / cherry-pick / revert in progress.",
+          "sha256": "67747b7362827e7579d0d1484e5332409c0f747bf88cbd6a91cd4a6c992f5fa8"
+        },
+        {
+          "id": 12,
+          "line": 167,
+          "end_line": 167,
+          "kind": "line",
+          "text": "/// The current rebase uses Git's interactive mode.",
+          "sha256": "759e224121772b0bff651c918f5140a83c480f0fb3f197dde7886ef11e7d447d"
+        },
+        {
+          "id": 13,
+          "line": 171,
+          "end_line": 171,
+          "kind": "line",
+          "text": "/// Current branch; `None` when HEAD is detached (or unreadable).",
+          "sha256": "331533a63a9351e3a763823e3ad2926b6e9f5501d571a49ef3ece23c99b9be3e"
+        },
+        {
+          "id": 14,
+          "line": 173,
+          "end_line": 173,
+          "kind": "line",
+          "text": "/// HEAD commit; `None` before the first commit.",
+          "sha256": "8fac91d44051636bc35a5f4b7b0e16b9198dd2a26c077f7b0a1fd4bb487afdee"
+        },
+        {
+          "id": 15,
+          "line": 175,
+          "end_line": 175,
+          "kind": "line",
+          "text": "/// The history ends at a shallow boundary rather than at the initial commit.",
+          "sha256": "c24d8bd960fef9ac431a084019fc5b9e9e8a81e4b6b8609559e274cd306c4470"
+        },
+        {
+          "id": 16,
+          "line": 178,
+          "end_line": 178,
+          "kind": "line",
+          "text": "/// The root `.gitattributes` tracks files with Git LFS.",
+          "sha256": "896ae2633a13fffe00cb7df90ed1ee8fe276b0e240d38a9b880d81dbebd29bc2"
+        },
+        {
+          "id": 17,
+          "line": 182,
+          "end_line": 182,
+          "kind": "line",
+          "text": "/// Submodules (repository-relative) whose checkout was never initialized.",
+          "sha256": "9bc2011476de5f9d1223459f6c270abf792920209b5d0f0f979e981922f782e4"
+        },
+        {
+          "id": 18,
+          "line": 186,
+          "end_line": 186,
+          "kind": "line",
+          "text": "/// Remote availability is unknown in Restricted Mode or when config cannot be read.",
+          "sha256": "fa576abd8e9255cf0f15012675c890a503308def615c3a67ad79cd906b1afb71"
+        },
+        {
+          "id": 19,
+          "line": 190,
+          "end_line": 190,
+          "kind": "line",
+          "text": "/// Conflicts staged during the current operation that can be reopened.",
+          "sha256": "e8d81d76aa22956e13991d8def76d9c9e18fb6cfbeab7cf64af1f2587ba29707"
+        },
+        {
+          "id": 20,
+          "line": 199,
+          "end_line": 199,
+          "kind": "line",
+          "text": "/// The incoming-commit poll keeps Git's tag handling and uses saved credentials only.",
+          "sha256": "d66fa92ce9352c12097d6b51ca284892bfa661c6eca41b003b6ead6219aa0407"
+        },
+        {
+          "id": 21,
+          "line": 231,
+          "end_line": 231,
+          "kind": "line",
+          "text": "/// Git › Pull LFS Objects.",
+          "sha256": "9820aee0f4656af950279309df7216c8f7afe50af6a7e20cbae96295b987b440"
+        },
+        {
+          "id": 22,
+          "line": 233,
+          "end_line": 233,
+          "kind": "line",
+          "text": "/// Git › Submodules › Initialize Submodules.",
+          "sha256": "681cbaf5c4c497aabc25b65e24c3680de300d9dcfdba9a0ae097f0a595e0c658"
+        },
+        {
+          "id": 23,
+          "line": 235,
+          "end_line": 235,
+          "kind": "line",
+          "text": "/// Git › Submodules › Sync Submodule URLs.",
+          "sha256": "415fd739b05bb49f37e61e5254749ad0db098f8089d139f765454aebe343bd8a"
+        },
+        {
+          "id": 24,
+          "line": 237,
+          "end_line": 237,
+          "kind": "line",
+          "text": "/// Update Project › Reset to the Remote Branch.",
+          "sha256": "b907fd79f338e698fb3b7260572bee17b4c5d0a41d9a35ad210b8804a4f0cf21"
+        },
+        {
+          "id": 25,
+          "line": 242,
+          "end_line": 242,
+          "kind": "line",
+          "text": "/// Push dialog › Push tags.",
+          "sha256": "d8854a3a7b02ff6323b4ebc71ed4a6e995dcfc29619a65c9e84adf20180848e1"
+        },
+        {
+          "id": 26,
+          "line": 245,
+          "end_line": 245,
+          "kind": "line",
+          "text": "/// Plain `--force` (Force push anyway).",
+          "sha256": "b2582fb95af2acaed1e19d10bc7595261ae03fa769aed134c06acf8fe61d3786"
+        },
+        {
+          "id": 27,
+          "line": 248,
+          "end_line": 248,
+          "kind": "line",
+          "text": "/// Push dialog › Run Git hooks unchecked (`--no-verify`).",
+          "sha256": "dfb2c80ecbc4851a02cc559c6156414e471b3e3866c65112282f9fd02b765a6d"
+        },
+        {
+          "id": 28,
+          "line": 266,
+          "end_line": 266,
+          "kind": "line",
+          "text": "/// Deletes a remote branch; `branch` is the remote-tracking name (`origin/feature`).",
+          "sha256": "75909a4c8921c6129aa3798a3b15749dc0b33f97c1a1ae1b4b75699191b20a27"
+        },
+        {
+          "id": 29,
+          "line": 270,
+          "end_line": 270,
+          "kind": "line",
+          "text": "/// Pushes local `branch` (only up to `revision` when set) to its upstream, or to",
+          "sha256": "f3ed69402b78f7d88f52fb5b1e56d2ef18a316361dc7d1d04a848a61e48856d2"
+        },
+        {
+          "id": 30,
+          "line": 271,
+          "end_line": 271,
+          "kind": "line",
+          "text": "/// remote branch `target`; `remote` overrides the upstream's remote (Push dialog's",
+          "sha256": "de654574b8b5c36ea7c5264538418287a89cfe656bd535b36534db80571175ea"
+        },
+        {
+          "id": 31,
+          "line": 272,
+          "end_line": 272,
+          "kind": "line",
+          "text": "/// remote picker).",
+          "sha256": "7c12a84393fba659a80187ab85076adf98b1ad46dcc34ff47bd5fa5d9c2b72f0"
+        },
+        {
+          "id": 32,
+          "line": 283,
+          "end_line": 283,
+          "kind": "line",
+          "text": "/// Record the target as upstream (Push dialog › Set upstream).",
+          "sha256": "76f96fb1e52008e820c987fb96601e759506b6ca33b180373a10afbf7f7df07b"
+        },
+        {
+          "id": 33,
+          "line": 289,
+          "end_line": 289,
+          "kind": "line",
+          "text": "/// Push Tag › Push to `remote`.",
+          "sha256": "5d02df1e9318c56fed73719bd95df1026fb9cf610dcfd48738f1b72ab64247e0"
+        },
+        {
+          "id": 34,
+          "line": 294,
+          "end_line": 294,
+          "kind": "line",
+          "text": "/// Deletes tag `tag` on `remote` (Delete on Remote).",
+          "sha256": "04541be846e69ad390c624b873d625b7114b2726f26b56063fcd80862c8c976b"
+        },
+        {
+          "id": 35,
+          "line": 302,
+          "end_line": 302,
+          "kind": "line",
+          "text": "/// Pull dialog: `branches` of `remote` (none = the configured merge branch).",
+          "sha256": "fe73e6e085fc15645d70e41f407fab97b71e200845762736fd6d38b3915a5b84"
+        },
+        {
+          "id": 36,
+          "line": 306,
+          "end_line": 306,
+          "kind": "line",
+          "text": "/// Explicit rebase or merge. Null uses Git's configured pull behavior.",
+          "sha256": "a2e0aa53751ac9a88885ff967147a8d99638d8de656fd7cfacd1d3a446b6dbe0"
+        },
+        {
+          "id": 37,
+          "line": 322,
+          "end_line": 322,
+          "kind": "line",
+          "text": "/// `git version …` output.",
+          "sha256": "666828749e138d20dd96657ccfb27e8170b362602eb9bb3d3b54323a71437cef"
+        },
+        {
+          "id": 38,
+          "line": 324,
+          "end_line": 324,
+          "kind": "line",
+          "text": "/// The executable that was run.",
+          "sha256": "fd829aa26dd05544c7a586ac475c5095aec9784fd48bd8ca88a8a938ebaa9bfc"
+        },
+        {
+          "id": 39,
+          "line": 328,
+          "end_line": 328,
+          "kind": "line",
+          "text": "// ---- in-progress operations, history rewriting (Git Log actions) ----",
+          "sha256": "53c481c26035f39c22baf186bca09efb6fb271b851c431ec434167d21c7a68d7"
+        },
+        {
+          "id": 40,
+          "line": 333,
+          "end_line": 333,
+          "kind": "line",
+          "text": "/// Continue the merge / rebase / cherry-pick / revert in progress.",
+          "sha256": "20bfce1b10f47f35513e421b9b1f209d68b3208e98b8ebd42aa4ba909ffdd89e"
+        },
+        {
+          "id": 41,
+          "line": 346,
+          "end_line": 346,
+          "kind": "line",
+          "text": "/// Stage and Retry: stage the changes of tracked files, then continue.",
+          "sha256": "052ce93b046e5e6deb6518a7b5dbf3c55871dcee7bc9c3cca2b0672be5622998"
+        },
+        {
+          "id": 42,
+          "line": 355,
+          "end_line": 355,
+          "kind": "line",
+          "text": "/// Commits oldest first; add the origin for all commits or the specified subset.",
+          "sha256": "d684d9d441c1a8d7375e61274b5cd5b808c28b424707f08cec495ce2ab4eb505"
+        },
+        {
+          "id": 43,
+          "line": 363,
+          "end_line": 363,
+          "kind": "line",
+          "text": "/// Commits newest first.",
+          "sha256": "0181bd5ba4878a8db756734d16b4f9c02db55fdd4739c0bd9b920f5a44d7ee39"
+        },
+        {
+          "id": 44,
+          "line": 371,
+          "end_line": 371,
+          "kind": "line",
+          "text": "/// Rebases `base..HEAD` (`base: None` = from the root) following `entries`, oldest first.",
+          "sha256": "3c38582aa1e892cd05aabc27ffdfdbe69eaeaec070ef10ba26165bb851975d16"
+        },
+        {
+          "id": 45,
+          "line": 408,
+          "end_line": 408,
+          "kind": "line",
+          "text": "/// Runs `f` once per repository with the `paths` that belong to it.",
+          "sha256": "76d2e294cead57d6e1a3c2775d84e1a51dad93ff0a0996c12294fe9e2a13c87b"
+        },
+        {
+          "id": 46,
+          "line": 425,
+          "end_line": 425,
+          "kind": "line",
+          "text": "/// `per_repo` through the backend-agnostic Changes-view surface.",
+          "sha256": "7b42ff415daf76dfe31ee04ea9d239c1f0adc1a64a02b7101622e96b83677c3c"
+        },
+        {
+          "id": 47,
+          "line": 445,
+          "end_line": 445,
+          "kind": "line",
+          "text": "// ---- patches ----",
+          "sha256": "de9898646eeebe68a5dca3d23ba5d6e0b7c6761209ee22b97b14aa33564a69df"
+        },
+        {
+          "id": 48,
+          "line": 450,
+          "end_line": 450,
+          "kind": "line",
+          "text": "/// Local changes of these files (absolute paths).",
+          "sha256": "c9084c6e71302cf93edd64b32eae3d901cb5fccb8dec4bda83c9a178e151133d"
+        },
+        {
+          "id": 49,
+          "line": 452,
+          "end_line": 452,
+          "kind": "line",
+          "text": "/// Changes selected on either side of the index in the staging tree.",
+          "sha256": "f356553c1e6e6bc9578ddbbe231c5ee177af1f151a168b68c82dee03249a7bef"
+        },
+        {
+          "id": 50,
+          "line": 454,
+          "end_line": 454,
+          "kind": "line",
+          "text": "/// Changes made by these commits (oldest first).",
+          "sha256": "7f6258518b10885ca800ac66d0461a1a084950fc962036882ab5d878cf59e9d3"
+        },
+        {
+          "id": 51,
+          "line": 456,
+          "end_line": 456,
+          "kind": "line",
+          "text": "/// Selected files between two revisions, including both paths of a rename.",
+          "sha256": "37afa9ae958af37eaf2717f4f216e0bffc1dc20fa0afa1799a583798d514a19f"
+        },
+        {
+          "id": 52,
+          "line": 513,
+          "end_line": 513,
+          "kind": "line",
+          "text": "// ---- shelf (`.openidea/shelf`) and change lists (`.openidea/changelists.json`) ----",
+          "sha256": "f2ecb93bb0a4345ed6062a9e9edd618df885e5f2d6be2b360acce6eff64830d2"
+        },
+        {
+          "id": 53,
+          "line": 527,
+          "end_line": 527,
+          "kind": "line",
+          "text": "/// Directory Mappings: the repository roots detection finds, before any are excluded or added.",
+          "sha256": "ea4bb6621dc426449be7968f44a414f99ec0ccde83cd8965368e935ecba05861"
+        },
+        {
+          "id": 54,
+          "line": 534,
+          "end_line": 534,
+          "kind": "line",
+          "text": "/// The project's repositories, the primary one first.",
+          "sha256": "faa4694a5ba41c6a55bf1134fad8b7944107b62ac236c9861e7e666e7be9d924"
+        },
+        {
+          "id": 55,
+          "line": 613,
+          "end_line": 613,
+          "kind": "line",
+          "text": "/// Gutter change markers for a file, computed against its current (unsaved) text.",
+          "sha256": "f0cacafc2080ab5d49b314fdb47816ad9b3d05973ed2c3ab873fd8dbb3a4f6fb"
+        },
+        {
+          "id": 56,
+          "line": 666,
+          "end_line": 666,
+          "kind": "line",
+          "text": "/// An image at the selected Git revision or index stage as a data URL, absent if the path is missing.",
+          "sha256": "6f05535b66d1a207fe6eb29e8e0fa67b4a483914188656cb9c1dfde967d37432"
+        },
+        {
+          "id": 57,
+          "line": 691,
+          "end_line": 691,
+          "kind": "line",
+          "text": "/// The file's git mode at `rev` (`100644`, `100755`, `120000`…), `\"WT\"` for the",
+          "sha256": "6d3002a266dceec698561876da4e805e77d4d5f8eb42e5bef84bc1b05dcc818a"
+        },
+        {
+          "id": 58,
+          "line": 692,
+          "end_line": 692,
+          "kind": "line",
+          "text": "/// worktree; `None` when absent there. Lets the diff viewer report a mode-only change.",
+          "sha256": "c15b8e167560ead59e4bed9e259923b2e825cec3981a6602deac54ab7c501e46"
+        },
+        {
+          "id": 59,
+          "line": 751,
+          "end_line": 751,
+          "kind": "line",
+          "text": "// An explicit text wins (merge view annotates its side panes, not the worktree).",
+          "sha256": "654c3d2971bc6529458bc2aabe84c1e3f0a886f37da5ca3fc9e1b228ad1c9f8f"
+        },
+        {
+          "id": 60,
+          "line": 768,
+          "end_line": 768,
+          "kind": "line",
+          "text": "/// History for Selection: commits that changed `lines` (0-based, inclusive) of `path`'s",
+          "sha256": "16208e0a0433401d3f286d4e448b8a2dc0a14da06e7c9aab44c049026c93121b"
+        },
+        {
+          "id": 61,
+          "line": 769,
+          "end_line": 769,
+          "kind": "line",
+          "text": "/// editor text. Cancellable with `cancel_request(request)`.",
+          "sha256": "69eac42a68468d09bf8a032c922d2f0c2f65be2b8e06c3e61d1d208ec2d0d9c5"
+        },
+        {
+          "id": 62,
+          "line": 792,
+          "end_line": 792,
+          "kind": "line",
+          "text": "/// History for Selection summary: revision headers plus the initial diff batch",
+          "sha256": "cb32b004c9e23e0c2dcaf028833a7e654c1dd3c1112fa0df8267e566106387f2"
+        },
+        {
+          "id": 63,
+          "line": 793,
+          "end_line": 793,
+          "kind": "line",
+          "text": "/// (or all diffs for small selections/histories). Cancellable with `cancel_request(request)`.",
+          "sha256": "f2691c463912edfc83ef5dd577a51928b9b0002142bd787026806ce1254acfd1"
+        },
+        {
+          "id": 64,
+          "line": 816,
+          "end_line": 816,
+          "kind": "line",
+          "text": "/// Diffs for up to four revisions of a selection history, walking from `anchor` with `--skip`.",
+          "sha256": "3a9a1a10a3b9894a2226688a8325177a44f61064dd8a7fc81cfe30683e570b51"
+        },
+        {
+          "id": 65,
+          "line": 839,
+          "end_line": 839,
+          "kind": "line",
+          "text": "/// The diffs of up to four revisions read from their spots ([`Repo::block_history_revisions_at`]).",
+          "sha256": "d62dc1786c33c2ce8fbfe6bf4fc2eebfdc42249399ba036b558efabf15d379e2"
+        },
+        {
+          "id": 66,
+          "line": 963,
+          "end_line": 963,
+          "kind": "line",
+          "text": "/// Clears cached verification results before refreshing the Git Log.",
+          "sha256": "65921b03c4600160ea070a5be3e21840550eeeafd02a7af6c4017c8a828796e7"
+        },
+        {
+          "id": 67,
+          "line": 1064,
+          "end_line": 1064,
+          "kind": "line",
+          "text": "/// Combined changes of several commits, `commits` oldest first.",
+          "sha256": "e497e8ab1164d5d816a3fae926585c1ac907b6b41b77fd00213057ae1a2e8d14"
+        },
+        {
+          "id": 68,
+          "line": 1120,
+          "end_line": 1120,
+          "kind": "line",
+          "text": "// Adds `commit` to annotate's ignore list in `path`'s repository (the file `blame.ignoreRevsFile`",
+          "sha256": "d2844f43d431c0221b9d98eed5967506de0dcde8ee1ca77e718d32849ba5af69"
+        },
+        {
+          "id": 69,
+          "line": 1121,
+          "end_line": 1121,
+          "kind": "line",
+          "text": "// names, else `.git-blame-ignore-revs`, which the local config then names).",
+          "sha256": "bd8408768870fbef5a9d34f1f6517580085f214d7ae67ab59a0f88239d25001e"
+        },
+        {
+          "id": 70,
+          "line": 1144,
+          "end_line": 1144,
+          "kind": "line",
+          "text": "// The Changes view lists every repository of the window (the project's and the",
+          "sha256": "38b90aed62f74e4aba1e95a2244b9715062a59ceaa173b44cea74a5f6232ece6"
+        },
+        {
+          "id": 71,
+          "line": 1145,
+          "end_line": 1145,
+          "kind": "line",
+          "text": "// attached ones'): a path inside the project folder, or in any of those repositories.",
+          "sha256": "420035758536653d2141adccc5b6de088af276092381e4af7ef13b1b45cdba29"
+        },
+        {
+          "id": 72,
+          "line": 1146,
+          "end_line": 1146,
+          "kind": "line",
+          "text": "// The folder check stays so a request right after opening, before the repositories",
+          "sha256": "c42efd8feb5c6471fe9875d04484623c9ef98b66fd68959500c252ac2325237d"
+        },
+        {
+          "id": 73,
+          "line": 1147,
+          "end_line": 1147,
+          "kind": "line",
+          "text": "// are discovered, still works.",
+          "sha256": "0e546cbc0f0c929287394c5972ea6f90e348e9063c02515fbd2c741ee638c9bb"
+        },
+        {
+          "id": 74,
+          "line": 1156,
+          "end_line": 1156,
+          "kind": "line",
+          "text": "// Exclude may live outside a worktree's watched directory. Refresh filters and UI explicitly.",
+          "sha256": "c8e3890b03c62c688b07c04e06b0dd9649525b64af919cd9463f03eb0c5e8d19"
+        },
+        {
+          "id": 75,
+          "line": 1273,
+          "end_line": 1273,
+          "kind": "line",
+          "text": "// Commit hooks may run for a long time.",
+          "sha256": "2a6630b696f9861a01046923d992cbd07f61aa808889860d046cdb158de580e0"
+        },
+        {
+          "id": 76,
+          "line": 1283,
+          "end_line": 1283,
+          "kind": "line",
+          "text": "/// Keeps the prepared amend commit after a conflicting history replay.",
+          "sha256": "81589b3617df7e1c834b04841ca357da0a6a7bcebe2b3a6dd2f814735cc14ecb"
+        },
+        {
+          "id": 77,
+          "line": 1342,
+          "end_line": 1342,
+          "kind": "line",
+          "text": "/// New Branch: creates `name` at `start` (HEAD when absent), optionally checking it out.",
+          "sha256": "7cf66244a95af8d5b3caa059beb0f9ed5c1c8be72dd3e44605c8249be36478a2"
+        },
+        {
+          "id": 78,
+          "line": 1397,
+          "end_line": 1397,
+          "kind": "line",
+          "text": "/// Undo Commit: moves HEAD back to the commit's parent, keeping its changes staged.",
+          "sha256": "4c906a0e5de77798c125fb54ddbc28800e31b637aad953e0f371ff4d7d32a886"
+        },
+        {
+          "id": 79,
+          "line": 1398,
+          "end_line": 1398,
+          "kind": "line",
+          "text": "/// Returns the undone commit's message.",
+          "sha256": "a3e170770d8b3d9663e52c1313b6efdc8e3491df8853ab80fa239b2b2d8f6c19"
+        },
+        {
+          "id": 80,
+          "line": 1406,
+          "end_line": 1406,
+          "kind": "line",
+          "text": "/// Edit Commit Message: rewrites the commit and its descendants without touching the",
+          "sha256": "4d137d9530734b36e19f257d8b73673b6f879b6655ff8b77dca35f304031220f"
+        },
+        {
+          "id": 81,
+          "line": 1407,
+          "end_line": 1407,
+          "kind": "line",
+          "text": "/// working tree.",
+          "sha256": "7be6c059775c0534f7655c98f129e08aeee2395e002463cb0139f7d29674c330"
+        },
+        {
+          "id": 82,
+          "line": 1439,
+          "end_line": 1439,
+          "kind": "line",
+          "text": "/// Undo of a history rewrite (Edit Commit Message, Drop, Squash).",
+          "sha256": "a4bfbe5da40fda5446eb0218249f4fbba4fbd7ea5543cb1fd516b7f51449f710"
+        },
+        {
+          "id": 83,
+          "line": 1477,
+          "end_line": 1477,
+          "kind": "line",
+          "text": "/// Deletes a local tracking branch the user selected along with its remote branch.",
+          "sha256": "767bbb196c8f3ab9ceeb50a2abe8222f8b56cf57718f7910c25c9e9b0cc8f414"
+        },
+        {
+          "id": 84,
+          "line": 1495,
+          "end_line": 1495,
+          "kind": "line",
+          "text": "/// Deletes a branch offered for cleanup by a successful merge.",
+          "sha256": "74420eb9dd70300ad6b2fb91f6a5fe8d1517ea02f0c8774950a7ee0d2dc68111"
+        },
+        {
+          "id": 85,
+          "line": 1509,
+          "end_line": 1509,
+          "kind": "line",
+          "text": "/// Tag › Delete: the result is what \"Restore\" needs.",
+          "sha256": "dabb164ccacfb69900d0aa26948be617dad0374214b8e87cf6660f2847f3431e"
+        },
+        {
+          "id": 86,
+          "line": 1517,
+          "end_line": 1517,
+          "kind": "line",
+          "text": "/// \"Restore\" of the tag-deleted notification.",
+          "sha256": "408a8978015c5b1475cb37d16e88182b2d20c0c3b024b632ecf4060161af6249"
+        },
+        {
+          "id": 87,
+          "line": 1525,
+          "end_line": 1525,
+          "kind": "line",
+          "text": "/// \"Restore\" of the branch-deleted notification.",
+          "sha256": "f75458334619ebae881127a97e5c38cc6065527830905b6dd3dad34315480c93"
+        },
+        {
+          "id": 88,
+          "line": 1603,
+          "end_line": 1603,
+          "kind": "line",
+          "text": "/// Restores the batch's ready repositories. A repository with an operation in progress keeps its Shelf.",
+          "sha256": "ff808174bbd2875e9550fbdc001d0ce5f945aa1e44854648742576f2559cd5dd"
+        },
+        {
+          "id": 89,
+          "line": 1693,
+          "end_line": 1693,
+          "kind": "line",
+          "text": "/// Chooses the destination of a local branch or the current HEAD.",
+          "sha256": "6a1428904972000cae9f8c597f86fbd004f5aabad624928237c44211987a0cae"
+        },
+        {
+          "id": 90,
+          "line": 1705,
+          "end_line": 1705,
+          "kind": "line",
+          "text": "/// Chooses the source branch and configured destination for a single Git Log commit.",
+          "sha256": "60688680cedca17afba2032acda08263e5841c5e7a771eaa1495fffcf86997bc"
+        },
+        {
+          "id": 91,
+          "line": 1722,
+          "end_line": 1722,
+          "kind": "line",
+          "text": "/// Resolves the push source and the configured destination for each remote.",
+          "sha256": "72a250aa1a9c22b14b1b79f6a67810c9d67903bbf07c0a45a03546d3027707d5"
+        },
+        {
+          "id": 92,
+          "line": 1743,
+          "end_line": 1743,
+          "kind": "line",
+          "text": "/// Reads the selected push target without prompting for remote credentials.",
+          "sha256": "5620a802329a1b5123b3755372850c9c3cbfa0398e3d1eeea0b30e652d724891"
+        },
+        {
+          "id": 93,
+          "line": 1762,
+          "end_line": 1762,
+          "kind": "line",
+          "text": "/// Network operation; progress lines stream through `on_output`. Cancellable.",
+          "sha256": "b93247e8769d7351455e060423529f96560061c868b0c343397be4bc2fa6cc66"
+        },
+        {
+          "id": 94,
+          "line": 1899,
+          "end_line": 1899,
+          "kind": "line",
+          "text": "/// Branches › Update Selected: fast-forwards local `branches` to their upstreams, one",
+          "sha256": "753ea1c4cdca45304be8b044264a3331b051953d570c827b872dd4f83f7f1d2f"
+        },
+        {
+          "id": 95,
+          "line": 1900,
+          "end_line": 1900,
+          "kind": "line",
+          "text": "/// fetch per remote; the result says what happened to each. Cancellable.",
+          "sha256": "77487d4b2fe4e6cd225d1622d4b709970e73ca4f2fa1d257535cd18fd019bfa0"
+        },
+        {
+          "id": 96,
+          "line": 1931,
+          "end_line": 1931,
+          "kind": "line",
+          "text": "/// The user's side is `ours` (sides swapped during a rebase, as in IDEA).",
+          "sha256": "aaee42b5e9e99481b6517abaaffc02b3cefbf36025d6c663438d659262d3a124"
+        },
+        {
+          "id": 97,
+          "line": 1971,
+          "end_line": 1971,
+          "kind": "line",
+          "text": "/// Line hunks between two arbitrary texts (diff viewer, commit dialog).",
+          "sha256": "efcb89df8c5287954436ec2d73626a53299bc812b3643ae5ab94e25be1ebdc5c"
+        },
+        {
+          "id": 98,
+          "line": 1974,
+          "end_line": 1974,
+          "kind": "line",
+          "text": "// Off the main thread: diffing two large texts would freeze the window.",
+          "sha256": "7ded43b9107e5a5b671ba55aec802ae9ad3554729e83fd217c556d2bff9c4dd9"
+        },
+        {
+          "id": 99,
+          "line": 1978,
+          "end_line": 1978,
+          "kind": "line",
+          "text": "/// Stages only the selected hunks of a file's working-tree changes.",
+          "sha256": "ab51ae9a7a8d06cee7c8032899b0a44cb20076a72e99a5d5bf368b6f0ef29179"
+        },
+        {
+          "id": 100,
+          "line": 1979,
+          "end_line": 1979,
+          "kind": "line",
+          "text": "/// Indices refer to `vcs_diff_hunks(index_text, worktree_text)`.",
+          "sha256": "149ff7ed9993dd88cf294975ee046c57b5389a9bc1125f64e0ac3221c06b4d4e"
+        },
+        {
+          "id": 101,
+          "line": 1995,
+          "end_line": 1995,
+          "kind": "line",
+          "text": "/// Clones a repository (Get from VCS). Works without an open project.",
+          "sha256": "efe58df4b4361b0582edb2da322cc7b72b1122141073ea49c24a37870148a792"
+        },
+        {
+          "id": 102,
+          "line": 2022,
+          "end_line": 2022,
+          "kind": "line",
+          "text": "/// `git init` in `dir` (VCS › Create Git Repository…): with the git of the window's project when",
+          "sha256": "f3910fb9fd835d3bfbe7d97775940c90838c10cbc9c0b414f653d34702d875dd"
+        },
+        {
+          "id": 103,
+          "line": 2023,
+          "end_line": 2023,
+          "kind": "line",
+          "text": "/// it is trusted, the default one in a window without a project. The project's repositories are",
+          "sha256": "105634e27af95bb454d1a060c77a3c523a9dbf2917298a8e6b93d80dc5b83af3"
+        },
+        {
+          "id": 104,
+          "line": 2024,
+          "end_line": 2024,
+          "kind": "line",
+          "text": "/// detected again before it returns, so the new one is known to the next command.",
+          "sha256": "1651c33878adb7de011c5d700d1b3a26eee026ba14aae08782c13b6494afdb6d"
+        },
+        {
+          "id": 105,
+          "line": 2040,
+          "end_line": 2040,
+          "kind": "line",
+          "text": "/// Settings › Git › Test: runs `git --version` on `path`, or on the auto-detected",
+          "sha256": "5158609b66588de1c2f981dcbc610c5081f2425b9c49a8895251719266d79dee"
+        },
+        {
+          "id": 106,
+          "line": 2041,
+          "end_line": 2041,
+          "kind": "line",
+          "text": "/// executable when `path` is empty.",
+          "sha256": "94c0f9a2b5b8004d8ec762e801c6b1b8896cadb85b6d4a3272241b43ee5150a0"
+        },
+        {
+          "id": 107,
+          "line": 2060,
+          "end_line": 2060,
+          "kind": "line",
+          "text": "/// The auto-detected git executable (shown as the field's placeholder).",
+          "sha256": "5162f6fc83ea342d350f8dee9f40ca3bdd985f1f4a8cccb9eecd0259bc75bcb5"
+        },
+        {
+          "id": 108,
+          "line": 2066,
+          "end_line": 2066,
+          "kind": "line",
+          "text": "/// `git config --get <key>` in the project repository; `None` when unset.",
+          "sha256": "b9687517d42cf28f78c936cfd138a807c69720e95df3ea43f032e9406c8dc159"
+        },
+        {
+          "id": 109,
+          "line": 2089,
+          "end_line": 2089,
+          "kind": "line",
+          "text": "/// The effective signing settings for one registered Git repository.",
+          "sha256": "843b454a5027d81dec5074ce6f4f6f05b86d78fa6e271ac3feb63f88a5e7204d"
+        },
+        {
+          "id": 110,
+          "line": 2096,
+          "end_line": 2096,
+          "kind": "line",
+          "text": "/// Lists OpenPGP key metadata using the signer Git uses for this repository.",
+          "sha256": "beb46682cdb79b324732e1e8ad76f5868ffc9ab11b34eb88c3ff51dab4589193"
+        },
+        {
+          "id": 111,
+          "line": 2112,
+          "end_line": 2112,
+          "kind": "line",
+          "text": "/// Lists SSH public keys from ssh-agent and `~/.ssh` for SSH commit signing.",
+          "sha256": "94e744c907067d34709666e84a8f5a4926903a6467d349f4da9db037b2d55d6f"
+        },
+        {
+          "id": 112,
+          "line": 2128,
+          "end_line": 2128,
+          "kind": "line",
+          "text": "/// Git LFS files of the repository still checked out as pointer files, and whether git-lfs runs.",
+          "sha256": "1415987198f5f5ba7dd9fea26f473b53d6fba9f10cc391e0fcf784a43f1f845b"
+        },
+        {
+          "id": 113,
+          "line": 2139,
+          "end_line": 2139,
+          "kind": "line",
+          "text": "/// Updates the selected repository's Git config.",
+          "sha256": "18f35494b2f1bf33eb652ee988a14f4b451f796dfcc41f1aac8effb76765fc88"
+        },
+        {
+          "id": 114,
+          "line": 2152,
+          "end_line": 2152,
+          "kind": "line",
+          "text": "/// Streams Git's prepared commit message and template for the selected worktree.",
+          "sha256": "17eff21e8ff4579333fd318385c4e7e16e3711033b41ff1c288b7306ec719ee5"
+        },
+        {
+          "id": 115,
+          "line": 2214,
+          "end_line": 2214,
+          "kind": "line",
+          "text": "// Git and editors can emit several events for a single atomic save.",
+          "sha256": "f730e6d057dfb26fb60516680941ede56e20bc8b1d833e121d3e2d828e5bce07"
+        },
+        {
+          "id": 116,
+          "line": 2223,
+          "end_line": 2223,
+          "kind": "line",
+          "text": "/// Git User Name Is Not Defined: sets `user.name` / `user.email` for commits in the",
+          "sha256": "bcf5d954bb79a611d0590d3d19ffd5fbd82919df5ea8e5351da0de7cde9c1980"
+        },
+        {
+          "id": 117,
+          "line": 2224,
+          "end_line": 2224,
+          "kind": "line",
+          "text": "/// repository, or globally.",
+          "sha256": "b6f40643a2d42bc0ab337e1cdf1c15065ef8323335f0568f404a3ed6eb4460b5"
+        },
+        {
+          "id": 118,
+          "line": 2279,
+          "end_line": 2279,
+          "kind": "line",
+          "text": "/// Local history operation that may take a while (hooks, large checkouts); git's",
+          "sha256": "cdc200eaad60094973ea9cb2de0951428c7340fdf8cdffee8e98599be6a56558"
+        },
+        {
+          "id": 119,
+          "line": 2280,
+          "end_line": 2280,
+          "kind": "line",
+          "text": "/// output streams through `on_output`. Cancellable.",
+          "sha256": "415fc6782cbbf137640f9348f6388b904d877111d210c56e57565ec98795d930"
+        },
+        {
+          "id": 120,
+          "line": 2396,
+          "end_line": 2396,
+          "kind": "line",
+          "text": "/// Merge dialog: merges `branches` into the current branch.",
+          "sha256": "f6335c74e64eb389052dfe59b0fb76927df2f84a4282e75470925b84b29816e5"
+        },
+        {
+          "id": 121,
+          "line": 2413,
+          "end_line": 2413,
+          "kind": "line",
+          "text": "/// Rebase dialog: rebases a branch onto an upstream, or replays it from the root.",
+          "sha256": "e61379d274121e156d85c7f0fb1b1fd980b011170f0064bf415a8552b8edd938"
+        },
+        {
+          "id": 122,
+          "line": 2494,
+          "end_line": 2494,
+          "kind": "line",
+          "text": "/// Whether a revision resolves to an existing Git commit.",
+          "sha256": "0cd19d6adda53640a3bc8d95bf107a5240a0acb4affb06a44683d87206916136"
+        },
+        {
+          "id": 123,
+          "line": 2523,
+          "end_line": 2523,
+          "kind": "line",
+          "text": "// A linked worktree may share config from outside the project's watched tree.",
+          "sha256": "4682de821e5915de0c8f48b71d6fb3ecaa59d0a64f0d58748c598be3c7c5f406"
+        },
+        {
+          "id": 124,
+          "line": 2618,
+          "end_line": 2618,
+          "kind": "line",
+          "text": "// Setup warnings report partial success without offering to repeat checkout.",
+          "sha256": "f8751a11060273aa98cf1ee81ece004b9f79e322b50b41a3f4a56d8fd7650688"
+        },
+        {
+          "id": 125,
+          "line": 2629,
+          "end_line": 2629,
+          "kind": "line",
+          "text": "// A worktree below the project is a new repository: rescan so its files",
+          "sha256": "798ba08e2e85b3f726999ea674ead1c72b019120b84b6b61fd3a1b40c161a8d4"
+        },
+        {
+          "id": 126,
+          "line": 2630,
+          "end_line": 2630,
+          "kind": "line",
+          "text": "// join the status and gutter queries (the watcher picks the gitfile up",
+          "sha256": "d4ed8a03297e0cb539fc7b1e3653f6f28ad95f0335b4c31ff7c529df785ab36b"
+        },
+        {
+          "id": 127,
+          "line": 2631,
+          "end_line": 2631,
+          "kind": "line",
+          "text": "// too, but only as a debounced event later).",
+          "sha256": "f8070e974722ed442c5daab610889ba3cf2bb385e04c647eeb1beb9fb69f7f36"
+        },
+        {
+          "id": 128,
+          "line": 2678,
+          "end_line": 2678,
+          "kind": "line",
+          "text": "// Move Worktree…: moves the linked worktree at `path` to `to`.",
+          "sha256": "1e4f767690c829ab6dbf1c3432904f84e32c2e0d6a53a8fc8408dd08bf8f37ea"
+        },
+        {
+          "id": 129,
+          "line": 2713,
+          "end_line": 2713,
+          "kind": "line",
+          "text": "/// Compare with Local: tracked files that differ between `rev` and the working tree.",
+          "sha256": "e64939dfd512342f42685439171707758fb1c8d934440af0325d52c639fc712e"
+        },
+        {
+          "id": 130,
+          "line": 2725,
+          "end_line": 2725,
+          "kind": "line",
+          "text": "/// Files that differ between two revisions (the \"N files updated\" of Update Project).",
+          "sha256": "0bf3fde93225eae344d425fe7e763d57376b5eef0932268b018164eeb6a2b2f7"
+        },
+        {
+          "id": 131,
+          "line": 2738,
+          "end_line": 2738,
+          "kind": "line",
+          "text": "/// Added and deleted lines between two revisions (Git Log › lines added and deleted).",
+          "sha256": "fc6b1c034fd379c0ad1a7809419e635f632dc2829e0881a0d4d71a91ec1c2b8a"
+        },
+        {
+          "id": 132,
+          "line": 2739,
+          "end_line": 2739,
+          "kind": "line",
+          "text": "/// `paths` limits the diff to those repository-relative paths; empty diffs every file.",
+          "sha256": "b778b4ba15d36f09034b97cc6d9bf63b50951f3ae8f58e770df188c0d99e4287"
+        },
+        {
+          "id": 133,
+          "line": 2753,
+          "end_line": 2753,
+          "kind": "line",
+          "text": "/// Whether the repository has the executable Git hook `name` (Push dialog › Run Git hooks).",
+          "sha256": "61eeb722dda78e374ba474bf94b8785b9b79601b96d8a9a403e748d8f19654ba"
+        },
+        {
+          "id": 134,
+          "line": 2760,
+          "end_line": 2760,
+          "kind": "line",
+          "text": "/// The best common ancestor of `a` and `b` (`git merge-base`), if any.",
+          "sha256": "7555b1d6b920f8bbc21d529d58c0c7bc811126aab4968e5b5db4ebd399799a8f"
+        },
+        {
+          "id": 135,
+          "line": 2769,
+          "end_line": 2769,
+          "kind": "line",
+          "text": "// The New Pull Request tab's three-dot diff.",
+          "sha256": "a24de74642eb2556a7753671229fbf0fc6175c821cdfa1fdd6ea8cb98005c94f"
+        },
+        {
+          "id": 136,
+          "line": 2825,
+          "end_line": 2825,
+          "kind": "line",
+          "text": "// The changes a commit with `options` would make in `repo`, as one patch (what Commit",
+          "sha256": "0dd900d2e65a4893fadb8594e8c2932d7221821a524d80749dd4569341ea8f30"
+        },
+        {
+          "id": 137,
+          "line": 2826,
+          "end_line": 2826,
+          "kind": "line",
+          "text": "// commits: the index with the selection applied, partial files' chosen hunks only).",
+          "sha256": "958358c64ec955bb08672c12e9910cae71e535001a9d558d5d3e607f352d0c8c"
+        },
+        {
+          "id": 138,
+          "line": 3084,
+          "end_line": 3084,
+          "kind": "line",
+          "text": "/// Shelve Changes: saves the changes of `paths` as a patch on the shelf and reverts them.",
+          "sha256": "942eee5c397c1c71a553e11670b5a46dbc473b5937565f38bd69b462a22bfb37"
+        },
+        {
+          "id": 139,
+          "line": 3136,
+          "end_line": 3136,
+          "kind": "line",
+          "text": "/// Unshelve: applies the shelved patch (3-way merging; conflicts are left for the",
+          "sha256": "8f11e21c90776b196e64fe33e00f86f49595f8f737c0e5c95d80fa0113229dd4"
+        },
+        {
+          "id": 140,
+          "line": 3137,
+          "end_line": 3137,
+          "kind": "line",
+          "text": "/// merge UI); with `remove`, deletes it from the shelf.",
+          "sha256": "877ee0300bc67a4fcc65fb3b1a71e51820f835d1e4fe93f93a780ca08217ae45"
+        },
+        {
+          "id": 141,
+          "line": 3246,
+          "end_line": 3246,
+          "kind": "line",
+          "text": "// Synchronous on purpose: the UI saves without waiting (debounced), and on the main thread",
+          "sha256": "fd937b4ca391c6228fef7c6b04d25e6e85dd70be7e7efe263fee4ac8fe38e9cd"
+        },
+        {
+          "id": 142,
+          "line": 3247,
+          "end_line": 3247,
+          "kind": "line",
+          "text": "// the saves land in order, so an older state can't overwrite a newer one.",
+          "sha256": "53d74d3458787ea4178bb2a796fd325b85814b06095e198fb864ef79fb1ab339"
+        },
+        {
+          "id": 143,
+          "line": 3255,
+          "end_line": 3255,
+          "kind": "line",
+          "text": "/// Create Patch › Save to file.",
+          "sha256": "f7b69c0a1258ded469242f170c85dbd0e6addbfbc8490cccbfaaa136393e97f2"
+        },
+        {
+          "id": 144,
+          "line": 3289,
+          "end_line": 3289,
+          "kind": "line",
+          "text": "/// Reads a patch without normalizing its hunk line endings.",
+          "sha256": "5ff58951083fc5386b14e5168a444bd8aadc6b0572d1744bb5b00cd84e9a7520"
+        }
+      ]
+    },
+    {
       "module": "coresettings",
       "rank": 14,
       "source": "crates/ide-core/src/settings.rs",

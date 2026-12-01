@@ -34,6 +34,7 @@ MODULES = (
     "withost",
     "lsphost",
     "pluginruntime",
+    "vcscommands",
     "coresettings",
     "dapmanager",
 )
@@ -49,6 +50,7 @@ OWNERSHIP_PREFIXES = {
     "withost": "withost",
     "lsphost": "lsphost",
     "pluginruntime": "pluginruntime",
+    "vcscommands": "vcscommands",
     "coresettings": "coresettings",
     "dapmanager": "dapmanager",
 }
@@ -80,6 +82,8 @@ NEGATIVE = {
     "pluginruntime_without_ownership": ("pluginruntime requires v -ownership",),
     "lsphost_moved_root": ("use of moved value", "`root`"),
     "lsphost_without_ownership": ("lsphost requires v -ownership",),
+    "vcscommands_moved_paths": ("use of moved value", "`paths`"),
+    "vcscommands_without_ownership": ("vcscommands requires v -ownership",),
     "coresettings_moved_settings": ("use of moved value", "`settings.keymap`"),
     "coresettings_moved_decoded": ("use of moved value", "`settings`"),
     "coresettings_without_ownership": ("coresettings requires v -ownership",),

@@ -1,0 +1,750 @@
+{
+  "commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "declarations": {
+    "AmendTarget": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 442,
+      "text": "pub struct AmendTarget {\n    pub commit: String,\n    pub head: HistoryTip,\n    /// Remote-tracking branch names protected from history rewrites.\n    #[serde(default)]\n    pub protected_branches: Vec<String>,\n}"
+    },
+    "ApplyCommitOptions": {
+      "path": "crates/ide-vcs/src/commit_message.rs",
+      "line": 73,
+      "text": "pub struct ApplyCommitOptions {\n    pub author: Option<String>,\n    pub author_date: Option<String>,\n    pub sign_off: bool,\n    pub run_hooks: bool,\n}"
+    },
+    "ApplyCommitReview": {
+      "path": "crates/ide-vcs/src/commit_message.rs",
+      "line": 60,
+      "text": "pub struct ApplyCommitReview {\n    pub kind: CommitApplyKind,\n    pub checkpoint: String,\n    pub message: String,\n    pub paths: Vec<IpcPath>,\n    #[serde(default)]\n    pub author: Option<String>,\n    #[serde(default)]\n    pub author_date: Option<String>,\n}"
+    },
+    "ApplyOutcome": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 723,
+      "text": "pub struct ApplyOutcome {\n    /// Repository-relative paths changed without conflicts.\n    pub applied: Vec<String>,\n    /// Repository-relative paths left with conflicts (index stages for the merge UI).\n    pub conflicts: Vec<String>,\n}"
+    },
+    "BlameLine": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 125,
+      "text": "pub struct BlameLine {\n    pub commit: String,\n    pub author: String,\n    pub time_ms: f64,\n    pub summary: String,\n    /// The file blamed for this line when it had another path in the attributed commit.\n    #[serde(skip_serializing_if = \"Option::is_none\")]\n    #[specta(optional)]\n    pub origin_path: Option<ide_core::IpcPath>,\n}"
+    },
+    "BlockHistory": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 139,
+      "text": "pub struct BlockHistory {\n    /// The selected lines in HEAD (0-based, inclusive); None when none of them is committed.\n    pub head_lines: Option<(u32, u32)>,\n    /// Those lines as HEAD has them, each ending with `\\n`; None from servers that predate it.\n    #[serde(default)]\n    pub head: Option<String>,\n    pub revisions: Vec<BlockRevision>,\n}"
+    },
+    "BlockHistoryAnchor": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 151,
+      "text": "pub struct BlockHistoryAnchor {\n    pub commit: String,\n    pub lines: (u32, u32),\n}"
+    },
+    "BlockHistorySummary": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 161,
+      "text": "pub struct BlockHistorySummary {\n    pub anchor: Option<BlockHistoryAnchor>,\n    /// The selected lines as HEAD has them, each ending with `\\n`.\n    #[serde(default)]\n    pub head: Option<String>,\n    pub diffs: Vec<BlockRevision>,\n    pub rest: Vec<BlockRevisionSummary>,\n}"
+    },
+    "BlockRevision": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 209,
+      "text": "pub struct BlockRevision {\n    pub id: String,\n    pub short_id: String,\n    pub author: String,\n    pub email: String,\n    pub time_ms: f64,\n    pub summary: String,\n    /// Repository-relative path of the file in this commit (before a later rename).\n    pub path: String,\n    /// The block before the commit; empty when the commit added it.\n    pub before: String,\n    pub after: String,\n    /// 0-based first line of the block before and after the commit.\n    pub before_line: u32,\n    pub after_line: u32,\n}"
+    },
+    "BlockRevisionSpot": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 190,
+      "text": "pub struct BlockRevisionSpot {\n    pub id: String,\n    /// The ranges in this commit; empty when Git shows the commit without a diff (a merge).\n    /// None when they cannot be passed back to Git (a path that is not UTF-8).\n    pub ranges: Option<Vec<BlockSpotRange>>,\n}"
+    },
+    "BlockRevisionSummary": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 172,
+      "text": "pub struct BlockRevisionSummary {\n    pub id: String,\n    pub short_id: String,\n    pub author: String,\n    pub email: String,\n    pub time_ms: f64,\n    pub summary: String,\n    /// Line ranges `git log -L` followed in this commit, so its diff can be read starting\n    /// here instead of re-walking from the anchor; empty for diff-less commits (merges),\n    /// None when the path cannot be passed back to Git (not UTF-8).\n    pub ranges: Option<Vec<BlockSpotRange>>,\n}"
+    },
+    "BlockSpotRange": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 200,
+      "text": "pub struct BlockSpotRange {\n    pub path: String,\n    pub start: u32,\n    pub end: u32,\n}"
+    },
+    "Branch": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 368,
+      "text": "pub struct Branch {\n    pub name: String,\n    pub remote: bool,\n    pub current: bool,\n    pub upstream: Option<String>,\n    #[serde(default)]\n    #[specta(optional)]\n    pub tracked_tip: Option<TrackedTip>,\n    pub ahead: u32,\n    pub behind: u32,\n    #[serde(default)]\n    #[specta(optional)]\n    pub outgoing: Option<OutgoingCommits>,\n    pub last_commit_ms: f64,\n    /// Tip commit id.\n    #[serde(default)]\n    pub commit: String,\n}"
+    },
+    "BranchCreation": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 822,
+      "text": "pub struct BranchCreation {\n    pub tip: String,\n    pub previous_tip: Option<String>,\n}"
+    },
+    "BranchCreationOutcome": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 828,
+      "text": "pub struct BranchCreationOutcome {\n    pub checkout: CheckoutOutcome,\n    /// Present once the branch was created, even if restoring local changes needs attention.\n    pub created: Option<BranchCreation>,\n}"
+    },
+    "BranchInfo": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 57,
+      "text": "pub struct BranchInfo {\n    /// `None` when HEAD is detached.\n    pub head: Option<String>,\n    pub head_commit: Option<String>,\n    pub upstream: Option<String>,\n    /// The upstream as configured on the current branch, even before its tracking ref is fetched.\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub upstream_tracking: Option<UpstreamTracking>,\n    #[serde(default)]\n    #[specta(optional)]\n    pub tracked_tip: Option<TrackedTip>,\n    pub ahead: u32,\n    pub behind: u32,\n    /// Outgoing commits to the default Push destination, when it has a local tracking ref.\n    #[serde(default)]\n    #[specta(optional)]\n    pub outgoing: Option<OutgoingCommits>,\n    /// Merge / rebase / cherry-pick in progress.\n    pub operation: Option<String>,\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub rebase: Option<RebaseState>,\n}"
+    },
+    "BranchRebasePlan": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 854,
+      "text": "pub struct BranchRebasePlan {\n    pub head: HistoryTip,\n    pub target: String,\n    pub onto: String,\n}"
+    },
+    "BranchUpdate": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 401,
+      "text": "pub struct BranchUpdate {\n    pub branch: String,\n    pub status: BranchUpdateStatus,\n    /// Why it failed.\n    pub message: Option<String>,\n    /// Linked worktree where the update was attempted.\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub worktree: Option<ide_core::IpcPath>,\n}"
+    },
+    "BranchUpdateStatus": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 390,
+      "text": "pub enum BranchUpdateStatus {\n    Updated,\n    UpToDate,\n    /// Diverged from its upstream: left as it is.\n    NotFastForward,\n    NoUpstream,\n    Failed,\n}"
+    },
+    "ChangeKind": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 17,
+      "text": "pub enum ChangeKind {\n    Added,\n    Modified,\n    Deleted,\n    Renamed,\n    Untracked,\n    Ignored,\n    Conflicted,\n}"
+    },
+    "ChangedFile": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 504,
+      "text": "pub struct ChangedFile {\n    pub path: String,\n    pub kind: ChangeKind,\n    pub old_path: Option<String>,\n    /// Set when the entry is a symbolic link (git mode `120000`); only revision diffs fill it.\n    #[serde(default)]\n    #[specta(optional)]\n    pub link: Option<LinkTarget>,\n}"
+    },
+    "Changelist": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 954,
+      "text": "pub struct Changelist {\n    pub id: String,\n    pub name: String,\n    #[serde(default)]\n    pub comment: String,\n    #[serde(default)]\n    pub applied_commit: Option<CommitApplySource>,\n}"
+    },
+    "ChangelistState": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 966,
+      "text": "pub struct ChangelistState {\n    pub lists: Vec<Changelist>,\n    /// Id of the active list (receives new changes).\n    pub active: String,\n    /// Project-relative path \u2192 list id. Files not listed belong to the active list.\n    #[serde(default)]\n    pub files: std::collections::BTreeMap<String, String>,\n}"
+    },
+    "CheckoutMode": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 734,
+      "text": "pub enum CheckoutMode {\n    /// Fail with [`CheckoutOutcome::LocalChanges`] and change nothing.\n    #[default]\n    Normal,\n    /// Stash local changes, switch, and restore them (conflicts are left to resolve).\n    Smart,\n    /// Discard the local changes in the way (`git switch --discard-changes`).\n    Force,\n}"
+    },
+    "CheckoutOptions": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 756,
+      "text": "pub struct CheckoutOptions {\n    #[serde(default)]\n    pub mode: CheckoutMode,\n    /// Required when checking out a remote branch whose local namesake is ahead of it.\n    #[serde(default)]\n    pub diverged: Option<DivergedLocal>,\n    /// Check the branch out even though another worktree has it checked out.\n    #[serde(default)]\n    pub ignore_other_worktrees: bool,\n}"
+    },
+    "CheckoutOutcome": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 770,
+      "text": "pub enum CheckoutOutcome {\n    Done,\n    /// These local changes (repository-relative paths) would be overwritten.\n    LocalChanges {\n        files: Vec<String>,\n    },\n    /// These untracked files (repository-relative paths) would be overwritten by the\n    /// checkout; with `removed`, they would be removed by it (tracked here, absent\n    /// from the target).\n    UntrackedFiles {\n        files: Vec<String>,\n        removed: bool,\n    },\n    /// Local branch `local` has commits that remote branch `remote` does not.\n    LocalBranchAhead {\n        local: String,\n        remote: String,\n    },\n    /// Switched, but restoring the local changes (Smart Checkout) or the rebase stopped\n    /// on conflicts in these files.\n    Conflicts {\n        files: Vec<String>,\n    },\n    /// Switched, but the saved changes could not be restored.\n    RestoreFailed {\n        message: String,\n    },\n    /// Git refused: `branch` is checked out in the linked worktree at `path`. Nothing\n    /// changed; the branch can be worked on there.\n    CheckedOutInWorktree {\n        branch: String,\n        path: PathBuf,\n    },\n}"
+    },
+    "CheckoutRebasePlan": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 863,
+      "text": "pub struct CheckoutRebasePlan {\n    pub base: HistoryTip,\n    pub branch: String,\n    pub branch_tip: Option<String>,\n    pub remote: Option<CheckoutRebaseRemote>,\n}"
+    },
+    "CheckoutRebaseRemote": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 872,
+      "text": "pub struct CheckoutRebaseRemote {\n    pub name: String,\n    pub commit: String,\n    pub drop_local_commits: bool,\n}"
+    },
+    "CherryPickOptions": {
+      "path": "crates/ide-vcs/src/cherry_pick_plan.rs",
+      "line": 15,
+      "text": "pub struct CherryPickOptions<'a> {\n    pub record_origin: bool,\n    pub record_origin_for: &'a [String],\n    pub empty_action: EmptyCherryPickAction,\n}"
+    },
+    "Commit": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 228,
+      "text": "pub struct Commit {\n    pub id: String,\n    pub short_id: String,\n    pub parents: Vec<String>,\n    /// Connections in the filtered graph; never use these as revision/diff parents.\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub graph_parents: Option<Vec<String>>,\n    #[serde(default, skip_serializing_if = \"Vec::is_empty\")]\n    pub graph_dashed: Vec<bool>,\n    /// Repository-relative filename at this revision in rename-following history.\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub history_path: Option<String>,\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub log_position: Option<u32>,\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub log_total: Option<u32>,\n    /// Newest committer time at or after this row if newer than the row's commit.\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub log_merge_time_ms: Option<f64>,\n    #[serde(default, skip_serializing_if = \"Vec::is_empty\")]\n    pub graph_boundary_parents: Vec<String>,\n    /// Reachability from HEAD, computed independently of the visible filters.\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub on_current_branch: Option<bool>,\n    pub author: String,\n    pub email: String,\n    #[serde(default)]\n    pub committer: String,\n    #[serde(default)]\n    pub committer_email: String,\n    pub time_ms: f64,\n    pub summary: String,\n    pub message: String,\n    #[serde(default)]\n    pub message_truncated: bool,\n    pub refs: Vec<String>,\n    /// Committer time (Log \u203a View Options \u203a Commit Timestamp).\n    #[serde(default)]\n    pub commit_time_ms: f64,\n    /// Legacy alias of `graph_dashed`, indexed by displayed parents.\n    #[serde(default)]\n    #[specta(optional)]\n    pub dashed: Vec<bool>,\n}"
+    },
+    "CommitApplyKind": {
+      "path": "crates/ide-vcs/src/commit_message.rs",
+      "line": 34,
+      "text": "pub enum CommitApplyKind {\n    #[default]\n    CherryPick,\n    Revert,\n}"
+    },
+    "CommitApplySource": {
+      "path": "crates/ide-vcs/src/commit_message.rs",
+      "line": 42,
+      "text": "pub struct CommitApplySource {\n    #[serde(default)]\n    pub kind: CommitApplyKind,\n    pub repo: IpcPath,\n    pub commit: String,\n    pub base: String,\n    pub author: Option<String>,\n    pub author_date: Option<String>,\n}"
+    },
+    "CommitMessages": {
+      "path": "crates/ide-vcs/src/commit_message.rs",
+      "line": 25,
+      "text": "pub struct CommitMessages {\n    pub template: Option<String>,\n    pub prepared: Option<String>,\n    #[serde(default)]\n    pub pending_apply: Option<PendingCommitApply>,\n}"
+    },
+    "CommitOptions": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 414,
+      "text": "pub struct CommitOptions {\n    pub amend: bool,\n    /// Amend this older commit instead of HEAD, with the history snapshot selected in the UI.\n    #[serde(default)]\n    pub amend_target: Option<AmendTarget>,\n    pub sign_off: bool,\n    /// `--author`, e.g. `Name <mail@example.com>`; `None` or blank uses the configured user.\n    pub author: Option<String>,\n    /// Explicit Git author date, e.g. an ISO 8601 timestamp with a time zone.\n    #[serde(default)]\n    pub author_date: Option<String>,\n    /// False skips the pre-commit and commit-msg hooks (`--no-verify`).\n    pub run_hooks: bool,\n    /// Files committed with only some of their changes (IDEA's partial commit). They are\n    /// committed through a temporary index, so neither the working tree nor the other\n    /// entries of the index change; afterwards their index entries match the new commit.\n    #[serde(default)]\n    pub partial: Vec<PartialCommitFile>,\n    /// Files committed with their working-tree content, staged or not.\n    #[serde(default)]\n    pub stage: Vec<ide_core::IpcPath>,\n    /// Staged files left out of the commit; they stay staged afterwards.\n    #[serde(default)]\n    pub exclude: Vec<ide_core::IpcPath>,\n}"
+    },
+    "CommitPushTarget": {
+      "path": "crates/ide-vcs/src/push_preview.rs",
+      "line": 34,
+      "text": "pub struct CommitPushTarget {\n    pub branch: Option<String>,\n    pub destination: Option<DefaultPushTarget>,\n}"
+    },
+    "CompareResult": {
+      "path": "crates/ide-vcs/src/compare.rs",
+      "line": 42,
+      "text": "pub struct CompareResult {\n    pub repositories: Vec<RepositoryComparison>,\n    pub skipped_paths: Vec<IpcPath>,\n}"
+    },
+    "CompareScope": {
+      "path": "crates/ide-vcs/src/compare.rs",
+      "line": 10,
+      "text": "pub struct CompareScope {\n    pub repositories: Vec<IpcPath>,\n    /// Selected content outside registered repositories; workspace parents expand to their skipped children.\n    pub skipped_paths: Vec<IpcPath>,\n    pub single_file: bool,\n}"
+    },
+    "ConflictSide": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 929,
+      "text": "pub enum ConflictSide {\n    Ours,\n    Theirs,\n}"
+    },
+    "DefaultPushTarget": {
+      "path": "crates/ide-vcs/src/push_preview.rs",
+      "line": 28,
+      "text": "pub struct DefaultPushTarget {\n    pub selection: PushSelection,\n    pub set_upstream: bool,\n}"
+    },
+    "DeletedBranch": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 881,
+      "text": "pub struct DeletedBranch {\n    pub name: String,\n    /// The commit the branch pointed at.\n    pub tip: String,\n    /// Its upstream (`origin/x`), restored with it.\n    pub upstream: Option<String>,\n    /// Configured remote and source branch, if the upstream is remote.\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub remote_upstream: Option<UpstreamTracking>,\n    /// Tip that Git compared the deleted branch with when deciding it was unmerged.\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub unmerged_base: Option<String>,\n    /// Git required a force delete because the branch was not fully merged.\n    pub unmerged: bool,\n}"
+    },
+    "DeletedTag": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 900,
+      "text": "pub struct DeletedTag {\n    pub name: String,\n    /// What the tag pointed at: its tag object (annotated tags) or commit.\n    pub target: String,\n}"
+    },
+    "DiffEntry": {
+      "path": "crates/ide-vcs/src/repo.rs",
+      "line": 11,
+      "text": "pub struct DiffEntry {\n    pub mode: String,\n    /// The recorded commit for a gitlink, independent of the parent's object database.\n    pub gitlink: Option<String>,\n}"
+    },
+    "DiffEntryRequest": {
+      "path": "crates/ide-host/src/ops/vcs/commands.rs",
+      "line": 709,
+      "text": "pub struct DiffEntryRequest {\n    pub path: IpcPath,\n    pub rev: String,\n}"
+    },
+    "DivergedLocal": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 747,
+      "text": "pub enum DivergedLocal {\n    /// Rebase local `x` onto `origin/x` (IDEA \"Rebase onto Remote\").\n    Rebase,\n    /// Reset local `x` to `origin/x` (IDEA \"Drop Local Commits\").\n    Reset,\n}"
+    },
+    "EmptyCherryPickAction": {
+      "path": "crates/ide-core/src/workflow_settings.rs",
+      "line": 89,
+      "text": "pub enum EmptyCherryPickAction {\n    #[default]\n    Skip,\n    CreateEmpty,\n}"
+    },
+    "ErrorData": {
+      "path": "crates/ide-core/src/error.rs",
+      "line": 22,
+      "text": "pub enum ErrorData {\n    Tool {\n        tool: String,\n        missing: bool,\n    },\n    /// A non-fast-forward push from the current branch to its configured upstream.\n    PushRejected {\n        source: String,\n        upstream: String,\n        divergence: Option<Box<PushDivergence>>,\n        /// Other refs may already have been published in the same push.\n        #[specta(optional)]\n        report: Option<Box<PushReport>>,\n    },\n    /// Git updated some refs before a later ref or push URL failed.\n    PushPartiallyApplied {\n        report: Box<PushReport>,\n    },\n    /// A conflicted history replay left an amend commit ready to keep separately.\n    AmendConflict {\n        commit: String,\n    },\n    /// jdtls could not set a module up as a Java project: the errors on its build files and\n    /// the builds enclosing it (`path: message`, the path relative to the project), nearest first.\n    JavaBuildProblems {\n        problems: Vec<String>,\n    },\n    /// A remote backend of another OpenIDEA build still serves the project and refused to retire.\n    RemoteBackendBusy,\n}"
+    },
+    "ErrorKind": {
+      "path": "crates/ide-core/src/error.rs",
+      "line": 100,
+      "text": "pub enum ErrorKind {\n    NotFound,\n    AlreadyExists,\n    PermissionDenied,\n    InvalidInput,\n    /// The requested state is stale; the UI must use the current snapshot.\n    OutOfSync,\n    Cancelled,\n    TimedOut,\n    /// A required external tool (language server, git, debugger) is unavailable.\n    Unavailable,\n    Io,\n    Protocol,\n    Internal,\n}"
+    },
+    "FetchRemoteResult": {
+      "path": "crates/ide-vcs/src/remotes.rs",
+      "line": 31,
+      "text": "pub struct FetchRemoteResult {\n    pub remote: String,\n    pub pruned: Vec<String>,\n    pub error: Option<IdeError>,\n}"
+    },
+    "FetchReport": {
+      "path": "crates/ide-vcs/src/remotes.rs",
+      "line": 26,
+      "text": "pub struct FetchReport {\n    pub remotes: Vec<FetchRemoteResult>,\n}"
+    },
+    "FetchTagsMode": {
+      "path": "crates/ide-core/src/workflow_settings.rs",
+      "line": 113,
+      "text": "pub enum FetchTagsMode {\n    #[default]\n    Auto,\n    Sync,\n    Always,\n    Never,\n}"
+    },
+    "FileLineStats": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 528,
+      "text": "pub struct FileLineStats {\n    /// Path after the change (the only path, when the file was not renamed).\n    pub path: String,\n    pub old_path: Option<String>,\n    pub added: u32,\n    pub removed: u32,\n}"
+    },
+    "GitAnnotateMovement": {
+      "path": "crates/ide-core/src/workflow_settings.rs",
+      "line": 123,
+      "text": "pub enum GitAnnotateMovement {\n    #[default]\n    None,\n    WithinFile,\n    AcrossFiles,\n}"
+    },
+    "GitAnnotateSettings": {
+      "path": "crates/ide-core/src/workflow_settings.rs",
+      "line": 132,
+      "text": "pub struct GitAnnotateSettings {\n    pub ignore_whitespace: bool,\n    pub movement: GitAnnotateMovement,\n}"
+    },
+    "GitExecutableInfo": {
+      "path": "crates/ide-host/src/ops/vcs/commands.rs",
+      "line": 321,
+      "text": "pub struct GitExecutableInfo {\n    /// `git version \u2026` output.\n    pub version: String,\n    /// The executable that was run.\n    pub path: String,\n}"
+    },
+    "GitOperation": {
+      "path": "crates/ide-host/src/ops/vcs/commands.rs",
+      "line": 332,
+      "text": "pub enum GitOperation {\n    /// Continue the merge / rebase / cherry-pick / revert in progress.\n    Continue,\n    ContinueReviewedApply {\n        checkpoint: String,\n        message: String,\n        #[serde(default)]\n        options: ApplyCommitOptions,\n    },\n    FinishMerge {\n        branch: Option<String>,\n        head: String,\n        target: String,\n    },\n    /// Stage and Retry: stage the changes of tracked files, then continue.\n    StageAndContinue,\n    Abort {\n        #[serde(default)]\n        expected: Option<String>,\n        #[serde(default, rename = \"expectedRebase\", skip_serializing_if = \"Option::is_none\")]\n        expected_rebase: Option<RebaseState>,\n    },\n    Skip,\n    /// Commits oldest first; add the origin for all commits or the specified subset.\n    CherryPick {\n        commits: Vec<String>,\n        #[serde(default, rename = \"recordOrigin\")]\n        record_origin: bool,\n        #[serde(default, rename = \"recordOriginFor\")]\n        record_origin_for: Vec<String>,\n    },\n    /// Commits newest first.\n    Revert {\n        commits: Vec<String>,\n    },\n    Reset {\n        commit: String,\n        mode: ResetMode,\n    },\n    /// Rebases `base..HEAD` (`base: None` = from the root) following `entries`, oldest first.\n    InteractiveRebase {\n        base: Option<String>,\n        entries: Vec<RebaseEntry>,\n    },\n    CheckoutRebase {\n        plan: CheckoutRebasePlan,\n        #[serde(rename = \"shelfBatch\")]\n        shelf_batch: Option<String>,\n    },\n    RebaseBranch {\n        plan: BranchRebasePlan,\n        #[serde(rename = \"shelfBatch\")]\n        shelf_batch: Option<String>,\n    },\n    DropCommitChanges {\n        commit: String,\n        #[serde(rename = \"expectedHead\")]\n        expected_head: HistoryTip,\n        paths: Vec<PathBuf>,\n    },\n}"
+    },
+    "GitOperationResult": {
+      "path": "crates/ide-host/src/ops/vcs/commands.rs",
+      "line": 396,
+      "text": "pub enum GitOperationResult {\n    Rewritten(RewrittenCommit),\n    Rebased {\n        rebased: HistoryTip,\n    },\n    EmptyCherryPicks {\n        #[serde(rename = \"emptyCherryPicks\")]\n        empty_cherry_picks: u32,\n        action: EmptyCherryPickAction,\n    },\n}"
+    },
+    "GitSigningConfig": {
+      "path": "crates/ide-vcs/src/signing.rs",
+      "line": 12,
+      "text": "pub struct GitSigningConfig {\n    pub format: String,\n    pub enabled: bool,\n    pub key: Option<String>,\n}"
+    },
+    "GitSigningEdit": {
+      "path": "crates/ide-vcs/src/signing.rs",
+      "line": 27,
+      "text": "pub struct GitSigningEdit {\n    pub enabled: Option<bool>,\n    pub key: Option<String>,\n    /// `openpgp` or `ssh`.\n    pub format: Option<String>,\n}"
+    },
+    "GpgSigningKey": {
+      "path": "crates/ide-vcs/src/signing.rs",
+      "line": 20,
+      "text": "pub struct GpgSigningKey {\n    pub fingerprint: String,\n    pub user_id: Option<String>,\n}"
+    },
+    "HeadChange": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 814,
+      "text": "pub struct HeadChange {\n    pub before: String,\n    pub after: String,\n}"
+    },
+    "HistoryTip": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 842,
+      "text": "pub struct HistoryTip {\n    pub branch: Option<String>,\n    pub commit: String,\n}"
+    },
+    "HunkKind": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 103,
+      "text": "pub enum HunkKind {\n    Added,\n    Modified,\n    Deleted,\n}"
+    },
+    "HunkRange": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 495,
+      "text": "pub struct HunkRange {\n    pub start: u32,\n    pub lines: u32,\n    pub old_start: u32,\n    pub old_lines: u32,\n}"
+    },
+    "IgnoreDestination": {
+      "path": "crates/ide-vcs/src/ignore.rs",
+      "line": 13,
+      "text": "pub enum IgnoreDestination {\n    Gitignore,\n    LocalExclude,\n}"
+    },
+    "IncomingRefsReport": {
+      "path": "crates/ide-vcs/src/incoming.rs",
+      "line": 26,
+      "text": "pub struct IncomingRefsReport {\n    pub branches: Vec<UnfetchedBranch>,\n    pub errors: Vec<IncomingRemoteError>,\n}"
+    },
+    "IncomingRemoteError": {
+      "path": "crates/ide-vcs/src/incoming.rs",
+      "line": 20,
+      "text": "pub struct IncomingRemoteError {\n    pub remote: String,\n    pub error: IdeError,\n}"
+    },
+    "LargeCommitFile": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 487,
+      "text": "pub struct LargeCommitFile {\n    pub path: ide_core::IpcPath,\n    pub size: u64,\n}"
+    },
+    "LfsStatus": {
+      "path": "crates/ide-vcs/src/lfs.rs",
+      "line": 17,
+      "text": "pub struct LfsStatus {\n    /// `git lfs` runs.\n    pub installed: bool,\n    /// LFS-tracked files (repository-relative) whose checkout is still a pointer file.\n    pub pointers: Vec<String>,\n}"
+    },
+    "LineHunk": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 112,
+      "text": "pub struct LineHunk {\n    pub kind: HunkKind,\n    pub start: u32,\n    /// Lines in the current text (0 for pure deletions).\n    pub lines: u32,\n    pub old_start: u32,\n    pub old_lines: u32,\n    /// Original text of the hunk, for the inline diff popup / rollback.\n    pub old_text: String,\n}"
+    },
+    "LinkTarget": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 517,
+      "text": "pub enum LinkTarget {\n    Dir,\n    File,\n    /// Dangling, outside the repository (absolute or above its root), or a link loop.\n    Unresolved,\n}"
+    },
+    "LogDetails": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 275,
+      "text": "pub struct LogDetails {\n    pub message: String,\n    pub containing_branches: Vec<String>,\n    /// Git's verification code: G/U good, B bad, E error, N unsigned, X/Y expired, R revoked.\n    pub signature: String,\n    pub signer: String,\n    pub key: String,\n    pub fingerprint: String,\n}"
+    },
+    "LogOrder": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 288,
+      "text": "pub enum LogOrder {\n    /// `--topo-order`: lines of history are not intermixed.\n    #[default]\n    Topo,\n    /// `--date-order`: commit time, but never a parent before its children.\n    Date,\n    // Topological grouping with incoming merge parents visited before the main line.\n    Standard,\n}"
+    },
+    "LogQuery": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 300,
+      "text": "pub struct LogQuery {\n    #[serde(default)]\n    pub speed_search: Option<String>,\n    #[serde(default)]\n    pub search_fields: Vec<String>,\n    /// Jump directly to an indexed window containing this commit (50 rows of context).\n    #[serde(default)]\n    pub seek: Option<String>,\n    #[serde(default)]\n    pub retain_until: Option<String>,\n    pub branch: Option<String>,\n    pub path: Option<ide_core::IpcPath>,\n    #[serde(default)]\n    pub paths: Vec<ide_core::IpcPath>,\n    /// File history follows renames; structure filters retain fixed paths.\n    #[serde(default)]\n    pub follow: bool,\n    pub author: Option<String>,\n    pub text: Option<String>,\n    pub skip: u32,\n    pub limit: u32,\n    /// A revision range such as `@{u}..HEAD` (commits reachable from the right side but\n    /// not the left). Takes precedence over `branch`.\n    #[serde(default)]\n    pub range: Option<String>,\n    /// Additional ranges unioned with each other and with selected branches.\n    #[serde(default)]\n    pub ranges: Vec<String>,\n    /// `text` is a regular expression (Log filter `.*`).\n    #[serde(default)]\n    pub text_regex: bool,\n    /// `text` matches case-sensitively (Log filter `Cc`).\n    #[serde(default)]\n    pub text_match_case: bool,\n    /// More starting revisions next to `branch` (Log Branch filter with several branches).\n    #[serde(default)]\n    pub branches: Vec<String>,\n    /// More author needles next to `author`; a commit matches any of them (Log User filter).\n    #[serde(default)]\n    pub authors: Vec<String>,\n    #[serde(default)]\n    pub authors_exact: bool,\n    #[serde(default)]\n    pub order: LogOrder,\n    /// Follow only the first parent of merges (`--first-parent`).\n    #[serde(default)]\n    pub first_parent: bool,\n    /// Leave out merge commits (`--no-merges`); their children link to their parents.\n    #[serde(default)]\n    pub no_merges: bool,\n    /// Committer time bounds (epoch ms; `since` inclusive, `until` exclusive). Parents\n    /// outside the range are rewritten to their nearest shown ancestors (or dropped when\n    /// older), so the graph stays connected.\n    #[serde(default)]\n    pub since_ms: Option<f64>,\n    #[serde(default)]\n    pub until_ms: Option<f64>,\n    #[serde(default)]\n    pub request: Option<ide_core::RequestId>,\n    #[serde(default)]\n    pub summary_only: bool,\n    /// Inclusive refresh boundary. Clients join only verified linear prefixes.\n    #[serde(default)]\n    pub stop_at: Option<String>,\n}"
+    },
+    "MergeOptions": {
+      "path": "crates/ide-vcs/src/manage.rs",
+      "line": 13,
+      "text": "pub struct MergeOptions {\n    #[serde(default)]\n    pub no_ff: bool,\n    #[serde(default)]\n    pub ff_only: bool,\n    #[serde(default)]\n    pub squash: bool,\n    #[serde(default)]\n    pub no_commit: bool,\n    #[serde(default)]\n    pub no_verify: bool,\n    /// Merge histories whose commits have no common ancestor.\n    #[serde(default)]\n    pub allow_unrelated_histories: bool,\n    /// `-m`: message of the merge commit (Merge dialog only).\n    #[serde(default)]\n    pub message: Option<String>,\n}"
+    },
+    "MergeOutcome": {
+      "path": "crates/ide-vcs/src/manage.rs",
+      "line": 34,
+      "text": "pub enum MergeOutcome {\n    Done,\n    LocalChanges { files: Vec<String> },\n    Conflicts,\n    AlreadyUpToDate,\n    ReadyToCommit,\n    Squashed,\n}"
+    },
+    "MergeSides": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 910,
+      "text": "pub struct MergeSides {\n    /// `merge`, `rebase`, `cherry-pick`, `revert`\u2026; `None` outside an operation.\n    pub operation: Option<String>,\n    /// Git's \"ours\" is not the user's work: during a rebase stage 2 holds the commits\n    /// rebased onto and stage 3 the user's commit being replayed. [`MergeVersions`] is\n    /// already swapped; conflict markers in the file are not.\n    pub reversed: bool,\n    /// The current branch (for a rebase: the branch being rebased).\n    pub branch: Option<String>,\n    /// Short id of the commit being applied (REBASE_HEAD, CHERRY_PICK_HEAD, REVERT_HEAD)\n    /// or merged (MERGE_HEAD).\n    pub commit: Option<String>,\n    /// The other branch: the one being merged, or the one rebased onto.\n    pub other_branch: Option<String>,\n}"
+    },
+    "MergeVersions": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 937,
+      "text": "pub struct MergeVersions {\n    /// Binary versions are available for whole-file acceptance, without decoding their data.\n    #[serde(default)]\n    pub binary: bool,\n    pub base: Option<String>,\n    /// The user's side (\"Accept Yours\"): git's stage 2, or stage 3 when `sides.reversed`.\n    pub ours: Option<String>,\n    pub theirs: Option<String>,\n    pub sides: MergeSides,\n    /// Three-way merge of the versions above: non-conflicting changes merged, each\n    /// conflict left as a diff3 block (yours / base / theirs). `None` when a side is\n    /// missing (deleted on one side).\n    pub merged: Option<String>,\n}"
+    },
+    "OutgoingCommits": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 93,
+      "text": "pub struct OutgoingCommits {\n    pub remote: String,\n    pub branch: String,\n    /// Full local tracking ref, which may use a custom fetch refspec.\n    pub reference: String,\n    pub count: u32,\n}"
+    },
+    "PartialCommitFile": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 453,
+      "text": "pub struct PartialCommitFile {\n    pub path: ide_core::IpcPath,\n    /// The hunks to commit, as [`diff_hunks`] of the HEAD and on-disk texts reports them.\n    pub hunks: Vec<HunkRange>,\n    /// Hunks whose added and removed lines have individual inclusion.\n    #[serde(default)]\n    #[specta(optional)]\n    pub line_hunks: Vec<PartialCommitHunk>,\n    /// Before-commit edits against the exact text selected by these hunks.\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    #[specta(optional)]\n    pub prepared: Option<PreparedPartialCommit>,\n}"
+    },
+    "PartialCommitHunk": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 476,
+      "text": "pub struct PartialCommitHunk {\n    pub range: HunkRange,\n    /// The normalised texts that the user selected from, used to detect stale selections.\n    pub old_text: String,\n    pub new_text: String,\n    /// Included deletions and additions, 0-based offsets within their respective sides.\n    pub deletions: Vec<u32>,\n    pub additions: Vec<u32>,\n}"
+    },
+    "PatchDiffContent": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 714,
+      "text": "pub enum PatchDiffContent {\n    Text { before: Option<String>, after: Option<String> },\n    Conflict { local: Option<String>, base: Option<String>, patched: Option<String> },\n    Raw { local: Option<String>, patch: String, applies: bool },\n    Binary,\n}"
+    },
+    "PatchDirectoryCandidate": {
+      "path": "crates/ide-vcs/src/patch/mapping/candidates.rs",
+      "line": 18,
+      "text": "pub struct PatchDirectoryCandidate {\n    pub directory: IpcPath,\n    pub source: IpcPath,\n    pub strip: u32,\n    pub applies: Option<bool>,\n}"
+    },
+    "PatchDirectoryMatches": {
+      "path": "crates/ide-vcs/src/patch/mapping/candidates.rs",
+      "line": 27,
+      "text": "pub struct PatchDirectoryMatches {\n    pub path: String,\n    pub candidates: Vec<PatchDirectoryCandidate>,\n}"
+    },
+    "PatchFile": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 690,
+      "text": "pub struct PatchFile {\n    /// Path relative to the repository root (after the change).\n    pub path: String,\n    pub old_path: Option<String>,\n    pub kind: ChangeKind,\n    pub added: u32,\n    pub removed: u32,\n    pub binary: bool,\n    /// Applies cleanly to the working tree (otherwise a 3-way merge is attempted).\n    pub applies: bool,\n    #[serde(default)]\n    pub missing_base: bool,\n}"
+    },
+    "PatchFileDiff": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 706,
+      "text": "pub struct PatchFileDiff {\n    pub path: ide_core::IpcPath,\n    pub old_path: Option<ide_core::IpcPath>,\n    pub content: PatchDiffContent,\n}"
+    },
+    "PatchPathMapping": {
+      "path": "crates/ide-vcs/src/patch/mapping.rs",
+      "line": 17,
+      "text": "pub struct PatchPathMapping {\n    pub path: String,\n    pub directory: Option<IpcPath>,\n    pub strip: u32,\n    pub file: Option<IpcPath>,\n}"
+    },
+    "PatchPlacement": {
+      "path": "crates/ide-vcs/src/patch/mapping.rs",
+      "line": 26,
+      "text": "pub struct PatchPlacement {\n    pub path: String,\n    pub target: Option<IpcPath>,\n    pub error: Option<String>,\n}"
+    },
+    "PatchPreview": {
+      "path": "crates/ide-host/src/ops/vcs/commands.rs",
+      "line": 2847,
+      "text": "pub struct PatchPreview {\n    pub files: Vec<PatchFile>,\n    pub base: Option<IpcPath>,\n    pub placements: Option<Vec<PatchPlacement>>,\n    pub directory_matches: Vec<PatchDirectoryMatches>,\n    pub automatic_mappings: Vec<PatchPathMapping>,\n}"
+    },
+    "PatchSource": {
+      "path": "crates/ide-host/src/ops/vcs/commands.rs",
+      "line": 449,
+      "text": "pub enum PatchSource {\n    /// Local changes of these files (absolute paths).\n    Changes { paths: Vec<ide_core::IpcPath>, reverse: bool },\n    /// Changes selected on either side of the index in the staging tree.\n    Staging { entries: Vec<StagingPatchEntry>, reverse: bool },\n    /// Changes made by these commits (oldest first).\n    Commits { commits: Vec<String>, reverse: bool },\n    /// Selected files between two revisions, including both paths of a rename.\n    Revisions { before: String, after: String, paths: Vec<PathBuf> },\n}"
+    },
+    "PatchTarget": {
+      "path": "crates/ide-host/src/ops/vcs/commands.rs",
+      "line": 2840,
+      "text": "pub enum PatchTarget {\n    Project,\n    Repository,\n}"
+    },
+    "PendingChange": {
+      "path": "crates/ide-vcs/src/write.rs",
+      "line": 885,
+      "text": "pub struct PendingChange {\n    pub path: PathBuf,\n    /// The path before a rename or copy.\n    pub old_path: Option<PathBuf>,\n    /// `added`, `modified`, `deleted`, `renamed`, `copied` or `type-changed`.\n    pub status: &'static str,\n    /// Its section of the unified diff; `None` for binary content.\n    pub diff: Option<String>,\n    /// `diff` was cut at the size limit.\n    pub truncated: bool,\n}"
+    },
+    "PendingCommitApply": {
+      "path": "crates/ide-vcs/src/commit_message.rs",
+      "line": 53,
+      "text": "pub struct PendingCommitApply {\n    pub source: CommitApplySource,\n    pub paths: Vec<IpcPath>,\n}"
+    },
+    "PreparedPartialCommit": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 468,
+      "text": "pub struct PreparedPartialCommit {\n    /// LF version of the selected text before running the language server.\n    pub before: String,\n    pub text: String,\n}"
+    },
+    "ProjectPatchFailure": {
+      "path": "crates/ide-host/src/ops/vcs/commands.rs",
+      "line": 3007,
+      "text": "pub struct ProjectPatchFailure {\n    pub root: IpcPath,\n    pub error: ide_core::IdeError,\n}"
+    },
+    "ProjectPatchOutcome": {
+      "path": "crates/ide-host/src/ops/vcs/commands.rs",
+      "line": 3014,
+      "text": "pub struct ProjectPatchOutcome {\n    pub outcome: ApplyOutcome,\n    pub conflicted_repositories: Vec<IpcPath>,\n    pub failures: Vec<ProjectPatchFailure>,\n}"
+    },
+    "ProjectUpdateTarget": {
+      "path": "crates/ide-vcs/src/roots.rs",
+      "line": 27,
+      "text": "pub struct ProjectUpdateTarget {\n    pub root: IpcPath,\n    pub parent: Option<IpcPath>,\n    pub detached_submodule: bool,\n}"
+    },
+    "PushBranchOptions": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 601,
+      "text": "pub struct PushBranchOptions<'a> {\n    /// Push only up to this commit of the branch (`None`: the whole branch).\n    pub revision: Option<&'a str>,\n    /// Remote branch name (`None` keeps the upstream's / the local name).\n    pub target: Option<&'a str>,\n    /// Remote to push to (`None` keeps the upstream's / the default remote).\n    pub remote: Option<&'a str>,\n    /// `git push --force-with-lease`.\n    pub force_with_lease: bool,\n    /// `git push --force` (Force push anyway after a rejected force-with-lease push).\n    pub force: bool,\n    /// Record the target as the branch's upstream even when it already has one.\n    pub set_upstream: bool,\n    /// Skip the pre-push hook (`--no-verify`).\n    pub no_verify: bool,\n}"
+    },
+    "PushDivergence": {
+      "path": "crates/ide-core/src/error.rs",
+      "line": 89,
+      "text": "pub struct PushDivergence {\n    pub source: String,\n    pub remote: String,\n    pub target: String,\n    pub local_tip: String,\n    pub remote_tip: String,\n    pub remote_commits: u32,\n}"
+    },
+    "PushInspection": {
+      "path": "crates/ide-vcs/src/push_preview.rs",
+      "line": 48,
+      "text": "pub struct PushInspection {\n    pub state: PushTargetState,\n    pub local_tip: String,\n    /// An empty value expects the branch to be absent. Null means no tip was available.\n    pub remote_tip: Option<String>,\n    pub remote_commits: u32,\n    pub remote_checked: bool,\n}"
+    },
+    "PushOptions": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 620,
+      "text": "pub struct PushOptions {\n    /// `git push --force-with-lease`.\n    pub force_with_lease: bool,\n    /// `git push --force` (Force push anyway after a rejected force-with-lease push).\n    pub force: bool,\n    /// Push to the branch's remote under the same name and record it as upstream.\n    pub set_upstream: bool,\n    /// Push tags too.\n    pub tags: Option<PushTags>,\n    /// Skip the pre-push hook (`--no-verify`).\n    pub no_verify: bool,\n}"
+    },
+    "PushRefResult": {
+      "path": "crates/ide-core/src/error.rs",
+      "line": 68,
+      "text": "pub struct PushRefResult {\n    pub reference: String,\n    pub status: PushRefStatus,\n    /// The number of commits between the tips Git reports for a fast-forward.\n    pub commits: Option<u32>,\n}"
+    },
+    "PushRefStatus": {
+      "path": "crates/ide-core/src/error.rs",
+      "line": 77,
+      "text": "pub enum PushRefStatus {\n    FastForward,\n    Forced,\n    Created,\n    UpToDate,\n    Deleted,\n}"
+    },
+    "PushReport": {
+      "path": "crates/ide-core/src/error.rs",
+      "line": 56,
+      "text": "pub struct PushReport {\n    pub remote: Option<String>,\n    pub refs: Vec<PushRefResult>,\n}"
+    },
+    "PushSelection": {
+      "path": "crates/ide-vcs/src/push_preview.rs",
+      "line": 15,
+      "text": "pub struct PushSelection {\n    /// A local branch. A detached source has no branch and requires a commit ID.\n    pub branch: Option<String>,\n    pub revision: Option<String>,\n    pub remote: String,\n    pub target: String,\n    /// A configured non-branch destination, for example a Gerrit review ref.\n    #[serde(default)]\n    pub special_ref: bool,\n}"
+    },
+    "PushTags": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 594,
+      "text": "pub enum PushTags {\n    All,\n    CurrentBranch,\n}"
+    },
+    "PushTargetChoices": {
+      "path": "crates/ide-vcs/src/push_preview.rs",
+      "line": 40,
+      "text": "pub struct PushTargetChoices {\n    pub branch: Option<String>,\n    pub destination: Option<DefaultPushTarget>,\n    pub destinations: Vec<DefaultPushTarget>,\n}"
+    },
+    "PushTargetState": {
+      "path": "crates/ide-vcs/src/push_preview.rs",
+      "line": 59,
+      "text": "pub enum PushTargetState {\n    Ready,\n    Diverged,\n    FetchRequired,\n}"
+    },
+    "RebaseAction": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 636,
+      "text": "pub enum RebaseAction {\n    Pick,\n    /// Pick with a new message ([`RebaseEntry::message`]).\n    Reword,\n    /// Stop after applying, to amend it (Stop to Edit).\n    Edit,\n    /// Meld into the previous commit, combining the messages.\n    Squash,\n    /// Meld into the previous commit, keeping the previous message.\n    Fixup,\n    Drop,\n}"
+    },
+    "RebaseEdit": {
+      "path": "crates/ide-vcs/src/rebase_editor.rs",
+      "line": 27,
+      "text": "pub struct RebaseEdit {\n    pub kind: RebaseEditKind,\n    pub text: String,\n    pub plan: Option<Vec<RebaseTodoRow>>,\n}"
+    },
+    "RebaseEditKind": {
+      "path": "crates/ide-vcs/src/rebase_editor.rs",
+      "line": 21,
+      "text": "pub enum RebaseEditKind {\n    Plan,\n    Message,\n}"
+    },
+    "RebaseEditorOperation": {
+      "path": "crates/ide-vcs/src/rebase_editor.rs",
+      "line": 13,
+      "text": "pub enum RebaseEditorOperation {\n    Start { upstream: Option<String>, options: RebaseOptions },\n    Continue { stage: bool },\n    Skip,\n}"
+    },
+    "RebaseEditorPrompt": {
+      "path": "crates/ide-host/src/ops/vcs/rebase_editor.rs",
+      "line": 12,
+      "text": "pub struct RebaseEditorPrompt {\n    pub index: u32,\n    pub edit: RebaseEdit,\n}"
+    },
+    "RebaseEditorReply": {
+      "path": "crates/ide-vcs/src/rebase_editor.rs",
+      "line": 34,
+      "text": "pub struct RebaseEditorReply {\n    pub text: String,\n    #[serde(default)]\n    pub rewords: BTreeMap<String, String>,\n}"
+    },
+    "RebaseEntry": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 652,
+      "text": "pub struct RebaseEntry {\n    pub commit: String,\n    pub action: RebaseAction,\n    /// New message for a reword, or for the result of a squash group (set on its last line).\n    #[serde(default)]\n    pub message: Option<String>,\n}"
+    },
+    "RebaseFixupMessage": {
+      "path": "crates/ide-vcs/src/rebase_editor.rs",
+      "line": 48,
+      "text": "pub enum RebaseFixupMessage {\n    Replace,\n    Edit,\n}"
+    },
+    "RebaseOptions": {
+      "path": "crates/ide-vcs/src/manage.rs",
+      "line": 46,
+      "text": "pub struct RebaseOptions {\n    /// Replay the selected commits onto this revision instead.\n    #[serde(default)]\n    pub onto: Option<String>,\n    /// Switch to this local branch before rebasing it.\n    #[serde(default)]\n    pub branch: Option<String>,\n    #[serde(default)]\n    pub rebase_merges: bool,\n    #[serde(default)]\n    pub keep_empty: bool,\n    #[serde(default)]\n    pub update_refs: bool,\n    #[serde(default)]\n    pub autosquash: Option<bool>,\n}"
+    },
+    "RebaseState": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 848,
+      "text": "pub struct RebaseState {\n    pub original: HistoryTip,\n    pub onto: String,\n}"
+    },
+    "RebaseTodoRow": {
+      "path": "crates/ide-vcs/src/rebase_editor.rs",
+      "line": 55,
+      "text": "pub enum RebaseTodoRow {\n    Commit {\n        line: usize,\n        action: RebaseAction,\n        #[serde(rename = \"fixupMessage\", skip_serializing_if = \"Option::is_none\")]\n        fixup_message: Option<RebaseFixupMessage>,\n        id: String,\n        revision: String,\n        author: String,\n        summary: String,\n        message: String,\n    },\n    UpdateRef {\n        line: usize,\n        reference: String,\n    },\n}"
+    },
+    "Remote": {
+      "path": "crates/ide-vcs/src/remotes.rs",
+      "line": 16,
+      "text": "pub struct Remote {\n    pub name: String,\n    /// Fetch URL.\n    pub url: String,\n    /// Fetch URL with any `~/.ssh/config` host alias resolved, when different from `url`.\n    #[serde(default)]\n    pub resolved_url: Option<String>,\n}"
+    },
+    "RemoteEdit": {
+      "path": "crates/ide-vcs/src/manage.rs",
+      "line": 84,
+      "text": "pub enum RemoteEdit {\n    Add {\n        name: String,\n        url: String,\n    },\n    Remove {\n        name: String,\n    },\n    /// Renames `name` to `new_name` (when different) and sets its URL.\n    Edit {\n        name: String,\n        new_name: String,\n        url: String,\n    },\n}"
+    },
+    "RemoteOp": {
+      "path": "crates/ide-host/src/ops/vcs/commands.rs",
+      "line": 197,
+      "text": "pub enum RemoteOp {\n    Fetch {\n        /// The incoming-commit poll keeps Git's tag handling and uses saved credentials only.\n        #[serde(default)]\n        #[specta(optional)]\n        background: bool,\n        #[serde(default)]\n        #[specta(optional)]\n        report: bool,\n        #[serde(default, rename = \"skipRemotes\")]\n        #[specta(optional)]\n        skip_remotes: Vec<String>,\n    },\n    FetchRemote {\n        remote: String,\n        #[serde(default)]\n        #[specta(optional)]\n        report: bool,\n    },\n    FetchPushTarget {\n        selection: PushSelection,\n    },\n    Unshallow,\n    Pull {\n        rebase: bool,\n        #[serde(default, rename = \"expectedBranch\")]\n        expected_branch: Option<String>,\n    },\n    UpdateProjectBranch {\n        rebase: bool,\n    },\n    UpdateSubmodule {\n        parent: PathBuf,\n    },\n    /// Git \u203a Pull LFS Objects.\n    PullLfs,\n    /// Git \u203a Submodules \u203a Initialize Submodules.\n    InitSubmodules,\n    /// Git \u203a Submodules \u203a Sync Submodule URLs.\n    SyncSubmodules,\n    /// Update Project \u203a Reset to the Remote Branch.\n    ResetToUpstream,\n    Push {\n        force_with_lease: bool,\n        set_upstream: bool,\n        /// Push dialog \u203a Push tags.\n        #[serde(default)]\n        tags: Option<PushTags>,\n        /// Plain `--force` (Force push anyway).\n        #[serde(default)]\n        force: bool,\n        /// Push dialog \u203a Run Git hooks unchecked (`--no-verify`).\n        #[serde(default)]\n        no_verify: bool,\n    },\n    PushSelected {\n        selection: PushSelection,\n        force_with_lease: bool,\n        set_upstream: bool,\n        tags: Option<PushTags>,\n        no_verify: bool,\n        #[serde(default)]\n        inspected: Option<PushInspection>,\n    },\n    ForcePushRejected {\n        divergence: PushDivergence,\n        tags: Option<PushTags>,\n        no_verify: bool,\n    },\n    /// Deletes a remote branch; `branch` is the remote-tracking name (`origin/feature`).\n    DeleteBranch {\n        branch: String,\n    },\n    /// Pushes local `branch` (only up to `revision` when set) to its upstream, or to\n    /// remote branch `target`; `remote` overrides the upstream's remote (Push dialog's\n    /// remote picker).\n    PushBranch {\n        branch: String,\n        revision: Option<String>,\n        force_with_lease: bool,\n        #[serde(default)]\n        target: Option<String>,\n        #[serde(default)]\n        remote: Option<String>,\n        #[serde(default)]\n        force: bool,\n        /// Record the target as upstream (Push dialog \u203a Set upstream).\n        #[serde(default)]\n        set_upstream: bool,\n        #[serde(default)]\n        no_verify: bool,\n    },\n    /// Push Tag \u203a Push to `remote`.\n    PushTag {\n        tag: String,\n        remote: String,\n    },\n    /// Deletes tag `tag` on `remote` (Delete on Remote).\n    DeleteRemoteTag {\n        tag: String,\n        remote: String,\n    },\n    DeleteTagOnRemotes {\n        deleted: DeletedTag,\n    },\n    /// Pull dialog: `branches` of `remote` (none = the configured merge branch).\n    PullFrom {\n        remote: String,\n        branches: Vec<String>,\n        /// Explicit rebase or merge. Null uses Git's configured pull behavior.\n        rebase: Option<bool>,\n        options: MergeOptions,\n    },\n}"
+    },
+    "RemoteOpReport": {
+      "path": "crates/ide-host/src/ops/vcs/commands.rs",
+      "line": 314,
+      "text": "pub enum RemoteOpReport {\n    Push(PushReport),\n    Fetch(FetchReport),\n}"
+    },
+    "RepositoryComparison": {
+      "path": "crates/ide-vcs/src/compare.rs",
+      "line": 29,
+      "text": "pub struct RepositoryComparison {\n    pub root: IpcPath,\n    /// Resolved commit, so opening a diff later uses the same left side as the listing.\n    pub revision: Option<String>,\n    pub files: Vec<WorkingTreeChange>,\n    pub error: Option<String>,\n    /// The requested revision does not resolve to a commit in this repository.\n    #[serde(default)]\n    pub missing_revision: bool,\n}"
+    },
+    "ResetMode": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 663,
+      "text": "pub enum ResetMode {\n    Soft,\n    Mixed,\n    Hard,\n    Keep,\n}"
+    },
+    "RevisionChange": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 539,
+      "text": "pub struct RevisionChange {\n    /// Repository-relative path after the change (before it, for a deletion).\n    pub path: String,\n    pub kind: ChangeKind,\n    /// Path at `before`, for a rename.\n    pub old_path: Option<String>,\n    /// Commit holding the old content; `None` when the file was added.\n    pub before: Option<String>,\n    /// Commit holding the new content; `None` when the file was deleted.\n    pub after: Option<String>,\n    /// Set when the entry is a symbolic link, resolved at `after` (`before`, for a deletion).\n    #[serde(default)]\n    #[specta(optional)]\n    pub link: Option<LinkTarget>,\n}"
+    },
+    "RewrittenCommit": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 835,
+      "text": "pub struct RewrittenCommit {\n    pub head: HeadChange,\n    pub commit: String,\n}"
+    },
+    "ShelfDiffFile": {
+      "path": "crates/ide-vcs/src/shelf.rs",
+      "line": 736,
+      "text": "pub struct ShelfDiffFile {\n    pub path: String,\n    pub patch: String,\n    pub before: Option<String>,\n    pub after: Option<String>,\n}"
+    },
+    "ShelvedChangeList": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 673,
+      "text": "pub struct ShelvedChangeList {\n    /// Folder name under the shelf directory.\n    pub id: String,\n    pub name: String,\n    pub time_ms: f64,\n    /// Branch checked out when the changes were shelved.\n    pub branch: Option<String>,\n    /// Path base of the patch: the owning repository or a common directory for multiple repositories.\n    #[serde(default)]\n    pub repo: Option<ide_core::IpcPath>,\n    /// Paths relative to the patch base.\n    pub files: Vec<ChangedFile>,\n}"
+    },
+    "SshSigningKey": {
+      "path": "crates/ide-vcs/src/signing.rs",
+      "line": 36,
+      "text": "pub struct SshSigningKey {\n    /// The `user.signingkey` value: a public key file path, or `key::` and the key itself.\n    pub key: String,\n    pub comment: Option<String>,\n    /// ssh-agent holds this key, so signing with it needs no passphrase prompt.\n    pub in_agent: bool,\n}"
+    },
+    "StagedText": {
+      "path": "crates/ide-vcs/src/staged_text.rs",
+      "line": 19,
+      "text": "pub struct StagedText {\n    pub text: String,\n    /// Identifies the index entry, including its mode, when this text was read.\n    pub version: String,\n}"
+    },
+    "StagedTextEdit": {
+      "path": "crates/ide-vcs/src/staged_text.rs",
+      "line": 26,
+      "text": "pub struct StagedTextEdit {\n    pub path: IpcPath,\n    pub version: String,\n    pub text: String,\n}"
+    },
+    "StagingLineHunk": {
+      "path": "crates/ide-vcs/src/staged_text.rs",
+      "line": 34,
+      "text": "pub struct StagingLineHunk {\n    pub kind: HunkKind,\n    pub start: u32,\n    pub lines: u32,\n    pub head_start: u32,\n    pub head_lines: u32,\n    pub head_text: String,\n    pub index_start: u32,\n    pub index_lines: u32,\n    pub index_text: String,\n    pub staged: bool,\n    pub unstaged: bool,\n}"
+    },
+    "StagingLineHunks": {
+      "path": "crates/ide-vcs/src/staged_text.rs",
+      "line": 50,
+      "text": "pub struct StagingLineHunks {\n    pub index_version: String,\n    pub hunks: Vec<StagingLineHunk>,\n}"
+    },
+    "StagingPatchEntry": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 49,
+      "text": "pub struct StagingPatchEntry {\n    pub path: ide_core::IpcPath,\n    pub renamed_from: Option<ide_core::IpcPath>,\n    pub side: StagingPatchSide,\n}"
+    },
+    "StagingPatchSide": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 41,
+      "text": "pub enum StagingPatchSide {\n    Staged,\n    Unstaged,\n    Both,\n}"
+    },
+    "Stash": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 557,
+      "text": "pub struct Stash {\n    pub index: u32,\n    pub message: String,\n    pub time_ms: f64,\n    /// The stash commit; its changes are those against `base`.\n    pub id: String,\n    /// The commit the stash was made on (the stash commit's first parent).\n    pub base: Option<String>,\n    /// The stash's third parent, when untracked files were included.\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub untracked: Option<String>,\n}"
+    },
+    "StashApplyOutcome": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 579,
+      "text": "pub enum StashApplyOutcome {\n    Done,\n    Conflicts { repository: ide_core::IpcPath },\n}"
+    },
+    "StashApplyResult": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 585,
+      "text": "pub struct StashApplyResult {\n    /// The entry's position when the operation started.\n    pub index: u32,\n    pub outcome: StashApplyOutcome,\n}"
+    },
+    "SubmoduleRollbackSource": {
+      "path": "crates/ide-vcs/src/submodules.rs",
+      "line": 11,
+      "text": "pub enum SubmoduleRollbackSource {\n    Head,\n    Index,\n}"
+    },
+    "Target": {
+      "path": "crates/ide-host/src/ops/vcs/commands.rs",
+      "line": 43,
+      "text": "    struct Target {\n        repo: PathBuf,\n        revision: String,\n        path: PathBuf,\n    }"
+    },
+    "TrackedTip": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 87,
+      "text": "pub struct TrackedTip {\n    pub tracking: UpstreamTracking,\n    pub commit: String,\n}"
+    },
+    "UnfetchedBranch": {
+      "path": "crates/ide-vcs/src/incoming.rs",
+      "line": 13,
+      "text": "pub struct UnfetchedBranch {\n    pub branch: String,\n    pub tracked_tip: TrackedTip,\n    pub advertised_commit: String,\n}"
+    },
+    "UpstreamTracking": {
+      "path": "crates/ide-vcs/src/lib.rs",
+      "line": 81,
+      "text": "pub struct UpstreamTracking {\n    pub remote: String,\n    pub branch: String,\n}"
+    },
+    "VcsRoot": {
+      "path": "crates/ide-host/src/ops/vcs/commands.rs",
+      "line": 160,
+      "text": "pub struct VcsRoot {\n    /// Worktree root.\n    pub root: ide_core::IpcPath,\n    /// Root representing all mapped worktrees of the same Git repository in branch lists.\n    pub branch_root: ide_core::IpcPath,\n    /// Merge / rebase / cherry-pick / revert in progress.\n    pub operation: Option<String>,\n    /// The current rebase uses Git's interactive mode.\n    #[serde(default)]\n    #[specta(optional)]\n    pub interactive_rebase: bool,\n    /// Current branch; `None` when HEAD is detached (or unreadable).\n    pub head: Option<String>,\n    /// HEAD commit; `None` before the first commit.\n    pub head_commit: Option<String>,\n    /// The history ends at a shallow boundary rather than at the initial commit.\n    #[serde(default)]\n    pub shallow: bool,\n    /// The root `.gitattributes` tracks files with Git LFS.\n    #[serde(default)]\n    #[specta(optional)]\n    pub lfs: bool,\n    /// Submodules (repository-relative) whose checkout was never initialized.\n    #[serde(default)]\n    #[specta(optional)]\n    pub uninitialized_submodules: Vec<String>,\n    /// Remote availability is unknown in Restricted Mode or when config cannot be read.\n    #[serde(default)]\n    #[specta(optional)]\n    pub has_remotes: Option<bool>,\n    /// Conflicts staged during the current operation that can be reopened.\n    #[serde(default)]\n    pub resolved_conflicts: Vec<ide_core::IpcPath>,\n}"
+    },
+    "WorkingTreeChange": {
+      "path": "crates/ide-vcs/src/compare.rs",
+      "line": 19,
+      "text": "pub struct WorkingTreeChange {\n    pub path: String,\n    pub kind: ChangeKind,\n    pub old_path: Option<String>,\n    pub added: u32,\n    pub removed: u32,\n}"
+    },
+    "Worktree": {
+      "path": "crates/ide-vcs/src/manage.rs",
+      "line": 65,
+      "text": "pub struct Worktree {\n    pub path: ide_core::IpcPath,\n    /// Checked-out commit; `None` for a bare main repository.\n    pub head: Option<String>,\n    /// Short branch name; `None` when HEAD is detached.\n    pub branch: Option<String>,\n    /// The main working tree (cannot be removed).\n    pub main: bool,\n    pub locked: bool,\n    pub prunable: bool,\n    /// This worktree belongs to a repository checked out as a submodule.\n    #[serde(default)]\n    #[specta(optional)]\n    pub submodule: bool,\n}"
+    },
+    "WorktreeCreation": {
+      "path": "crates/ide-host/src/ops/vcs/commands.rs",
+      "line": 2589,
+      "text": "pub struct WorktreeCreation {\n    pub copy_warning: Option<String>,\n    pub setup_warning: Option<String>,\n}"
+    },
+    "WorktreeInclude": {
+      "path": "crates/ide-host/src/ops/vcs/commands.rs",
+      "line": 2538,
+      "text": "pub struct WorktreeInclude {\n    pub path: ide_core::IpcPath,\n    pub exists: bool,\n}"
+    },
+    "WorktreeSetup": {
+      "path": "crates/ide-host/src/ops/vcs/commands.rs",
+      "line": 2582,
+      "text": "pub struct WorktreeSetup {\n    pub script: PathBuf,\n    pub request: RequestId,\n}"
+    }
+  }
+}
