@@ -91760,6 +91760,1944 @@
           "sha256": "0961be13d382fdba6e6a27cbb2fefa3bdff85528003ea820ace03872c93693a4"
         }
       ]
+    },
+    {
+      "module": "dbsql",
+      "rank": 36,
+      "source": "crates/ide-db/src/sql.rs",
+      "snapshot": "reference/ide_db_sql.rs",
+      "bytes": 84912,
+      "lines": 1568,
+      "sha256": "00ce9241bf22d5f28b07a5112db445a239feaedcdc1125ca088a4cf95e9c38b0",
+      "summary": {
+        "functions": 63,
+        "function_bodies": 63,
+        "abstract_functions": 0,
+        "test_functions": 25,
+        "production_functions": 38,
+        "nested_functions": 0,
+        "comments": 90,
+        "declarations": {
+          "const": 4,
+          "enum": 2,
+          "mod": 1,
+          "struct": 4
+        }
+      },
+      "functions": [
+        {
+          "id": "L8:quote_ident",
+          "name": "quote_ident",
+          "line": 8,
+          "end_line": 15,
+          "has_body": true,
+          "signature": "pub fn quote_ident(driver: DbDriver, name: &str) -> String",
+          "body_sha256": "afd7e88782843c744c985efab68f0d273530e007a6a0c09cb56698858ef86cdc",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "quote_ident",
+          "is_test": false
+        },
+        {
+          "id": "L17:quote_literal",
+          "name": "quote_literal",
+          "line": 17,
+          "end_line": 23,
+          "has_body": true,
+          "signature": "pub fn quote_literal(driver: DbDriver, value: &str) -> String",
+          "body_sha256": "7248e77799d0cd60325abb59d2e8be54f22ce1ab87a5893c9c44664a50689ced",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "quote_literal",
+          "is_test": false
+        },
+        {
+          "id": "L25:literal_or_null",
+          "name": "literal_or_null",
+          "line": 25,
+          "end_line": 27,
+          "has_body": true,
+          "signature": "fn literal_or_null(driver: DbDriver, v: Option<&str>) -> String",
+          "body_sha256": "8a750230bfcfa9cad94d2a3e6ce1176d36e9ca94b8355d62b17d326a0932cd42",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "literal_or_null",
+          "is_test": false
+        },
+        {
+          "id": "L29:qualified",
+          "name": "qualified",
+          "line": 29,
+          "end_line": 35,
+          "has_body": true,
+          "signature": "pub fn qualified(driver: DbDriver, schema: &str, table: &str) -> String",
+          "body_sha256": "8edc38711bd31ddf055c7888907d52fa13d817915dc960a47e791a267c28d084",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "qualified",
+          "is_test": false
+        },
+        {
+          "id": "L38:databases",
+          "name": "databases",
+          "line": 38,
+          "end_line": 44,
+          "has_body": true,
+          "signature": "pub fn databases(templates: bool) -> &'static str",
+          "body_sha256": "f0fe66a8736c2deca2c77d1cf5437c24e9065564722f70a1564f7fe80609e005",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "databases",
+          "is_test": false
+        },
+        {
+          "id": "L50:sqlserver_databases",
+          "name": "sqlserver_databases",
+          "line": 50,
+          "end_line": 52,
+          "has_body": true,
+          "signature": "pub fn sqlserver_databases() -> &'static str",
+          "body_sha256": "ede8ac349aa854cbf0d06a60867507437b251fbc22bcfba5ff05f8123e7855f8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "sqlserver_databases",
+          "is_test": false
+        },
+        {
+          "id": "L54:schemas",
+          "name": "schemas",
+          "line": 54,
+          "end_line": 96,
+          "has_body": true,
+          "signature": "pub fn schemas(driver: DbDriver, system: bool) -> &'static str",
+          "body_sha256": "7607e8b5df43ba2c57e917b9c514357fab6a26c8f5887fbd6d258b6fb72b182c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "schemas",
+          "is_test": false
+        },
+        {
+          "id": "L99:tables",
+          "name": "tables",
+          "line": 99,
+          "end_line": 147,
+          "has_body": true,
+          "signature": "pub fn tables(driver: DbDriver, schema: &str) -> String",
+          "body_sha256": "afe717bfe448618dee4ea6b131a5588840f4bd2e5534fb652d96afe1b57a58c9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "tables",
+          "is_test": false
+        },
+        {
+          "id": "L156:columns",
+          "name": "columns",
+          "line": 156,
+          "end_line": 215,
+          "has_body": true,
+          "signature": "pub fn columns(driver: DbDriver, schema: &str, table: &str) -> String",
+          "body_sha256": "0707e195a2a9532b2121d5e7218ec15ac60ce628d8739ab7e97fbcdbede7dce4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "columns",
+          "is_test": false
+        },
+        {
+          "id": "L219:table_comment",
+          "name": "table_comment",
+          "line": 219,
+          "end_line": 237,
+          "has_body": true,
+          "signature": "pub fn table_comment(driver: DbDriver, schema: &str, table: &str) -> Option<String>",
+          "body_sha256": "0aa149c6d6b23035f5b6bf907a291ca2f50932f79cda7ad90843ece65a58d995",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "table_comment",
+          "is_test": false
+        },
+        {
+          "id": "L242:table_properties",
+          "name": "table_properties",
+          "line": 242,
+          "end_line": 260,
+          "has_body": true,
+          "signature": "pub fn table_properties(driver: DbDriver, schema: &str, table: &str) -> Option<String>",
+          "body_sha256": "89e022903296845a5873ab907bd0cdc9b7384a53e89d7a856211a6015c9ce9e6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "table_properties",
+          "is_test": false
+        },
+        {
+          "id": "L267:indexes",
+          "name": "indexes",
+          "line": 267,
+          "end_line": 316,
+          "has_body": true,
+          "signature": "pub fn indexes(driver: DbDriver, schema: &str, table: &str) -> String",
+          "body_sha256": "4b47f8d8ead2fea8632641dab7f66b9f8bef6a93595a8515d350c4a020d996c9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "indexes",
+          "is_test": false
+        },
+        {
+          "id": "L334:completion_columns",
+          "name": "completion_columns",
+          "line": 334,
+          "end_line": 438,
+          "has_body": true,
+          "signature": "pub fn completion_columns(driver: DbDriver, scope: CompletionScope) -> String",
+          "body_sha256": "718354db057ece78f7818e88eab9f4fc1cfe355cbd97dcae3804e0f66aca6785",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "completion_columns",
+          "is_test": false
+        },
+        {
+          "id": "L443:foreign_keys",
+          "name": "foreign_keys",
+          "line": 443,
+          "end_line": 493,
+          "has_body": true,
+          "signature": "pub fn foreign_keys(driver: DbDriver) -> &'static str",
+          "body_sha256": "46ddf26ed303891a7270265e532cf85eabc82fc379861320540a802fef5af3a0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "foreign_keys",
+          "is_test": false
+        },
+        {
+          "id": "L496:table_foreign_keys",
+          "name": "table_foreign_keys",
+          "line": 496,
+          "end_line": 523,
+          "has_body": true,
+          "signature": "pub fn table_foreign_keys(driver: DbDriver, schema: &str, table: &str) -> String",
+          "body_sha256": "36e97d573f50d213d680a5f4076327a73fac5fcebc0d5a2187d48ad21980e7cc",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "table_foreign_keys",
+          "is_test": false
+        },
+        {
+          "id": "L526:current_schema",
+          "name": "current_schema",
+          "line": 526,
+          "end_line": 537,
+          "has_body": true,
+          "signature": "pub fn current_schema(driver: DbDriver) -> Option<&'static str>",
+          "body_sha256": "7abb534feface7f7ab66efd78aa2fdaa446733cecca562754667209083e266f6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "current_schema",
+          "is_test": false
+        },
+        {
+          "id": "L543:use_schema",
+          "name": "use_schema",
+          "line": 543,
+          "end_line": 551,
+          "has_body": true,
+          "signature": "pub fn use_schema(driver: DbDriver, schema: &str) -> Option<String>",
+          "body_sha256": "09049ccfab27acd0e7a274bb717d5c168290d4ed4d5c3500bcb93c568f5b14e8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "use_schema",
+          "is_test": false
+        },
+        {
+          "id": "L561:table_select",
+          "name": "table_select",
+          "line": 561,
+          "end_line": 584,
+          "has_body": true,
+          "signature": "pub(crate) fn table_select(\n    qualified_name: &str,\n    filter: Option<&str>,\n    sort: &[SortKey],\n    quote: impl Fn(&str) -> String,\n) -> String",
+          "body_sha256": "a0c8f30f01f6da1066edba907781d68643ccc0b9c02473bee26af11b687d8cfd",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "table_select",
+          "is_test": false
+        },
+        {
+          "id": "L587:table_page",
+          "name": "table_page",
+          "line": 587,
+          "end_line": 608,
+          "has_body": true,
+          "signature": "pub fn table_page(\n    driver: DbDriver,\n    schema: &str,\n    table: &str,\n    filter: Option<&str>,\n    sort: &[SortKey],\n    offset: u64,\n    limit: u64,\n) -> String",
+          "body_sha256": "86ee4d130b5fdc1c071b1d2c130cb9915e8ec7704d318222ba2ece8f93361138",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "table_page",
+          "is_test": false
+        },
+        {
+          "id": "L629:where_key",
+          "name": "where_key",
+          "line": 629,
+          "end_line": 637,
+          "has_body": true,
+          "signature": "fn where_key(driver: DbDriver, key: &[CellValue]) -> String",
+          "body_sha256": "5982fa491ee4bd5003cc906e528f232ca3e33ad691d76424b9955913eb280217",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "where_key",
+          "is_test": false
+        },
+        {
+          "id": "L641:edit_statement",
+          "name": "edit_statement",
+          "line": 641,
+          "end_line": 688,
+          "has_body": true,
+          "signature": "pub fn edit_statement(driver: DbDriver, schema: &str, table: &str, edit: &DbRowEdit) -> Result<String, String>",
+          "body_sha256": "556ffa3239aa1a3c09a6ab221406456037adb3940b33831b862d94d19fb3dfd0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "edit_statement",
+          "is_test": false
+        },
+        {
+          "id": "L691:sqlite_ddl",
+          "name": "sqlite_ddl",
+          "line": 691,
+          "end_line": 698,
+          "has_body": true,
+          "signature": "pub fn sqlite_ddl(schema: &str, name: &str) -> String",
+          "body_sha256": "3875842951ea36e03b4539a24f0ea5a17bdb155fcabaac0cfa9d9be9a464c266",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "sqlite_ddl",
+          "is_test": false
+        },
+        {
+          "id": "L701:postgres_relation",
+          "name": "postgres_relation",
+          "line": 701,
+          "end_line": 709,
+          "has_body": true,
+          "signature": "pub fn postgres_relation(schema: &str, name: &str) -> String",
+          "body_sha256": "903786707ca0f768375d36c07e9f36992a3033762c203dee7f3c6aaf8240f6b9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "postgres_relation",
+          "is_test": false
+        },
+        {
+          "id": "L712:postgres_ddl_columns",
+          "name": "postgres_ddl_columns",
+          "line": 712,
+          "end_line": 719,
+          "has_body": true,
+          "signature": "pub fn postgres_ddl_columns(oid: u32) -> String",
+          "body_sha256": "3cd12fefaf804ee5237c6f0e59ec6f060d56b1d4f9072e45cf8197d90b6a5c1f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "postgres_ddl_columns",
+          "is_test": false
+        },
+        {
+          "id": "L722:postgres_ddl_constraints",
+          "name": "postgres_ddl_constraints",
+          "line": 722,
+          "end_line": 727,
+          "has_body": true,
+          "signature": "pub fn postgres_ddl_constraints(oid: u32) -> String",
+          "body_sha256": "f6fbf1240012dcb3d596cbf28de41492b4459db1c3e02cd2c509c3b12ee40701",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "postgres_ddl_constraints",
+          "is_test": false
+        },
+        {
+          "id": "L730:postgres_ddl_indexes",
+          "name": "postgres_ddl_indexes",
+          "line": 730,
+          "end_line": 736,
+          "has_body": true,
+          "signature": "pub fn postgres_ddl_indexes(oid: u32) -> String",
+          "body_sha256": "5f6e2f7ed6e7c0d2e5c702cf655166201ff5e3c1852f745c15dbb69ab57839f5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "postgres_ddl_indexes",
+          "is_test": false
+        },
+        {
+          "id": "L741:postgres_ddl_grants",
+          "name": "postgres_ddl_grants",
+          "line": 741,
+          "end_line": 749,
+          "has_body": true,
+          "signature": "pub fn postgres_ddl_grants(oid: u32) -> String",
+          "body_sha256": "341c6097d49c634d1712c313681125a2bb53319c0add4bb9a5497ffd60683d30",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "postgres_ddl_grants",
+          "is_test": false
+        },
+        {
+          "id": "L752:postgres_ddl_triggers",
+          "name": "postgres_ddl_triggers",
+          "line": 752,
+          "end_line": 757,
+          "has_body": true,
+          "signature": "pub fn postgres_ddl_triggers(oid: u32) -> String",
+          "body_sha256": "ddce1de884e89193b023cd2eea491df6272fefb433c8570537e6805a0f382f5b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "postgres_ddl_triggers",
+          "is_test": false
+        },
+        {
+          "id": "L760:triggers",
+          "name": "triggers",
+          "line": 760,
+          "end_line": 793,
+          "has_body": true,
+          "signature": "pub fn triggers(driver: DbDriver, schema: &str, table: &str) -> String",
+          "body_sha256": "345e226cf0c2b95e789392a93c5e9eefa348df041d438926c550a721912e1527",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "triggers",
+          "is_test": false
+        },
+        {
+          "id": "L799:table_grants",
+          "name": "table_grants",
+          "line": 799,
+          "end_line": 815,
+          "has_body": true,
+          "signature": "pub fn table_grants(driver: DbDriver, schema: &str, table: &str) -> Option<String>",
+          "body_sha256": "8bd893cfda75c6615455dd27924d819e18447e02bf8ddafaafe7bf7bde50da76",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "table_grants",
+          "is_test": false
+        },
+        {
+          "id": "L818:sqlite_trigger_event",
+          "name": "sqlite_trigger_event",
+          "line": 818,
+          "end_line": 830,
+          "has_body": true,
+          "signature": "pub fn sqlite_trigger_event(sql: &str) -> (String, String)",
+          "body_sha256": "4c354cb9df1c530bf74c368aa548d5de9bde2391316b500e54c1d4ad1db37b5a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "sqlite_trigger_event",
+          "is_test": false
+        },
+        {
+          "id": "L835:postgres_legacy",
+          "name": "postgres_legacy",
+          "line": 835,
+          "end_line": 845,
+          "has_body": true,
+          "signature": "pub fn postgres_legacy(sql: &str) -> Option<String>",
+          "body_sha256": "af515eae1f3b7d816dfc09b7027f7dfea4a5bb5812b24dfedc6293f71ca467f9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "postgres_legacy",
+          "is_test": false
+        },
+        {
+          "id": "L848:routines",
+          "name": "routines",
+          "line": 848,
+          "end_line": 883,
+          "has_body": true,
+          "signature": "pub fn routines(driver: DbDriver, schema: &str) -> Option<String>",
+          "body_sha256": "ddf365240b844a1d5449132238e2072d1df35c0730d74b709babfbf9906651b0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "routines",
+          "is_test": false
+        },
+        {
+          "id": "L887:packages",
+          "name": "packages",
+          "line": 887,
+          "end_line": 896,
+          "has_body": true,
+          "signature": "pub fn packages(driver: DbDriver, schema: &str) -> Option<String>",
+          "body_sha256": "f1c5240ab95fd71a4cd5f70d82018b77da7dde6f109791c4a2d249489f5bc4d8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "packages",
+          "is_test": false
+        },
+        {
+          "id": "L899:package_ddl",
+          "name": "package_ddl",
+          "line": 899,
+          "end_line": 909,
+          "has_body": true,
+          "signature": "pub fn package_ddl(driver: DbDriver, schema: &str, name: &str, body: bool) -> Option<String>",
+          "body_sha256": "c932ce2d179ccefc92ed8c19614bba7ace76a998f619fa9eb05e5506627bc2e8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "package_ddl",
+          "is_test": false
+        },
+        {
+          "id": "L912:sequences",
+          "name": "sequences",
+          "line": 912,
+          "end_line": 929,
+          "has_body": true,
+          "signature": "pub fn sequences(driver: DbDriver, schema: &str) -> Option<String>",
+          "body_sha256": "160aae570eadc29b4e51cf07b8e16134fe2bc9aeebd91947cacfd924d2c0133f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "sequences",
+          "is_test": false
+        },
+        {
+          "id": "L933:object_ddl",
+          "name": "object_ddl",
+          "line": 933,
+          "end_line": 995,
+          "has_body": true,
+          "signature": "pub fn object_ddl(driver: DbDriver, schema: &str, kind: crate::DbObjectKind, name: &str) -> Option<(String, usize)>",
+          "body_sha256": "9b312fbd9602214e98aec69d3403479af4917226f6c136ba0ca4ccc9fbc27d6b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "object_ddl",
+          "is_test": false
+        },
+        {
+          "id": "L1018:postgres_table_ddl",
+          "name": "postgres_table_ddl",
+          "line": 1018,
+          "end_line": 1068,
+          "has_body": true,
+          "signature": "pub fn postgres_table_ddl(\n    schema: &str,\n    table: &str,\n    columns: &[DdlColumn],\n    constraints: &[(String, String)],\n    indexes: &[String],\n    extras: &DdlExtras,\n) -> String",
+          "body_sha256": "59c6d063a8afe73d8571630db2e37b80d76d13af03fa103140fff02dc5371c22",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "postgres_table_ddl",
+          "is_test": false
+        },
+        {
+          "id": "L1074:cv",
+          "name": "cv",
+          "line": 1074,
+          "end_line": 1076,
+          "has_body": true,
+          "signature": "fn cv(c: &str, v: Option<&str>) -> CellValue",
+          "body_sha256": "0e4ff9176039dbe2a47825b2d8d24d55e781cfeb01e4c9fe9f50e7bf1d5bc034",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::cv",
+          "is_test": true
+        },
+        {
+          "id": "L1079:quoting",
+          "name": "quoting",
+          "line": 1079,
+          "end_line": 1084,
+          "has_body": true,
+          "signature": "#[test]\n    fn quoting()",
+          "body_sha256": "6ea3008b4af846058c8041a76cfab174db4407fac3fa199ac88ea6f1eaaa7a15",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::quoting",
+          "is_test": true
+        },
+        {
+          "id": "L1087:comments_are_read_where_the_engine_keeps_them",
+          "name": "comments_are_read_where_the_engine_keeps_them",
+          "line": 1087,
+          "end_line": 1118,
+          "has_body": true,
+          "signature": "#[test]\n    fn comments_are_read_where_the_engine_keeps_them()",
+          "body_sha256": "ccccf65dfc066a27d3b8d03d73429c837109cdc8aa79a294f080a4eb4f837f56",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::comments_are_read_where_the_engine_keeps_them",
+          "is_test": true
+        },
+        {
+          "id": "L1121:clickhouse_escapes_backslashes_and_delimiters",
+          "name": "clickhouse_escapes_backslashes_and_delimiters",
+          "line": 1121,
+          "end_line": 1127,
+          "has_body": true,
+          "signature": "#[test]\n    fn clickhouse_escapes_backslashes_and_delimiters()",
+          "body_sha256": "279347d2b23a2e2ab731b24035a8df2171956dd99b7aebdd63161195ff36e8bf",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::clickhouse_escapes_backslashes_and_delimiters",
+          "is_test": true
+        },
+        {
+          "id": "L1130:clickhouse_metadata_preserves_types_defaults_and_nonunique_keys",
+          "name": "clickhouse_metadata_preserves_types_defaults_and_nonunique_keys",
+          "line": 1130,
+          "end_line": 1150,
+          "has_body": true,
+          "signature": "#[test]\n    fn clickhouse_metadata_preserves_types_defaults_and_nonunique_keys()",
+          "body_sha256": "dd0a75d76b2e75094925c7e116b348f9b61935f6472bc0442819e749dd13f503",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::clickhouse_metadata_preserves_types_defaults_and_nonunique_keys",
+          "is_test": true
+        },
+        {
+          "id": "L1153:clickhouse_has_no_foreign_key_trigger_or_schema_routine_catalogs",
+          "name": "clickhouse_has_no_foreign_key_trigger_or_schema_routine_catalogs",
+          "line": 1153,
+          "end_line": 1161,
+          "has_body": true,
+          "signature": "#[test]\n    fn clickhouse_has_no_foreign_key_trigger_or_schema_routine_catalogs()",
+          "body_sha256": "8d935c2bbff8e4aa52c5cd337a10d67fdd4b8c64466c67aa1eabd7a985413c37",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::clickhouse_has_no_foreign_key_trigger_or_schema_routine_catalogs",
+          "is_test": true
+        },
+        {
+          "id": "L1164:clickhouse_pages_quote_keys_and_fetch_one_extra_row",
+          "name": "clickhouse_pages_quote_keys_and_fetch_one_extra_row",
+          "line": 1164,
+          "end_line": 1170,
+          "has_body": true,
+          "signature": "#[test]\n    fn clickhouse_pages_quote_keys_and_fetch_one_extra_row()",
+          "body_sha256": "78b7a29b8e081120d17d6790910d5bcdef337a4250dd03cfde4c827799bc18e3",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::clickhouse_pages_quote_keys_and_fetch_one_extra_row",
+          "is_test": true
+        },
+        {
+          "id": "L1173:clickhouse_keys_never_enable_transactional_table_edits",
+          "name": "clickhouse_keys_never_enable_transactional_table_edits",
+          "line": 1173,
+          "end_line": 1184,
+          "has_body": true,
+          "signature": "#[test]\n    fn clickhouse_keys_never_enable_transactional_table_edits()",
+          "body_sha256": "e5b0514cac163dc87ca820941bf81956acc4bc0f8db2fd658fb50ddcc96ea65d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::clickhouse_keys_never_enable_transactional_table_edits",
+          "is_test": true
+        },
+        {
+          "id": "L1187:pages",
+          "name": "pages",
+          "line": 1187,
+          "end_line": 1198,
+          "has_body": true,
+          "signature": "#[test]\n    fn pages()",
+          "body_sha256": "ea4f2755f0ce9a38a97819df963b3df3ed210774bb688de7e68bde32273b9741",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::pages",
+          "is_test": true
+        },
+        {
+          "id": "L1201:edits",
+          "name": "edits",
+          "line": 1201,
+          "end_line": 1223,
+          "has_body": true,
+          "signature": "#[test]\n    fn edits()",
+          "body_sha256": "da0ca0e494b39d31a26188316fbb16007d8154426017b7651fa80ac77324c6c8",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::edits",
+          "is_test": true
+        },
+        {
+          "id": "L1226:postgres_lists_the_schemas_the_user_may_use",
+          "name": "postgres_lists_the_schemas_the_user_may_use",
+          "line": 1226,
+          "end_line": 1234,
+          "has_body": true,
+          "signature": "#[test]\n    fn postgres_lists_the_schemas_the_user_may_use()",
+          "body_sha256": "5f3e597eb8fb93dcd99579faf361612168ad0b1446f8d5aa15b3ee4946e2a891",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::postgres_lists_the_schemas_the_user_may_use",
+          "is_test": true
+        },
+        {
+          "id": "L1237:sqlserver_quoting_and_schema",
+          "name": "sqlserver_quoting_and_schema",
+          "line": 1237,
+          "end_line": 1248,
+          "has_body": true,
+          "signature": "#[test]\n    fn sqlserver_quoting_and_schema()",
+          "body_sha256": "55f007b3b89b2ae0fb7e7f4e17717e677c5a61e5b996184ea190c70f65ecc69c",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::sqlserver_quoting_and_schema",
+          "is_test": true
+        },
+        {
+          "id": "L1251:sqlserver_introspection_queries",
+          "name": "sqlserver_introspection_queries",
+          "line": 1251,
+          "end_line": 1259,
+          "has_body": true,
+          "signature": "#[test]\n    fn sqlserver_introspection_queries()",
+          "body_sha256": "9ccc61e61777fa3b6e2ebb40eb961c26a3a8d9186b660031da72f9d3ac8060f7",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::sqlserver_introspection_queries",
+          "is_test": true
+        },
+        {
+          "id": "L1264:sqlserver_catalog_names_keep_their_declared_case",
+          "name": "sqlserver_catalog_names_keep_their_declared_case",
+          "line": 1264,
+          "end_line": 1305,
+          "has_body": true,
+          "signature": "#[test]\n    fn sqlserver_catalog_names_keep_their_declared_case()",
+          "body_sha256": "53afa651219dd530ce5bfbb039d2b10f27eeab8b5abbb62d80b28bafe3e24a64",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::sqlserver_catalog_names_keep_their_declared_case",
+          "is_test": true
+        },
+        {
+          "id": "L1308:oracle_quoting_pages_and_current_schema",
+          "name": "oracle_quoting_pages_and_current_schema",
+          "line": 1308,
+          "end_line": 1323,
+          "has_body": true,
+          "signature": "#[test]\n    fn oracle_quoting_pages_and_current_schema()",
+          "body_sha256": "912760d576f2db757a52cc3cee9c3f0cbec11527c6b0e90db67cc13c4f17c038",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::oracle_quoting_pages_and_current_schema",
+          "is_test": true
+        },
+        {
+          "id": "L1326:oracle_introspection_queries",
+          "name": "oracle_introspection_queries",
+          "line": 1326,
+          "end_line": 1346,
+          "has_body": true,
+          "signature": "#[test]\n    fn oracle_introspection_queries()",
+          "body_sha256": "b3dd1dd96fd799f51508d3a778487e57e711938090cc08437945a2ff4b693a8d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::oracle_introspection_queries",
+          "is_test": true
+        },
+        {
+          "id": "L1349:oracle_edits_and_object_ddl",
+          "name": "oracle_edits_and_object_ddl",
+          "line": 1349,
+          "end_line": 1377,
+          "has_body": true,
+          "signature": "#[test]\n    fn oracle_edits_and_object_ddl()",
+          "body_sha256": "c3e1b27eedf7785f7f9014c6f60f823cc5facae6d7a848a973688917126e4c2b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::oracle_edits_and_object_ddl",
+          "is_test": true
+        },
+        {
+          "id": "L1380:sqlite_trigger_events",
+          "name": "sqlite_trigger_events",
+          "line": 1380,
+          "end_line": 1388,
+          "has_body": true,
+          "signature": "#[test]\n    fn sqlite_trigger_events()",
+          "body_sha256": "4aebfb8dd1ae747a331f42ce29cc8d85cfcde9d565752ed37515c19c7a4f9c8e",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::sqlite_trigger_events",
+          "is_test": true
+        },
+        {
+          "id": "L1391:schema_objects_per_dialect",
+          "name": "schema_objects_per_dialect",
+          "line": 1391,
+          "end_line": 1403,
+          "has_body": true,
+          "signature": "#[test]\n    fn schema_objects_per_dialect()",
+          "body_sha256": "814530366c0c7ab776619c8441c34548ccd73fdf7ed86b516c076e57931848bd",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::schema_objects_per_dialect",
+          "is_test": true
+        },
+        {
+          "id": "L1406:schema_switch_statement_per_dialect",
+          "name": "schema_switch_statement_per_dialect",
+          "line": 1406,
+          "end_line": 1417,
+          "has_body": true,
+          "signature": "#[test]\n    fn schema_switch_statement_per_dialect()",
+          "body_sha256": "b2cb9572cbf32ed709ace1a9067f41e7560d6751796d8a1de954b55a973fecfe",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::schema_switch_statement_per_dialect",
+          "is_test": true
+        },
+        {
+          "id": "L1420:postgres_ddl",
+          "name": "postgres_ddl",
+          "line": 1420,
+          "end_line": 1442,
+          "has_body": true,
+          "signature": "#[test]\n    fn postgres_ddl()",
+          "body_sha256": "c9c75c3316b479c6c105d3962b2e45ec9c00363f86c69cec025c3766d7f7ff2d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::postgres_ddl",
+          "is_test": true
+        },
+        {
+          "id": "L1445:postgres_ddl_rebuilds_comments_owner_grants_and_triggers",
+          "name": "postgres_ddl_rebuilds_comments_owner_grants_and_triggers",
+          "line": 1445,
+          "end_line": 1482,
+          "has_body": true,
+          "signature": "#[test]\n    fn postgres_ddl_rebuilds_comments_owner_grants_and_triggers()",
+          "body_sha256": "859ec30bab4f00b60333e9b401daf5a9e9ca68d12167d0689a7692a841532139",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::postgres_ddl_rebuilds_comments_owner_grants_and_triggers",
+          "is_test": true
+        },
+        {
+          "id": "L1485:snowflake_quotes_names_and_reads_its_information_schema",
+          "name": "snowflake_quotes_names_and_reads_its_information_schema",
+          "line": 1485,
+          "end_line": 1508,
+          "has_body": true,
+          "signature": "#[test]\n    fn snowflake_quotes_names_and_reads_its_information_schema()",
+          "body_sha256": "b2c2a0c24906fe458b2f6acfad13fe1c12db48965145c4855c15da9f1328ae59",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::snowflake_quotes_names_and_reads_its_information_schema",
+          "is_test": true
+        },
+        {
+          "id": "L1511:completion_reads_the_default_schema_without_the_shared_cap",
+          "name": "completion_reads_the_default_schema_without_the_shared_cap",
+          "line": 1511,
+          "end_line": 1537,
+          "has_body": true,
+          "signature": "#[test]\n    fn completion_reads_the_default_schema_without_the_shared_cap()",
+          "body_sha256": "d12da42efa8e500514d2a0de06cc54f5a12832af111f55cd8b75028a99dabbf0",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::completion_reads_the_default_schema_without_the_shared_cap",
+          "is_test": true
+        },
+        {
+          "id": "L1540:postgres_catalog_queries_run_on_older_servers",
+          "name": "postgres_catalog_queries_run_on_older_servers",
+          "line": 1540,
+          "end_line": 1567,
+          "has_body": true,
+          "signature": "#[test]\n    fn postgres_catalog_queries_run_on_older_servers()",
+          "body_sha256": "4ddc8894c5968a1994848cf1e19764b5581493d907a01531b54a6972741949ea",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            }
+          ],
+          "qualified_name": "tests::postgres_catalog_queries_run_on_older_servers",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L47:INTERNAL_DATABASES",
+          "name": "INTERNAL_DATABASES",
+          "kind": "const",
+          "line": 47,
+          "end_line": 47,
+          "attributes": [],
+          "signature": "pub const INTERNAL_DATABASES: &[&str] = &[\"rdsadmin\", \"azure_maintenance\", \"azure_sys\", \"cloudsqladmin\"]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "INTERNAL_DATABASES",
+          "is_test": false
+        },
+        {
+          "id": "L150:SNOWFLAKE_TYPE",
+          "name": "SNOWFLAKE_TYPE",
+          "kind": "const",
+          "line": 150,
+          "end_line": 152,
+          "attributes": [],
+          "signature": "const SNOWFLAKE_TYPE: &str = \"CASE WHEN data_type = 'NUMBER' THEN 'NUMBER(' || numeric_precision || ',' || numeric_scale || ')' \\\n     WHEN data_type = 'TEXT' THEN 'VARCHAR(' || character_maximum_length || ')' \\\n     WHEN data_type LIKE 'TIME%' THEN data_type || '(' || datetime_precision || ')' ELSE data_type END\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "SNOWFLAKE_TYPE",
+          "is_test": false
+        },
+        {
+          "id": "L320:CompletionScope",
+          "name": "CompletionScope",
+          "kind": "enum",
+          "line": 320,
+          "end_line": 327,
+          "attributes": [
+            "[derive(Debug,Clone,Copy,PartialEq,Eq)]"
+          ],
+          "signature": "#[derive(Debug, Clone, Copy, PartialEq, Eq)]\npub enum CompletionScope<'a>",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "CompletionScope",
+          "is_test": false
+        },
+        {
+          "id": "L330:COMPLETION_ROW_CAP",
+          "name": "COMPLETION_ROW_CAP",
+          "kind": "const",
+          "line": 330,
+          "end_line": 330,
+          "attributes": [],
+          "signature": "pub const COMPLETION_ROW_CAP: usize = 50_000",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "COMPLETION_ROW_CAP",
+          "is_test": false
+        },
+        {
+          "id": "L556:SortKey",
+          "name": "SortKey",
+          "kind": "struct",
+          "line": 556,
+          "end_line": 559,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbSortKey\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbSortKey\")]\npub struct SortKey",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "SortKey",
+          "is_test": false
+        },
+        {
+          "id": "L613:CellValue",
+          "name": "CellValue",
+          "kind": "struct",
+          "line": 613,
+          "end_line": 617,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbCellValue\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbCellValue\")]\npub struct CellValue",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "CellValue",
+          "is_test": false
+        },
+        {
+          "id": "L623:DbRowEdit",
+          "name": "DbRowEdit",
+          "kind": "enum",
+          "line": 623,
+          "end_line": 627,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(tag=\"kind\",rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(tag = \"kind\", rename_all = \"camelCase\")]\npub enum DbRowEdit",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "DbRowEdit",
+          "is_test": false
+        },
+        {
+          "id": "L998:DdlColumn",
+          "name": "DdlColumn",
+          "kind": "struct",
+          "line": 998,
+          "end_line": 1004,
+          "attributes": [],
+          "signature": "pub struct DdlColumn",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "DdlColumn",
+          "is_test": false
+        },
+        {
+          "id": "L1008:DdlExtras",
+          "name": "DdlExtras",
+          "kind": "struct",
+          "line": 1008,
+          "end_line": 1015,
+          "attributes": [
+            "[derive(Default)]"
+          ],
+          "signature": "#[derive(Default)]\npub struct DdlExtras",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "DdlExtras",
+          "is_test": false
+        },
+        {
+          "id": "L1071:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 1071,
+          "end_line": 1568,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        },
+        {
+          "id": "L1277:COLUMNS",
+          "name": "COLUMNS",
+          "kind": "const",
+          "line": 1277,
+          "end_line": 1293,
+          "attributes": [],
+          "signature": "const COLUMNS: [&str; 15] = [\n            \"information_schema\",\n            \"schema_name\",\n            \"table_name\",\n            \"table_schema\",\n            \"table_type\",\n            \"column_name\",\n            \"data_type\",\n            \"is_nullable\",\n            \"column_default\",\n            \"constraint_name\",\n            \"constraint_type\",\n            \"ordinal_position\",\n            \"routine_name\",\n            \"routine_type\",\n            \"routine_schema\",\n        ]",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1071
+            },
+            {
+              "kind": "function",
+              "name": "sqlserver_catalog_names_keep_their_declared_case",
+              "line": 1264
+            }
+          ],
+          "qualified_name": "tests::sqlserver_catalog_names_keep_their_declared_case::COLUMNS",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! SQL text generation per dialect: quoting, introspection queries, table",
+          "sha256": "9d4d965b4f63f63f43e35992628a5247d20197766690e5e15d182bf32778368f"
+        },
+        {
+          "id": 2,
+          "line": 2,
+          "end_line": 2,
+          "kind": "line",
+          "text": "//! pages and row edits. Pure functions, so they are unit-tested without a server.",
+          "sha256": "813ccdf7724f2339721e1caf525dc6d2d7f8ae840c4714352c1630112528e5f1"
+        },
+        {
+          "id": 3,
+          "line": 37,
+          "end_line": 37,
+          "kind": "line",
+          "text": "/// PostgreSQL databases one can connect to; template databases only with `templates`.",
+          "sha256": "dc3208f5a0cf699576dc2ed2a75fee28252077237f529ff5910be55f3f55d914"
+        },
+        {
+          "id": 4,
+          "line": 46,
+          "end_line": 46,
+          "kind": "line",
+          "text": "/// Databases of managed services that their users cannot use (hidden unless connected to).",
+          "sha256": "c335839fbf8737ddcbb667d70f742c755a051b3596a67d61f76ca5f3b564c4fb"
+        },
+        {
+          "id": 5,
+          "line": 49,
+          "end_line": 49,
+          "kind": "line",
+          "text": "/// Databases available to this login; offline/restoring databases cannot be selected.",
+          "sha256": "e3b2d7e529798552439e9d477a5c685ffdc03c49fd556920784aa908b2a92e33"
+        },
+        {
+          "id": 6,
+          "line": 62,
+          "end_line": 62,
+          "kind": "line",
+          "text": "// `information_schema.schemata` lists only owned schemas before PostgreSQL 10 (and on servers",
+          "sha256": "6c3693c629869e6e14afafc7faa6504a5ef885241010c2dd7450b66d86a97064"
+        },
+        {
+          "id": 7,
+          "line": 63,
+          "end_line": 63,
+          "kind": "line",
+          "text": "// built on such a core): a read-only account would see none. Any schema it may use is listed.",
+          "sha256": "6e99a038e23fedcaa25220b7db124e211b3d631fc03fc128bfeb3401f9dec495"
+        },
+        {
+          "id": 8,
+          "line": 98,
+          "end_line": 98,
+          "kind": "line",
+          "text": "/// Rows: `name, kind, comment` where kind is `table`, `view` or `materialized view`.",
+          "sha256": "667700ee145b009ff8edf9c7e1b380fd0bc645097e7d9ec109c04ae1613fd275"
+        },
+        {
+          "id": 9,
+          "line": 149,
+          "end_line": 149,
+          "kind": "line",
+          "text": "/// A Snowflake column type with its size, from `information_schema.columns`.",
+          "sha256": "668d3d2e420c5fbee1f1e524dbd521f57f6fba322be288ac436ea821ac202902"
+        },
+        {
+          "id": 10,
+          "line": 154,
+          "end_line": 154,
+          "kind": "line",
+          "text": "/// Rows: `name, type, nullable (YES/NO or 0/1), default, is_pk (0/1)`, and the column's",
+          "sha256": "92110929584070a33ba7d577ad9ed64757ee9d7a77406fd0bfa6e85c4d4f6247"
+        },
+        {
+          "id": 11,
+          "line": 155,
+          "end_line": 155,
+          "kind": "line",
+          "text": "/// comment on the engines that keep one (PostgreSQL, MySQL, Oracle, ClickHouse).",
+          "sha256": "74ff4d6370881c47552a76d5404730150f1e829f1f73177a2c67f1733967ad46"
+        },
+        {
+          "id": 12,
+          "line": 217,
+          "end_line": 217,
+          "kind": "line",
+          "text": "/// One row, one column: the table's comment (`NULL` or empty for none). `None` for the",
+          "sha256": "4629924a1993abaf7c94d5d165bf731ece7bd387b9569458c6ec8706b7180c2f"
+        },
+        {
+          "id": 13,
+          "line": 218,
+          "end_line": 218,
+          "kind": "line",
+          "text": "/// engines whose comments the IDE doesn't read here (Snowflake reads it with `SHOW`).",
+          "sha256": "09c5489c1aa4d7bf3c98de1851f43d346602d9eca3b0d1a9238489bfc53136c5"
+        },
+        {
+          "id": 14,
+          "line": 226,
+          "end_line": 226,
+          "kind": "line",
+          "text": "// A view's `table_comment` is the word `VIEW`.",
+          "sha256": "263e9a7f8632e3cf103739e0c468e4ee21f2ce8d7b09ed1eac5275c3febb011a"
+        },
+        {
+          "id": 15,
+          "line": 239,
+          "end_line": 239,
+          "kind": "line",
+          "text": "/// One row: `owner, tablespace, access method, storage options (name=value per line),",
+          "sha256": "64d1cfdc7667a87383c5b06d9c00d2fef3466c9d8ab59d4420fd375490bac7f3"
+        },
+        {
+          "id": 16,
+          "line": 240,
+          "end_line": 240,
+          "kind": "line",
+          "text": "/// partition key, persistence (p/u/t)` of a table. `None` for the engines whose tables have none",
+          "sha256": "09abed999482f8d7d48165ad220df9ac57b76f0d4eed962237feb58b409a2367"
+        },
+        {
+          "id": 17,
+          "line": 241,
+          "end_line": 241,
+          "kind": "line",
+          "text": "/// of these the IDE reads (all but PostgreSQL).",
+          "sha256": "b8de8a5cbe22a14bd7473a1054280550e5f9d5479a9e19ae79761e2fd070e301"
+        },
+        {
+          "id": 18,
+          "line": 245,
+          "end_line": 245,
+          "kind": "line",
+          "text": "// `reltablespace` 0 is the database's default tablespace; the TOAST table's options are",
+          "sha256": "78d372a72d427e5aaa7886f36e0f1010939a7e6ccfeb65ae6611ee01951df64f"
+        },
+        {
+          "id": 19,
+          "line": 246,
+          "end_line": 246,
+          "kind": "line",
+          "text": "// set as `toast.name`.",
+          "sha256": "66bd2350e0d72712277793a91655f1f5cffa4ebf9500d6fc2373886f1f5465d6"
+        },
+        {
+          "id": 20,
+          "line": 262,
+          "end_line": 262,
+          "kind": "line",
+          "text": "/// Rows: `index name, unique (0/1), column, key` (one row per indexed column, in order); `key` is",
+          "sha256": "33e04e81a38ea88d1d5378481c0eebc16fdc7b77b630d59f3783fda768ffaf1a"
+        },
+        {
+          "id": 21,
+          "line": 263,
+          "end_line": 263,
+          "kind": "line",
+          "text": "/// `p` for the primary key's index, `u` for a unique constraint's, NULL otherwise (ClickHouse: absent).",
+          "sha256": "7cbe18aeabcfc151542540acaadfe7f4d5622d9df2b0e31c576d7aa078e9a0ec"
+        },
+        {
+          "id": 22,
+          "line": 264,
+          "end_line": 264,
+          "kind": "line",
+          "text": "// Key columns are paired from one series up to `max_index_keys` (the server's INDEX_MAX_KEYS, the",
+          "sha256": "3289bede51828268464aa1546bada2b6fcb4b541431769f2a2f15269968c1bcc"
+        },
+        {
+          "id": 23,
+          "line": 265,
+          "end_line": 265,
+          "kind": "line",
+          "text": "// most columns an index or key has): unlike a series per catalog row, it lets the planner find the",
+          "sha256": "d8fba06d9f65a2da5b7b901ce92f32e8b4f66ffb1f954aa4138a12d028e161ab"
+        },
+        {
+          "id": 24,
+          "line": 266,
+          "end_line": 266,
+          "kind": "line",
+          "text": "// table's rows through the catalog's index first.",
+          "sha256": "6525d0c97db7566e929d76452a53a6f0a326b91913befeed06012d01dfa6b708"
+        },
+        {
+          "id": 25,
+          "line": 318,
+          "end_line": 318,
+          "kind": "line",
+          "text": "/// Which schemas a [`completion_columns`] query reads.",
+          "sha256": "046219ab40e3824e151d0dfcaa04ec56577b8e99c0fae252c33f3bcbcb0eb4c8"
+        },
+        {
+          "id": 26,
+          "line": 321,
+          "end_line": 321,
+          "kind": "line",
+          "text": "/// Every non-system schema, capped at [`COMPLETION_ROW_CAP`] rows.",
+          "sha256": "606dff7ad984470237ec73d781989163007a793e917e0138bbf20c4c0e5f644a"
+        },
+        {
+          "id": 27,
+          "line": 323,
+          "end_line": 323,
+          "kind": "line",
+          "text": "/// One schema, in full.",
+          "sha256": "4291588f606979d8c935be6c912f8cf0958def6e40c2628870e350d5d299e92c"
+        },
+        {
+          "id": 28,
+          "line": 325,
+          "end_line": 325,
+          "kind": "line",
+          "text": "/// Every non-system schema but this one, capped at [`COMPLETION_ROW_CAP`] rows.",
+          "sha256": "a5db706c70b8e919a04a3c0614ac2103b75b42373b82d38d0fe96fddab83846e"
+        },
+        {
+          "id": 29,
+          "line": 329,
+          "end_line": 329,
+          "kind": "line",
+          "text": "/// Rows a [`CompletionScope::All`] or [`CompletionScope::Except`] query returns at most.",
+          "sha256": "f66b7317f176ccdb9c91335935a7ab6661ec854faeacb863b305a9a9cf509b39"
+        },
+        {
+          "id": 30,
+          "line": 332,
+          "end_line": 332,
+          "kind": "line",
+          "text": "/// Rows: `schema, table, kind (table/view), column, type, nullable (YES/NO), is_pk (0/1), has_default (0/1)`",
+          "sha256": "2d7dc0b1b705cc669416ea90cbdc69f83cf7c3b46335885c5614bcccb682946d"
+        },
+        {
+          "id": 31,
+          "line": 333,
+          "end_line": 333,
+          "kind": "line",
+          "text": "/// for SQL completion, grouped by table in column order.",
+          "sha256": "761a3738979e1083df7c243bec7726bc64fe63321076c71ddffc6ddbb80dc0cb"
+        },
+        {
+          "id": 32,
+          "line": 440,
+          "end_line": 440,
+          "kind": "line",
+          "text": "/// Rows: `schema, table, constraint, column, ref schema, ref table, ref column`",
+          "sha256": "9c733e0372a76d790723cfb891445761a01b9c0668a82b63e8c778020eb3ffae"
+        },
+        {
+          "id": 33,
+          "line": 441,
+          "end_line": 441,
+          "kind": "line",
+          "text": "/// (one row per column pair, in key order). SQLite leaves the ref column NULL",
+          "sha256": "15091ae8dd72c6c6f45b76be457a36c1cbe8e91e53b53088cab290467139704a"
+        },
+        {
+          "id": 34,
+          "line": 442,
+          "end_line": 442,
+          "kind": "line",
+          "text": "/// when the key references the primary key implicitly.",
+          "sha256": "94e05d2f6c8f1944836f0679a62ea28f0e5a56a946a45edc317a388f82838d42"
+        },
+        {
+          "id": 35,
+          "line": 495,
+          "end_line": 495,
+          "kind": "line",
+          "text": "/// [`foreign_keys`] rows of one table.",
+          "sha256": "2be5fc7f37a5349f8d0175247e08fa227f76a62b48d856579e0a00fcf5f98f30"
+        },
+        {
+          "id": 36,
+          "line": 525,
+          "end_line": 525,
+          "kind": "line",
+          "text": "/// The schema unqualified names resolve to (`None`: always `main`).",
+          "sha256": "0927e8dcf6f7e9e7f4d8d4e1f9da58ed764dfcc8be835f49eae89e89005706fd"
+        },
+        {
+          "id": 37,
+          "line": 532,
+          "end_line": 532,
+          "kind": "line",
+          "text": "// The login's default schema; the database is the console's target (IDEA's `database.schema`).",
+          "sha256": "c2f9ccf5265286d27c4140341bcc8f78d4d65c99b2aca628ac2bb31b3a64ac88"
+        },
+        {
+          "id": 38,
+          "line": 539,
+          "end_line": 539,
+          "kind": "line",
+          "text": "/// The statement that makes unqualified names resolve in `schema` on the",
+          "sha256": "adfee937819129db50e6ca4dcca38d702d85e09514ba85a7869fc28ad7244279"
+        },
+        {
+          "id": 39,
+          "line": 540,
+          "end_line": 540,
+          "kind": "line",
+          "text": "/// connection that runs it (a query console's active schema; `None`: the driver",
+          "sha256": "95c142fb3ccb72beff87f81a01ec4ee6b0013a9e8c52ceaa92c23bcebc3c1475"
+        },
+        {
+          "id": 40,
+          "line": 541,
+          "end_line": 541,
+          "kind": "line",
+          "text": "/// has no schema to switch — SQLite's `main`, ClickHouse's `USE` differs, and SQL Server",
+          "sha256": "612ed369821c59305303e778f90bb3448cf1c37265658354e6ad071acfcdfc73"
+        },
+        {
+          "id": 41,
+          "line": 542,
+          "end_line": 542,
+          "kind": "line",
+          "text": "/// cannot change a session's default schema, so its console schema only scopes resolution).",
+          "sha256": "ef633334c067ab4fd27312fe721005748f2df9b3e39d75448bacc1b71963a1db"
+        },
+        {
+          "id": 42,
+          "line": 586,
+          "end_line": 586,
+          "kind": "line",
+          "text": "/// One page of a table: `limit + 1` rows so the caller knows whether more exist.",
+          "sha256": "36db3d2925d7a467a573a46c7035e783b8ac9bbcd17fed7b3c41e075e20c55df"
+        },
+        {
+          "id": 43,
+          "line": 615,
+          "end_line": 615,
+          "kind": "line",
+          "text": "/// `None` is SQL NULL.",
+          "sha256": "e23f21f1f6917927616a3142b2bd6deb6e6a01d6443b55fc8495d6da9ea98413"
+        },
+        {
+          "id": 44,
+          "line": 619,
+          "end_line": 619,
+          "kind": "line",
+          "text": "/// A pending change of the table editor. `key` identifies the row: its primary",
+          "sha256": "92c05e2d95d82524eb5a55aa1c4d0003e236fc9b3f4dec1a5a46b36badb145ef"
+        },
+        {
+          "id": 45,
+          "line": 620,
+          "end_line": 620,
+          "kind": "line",
+          "text": "/// key columns with their original values.",
+          "sha256": "9eb1b73bedcd5b97732af04b3a32abf5e455139635625f013ead9426732c10b2"
+        },
+        {
+          "id": 46,
+          "line": 639,
+          "end_line": 639,
+          "kind": "line",
+          "text": "/// The DML statement for `edit`. Values are written as quoted literals, which",
+          "sha256": "193f2a2ee8f9544251c1522b3068b8c2294a005a0709b062f922628a05809573"
+        },
+        {
+          "id": 47,
+          "line": 640,
+          "end_line": 640,
+          "kind": "line",
+          "text": "/// every supported database coerces to the column type.",
+          "sha256": "2e1f4a72534c764baeca5a5a9a4233842eaca83aaf6f026609fa4b95797905ff"
+        },
+        {
+          "id": 48,
+          "line": 669,
+          "end_line": 669,
+          "kind": "line",
+          "text": "// Oracle has no DEFAULT VALUES; without columns there is nothing to insert.",
+          "sha256": "5970225e731476bdc947b69c986242240ba5285432ddd49e46fbfc4bb22b7e75"
+        },
+        {
+          "id": 49,
+          "line": 690,
+          "end_line": 690,
+          "kind": "line",
+          "text": "/// Rows: `sql` — the statements that created a SQLite table or view, then its indexes and triggers.",
+          "sha256": "06814985fae232c771922d0344878e1ec45ec9d9b4c5945bee202744b4935ad4"
+        },
+        {
+          "id": 50,
+          "line": 700,
+          "end_line": 700,
+          "kind": "line",
+          "text": "/// Rows: `oid, relkind, owner, comment` of a PostgreSQL relation.",
+          "sha256": "69ae189a9be316df6743a41e520702c3f8614bc90dd325fb04578aa8ac166d60"
+        },
+        {
+          "id": 51,
+          "line": 711,
+          "end_line": 711,
+          "kind": "line",
+          "text": "/// Rows: `name, type, not null (0/1), default, comment` of relation `oid`.",
+          "sha256": "680abe6c42afa641e7554a89dccab877d2bb38836ba258315ad818ceaf98da95"
+        },
+        {
+          "id": 52,
+          "line": 721,
+          "end_line": 721,
+          "kind": "line",
+          "text": "/// Rows: `name, definition` of the constraints of relation `oid` (primary key first).",
+          "sha256": "d1f9a3d644e34e5e8394b857bcfad033f83b8a42c346fcd8bb003c5086589012"
+        },
+        {
+          "id": 53,
+          "line": 729,
+          "end_line": 729,
+          "kind": "line",
+          "text": "/// Rows: `CREATE INDEX …` of relation `oid`, except the indexes behind constraints.",
+          "sha256": "852619d02674bd4f92f06629b0dc86e6ef6f608fcd8a548d0e2238fc9ea506c1"
+        },
+        {
+          "id": 54,
+          "line": 738,
+          "end_line": 738,
+          "kind": "line",
+          "text": "/// Rows: `grantee` (`PUBLIC` for everyone), privileges (`insert, select`), grantable (0/1) of",
+          "sha256": "daac4bc05ceed5e809a6c9907f25f0b593b5698ab39358c5f2f025034fe01c4a"
+        },
+        {
+          "id": 55,
+          "line": 739,
+          "end_line": 739,
+          "kind": "line",
+          "text": "/// the privileges relation `oid` grants beyond its owner's. A relation whose ACL was never",
+          "sha256": "d5e705dfe22cb295c1fe6d525b85bc64e632c9e062f20b2d9ffade47d0e11773"
+        },
+        {
+          "id": 56,
+          "line": 740,
+          "end_line": 740,
+          "kind": "line",
+          "text": "/// changed (`relacl` null) grants none.",
+          "sha256": "5486d9e5c0c895e5d585f433e13a0e99c82ae81b70465055bf8ce4d1f53bdb01"
+        },
+        {
+          "id": 57,
+          "line": 751,
+          "end_line": 751,
+          "kind": "line",
+          "text": "/// Rows: `CREATE TRIGGER …` of the user triggers of relation `oid`.",
+          "sha256": "4c00e8ca0c9b6cb0314a0b29ddc246c4b3b72d54a9ef0affa81d5ce1802034d5"
+        },
+        {
+          "id": 58,
+          "line": 759,
+          "end_line": 759,
+          "kind": "line",
+          "text": "/// Rows: `name, timing, events` of the triggers of a table (SQLite: `name, sql`).",
+          "sha256": "fc00a3606fac251c0666fe402a76a2e1756c6f2094bcf642935d874d27ea6208"
+        },
+        {
+          "id": 59,
+          "line": 795,
+          "end_line": 795,
+          "kind": "line",
+          "text": "/// `grantee, grantor, privilege, grantable` rows of `table`'s object privileges, for the",
+          "sha256": "eff18699973cdde876a513e874b7f9120ad88385b5a12e3d33130d887eabe176"
+        },
+        {
+          "id": 60,
+          "line": 796,
+          "end_line": 796,
+          "kind": "line",
+          "text": "/// engines whose catalog keeps them per table: PostgreSQL's ACL (its implicit owner",
+          "sha256": "07b0fd06f9db3c2240fc517ba88cf34fef5cfece83f772df38b09211c6ea5aea"
+        },
+        {
+          "id": 61,
+          "line": 797,
+          "end_line": 797,
+          "kind": "line",
+          "text": "/// privileges when `relacl` is null) and MySQL's `TABLE_PRIVILEGES` (no grantor). `None`",
+          "sha256": "7bd6c36ee1eaf32070055d3fec05ad3563fccb6eeda002f6f882b9835fa670e1"
+        },
+        {
+          "id": 62,
+          "line": 798,
+          "end_line": 798,
+          "kind": "line",
+          "text": "/// for the other engines, which then run no query.",
+          "sha256": "a4347ab35c5e9da9d9ee74cd49e8ea7943dfb8e5afdcaef913c23710cb6698fc"
+        },
+        {
+          "id": 63,
+          "line": 817,
+          "end_line": 817,
+          "kind": "line",
+          "text": "/// `before`, `insert` of SQLite's `CREATE TRIGGER name BEFORE INSERT ON …` (its catalog keeps only the text).",
+          "sha256": "b76f72440a462efaf4a5b102ded9bafee412793098b3dee583873ad41c79060b"
+        },
+        {
+          "id": 64,
+          "line": 832,
+          "end_line": 832,
+          "kind": "line",
+          "text": "/// PostgreSQL catalog query `sql` of this module for servers whose catalog predates a column",
+          "sha256": "0f95a5f33d543f81cdba890833c2fb41e7d1e6706443c653e5fc00dbd79fde81"
+        },
+        {
+          "id": 65,
+          "line": 833,
+          "end_line": 833,
+          "kind": "line",
+          "text": "/// it reads: PostgreSQL before 11 (`prokind`), and the servers built on an older PostgreSQL",
+          "sha256": "a1ecd30336a12f7493f2b6f83f5228673b0c6211fdf07d3db46cbcfda27a54cc"
+        },
+        {
+          "id": 66,
+          "line": 834,
+          "end_line": 834,
+          "kind": "line",
+          "text": "/// (openGauss, GaussDB). `None` when it reads none.",
+          "sha256": "a6a0427b21f76757f6404a459f03e8c96de7070dd151bccd9fa14ae3649cf68b"
+        },
+        {
+          "id": 67,
+          "line": 839,
+          "end_line": 839,
+          "kind": "line",
+          "text": "// Table access methods (PostgreSQL 12) and partitioned tables (10).",
+          "sha256": "ee72dfffad5c593a5f74d883dc3172d83e7ba081c9b2114cb926a9418102e497"
+        },
+        {
+          "id": 68,
+          "line": 847,
+          "end_line": 847,
+          "kind": "line",
+          "text": "/// Rows: `name, kind (function/procedure), arguments, result` of a schema's routines (none in SQLite).",
+          "sha256": "03eb65c42feb88477465468e249caea39ec8c041092d4dd5b4c889f22f7b5567"
+        },
+        {
+          "id": 69,
+          "line": 852,
+          "end_line": 852,
+          "kind": "line",
+          "text": "// Functions of extensions are left out, as in IDEA.",
+          "sha256": "71cf4e4ba70725db51af79b8feb3c2215dffae0a3a42962af0a7385330d7c8b5"
+        },
+        {
+          "id": 70,
+          "line": 885,
+          "end_line": 885,
+          "kind": "line",
+          "text": "/// Rows: `name` of a schema's packages (Oracle only; their procedures and functions are not",
+          "sha256": "171ee134772988814b366f3d914aaa469db5f537dcdfd401ab4253721de69e8a"
+        },
+        {
+          "id": 71,
+          "line": 886,
+          "end_line": 886,
+          "kind": "line",
+          "text": "/// listed separately, as in IDEA).",
+          "sha256": "d70f88da5970b5d6eb954d24fea96f132f3d938622a80e599362eda6f64c7985"
+        },
+        {
+          "id": 72,
+          "line": 898,
+          "end_line": 898,
+          "kind": "line",
+          "text": "/// The statement reading a package's specification (`body` false) or body as DDL.",
+          "sha256": "0fdff1e0917ca204bffc60c8bc245a1a3f9652ff0b08f631342e3936c853e380"
+        },
+        {
+          "id": 73,
+          "line": 911,
+          "end_line": 911,
+          "kind": "line",
+          "text": "/// Rows: `name, data type` of a schema's sequences (PostgreSQL, Oracle).",
+          "sha256": "64c0d7abee567b93996f3fb095bdb7f48275ae47dc0344cad5afd9472c80e93d"
+        },
+        {
+          "id": 74,
+          "line": 922,
+          "end_line": 922,
+          "kind": "line",
+          "text": "// Every sequence is numeric; ALL_SEQUENCES has no data_type column before 18c.",
+          "sha256": "c760467a78212761701c6614d7c79e6969c65f39ba6502a3a6ea6f0a16f7f5ba"
+        },
+        {
+          "id": 75,
+          "line": 931,
+          "end_line": 931,
+          "kind": "line",
+          "text": "/// The statement reading the definition of a routine (a row per overload), trigger",
+          "sha256": "8a281c8e4b9d2089ec052ff7c0c5a92889c4d29e0ad63b3cf09ba2435e79b1e1"
+        },
+        {
+          "id": 76,
+          "line": 932,
+          "end_line": 932,
+          "kind": "line",
+          "text": "/// or sequence, and the column that holds it.",
+          "sha256": "9a1d14102bdb5531e9c3757da0561c60e67f62c475b8ba83efdc3b16ab11492d"
+        },
+        {
+          "id": 77,
+          "line": 997,
+          "end_line": 997,
+          "kind": "line",
+          "text": "/// A column of [`postgres_table_ddl`].",
+          "sha256": "320208c3d42154a1eb9c8757549e51e579c7ed17d3375fc01fdbbb6a68c935fb"
+        },
+        {
+          "id": 78,
+          "line": 1006,
+          "end_line": 1006,
+          "kind": "line",
+          "text": "/// What [`postgres_table_ddl`] adds after `create table` so the script rebuilds the table.",
+          "sha256": "1ab6578a9847386605ff91e70136579d3d79b62bbe754d77223d6fda01f98d7c"
+        },
+        {
+          "id": 79,
+          "line": 1011,
+          "end_line": 1011,
+          "kind": "line",
+          "text": "/// `grantee` (`PUBLIC` for everyone), privileges (`insert, select`), with grant option.",
+          "sha256": "0f3e1a59433d947123116b1729f0789b5414a38c9725a704941e13d9a44e27c7"
+        },
+        {
+          "id": 80,
+          "line": 1013,
+          "end_line": 1013,
+          "kind": "line",
+          "text": "/// `CREATE TRIGGER …` statements.",
+          "sha256": "a64e16798cf041f3db3d5e5eefbf3b614ad30b2c5afd333feedef12ae18d43f7"
+        },
+        {
+          "id": 81,
+          "line": 1017,
+          "end_line": 1017,
+          "kind": "line",
+          "text": "/// `create table` of a PostgreSQL table from its catalog (the server has no `SHOW CREATE`).",
+          "sha256": "df85416e6375e8250bf95defae162e92948c46edf7e7862e80b72b158eaeb62e"
+        },
+        {
+          "id": 82,
+          "line": 1043,
+          "end_line": 1043,
+          "kind": "line",
+          "text": "// The order a script runs in: comments, owner and privileges, then indexes and triggers.",
+          "sha256": "99d441763480edf1c36d02699580c906b4b293ab52031573bbbdd071d9980532"
+        },
+        {
+          "id": 83,
+          "line": 1097,
+          "end_line": 1097,
+          "kind": "line",
+          "text": "// Completion (the hover card of a table or column) carries them too, as the ninth field.",
+          "sha256": "b3c45f54a79bae90eda477abe51e251370ba209a7830ac32e43d0784ecddf758"
+        },
+        {
+          "id": 84,
+          "line": 1261,
+          "end_line": 1261,
+          "kind": "line",
+          "text": "/// Under a case-sensitive or binary collation, catalog names only resolve as declared:",
+          "sha256": "96e064c3558c4c23d1cf20053111958457eba8d908753bb1d5e76d7f38bbb648"
+        },
+        {
+          "id": 85,
+          "line": 1262,
+          "end_line": 1262,
+          "kind": "line",
+          "text": "/// `INFORMATION_SCHEMA` views and their columns in upper case, `sys` views in lower case.",
+          "sha256": "091871f38acbd5bca6589ee1f2981c5ae680260326df9f69332b29f6a4163216"
+        },
+        {
+          "id": 86,
+          "line": 1414,
+          "end_line": 1414,
+          "kind": "line",
+          "text": "// Single-schema (SQLite) and not-yet-supported drivers: no dropdown, no switch.",
+          "sha256": "6fc5c5b21525ee48878cd925da664ed27bcf68ab49eb079d100b47d19407502f"
+        },
+        {
+          "id": 87,
+          "line": 1512,
+          "end_line": 1512,
+          "kind": "line",
+          "text": "// #6118: 5,000+ tables in one Oracle schema overflowed the shared cap, so tables",
+          "sha256": "9570a245e1236f0bbe5faa1f6c6fc32fee06a3370f30e3fe0931dc539120d973"
+        },
+        {
+          "id": 88,
+          "line": 1513,
+          "end_line": 1513,
+          "kind": "line",
+          "text": "// sorting last had no columns.",
+          "sha256": "c2a75f510c5e886a562bc0e7e0c6cb0cf75cacaef8bee86c374d348d23d1e643"
+        },
+        {
+          "id": 89,
+          "line": 1542,
+          "end_line": 1542,
+          "kind": "line",
+          "text": "// Neither LATERAL (9.3), WITH ORDINALITY (9.4) nor attidentity (10) in any metadata query:",
+          "sha256": "f4306822415ea43aeb4d3dc0d640bb48d6dbcfdb1669040af7abed0f3b998db0"
+        },
+        {
+          "id": 90,
+          "line": 1543,
+          "end_line": 1543,
+          "kind": "line",
+          "text": "// openGauss / GaussDB parse 9.2's grammar and catalog. `prokind` (11) has its legacy rerun.",
+          "sha256": "1194a62332fbb10007c49c8d390b9f3aa0fe842abf210e761f63e1b81304a6bb"
+        }
+      ]
     }
   ]
 }

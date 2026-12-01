@@ -30,6 +30,7 @@ the source being translated.
 | 13 | `crates/ide-host/src/ops/vcs/commands.rs` | 123,955 | 3,450 | `vcscommands` |
 | 14 | `crates/ide-core/src/settings.rs` | 120,074 | 2,792 | `coresettings` |
 | 15 | `crates/ide-dap/src/lib.rs` | 114,616 | 2,618 | `dapmanager` |
+| 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
 
 Ranks 10 and later use the exact recorded baseline checkout.
 Only completed ports listed above are registered in the audit and build driver.
@@ -37,6 +38,19 @@ Only completed ports listed above are registered in the audit and build driver.
 Exact source snapshots are committed under `reference/` and identified by
 path and SHA-256 in `rust_ports.json`. The implementation is V; these Rust files
 are provenance for review and do not participate in the build.
+
+## Database SQL
+
+`dbsql` generates catalog queries, completion queries, paginated reads, row
+edits, and DDL using each driver's quoting and syntax. Its public dialect and
+object enums preserve the Rust variants. JDBC clients can supply their own
+identifier quoter to `table_select`. The other JDBC catalog paths belong to the
+driver's metadata API, as in the Rust source.
+
+The module has no external placeholders. It is callable independently of the
+unported database manager and does not open connections. The caller owns
+generated SQL. By-value string arguments transfer ownership. Row-edit, DDL
+extras, and completion scope records are explicitly borrowed.
 
 ## Agent manager
 

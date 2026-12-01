@@ -39,6 +39,7 @@ SOURCES = (
     ("vcscommands", 13, "crates/ide-host/src/ops/vcs/commands.rs", "reference/ide_host_ops_vcs_commands.rs"),
     ("coresettings", 14, "crates/ide-core/src/settings.rs", "reference/ide_core_settings.rs"),
     ("dapmanager", 15, "crates/ide-dap/src/lib.rs", "reference/ide_dap_lib.rs"),
+    ("dbsql", 36, "crates/ide-db/src/sql.rs", "reference/ide_db_sql.rs"),
 )
 MANIFEST = ROOT / "rust_ports.json"
 # The user explicitly excluded web UI and requested native ui2. These reviewed
@@ -187,7 +188,19 @@ def scan(source: str, language: str = "rust") -> tuple[list[Token], list[dict]]:
                 cursor = quoted(cursor if char == '"' else cursor + 1, '"')
                 tokens.append(Token(source[start:cursor], start, cursor, line_at(start), "literal"))
                 continue
-        elif char in "'\"`" or char == "r" and source[cursor + 1:cursor + 2] in {"'", '"'}:
+        elif char == "'":
+            match = IDENT.match(source, cursor + 1)
+            if match and (
+                (source[cursor - 1:cursor] == "&" and re.match(r"\s+(?:\[\]|[A-Za-z_])", source[match.end():]))
+                or (source[cursor - 1:cursor] == "[" and source[match.end():match.end() + 2] == "](")
+            ):
+                cursor = match.end()
+                tokens.append(Token(source[start:cursor], start, cursor, line_at(start), "lifetime"))
+                continue
+            cursor = quoted(cursor, char)
+            tokens.append(Token(source[start:cursor], start, cursor, line_at(start), "literal"))
+            continue
+        elif char in "\"`" or char == "r" and source[cursor + 1:cursor + 2] in {"'", '"'}:
             raw = char == "r"
             position = cursor + 1 if raw else cursor
             cursor = quoted(position, source[position], raw)
@@ -436,7 +449,7 @@ def v_symbols(source: str) -> list[dict]:
             receiver = None
             if cursor < len(tokens) and tokens[cursor].text == "(":
                 close = paired[cursor]
-                # A named lifetime is not the receiver type: (&^a PluginApi)
+                # A named lifetime is not the receiver type: (&'a PluginApi)
                 # must index PluginApi.id rather than a.id. Walk tokens rather
                 # than editing text so comments/strings cannot affect it.
                 receiver_tokens = tokens[cursor + 1:close]

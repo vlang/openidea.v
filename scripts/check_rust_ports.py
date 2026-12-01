@@ -37,6 +37,7 @@ MODULES = (
     "vcscommands",
     "coresettings",
     "dapmanager",
+    "dbsql",
 )
 OWNERSHIP_PREFIXES = {
     "agentmanager": "agent",
@@ -53,6 +54,7 @@ OWNERSHIP_PREFIXES = {
     "vcscommands": "vcscommands",
     "coresettings": "coresettings",
     "dapmanager": "dapmanager",
+    "dbsql": "dbsql",
 }
 NEGATIVE = {
     "agent_moved_prompt": ("use of moved value", "`prompt.text`"),
@@ -89,6 +91,8 @@ NEGATIVE = {
     "coresettings_without_ownership": ("coresettings requires v -ownership",),
     "dapmanager_moved_config": ("use of moved value", "`config.name`"),
     "dapmanager_without_ownership": ("dapmanager requires v -ownership",),
+    "dbsql_moved_query_input": ("use of moved value", "`table`"),
+    "dbsql_without_ownership": ("dbsql requires v -ownership",),
 }
 LIMITATIONS = {
     "plugin_move_borrowed_window": ("borrowed",),

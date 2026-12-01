@@ -1,0 +1,16 @@
+module main
+
+import dbsql
+
+fn main() {
+	table := 'entries'.to_owned()
+	assert dbsql.table_page(.postgres, 'public', table.clone(), none, [], 0, 10) ==
+		'SELECT * FROM "public"."entries" LIMIT 11 OFFSET 0'
+	assert table == 'entries'
+
+	scope := dbsql.CompletionScope(dbsql.Only{schema: 'public'.to_owned()})
+	first := dbsql.completion_columns(.postgres, &scope)
+	second := dbsql.completion_columns(.postgres, &scope)
+	assert first == second
+	assert second.contains("AND n.nspname = 'public'")
+}

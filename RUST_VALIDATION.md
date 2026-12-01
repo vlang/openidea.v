@@ -1,5 +1,20 @@
 # Validation of ranked Rust sources
 
+## Rank 36
+
+The `dbsql` port was checked on macOS using V 0.5.2 at
+`675daad7e308485b49b6dee6b499df8dc628dcc0` with
+`-ownership -no-skip-unused`.
+
+- All 38 production functions, 24 embedded tests, and their fixture helper
+  have native targets in the source audit.
+- The native build and smoke program passed. All 24 tests also passed with
+  `-gc none`.
+- The positive ownership fixture ran. The two negative fixtures rejected
+  reuse of an owned input after a move and compiling without ownership.
+- A differential run against the pinned Rust source returned byte-identical
+  text for 220 cases across the seven SQL dialects.
+
 ## Current completed ports
 
 The completed ports at ranks 13, 14, 15 were checked from the integrated main

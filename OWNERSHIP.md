@@ -2,7 +2,7 @@
 
 The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
-`vcscommands`, `coresettings`, `dapmanager` modules require **`v -ownership`**.
+`vcscommands`, `coresettings`, `dapmanager`, and `dbsql` modules require **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
 a compile error when the ownership build option is absent. The ordinary core
@@ -12,9 +12,10 @@ The implementation was reviewed against the
 [official V ownership guide](https://github.com/vlang/v/blob/master/doc/ownership.md),
 including the guide at revision
 [`c23cc1e8421aef547fe555768709e7408c9e2eea`](https://github.com/vlang/v/blob/c23cc1e8421aef547fe555768709e7408c9e2eea/doc/ownership.md).
-The pinned compiler remains `f8d1a90af9e56cb7b3bac851071e6b8845ef38ed`; the
-owned-value, aggregate, borrowing, and cloning rules used here are supported by
-that compiler and exercised by the committed contract checks.
+The current compiler revision is `675daad7e308485b49b6dee6b499df8dc628dcc0`.
+Explicit lifetime parameters use `['a]` and borrowed types use `&'a T`.
+The committed contract checks exercise value moves, aggregate ownership,
+borrowing, and cloning.
 
 ## Concrete mapping
 
