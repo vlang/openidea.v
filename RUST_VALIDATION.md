@@ -157,6 +157,61 @@ The registered report is written to ignored
 `bin/rust_ports/all_jdtls_results.json`; the module README records the
 sanitizer commands.
 
+## Rank 28
+
+The build planner/runner passed its complete registered gate on Linux with
+unmodified V 0.5.2 at `675daad7e308485b49b6dee6b499df8dc628dcc0`, GCC, and
+`-ownership -no-skip-unused -no-parallel`. Whole-production checking, the full
+native build, smoke program, runtime suite and positive ownership fixture
+passed. Both negative fixtures produced only their intended moved-plan-field
+and missing-ownership diagnostics.
+
+The same final 31-function runtime suite passed with `-gc none`, GCC
+AddressSanitizer and `ASAN_OPTIONS=detect_leaks=0:halt_on_error=1`, with an empty
+runtime log. Leak freedom is not established. The optional real-Go integration
+case retained its availability skip because this environment has no Go
+compiler; all deterministic Go planning cases ran. Real Unix shell processes
+exercise streaming, active cancellation, closing and error handling.
+
+Coverage includes the embedded source tests and regressions for linked project
+scope, Maven reactor launch dependencies and merged selections, Go workspace
+members and invalid UTF-8, path/canonicalization failures, CMake argument
+ordering, UTF-16 diagnostic columns, source-path aliases, parser final flush,
+severity-independent deduplication, fallback errors, exact event/result JSON,
+repeated borrowed encoding and action-owner lifetimes across cloned plans.
+Single owning scopes and explicit snapshots resolve the pinned compiler's
+nested cleanup and temporary-result lifetime hazards without compiler changes.
+
+Platform-independent tests cover Windows drive/UNC components and the pinned
+`dunce` 1.0.5 canonical-prefix rules, including reserved names and UTF-16 limits.
+The Windows whole-production ownership check also passed. All selected-source
+canonicalization routes use the same fallible native helper; optional callers
+retain absence on failure. Windows runtime behavior was not exercised.
+
+Mapping freshness, native formatting and the full registered source audit
+passed. All 81 functions, 13 non-module declarations and 113 comments are
+accounted for, with no module-specific audit warnings. Four explicit imported
+boundaries retain the unselected parser, incremental Maven narrowing,
+project-structure action and process contracts. Tests use a deterministic
+parser fixture; live build-system/parser integration and a full IDE launch are
+not established. The native process implementation covers Unix, while Windows
+system-code-page decoding requires a process adapter.
+
+Reproduce from the repository root with writable `TMPDIR` and `VMODULES`:
+
+```sh
+python3 scripts/check_rust_ports.py --v /path/to/v \
+  --vflags='-cc gcc -no-parallel' --mode all --modules javacompile
+python3 scripts/generate_javacompile_mapping.py --check
+python3 scripts/audit_rust_ports.py
+```
+
+The registered report is written to ignored
+`bin/rust_ports/all_javacompile_results.json`. The exact pinned source and
+unchanged `top100.txt` are retained. See
+[`javacompile/README.md`](javacompile/README.md) for native service contracts,
+ownership details and the sanitizer reproduction command.
+
 ## Rank 31
 
 The managed-tool port passed its whole-production ownership check, full native

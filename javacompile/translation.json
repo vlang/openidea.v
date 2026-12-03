@@ -1,0 +1,1141 @@
+{
+  "source": "crates/ide-build/src/compile/mod.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_sha256": "f7139468ad745ab4cacc073b0bb62db9e9c248dedfa8432ab14dfb20da574edb",
+  "source_counts": {
+    "functions": 81,
+    "function_bodies": 81,
+    "abstract_functions": 0,
+    "test_functions": 25,
+    "production_functions": 56,
+    "nested_functions": 2,
+    "comments": 113,
+    "declarations": {
+      "const": 1,
+      "enum": 3,
+      "mod": 10,
+      "struct": 9
+    }
+  },
+  "ownership": "Requires v -ownership. Plans, events and diagnostics own their snapshots; inputs are borrowed. Action payloads retain explicit Arc owners, process instances own and close child/pipe resources, and cancellation shares the existing javacbuild Atomic token. Source-model indices borrow a live Maven model instead of escaping references from option extraction.",
+  "functions": [
+    {
+      "rust_id": "L88:new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "new_step"
+        }
+      ]
+    },
+    {
+      "rust_id": "L100:action",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "action_step"
+        }
+      ]
+    },
+    {
+      "rust_id": "L106:cmake",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "cmake_step"
+        }
+      ]
+    },
+    {
+      "rust_id": "L111:display",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "BuildStep.display"
+        }
+      ]
+    },
+    {
+      "rust_id": "L185:has",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/planning_d_ownership.v",
+          "symbol": "has"
+        }
+      ]
+    },
+    {
+      "rust_id": "L189:detect_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/planning_d_ownership.v",
+          "symbol": "detect_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L213:subdir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/paths_d_ownership.v",
+          "symbol": "subdir"
+        },
+        {
+          "file": "javacompile/paths_d_ownership.v",
+          "symbol": "components"
+        },
+        {
+          "file": "javacompile/paths_d_ownership.v",
+          "symbol": "path_components"
+        }
+      ],
+      "notes": "The shared native component parser preserves platform roots/prefixes and a leading relative dot. normalize enables the source's resolvable-parent removal, while subdir retains parent components after joining."
+    },
+    {
+      "rust_id": "L217:rel_str",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/paths_d_ownership.v",
+          "symbol": "rel_str"
+        }
+      ]
+    },
+    {
+      "rust_id": "L222:ancestors_within",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/paths_d_ownership.v",
+          "symbol": "ancestors_within"
+        }
+      ]
+    },
+    {
+      "rust_id": "L231:plan",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/planning_d_ownership.v",
+          "symbol": "plan"
+        },
+        {
+          "file": "javacompile/planning_d_ownership.v",
+          "symbol": "plan_with"
+        },
+        {
+          "file": "javacompile/paths_d_ownership.v",
+          "symbol": "path_file_name"
+        }
+      ],
+      "notes": "The ordinary entry point uses the explicit missing incremental-narrowing adapter; plan_with accepts the imported module-cache engine. Detection, precedence, scopes and all system planning decisions remain native."
+    },
+    {
+      "rust_id": "L304:maven_steps",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/planning_d_ownership.v",
+          "symbol": "maven_steps"
+        },
+        {
+          "file": "javacompile/planning_d_ownership.v",
+          "symbol": "MavenRecipe.step"
+        }
+      ],
+      "notes": "MavenRecipe represents the source-local step closure, including command options, JaCoCo flags, environment and goals; the imported narrowing engine receives that exact recipe."
+    },
+    {
+      "rust_id": "L373:gradle_steps",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/planning_d_ownership.v",
+          "symbol": "gradle_steps"
+        }
+      ]
+    },
+    {
+      "rust_id": "L383:gradle_step",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/planning_d_ownership.v",
+          "symbol": "gradle_step"
+        }
+      ]
+    },
+    {
+      "rust_id": "L405:cargo_steps",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/planning_d_ownership.v",
+          "symbol": "cargo_steps"
+        }
+      ]
+    },
+    {
+      "rust_id": "L428:cmake_steps",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/planning_d_ownership.v",
+          "symbol": "cmake_steps"
+        }
+      ]
+    },
+    {
+      "rust_id": "L469:go_steps",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/planning_d_ownership.v",
+          "symbol": "go_steps"
+        },
+        {
+          "file": "javacompile/planning_d_ownership.v",
+          "symbol": "read_work_modules"
+        },
+        {
+          "file": "javacompile/canonical_d_ownership.v",
+          "symbol": "canonical_path"
+        },
+        {
+          "file": "javacompile/canonical_d_ownership.v",
+          "symbol": "simplify_windows_canonical"
+        }
+      ]
+    },
+    {
+      "rust_id": "L495:go_module_steps",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/planning_d_ownership.v",
+          "symbol": "go_module_steps"
+        }
+      ]
+    },
+    {
+      "rust_id": "L507:has_build_script",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/planning_d_ownership.v",
+          "symbol": "has_build_script"
+        }
+      ]
+    },
+    {
+      "rust_id": "L516:dotnet_target",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/planning_d_ownership.v",
+          "symbol": "dotnet_target"
+        }
+      ]
+    },
+    {
+      "rust_id": "L527:dotnet_steps",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/planning_d_ownership.v",
+          "symbol": "dotnet_steps"
+        }
+      ]
+    },
+    {
+      "rust_id": "L541:ts_steps",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/planning_d_ownership.v",
+          "symbol": "ts_steps"
+        }
+      ]
+    },
+    {
+      "rust_id": "L566:new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/paths_d_ownership.v",
+          "symbol": "new_path_map"
+        }
+      ]
+    },
+    {
+      "rust_id": "L571:resolve",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/paths_d_ownership.v",
+          "symbol": "PathMap.resolve"
+        }
+      ]
+    },
+    {
+      "rust_id": "L590:normalize",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/paths_d_ownership.v",
+          "symbol": "normalize"
+        },
+        {
+          "file": "javacompile/paths_d_ownership.v",
+          "symbol": "components"
+        },
+        {
+          "file": "javacompile/paths_d_ownership.v",
+          "symbol": "path_components"
+        }
+      ],
+      "notes": "The shared native component parser preserves platform roots/prefixes and a leading relative dot. normalize enables the source's resolvable-parent removal, while subdir retains parent components after joining."
+    },
+    {
+      "rust_id": "L612:line",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/diagnostics_d_ownership.v",
+          "symbol": "Lines.line"
+        }
+      ]
+    },
+    {
+      "rust_id": "L621:utf16_col",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/diagnostics_d_ownership.v",
+          "symbol": "utf16_col"
+        }
+      ]
+    },
+    {
+      "rust_id": "L642:identifier_len",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/diagnostics_d_ownership.v",
+          "symbol": "identifier_len"
+        }
+      ]
+    },
+    {
+      "rust_id": "L657:resolve",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/diagnostics_d_ownership.v",
+          "symbol": "resolve"
+        }
+      ]
+    },
+    {
+      "rust_id": "L681:progress_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/run_d_ownership.v",
+          "symbol": "progress_of"
+        },
+        {
+          "file": "javacompile/run_d_ownership.v",
+          "symbol": "word_progress"
+        }
+      ]
+    },
+    {
+      "rust_id": "L697:run",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/run_d_ownership.v",
+          "symbol": "run"
+        },
+        {
+          "file": "javacompile/run_d_ownership.v",
+          "symbol": "emit_raws"
+        },
+        {
+          "file": "javacompile/run_d_ownership.v",
+          "symbol": "emit_error"
+        }
+      ],
+      "notes": "The typed process stream replaces the imported callback pump; native source-local sequencing preserves parser finish/error precedence, event order, shared deduplication, fallback errors and cancellation."
+    },
+    {
+      "rust_id": "L832:new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/diagnostics_d_ownership.v",
+          "symbol": "new_xcodebuild_messages"
+        }
+      ]
+    },
+    {
+      "rust_id": "L844:feed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/diagnostics_d_ownership.v",
+          "symbol": "XcodebuildMessages.feed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L859:finish",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/diagnostics_d_ownership.v",
+          "symbol": "XcodebuildMessages.finish"
+        }
+      ]
+    },
+    {
+      "rust_id": "L864:resolve",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/diagnostics_d_ownership.v",
+          "symbol": "XcodebuildMessages.resolve"
+        }
+      ]
+    },
+    {
+      "rust_id": "L887:diagnostics",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/diagnostics_d_ownership.v",
+          "symbol": "diagnostics"
+        }
+      ]
+    },
+    {
+      "rust_id": "L892:diagnostics_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/diagnostics_d_ownership.v",
+          "symbol": "diagnostics_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L913:has_non_java_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "has_non_java_sources"
+        }
+      ]
+    },
+    {
+      "rust_id": "L914:walk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "walk_non_java"
+        }
+      ]
+    },
+    {
+      "rust_id": "L928:reactor_projects",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "reactor_projects"
+        }
+      ],
+      "notes": "Stable borrowed-model indices represent the source's borrowed project references; callers retain the model throughout traversal and materialize owned output paths."
+    },
+    {
+      "rust_id": "L943:maven_build_step",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "maven_build_step"
+        }
+      ]
+    },
+    {
+      "rust_id": "L947:gradle_build_step",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "gradle_build_step"
+        }
+      ]
+    },
+    {
+      "rust_id": "L952:maven_reactor_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "maven_reactor_dir"
+        }
+      ],
+      "notes": "Stable borrowed-model indices represent the source's borrowed project references; callers retain the model throughout traversal and materialize owned output paths."
+    },
+    {
+      "rust_id": "L957:reactor_projects_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "reactor_projects_of"
+        }
+      ],
+      "notes": "Stable borrowed-model indices represent the source's borrowed project references; callers retain the model throughout traversal and materialize owned output paths."
+    },
+    {
+      "rust_id": "L964:maven_reactor",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "maven_reactor"
+        }
+      ],
+      "notes": "Stable borrowed-model indices represent the source's borrowed project references; callers retain the model throughout traversal and materialize owned output paths."
+    },
+    {
+      "rust_id": "L970:maven_launch_projects",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "maven_launch_projects"
+        }
+      ],
+      "notes": "Stable borrowed-model indices represent the source's borrowed project references; callers retain the model throughout traversal and materialize owned output paths."
+    },
+    {
+      "rust_id": "L1006:launch_has_non_java_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "launch_has_non_java_sources"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1016:launch_plan",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "launch_plan"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1037:launch_reactor",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "launch_reactor"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1043:merged_launch_plan",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "merged_launch_plan"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1085:build_for_launch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "build_for_launch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1100:build_for_launches",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "build_for_launches"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1139:maven_launch_output_dirs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "maven_launch_output_dirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1152:launch_required_class_dirs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "launch_required_class_dirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1153:has_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "has_sources"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1183:maven_output_dirs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "maven_output_dirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1192:launch_class_dirs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/launch_d_ownership.v",
+          "symbol": "launch_class_dirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1211:go_workspace_build_commands_compile_members_with_local_dependencies",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_go_workspace_build_commands_compile_members_with_local_dependencies"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1243:go_workspace_builds_every_use_module",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_go_workspace_builds_every_use_module"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1296:independent_gradle_builds_keep_their_launchers_and_task_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_independent_gradle_builds_keep_their_launchers_and_task_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1368:absolute_linked_roots_build_the_project_and_external_source_module",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_absolute_linked_roots_build_the_project_and_external_source_module"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1408:xcodebuild_messages_once_per_build",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_xcodebuild_messages_once_per_build"
+        }
+      ],
+      "notes": "A deterministic fixture supplies the unselected output parser; the selected Xcode message lifecycle, deduplication, terminal-result and symlink mapping are exercised against real temporary files."
+    },
+    {
+      "rust_id": "L1440:xcodebuild_messages_stop_at_the_build_result",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_xcodebuild_messages_stop_at_the_build_result"
+        }
+      ],
+      "notes": "A deterministic fixture supplies the unselected output parser; the selected Xcode message lifecycle, deduplication, terminal-result and symlink mapping are exercised against real temporary files."
+    },
+    {
+      "rust_id": "L1461:xcodebuild_paths_through_a_symlink_map_to_the_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_xcodebuild_paths_through_a_symlink_map_to_the_project"
+        }
+      ],
+      "notes": "A deterministic fixture supplies the unselected output parser; the selected Xcode message lifecycle, deduplication, terminal-result and symlink mapping are exercised against real temporary files."
+    },
+    {
+      "rust_id": "L1477:launch_dirs_use_one_separator",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_launch_dirs_use_one_separator"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1498:write",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "write"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1505:maven_compile_steps_skip_jacoco_but_artifacts_do_not",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_maven_compile_steps_skip_jacoco_but_artifacts_do_not"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1521:plans_per_build_system",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_plans_per_build_system"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1717:columns_become_utf16",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_columns_become_utf16"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1728:resolves_a_member_build_s_workspace_relative_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_resolves_a_member_build_s_workspace_relative_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1746:resolves_paths_against_cwd_and_canonical_root",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_resolves_paths_against_cwd_and_canonical_root"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1774:runs_a_failing_build_and_reports_messages",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_runs_a_failing_build_and_reports_messages"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1814:push",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "Events.push"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1818:kinds",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "Events.kinds"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1824:reactor_model",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "reactor_model"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1866:mixed_launch_detection_follows_only_reactor_dependencies",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_mixed_launch_detection_follows_only_reactor_dependencies"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1905:maven_launch_steps_use_reactor_settings_and_launch_scope",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_maven_launch_steps_use_reactor_settings_and_launch_scope"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1957:launches_of_one_reactor_merge_into_one_module_selection",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_launches_of_one_reactor_merge_into_one_module_selection"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1998:external_launch_returns_upstream_outputs_and_blocks_failure_or_cancellation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_external_launch_returns_upstream_outputs_and_blocks_failure_or_cancellation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2056:non_java_launch_class_dirs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_non_java_launch_class_dirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2079:polyglot_root_targets_selected_subproject_or_combines_sibling_builds",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_polyglot_root_targets_selected_subproject_or_combines_sibling_builds"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2139:go_directory_target_builds_that_package_without_stepping_to_parent",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "test_go_directory_target_builds_that_package_without_stepping_to_parent"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L43:DIAGNOSTICS_SOURCE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "diagnostics_source"
+        }
+      ]
+    },
+    {
+      "rust_id": "L47:BuildKind",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "BuildKind"
+        },
+        {
+          "file": "javacompile/wire_d_ownership.v",
+          "symbol": "build_kind_json"
+        },
+        {
+          "file": "javacompile/wire_d_ownership.v",
+          "symbol": "decode_build_kind"
+        }
+      ]
+    },
+    {
+      "rust_id": "L58:BuildSystem",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "BuildSystem"
+        },
+        {
+          "file": "javacompile/wire_d_ownership.v",
+          "symbol": "build_system_json"
+        },
+        {
+          "file": "javacompile/wire_d_ownership.v",
+          "symbol": "decode_build_system"
+        }
+      ]
+    },
+    {
+      "rust_id": "L75:BuildStep",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "BuildStep"
+        }
+      ]
+    },
+    {
+      "rust_id": "L124:BuildPlan",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "BuildPlan"
+        }
+      ]
+    },
+    {
+      "rust_id": "L134:BuildMessage",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "BuildMessage"
+        },
+        {
+          "file": "javacompile/wire_d_ownership.v",
+          "symbol": "message_json"
+        },
+        {
+          "file": "javacompile/wire_d_ownership.v",
+          "symbol": "decode_message"
+        }
+      ]
+    },
+    {
+      "rust_id": "L145:BuildEvent",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "BuildEvent"
+        },
+        {
+          "file": "javacompile/wire_d_ownership.v",
+          "symbol": "event_json"
+        },
+        {
+          "file": "javacompile/wire_d_ownership.v",
+          "symbol": "decode_event"
+        }
+      ]
+    },
+    {
+      "rust_id": "L173:BuildResult",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "BuildResult"
+        },
+        {
+          "file": "javacompile/wire_d_ownership.v",
+          "symbol": "result_json"
+        },
+        {
+          "file": "javacompile/wire_d_ownership.v",
+          "symbol": "decode_result"
+        }
+      ]
+    },
+    {
+      "rust_id": "L560:PathMap",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/paths_d_ownership.v",
+          "symbol": "PathMap"
+        }
+      ]
+    },
+    {
+      "rust_id": "L607:Lines",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/diagnostics_d_ownership.v",
+          "symbol": "Lines"
+        }
+      ]
+    },
+    {
+      "rust_id": "L820:XcodebuildMessages",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/diagnostics_d_ownership.v",
+          "symbol": "XcodebuildMessages"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1077:LaunchBuild",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "LaunchBuild"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1811:Events",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javacompile/compile_test.v",
+          "symbol": "Events"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "compile::parse::OutputParser",
+      "reason": "The compiler-output dialect parsers are in the unselected compile/parse.rs sibling.",
+      "behavior": "ParserFactory creates a stateful native parser exposing exact optional console output, raw messages and finish semantics. MissingParser reports unavailable before a command starts; fixtures are explicitly test-only.",
+      "targets": [
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "ParserFactory"
+        },
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "OutputParser"
+        },
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "MissingParser.new_parser"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "compile::modules::narrowed_maven_steps",
+      "reason": "Module-scoped incremental cache/fingerprint planning is implemented in the unselected modules.rs sibling.",
+      "behavior": "MavenNarrowing receives the source-native MavenRecipe and cancellation token; present-empty steps differ from no narrowing. MissingMavenNarrowing fails explicitly when cache-aware incremental planning is requested.",
+      "targets": [
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "MavenNarrowing"
+        },
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "MissingMavenNarrowing.narrowed_maven_steps"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "compile::structure::Action",
+      "reason": "Project-structure file/archive actions are defined by the unselected structure.rs sibling.",
+      "behavior": "Action supplies display and cancellable run operations through an explicitly owned Arc context. The selected BuildStep and run implementations own title snapshots and retain exact action failure/event behavior.",
+      "targets": [
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "Action"
+        },
+        {
+          "file": "javacompile/types_d_ownership.v",
+          "symbol": "ActionCell"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::process::run_bounded",
+      "reason": "The upstream process pump is a separate source file; ProcessFactory is its typed streaming boundary.",
+      "behavior": "NativeProcessFactory executes real argv with childprocess environments and process groups, bounded lines/capture and cancellation. A platform provider may replace it; no source-local build decisions are delegated.",
+      "targets": [
+        {
+          "file": "javacompile/process_d_ownership.v",
+          "symbol": "ProcessFactory"
+        },
+        {
+          "file": "javacompile/process_d_ownership.v",
+          "symbol": "BuildProcess"
+        },
+        {
+          "file": "javacompile/process_d_ownership.v",
+          "symbol": "NativeProcessFactory.start"
+        }
+      ]
+    }
+  ],
+  "comment_ledger": "javacompile/source_comments.v"
+}

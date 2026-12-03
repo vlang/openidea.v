@@ -48,6 +48,7 @@ SOURCES = (
     ("sdkdiscover", 25, "crates/ide-sdk/src/discover.rs", "reference/ide_sdk_discover.rs"),
     ("dbconn", 26, "crates/ide-db/src/conn.rs", "reference/ide_db_conn.rs"),
     ("jdtls", 27, "crates/ide-lsp/src/jdtls.rs", "reference/ide_lsp_jdtls.rs"),
+    ("javacompile", 28, "crates/ide-build/src/compile/mod.rs", "reference/ide_build_compile_mod.rs"),
     ("toolsmanager", 31, "crates/ide-tools/src/lib.rs", "reference/ide_tools_lib.rs"),
     ("dbsql", 36, "crates/ide-db/src/sql.rs", "reference/ide_db_sql.rs"),
     ("lspconvert", 57, "crates/ide-lsp/src/convert.rs", "reference/ide_lsp_convert.rs"),

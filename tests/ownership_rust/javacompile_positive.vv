@@ -1,0 +1,21 @@
+module main
+
+import javacompile
+
+fn consume(plan javacompile.BuildPlan) { assert plan.steps[0].args.len == 2 }
+
+fn main() {
+ root := '/project'
+ program := 'compiler'
+ step := javacompile.new_step(&program, &['a', 'b'], &root, .gcc)
+ plan := javacompile.BuildPlan{title: 'project'.to_owned(), steps: [step]}
+ consume(plan.clone())
+ assert plan.title == 'project'
+ assert plan.steps[0].args == ['a', 'b']
+ mut cancel := javacompile.new_cancellation_token()
+ defer { cancel.drop() }
+ mut peer := cancel.clone()
+ defer { peer.drop() }
+ peer.cancel()
+ assert cancel.is_cancelled()
+}

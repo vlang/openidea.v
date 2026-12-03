@@ -1,0 +1,11 @@
+module main
+
+import javacompile
+
+fn consume(plan javacompile.BuildPlan) { println(plan.title) }
+
+fn main() {
+ plan := javacompile.BuildPlan{title: 'project'.to_owned()}
+ consume(plan)
+ println(plan.title)
+}

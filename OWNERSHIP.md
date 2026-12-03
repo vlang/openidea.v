@@ -5,7 +5,7 @@ The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`
 `vcscommands`, `coresettings`, `dapmanager`, `tomcatrun`, `vcsrepo`, `dbmanager`,
 `vfswatch`, `vcswrite`, `sdkhost`, `sdkdiscover`, `dbconn`, `jdtls`, `dbsql`,
 `gradlemodel`, `childprocess`, `languageregistry`, `runimport`, `toolregistry`,
-`gitcli`, `pluginsandbox`, `javacbuild`, and `toolsmanager` modules require
+`gitcli`, `pluginsandbox`, `javacbuild`, `javacompile`, and `toolsmanager` modules require
 **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
@@ -262,6 +262,30 @@ shared manager lifetime. The `dbmanager_moved_sources` fixture requires rejectio
 of source-list reuse after transfer; `dbmanager_without_ownership` requires the
 module's ownership-mode diagnostic. Runtime tests also check final callback-owner
 release, weak keep-alive lifetime, ordered history and concurrent invalidation.
+
+## Build plan ownership
+
+The rank 28 `javacompile` port gives plans, steps, messages and launch results
+owned strings and collections. Models, parser factories, event sinks and
+paths are borrowed for each operation. A step retains its project action in an
+explicit Arc; cloned plans preserve that owner until the final plan releases
+it. Native processes close pipes and release child resources on completion,
+error or cancellation. Cancellation clones retain the existing `javacbuild`
+shared atomic owner.
+
+Maven traversal uses stable indices into the caller's live model instead of
+references extracted from temporary optional values. Returned narrowed steps
+are explicitly cloned before their temporary result is destroyed. Borrowed
+wire and diagnostic options clone their string payloads inline. Owning strings
+in workfile parsing, Maven selection and progress parsing have explicit single
+scopes, avoiding duplicate cleanup from nested early returns in the pinned
+compiler without disabling ownership checks.
+
+The positive fixture consumes a cloned plan and retains its original nested
+arguments, then checks shared cancellation. The moved-plan fixture requires
+the specific `plan.title` diagnostic; the import-only fixture requires the
+missing-ownership guard. Runtime tests additionally verify action-owner
+release, exactly-once process close and repeated borrowed serialization.
 
 ## Managed tool ownership
 

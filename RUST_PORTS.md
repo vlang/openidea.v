@@ -39,6 +39,7 @@ the source being translated.
 | 25 | `crates/ide-sdk/src/discover.rs` | 93,390 | 2,103 | `sdkdiscover` |
 | 26 | `crates/ide-db/src/conn.rs` | 92,295 | 2,202 | `dbconn` |
 | 27 | `crates/ide-lsp/src/jdtls.rs` | 91,685 | 1,941 | `jdtls` |
+| 28 | `crates/ide-build/src/compile/mod.rs` | 91,422 | 2,165 | `javacompile` |
 | 31 | `crates/ide-tools/src/lib.rs` | 87,914 | 1,981 | `toolsmanager` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
 | 57 | `crates/ide-lsp/src/convert.rs` | 72,606 | 1,746 | `lspmanager` |
@@ -307,6 +308,33 @@ quietly presenting an incomplete discovery result as an empty installation
 list. Source-local filesystem, naming and version-query functions can be used
 independently. See [`sdkdiscover/README.md`](sdkdiscover/README.md) for the
 API, platform-specific behavior and exact mappings.
+
+## Build planning and execution
+
+`javacompile` translates rank 28's build planner and runner. It selects the
+source's Maven, Gradle, .NET, Cargo, Go, TypeScript and CMake routes; retains
+linked-project and module scope; validates Go workspace members; and preserves
+Maven reactor selection, launch dependencies and output-directory ordering.
+Existing `maven`, `gradlemodel`, `javacbuild` and `childprocess` modules supply
+their already-translated types and primitives.
+
+Execution preserves action and command ordering, streamed output and progress,
+parser suppression/replacement, final flush, cancellation and failed-build
+summaries. Diagnostic identity uses path, range and text. Native coordinate
+conversion handles byte, Unicode-scalar and UTF-16 columns, including non-BMP
+text and positions beyond the end of a line. Xcode diagnostics deduplicate
+architecture/retry output and stop parsing after the build result.
+
+All 81 functions, 13 non-module declarations and 113 comments are mapped and
+preserved. Four explicit interfaces cover the unselected output parser,
+incremental Maven narrowing, project-structure actions and process engine.
+Missing required services fail explicitly. A native Unix process adapter
+provides real argv execution, bounded capture, pipe drainage and process-group
+cancellation. Windows process decoding requires the documented adapter.
+The exact serde codecs retain tagged event fields, null options and
+`durationMs`; source-local plans and diagnostics remain native V data.
+See [`javacompile/README.md`](javacompile/README.md) for the complete contracts,
+ownership discipline and reproducible validation.
 
 ## Managed language tools
 

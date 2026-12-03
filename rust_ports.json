@@ -133546,6 +133546,2642 @@
       ]
     },
     {
+      "module": "javacompile",
+      "rank": 28,
+      "source": "crates/ide-build/src/compile/mod.rs",
+      "snapshot": "reference/ide_build_compile_mod.rs",
+      "bytes": 91422,
+      "lines": 2165,
+      "sha256": "f7139468ad745ab4cacc073b0bb62db9e9c248dedfa8432ab14dfb20da574edb",
+      "summary": {
+        "functions": 81,
+        "function_bodies": 81,
+        "abstract_functions": 0,
+        "test_functions": 25,
+        "production_functions": 56,
+        "nested_functions": 2,
+        "comments": 113,
+        "declarations": {
+          "const": 1,
+          "enum": 3,
+          "mod": 10,
+          "struct": 9
+        }
+      },
+      "functions": [
+        {
+          "id": "L88:new",
+          "name": "new",
+          "line": 88,
+          "end_line": 98,
+          "has_body": true,
+          "signature": "fn new(program: impl Into<String>, args: &[&str], cwd: &Path, format: Format) -> Self",
+          "body_sha256": "4d93e42753a36ba80dc468d16f543aff45e16cc3f0f4fa66f5539ae55e783014",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "BuildStep",
+              "line": 87,
+              "trait": null
+            }
+          ],
+          "qualified_name": "BuildStep::new",
+          "is_test": false
+        },
+        {
+          "id": "L100:action",
+          "name": "action",
+          "line": 100,
+          "end_line": 103,
+          "has_body": true,
+          "signature": "fn action(action: structure::Action, root: &Path) -> Self",
+          "body_sha256": "b2cb2822a6eafbddc9a466966ebc8318653352fa2212bc7cf9463d9354e04ada",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "BuildStep",
+              "line": 87,
+              "trait": null
+            }
+          ],
+          "qualified_name": "BuildStep::action",
+          "is_test": false
+        },
+        {
+          "id": "L106:cmake",
+          "name": "cmake",
+          "line": 106,
+          "end_line": 108,
+          "has_body": true,
+          "signature": "pub fn cmake(program: &str, args: Vec<String>, cwd: PathBuf, env: BTreeMap<String, String>) -> Self",
+          "body_sha256": "176f417d966f1a266367400a7c0e46d2c943783aa4e638a198dc04b7b4b9c04e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "BuildStep",
+              "line": 87,
+              "trait": null
+            }
+          ],
+          "qualified_name": "BuildStep::cmake",
+          "is_test": false
+        },
+        {
+          "id": "L111:display",
+          "name": "display",
+          "line": 111,
+          "end_line": 120,
+          "has_body": true,
+          "signature": "pub fn display(&self) -> String",
+          "body_sha256": "1f8be021d724d9f79b68fb2780ef58cb2b36fc9254e1e12f792bb7d7903945ba",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "BuildStep",
+              "line": 87,
+              "trait": null
+            }
+          ],
+          "qualified_name": "BuildStep::display",
+          "is_test": false
+        },
+        {
+          "id": "L185:has",
+          "name": "has",
+          "line": 185,
+          "end_line": 187,
+          "has_body": true,
+          "signature": "fn has(dir: &Path, names: &[&str]) -> bool",
+          "body_sha256": "38510591a9110847fbfc5c7b3ddaa4e290629e76e98b6f117edecc145bd77f28",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "has",
+          "is_test": false
+        },
+        {
+          "id": "L189:detect_dir",
+          "name": "detect_dir",
+          "line": 189,
+          "end_line": 210,
+          "has_body": true,
+          "signature": "fn detect_dir(dir: &Path, model: &BuildModel, root: &Path) -> Option<BuildSystem>",
+          "body_sha256": "b5170265c6d86a1062d28d92ff6f7ed462a2416f98b08a0dad69124aeba57649",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "detect_dir",
+          "is_test": false
+        },
+        {
+          "id": "L213:subdir",
+          "name": "subdir",
+          "line": 213,
+          "end_line": 215,
+          "has_body": true,
+          "signature": "fn subdir(root: &Path, rel: &str) -> PathBuf",
+          "body_sha256": "d4fe947fa179dcd4857ac8f0ce5a3aa93312ce1c961132fbc47183b26bb61b99",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "subdir",
+          "is_test": false
+        },
+        {
+          "id": "L217:rel_str",
+          "name": "rel_str",
+          "line": 217,
+          "end_line": 219,
+          "has_body": true,
+          "signature": "fn rel_str(root: &Path, dir: &Path) -> String",
+          "body_sha256": "d99515b20c9b69f143cbf915aadb44b1f5bb388e7de27ae8cdf622ec4f999203",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "rel_str",
+          "is_test": false
+        },
+        {
+          "id": "L222:ancestors_within",
+          "name": "ancestors_within",
+          "line": 222,
+          "end_line": 225,
+          "has_body": true,
+          "signature": "fn ancestors_within<'a>(root: &'a Path, file: &'a Path) -> impl Iterator<Item = &'a Path>",
+          "body_sha256": "db9b4de55d08d9bc10cfbfc1bb45be2ec245c707a21e096ff95db3f4b999cbfa",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "ancestors_within",
+          "is_test": false
+        },
+        {
+          "id": "L231:plan",
+          "name": "plan",
+          "line": 231,
+          "end_line": 302,
+          "has_body": true,
+          "signature": "pub fn plan(\n    root: &Path,\n    model: &BuildModel,\n    kind: BuildKind,\n    file: Option<&Path>,\n    cmake: Option<&[CMakeProfile]>,\n    cache: Option<&Path>,\n    cancel: &CancellationToken,\n) -> IdeResult<BuildPlan>",
+          "body_sha256": "7df02ef175946d1ca32c940bd105b67ac5385059794fac63040ed0726bf062f1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "plan",
+          "is_test": false
+        },
+        {
+          "id": "L304:maven_steps",
+          "name": "maven_steps",
+          "line": 304,
+          "end_line": 371,
+          "has_body": true,
+          "signature": "pub(super) fn maven_steps(\n    root: &Path,\n    model: &BuildModel,\n    kind: BuildKind,\n    module: Option<&Path>,\n    cache: Option<&Path>,\n    cancel: &CancellationToken,\n) -> IdeResult<Vec<BuildStep>>",
+          "body_sha256": "55a9fd2d78d645aa7ecfa6c7b7e1cd8ced2d93f86203572611122cc15eb0ddee",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "maven_steps",
+          "is_test": false
+        },
+        {
+          "id": "L373:gradle_steps",
+          "name": "gradle_steps",
+          "line": 373,
+          "end_line": 381,
+          "has_body": true,
+          "signature": "fn gradle_steps(root: &Path, model: &BuildModel, kind: BuildKind, module: Option<&Path>) -> IdeResult<Vec<BuildStep>>",
+          "body_sha256": "8e5812aa2df2f3de1dfb2f7941331a1869a8d89a1ccd0ced5c4840570355c7df",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "gradle_steps",
+          "is_test": false
+        },
+        {
+          "id": "L383:gradle_step",
+          "name": "gradle_step",
+          "line": 383,
+          "end_line": 403,
+          "has_body": true,
+          "signature": "fn gradle_step(root: &Path, g: &crate::GradleModel, kind: BuildKind, module: Option<&Path>) -> Vec<BuildStep>",
+          "body_sha256": "86a894af39882134c7bca34c93b1b0c9249dd1069031ecd9cafeb9f866ce25d7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "gradle_step",
+          "is_test": false
+        },
+        {
+          "id": "L405:cargo_steps",
+          "name": "cargo_steps",
+          "line": 405,
+          "end_line": 421,
+          "has_body": true,
+          "signature": "fn cargo_steps(dir: &Path, kind: BuildKind) -> Vec<BuildStep>",
+          "body_sha256": "64161a0b5828e6b917cd42290ca71403bfcd7c046b62a3bf09049418a6997762",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "cargo_steps",
+          "is_test": false
+        },
+        {
+          "id": "L428:cmake_steps",
+          "name": "cmake_steps",
+          "line": 428,
+          "end_line": 467,
+          "has_body": true,
+          "signature": "fn cmake_steps(dir: &Path, kind: BuildKind, profile: Option<&CMakeProfile>) -> Vec<BuildStep>",
+          "body_sha256": "1c1b25082a1fd5fca3000ac69193168bc4b1c078caf17c8aa721c6176e1499b0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "cmake_steps",
+          "is_test": false
+        },
+        {
+          "id": "L469:go_steps",
+          "name": "go_steps",
+          "line": 469,
+          "end_line": 493,
+          "has_body": true,
+          "signature": "fn go_steps(dir: &Path, kind: BuildKind) -> IdeResult<Vec<BuildStep>>",
+          "body_sha256": "8b5d55c1af13e2ac11b03323ff51a6f343595c10e6d720f9adfe9e96a3935f9f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "go_steps",
+          "is_test": false
+        },
+        {
+          "id": "L495:go_module_steps",
+          "name": "go_module_steps",
+          "line": 495,
+          "end_line": 505,
+          "has_body": true,
+          "signature": "fn go_module_steps(dir: &Path, kind: BuildKind) -> Vec<BuildStep>",
+          "body_sha256": "ab5a9eefd5604e1131840e87439993199b05d7252ffcdc71212f202f1cdcdd5a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "go_module_steps",
+          "is_test": false
+        },
+        {
+          "id": "L507:has_build_script",
+          "name": "has_build_script",
+          "line": 507,
+          "end_line": 512,
+          "has_body": true,
+          "signature": "fn has_build_script(dir: &Path) -> bool",
+          "body_sha256": "3010d2eeec35a5bb848002deff29b8ffcd3f381eb6953b08048ba0d743c5331b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "has_build_script",
+          "is_test": false
+        },
+        {
+          "id": "L516:dotnet_target",
+          "name": "dotnet_target",
+          "line": 516,
+          "end_line": 523,
+          "has_body": true,
+          "signature": "fn dotnet_target(dir: &Path) -> Option<PathBuf>",
+          "body_sha256": "418f27982634b0baac7e61d4a0ebacd73af51a1c057e26b97f5f8831b4e401e5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "dotnet_target",
+          "is_test": false
+        },
+        {
+          "id": "L527:dotnet_steps",
+          "name": "dotnet_steps",
+          "line": 527,
+          "end_line": 539,
+          "has_body": true,
+          "signature": "fn dotnet_steps(dir: &Path, kind: BuildKind) -> IdeResult<Vec<BuildStep>>",
+          "body_sha256": "040024250548d7791ceb82f79e8bfb3c24e6674bc1a10eb1185982d980f3002d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "dotnet_steps",
+          "is_test": false
+        },
+        {
+          "id": "L541:ts_steps",
+          "name": "ts_steps",
+          "line": 541,
+          "end_line": 554,
+          "has_body": true,
+          "signature": "fn ts_steps(dir: &Path, kind: BuildKind) -> Vec<BuildStep>",
+          "body_sha256": "987e21d81e908516273584163d13d06aa1e73b765663d227d4a14260d60153cb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "ts_steps",
+          "is_test": false
+        },
+        {
+          "id": "L566:new",
+          "name": "new",
+          "line": 566,
+          "end_line": 569,
+          "has_body": true,
+          "signature": "fn new(root: &Path) -> Self",
+          "body_sha256": "b1c18cf0940191feebf94806781e738da469b4cedaa0a1bfe87c5224d739be49",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "PathMap",
+              "line": 565,
+              "trait": null
+            }
+          ],
+          "qualified_name": "PathMap::new",
+          "is_test": false
+        },
+        {
+          "id": "L571:resolve",
+          "name": "resolve",
+          "line": 571,
+          "end_line": 586,
+          "has_body": true,
+          "signature": "fn resolve(&self, printed: &str, cwd: &Path, base: Option<&str>) -> PathBuf",
+          "body_sha256": "f48a65d254beeccd4a0dee49ce01f9fc91b9bb49b57fa2f0092e4ce13599abea",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "PathMap",
+              "line": 565,
+              "trait": null
+            }
+          ],
+          "qualified_name": "PathMap::resolve",
+          "is_test": false
+        },
+        {
+          "id": "L590:normalize",
+          "name": "normalize",
+          "line": 590,
+          "end_line": 603,
+          "has_body": true,
+          "signature": "pub(crate) fn normalize(p: &Path) -> PathBuf",
+          "body_sha256": "f4f779421bbf5ac5511239859353e74d6a181eda862943bf17502cccf8b95c18",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "normalize",
+          "is_test": false
+        },
+        {
+          "id": "L612:line",
+          "name": "line",
+          "line": 612,
+          "end_line": 617,
+          "has_body": true,
+          "signature": "fn line(&mut self, path: &Path, line: u32) -> Option<&str>",
+          "body_sha256": "c7d85dddc3318771743133052df30d366592a1541779bbc5c98b47e79e38fb17",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Lines",
+              "line": 611,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Lines::line",
+          "is_test": false
+        },
+        {
+          "id": "L621:utf16_col",
+          "name": "utf16_col",
+          "line": 621,
+          "end_line": 639,
+          "has_body": true,
+          "signature": "fn utf16_col(text: Option<&str>, col: u32, unit: ColUnit) -> u32",
+          "body_sha256": "7514341466c8ed4c6e6b1faf241b45a8afe0f749f926badb339d99325f48c182",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "utf16_col",
+          "is_test": false
+        },
+        {
+          "id": "L642:identifier_len",
+          "name": "identifier_len",
+          "line": 642,
+          "end_line": 655,
+          "has_body": true,
+          "signature": "fn identifier_len(text: &str, col: u32) -> u32",
+          "body_sha256": "9d311dd587d02d8fc60252da054a326b2cd19a8a962ad537f787a2f6f67b8e16",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "identifier_len",
+          "is_test": false
+        },
+        {
+          "id": "L657:resolve",
+          "name": "resolve",
+          "line": 657,
+          "end_line": 679,
+          "has_body": true,
+          "signature": "fn resolve(raw: RawMessage, cwd: &Path, paths: &PathMap, lines: &mut Lines) -> BuildMessage",
+          "body_sha256": "927d2a8f090ea3e74c99b9a1c7607eed351d7ea52f5effb9c7f455ff0ccb3b23",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve",
+          "is_test": false
+        },
+        {
+          "id": "L681:progress_of",
+          "name": "progress_of",
+          "line": 681,
+          "end_line": 693,
+          "has_body": true,
+          "signature": "fn progress_of(line: &str) -> Option<(String, Option<f32>)>",
+          "body_sha256": "2f6c0b9e37a6058b26485958061601418f576083fe2dd1d8442a225ad2dda600",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "progress_of",
+          "is_test": false
+        },
+        {
+          "id": "L697:run",
+          "name": "run",
+          "line": 697,
+          "end_line": 816,
+          "has_body": true,
+          "signature": "pub fn run(\n    root: &Path,\n    plan: &BuildPlan,\n    cancel: &CancellationToken,\n    on_event: &(dyn Fn(BuildEvent) + Sync),\n) -> IdeResult<BuildResult>",
+          "body_sha256": "62dd94a5fa0607da9e910f15eed901226b815f0f1838029c95f0697df45b8c86",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run",
+          "is_test": false
+        },
+        {
+          "id": "L832:new",
+          "name": "new",
+          "line": 832,
+          "end_line": 841,
+          "has_body": true,
+          "signature": "pub fn new(root: &Path, cwd: &Path) -> Self",
+          "body_sha256": "f77f9da8b9ccbd3f5bef08015811aaff4b93759037113c2cebfb39ed4985cf9d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "XcodebuildMessages",
+              "line": 830,
+              "trait": null
+            }
+          ],
+          "qualified_name": "XcodebuildMessages::new",
+          "is_test": false
+        },
+        {
+          "id": "L844:feed",
+          "name": "feed",
+          "line": 844,
+          "end_line": 856,
+          "has_body": true,
+          "signature": "pub fn feed(&mut self, line: &str) -> Vec<BuildMessage>",
+          "body_sha256": "605697fcb917da6bc20d4ee3f567020f94577a63ab9d0b4a22d771cf02375714",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "XcodebuildMessages",
+              "line": 830,
+              "trait": null
+            }
+          ],
+          "qualified_name": "XcodebuildMessages::feed",
+          "is_test": false
+        },
+        {
+          "id": "L859:finish",
+          "name": "finish",
+          "line": 859,
+          "end_line": 862,
+          "has_body": true,
+          "signature": "pub fn finish(&mut self) -> Vec<BuildMessage>",
+          "body_sha256": "798477fb8d379864704320a83cad2f95954771c23575f25c52fdbf5f0367071b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "XcodebuildMessages",
+              "line": 830,
+              "trait": null
+            }
+          ],
+          "qualified_name": "XcodebuildMessages::finish",
+          "is_test": false
+        },
+        {
+          "id": "L864:resolve",
+          "name": "resolve",
+          "line": 864,
+          "end_line": 883,
+          "has_body": true,
+          "signature": "fn resolve(&mut self, raws: Vec<RawMessage>) -> Vec<BuildMessage>",
+          "body_sha256": "5b23df8765092c67d10677bbfe06da9b9ad17db7a3f7698b639053bc25813f11",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "XcodebuildMessages",
+              "line": 830,
+              "trait": null
+            }
+          ],
+          "qualified_name": "XcodebuildMessages::resolve",
+          "is_test": false
+        },
+        {
+          "id": "L887:diagnostics",
+          "name": "diagnostics",
+          "line": 887,
+          "end_line": 889,
+          "has_body": true,
+          "signature": "pub fn diagnostics(messages: &[BuildMessage]) -> BTreeMap<PathBuf, Vec<Diagnostic>>",
+          "body_sha256": "c5ea0d916b308fa7af88fa0ed4c5948847848f123066356c731802c951979772",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "diagnostics",
+          "is_test": false
+        },
+        {
+          "id": "L892:diagnostics_from",
+          "name": "diagnostics_from",
+          "line": 892,
+          "end_line": 908,
+          "has_body": true,
+          "signature": "pub fn diagnostics_from(messages: &[BuildMessage], source: &str) -> BTreeMap<PathBuf, Vec<Diagnostic>>",
+          "body_sha256": "8c6e3ffb530847a350e77f6d027788462324572382088114cc0820a3cc0f0944",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "diagnostics_from",
+          "is_test": false
+        },
+        {
+          "id": "L913:has_non_java_sources",
+          "name": "has_non_java_sources",
+          "line": 913,
+          "end_line": 926,
+          "has_body": true,
+          "signature": "pub fn has_non_java_sources(module: &Path) -> bool",
+          "body_sha256": "3f5f3e1758e3c5ff49c49fd308887c286bc4a1d6568896511bdca460cfbdc95b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "has_non_java_sources",
+          "is_test": false
+        },
+        {
+          "id": "L914:walk",
+          "name": "walk",
+          "line": 914,
+          "end_line": 924,
+          "has_body": true,
+          "signature": "fn walk(dir: &Path, depth: u32) -> bool",
+          "body_sha256": "7e8c9e99cf5c7d83518dada48224626ef37db5ee51049332c9f9bbe68d430ca0",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "function",
+              "name": "has_non_java_sources",
+              "line": 913
+            }
+          ],
+          "qualified_name": "has_non_java_sources::walk",
+          "is_test": false
+        },
+        {
+          "id": "L928:reactor_projects",
+          "name": "reactor_projects",
+          "line": 928,
+          "end_line": 940,
+          "has_body": true,
+          "signature": "fn reactor_projects<'a>(m: &'a maven::MavenModel, top: &'a maven::MavenProject) -> Vec<&'a maven::MavenProject>",
+          "body_sha256": "e7fda5cd5c46627f1f51c8f30944351a6b94c02acb29baccb6aedf083a7d0554",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "reactor_projects",
+          "is_test": false
+        },
+        {
+          "id": "L943:maven_build_step",
+          "name": "maven_build_step",
+          "line": 943,
+          "end_line": 945,
+          "has_body": true,
+          "signature": "pub(crate) fn maven_build_step(program: &str, args: &[&str], cwd: &Path) -> BuildStep",
+          "body_sha256": "4506254bb6a7f5f8c795770ba0dfd9f692af8bdc7e43509e56ee6635ff506e73",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "maven_build_step",
+          "is_test": false
+        },
+        {
+          "id": "L947:gradle_build_step",
+          "name": "gradle_build_step",
+          "line": 947,
+          "end_line": 949,
+          "has_body": true,
+          "signature": "pub(crate) fn gradle_build_step(program: &str, args: &[&str], cwd: &Path) -> BuildStep",
+          "body_sha256": "4ea62305f082a27c19eb85dd5de798ace9471ced49331b0fba84a782bed32158",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "gradle_build_step",
+          "is_test": false
+        },
+        {
+          "id": "L952:maven_reactor_dir",
+          "name": "maven_reactor_dir",
+          "line": 952,
+          "end_line": 954,
+          "has_body": true,
+          "signature": "pub(crate) fn maven_reactor_dir<'a>(m: &'a maven::MavenModel, module: &str) -> Option<&'a maven::MavenProject>",
+          "body_sha256": "422c8682ed96d2e7e6de4a8ba7339a310c15d880889fb7f3d84cb6cf68c86fdb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "maven_reactor_dir",
+          "is_test": false
+        },
+        {
+          "id": "L957:reactor_projects_of",
+          "name": "reactor_projects_of",
+          "line": 957,
+          "end_line": 962,
+          "has_body": true,
+          "signature": "pub(crate) fn reactor_projects_of<'a>(\n    m: &'a maven::MavenModel,\n    top: &'a maven::MavenProject,\n) -> Vec<&'a maven::MavenProject>",
+          "body_sha256": "b5eb8dfc3f61423abd40838aab97838a30701fd3633a2835f51087db03dcf1a3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "reactor_projects_of",
+          "is_test": false
+        },
+        {
+          "id": "L964:maven_reactor",
+          "name": "maven_reactor",
+          "line": 964,
+          "end_line": 966,
+          "has_body": true,
+          "signature": "fn maven_reactor<'a>(m: &'a maven::MavenModel, module: &str) -> Option<&'a maven::MavenProject>",
+          "body_sha256": "ddbe23af3d6893bd53531d6ae9cdf7cf3bbda686206688571d133609c382be40",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "maven_reactor",
+          "is_test": false
+        },
+        {
+          "id": "L970:maven_launch_projects",
+          "name": "maven_launch_projects",
+          "line": 970,
+          "end_line": 1002,
+          "has_body": true,
+          "signature": "fn maven_launch_projects<'a>(\n    root: &Path,\n    m: &'a maven::MavenModel,\n    module: &Path,\n    test: bool,\n) -> Vec<&'a maven::MavenProject>",
+          "body_sha256": "844b0e4a04dcb596a49d47023558346347bd25da691ea5a0d36b6cf617ec1d6f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "maven_launch_projects",
+          "is_test": false
+        },
+        {
+          "id": "L1006:launch_has_non_java_sources",
+          "name": "launch_has_non_java_sources",
+          "line": 1006,
+          "end_line": 1014,
+          "has_body": true,
+          "signature": "pub fn launch_has_non_java_sources(root: &Path, model: &BuildModel, module: &Path, test: bool) -> bool",
+          "body_sha256": "43d037ff51d91897da6a848d2ec86306e2672330993d901cd08b63daef7fe3bc",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "launch_has_non_java_sources",
+          "is_test": false
+        },
+        {
+          "id": "L1016:launch_plan",
+          "name": "launch_plan",
+          "line": 1016,
+          "end_line": 1033,
+          "has_body": true,
+          "signature": "fn launch_plan(\n    root: &Path,\n    model: &BuildModel,\n    module: &Path,\n    test: bool,\n    kind: BuildKind,\n    cancel: &CancellationToken,\n) -> IdeResult<BuildPlan>",
+          "body_sha256": "0931577f7499c950e7832998b701e71ab84ff31228e33b646751eef18292e52d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "launch_plan",
+          "is_test": false
+        },
+        {
+          "id": "L1037:launch_reactor",
+          "name": "launch_reactor",
+          "line": 1037,
+          "end_line": 1039,
+          "has_body": true,
+          "signature": "pub fn launch_reactor(root: &Path, model: &BuildModel, module: &Path) -> Option<String>",
+          "body_sha256": "95399331d6b4c40d248e7608ba2a7042aadb64658a72bb898934ab5f206052d3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "launch_reactor",
+          "is_test": false
+        },
+        {
+          "id": "L1043:merged_launch_plan",
+          "name": "merged_launch_plan",
+          "line": 1043,
+          "end_line": 1074,
+          "has_body": true,
+          "signature": "fn merged_launch_plan(\n    root: &Path,\n    model: &BuildModel,\n    modules: &[PathBuf],\n    test: bool,\n    kind: BuildKind,\n    cancel: &CancellationToken,\n) -> IdeResult<BuildPlan>",
+          "body_sha256": "530f24ce9b915acc1bc183b1e3897e8ece1ba7197707d87e2781e0a6352ca75c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "merged_launch_plan",
+          "is_test": false
+        },
+        {
+          "id": "L1085:build_for_launch",
+          "name": "build_for_launch",
+          "line": 1085,
+          "end_line": 1096,
+          "has_body": true,
+          "signature": "pub fn build_for_launch(\n    root: &Path,\n    model: &BuildModel,\n    module: &Path,\n    test: bool,\n    kind: BuildKind,\n    cancel: &CancellationToken,\n    on_event: &(dyn Fn(BuildEvent) + Sync),\n) -> IdeResult<LaunchBuild>",
+          "body_sha256": "66565d5279b7e0b585c6c3f5fd1186096639b1c89a31c74b0a53fcf930321a2a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "build_for_launch",
+          "is_test": false
+        },
+        {
+          "id": "L1100:build_for_launches",
+          "name": "build_for_launches",
+          "line": 1100,
+          "end_line": 1136,
+          "has_body": true,
+          "signature": "pub fn build_for_launches(\n    root: &Path,\n    model: &BuildModel,\n    modules: &[PathBuf],\n    test: bool,\n    kind: BuildKind,\n    cancel: &CancellationToken,\n    on_event: &(dyn Fn(BuildEvent) + Sync),\n) -> IdeResult<Vec<LaunchBuild>>",
+          "body_sha256": "9ece827bbc7b946e52a3ffa8dfaa29430b7ac99c32d270b1465fe17ba9a02c89",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "build_for_launches",
+          "is_test": false
+        },
+        {
+          "id": "L1139:maven_launch_output_dirs",
+          "name": "maven_launch_output_dirs",
+          "line": 1139,
+          "end_line": 1147,
+          "has_body": true,
+          "signature": "pub fn maven_launch_output_dirs(root: &Path, model: &maven::MavenModel, module: &Path, test: bool) -> Vec<PathBuf>",
+          "body_sha256": "ded699e2c7e247b3bf2d2531232294b97f59ef5a4c6d0f9c0f46374b446f72ac",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "maven_launch_output_dirs",
+          "is_test": false
+        },
+        {
+          "id": "L1152:launch_required_class_dirs",
+          "name": "launch_required_class_dirs",
+          "line": 1152,
+          "end_line": 1181,
+          "has_body": true,
+          "signature": "pub fn launch_required_class_dirs(root: &Path, model: &BuildModel, module: &Path, test: bool) -> Vec<PathBuf>",
+          "body_sha256": "a5a25a7b2074f6cc6342d0679ae4e0b5cda3c8df3204164c93598afe064ca588",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "launch_required_class_dirs",
+          "is_test": false
+        },
+        {
+          "id": "L1153:has_sources",
+          "name": "has_sources",
+          "line": 1153,
+          "end_line": 1165,
+          "has_body": true,
+          "signature": "fn has_sources(dir: &Path, depth: u32) -> bool",
+          "body_sha256": "8dbd85aedbf9b41464af7ad0cc76a96eaa2cfa61d0f1dc6ca512a65230cc8ae1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "function",
+              "name": "launch_required_class_dirs",
+              "line": 1152
+            }
+          ],
+          "qualified_name": "launch_required_class_dirs::has_sources",
+          "is_test": false
+        },
+        {
+          "id": "L1183:maven_output_dirs",
+          "name": "maven_output_dirs",
+          "line": 1183,
+          "end_line": 1190,
+          "has_body": true,
+          "signature": "fn maven_output_dirs(module: &Path, test: bool) -> Vec<PathBuf>",
+          "body_sha256": "6732c7c6cae757b86ad368b87f40d300d6469647bf8fb17315f56e68ef6f52c6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "maven_output_dirs",
+          "is_test": false
+        },
+        {
+          "id": "L1192:launch_class_dirs",
+          "name": "launch_class_dirs",
+          "line": 1192,
+          "end_line": 1206,
+          "has_body": true,
+          "signature": "fn launch_class_dirs(system: BuildSystem, module: &Path, test: bool) -> Vec<PathBuf>",
+          "body_sha256": "ee7458c785e6bc9e8d169d53a97f5d72a545a3fd8b57c06ee0a480299aa8beaf",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "launch_class_dirs",
+          "is_test": false
+        },
+        {
+          "id": "L1211:go_workspace_build_commands_compile_members_with_local_dependencies",
+          "name": "go_workspace_build_commands_compile_members_with_local_dependencies",
+          "line": 1211,
+          "end_line": 1240,
+          "has_body": true,
+          "signature": "#[test]\n    fn go_workspace_build_commands_compile_members_with_local_dependencies()",
+          "body_sha256": "a1fa034f1abc1a3eec93d62a79e42a56a9ba01f90339c418f94521c7b8183d27",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::go_workspace_build_commands_compile_members_with_local_dependencies",
+          "is_test": true
+        },
+        {
+          "id": "L1243:go_workspace_builds_every_use_module",
+          "name": "go_workspace_builds_every_use_module",
+          "line": 1243,
+          "end_line": 1293,
+          "has_body": true,
+          "signature": "#[test]\n    fn go_workspace_builds_every_use_module()",
+          "body_sha256": "c14db4141f2bea36e3161a2498a5d76679dcee88c6cddf1d4ca1ad427aa4332f",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::go_workspace_builds_every_use_module",
+          "is_test": true
+        },
+        {
+          "id": "L1296:independent_gradle_builds_keep_their_launchers_and_task_paths",
+          "name": "independent_gradle_builds_keep_their_launchers_and_task_paths",
+          "line": 1296,
+          "end_line": 1365,
+          "has_body": true,
+          "signature": "#[test]\n    fn independent_gradle_builds_keep_their_launchers_and_task_paths()",
+          "body_sha256": "60091fd9e776980a327e94c6e8d257a9d35f11b76fc60613ecf503d8da6b7368",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::independent_gradle_builds_keep_their_launchers_and_task_paths",
+          "is_test": true
+        },
+        {
+          "id": "L1368:absolute_linked_roots_build_the_project_and_external_source_module",
+          "name": "absolute_linked_roots_build_the_project_and_external_source_module",
+          "line": 1368,
+          "end_line": 1404,
+          "has_body": true,
+          "signature": "#[test]\n    fn absolute_linked_roots_build_the_project_and_external_source_module()",
+          "body_sha256": "dca6c7a883ed87dfae9c4c85822a27ac4cabf4b1e24ac40285a378cdda0e5286",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::absolute_linked_roots_build_the_project_and_external_source_module",
+          "is_test": true
+        },
+        {
+          "id": "L1408:xcodebuild_messages_once_per_build",
+          "name": "xcodebuild_messages_once_per_build",
+          "line": 1408,
+          "end_line": 1437,
+          "has_body": true,
+          "signature": "#[test]\n    fn xcodebuild_messages_once_per_build()",
+          "body_sha256": "daa97ff3ad549a937dde272bebe49a14308ac1bcbcd623187f3fa569f52bb75b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::xcodebuild_messages_once_per_build",
+          "is_test": true
+        },
+        {
+          "id": "L1440:xcodebuild_messages_stop_at_the_build_result",
+          "name": "xcodebuild_messages_stop_at_the_build_result",
+          "line": 1440,
+          "end_line": 1457,
+          "has_body": true,
+          "signature": "#[test]\n    fn xcodebuild_messages_stop_at_the_build_result()",
+          "body_sha256": "573715bf6541c7d124b066a2cc6efff77f0d2c2fc2b8c0a2d50f08e136a5df41",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::xcodebuild_messages_stop_at_the_build_result",
+          "is_test": true
+        },
+        {
+          "id": "L1461:xcodebuild_paths_through_a_symlink_map_to_the_project",
+          "name": "xcodebuild_paths_through_a_symlink_map_to_the_project",
+          "line": 1461,
+          "end_line": 1472,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn xcodebuild_paths_through_a_symlink_map_to_the_project()",
+          "body_sha256": "2076fa36a0778e09faf966861442fedeea094e596454931d28b158411825eb2b",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::xcodebuild_paths_through_a_symlink_map_to_the_project",
+          "is_test": true
+        },
+        {
+          "id": "L1477:launch_dirs_use_one_separator",
+          "name": "launch_dirs_use_one_separator",
+          "line": 1477,
+          "end_line": 1496,
+          "has_body": true,
+          "signature": "#[test]\n    fn launch_dirs_use_one_separator()",
+          "body_sha256": "a1f5aa5e6595cda7c43a915ee742e86c85d1648564a33cf4c22f7e1c5444c288",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::launch_dirs_use_one_separator",
+          "is_test": true
+        },
+        {
+          "id": "L1498:write",
+          "name": "write",
+          "line": 1498,
+          "end_line": 1502,
+          "has_body": true,
+          "signature": "fn write(root: &Path, rel: &str, text: &str)",
+          "body_sha256": "7d541ecb3ff6ff81411dea14237a0f031b991ae27e5515b71141e8638e01f6fa",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::write",
+          "is_test": true
+        },
+        {
+          "id": "L1505:maven_compile_steps_skip_jacoco_but_artifacts_do_not",
+          "name": "maven_compile_steps_skip_jacoco_but_artifacts_do_not",
+          "line": 1505,
+          "end_line": 1518,
+          "has_body": true,
+          "signature": "#[test]\n    fn maven_compile_steps_skip_jacoco_but_artifacts_do_not()",
+          "body_sha256": "b691a85d4761acb75c598517bf610c680233c3c698f200e0a2e1633abedbd2e9",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::maven_compile_steps_skip_jacoco_but_artifacts_do_not",
+          "is_test": true
+        },
+        {
+          "id": "L1521:plans_per_build_system",
+          "name": "plans_per_build_system",
+          "line": 1521,
+          "end_line": 1714,
+          "has_body": true,
+          "signature": "#[test]\n    fn plans_per_build_system()",
+          "body_sha256": "ca45ee8d6cd0ce18cb6bf09f13554c363230ed83acd4b256bd1f560a7b0dfd22",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::plans_per_build_system",
+          "is_test": true
+        },
+        {
+          "id": "L1717:columns_become_utf16",
+          "name": "columns_become_utf16",
+          "line": 1717,
+          "end_line": 1725,
+          "has_body": true,
+          "signature": "#[test]\n    fn columns_become_utf16()",
+          "body_sha256": "710729040f3a5c1df0d994ac65e748db1481ee2a1142478046a00a33e8e4a0d6",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::columns_become_utf16",
+          "is_test": true
+        },
+        {
+          "id": "L1728:resolves_a_member_build_s_workspace_relative_paths",
+          "name": "resolves_a_member_build_s_workspace_relative_paths",
+          "line": 1728,
+          "end_line": 1741,
+          "has_body": true,
+          "signature": "#[test]\n    fn resolves_a_member_build_s_workspace_relative_paths()",
+          "body_sha256": "a7af69fbd10669d5627996c6af316b8cd99b499537c9c30ddcafe50886b20a2d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::resolves_a_member_build_s_workspace_relative_paths",
+          "is_test": true
+        },
+        {
+          "id": "L1746:resolves_paths_against_cwd_and_canonical_root",
+          "name": "resolves_paths_against_cwd_and_canonical_root",
+          "line": 1746,
+          "end_line": 1771,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn resolves_paths_against_cwd_and_canonical_root()",
+          "body_sha256": "cbfe21f05ff507d1d5b8fffc3f7118986c93b28bd3a95059e93bb481b3b6e8b3",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::resolves_paths_against_cwd_and_canonical_root",
+          "is_test": true
+        },
+        {
+          "id": "L1774:runs_a_failing_build_and_reports_messages",
+          "name": "runs_a_failing_build_and_reports_messages",
+          "line": 1774,
+          "end_line": 1804,
+          "has_body": true,
+          "signature": "#[test]\n    fn runs_a_failing_build_and_reports_messages()",
+          "body_sha256": "8e5970bc4e07195e16b0785af6c5eb673b5ee795e3f093cc5648352a3d920c54",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::runs_a_failing_build_and_reports_messages",
+          "is_test": true
+        },
+        {
+          "id": "L1814:push",
+          "name": "push",
+          "line": 1814,
+          "end_line": 1817,
+          "has_body": true,
+          "signature": "pub fn push(&self, e: BuildEvent)",
+          "body_sha256": "cec94040ed921acde24e3a2f784f530f8c8736799bf6ccc29ba491ad01de9ac9",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            },
+            {
+              "kind": "mod",
+              "name": "parking_lot_free",
+              "line": 1806
+            },
+            {
+              "kind": "impl",
+              "name": "Events",
+              "line": 1813,
+              "trait": null
+            }
+          ],
+          "qualified_name": "tests::parking_lot_free::Events::push",
+          "is_test": true
+        },
+        {
+          "id": "L1818:kinds",
+          "name": "kinds",
+          "line": 1818,
+          "end_line": 1820,
+          "has_body": true,
+          "signature": "pub fn kinds(&self) -> Vec<String>",
+          "body_sha256": "1ec68bb4b40acafb8e720f3bc636b25737688cca2c06e57b429febecdaa71271",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            },
+            {
+              "kind": "mod",
+              "name": "parking_lot_free",
+              "line": 1806
+            },
+            {
+              "kind": "impl",
+              "name": "Events",
+              "line": 1813,
+              "trait": null
+            }
+          ],
+          "qualified_name": "tests::parking_lot_free::Events::kinds",
+          "is_test": true
+        },
+        {
+          "id": "L1824:reactor_model",
+          "name": "reactor_model",
+          "line": 1824,
+          "end_line": 1863,
+          "has_body": true,
+          "signature": "fn reactor_model() -> BuildModel",
+          "body_sha256": "fd3c5265c7fd02a915fed3f46d29813ea5979b3883d2bb7c4496845cd3a57c79",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::reactor_model",
+          "is_test": true
+        },
+        {
+          "id": "L1866:mixed_launch_detection_follows_only_reactor_dependencies",
+          "name": "mixed_launch_detection_follows_only_reactor_dependencies",
+          "line": 1866,
+          "end_line": 1902,
+          "has_body": true,
+          "signature": "#[test]\n    fn mixed_launch_detection_follows_only_reactor_dependencies()",
+          "body_sha256": "0b542f703172990e29339e48d8cde2b03684294c51ff59b3d6a15ece8c77f1f3",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::mixed_launch_detection_follows_only_reactor_dependencies",
+          "is_test": true
+        },
+        {
+          "id": "L1905:maven_launch_steps_use_reactor_settings_and_launch_scope",
+          "name": "maven_launch_steps_use_reactor_settings_and_launch_scope",
+          "line": 1905,
+          "end_line": 1954,
+          "has_body": true,
+          "signature": "#[test]\n    fn maven_launch_steps_use_reactor_settings_and_launch_scope()",
+          "body_sha256": "ff4f2b458d51c66e027a0f47e2b8b64f57c5b1ae78c782266856100b1606dda8",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::maven_launch_steps_use_reactor_settings_and_launch_scope",
+          "is_test": true
+        },
+        {
+          "id": "L1957:launches_of_one_reactor_merge_into_one_module_selection",
+          "name": "launches_of_one_reactor_merge_into_one_module_selection",
+          "line": 1957,
+          "end_line": 1994,
+          "has_body": true,
+          "signature": "#[test]\n    fn launches_of_one_reactor_merge_into_one_module_selection()",
+          "body_sha256": "e2ed1ed3543af176fbe4be8e140cb6958e491c43d8667ed4acef62a1977c9fab",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::launches_of_one_reactor_merge_into_one_module_selection",
+          "is_test": true
+        },
+        {
+          "id": "L1998:external_launch_returns_upstream_outputs_and_blocks_failure_or_cancellation",
+          "name": "external_launch_returns_upstream_outputs_and_blocks_failure_or_cancellation",
+          "line": 1998,
+          "end_line": 2053,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn external_launch_returns_upstream_outputs_and_blocks_failure_or_cancellation()",
+          "body_sha256": "adb4b1007368f092e31f00e7181581010b134936c752683594fdb60902525a4c",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::external_launch_returns_upstream_outputs_and_blocks_failure_or_cancellation",
+          "is_test": true
+        },
+        {
+          "id": "L2056:non_java_launch_class_dirs",
+          "name": "non_java_launch_class_dirs",
+          "line": 2056,
+          "end_line": 2076,
+          "has_body": true,
+          "signature": "#[test]\n    fn non_java_launch_class_dirs()",
+          "body_sha256": "0efa9b5d4488da0cec02cda7561e03ecf53d2f2dfb34a294b72cdc7fdc63b3a9",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::non_java_launch_class_dirs",
+          "is_test": true
+        },
+        {
+          "id": "L2079:polyglot_root_targets_selected_subproject_or_combines_sibling_builds",
+          "name": "polyglot_root_targets_selected_subproject_or_combines_sibling_builds",
+          "line": 2079,
+          "end_line": 2136,
+          "has_body": true,
+          "signature": "#[test]\n    fn polyglot_root_targets_selected_subproject_or_combines_sibling_builds()",
+          "body_sha256": "392b37f0e126da310a6c340730669e8d7259aac115eddb8a097460ad3cc832b9",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::polyglot_root_targets_selected_subproject_or_combines_sibling_builds",
+          "is_test": true
+        },
+        {
+          "id": "L2139:go_directory_target_builds_that_package_without_stepping_to_parent",
+          "name": "go_directory_target_builds_that_package_without_stepping_to_parent",
+          "line": 2139,
+          "end_line": 2164,
+          "has_body": true,
+          "signature": "#[test]\n    fn go_directory_target_builds_that_package_without_stepping_to_parent()",
+          "body_sha256": "cbe0c862e15ad4de21ca1fb757579b83911d364a9c885b8f150f6b4d54248cb3",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::go_directory_target_builds_that_package_without_stepping_to_parent",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L6:fingerprint",
+          "name": "fingerprint",
+          "kind": "mod",
+          "line": 6,
+          "end_line": 6,
+          "attributes": [],
+          "signature": "pub(crate) mod fingerprint",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "fingerprint",
+          "is_test": false
+        },
+        {
+          "id": "L7:launch_resources",
+          "name": "launch_resources",
+          "kind": "mod",
+          "line": 7,
+          "end_line": 7,
+          "attributes": [],
+          "signature": "mod launch_resources",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "launch_resources",
+          "is_test": false
+        },
+        {
+          "id": "L8:modules",
+          "name": "modules",
+          "kind": "mod",
+          "line": 8,
+          "end_line": 8,
+          "attributes": [],
+          "signature": "mod modules",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "modules",
+          "is_test": false
+        },
+        {
+          "id": "L9:parse",
+          "name": "parse",
+          "kind": "mod",
+          "line": 9,
+          "end_line": 9,
+          "attributes": [],
+          "signature": "mod parse",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "parse",
+          "is_test": false
+        },
+        {
+          "id": "L10:single",
+          "name": "single",
+          "kind": "mod",
+          "line": 10,
+          "end_line": 10,
+          "attributes": [],
+          "signature": "mod single",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "single",
+          "is_test": false
+        },
+        {
+          "id": "L11:structure",
+          "name": "structure",
+          "kind": "mod",
+          "line": 11,
+          "end_line": 11,
+          "attributes": [],
+          "signature": "mod structure",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "structure",
+          "is_test": false
+        },
+        {
+          "id": "L12:tsc_watch",
+          "name": "tsc_watch",
+          "kind": "mod",
+          "line": 12,
+          "end_line": 12,
+          "attributes": [],
+          "signature": "mod tsc_watch",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "tsc_watch",
+          "is_test": false
+        },
+        {
+          "id": "L13:up_to_date",
+          "name": "up_to_date",
+          "kind": "mod",
+          "line": 13,
+          "end_line": 13,
+          "attributes": [],
+          "signature": "mod up_to_date",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "up_to_date",
+          "is_test": false
+        },
+        {
+          "id": "L43:DIAGNOSTICS_SOURCE",
+          "name": "DIAGNOSTICS_SOURCE",
+          "kind": "const",
+          "line": 43,
+          "end_line": 43,
+          "attributes": [],
+          "signature": "pub const DIAGNOSTICS_SOURCE: &str = \"build\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "DIAGNOSTICS_SOURCE",
+          "is_test": false
+        },
+        {
+          "id": "L47:BuildKind",
+          "name": "BuildKind",
+          "kind": "enum",
+          "line": 47,
+          "end_line": 54,
+          "attributes": [
+            "[derive(Clone,Copy,Debug,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub enum BuildKind",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "BuildKind",
+          "is_test": false
+        },
+        {
+          "id": "L58:BuildSystem",
+          "name": "BuildSystem",
+          "kind": "enum",
+          "line": 58,
+          "end_line": 71,
+          "attributes": [
+            "[derive(Clone,Copy,Debug,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub enum BuildSystem",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "BuildSystem",
+          "is_test": false
+        },
+        {
+          "id": "L75:BuildStep",
+          "name": "BuildStep",
+          "kind": "struct",
+          "line": 75,
+          "end_line": 85,
+          "attributes": [
+            "[derive(Clone,Debug,PartialEq)]"
+          ],
+          "signature": "#[derive(Clone, Debug, PartialEq)]\npub struct BuildStep",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "BuildStep",
+          "is_test": false
+        },
+        {
+          "id": "L124:BuildPlan",
+          "name": "BuildPlan",
+          "kind": "struct",
+          "line": 124,
+          "end_line": 129,
+          "attributes": [
+            "[derive(Clone,Debug,PartialEq)]"
+          ],
+          "signature": "#[derive(Clone, Debug, PartialEq)]\npub struct BuildPlan",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "BuildPlan",
+          "is_test": false
+        },
+        {
+          "id": "L134:BuildMessage",
+          "name": "BuildMessage",
+          "kind": "struct",
+          "line": 134,
+          "end_line": 141,
+          "attributes": [
+            "[derive(Clone,Debug,PartialEq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct BuildMessage",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "BuildMessage",
+          "is_test": false
+        },
+        {
+          "id": "L145:BuildEvent",
+          "name": "BuildEvent",
+          "kind": "enum",
+          "line": 145,
+          "end_line": 169,
+          "attributes": [
+            "[derive(Clone,Debug,Serialize,Deserialize,Type)]",
+            "[serde(tag=\"kind\",rename_all=\"camelCase\",rename_all_fields=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, Serialize, Deserialize, Type)]\n#[serde(tag = \"kind\", rename_all = \"camelCase\", rename_all_fields = \"camelCase\")]\npub enum BuildEvent",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "BuildEvent",
+          "is_test": false
+        },
+        {
+          "id": "L173:BuildResult",
+          "name": "BuildResult",
+          "kind": "struct",
+          "line": 173,
+          "end_line": 181,
+          "attributes": [
+            "[derive(Clone,Debug,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct BuildResult",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "BuildResult",
+          "is_test": false
+        },
+        {
+          "id": "L560:PathMap",
+          "name": "PathMap",
+          "kind": "struct",
+          "line": 560,
+          "end_line": 563,
+          "attributes": [],
+          "signature": "struct PathMap",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "PathMap",
+          "is_test": false
+        },
+        {
+          "id": "L607:Lines",
+          "name": "Lines",
+          "kind": "struct",
+          "line": 607,
+          "end_line": 609,
+          "attributes": [
+            "[derive(Default)]"
+          ],
+          "signature": "#[derive(Default)]\nstruct Lines",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Lines",
+          "is_test": false
+        },
+        {
+          "id": "L820:XcodebuildMessages",
+          "name": "XcodebuildMessages",
+          "kind": "struct",
+          "line": 820,
+          "end_line": 828,
+          "attributes": [],
+          "signature": "pub struct XcodebuildMessages",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "XcodebuildMessages",
+          "is_test": false
+        },
+        {
+          "id": "L1077:LaunchBuild",
+          "name": "LaunchBuild",
+          "kind": "struct",
+          "line": 1077,
+          "end_line": 1080,
+          "attributes": [
+            "[derive(Debug)]"
+          ],
+          "signature": "#[derive(Debug)]\npub struct LaunchBuild",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "LaunchBuild",
+          "is_test": false
+        },
+        {
+          "id": "L1209:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 1209,
+          "end_line": 2165,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        },
+        {
+          "id": "L1806:parking_lot_free",
+          "name": "parking_lot_free",
+          "kind": "mod",
+          "line": 1806,
+          "end_line": 1822,
+          "attributes": [],
+          "signature": "mod parking_lot_free",
+          "has_body": true,
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            }
+          ],
+          "qualified_name": "tests::parking_lot_free",
+          "is_test": true
+        },
+        {
+          "id": "L1811:Events",
+          "name": "Events",
+          "kind": "struct",
+          "line": 1811,
+          "end_line": 1811,
+          "attributes": [
+            "[derive(Default)]"
+          ],
+          "signature": "#[derive(Default)]\n        pub struct Events(Mutex<Vec<String>>)",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1209
+            },
+            {
+              "kind": "mod",
+              "name": "parking_lot_free",
+              "line": 1806
+            }
+          ],
+          "qualified_name": "tests::parking_lot_free::Events",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Build › Build Project / Rebuild / Build Module / Build Artifacts: picks the",
+          "sha256": "b0bf6edc65cd589baaf99e7e57aa6bb2d6a822392f1104dcc11b6796aa562f53"
+        },
+        {
+          "id": 2,
+          "line": 2,
+          "end_line": 2,
+          "kind": "line",
+          "text": "//! build system of the project (or of the file's module), runs it in the",
+          "sha256": "0103966b6f06081e43635e6cb2b129c3d0399c291281c67ccbd46f7f50282e9f"
+        },
+        {
+          "id": 3,
+          "line": 3,
+          "end_line": 3,
+          "kind": "line",
+          "text": "//! background with cancellation and parses the compiler output into messages",
+          "sha256": "198595d56f77dd74a27333644962c13d48f6a9ac4659ade4acfce73260d93099"
+        },
+        {
+          "id": 4,
+          "line": 4,
+          "end_line": 4,
+          "kind": "line",
+          "text": "//! for the Build tool window, the Problems view and the editor.",
+          "sha256": "be3c6d2a57c7a539007ab34de2f3b9acb3b9505287d78f75e1fb4c461c3d7e90"
+        },
+        {
+          "id": 5,
+          "line": 42,
+          "end_line": 42,
+          "kind": "line",
+          "text": "/// Diagnostics source of build messages in the Problems view and the editor.",
+          "sha256": "045c9be3a2e14b20bee8f5f73fae4eea1a4b70b45c56d721336e4808c3b0dd0a"
+        },
+        {
+          "id": 6,
+          "line": 48,
+          "end_line": 48,
+          "kind": "line",
+          "text": "/// Incremental compile of sources and tests.",
+          "sha256": "26924ecd9cec55c9d202407b5b33cfffa411340206bb8a9ba294837effed22c1"
+        },
+        {
+          "id": 7,
+          "line": 50,
+          "end_line": 50,
+          "kind": "line",
+          "text": "/// Clean, then build.",
+          "sha256": "4f187ce5e7171509130f9b48121baacde12aa3751ae281e488bff381f99a52ff"
+        },
+        {
+          "id": 8,
+          "line": 52,
+          "end_line": 52,
+          "kind": "line",
+          "text": "/// Package the outputs (`package`, `assemble`, `cargo build --release`, `npm run build`).",
+          "sha256": "cdb8c385c3668784c4a8c4d2871aaa72774738748e854c15daca245ac2cecd70"
+        },
+        {
+          "id": 9,
+          "line": 69,
+          "end_line": 69,
+          "kind": "line",
+          "text": "/// A Java project without a build tool, compiled from its Project Structure.",
+          "sha256": "f4ffdbb3abd650f456be6c5d84346a66bf7eaf585adc420f289d1944e03ad895"
+        },
+        {
+          "id": 10,
+          "line": 73,
+          "end_line": 73,
+          "kind": "line",
+          "text": "/// One command of a build.",
+          "sha256": "28b54f9925de77c8fe4b4a6552c066768293f32b860aee27c3855d8fb5b7d445"
+        },
+        {
+          "id": 11,
+          "line": 81,
+          "end_line": 81,
+          "kind": "line",
+          "text": "/// Folders created before the command runs (a compiler's output).",
+          "sha256": "8760ceb4c39ff5ee69d8f4213fd7541254988c89a0f061195c0af081cc59e7c6"
+        },
+        {
+          "id": 12,
+          "line": 83,
+          "end_line": 83,
+          "kind": "line",
+          "text": "/// Work done in the IDE instead of a command, with its console title.",
+          "sha256": "4f6a1a957c08141edbfa8a0168eea90d8d684d8d9cf9b8b63c851077f93e6e5f"
+        },
+        {
+          "id": 13,
+          "line": 105,
+          "end_line": 105,
+          "kind": "line",
+          "text": "/// A CMake configure/build invocation, parsed as compiler output in the Build view.",
+          "sha256": "99f2c773d058430ba377a0c3e7a54740f841ae64127f3205db6f260ddee790d7"
+        },
+        {
+          "id": 14,
+          "line": 110,
+          "end_line": 110,
+          "kind": "line",
+          "text": "/// The command line as echoed in the console.",
+          "sha256": "62fcd375025302d8c0e3b430eaea2afa69021f13052162445b88f8b7be83057d"
+        },
+        {
+          "id": 15,
+          "line": 126,
+          "end_line": 126,
+          "kind": "line",
+          "text": "/// Tree root title: `demo` / `Build module 'core'`.",
+          "sha256": "ef2a55836a8d2f931b369a598d3c2008b60d32b0f7bb4dc996f8cdf416859c51"
+        },
+        {
+          "id": 16,
+          "line": 131,
+          "end_line": 131,
+          "kind": "line",
+          "text": "/// A compiler message in IDE coordinates (0-based line, UTF-16 column).",
+          "sha256": "7a6614667e42ba95992f924e9c5c179fcf473845ad1590eea1d42d636fb47797"
+        },
+        {
+          "id": 17,
+          "line": 137,
+          "end_line": 137,
+          "kind": "line",
+          "text": "/// Absolute path; `None` for messages about the build itself.",
+          "sha256": "b420bda8fe08adfaf0ba67b769f9e03e1e64d3393799e576376d7f70b21fb35e"
+        },
+        {
+          "id": 18,
+          "line": 146,
+          "end_line": 146,
+          "kind": "line",
+          "text": "/// The build starts: its tree root.",
+          "sha256": "4ea778481ca4c767be5000e7a8133949d7421d2bd6df92a9894c975cf0e7ab4b"
+        },
+        {
+          "id": 19,
+          "line": 151,
+          "end_line": 151,
+          "kind": "line",
+          "text": "/// A command starts (echoed in the console).",
+          "sha256": "4744a7a24199e12d29bccb432c75f19d493fb361978052b8b15522e623d31203"
+        },
+        {
+          "id": 20,
+          "line": 156,
+          "end_line": 156,
+          "kind": "line",
+          "text": "/// Console output (one or more lines, each ending in `\\n`).",
+          "sha256": "45df9b436a19ea79106a5996ab371dde2ced456a7eaff0b7ff2efa66b0ed57e9"
+        },
+        {
+          "id": 21,
+          "line": 164,
+          "end_line": 164,
+          "kind": "line",
+          "text": "/// Status bar progress; `fraction` 0..1 or `None` when indeterminate.",
+          "sha256": "d913bba810d5e7207db56ef215e808b303713001e1847d38a601d2c2a5d47379"
+        },
+        {
+          "id": 22,
+          "line": 183,
+          "end_line": 183,
+          "kind": "line",
+          "text": "// ---------------------------------------------------------------- planning",
+          "sha256": "92536c7d2e4be1a879820ac9e0d1cae1e2fa55b804ef3ebc9e51dc1247659b20"
+        },
+        {
+          "id": 23,
+          "line": 212,
+          "end_line": 212,
+          "kind": "line",
+          "text": "/// Resolves a workspace-relative or absolute directory with native path separators.",
+          "sha256": "650dd6f698c86fdb4dcb4818cfea707ab571da5d00a31e252405156828453a42"
+        },
+        {
+          "id": 24,
+          "line": 221,
+          "end_line": 221,
+          "kind": "line",
+          "text": "/// Directories from `file`'s folder up to `root` (inclusive).",
+          "sha256": "e9a29dce1c8ed61993df4f61da0f9cdfbaa23bd24784c0b228f061291bff6b86"
+        },
+        {
+          "id": 25,
+          "line": 227,
+          "end_line": 227,
+          "kind": "line",
+          "text": "/// The build of `root`, or of the module containing `file` (Build Module / Recompile).",
+          "sha256": "d19468b4a39e22ae97d02a93a3b2547010aef3865ea76e1b3903d6768ec88dc4"
+        },
+        {
+          "id": 26,
+          "line": 228,
+          "end_line": 228,
+          "kind": "line",
+          "text": "/// `cmake`: the CMake profiles of the settings (the first one is built), if any.",
+          "sha256": "e2621bf34478f39df3dc7a8e551cd7f55598f9b3840bc4741348e8129615d2a3"
+        },
+        {
+          "id": 27,
+          "line": 229,
+          "end_line": 229,
+          "kind": "line",
+          "text": "/// `cache` enables the module-scoped Maven narrowing of `Build` project builds;",
+          "sha256": "532cef8dcd8f2119ab1be7846dd344ad4a66e3585cc4e068ce03ae4d45a21042"
+        },
+        {
+          "id": 28,
+          "line": 230,
+          "end_line": 230,
+          "kind": "line",
+          "text": "/// `None` plans every build exactly as before.",
+          "sha256": "a4ec19e97ff153c7606e69b6572ed62c6bd4f68690c0ee0d73b6cc8e610e079f"
+        },
+        {
+          "id": 29,
+          "line": 264,
+          "end_line": 264,
+          "kind": "line",
+          "text": "// A folder of sibling projects has no build file itself; build every linked Gradle and Maven project in it.",
+          "sha256": "10e54b589eb1fc2a82de1988695297877a77bee7e8683c0d9c0512aef92d8973"
+        },
+        {
+          "id": 30,
+          "line": 289,
+          "end_line": 289,
+          "kind": "line",
+          "text": "// Go builds the file's package (a module holds many); a directory target builds itself.",
+          "sha256": "9f196e30a4e854243c7555f2872b18642eafeebdd2a925e6f05cf23e6c7972ba"
+        },
+        {
+          "id": 31,
+          "line": 297,
+          "end_line": 297,
+          "kind": "line",
+          "text": "// Never detected from a folder: it comes from the Project Structure (`structure_plan`).",
+          "sha256": "4f844de4e880d53c532bde7935cdca02a8add50bb0e8d25445efdfebee2d2ca7"
+        },
+        {
+          "id": 32,
+          "line": 325,
+          "end_line": 325,
+          "kind": "line",
+          "text": "// The IDE's compile builds are not coverage runs. JaCoCo's offline `instrument`",
+          "sha256": "bd94b0bb989abef1cbc1eddc3c29c12ea7e106626d5392332fd5cd3130a259d1"
+        },
+        {
+          "id": 33,
+          "line": 326,
+          "end_line": 326,
+          "kind": "line",
+          "text": "// rewrites target/classes in `process-classes`; `jacoco.skip` prevents that in this",
+          "sha256": "5d2c6be9dbced2f2624dd669a794d660acc234baf4eac7142a35453e6e23d8ce"
+        },
+        {
+          "id": 34,
+          "line": 327,
+          "end_line": 327,
+          "kind": "line",
+          "text": "// build. It does not restore classes instrumented by an earlier build: Rebuild's",
+          "sha256": "17ba2f7b372eb040d4372d8aff72e386d28d913bee8b8c0f674f7022748568b3"
+        },
+        {
+          "id": 35,
+          "line": 328,
+          "end_line": 328,
+          "kind": "line",
+          "text": "// `clean` removes those, while an incremental Build can still reuse them.",
+          "sha256": "dd2523d48932171857eca32ed6749bec935b9a6b27040154f7023fdd59e6365a"
+        },
+        {
+          "id": 36,
+          "line": 359,
+          "end_line": 359,
+          "kind": "line",
+          "text": "// The reactor root containing the module builds it with what it depends on (`-pl … -am`).",
+          "sha256": "dcba7f4dc62cb7a27e7bbdcbb5fa3f3282783536199740b4412f94c1cc98b362"
+        },
+        {
+          "id": 37,
+          "line": 423,
+          "end_line": 423,
+          "kind": "line",
+          "text": "/// CLion's Build Project for a CMake project: configures the build directory when it has no",
+          "sha256": "17f1712cd581075f98203241b2fa440a7ddb86ade55f1461d2c8bac5df65c2c0"
+        },
+        {
+          "id": 38,
+          "line": 424,
+          "end_line": 424,
+          "kind": "line",
+          "text": "/// `CMakeCache.txt` yet, then `cmake --build` (`--clean-first` to rebuild), one job per",
+          "sha256": "736a3242219e1a7c457305b6e12bf6915e2dc28d69f7af35016908b42f63b935"
+        },
+        {
+          "id": 39,
+          "line": 425,
+          "end_line": 425,
+          "kind": "line",
+          "text": "/// logical CPU unless the profile's build arguments choose a count. The directory and",
+          "sha256": "8c35b4a26c9837f9db34a0ebece072c260118dbafb1cdf19014bd17c4c7b8a34"
+        },
+        {
+          "id": 40,
+          "line": 426,
+          "end_line": 426,
+          "kind": "line",
+          "text": "/// options come from the CMake profile; without one, a configured directory of the project",
+          "sha256": "ab5718819ae4e645e3bcbd12549680001c0c92ec8e5a2f8da6a4dd8000f06265"
+        },
+        {
+          "id": 41,
+          "line": 427,
+          "end_line": 427,
+          "kind": "line",
+          "text": "/// (the first by name), else `build`, as the generated run configurations use.",
+          "sha256": "5c8c1bbb8c6b8364a222cde64d22da7abdc954ffefa7c71a7608953a115a5853"
+        },
+        {
+          "id": 42,
+          "line": 482,
+          "end_line": 482,
+          "kind": "line",
+          "text": "// Go compares workspace membership against cwd paths lexically.",
+          "sha256": "aef52267f001583f273610135173463c884557b6b189b90b96b008fb017a427d"
+        },
+        {
+          "id": 43,
+          "line": 514,
+          "end_line": 514,
+          "kind": "line",
+          "text": "/// The solution (`.sln` / `.slnx`) or project (`.csproj` / `.fsproj` / `.vbproj`) file `dir`",
+          "sha256": "a5ac4f970af7de40cf00f4552227a9c76d828658424ecc116ef3ba74786f337f"
+        },
+        {
+          "id": 44,
+          "line": 515,
+          "end_line": 515,
+          "kind": "line",
+          "text": "/// builds: a solution first, then a project; the first by name when there are several.",
+          "sha256": "07be07924fdacd958ff2ef3781cad0381fcc81c336414ee9752c138bf7233453"
+        },
+        {
+          "id": 45,
+          "line": 525,
+          "end_line": 525,
+          "kind": "line",
+          "text": "/// `dotnet build` of the directory's solution or project; Rebuild skips incremental builds,",
+          "sha256": "60ab59b483cc26062b96da12843fd63bc9dc30194cac6349e34853c7a5febb36"
+        },
+        {
+          "id": 46,
+          "line": 526,
+          "end_line": 526,
+          "kind": "line",
+          "text": "/// Build Artifacts publishes. The summary that repeats every message is left out.",
+          "sha256": "ad338d36fa026e7285128e679e9bdad26a614d7f39377e5f53b970c3fd326a11"
+        },
+        {
+          "id": 47,
+          "line": 535,
+          "end_line": 535,
+          "kind": "line",
+          "text": "// The classic console logger prints the canonical `file(line,col): error` lines; the",
+          "sha256": "b62c599c98d6088f6888136ee3d7ba6c1b86841886c455311d962c66e706716e"
+        },
+        {
+          "id": 48,
+          "line": 536,
+          "end_line": 536,
+          "kind": "line",
+          "text": "// terminal logger (.NET 8+) only appears on a terminal, but rules it out for older SDKs too.",
+          "sha256": "b3406946d83cb863785681d47ba4c69935ef3d0d75c8c98a73ac0eb6bfb48218"
+        },
+        {
+          "id": 49,
+          "line": 556,
+          "end_line": 556,
+          "kind": "line",
+          "text": "// ---------------------------------------------------------------- running",
+          "sha256": "893a8502a595db19bcf5a4a23781f5f5a4d545b1b7ab346871ec0fce86c1bdb6"
+        },
+        {
+          "id": 50,
+          "line": 558,
+          "end_line": 558,
+          "kind": "line",
+          "text": "/// Project paths as the UI knows them: compilers may print the canonical path",
+          "sha256": "2ff3ff695a29cf1b062306d1ffb6988e2c6c8b9ca526fbd7298f7fd9e4244814"
+        },
+        {
+          "id": 51,
+          "line": 559,
+          "end_line": 559,
+          "kind": "line",
+          "text": "/// (`/private/tmp/…` for `/tmp/…`).",
+          "sha256": "7ad9d7c36065d59732f6e694ee57046260549568239578a6463e6b481912a5ca"
+        },
+        {
+          "id": 52,
+          "line": 576,
+          "end_line": 576,
+          "kind": "line",
+          "text": "// rustc prints workspace members' files relative to the workspace root, above",
+          "sha256": "01e9a69f9edf4690d8817c3a52366a9345a0e1fbdf91a66dc018c11b0b48b26b"
+        },
+        {
+          "id": 53,
+          "line": 577,
+          "end_line": 577,
+          "kind": "line",
+          "text": "// the member's manifest directory (`base`) when a member is built on its own.",
+          "sha256": "987f02a4fa0395ab0844fb98ea1f5a181950d03bea010fc7dd44e79631bc54f6"
+        },
+        {
+          "id": 54,
+          "line": 589,
+          "end_line": 589,
+          "kind": "line",
+          "text": "/// Removes `.` and resolvable `..` components without touching the file system.",
+          "sha256": "4cc205d85395f0f76474f2377d79ac26432245805a6b66221942aed4f73a3f12"
+        },
+        {
+          "id": 55,
+          "line": 605,
+          "end_line": 605,
+          "kind": "line",
+          "text": "/// Line texts of files, for converting printed columns to UTF-16.",
+          "sha256": "763ec02a989615036f51d3a16fd586d8cd8356af295cd1a2db4ba499ce462c9d"
+        },
+        {
+          "id": 56,
+          "line": 620,
+          "end_line": 620,
+          "kind": "line",
+          "text": "/// 1-based column in `unit` → 0-based UTF-16 column of `text`.",
+          "sha256": "467ada871e7e0001fcc5f482b27b2045fbb1d562bd7c51bed46ed68d6df7c763"
+        },
+        {
+          "id": 57,
+          "line": 641,
+          "end_line": 641,
+          "kind": "line",
+          "text": "/// UTF-16 length of the identifier starting at UTF-16 column `col` of `text`.",
+          "sha256": "593ab96538c7d98584023985c366b598271dbb1799b698b80e24fb8c0569ecc2"
+        },
+        {
+          "id": 58,
+          "line": 668,
+          "end_line": 668,
+          "kind": "line",
+          "text": "// A point: underline the identifier there, like the compilers' carets.",
+          "sha256": "4b89d44650a6dffe1b3e243c2cc4265fdc033783f1d0a8b0f404d7798c22d252"
+        },
+        {
+          "id": 59,
+          "line": 695,
+          "end_line": 695,
+          "kind": "line",
+          "text": "/// Runs `plan`, streaming console output, messages and progress to `on_event`.",
+          "sha256": "a24ce066cf70455d902146c90b8e01be54d846b28e0ac990a986b6018341f4a5"
+        },
+        {
+          "id": 60,
+          "line": 696,
+          "end_line": 696,
+          "kind": "line",
+          "text": "/// Returns `cancelled` when `cancel` fires (the processes are killed).",
+          "sha256": "14d16c65eb3ebc628a20f1a57053086b6c9abe05ad47d633f080948082608af2"
+        },
+        {
+          "id": 61,
+          "line": 818,
+          "end_line": 818,
+          "kind": "line",
+          "text": "/// Messages of an `xcodebuild` whose output arrives line by line (an Xcode run configuration),",
+          "sha256": "d0b3f3b6c666f36cf8e33d8849363fc2989529fb8367bae61fda56cc28220f25"
+        },
+        {
+          "id": 62,
+          "line": 819,
+          "end_line": 819,
+          "kind": "line",
+          "text": "/// each reported once: xcodebuild prints a message for every architecture and again on retries.",
+          "sha256": "823caedb648d5e28bae51683693fe9fcfaee41a0a853e33bdecaf917cd0ae280"
+        },
+        {
+          "id": 63,
+          "line": 826,
+          "end_line": 826,
+          "kind": "line",
+          "text": "/// xcodebuild printed its result (`** BUILD SUCCEEDED **`); what follows is the app's console.",
+          "sha256": "85f58f21e193ea53b0d8cfb7aac69c2209c0aca586f264efd12e64a4e68bb14d"
+        },
+        {
+          "id": 64,
+          "line": 831,
+          "end_line": 831,
+          "kind": "line",
+          "text": "/// Relative paths resolve against `cwd`; paths under `root`'s canonical form map back to `root`.",
+          "sha256": "c33e2e20776190b832cf19d403a278d948e2238b34f9cefba3bc92110b706729"
+        },
+        {
+          "id": 65,
+          "line": 843,
+          "end_line": 843,
+          "kind": "line",
+          "text": "/// Messages completed by `line` (without its line break).",
+          "sha256": "32bd5e926f07536ae98b86c5e651751c2f7e3ef770d5bd3c8752fb4e38e9e2f9"
+        },
+        {
+          "id": 66,
+          "line": 858,
+          "end_line": 858,
+          "kind": "line",
+          "text": "/// The message still waiting for detail lines.",
+          "sha256": "eb35e058c2e8645bb123be0866faebf88df7ff5be3110543763c2e3bd0a863cc"
+        },
+        {
+          "id": 67,
+          "line": 868,
+          "end_line": 868,
+          "kind": "line",
+          "text": "// xcodebuild prints the folder it was started in, which may be a symlink to the project.",
+          "sha256": "703da721e349d6874e99e2757f13198b58512c1e99bc51d905c24792dd8a6435"
+        },
+        {
+          "id": 68,
+          "line": 886,
+          "end_line": 886,
+          "kind": "line",
+          "text": "/// Per-file editor / Problems diagnostics of the messages that have a position.",
+          "sha256": "50e5724e1d928b1cfe100122f276293e7d4964ca7cd44d13a69a2a8065ce968d"
+        },
+        {
+          "id": 69,
+          "line": 891,
+          "end_line": 891,
+          "kind": "line",
+          "text": "/// [`diagnostics`] reported by `source`.",
+          "sha256": "3ad0ebe2fa9791c4cf4f6d61a3f3f4a291a0941fbb4782ccc0b0bf30e50beb29"
+        },
+        {
+          "id": 70,
+          "line": 910,
+          "end_line": 910,
+          "kind": "line",
+          "text": "// ---------------------------------------------------------------- JVM launches of non-Java modules",
+          "sha256": "e156563df82a53852f995b2673eaecf1e5fa5f09196518dbc64af4cf779a7bc5"
+        },
+        {
+          "id": 71,
+          "line": 912,
+          "end_line": 912,
+          "kind": "line",
+          "text": "/// Whether the JVM module at `module` has Kotlin, Groovy or Scala sources, which jdtls does not compile.",
+          "sha256": "f4cc0e896a77163687532c198d461462709e02cf96d838c0d90e13a9a22f8bc3"
+        },
+        {
+          "id": 72,
+          "line": 942,
+          "end_line": 942,
+          "kind": "line",
+          "text": "/// A step running Maven, its output parsed as Maven's.",
+          "sha256": "87870e2b2526542e026d044f61752ea48c2fc6253ed8f6e9f892595bb17120cf"
+        },
+        {
+          "id": 73,
+          "line": 951,
+          "end_line": 951,
+          "kind": "line",
+          "text": "/// The linked reactor root building the project at `module` (project-relative).",
+          "sha256": "638880ec7a3139b78025c8b266300acef220efb57a93b42c7cbf3e415055dd20"
+        },
+        {
+          "id": 74,
+          "line": 956,
+          "end_line": 956,
+          "kind": "line",
+          "text": "/// The projects of the reactor `top`.",
+          "sha256": "186617e4d900fb62ff9985c34129e9742ea3a3731b221ca7265d6a7bd53023c3"
+        },
+        {
+          "id": 75,
+          "line": 968,
+          "end_line": 968,
+          "kind": "line",
+          "text": "/// Launch module first, followed by its upstream modules in the same Maven reactor.",
+          "sha256": "2ab9d4e866c5047c123cc96c49da4d4d42faaad8c6dcf4fd09699b6fba15575c"
+        },
+        {
+          "id": 76,
+          "line": 969,
+          "end_line": 969,
+          "kind": "line",
+          "text": "/// External artifacts and unrelated linked reactors are never rebuilt for this launch.",
+          "sha256": "c4a41224fbc25a56e2a15e3db49e29b745d421972ec31f8743cb26cd7cb624d5"
+        },
+        {
+          "id": 77,
+          "line": 1004,
+          "end_line": 1004,
+          "kind": "line",
+          "text": "/// Whether a launch requires the external JVM compiler. Maven includes upstream",
+          "sha256": "859b378f612f080e25d10d3a3809fddf8557f33e703736dc8b0c4c049630493e"
+        },
+        {
+          "id": 78,
+          "line": 1005,
+          "end_line": 1005,
+          "kind": "line",
+          "text": "/// reactor dependencies; adapter selection remains a separate, module-local decision.",
+          "sha256": "b6b0334ad7051b538b30e4d50679ea4a7c5684dceb865df783272850a2cadb54"
+        },
+        {
+          "id": 79,
+          "line": 1035,
+          "end_line": 1035,
+          "kind": "line",
+          "text": "/// Directory of the linked Maven reactor that builds the launch module at `module`;",
+          "sha256": "d3ba379addfab992e80f2c64a2dc71eb82640e744625188d41cbe8fd97e1ecb1"
+        },
+        {
+          "id": 80,
+          "line": 1036,
+          "end_line": 1036,
+          "kind": "line",
+          "text": "/// launches of one reactor can share a build ([`build_for_launches`]).",
+          "sha256": "9038d9df8859114eaa1cf2c591e7c2ed8b7da79c443bd80652e3c0ad52d0f9be"
+        },
+        {
+          "id": 81,
+          "line": 1041,
+          "end_line": 1041,
+          "kind": "line",
+          "text": "/// One Maven step building every module of `modules` (all of one reactor) with what they",
+          "sha256": "a3fa6ee3cd805ff196d8fe05ce69c46852ba9adda4ea72e00478b09750f0e7dd"
+        },
+        {
+          "id": 82,
+          "line": 1042,
+          "end_line": 1042,
+          "kind": "line",
+          "text": "/// depend on: `-pl a,b -am`, so their shared upstream modules build once (#3971).",
+          "sha256": "3405fc7ee4dfcb7f97d393e18e78e0ae5afb3c5755333d820641d6b3e64d4e5c"
+        },
+        {
+          "id": 83,
+          "line": 1063,
+          "end_line": 1063,
+          "kind": "line",
+          "text": "// The reactor root itself builds every module.",
+          "sha256": "51e1c172c9e25bac2fc84ff96c69ce8fcb218a4896b9914f0ec61c07294307f3"
+        },
+        {
+          "id": 84,
+          "line": 1082,
+          "end_line": 1082,
+          "kind": "line",
+          "text": "/// Compiles the module at `module` with its build system before a JVM launch and",
+          "sha256": "3cf8c8738c6449fc60d5f2c48460bc6ad729c604673a4a3a2dafe46fff35b235"
+        },
+        {
+          "id": 85,
+          "line": 1083,
+          "end_line": 1083,
+          "kind": "line",
+          "text": "/// returns the class directories it wrote, to put ahead of the jdtls classpath.",
+          "sha256": "8218d9a597fb355deeb8c1d3156c1ecd943776e7ba835a1d89e45dba6b86456f"
+        },
+        {
+          "id": 86,
+          "line": 1084,
+          "end_line": 1084,
+          "kind": "line",
+          "text": "/// The build's console, messages and progress stream to `on_event` as it runs.",
+          "sha256": "d7db1205e89c0b1cfe99bd92a65b38da7e7975ad2f1095b17edd20b0c6165b7c"
+        },
+        {
+          "id": 87,
+          "line": 1098,
+          "end_line": 1098,
+          "kind": "line",
+          "text": "/// [`build_for_launch`] of several modules of one Maven reactor in a single Maven run:",
+          "sha256": "20417914c0ce2cd30f0b1f95a00e05f28e7dc443d4ce420843ae28791fd052e3"
+        },
+        {
+          "id": 88,
+          "line": 1099,
+          "end_line": 1099,
+          "kind": "line",
+          "text": "/// one result per module, in order, sharing the build's failure.",
+          "sha256": "02c11c76b642f25fa4d04244637dd920d14b4162ba6ddbc6b83b6e85f66c7d21"
+        },
+        {
+          "id": 89,
+          "line": 1138,
+          "end_line": 1138,
+          "kind": "line",
+          "text": "/// Maven output directories for a launch, including directories that have yet to be created.",
+          "sha256": "ef00263fef9712c403f471771e6fb8f53f4d3b1b3c92b0bd4b6af06e2e5108b8"
+        },
+        {
+          "id": 90,
+          "line": 1149,
+          "end_line": 1149,
+          "kind": "line",
+          "text": "/// The class directories of a Maven launch that must hold classes after its build: those of",
+          "sha256": "a912ac181eda1cd008b5e3f016e1600144682dfc54a079e809405967fd0b012c"
+        },
+        {
+          "id": 91,
+          "line": 1150,
+          "end_line": 1150,
+          "kind": "line",
+          "text": "/// the launch projects with sources in a conventional JVM source root. One that is missing",
+          "sha256": "add782f40323d80792e3ca71209bdbefb256ac3ca8b869fed1280b830bcb6a62"
+        },
+        {
+          "id": 92,
+          "line": 1151,
+          "end_line": 1151,
+          "kind": "line",
+          "text": "/// or holds no class was caught mid-rewrite, e.g. cleaned by a concurrent `mvn` (#5404).",
+          "sha256": "943e0e174a3cb38d63497c8f1ea2c6494ce9c781d2398762c9660d683465ec72"
+        },
+        {
+          "id": 93,
+          "line": 1160,
+          "end_line": 1160,
+          "kind": "line",
+          "text": "// A package-info.java without annotations compiles to nothing.",
+          "sha256": "642e4431bcc585d35af882c03f3bb58ddb82411018e5a7542b38294e6e66f0f0"
+        },
+        {
+          "id": 94,
+          "line": 1224,
+          "end_line": 1224,
+          "kind": "line",
+          "text": "// std canonicalization also exercises verbatim paths on Windows.",
+          "sha256": "1720e54b8561edbe6a2f61b1ddff8fe6273052c323194ebe5e10693ff8c98802"
+        },
+        {
+          "id": 95,
+          "line": 1250,
+          "end_line": 1250,
+          "kind": "line",
+          "text": "// Cover native paths, Windows verbatim paths and non-normalized module paths.",
+          "sha256": "ec003149ef743da0a446b17dde81901efe485d0dce72d17be91b90227f1dc978"
+        },
+        {
+          "id": 96,
+          "line": 1333,
+          "end_line": 1333,
+          "kind": "line",
+          "text": "// A directly linked build owns its module even when another composite reports it too.",
+          "sha256": "318cb2f68e8bbaed891159e09c6236d95de2174076035537f2b041820a573bf4"
+        },
+        {
+          "id": 97,
+          "line": 1389,
+          "end_line": 1389,
+          "kind": "line",
+          "text": "// Linked roots are saved with forward slashes, so on Windows the program mixes separators.",
+          "sha256": "089c2b41e1a4dee018a0fe862b18aab57a7cfcc1786b163d7076fdd5c8a87ba8"
+        },
+        {
+          "id": 98,
+          "line": 1415,
+          "end_line": 1415,
+          "kind": "line",
+          "text": "// One copy per architecture, then the linker's per-architecture lists.",
+          "sha256": "aca8c26a2e6a3be0f7b2c8daaae4c284e347d36877a38fbee22b5694e468e7cc"
+        },
+        {
+          "id": 99,
+          "line": 1431,
+          "end_line": 1431,
+          "kind": "line",
+          "text": "// `count`, 0-based, underlined.",
+          "sha256": "7eede90ad64f80e5f8b08f73a57a30ad5387e4d3d124b9722eb2478f17120e04"
+        },
+        {
+          "id": 100,
+          "line": 1444,
+          "end_line": 1444,
+          "kind": "line",
+          "text": "// An Xcode run configuration's output: the build, then the app's own console.",
+          "sha256": "b7f77bf195c7aba5752e5b0b397e36cf8034099131d77130fc12750658e611c0"
+        },
+        {
+          "id": 101,
+          "line": 1474,
+          "end_line": 1474,
+          "kind": "line",
+          "text": "/// Launch outputs use the platform separator throughout, so they compare equal to",
+          "sha256": "e03e3eadf858c1b7b111a1ec0ebeb7980218b22140371120009caf47099e0228"
+        },
+        {
+          "id": 102,
+          "line": 1475,
+          "end_line": 1475,
+          "kind": "line",
+          "text": "/// the same directories as JDT LS reports them.",
+          "sha256": "1e261491a2128138d7fe7ca3ae7b973c5dba4fd03a475874b9147af6b3565383"
+        },
+        {
+          "id": 103,
+          "line": 1618,
+          "end_line": 1618,
+          "kind": "line",
+          "text": "// .NET: the solution, else the project; a module build is the file's project. An ASP.NET",
+          "sha256": "b763d14cc6654f8e428b9098c90b2d86f3e9c9caf0a63edb502b0b3580e6377d"
+        },
+        {
+          "id": 104,
+          "line": 1619,
+          "end_line": 1619,
+          "kind": "line",
+          "text": "// project's package.json (its front end) doesn't make it a TypeScript build.",
+          "sha256": "994353bc842ed629989f0306b68285bd9406adf526534999b35388952ab697d3"
+        },
+        {
+          "id": 105,
+          "line": 1737,
+          "end_line": 1737,
+          "kind": "line",
+          "text": "// Build Module runs in the member; rustc names its files from the workspace root.",
+          "sha256": "97e7539a98a87fec674277a066e014d327dad6f15bcc2cf671d92cc86ba59b90"
+        },
+        {
+          "id": 106,
+          "line": 1739,
+          "end_line": 1739,
+          "kind": "line",
+          "text": "// A crate built from its own directory names them from there.",
+          "sha256": "788a116e565a37597f8c7877e5acd0ad7f00e2c9bf112652e4d0ce803ab7f268"
+        },
+        {
+          "id": 107,
+          "line": 1743,
+          "end_line": 1743,
+          "kind": "line",
+          "text": "// Uses Unix absolute paths for the canonical root.",
+          "sha256": "1daf59b84014f655d3238adb2a02ceb106fe22a74682aa002704a9c2cfaa750e"
+        },
+        {
+          "id": 108,
+          "line": 1911,
+          "end_line": 1911,
+          "kind": "line",
+          "text": "// A normal launch is incremental: no `clean` (IDEA's Make, not Rebuild).",
+          "sha256": "b589613ea037bc0af3faf498d9e6c70470749430cd6aaf4a5d66cb12197ce099"
+        },
+        {
+          "id": 109,
+          "line": 1933,
+          "end_line": 1933,
+          "kind": "line",
+          "text": "// Rebuild cleans first, as IDEA's Rebuild does.",
+          "sha256": "2c10cec9efb58aa2eb70e26d297120211c2bdd84bc3ef4c44250a19bfdcd4fb9"
+        },
+        {
+          "id": 110,
+          "line": 1976,
+          "end_line": 1976,
+          "kind": "line",
+          "text": "// One module: exactly the single launch's step.",
+          "sha256": "66331f065355f0193be0010985af7171c76f3eb1b8bab81b9bd13e5bc0367a55"
+        },
+        {
+          "id": 111,
+          "line": 1980,
+          "end_line": 1980,
+          "kind": "line",
+          "text": "// The reactor root among them builds the whole reactor.",
+          "sha256": "84c7f316ccdec4b55d15565a579a3c6fe4233b2204245d0b23a6a0165a475d98"
+        },
+        {
+          "id": 112,
+          "line": 1984,
+          "end_line": 1984,
+          "kind": "line",
+          "text": "// Another linked reactor can't join the step.",
+          "sha256": "cde30f110345926fa461019e8e10ca559836f875186a40f58f1d9e6a151ad471"
+        },
+        {
+          "id": 113,
+          "line": 2123,
+          "end_line": 2123,
+          "kind": "line",
+          "text": "// Folder without a root build file builds both linked Gradle and Maven subprojects on Build Project.",
+          "sha256": "82fe4247ed3724fc28db8af4eb2cd69b5ac94aaa69ebfe8d08dee9e4d42e2416"
+        }
+      ]
+    },
+    {
       "module": "toolsmanager",
       "rank": 31,
       "source": "crates/ide-tools/src/lib.rs",

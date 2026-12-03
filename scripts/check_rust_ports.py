@@ -57,6 +57,7 @@ MODULES = (
     "pluginsandbox",
     "javacbuild",
     "toolsmanager",
+    "javacompile",
 )
 OWNERSHIP_PREFIXES = {
     "agentmanager": "agent",
@@ -92,8 +93,11 @@ OWNERSHIP_PREFIXES = {
     "pluginsandbox": "pluginsandbox",
     "javacbuild": "javacbuild",
     "toolsmanager": "toolsmanager",
+    "javacompile": "javacompile",
 }
 NEGATIVE = {
+    "javacompile_without_ownership": ('javacompile requires v -ownership',),
+    "javacompile_moved_plan": ('use of moved value', '`plan.title`'),
     "toolsmanager_without_ownership": ('toolsmanager requires v -ownership',),
     "toolsmanager_moved_info": ('use of moved value', '`info.name`'),
     "sdkdiscover_moved_sdk": ("use of moved value", "`sdk.name`"),
