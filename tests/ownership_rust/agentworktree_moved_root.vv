@@ -1,0 +1,10 @@
+module main
+
+import agentworktree
+
+fn main() {
+	root := 'owned-project'.to_owned()
+	task := agentworktree.worktree(root, 'base'.to_owned())
+	println(task.cwd())
+	println(root)
+}

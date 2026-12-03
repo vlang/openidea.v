@@ -139646,6 +139646,3050 @@
       ]
     },
     {
+      "module": "agentworktree",
+      "rank": 33,
+      "source": "crates/ide-agent/src/worktree.rs",
+      "snapshot": "reference/ide_agent_worktree.rs",
+      "bytes": 87285,
+      "lines": 1947,
+      "sha256": "0a37636748ebc4d44bcabf77c697ffd493f6e774348091c9bf4740d15ef85d44",
+      "summary": {
+        "functions": 89,
+        "function_bodies": 89,
+        "abstract_functions": 0,
+        "test_functions": 29,
+        "production_functions": 60,
+        "nested_functions": 0,
+        "comments": 175,
+        "declarations": {
+          "const": 3,
+          "enum": 1,
+          "mod": 1,
+          "struct": 5,
+          "type": 1
+        }
+      },
+      "functions": [
+        {
+          "id": "L20:discover",
+          "name": "discover",
+          "line": 20,
+          "end_line": 26,
+          "has_body": true,
+          "signature": "fn discover(path: &Path) -> IdeResult<Option<Repo>>",
+          "body_sha256": "43342a5f9e58f9bcea83c84ede8fdbf4577298d0fae2d66b8098a43fecb3e561",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "discover",
+          "is_test": false
+        },
+        {
+          "id": "L31:nested_repos",
+          "name": "nested_repos",
+          "line": 31,
+          "end_line": 43,
+          "has_body": true,
+          "signature": "fn nested_repos(cwd: &Path) -> IdeResult<Option<(PathBuf, Vec<Repo>)>>",
+          "body_sha256": "f9f7927a8c08dc7b5617153e364d79b57c8746c83dbc56debb13f2abfa94c475",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "nested_repos",
+          "is_test": false
+        },
+        {
+          "id": "L46:spans_repos",
+          "name": "spans_repos",
+          "line": 46,
+          "end_line": 48,
+          "has_body": true,
+          "signature": "pub(crate) fn spans_repos(cwd: &Path) -> bool",
+          "body_sha256": "f401e1c70de4fa07f359dca05bc90ef0d42ce7e4630797044e4350ebac336bcd",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "spans_repos",
+          "is_test": false
+        },
+        {
+          "id": "L59:of",
+          "name": "of",
+          "line": 59,
+          "end_line": 64,
+          "has_body": true,
+          "signature": "fn of(cwd: &Path) -> IdeResult<Option<Self>>",
+          "body_sha256": "0dc271c4a5c5a4172496a67a7403d0fcd9a851d6cebb0ff6b92d5bf28ff718cf",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "TurnRepos",
+              "line": 58,
+              "trait": null
+            }
+          ],
+          "qualified_name": "TurnRepos::of",
+          "is_test": false
+        },
+        {
+          "id": "L67:owner",
+          "name": "owner",
+          "line": 67,
+          "end_line": 69,
+          "has_body": true,
+          "signature": "fn owner(&self, path: &Path) -> Option<&Repo>",
+          "body_sha256": "b92ab086f79a0e33b6fbd44bc9ab2744a16e4d5b476b807c1583627636a0de65",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "TurnRepos",
+              "line": 58,
+              "trait": null
+            }
+          ],
+          "qualified_name": "TurnRepos::owner",
+          "is_test": false
+        },
+        {
+          "id": "L72:head_then",
+          "name": "head_then",
+          "line": 72,
+          "end_line": 74,
+          "has_body": true,
+          "signature": "fn head_then<'a>(&self, start: &'a TurnStart, repo: &Repo) -> Option<&'a str>",
+          "body_sha256": "1165568ae2f729d428a1356e6da0b2b8f4d4ff1c194304a2271505c115a9b1f7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "TurnRepos",
+              "line": 58,
+              "trait": null
+            }
+          ],
+          "qualified_name": "TurnRepos::head_then",
+          "is_test": false
+        },
+        {
+          "id": "L77:root_key",
+          "name": "root_key",
+          "line": 77,
+          "end_line": 79,
+          "has_body": true,
+          "signature": "fn root_key(root: &Path) -> String",
+          "body_sha256": "c3e2d13720602b6e8c2043ae86dc4f3f4422f016ab2dcd33e6f076a32917a9a4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "root_key",
+          "is_test": false
+        },
+        {
+          "id": "L81:owning_repo",
+          "name": "owning_repo",
+          "line": 81,
+          "end_line": 83,
+          "has_body": true,
+          "signature": "fn owning_repo<'a>(repos: &'a [Repo], path: &Path) -> Option<&'a Repo>",
+          "body_sha256": "cfa6def62d84a6ce266dd28f3591e8fd5c98ef4de70232aedfcb680851132330",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "owning_repo",
+          "is_test": false
+        },
+        {
+          "id": "L87:nested_rel",
+          "name": "nested_rel",
+          "line": 87,
+          "end_line": 95,
+          "has_body": true,
+          "signature": "fn nested_rel(base: &Path, repo: &Repo, roots: &[PathBuf], path: &Path) -> Option<String>",
+          "body_sha256": "1198654c62e53c2e71a94ca97ea333f7b049bb37dda9679aef79e7703eb5ac6e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "nested_rel",
+          "is_test": false
+        },
+        {
+          "id": "L98:nested_changes",
+          "name": "nested_changes",
+          "line": 98,
+          "end_line": 136,
+          "has_body": true,
+          "signature": "fn nested_changes(base: &Path, repos: &[Repo], touched: Option<&BTreeSet<String>>) -> IdeResult<Vec<AgentChange>>",
+          "body_sha256": "410af5e36fec6b0173ec5e2cf3457920f4203cad1e290a544f9d2a2de5476811",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "nested_changes",
+          "is_test": false
+        },
+        {
+          "id": "L138:repo_at",
+          "name": "repo_at",
+          "line": 138,
+          "end_line": 140,
+          "has_body": true,
+          "signature": "fn repo_at(path: &Path) -> IdeResult<Repo>",
+          "body_sha256": "d09e2123c549e02607f6bf7f69929bd6c347065b39cafd857147c825f7eb43f0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "repo_at",
+          "is_test": false
+        },
+        {
+          "id": "L143:head_of",
+          "name": "head_of",
+          "line": 143,
+          "end_line": 147,
+          "has_body": true,
+          "signature": "pub(crate) fn head_of(path: &Path) -> IdeResult<(String, String)>",
+          "body_sha256": "8c49055dd8ef6c101ff9711fb718f9ed09b5dfaaa53570ed8ca5347c79ffe113",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "head_of",
+          "is_test": false
+        },
+        {
+          "id": "L150:head_commit",
+          "name": "head_commit",
+          "line": 150,
+          "end_line": 158,
+          "has_body": true,
+          "signature": "pub(crate) fn head_commit(cwd: &Path) -> IdeResult<Option<String>>",
+          "body_sha256": "5ea44cc08215904d4ef00746a23d49af8a3a0353a0fc70b80939fd8866087bf6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "head_commit",
+          "is_test": false
+        },
+        {
+          "id": "L161:create",
+          "name": "create",
+          "line": 161,
+          "end_line": 181,
+          "has_body": true,
+          "signature": "pub(crate) fn create(project_root: &Path, worktrees_dir: &Path, title: &str, base: Option<&str>) -> IdeResult<Created>",
+          "body_sha256": "c2c21e72d1ad7d2e401789b56a6f2650a831e1d707a03117d22fff5d5740158b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "create",
+          "is_test": false
+        },
+        {
+          "id": "L188:remove",
+          "name": "remove",
+          "line": 188,
+          "end_line": 202,
+          "has_body": true,
+          "signature": "pub(crate) fn remove(project_root: &Path, worktrees_dir: &Path, path: &Path) -> IdeResult<()>",
+          "body_sha256": "4c755d6f74b3902d614367b9c98a24f8d96d14738c6f6d713f708a113989fae6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "remove",
+          "is_test": false
+        },
+        {
+          "id": "L210:retrying",
+          "name": "retrying",
+          "line": 210,
+          "end_line": 221,
+          "has_body": true,
+          "signature": "fn retrying(attempts: u32, pause: Duration, mut op: impl FnMut() -> std::io::Result<()>) -> std::io::Result<()>",
+          "body_sha256": "cd25e112f67204b80e333371669ccea46e1fcaac6aeba663f2efbfafd4787eb1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "retrying",
+          "is_test": false
+        },
+        {
+          "id": "L225:changes",
+          "name": "changes",
+          "line": 225,
+          "end_line": 255,
+          "has_body": true,
+          "signature": "pub(crate) fn changes(cwd: &Path, base: &str) -> IdeResult<Vec<AgentChange>>",
+          "body_sha256": "51a44f0f08bb50b06522c2085ebb5dbc945582991258575743d67a43870ebd87",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "changes",
+          "is_test": false
+        },
+        {
+          "id": "L259:rename_sources",
+          "name": "rename_sources",
+          "line": 259,
+          "end_line": 282,
+          "has_body": true,
+          "signature": "pub(crate) fn rename_sources(cwd: &Path, rev: &str) -> IdeResult<BTreeMap<String, AgentChange>>",
+          "body_sha256": "7228bc06e2a215405c8dd4a024cbe63bc582cf56047eef900f2d3c30e6365628",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "rename_sources",
+          "is_test": false
+        },
+        {
+          "id": "L284:added",
+          "name": "added",
+          "line": 284,
+          "end_line": 287,
+          "has_body": true,
+          "signature": "fn added(path: IpcPath, rel_path: String) -> AgentChange",
+          "body_sha256": "d4814cf521f9d700a06ea4e0fb73afbf18c57eb9a3f398ab33b9ac2d315b9762",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "added",
+          "is_test": false
+        },
+        {
+          "id": "L291:commits",
+          "name": "commits",
+          "line": 291,
+          "end_line": 338,
+          "has_body": true,
+          "signature": "pub(crate) fn commits(cwd: &Path, base: &str, head: &str) -> IdeResult<Vec<AgentCommit>>",
+          "body_sha256": "ea486117d97d6ed45a308c8eb38c674a74389d1c1c69932f549e4761f2470961",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "commits",
+          "is_test": false
+        },
+        {
+          "id": "L341:same_file",
+          "name": "same_file",
+          "line": 341,
+          "end_line": 346,
+          "has_body": true,
+          "signature": "fn same_file(a: &Path, b: &Path) -> bool",
+          "body_sha256": "f9ee23d9981ae5ad47f260b107358926f39e347e5b09b7efa6e5bf1fba1e619c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "same_file",
+          "is_test": false
+        },
+        {
+          "id": "L349:existing",
+          "name": "existing",
+          "line": 349,
+          "end_line": 355,
+          "has_body": true,
+          "signature": "fn existing(path: &Path) -> Option<Option<Vec<u8>>>",
+          "body_sha256": "d8a537d9e36c6db960198c3b90063f21dcfae11f94b9df3ee2556074aaab19f9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "existing",
+          "is_test": false
+        },
+        {
+          "id": "L357:crlf_to_lf",
+          "name": "crlf_to_lf",
+          "line": 357,
+          "end_line": 365,
+          "has_body": true,
+          "signature": "fn crlf_to_lf(bytes: &[u8]) -> Vec<u8>",
+          "body_sha256": "aaac55f10ac72a1549c36d252bb9fe34b6299b0dad67cbbb6e933d90d172cb50",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "crlf_to_lf",
+          "is_test": false
+        },
+        {
+          "id": "L378:cwd",
+          "name": "cwd",
+          "line": 378,
+          "end_line": 382,
+          "has_body": true,
+          "signature": "pub(crate) fn cwd(&self) -> &Path",
+          "body_sha256": "7efc2c9403e65fbba0155ee9e4f802eaf56c24b12dcd5b7db538a9a2b9c746db",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "TaskBase",
+              "line": 377,
+              "trait": null
+            }
+          ],
+          "qualified_name": "TaskBase::cwd",
+          "is_test": false
+        },
+        {
+          "id": "L385:changes",
+          "name": "changes",
+          "line": 385,
+          "end_line": 394,
+          "has_body": true,
+          "signature": "pub(crate) fn changes(\n        &self,\n        before: &BTreeMap<String, Stamp>,\n        touched: Option<&BTreeSet<String>>,\n    ) -> IdeResult<Vec<AgentChange>>",
+          "body_sha256": "97a45c3897c8d62d6cfdafd97789e9de84857ece660ebb5b6baa39fcb81c9cdf",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "TaskBase",
+              "line": 377,
+              "trait": null
+            }
+          ],
+          "qualified_name": "TaskBase::changes",
+          "is_test": false
+        },
+        {
+          "id": "L396:read_changes",
+          "name": "read_changes",
+          "line": 396,
+          "end_line": 459,
+          "has_body": true,
+          "signature": "fn read_changes(\n        &self,\n        before: &BTreeMap<String, Stamp>,\n        touched: Option<&BTreeSet<String>>,\n    ) -> IdeResult<Vec<AgentChange>>",
+          "body_sha256": "0b5f421da9066e25d0cd21b2acab57f00129f728076f5e153b39bd4ca51fba83",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "TaskBase",
+              "line": 377,
+              "trait": null
+            }
+          ],
+          "qualified_name": "TaskBase::read_changes",
+          "is_test": false
+        },
+        {
+          "id": "L464:grouped_changes",
+          "name": "grouped_changes",
+          "line": 464,
+          "end_line": 490,
+          "has_body": true,
+          "signature": "pub(crate) fn grouped_changes(&self, before: &BTreeMap<String, Stamp>) -> IdeResult<AgentChanges>",
+          "body_sha256": "4bd7b0f676cc16f644e59b7e2e1720b344daa90db40b2b765e0852905b28259b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "TaskBase",
+              "line": 377,
+              "trait": null
+            }
+          ],
+          "qualified_name": "TaskBase::grouped_changes",
+          "is_test": false
+        },
+        {
+          "id": "L495:rev",
+          "name": "rev",
+          "line": 495,
+          "end_line": 512,
+          "has_body": true,
+          "signature": "pub(crate) fn rev(&self) -> IdeResult<Option<String>>",
+          "body_sha256": "9b5f431627a5d4d3adfc68f9365be4b28ef97c973ffd8795b2b601e37073240f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "TaskBase",
+              "line": 377,
+              "trait": null
+            }
+          ],
+          "qualified_name": "TaskBase::rev",
+          "is_test": false
+        },
+        {
+          "id": "L523:new",
+          "name": "new",
+          "line": 523,
+          "end_line": 529,
+          "has_body": true,
+          "signature": "fn new(root: &Path, repo: Option<&Repo>) -> IdeResult<Self>",
+          "body_sha256": "2147812a676e429561d89953ac8be4e33a1c7f76506506cd720738d05b133778",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Confined",
+              "line": 522,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Confined::new",
+          "is_test": false
+        },
+        {
+          "id": "L534:allows",
+          "name": "allows",
+          "line": 534,
+          "end_line": 544,
+          "has_body": true,
+          "signature": "fn allows(&self, rel: &str) -> bool",
+          "body_sha256": "f7ed837a598cf00c63759d1b3a4f0df572a8679bb2e36a961b814f88a3e9a791",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Confined",
+              "line": 522,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Confined::allows",
+          "is_test": false
+        },
+        {
+          "id": "L551:accept",
+          "name": "accept",
+          "line": 551,
+          "end_line": 677,
+          "has_body": true,
+          "signature": "pub(crate) fn accept(\n    root: &Path,\n    cwd: &Path,\n    base: &str,\n    changes: &[AgentChange],\n) -> IdeResult<crate::AgentAcceptOutcome>",
+          "body_sha256": "8b9fd43212d5deef5fe38677291386c32bf9d7bab583febc2ae45da2a819ab6d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "accept",
+          "is_test": false
+        },
+        {
+          "id": "L682:stamp",
+          "name": "stamp",
+          "line": 682,
+          "end_line": 686,
+          "has_body": true,
+          "signature": "pub(crate) fn stamp(path: &Path) -> Stamp",
+          "body_sha256": "3a7ea184f8a14873eed2a7cfa1c2234cae30993202cf04c5bba6023b6789c43a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "stamp",
+          "is_test": false
+        },
+        {
+          "id": "L689:snapshot",
+          "name": "snapshot",
+          "line": 689,
+          "end_line": 718,
+          "has_body": true,
+          "signature": "pub(crate) fn snapshot(cwd: &Path) -> IdeResult<BTreeMap<String, Stamp>>",
+          "body_sha256": "062fbb5c250d7d3f2ada62c65abc6732a306a72a0af0a50a94dbdda03b1b6262",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "snapshot",
+          "is_test": false
+        },
+        {
+          "id": "L722:changed_between",
+          "name": "changed_between",
+          "line": 722,
+          "end_line": 727,
+          "has_body": true,
+          "signature": "pub(crate) fn changed_between(start: &BTreeMap<String, Stamp>, end: &BTreeMap<String, Stamp>) -> Vec<String>",
+          "body_sha256": "2fbd60525b0a2a670bc7bcc268557e7ca51b2cb03d59eddaf078a2b29d8e807a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "changed_between",
+          "is_test": false
+        },
+        {
+          "id": "L731:made_by_task",
+          "name": "made_by_task",
+          "line": 731,
+          "end_line": 737,
+          "has_body": true,
+          "signature": "pub(crate) fn made_by_task(changes: Vec<AgentChange>, touched: Option<&BTreeSet<String>>) -> Vec<AgentChange>",
+          "body_sha256": "24a3a4931b24a089226c39f29c2a01a01ec135985192c30af2a8aefeb4c3c044",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "made_by_task",
+          "is_test": false
+        },
+        {
+          "id": "L740:without_untouched",
+          "name": "without_untouched",
+          "line": 740,
+          "end_line": 742,
+          "has_body": true,
+          "signature": "pub(crate) fn without_untouched(changes: Vec<AgentChange>, before: &BTreeMap<String, Stamp>) -> Vec<AgentChange>",
+          "body_sha256": "30b5fd77725ca466d2bbadda5657dfbcb20c38ffee73c3127b1f14cb3f0ce9ea",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "without_untouched",
+          "is_test": false
+        },
+        {
+          "id": "L747:saved_name",
+          "name": "saved_name",
+          "line": 747,
+          "end_line": 752,
+          "has_body": true,
+          "signature": "fn saved_name(rel: &str) -> String",
+          "body_sha256": "901e3d13933e32a13de626b9915aadc98ea0e891b2a6004d15eaad7ee11f1045",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "saved_name",
+          "is_test": false
+        },
+        {
+          "id": "L757:save_before",
+          "name": "save_before",
+          "line": 757,
+          "end_line": 776,
+          "has_body": true,
+          "signature": "pub(crate) fn save_before(cwd: &Path, before: &BTreeMap<String, Stamp>, dir: &Path) -> IdeResult<bool>",
+          "body_sha256": "d5078a6a7f24a78aee6d911ce9d6e67dfb11f873652e0136493e08be14f245d2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "save_before",
+          "is_test": false
+        },
+        {
+          "id": "L778:restore_content",
+          "name": "restore_content",
+          "line": 778,
+          "end_line": 806,
+          "has_body": true,
+          "signature": "fn restore_content(\n    cwd: &Path,\n    rev: Option<&str>,\n    change: &AgentChange,\n    before: &BTreeMap<String, Stamp>,\n    saved: Option<&Path>,\n) -> IdeResult<Option<Vec<u8>>>",
+          "body_sha256": "265af5aaa67ef36e232889f7014b41d58e42e26744eba3c5987b458be95b7cd1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "restore_content",
+          "is_test": false
+        },
+        {
+          "id": "L811:restore",
+          "name": "restore",
+          "line": 811,
+          "end_line": 819,
+          "has_body": true,
+          "signature": "pub(crate) fn restore(\n    cwd: &Path,\n    rev: Option<&str>,\n    change: &AgentChange,\n    before: &BTreeMap<String, Stamp>,\n    saved: Option<&Path>,\n) -> IdeResult<()>",
+          "body_sha256": "80ed164b55ee2caa0d337c4cbd2b9be7bf30909e059918b7fdd882defa664a09",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "restore",
+          "is_test": false
+        },
+        {
+          "id": "L823:plan_restore",
+          "name": "plan_restore",
+          "line": 823,
+          "end_line": 847,
+          "has_body": true,
+          "signature": "pub(crate) fn plan_restore(\n    at: &TaskBase,\n    before: &BTreeMap<String, Stamp>,\n    saved: Option<&Path>,\n    touched: Option<&BTreeSet<String>>,\n) -> IdeResult<Vec<PutBack>>",
+          "body_sha256": "4ee383983cded23f181753867739defdc8674d1adc053337c9a523a7b58ba0a1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "plan_restore",
+          "is_test": false
+        },
+        {
+          "id": "L850:put",
+          "name": "put",
+          "line": 850,
+          "end_line": 864,
+          "has_body": true,
+          "signature": "fn put(path: &Path, content: Option<Vec<u8>>) -> IdeResult<()>",
+          "body_sha256": "ac1c1dff38ec773c913946464d99419092405d3e1d91893238e85e50759a4404",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "put",
+          "is_test": false
+        },
+        {
+          "id": "L867:saved_copy",
+          "name": "saved_copy",
+          "line": 867,
+          "end_line": 869,
+          "has_body": true,
+          "signature": "pub(crate) fn saved_copy(dir: &Path, rel: &str) -> Option<Vec<u8>>",
+          "body_sha256": "f963207eadd1b0927b78bedf185b15caed806e49246a51055b9bfc84dd0fca9b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "saved_copy",
+          "is_test": false
+        },
+        {
+          "id": "L898:is_false",
+          "name": "is_false",
+          "line": 898,
+          "end_line": 900,
+          "has_body": true,
+          "signature": "fn is_false(b: &bool) -> bool",
+          "body_sha256": "30b2e8866d8047622b2288d2a83aaaa91778d9c14ae47d85360d1fdb684ecf72",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_false",
+          "is_test": false
+        },
+        {
+          "id": "L903:turn_copy_name",
+          "name": "turn_copy_name",
+          "line": 903,
+          "end_line": 914,
+          "has_body": true,
+          "signature": "fn turn_copy_name(rel: &str, stamp: &Stamp) -> String",
+          "body_sha256": "43a8c536b91123d663944c1270e676ee8035804a8be011f90381b67dfe793411",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "turn_copy_name",
+          "is_test": false
+        },
+        {
+          "id": "L918:copy_name",
+          "name": "copy_name",
+          "line": 918,
+          "end_line": 923,
+          "has_body": true,
+          "signature": "fn copy_name(&self, rel: &str) -> Option<String>",
+          "body_sha256": "8ce9cc5d99e5aa88cdd3b50a2d0c8e3107e121de7ce5892822e22790cd95ab9e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "TurnStart",
+              "line": 916,
+              "trait": null
+            }
+          ],
+          "qualified_name": "TurnStart::copy_name",
+          "is_test": false
+        },
+        {
+          "id": "L929:start_turn",
+          "name": "start_turn",
+          "line": 929,
+          "end_line": 960,
+          "has_body": true,
+          "signature": "pub(crate) fn start_turn(cwd: &Path, dir: &Path) -> IdeResult<TurnStart>",
+          "body_sha256": "c2f1784bb6668fbb97e14627214bf3fc4b686eb5eafc47a57218ad260acc346f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "start_turn",
+          "is_test": false
+        },
+        {
+          "id": "L963:prune_turn_copies",
+          "name": "prune_turn_copies",
+          "line": 963,
+          "end_line": 972,
+          "has_body": true,
+          "signature": "pub(crate) fn prune_turn_copies<'a>(dir: &Path, turns: impl IntoIterator<Item = &'a TurnStart>)",
+          "body_sha256": "278e669069a11b8bacc0f43976fd07c1cde0120e86cdb1447802e5070316e4cf",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "prune_turn_copies",
+          "is_test": false
+        },
+        {
+          "id": "L985:rewind",
+          "name": "rewind",
+          "line": 985,
+          "end_line": 1008,
+          "has_body": true,
+          "signature": "pub(crate) fn rewind(cwd: &Path, start: &TurnStart, dir: &Path, rels: &BTreeSet<String>) -> IdeResult<Vec<PutBack>>",
+          "body_sha256": "db3165b6aa936304cf10b406104425b1d0404e96a008e6e9ae4b725cae2ac3d5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "rewind",
+          "is_test": false
+        },
+        {
+          "id": "L1012:put_back",
+          "name": "put_back",
+          "line": 1012,
+          "end_line": 1032,
+          "has_body": true,
+          "signature": "pub(crate) fn put_back(\n    mut planned: Vec<PutBack>,\n    before: &BTreeMap<String, Stamp>,\n    saved: Option<&Path>,\n) -> IdeResult<Vec<(String, Stamp)>>",
+          "body_sha256": "a93674b2e17f7f5bb711cb63e2f0517aa5683f137e43136becb8827d6cfb75e8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "put_back",
+          "is_test": false
+        },
+        {
+          "id": "L1036:changed_in_turn",
+          "name": "changed_in_turn",
+          "line": 1036,
+          "end_line": 1055,
+          "has_body": true,
+          "signature": "pub(crate) fn changed_in_turn(cwd: &Path, start: &TurnStart) -> IdeResult<(Vec<String>, BTreeSet<String>)>",
+          "body_sha256": "08cdb6cceb9fffe39017aeb6ddc9eae8ce0b0caddc311608b94352c71708f4f3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "changed_in_turn",
+          "is_test": false
+        },
+        {
+          "id": "L1058:at_turn_start",
+          "name": "at_turn_start",
+          "line": 1058,
+          "end_line": 1080,
+          "has_body": true,
+          "signature": "fn at_turn_start(at: &TurnRepos, rel: &str, start: &TurnStart, dir: &Path) -> IdeResult<Option<Vec<u8>>>",
+          "body_sha256": "51d2171d93dce594f869476b24c9a46ad7f31ad83bf9856b598a765e958bf564",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "at_turn_start",
+          "is_test": false
+        },
+        {
+          "id": "L1083:line_stats",
+          "name": "line_stats",
+          "line": 1083,
+          "end_line": 1091,
+          "has_body": true,
+          "signature": "fn line_stats(old: Option<&[u8]>, new: Option<&[u8]>) -> (u32, u32)",
+          "body_sha256": "15c3ebc5ce2307ee403cd39f3d5950752c5448c7d539d641bed7c7ba7bc62d02",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "line_stats",
+          "is_test": false
+        },
+        {
+          "id": "L1094:turn_changes",
+          "name": "turn_changes",
+          "line": 1094,
+          "end_line": 1130,
+          "has_body": true,
+          "signature": "pub(crate) fn turn_changes(\n    cwd: &Path,\n    start: &TurnStart,\n    dir: &Path,\n    changed: &BTreeSet<String>,\n) -> IdeResult<Vec<AgentChange>>",
+          "body_sha256": "6aad012ee9d0078c6f086fdd6584621d0c8cdf2691cf459cc7e33a4d041dad3f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "turn_changes",
+          "is_test": false
+        },
+        {
+          "id": "L1133:turn_text",
+          "name": "turn_text",
+          "line": 1133,
+          "end_line": 1147,
+          "has_body": true,
+          "signature": "pub(crate) fn turn_text(cwd: &Path, path: &Path, start: &TurnStart, dir: &Path) -> IdeResult<Option<String>>",
+          "body_sha256": "a39ec561dadc025167a60579899b25f3cbb322895c51e029570b20ac7d66452d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "turn_text",
+          "is_test": false
+        },
+        {
+          "id": "L1150:rel_in",
+          "name": "rel_in",
+          "line": 1150,
+          "end_line": 1163,
+          "has_body": true,
+          "signature": "fn rel_in(root: &Path, path: &Path) -> IdeResult<String>",
+          "body_sha256": "6ee2abe22088893d02b12c1a7af08d494753614195963d507e097eea92774e6b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "rel_in",
+          "is_test": false
+        },
+        {
+          "id": "L1166:restore_turn",
+          "name": "restore_turn",
+          "line": 1166,
+          "end_line": 1170,
+          "has_body": true,
+          "signature": "pub(crate) fn restore_turn(cwd: &Path, start: &TurnStart, dir: &Path, change: &AgentChange) -> IdeResult<()>",
+          "body_sha256": "ab841bf96c7fcf943ca53f3eace4a6b68f48d5b214bf755dcc79fcbd6abf3552",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "restore_turn",
+          "is_test": false
+        },
+        {
+          "id": "L1172:file_at",
+          "name": "file_at",
+          "line": 1172,
+          "end_line": 1181,
+          "has_body": true,
+          "signature": "pub(crate) fn file_at(cwd: &Path, path: &Path, rev: &str) -> IdeResult<Option<String>>",
+          "body_sha256": "e2a268ca550be36e632c3dcd17c8dbb9e4856926c985744d77a0aa638c477f14",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "file_at",
+          "is_test": false
+        },
+        {
+          "id": "L1184:slugify",
+          "name": "slugify",
+          "line": 1184,
+          "end_line": 1198,
+          "has_body": true,
+          "signature": "pub(crate) fn slugify(title: &str) -> String",
+          "body_sha256": "d50dad43d2e1c4672a3fbd4a03783e02c4913b0a13a37494972864664026f64d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "slugify",
+          "is_test": false
+        },
+        {
+          "id": "L1200:unique_slug",
+          "name": "unique_slug",
+          "line": 1200,
+          "end_line": 1205,
+          "has_body": true,
+          "signature": "fn unique_slug(base: &str, taken: impl Fn(&str) -> bool) -> String",
+          "body_sha256": "24fc3b6b5c69c0a50eb42b62eda3841a8b44b256377f7df3446b9687e9495852",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "unique_slug",
+          "is_test": false
+        },
+        {
+          "id": "L1212:removing_is_retried_while_a_file_is_still_in_use",
+          "name": "removing_is_retried_while_a_file_is_still_in_use",
+          "line": 1212,
+          "end_line": 1232,
+          "has_body": true,
+          "signature": "#[test]\n    fn removing_is_retried_while_a_file_is_still_in_use()",
+          "body_sha256": "1b085f6e85a89de3fb0e76a74b4a3af92b54b92a3919afdda839975e60a696f3",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::removing_is_retried_while_a_file_is_still_in_use",
+          "is_test": true
+        },
+        {
+          "id": "L1236:removing_waits_for_a_windows_file_lock_to_be_released",
+          "name": "removing_waits_for_a_windows_file_lock_to_be_released",
+          "line": 1236,
+          "end_line": 1257,
+          "has_body": true,
+          "signature": "#[cfg(windows)]\n    #[test]\n    fn removing_waits_for_a_windows_file_lock_to_be_released()",
+          "body_sha256": "5cc6da805acde82019725517361ea0a5e2038bd38bcf2ab918d416ea66a072f2",
+          "attributes": [
+            "[cfg(windows)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::removing_waits_for_a_windows_file_lock_to_be_released",
+          "is_test": true
+        },
+        {
+          "id": "L1260:slugs_are_branch_safe",
+          "name": "slugs_are_branch_safe",
+          "line": 1260,
+          "end_line": 1266,
+          "has_body": true,
+          "signature": "#[test]\n    fn slugs_are_branch_safe()",
+          "body_sha256": "d3eb2e0c6853e8aacd863efb363721d6a57855a4a311ec2117e4d804aabdeada",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::slugs_are_branch_safe",
+          "is_test": true
+        },
+        {
+          "id": "L1269:outside_a_repository_there_is_nothing_to_compare",
+          "name": "outside_a_repository_there_is_nothing_to_compare",
+          "line": 1269,
+          "end_line": 1280,
+          "has_body": true,
+          "signature": "#[test]\n    fn outside_a_repository_there_is_nothing_to_compare()",
+          "body_sha256": "6c75c87cff80f2bf99f8302cc15e2427e3ce514c14d56e5fd180eaa4aaa6a753",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::outside_a_repository_there_is_nothing_to_compare",
+          "is_test": true
+        },
+        {
+          "id": "L1282:git",
+          "name": "git",
+          "line": 1282,
+          "end_line": 1302,
+          "has_body": true,
+          "signature": "fn git(dir: &Path, args: &[&str])",
+          "body_sha256": "5b5a616aaacdcda077ff3bfa467740630dbf720f281eb8fb86f527d17d870e92",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::git",
+          "is_test": true
+        },
+        {
+          "id": "L1306:attributed_changes_only_diff_the_owning_checkout",
+          "name": "attributed_changes_only_diff_the_owning_checkout",
+          "line": 1306,
+          "end_line": 1353,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn attributed_changes_only_diff_the_owning_checkout()",
+          "body_sha256": "f85b2229887673b86cdee02f6e06cb22b4e2acbd95ac2a97735af06fe5bf5db1",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::attributed_changes_only_diff_the_owning_checkout",
+          "is_test": true
+        },
+        {
+          "id": "L1356:a_project_with_nested_repositories_sees_changes_in_each_one",
+          "name": "a_project_with_nested_repositories_sees_changes_in_each_one",
+          "line": 1356,
+          "end_line": 1407,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_project_with_nested_repositories_sees_changes_in_each_one()",
+          "body_sha256": "80ad62573c2698fb58b7db0ade5c8f25f3690130b58ccc4c3a9e0351e9341852",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::a_project_with_nested_repositories_sees_changes_in_each_one",
+          "is_test": true
+        },
+        {
+          "id": "L1410:worktree_changes_are_listed_against_the_base",
+          "name": "worktree_changes_are_listed_against_the_base",
+          "line": 1410,
+          "end_line": 1446,
+          "has_body": true,
+          "signature": "#[test]\n    fn worktree_changes_are_listed_against_the_base()",
+          "body_sha256": "4a7934ce9a4bcbb82bfd4ae996c14e1deed0a7f7240a58dbaff1737576ae762b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::worktree_changes_are_listed_against_the_base",
+          "is_test": true
+        },
+        {
+          "id": "L1449:a_turn_copies_only_what_changed_since_the_last_one",
+          "name": "a_turn_copies_only_what_changed_since_the_last_one",
+          "line": 1449,
+          "end_line": 1490,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_turn_copies_only_what_changed_since_the_last_one()",
+          "body_sha256": "f02bd4ac96852caa1b03273751b95e98e59cb9e1961d2eb3338cc8bdb18ef068",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::a_turn_copies_only_what_changed_since_the_last_one",
+          "is_test": true
+        },
+        {
+          "id": "L1493:put_back_removes_new_name_before_writing_old_name_for_case_only_rename",
+          "name": "put_back_removes_new_name_before_writing_old_name_for_case_only_rename",
+          "line": 1493,
+          "end_line": 1517,
+          "has_body": true,
+          "signature": "#[test]\n    fn put_back_removes_new_name_before_writing_old_name_for_case_only_rename()",
+          "body_sha256": "381d020b025b9c33b0ae9b6c25e8e18053255f3946d21d2db2426cc842492406",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::put_back_removes_new_name_before_writing_old_name_for_case_only_rename",
+          "is_test": true
+        },
+        {
+          "id": "L1521:a_turns_start_is_found_through_another_spelling_of_the_checkout",
+          "name": "a_turns_start_is_found_through_another_spelling_of_the_checkout",
+          "line": 1521,
+          "end_line": 1541,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn a_turns_start_is_found_through_another_spelling_of_the_checkout()",
+          "body_sha256": "4132fb8a1bd7b0ba8ecf33b80debc2c133846409eccbecfd16cde50ffa4dd297",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::a_turns_start_is_found_through_another_spelling_of_the_checkout",
+          "is_test": true
+        },
+        {
+          "id": "L1544:commits_since_the_base_are_listed_with_their_files",
+          "name": "commits_since_the_base_are_listed_with_their_files",
+          "line": 1544,
+          "end_line": 1581,
+          "has_body": true,
+          "signature": "#[test]\n    fn commits_since_the_base_are_listed_with_their_files()",
+          "body_sha256": "7b4a5aa18a7a5f8ae96332a2568b3bd0c703e6289581612a5fb5cdb622f39934",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::commits_since_the_base_are_listed_with_their_files",
+          "is_test": true
+        },
+        {
+          "id": "L1584:a_rename_in_a_commit_keeps_its_old_path",
+          "name": "a_rename_in_a_commit_keeps_its_old_path",
+          "line": 1584,
+          "end_line": 1606,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_rename_in_a_commit_keeps_its_old_path()",
+          "body_sha256": "8d34051a9af898d4c24653cc2db4b080bc49817a98b9bb64bb67fac1cb0f5461",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::a_rename_in_a_commit_keeps_its_old_path",
+          "is_test": true
+        },
+        {
+          "id": "L1609:a_local_task_has_no_commits",
+          "name": "a_local_task_has_no_commits",
+          "line": 1609,
+          "end_line": 1623,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_local_task_has_no_commits()",
+          "body_sha256": "34e640a10815e7ef0882493d3742ca157dcfb6c5e40ded15276cb1121642fbf9",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::a_local_task_has_no_commits",
+          "is_test": true
+        },
+        {
+          "id": "L1626:a_broken_worktree_registration_still_leaves_a_deletable_folder",
+          "name": "a_broken_worktree_registration_still_leaves_a_deletable_folder",
+          "line": 1626,
+          "end_line": 1654,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_broken_worktree_registration_still_leaves_a_deletable_folder()",
+          "body_sha256": "9c125f82e034de2e0073f38f2c2ea228c4057a7557781d84b6cd9f0eb379e030",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::a_broken_worktree_registration_still_leaves_a_deletable_folder",
+          "is_test": true
+        },
+        {
+          "id": "L1656:accept_repo",
+          "name": "accept_repo",
+          "line": 1656,
+          "end_line": 1670,
+          "has_body": true,
+          "signature": "fn accept_repo() -> (tempfile::TempDir, PathBuf, Created)",
+          "body_sha256": "401de2e67bd5b794ea7178289b5f16eb6368de2a60330af69a1d99668e245072",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::accept_repo",
+          "is_test": true
+        },
+        {
+          "id": "L1672:listed",
+          "name": "listed",
+          "line": 1672,
+          "end_line": 1674,
+          "has_body": true,
+          "signature": "fn listed(cwd: &Path, base: &str) -> Vec<AgentChange>",
+          "body_sha256": "fe4d87959dd65aeee886109b7a78620143ed54def6d123db0bb0a87b3d6b13b5",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::listed",
+          "is_test": true
+        },
+        {
+          "id": "L1677:accept_moves_a_renamed_file_and_maps_paths_from_a_project_folder",
+          "name": "accept_moves_a_renamed_file_and_maps_paths_from_a_project_folder",
+          "line": 1677,
+          "end_line": 1695,
+          "has_body": true,
+          "signature": "#[test]\n    fn accept_moves_a_renamed_file_and_maps_paths_from_a_project_folder()",
+          "body_sha256": "36396eaead73289615b2c93e427d8150b2de730576e13bf401560c161def3ef3",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::accept_moves_a_renamed_file_and_maps_paths_from_a_project_folder",
+          "is_test": true
+        },
+        {
+          "id": "L1698:accept_treats_a_crlf_checkout_of_the_base_as_unchanged",
+          "name": "accept_treats_a_crlf_checkout_of_the_base_as_unchanged",
+          "line": 1698,
+          "end_line": 1710,
+          "has_body": true,
+          "signature": "#[test]\n    fn accept_treats_a_crlf_checkout_of_the_base_as_unchanged()",
+          "body_sha256": "019030c1db35096151c5e4ec67761f9864aba5cdf2d627d5197fba0c0edff5c0",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::accept_treats_a_crlf_checkout_of_the_base_as_unchanged",
+          "is_test": true
+        },
+        {
+          "id": "L1713:accept_applies_a_case_only_rename",
+          "name": "accept_applies_a_case_only_rename",
+          "line": 1713,
+          "end_line": 1725,
+          "has_body": true,
+          "signature": "#[test]\n    fn accept_applies_a_case_only_rename()",
+          "body_sha256": "10429d54a84216097014205660fca5d01534b5f9d4f8f86152eda370d81f19b9",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::accept_applies_a_case_only_rename",
+          "is_test": true
+        },
+        {
+          "id": "L1728:a_case_only_rename_keeps_a_file_the_checkout_has_at_the_new_name",
+          "name": "a_case_only_rename_keeps_a_file_the_checkout_has_at_the_new_name",
+          "line": 1728,
+          "end_line": 1741,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_case_only_rename_keeps_a_file_the_checkout_has_at_the_new_name()",
+          "body_sha256": "384b4b300bc115c81dc9923e6990ecb70a9cfffe5a9d5f54bcaa0eb81693c199",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::a_case_only_rename_keeps_a_file_the_checkout_has_at_the_new_name",
+          "is_test": true
+        },
+        {
+          "id": "L1745:accept_leaves_a_checkout_file_it_cannot_read",
+          "name": "accept_leaves_a_checkout_file_it_cannot_read",
+          "line": 1745,
+          "end_line": 1760,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn accept_leaves_a_checkout_file_it_cannot_read()",
+          "body_sha256": "1c9ef89d933b591a1dcb1bc894148902e70ef5d3bc0cc08de201083cdb689d90",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::accept_leaves_a_checkout_file_it_cannot_read",
+          "is_test": true
+        },
+        {
+          "id": "L1764:accept_does_not_write_into_the_checkouts_git_folder_through_its_short_name",
+          "name": "accept_does_not_write_into_the_checkouts_git_folder_through_its_short_name",
+          "line": 1764,
+          "end_line": 1784,
+          "has_body": true,
+          "signature": "#[cfg(windows)]\n    #[test]\n    fn accept_does_not_write_into_the_checkouts_git_folder_through_its_short_name()",
+          "body_sha256": "9a5f52538e77df6054bb2601ce806584a768ad5a68da3bcb20687b584ac23709",
+          "attributes": [
+            "[cfg(windows)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::accept_does_not_write_into_the_checkouts_git_folder_through_its_short_name",
+          "is_test": true
+        },
+        {
+          "id": "L1787:accept_refuses_paths_that_lead_into_git_metadata_under_any_spelling",
+          "name": "accept_refuses_paths_that_lead_into_git_metadata_under_any_spelling",
+          "line": 1787,
+          "end_line": 1811,
+          "has_body": true,
+          "signature": "#[test]\n    fn accept_refuses_paths_that_lead_into_git_metadata_under_any_spelling()",
+          "body_sha256": "10f5a2104f8abba49d5fa9180f9c85dbc88d4ef947c37df7dc9024e9c6fc599a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::accept_refuses_paths_that_lead_into_git_metadata_under_any_spelling",
+          "is_test": true
+        },
+        {
+          "id": "L1815:accept_does_not_follow_links_on_either_side",
+          "name": "accept_does_not_follow_links_on_either_side",
+          "line": 1815,
+          "end_line": 1857,
+          "has_body": true,
+          "signature": "#[test]\n    fn accept_does_not_follow_links_on_either_side()",
+          "body_sha256": "6a235bb2237038094bb02946b9216adcfecfae22b7858a6177e9d1189e0da031",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::accept_does_not_follow_links_on_either_side",
+          "is_test": true
+        },
+        {
+          "id": "L1860:accept_copies_new_modified_and_deleted_files_into_the_checkout",
+          "name": "accept_copies_new_modified_and_deleted_files_into_the_checkout",
+          "line": 1860,
+          "end_line": 1879,
+          "has_body": true,
+          "signature": "#[test]\n    fn accept_copies_new_modified_and_deleted_files_into_the_checkout()",
+          "body_sha256": "3e60bd92b647f581a82879f9d4eb073230afb66c88632f7566724b8c78bb71c1",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::accept_copies_new_modified_and_deleted_files_into_the_checkout",
+          "is_test": true
+        },
+        {
+          "id": "L1882:a_local_task_goes_back_to_its_start_unless_the_user_committed_on_top_of_it",
+          "name": "a_local_task_goes_back_to_its_start_unless_the_user_committed_on_top_of_it",
+          "line": 1882,
+          "end_line": 1912,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_local_task_goes_back_to_its_start_unless_the_user_committed_on_top_of_it()",
+          "body_sha256": "d8142f8d3b1c925054df729c03d1a280a1e4cc89aae532945c60db69c4d5fd2b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::a_local_task_goes_back_to_its_start_unless_the_user_committed_on_top_of_it",
+          "is_test": true
+        },
+        {
+          "id": "L1915:accept_leaves_files_the_checkout_changed_itself",
+          "name": "accept_leaves_files_the_checkout_changed_itself",
+          "line": 1915,
+          "end_line": 1930,
+          "has_body": true,
+          "signature": "#[test]\n    fn accept_leaves_files_the_checkout_changed_itself()",
+          "body_sha256": "97fe3ff3b99e2a8691368e4ac1bfd803c18e4b53b34c0f33ac88060e5a7b9861",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::accept_leaves_files_the_checkout_changed_itself",
+          "is_test": true
+        },
+        {
+          "id": "L1933:a_turn_changed_the_files_whose_state_moved",
+          "name": "a_turn_changed_the_files_whose_state_moved",
+          "line": 1933,
+          "end_line": 1946,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_turn_changed_the_files_whose_state_moved()",
+          "body_sha256": "a1a954baf914971c63e934a6a7222a14b6c2ce4b3c48a4bda1232e4e77808f3d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1208
+            }
+          ],
+          "qualified_name": "tests::a_turn_changed_the_files_whose_state_moved",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L11:Created",
+          "name": "Created",
+          "kind": "struct",
+          "line": 11,
+          "end_line": 16,
+          "attributes": [],
+          "signature": "pub(crate) struct Created",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Created",
+          "is_test": false
+        },
+        {
+          "id": "L51:TurnRepos",
+          "name": "TurnRepos",
+          "kind": "struct",
+          "line": 51,
+          "end_line": 56,
+          "attributes": [],
+          "signature": "struct TurnRepos",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "TurnRepos",
+          "is_test": false
+        },
+        {
+          "id": "L207:REMOVE_ATTEMPTS",
+          "name": "REMOVE_ATTEMPTS",
+          "kind": "const",
+          "line": 207,
+          "end_line": 207,
+          "attributes": [],
+          "signature": "const REMOVE_ATTEMPTS: u32 = 10",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "REMOVE_ATTEMPTS",
+          "is_test": false
+        },
+        {
+          "id": "L208:REMOVE_PAUSE",
+          "name": "REMOVE_PAUSE",
+          "kind": "const",
+          "line": 208,
+          "end_line": 208,
+          "attributes": [],
+          "signature": "const REMOVE_PAUSE: Duration = Duration::from_millis(300)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "REMOVE_PAUSE",
+          "is_test": false
+        },
+        {
+          "id": "L368:TaskBase",
+          "name": "TaskBase",
+          "kind": "enum",
+          "line": 368,
+          "end_line": 375,
+          "attributes": [],
+          "signature": "pub(crate) enum TaskBase",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "TaskBase",
+          "is_test": false
+        },
+        {
+          "id": "L517:Confined",
+          "name": "Confined",
+          "kind": "struct",
+          "line": 517,
+          "end_line": 520,
+          "attributes": [],
+          "signature": "struct Confined",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Confined",
+          "is_test": false
+        },
+        {
+          "id": "L680:Stamp",
+          "name": "Stamp",
+          "kind": "type",
+          "line": 680,
+          "end_line": 680,
+          "attributes": [],
+          "signature": "pub(crate) type Stamp = Option<(u64, u128)>",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "Stamp",
+          "is_test": false
+        },
+        {
+          "id": "L745:SAVED_MAX",
+          "name": "SAVED_MAX",
+          "kind": "const",
+          "line": 745,
+          "end_line": 745,
+          "attributes": [],
+          "signature": "const SAVED_MAX: u64 = 8 * 1024 * 1024",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "SAVED_MAX",
+          "is_test": false
+        },
+        {
+          "id": "L876:TurnStart",
+          "name": "TurnStart",
+          "kind": "struct",
+          "line": 876,
+          "end_line": 896,
+          "attributes": [
+            "[derive(Clone,Debug,Default,Serialize,Deserialize)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, Default, Serialize, Deserialize)]\n#[serde(rename_all = \"camelCase\")]\npub(crate) struct TurnStart",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "TurnStart",
+          "is_test": false
+        },
+        {
+          "id": "L975:PutBack",
+          "name": "PutBack",
+          "kind": "struct",
+          "line": 975,
+          "end_line": 981,
+          "attributes": [],
+          "signature": "pub(crate) struct PutBack",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "PutBack",
+          "is_test": false
+        },
+        {
+          "id": "L1208:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 1208,
+          "end_line": 1947,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Task worktrees and the changes made in them.",
+          "sha256": "7893a1f3cb0bdefccbb8a3b909d32e882aeafaede83fc86ec3c0d1b92386a296"
+        },
+        {
+          "id": 2,
+          "line": 18,
+          "end_line": 18,
+          "kind": "line",
+          "text": "/// The repository of `path`, free to execute: the host runs every agent command that",
+          "sha256": "7fb637a14202b5da47fbc500723a1208b2e1ac1d7cf4ff896fb4d5516ae436b2"
+        },
+        {
+          "id": 3,
+          "line": 19,
+          "end_line": 19,
+          "kind": "line",
+          "text": "/// reaches a repository only in a trusted project.",
+          "sha256": "9d1f4096a57af78f021f174ee293dfab9b21b497f5c79b7c0c483699ba7ae02e"
+        },
+        {
+          "id": 4,
+          "line": 28,
+          "end_line": 28,
+          "kind": "line",
+          "text": "/// The repositories of a project with nested ones (an own `.git` under the project root, not a",
+          "sha256": "d42553d2a9f98bbd78011ca9a1f511317debd8bbd4e0651a5983dbb3f5ad6b29"
+        },
+        {
+          "id": 5,
+          "line": 29,
+          "end_line": 29,
+          "kind": "line",
+          "text": "/// submodule), with the folder their files are named from: the root of the repository holding",
+          "sha256": "63f909be195a2302c82903745952e90e6b68b9f0aad7c00760c391acaddd374d"
+        },
+        {
+          "id": 6,
+          "line": 30,
+          "end_line": 30,
+          "kind": "line",
+          "text": "/// `cwd`, else `cwd`. `None` when only the repository holding `cwd` (if any) is there.",
+          "sha256": "a9d82ffc4a1c431edd4e8a7c0de557bca0ac0f1024e0b9b791e236d389d11c65"
+        },
+        {
+          "id": 7,
+          "line": 45,
+          "end_line": 45,
+          "kind": "line",
+          "text": "/// Whether the project at `cwd` holds repositories nested in it: its changes are each one's.",
+          "sha256": "8e4de31ae71be41a42c1cb1f67a71064e6da06ac9a7c889d8d11e7ffa1c74870"
+        },
+        {
+          "id": 8,
+          "line": 50,
+          "end_line": 50,
+          "kind": "line",
+          "text": "/// The repositories a turn's files are in, and the folder those files are named from.",
+          "sha256": "b40f24f25e531192a17f3646feb2d7e7077d5109617f657b05cc9e4f6825bddd"
+        },
+        {
+          "id": 9,
+          "line": 54,
+          "end_line": 54,
+          "kind": "line",
+          "text": "/// The project holds nested repositories: each one's `HEAD` is recorded on its own.",
+          "sha256": "2905e914cc094a2cb87884223fb469eef298f0f7f14c46d5de80c59b235c6244"
+        },
+        {
+          "id": 10,
+          "line": 66,
+          "end_line": 66,
+          "kind": "line",
+          "text": "/// The innermost repository holding `path`.",
+          "sha256": "1af92af9c35110c0cd5783e2fd1e97220a44263990de48bc410f48f1d4dc134a"
+        },
+        {
+          "id": 11,
+          "line": 71,
+          "end_line": 71,
+          "kind": "line",
+          "text": "/// `repo`'s `HEAD` as the turn `start` began.",
+          "sha256": "1a8b5e1794f0bfb2adf787e4eef2875f734c574627ef26a6a8819a483988a59d"
+        },
+        {
+          "id": 12,
+          "line": 85,
+          "end_line": 85,
+          "kind": "line",
+          "text": "/// `path` as a task in `base` names it, if it is not in a repository nested below `repo` (that",
+          "sha256": "f6c492310708b3d9a0f3e4bcbde35a7b0640a7840b04574628ec2e6c077d4876"
+        },
+        {
+          "id": 13,
+          "line": 86,
+          "end_line": 86,
+          "kind": "line",
+          "text": "/// one lists it itself; to `repo` its folder is untracked).",
+          "sha256": "e1906a86ecf9cdc0032e3b23ad8190890786da2d99c6ef8cd4c877b71d19e601"
+        },
+        {
+          "id": 14,
+          "line": 97,
+          "end_line": 97,
+          "kind": "line",
+          "text": "/// The uncommitted changes in every repository of the project, against each one's `HEAD`.",
+          "sha256": "ff4a6fe1c65b0847dc66aeb4457082f1039b3f18d95239a44399bb42334756aa"
+        },
+        {
+          "id": 15,
+          "line": 100,
+          "end_line": 100,
+          "kind": "line",
+          "text": "// Match deletions too: find the owner by path components, not by opening the file.",
+          "sha256": "4152bfeff323dedc3415f398434fe8aa384cc8418ae8de57c1c248f696dddbe4"
+        },
+        {
+          "id": 16,
+          "line": 101,
+          "end_line": 101,
+          "kind": "line",
+          "text": "// Display paths use slash separators and lossy Unicode (see nested_rel). If a checkout's",
+          "sha256": "f6887cd6c4030a182d8fbca216bcefe90580ca2d4a3fb0f7da571241896133ee"
+        },
+        {
+          "id": 17,
+          "line": 102,
+          "end_line": 102,
+          "kind": "line",
+          "text": "// name cannot round-trip from that representation, keep the full-read fallback.",
+          "sha256": "396675975ea1bab9b4ced8c2c76bb2100b1ea2f53d7de8e183ff3ae9c26624a4"
+        },
+        {
+          "id": 18,
+          "line": 142,
+          "end_line": 142,
+          "kind": "line",
+          "text": "/// The current branch (or commit when detached) and its commit.",
+          "sha256": "297a2cc2e59b7e58cec1f581157040a0da5a1962b589fed669ebb8d830957189"
+        },
+        {
+          "id": 19,
+          "line": 149,
+          "end_line": 149,
+          "kind": "line",
+          "text": "/// `HEAD`'s commit in `cwd`, `None` outside a repository or before its first commit.",
+          "sha256": "410560e8d20eb943a6853747cac0d821062c800bd5be62c8630a8773880f25f6"
+        },
+        {
+          "id": 20,
+          "line": 160,
+          "end_line": 160,
+          "kind": "line",
+          "text": "/// `git worktree add -b agent/<slug> <dir>/<slug> <base>`.",
+          "sha256": "28db1bb47c5511ec3b27e03bf713644a205a3f9bbf9a197c952542dd90231750"
+        },
+        {
+          "id": 21,
+          "line": 183,
+          "end_line": 183,
+          "kind": "line",
+          "text": "/// `git worktree remove --force -- <path>`. When git no longer recognizes the",
+          "sha256": "8942f06d938037e0499b3815a1115c693923cecbe6b1252947a328e745ff35c0"
+        },
+        {
+          "id": 22,
+          "line": 184,
+          "end_line": 184,
+          "kind": "line",
+          "text": "/// worktree (a pruned registration, a moved repository, a deleted `.git` file)",
+          "sha256": "bf39823059542fdee5c28417eabe6821d9e247abd61e8e106760f1e5b6e35032"
+        },
+        {
+          "id": 23,
+          "line": 185,
+          "end_line": 185,
+          "kind": "line",
+          "text": "/// it fails with \"is not a working tree\". A folder under `worktrees_dir` is still",
+          "sha256": "83a42c8b682bd83b19923242b7aada3272eb18398d0b3c7c814358f4c8d22b14"
+        },
+        {
+          "id": 24,
+          "line": 186,
+          "end_line": 186,
+          "kind": "line",
+          "text": "/// ours, so it is removed directly to keep the task deletable (a stale",
+          "sha256": "955507eccd0ce046fcf44bd91b7f1bfdc41603e575914e8817ffa8e17a39b4ea"
+        },
+        {
+          "id": 25,
+          "line": 187,
+          "end_line": 187,
+          "kind": "line",
+          "text": "/// registration prunes later); anything else keeps git's error.",
+          "sha256": "8e9cdc209acf933cd8567ff82c38e670b954251c737f1a903fe7be9cb786cea4"
+        },
+        {
+          "id": 26,
+          "line": 204,
+          "end_line": 204,
+          "kind": "line",
+          "text": "/// On Windows a folder can't be deleted while a process still has a file in it open",
+          "sha256": "f54b7bf8a6af8f2b4678f5a5cc53eb7564a210233600f4b254e703779d15cb47"
+        },
+        {
+          "id": 27,
+          "line": 205,
+          "end_line": 205,
+          "kind": "line",
+          "text": "/// (os error 32): an agent's helper that outlived it, an antivirus scan, the search indexer.",
+          "sha256": "bb5d4ecb76bb4376f59d7498340327fc8bbcdcc84658bd9df695822b5ac29254"
+        },
+        {
+          "id": 28,
+          "line": 206,
+          "end_line": 206,
+          "kind": "line",
+          "text": "/// Those let go within moments, so removing is retried for a few seconds.",
+          "sha256": "272915c77e3530235733275614c929fc62b1e8e06ebfe04f1728d38cbfcf2789"
+        },
+        {
+          "id": 29,
+          "line": 223,
+          "end_line": 223,
+          "kind": "line",
+          "text": "/// Files under `cwd` that differ from `base` (untracked files included), with line counts.",
+          "sha256": "bc0de48be98e99e904fdb5fd5ce2e3e6cc316dbe79734c307c2315a3c8e652c3"
+        },
+        {
+          "id": 30,
+          "line": 224,
+          "end_line": 224,
+          "kind": "line",
+          "text": "/// Outside a repository there is nothing to compare against: no changes.",
+          "sha256": "58504cb488bd29fa3337f6abf1b1549948277b643622483607b445d932450088"
+        },
+        {
+          "id": 31,
+          "line": 257,
+          "end_line": 257,
+          "kind": "line",
+          "text": "/// Files renamed since `rev`, by their new repository-relative path: the old path, as a deletion",
+          "sha256": "e8abbcae2645edde02e8cdb5dbcd44d2044a843e59506e555508f673552a636c"
+        },
+        {
+          "id": 32,
+          "line": 258,
+          "end_line": 258,
+          "kind": "line",
+          "text": "/// to roll back along with the rename.",
+          "sha256": "0393d593cace79f502ef9be260ac863a2b0c43c23cf2f16e1fab744cad2cadda"
+        },
+        {
+          "id": 33,
+          "line": 289,
+          "end_line": 289,
+          "kind": "line",
+          "text": "/// The commits from `base` (exclusive) to `head` (inclusive) in `cwd`, newest first, each",
+          "sha256": "49fba426bc78ecfc8f4bf96172a7a90bf768e0bd2dbf22ca6fb1e09afc09ef97"
+        },
+        {
+          "id": 34,
+          "line": 290,
+          "end_line": 290,
+          "kind": "line",
+          "text": "/// with the files it changed against its first parent and their line counts.",
+          "sha256": "7969236928202d15f4b7c97086051cd4daaeeea4b7be5eb404b560603023e83d"
+        },
+        {
+          "id": 35,
+          "line": 301,
+          "end_line": 301,
+          "kind": "line",
+          "text": "// A root commit has no parent to count lines against; its files still show.",
+          "sha256": "cdf6b7b92bc55b3610123fc15d09515a9a1606f495ba59361afcd0d906dd3be1"
+        },
+        {
+          "id": 36,
+          "line": 340,
+          "end_line": 340,
+          "kind": "line",
+          "text": "/// Whether two paths name one file (a case-insensitive disk resolving both spellings).",
+          "sha256": "7563450b5f30fbd7ed3312426fcd7b4ad24769e3aca68e1309bdb143694b8065"
+        },
+        {
+          "id": 37,
+          "line": 348,
+          "end_line": 348,
+          "kind": "line",
+          "text": "/// The bytes of `path` (`Some(None)`: no file there), or `None` when it is there but can't be read.",
+          "sha256": "915c5c6dc4a113e0dd0762cf4f9bee0a4521dd0a098c844ad274d04acbf4189a"
+        },
+        {
+          "id": 38,
+          "line": 367,
+          "end_line": 367,
+          "kind": "line",
+          "text": "/// Where a task works and what its changes are measured against.",
+          "sha256": "95e49258d1b84428f216c9c29375048617ea0d4cc172683856c737f47b69c3cc"
+        },
+        {
+          "id": 39,
+          "line": 369,
+          "end_line": 369,
+          "kind": "line",
+          "text": "/// A worktree of its own: everything since the commit it was created from, the agent's",
+          "sha256": "42cdf8cc06444bcb67992e52b3544ea4a74f4901d097890a30c78bba0060aa8b"
+        },
+        {
+          "id": 40,
+          "line": 370,
+          "end_line": 370,
+          "kind": "line",
+          "text": "/// own commits included.",
+          "sha256": "ac997a40b28e73cc7fda39146ea45d8cd6e85bda2a10305f1e1b02a3a51be528"
+        },
+        {
+          "id": 41,
+          "line": 372,
+          "end_line": 372,
+          "kind": "line",
+          "text": "/// The project's checkout, where the user works and commits too. `start` is the commit it",
+          "sha256": "7a44d3d3b053d5d37014e4a2fa4a3229c82ea7ea4528a9e0d0b6dd0689163619"
+        },
+        {
+          "id": 42,
+          "line": 373,
+          "end_line": 373,
+          "kind": "line",
+          "text": "/// started from (`None` in a repository without commits, or an imported session).",
+          "sha256": "ca99e55365b5b699579ac7cc5bad2b20314f59c1eb5c9385ee9690e4b27fb205"
+        },
+        {
+          "id": 43,
+          "line": 384,
+          "end_line": 384,
+          "kind": "line",
+          "text": "/// The files the task changed, less those changed before it started and untouched since.",
+          "sha256": "558a1c21ce59398e9db52599c2bdf1858852cb6466c10ebe558b27831eedfc9d"
+        },
+        {
+          "id": 44,
+          "line": 411,
+          "end_line": 411,
+          "kind": "line",
+          "text": "// What is uncommitted, as the Commit tool window lists it: commits made since the task",
+          "sha256": "a34a976b1c895779d181ac3551b187fcf3706f54babc46625c73d8bd74a98ec7"
+        },
+        {
+          "id": 45,
+          "line": 412,
+          "end_line": 412,
+          "kind": "line",
+          "text": "// started drop out.",
+          "sha256": "2db9cd471ac7dc7dc1f8f7e702f7e5b7c446714c06abe7a2c851341195445296"
+        },
+        {
+          "id": 46,
+          "line": 429,
+          "end_line": 429,
+          "kind": "line",
+          "text": "// HEAD moved (a reset, a checkout, a pull): a file that is as it was when the task",
+          "sha256": "18a6d7f87eb608dbd3c4f5954016ab59aeb1436f07c2999fe59dcd4c08c04bf0"
+        },
+        {
+          "id": 47,
+          "line": 430,
+          "end_line": 430,
+          "kind": "line",
+          "text": "// started is the user's doing, not the task's. Git compares tracked files, with its",
+          "sha256": "c0c7f37f3606768c455fb6368ba0f1c21b14b77369e191eb22e6f2806e5149cb"
+        },
+        {
+          "id": 48,
+          "line": 431,
+          "end_line": 431,
+          "kind": "line",
+          "text": "// line-ending and other filters: the bytes on disk and in the commit differ under",
+          "sha256": "a84a1fe62d5755a0381ed68d3191322544fd9e59c2d93f9d0b94d9a66d8f4029"
+        },
+        {
+          "id": 49,
+          "line": 432,
+          "end_line": 432,
+          "kind": "line",
+          "text": "// `core.autocrlf`.",
+          "sha256": "59e9e7374f72448bd9444c12e1c1d0638d57c684569f3e8b8aecc08ee49031d5"
+        },
+        {
+          "id": 50,
+          "line": 454,
+          "end_line": 454,
+          "kind": "line",
+          "text": "// Untracked since (a mixed reset): git doesn't diff it, so compare the bytes,",
+          "sha256": "68f598dbc1b6b0986c18e784470a816877a87d18c2d282b89cbcf02077e489dd"
+        },
+        {
+          "id": 51,
+          "line": 455,
+          "end_line": 455,
+          "kind": "line",
+          "text": "// CRLF on disk matching LF committed.",
+          "sha256": "3235f3f40af0ec016e8e54d408850198a3469e513009e81b174541a8a4ba7e04"
+        },
+        {
+          "id": 52,
+          "line": 461,
+          "end_line": 461,
+          "kind": "line",
+          "text": "/// The task's uncommitted changes and, for a worktree task, the commits made since it",
+          "sha256": "5b2e446152e63e4d10fb0afe606eed6b3f857aafd0e4070c7f174004e6b21d74"
+        },
+        {
+          "id": 53,
+          "line": 462,
+          "end_line": 462,
+          "kind": "line",
+          "text": "/// started (newest first). Both read the same `HEAD`, so a commit landing between the two",
+          "sha256": "8627da60c46336dfdadb72eb173829ced52e24409829afbcde025a84e7f4c62d"
+        },
+        {
+          "id": 54,
+          "line": 463,
+          "end_line": 463,
+          "kind": "line",
+          "text": "/// reads cannot put a file in both lists.",
+          "sha256": "4ef3bd82581093b8666faa848ae8b973c2312d9d0cfe4a4cf2a5059abf04e519"
+        },
+        {
+          "id": 55,
+          "line": 474,
+          "end_line": 474,
+          "kind": "line",
+          "text": "// No commits yet: every file is new, as in `changes` for a local task.",
+          "sha256": "440eba48c64cf5cea5bf5c97af0761c3e2b5b69f663351f054df2de25db1c3d9"
+        },
+        {
+          "id": 56,
+          "line": 492,
+          "end_line": 492,
+          "kind": "line",
+          "text": "/// The revision the task's changed files go back to on rollback, and are compared with:",
+          "sha256": "c65036f4f14e3a8c2d677be5673ffb5df8df98e3f505c22140dc356219bd3f74"
+        },
+        {
+          "id": 57,
+          "line": 493,
+          "end_line": 493,
+          "kind": "line",
+          "text": "/// the commit the task started from, or the current `HEAD` once the user committed on top",
+          "sha256": "af6936cda1cb3cf55a290fedbb8fa5a4594a2c283b1e376b9f8decdf2e47ed78"
+        },
+        {
+          "id": 58,
+          "line": 494,
+          "end_line": 494,
+          "kind": "line",
+          "text": "/// of it, so those commits stay. `None` while the repository has no commits.",
+          "sha256": "3407497a43960b156f9f5d818b7e0b5be7723c727b267f1786e48657a0eba43a"
+        },
+        {
+          "id": 59,
+          "line": 498,
+          "end_line": 498,
+          "kind": "line",
+          "text": "// Each repository goes back to its own `HEAD`.",
+          "sha256": "0c73695a7eb6279db8e7328dcdc83f7e4b81a837d5ae03d0e4122b91ae95eb4a"
+        },
+        {
+          "id": 60,
+          "line": 504,
+          "end_line": 504,
+          "kind": "line",
+          "text": "// A start commit git no longer knows (garbage-collected) can't be gone back to.",
+          "sha256": "75e0c5ffc71964cce1e905089e70414a3c085f6a3fe34d5344593b05243badd4"
+        },
+        {
+          "id": 61,
+          "line": 515,
+          "end_line": 515,
+          "kind": "line",
+          "text": "/// One side of an Accept (the task's worktree or the checkout): where its files really are, and",
+          "sha256": "84ddb3e3efeda986d00291b4be9ab6f48ae0db2459ebb68514961fc8eef96884"
+        },
+        {
+          "id": 62,
+          "line": 516,
+          "end_line": 516,
+          "kind": "line",
+          "text": "/// git's own folders for it.",
+          "sha256": "4029f1cfc95d1d6e36117ca4b0d7898a126fc37ba552605f5ad44637214dca93"
+        },
+        {
+          "id": 63,
+          "line": 531,
+          "end_line": 531,
+          "kind": "line",
+          "text": "/// Whether `rel` may be read or written here: it doesn't name git's metadata under any",
+          "sha256": "f5ce19134b49fbd4a603b8850c9855c597e778ddd64effd82ff893f46c1c67ac"
+        },
+        {
+          "id": 64,
+          "line": 532,
+          "end_line": 532,
+          "kind": "line",
+          "text": "/// spelling (case, trailing dots or spaces, stream suffixes, short names), stays in the tree",
+          "sha256": "855dfa292f2b2fcc02ea19182d820f5858e5e7fc1ebc161b34559e47f84e5b8c"
+        },
+        {
+          "id": 65,
+          "line": 533,
+          "end_line": 533,
+          "kind": "line",
+          "text": "/// once links are followed, and isn't a link itself.",
+          "sha256": "f40fe97a284a08a4299a787f6f501ccec82fde3fc29e3a3cf7677dcacd56ea69"
+        },
+        {
+          "id": 66,
+          "line": 547,
+          "end_line": 547,
+          "kind": "line",
+          "text": "/// Copies the task's `changes` (against `base`) from the worktree `cwd` into the",
+          "sha256": "344e050783b3e3991cb4066b5041d752810d5486e13296c2f5edde44b4b7f530"
+        },
+        {
+          "id": 67,
+          "line": 548,
+          "end_line": 548,
+          "kind": "line",
+          "text": "/// local checkout `root`, uncommitted: the user reviews and commits them with the",
+          "sha256": "43c08f7ad1bd6490b9f757582e462082c844a5dac79ca7e1d32f219829a9445f"
+        },
+        {
+          "id": 68,
+          "line": 549,
+          "end_line": 549,
+          "kind": "line",
+          "text": "/// VCS tools. Files the checkout changed itself are left alone and reported, so",
+          "sha256": "17097f659c1c139129b995941af5dba5fdecf5f94c6351d62c655e038dfcab16"
+        },
+        {
+          "id": 69,
+          "line": 550,
+          "end_line": 550,
+          "kind": "line",
+          "text": "/// accepting never destroys the user's own edits. Returns accepted and skipped paths.",
+          "sha256": "ccc9053c6af67bd1ddbc4c8ad1dcf4d0a0e47a776c7c4b5473a7ab24f699011a"
+        },
+        {
+          "id": 70,
+          "line": 558,
+          "end_line": 558,
+          "kind": "line",
+          "text": "// Change paths are repository-relative, and the task's project may be a folder inside it.",
+          "sha256": "470135846416cb8e0f8effc9fd7a2ae1a70144a324e418da3f951f15b8a875f8"
+        },
+        {
+          "id": 71,
+          "line": 561,
+          "end_line": 561,
+          "kind": "line",
+          "text": "// Paths come from what the agent left in its worktree: neither side may lead into git's own",
+          "sha256": "81c07b3b961851554b0e674541300e3db01c40d3601b0bafb6c1491ad1ff366e"
+        },
+        {
+          "id": 72,
+          "line": 562,
+          "end_line": 562,
+          "kind": "line",
+          "text": "// files or out through a link.",
+          "sha256": "d2739dafe88742f91958cd3213f1abf74a8d44d0b50c325378a59f0cdc0d4642"
+        },
+        {
+          "id": 73,
+          "line": 568,
+          "end_line": 568,
+          "kind": "line",
+          "text": "// The task's version of one path of the checkout (`Some(None)`: absent there), or `None` when",
+          "sha256": "cdb95cf5151cb1e17c1509f0933cec596224d258181384b84d70fcff5372ce98"
+        },
+        {
+          "id": 74,
+          "line": 569,
+          "end_line": 569,
+          "kind": "line",
+          "text": "// the checkout changed it itself.",
+          "sha256": "222c1a555d6b4ad9b2465fcaa0e272e2f8d7d479d98b0bbf09d27db5a7e6c31b"
+        },
+        {
+          "id": 75,
+          "line": 573,
+          "end_line": 573,
+          "kind": "line",
+          "text": "// A file there that can't be read is the checkout's own: never written over.",
+          "sha256": "f5fa8089ad874d61a054d7591e5e310a852dffd65fc1811c70661ccc9d12487c"
+        },
+        {
+          "id": 76,
+          "line": 579,
+          "end_line": 579,
+          "kind": "line",
+          "text": "// The checkout may hold the committed LF text with CRLF line ends (`core.autocrlf`).",
+          "sha256": "c97e417dbb5148585c271ecec6c00015cf1a952039635c604b088870cff17d76"
+        },
+        {
+          "id": 77,
+          "line": 586,
+          "end_line": 586,
+          "kind": "line",
+          "text": "// Puts `bytes` (`None`: nothing) at `rel` of the checkout.",
+          "sha256": "701f38b758024997e0f23b7284bf90906e2d435c515c78692a8435364d6415f4"
+        },
+        {
+          "id": 78,
+          "line": 606,
+          "end_line": 606,
+          "kind": "line",
+          "text": "// Brings one path of the checkout to the task's version, unless the checkout changed it itself.",
+          "sha256": "843423a4def8499d854252c1fb98c4415aa3a64f13f48938e5e24b09c4ace164"
+        },
+        {
+          "id": 79,
+          "line": 632,
+          "end_line": 632,
+          "kind": "line",
+          "text": "// A case-only rename (`a.txt` → `A.txt`). Where the disk resolves both",
+          "sha256": "a6c1243b2e6faec711d9fdfa81e690c3b2b17a878d02eff13a5a2aa0eefd3f25"
+        },
+        {
+          "id": 80,
+          "line": 633,
+          "end_line": 633,
+          "kind": "line",
+          "text": "// spellings to one file it is renamed in place and `apply` then refreshes",
+          "sha256": "cd126d5d1f29eb113339dcfd2086f9718a892b5e3d66b609165fd459dab3876c"
+        },
+        {
+          "id": 81,
+          "line": 634,
+          "end_line": 634,
+          "kind": "line",
+          "text": "// the content. On a case-sensitive disk the two names are different files:",
+          "sha256": "1c75595829057660b0080c296e873f79b4f17b37e6835344771bca3fde3f0889"
+        },
+        {
+          "id": 82,
+          "line": 635,
+          "end_line": 635,
+          "kind": "line",
+          "text": "// both are checked before either changes — the old one must be the file the",
+          "sha256": "aaad8c55e140bcd5538678df5f8dc5c0338390723b7f7aac02c4a6fdaf5edab2"
+        },
+        {
+          "id": 83,
+          "line": 636,
+          "end_line": 636,
+          "kind": "line",
+          "text": "// checkout had, the new one absent or already the task's — then the task's",
+          "sha256": "2a502f339766b6fbc9266ff73d82647afa05f337b1e8474117925437ae80929b"
+        },
+        {
+          "id": 84,
+          "line": 637,
+          "end_line": 637,
+          "kind": "line",
+          "text": "// version lands at the new name before the old one goes.",
+          "sha256": "9fbeda5bcd7c4398e099856ef930026d6225e39e842cc0b1acbde0b98271bc5b"
+        },
+        {
+          "id": 85,
+          "line": 667,
+          "end_line": 667,
+          "kind": "line",
+          "text": "// A rename also takes the file away from its old path (a case-only rename",
+          "sha256": "04f729bb5bce6f064ba88816fe0855dbb25b5f38f38667995793832398b15152"
+        },
+        {
+          "id": 86,
+          "line": 668,
+          "end_line": 668,
+          "kind": "line",
+          "text": "// is handled above).",
+          "sha256": "5858794274abcdc5b701bba1d9c7e861b0723fd801506c5add419d0ccb09b626"
+        },
+        {
+          "id": 87,
+          "line": 679,
+          "end_line": 679,
+          "kind": "line",
+          "text": "/// Size and modification time of a file, `None` once it is gone.",
+          "sha256": "93b722cbc014f445a176988dc2e83eaa8c3d5b85e4c54ce3aa56c80da23edec4"
+        },
+        {
+          "id": 88,
+          "line": 688,
+          "end_line": 688,
+          "kind": "line",
+          "text": "/// The files already changed in `cwd` against `HEAD`, stamped so later edits to them show.",
+          "sha256": "68da8bdf20cab8ff7b23d35d0bfdc97cf6603ebfbeb446e994e8a1ca5c5fdc29"
+        },
+        {
+          "id": 89,
+          "line": 690,
+          "end_line": 690,
+          "kind": "line",
+          "text": "// Paths and stamps only: no diff and no line counts, which read every untracked file",
+          "sha256": "cc028e9e3108528af16dd7958b8da74cbb525551044f87b0013a8d1988d72d7f"
+        },
+        {
+          "id": 90,
+          "line": 691,
+          "end_line": 691,
+          "kind": "line",
+          "text": "// and held up starting a task in a checkout with many of them.",
+          "sha256": "8b985921858ac9cc7334c48e9305d2aada91eade6fde2c43705b62fcfcc128a4"
+        },
+        {
+          "id": 91,
+          "line": 720,
+          "end_line": 720,
+          "kind": "line",
+          "text": "/// The files whose state changed between two snapshots of a checkout: edited, new, deleted,",
+          "sha256": "7d772cdfd22d8cf54056f2785b7729eb688d02b795c19caa8015d2df4098cdfb"
+        },
+        {
+          "id": 92,
+          "line": 721,
+          "end_line": 721,
+          "kind": "line",
+          "text": "/// or back to as committed.",
+          "sha256": "4fb2e3241588ea5d750423d2f0328a86902ac87a4a046248dc9be4546d8fe1e2"
+        },
+        {
+          "id": 93,
+          "line": 729,
+          "end_line": 729,
+          "kind": "line",
+          "text": "/// The changes among `changes` that the task made, when it records the files its turns",
+          "sha256": "d4198d1185d1359cfa98f7469186e59502d5b35bc2e2b0b74007a23f9b52bec2"
+        },
+        {
+          "id": 94,
+          "line": 730,
+          "end_line": 730,
+          "kind": "line",
+          "text": "/// changed (`None`: every change counts).",
+          "sha256": "039645fbe3093ffdf1eb8a77974829f90d63619d7e0173d28b15edbc3d81a08f"
+        },
+        {
+          "id": 95,
+          "line": 739,
+          "end_line": 739,
+          "kind": "line",
+          "text": "/// Drops the changes that were there before the task and haven't been touched since.",
+          "sha256": "2237d8bcebbd0fc6fafe0dc56e8cfd289893cf7382ec7ff910f970cc42b10c8f"
+        },
+        {
+          "id": 96,
+          "line": 744,
+          "end_line": 744,
+          "kind": "line",
+          "text": "/// Files larger than this that were changed before the task keep no copy: they can't be rolled back.",
+          "sha256": "00ab959df1520ce36b3e6d1e2a9f80efd44a2e9abb56b2df7b89b08d0ab43589"
+        },
+        {
+          "id": 97,
+          "line": 754,
+          "end_line": 754,
+          "kind": "line",
+          "text": "/// Copies the files in `before` (already changed in the checkout at `cwd` when the task started)",
+          "sha256": "d2e78568708cf5e1d8c6a3fdbbd6da82b0ef6c67be9e83eea23769efe82f7bf4"
+        },
+        {
+          "id": 98,
+          "line": 755,
+          "end_line": 755,
+          "kind": "line",
+          "text": "/// into `dir`, so rolling back the task's changes to them restores the user's own edits.",
+          "sha256": "d58795c9a99741727476e8dead1b8a3030efe51064a5bee6e379d7ce74d1fdb8"
+        },
+        {
+          "id": 99,
+          "line": 756,
+          "end_line": 756,
+          "kind": "line",
+          "text": "/// Whether anything was saved.",
+          "sha256": "ef2ebfc0139c743f99d1020ddbb2855bff42cb74ce9d9e10c4ec9ba35d8a21b9"
+        },
+        {
+          "id": 100,
+          "line": 808,
+          "end_line": 808,
+          "kind": "line",
+          "text": "/// Rolls `change` back: to the copy saved when the task started when the file had changes",
+          "sha256": "0d96506e78c582192a7fe422b394ce20b016e936ba2cbfe793dac2f84bf42acd"
+        },
+        {
+          "id": 101,
+          "line": 809,
+          "end_line": 809,
+          "kind": "line",
+          "text": "/// then (`before`, `saved` holding the copies), otherwise to `rev` (removed when `rev` lacks",
+          "sha256": "5537ed37217043f72bd0d1eb6bf54a6fcdb652ab22f8e9690f7f750731820d46"
+        },
+        {
+          "id": 102,
+          "line": 810,
+          "end_line": 810,
+          "kind": "line",
+          "text": "/// it, or when there is no `rev`: the repository had no commits).",
+          "sha256": "7f526da382b7e2880e2f074db9a893868be54681b125ec62c8e64dc434309fec"
+        },
+        {
+          "id": 103,
+          "line": 821,
+          "end_line": 821,
+          "kind": "line",
+          "text": "/// The files the task changed since it started, with what to put back. Fails, changing",
+          "sha256": "71fcd6fd4924cffb11d3029e097ddaaca1730af0ceb18a349180ab53c10012a2"
+        },
+        {
+          "id": 104,
+          "line": 822,
+          "end_line": 822,
+          "kind": "line",
+          "text": "/// nothing, when one can't be put back.",
+          "sha256": "9d2a85af3ef82d8722fa784184570335fbb40985362cee85f11319c57cfdc7dd"
+        },
+        {
+          "id": 105,
+          "line": 849,
+          "end_line": 849,
+          "kind": "line",
+          "text": "/// Writes `content` to `path`, or removes the file when there is none.",
+          "sha256": "253f99f0f9818578ab0fc45aef45eab7f36ea1c1c6a99f29a02d9dda831823c9"
+        },
+        {
+          "id": 106,
+          "line": 866,
+          "end_line": 866,
+          "kind": "line",
+          "text": "/// The bytes of the copy of `rel` saved in `dir`, if there is one.",
+          "sha256": "a2986e7ee4b68090ace03064ab6a4ade8ba54057f0948e10f27483821ed781df"
+        },
+        {
+          "id": 107,
+          "line": 871,
+          "end_line": 871,
+          "kind": "line",
+          "text": "/// The checkout as one of the task's turns started: what that turn's changes are compared with",
+          "sha256": "7df8569301ae859c7b6022b701886fe4ac8fc4bb93e44bcf460e6e78f3538b00"
+        },
+        {
+          "id": 108,
+          "line": 872,
+          "end_line": 872,
+          "kind": "line",
+          "text": "/// and rolled back to. Recorded like the task's own start: `HEAD`, the files already changed,",
+          "sha256": "301cbfad48d49aee684aed18e78a00d5b8e6f9475bae4b66ed9595706378579c"
+        },
+        {
+          "id": 109,
+          "line": 873,
+          "end_line": 873,
+          "kind": "line",
+          "text": "/// and copies of those.",
+          "sha256": "daea49752ae9d27f49474a5b1e02344c1110531e684f4f77e5c46080a21262b4"
+        },
+        {
+          "id": 110,
+          "line": 877,
+          "end_line": 877,
+          "kind": "line",
+          "text": "/// `HEAD` then (`None` outside a repository or before its first commit).",
+          "sha256": "c99539ab42579aa5aecbd8d9d7276ef90cb891f811027aa80744b1a32c754d49"
+        },
+        {
+          "id": 111,
+          "line": 880,
+          "end_line": 880,
+          "kind": "line",
+          "text": "/// With nested repositories, each one's `HEAD` then, by its root.",
+          "sha256": "7c786fb5b2735d2ea28a9aa0978e1c7663ba3746ab8e27b3aecd5fee051ef94b"
+        },
+        {
+          "id": 112,
+          "line": 883,
+          "end_line": 883,
+          "kind": "line",
+          "text": "/// The files already changed then, stamped.",
+          "sha256": "2bc532070a4b7efc175eae84b5f2f5e64e83400728ed569c3a4afe43a0614001"
+        },
+        {
+          "id": 113,
+          "line": 886,
+          "end_line": 886,
+          "kind": "line",
+          "text": "/// The files among `before` with a copy in the task's turn folder.",
+          "sha256": "c4a4f6974161b9386ac013d918fdb8285f28fca5bbed2529fd5f51075786a7ab"
+        },
+        {
+          "id": 114,
+          "line": 889,
+          "end_line": 889,
+          "kind": "line",
+          "text": "/// The files that changed while the turn ran, recorded as it ended (`None` while it runs).",
+          "sha256": "164cdbf476e6b863472a0c9e4029ec6c18cce3915a0a99df4791a069dd09f0f3"
+        },
+        {
+          "id": 115,
+          "line": 892,
+          "end_line": 892,
+          "kind": "line",
+          "text": "/// The copies are named by file and stamp, so the turns share them; the turn recorded",
+          "sha256": "12c2bc62282c95d4c9e2dbbe49d37ff2b906bf532c7ea11d25ac60b7acee4287"
+        },
+        {
+          "id": 116,
+          "line": 893,
+          "end_line": 893,
+          "kind": "line",
+          "text": "/// before that named them by file alone.",
+          "sha256": "3f3eec3b7f26235c733f66d367e6976d20b2b12453df77f8f706d25df955b025"
+        },
+        {
+          "id": 117,
+          "line": 902,
+          "end_line": 902,
+          "kind": "line",
+          "text": "/// The name of the copy of `rel` as stamped `stamp`: the same while the file is unchanged.",
+          "sha256": "db8df6ac12875b6be016caa5ee6b65dc907de5441f7c8601712ecfb99520aae3"
+        },
+        {
+          "id": 118,
+          "line": 917,
+          "end_line": 917,
+          "kind": "line",
+          "text": "/// The name of the copy saved of `rel` as the turn began.",
+          "sha256": "622cba1a2f43d58a08c4ded58c8170990087a4857485154ddef184f5d56781f0"
+        },
+        {
+          "id": 119,
+          "line": 926,
+          "end_line": 926,
+          "kind": "line",
+          "text": "/// Records the checkout at `cwd` as a turn starts, with copies of its changed files in `dir`.",
+          "sha256": "3b905b0d90795a87878f2586423e21e654547ea5ddc491741104a14ca7ca3b61"
+        },
+        {
+          "id": 120,
+          "line": 927,
+          "end_line": 927,
+          "kind": "line",
+          "text": "/// A copy an earlier turn saved of a file unchanged since is used rather than made again, so",
+          "sha256": "893af85521620fbe6873a902bc251dd0b62bde13ce03754954fda73d75056396"
+        },
+        {
+          "id": 121,
+          "line": 928,
+          "end_line": 928,
+          "kind": "line",
+          "text": "/// starting a turn copies little more than what the turn before it changed.",
+          "sha256": "cdc3a8dcbf9883f6779af9140b2e5dd7daf3df00d4a60fe072cf5ba77588ff02"
+        },
+        {
+          "id": 122,
+          "line": 940,
+          "end_line": 940,
+          "kind": "line",
+          "text": "// As the turn's end is read, so the two compare.",
+          "sha256": "10ce86769c109e06102aa2550e78f400708c2ba628daea644095bb2403a0514a"
+        },
+        {
+          "id": 123,
+          "line": 954,
+          "end_line": 954,
+          "kind": "line",
+          "text": "// One that can't be copied is listed but can't be rolled back, as a large one.",
+          "sha256": "aa96258687bbc8d166904d1541a746a92f1578ddd364bece0ca85226bff0f732"
+        },
+        {
+          "id": 124,
+          "line": 962,
+          "end_line": 962,
+          "kind": "line",
+          "text": "/// Removes the copies in `dir` that none of `turns` uses any more.",
+          "sha256": "4c3bfec533e8473f9744ee851425ff637e2f8bcbdc37e8ed9c6a48826ff101a5"
+        },
+        {
+          "id": 125,
+          "line": 974,
+          "end_line": 974,
+          "kind": "line",
+          "text": "/// A file to put back as it was.",
+          "sha256": "f20c2b8c604dba4e2e8de2367b6f9602f334f877824eb393bebc4e0dd89d6db8"
+        },
+        {
+          "id": 126,
+          "line": 976,
+          "end_line": 976,
+          "kind": "line",
+          "text": "/// Relative to the checkout, as the task names it.",
+          "sha256": "87a7a4382f8a7316d1eba5dc4971356700597520d21509aecfcafc3a99c07c5e"
+        },
+        {
+          "id": 127,
+          "line": 979,
+          "end_line": 979,
+          "kind": "line",
+          "text": "/// `None`: there was no file.",
+          "sha256": "66e3bfb7f2a29d8498f4008e61e1fa98db0a238ef7c16866e045bde088dd5300"
+        },
+        {
+          "id": 128,
+          "line": 983,
+          "end_line": 983,
+          "kind": "line",
+          "text": "/// The files among `rels` that differ from how they were as the turn `start` began, with what",
+          "sha256": "ada2045ee741e7501459e6049e2dfe649efd36f0f9b6e1bab8782a5bfbb77097"
+        },
+        {
+          "id": 129,
+          "line": 984,
+          "end_line": 984,
+          "kind": "line",
+          "text": "/// to put back. Fails, changing nothing, when one can't be put back.",
+          "sha256": "7d909ca01cb81a34afa9c4e08656db6bb741d0900803e5ecf9611e2a17c91e0a"
+        },
+        {
+          "id": 130,
+          "line": 994,
+          "end_line": 994,
+          "kind": "line",
+          "text": "// A folder (a submodule, say) has nothing to put back.",
+          "sha256": "522755b8602cad1f0233d7439e37e7e8d97bf1576005b959f74e44851046cceb"
+        },
+        {
+          "id": 131,
+          "line": 999,
+          "end_line": 999,
+          "kind": "line",
+          "text": "// On a case-insensitive disk, `existing(&path)` can read a case-only rename's new name;",
+          "sha256": "49cc20b15dc37f0791d8c386dc8ef69354f800fff99bcac2b1fe7fc8e79d112c"
+        },
+        {
+          "id": 132,
+          "line": 1000,
+          "end_line": 1000,
+          "kind": "line",
+          "text": "// keep the write so `put_back` deletes the new name and recreates the old one.",
+          "sha256": "fa7bcda5d0c937cd4c008cd59193d8b2866f7a21c4bfc3ba92fb9e27f3614427"
+        },
+        {
+          "id": 133,
+          "line": 1010,
+          "end_line": 1010,
+          "kind": "line",
+          "text": "/// Writes what `rewind` or `plan_restore` planned, returning the files back to their saved",
+          "sha256": "fc2ab96b91ad061e75e8a4ef7ab88def10a65678aa7655211006bad2b75a3200"
+        },
+        {
+          "id": 134,
+          "line": 1011,
+          "end_line": 1011,
+          "kind": "line",
+          "text": "/// pre-task copy so `before` can be restamped.",
+          "sha256": "2a73dbaf5494d62e2a912b9c1aaa80c612d9a3bb182ad236f8eddebee63230e6"
+        },
+        {
+          "id": 135,
+          "line": 1017,
+          "end_line": 1017,
+          "kind": "line",
+          "text": "// Removals first so a case-only rename on a case-insensitive disk ends at its old name.",
+          "sha256": "cae9c757109d4892f297ded23533297772f596bd9a14fbed0fa526819d0092d7"
+        },
+        {
+          "id": 136,
+          "line": 1034,
+          "end_line": 1034,
+          "kind": "line",
+          "text": "/// The files that changed in `cwd` since the turn `start` began: in the working tree (as",
+          "sha256": "a7e3d2612c56cc8df156acf4ab2b4dcf808723349c13cc7ad88b045f22e1a03b"
+        },
+        {
+          "id": 137,
+          "line": 1035,
+          "end_line": 1035,
+          "kind": "line",
+          "text": "/// `changed_between` sees them), and in the commits made since.",
+          "sha256": "fd2032204df10e0ef44c2095d6e27db0228b9336ea8beede8ba04309a45a6ec5"
+        },
+        {
+          "id": 138,
+          "line": 1046,
+          "end_line": 1046,
+          "kind": "line",
+          "text": "// Named from the base, as the working tree's files are.",
+          "sha256": "ba020a11788d4453b04775e297e08f84c8396a7413abf6502c456d10df753173"
+        },
+        {
+          "id": 139,
+          "line": 1057,
+          "end_line": 1057,
+          "kind": "line",
+          "text": "/// The content of `rel` as the turn `start` began (`None`: no file), its copies in `dir`.",
+          "sha256": "0be046ff314326b078f094ca7188e1e1e93d3f9ff56c9b6a9feebe3b7f4afd2f"
+        },
+        {
+          "id": 140,
+          "line": 1082,
+          "end_line": 1082,
+          "kind": "line",
+          "text": "/// Added and removed lines from `old` to `new`; none for binary content.",
+          "sha256": "d04296c97118e2b2b2fa38f26c7c3c7bd8c13c363c357b0699e9e9e103a25494"
+        },
+        {
+          "id": 141,
+          "line": 1093,
+          "end_line": 1093,
+          "kind": "line",
+          "text": "/// The files among `changed` that differ from how they were as the turn `start` began.",
+          "sha256": "bc633ba060f5e0e163c74e0549476731338c42eb84dc77cdd792ec19c96f8c70"
+        },
+        {
+          "id": 142,
+          "line": 1104,
+          "end_line": 1104,
+          "kind": "line",
+          "text": "// A folder (a submodule, say) or a file that can't be read has nothing to compare.",
+          "sha256": "24f9db37d003f2023b2d593a3555bfd61535581bc40f09d29978eb0cb402fdd9"
+        },
+        {
+          "id": 143,
+          "line": 1116,
+          "end_line": 1116,
+          "kind": "line",
+          "text": "// Its start wasn't saved: listed, without counts.",
+          "sha256": "94dc784aa2314e4ab347eda1edeaf618cc1bcdb16df67defc6f6ca2e86f2ed28"
+        },
+        {
+          "id": 144,
+          "line": 1132,
+          "end_line": 1132,
+          "kind": "line",
+          "text": "/// The text of `path` as the turn `start` began, `None` when there was no file.",
+          "sha256": "3d86d448d7b37820e1f8002ddaa4ff0cfb329850e347af4fd426d4a861ad8a6f"
+        },
+        {
+          "id": 145,
+          "line": 1149,
+          "end_line": 1149,
+          "kind": "line",
+          "text": "/// `path` relative to the repository at `root`, with `/` separators.",
+          "sha256": "b9fb45480ea4e77461713aba8eeab5ed688b8e19e17d7c791be8f6e14452dc55"
+        },
+        {
+          "id": 146,
+          "line": 1156,
+          "end_line": 1156,
+          "kind": "line",
+          "text": "// Another spelling of the same place (a link, `/var` and `/private/var`); the file may be gone.",
+          "sha256": "facb176ac10f2dcb7960310c458833144fa1098dd002f027de6a2cc80fdaf9d4"
+        },
+        {
+          "id": 147,
+          "line": 1165,
+          "end_line": 1165,
+          "kind": "line",
+          "text": "/// Puts `change` back as it was when the turn `start` began.",
+          "sha256": "0c34ab7f1ea4bec5c92fcc0d6b945e7ae6e4664fc03e68e51a2ba7511a81fc17"
+        },
+        {
+          "id": 148,
+          "line": 1173,
+          "end_line": 1173,
+          "kind": "line",
+          "text": "// With nested repositories, the file's own one.",
+          "sha256": "ec4b20dcbb66e5027293dd0bfa6a934d6399799eb4ea521d74e7785a5bab0b59"
+        },
+        {
+          "id": 149,
+          "line": 1183,
+          "end_line": 1183,
+          "kind": "line",
+          "text": "/// A short ASCII branch-safe name from the task title.",
+          "sha256": "1813622dc66fdce905c1268da9ede1dab83c049f9ecdb6388a381b380d5db8b5"
+        },
+        {
+          "id": 150,
+          "line": 1214,
+          "end_line": 1214,
+          "kind": "line",
+          "text": "// A sharing violation as Windows reports it (os error 32), a vanished folder, other errors.",
+          "sha256": "1582c15b8a066298a4ea3c8a692df213213638e8d0f5dc0987ee2f17dc53834e"
+        },
+        {
+          "id": 151,
+          "line": 1291,
+          "end_line": 1291,
+          "kind": "line",
+          "text": "// Hermetic line endings: a developer or CI runner with",
+          "sha256": "7a9d5d3753cecd2aa4f7493dd0f3be5c73a529ecd915c242e9f7dd1730e97df4"
+        },
+        {
+          "id": 152,
+          "line": 1292,
+          "end_line": 1292,
+          "kind": "line",
+          "text": "// `core.autocrlf=true` would otherwise check the fixtures out as CRLF.",
+          "sha256": "d1020830c7e281789891141c8160804c1ca94c1d64849cdd03dde9ee4b57a221"
+        },
+        {
+          "id": 153,
+          "line": 1319,
+          "end_line": 1319,
+          "kind": "line",
+          "text": "// Count real Git diff processes, not walks to discover the topology.",
+          "sha256": "6eb89eb39bae0485c0d76a9aa353bf20b0c7a759e3c34b8ba46573f19eae074b"
+        },
+        {
+          "id": 154,
+          "line": 1401,
+          "end_line": 1401,
+          "kind": "line",
+          "text": "// A deleted file cannot be canonicalized, but still belongs to its innermost repo.",
+          "sha256": "5d98fa6f1a62496ec8be818077fb836a2271105fc3166f78c497e051100b43b8"
+        },
+        {
+          "id": 155,
+          "line": 1431,
+          "end_line": 1431,
+          "kind": "line",
+          "text": "// Changes already in the checkout drop out until they are edited again.",
+          "sha256": "4cef4c1d6bf07c7e31d014cb094839c9ee2d46b917fdc87fabb58933ee20f76a"
+        },
+        {
+          "id": 156,
+          "line": 1442,
+          "end_line": 1442,
+          "kind": "line",
+          "text": "// A second task with the same title gets its own worktree.",
+          "sha256": "730aeb506cd41b2f3498a3e673a5f14a6826913b0446d520fc32cb1044106adf"
+        },
+        {
+          "id": 157,
+          "line": 1468,
+          "end_line": 1468,
+          "kind": "line",
+          "text": "// A copy made again would replace this mark.",
+          "sha256": "4a3b2c50c420f9e84fbf566688ec1d5f5512e722a3e2b80afe7072be2d1584ca"
+        },
+        {
+          "id": 158,
+          "line": 1477,
+          "end_line": 1477,
+          "kind": "line",
+          "text": "// The first turn keeps its own copy of the file changed since.",
+          "sha256": "3cad8d1466143ddf18b314876123b71bde3c5e6df28608fa4929dfbc900b9f5f"
+        },
+        {
+          "id": 159,
+          "line": 1480,
+          "end_line": 1480,
+          "kind": "line",
+          "text": "// Back as committed: nothing to keep a copy of, and the committed text is the start.",
+          "sha256": "73ed860d0f7008dc5a11a34763c86fc2ea1cf33074d9e3ab7c8940e78bc628e4"
+        },
+        {
+          "id": 160,
+          "line": 1486,
+          "end_line": 1486,
+          "kind": "line",
+          "text": "// Dropping the earlier turns drops the copies only they used.",
+          "sha256": "29142e6c87c93bb4811498f85a0feca1e14acba741c205de9ca6ce1d130910d5"
+        },
+        {
+          "id": 161,
+          "line": 1572,
+          "end_line": 1572,
+          "kind": "line",
+          "text": "// Nothing is uncommitted after the commits; editing a committed file brings it back.",
+          "sha256": "834bc8408d88586a00d344fd48c3a03d4c99f331ce0d73ae19c374367aca2f45"
+        },
+        {
+          "id": 162,
+          "line": 1635,
+          "end_line": 1635,
+          "kind": "line",
+          "text": "// A pruned registration (the repository moved, `git worktree prune` ran).",
+          "sha256": "5f1825ffcf35db21da53ff5ee7224eb4615829526e17e7e635dcb438049e498f"
+        },
+        {
+          "id": 163,
+          "line": 1642,
+          "end_line": 1642,
+          "kind": "line",
+          "text": "// A deleted `.git` file in the worktree itself.",
+          "sha256": "10b26054c3840b057ea716080d72ab6b9f71fecbb967ac6f21b85573294b2d2c"
+        },
+        {
+          "id": 164,
+          "line": 1648,
+          "end_line": 1648,
+          "kind": "line",
+          "text": "// A folder outside the worktrees directory is never deleted by hand.",
+          "sha256": "87fd5046b7005666b3b9649ef7de3607b68de665e5b3ffa608e898e6f1dcd284"
+        },
+        {
+          "id": 165,
+          "line": 1661,
+          "end_line": 1661,
+          "kind": "line",
+          "text": "// Hermetic line endings: a machine with `core.autocrlf=true` would check",
+          "sha256": "71ac4d798b71ad548e53268fda97e511842be92f9160cd53c2ebc9b932b4ab15"
+        },
+        {
+          "id": 166,
+          "line": 1662,
+          "end_line": 1662,
+          "kind": "line",
+          "text": "// the fixtures and the worktree out as CRLF.",
+          "sha256": "8aaf134dacd119db2d0de7706a9716ebeb6fb0628d2ad5a7edd2dbaab63e6efc"
+        },
+        {
+          "id": 167,
+          "line": 1685,
+          "end_line": 1685,
+          "kind": "line",
+          "text": "// The task's project is the repository's `app` folder.",
+          "sha256": "156900f2d867bacdc69f5d9a42c195c103686b648480356d4a1bf75c2a76a62d"
+        },
+        {
+          "id": 168,
+          "line": 1700,
+          "end_line": 1700,
+          "kind": "line",
+          "text": "// The checkout holds the committed text with CRLF line ends, as core.autocrlf leaves it.",
+          "sha256": "ec59a868af97d6f934e3bc8ae63eb71131a62b2b1c88ca0ef30159cdc518186b"
+        },
+        {
+          "id": 169,
+          "line": 1770,
+          "end_line": 1770,
+          "kind": "line",
+          "text": "// Written in the worktree under the name the checkout's `.git` folder also has.",
+          "sha256": "84654b63585ba86ba154117cc9d78ab9524c82b728fe22228fd3dd9bf06834ad"
+        },
+        {
+          "id": 170,
+          "line": 1804,
+          "end_line": 1804,
+          "kind": "line",
+          "text": "// git's folder under another name inside the tree (`--separate-git-dir`).",
+          "sha256": "3eb43d21a0079b6f1974ea3b3d444838507729563fd61a68ff66ce0397f9e268"
+        },
+        {
+          "id": 171,
+          "line": 1813,
+          "end_line": 1813,
+          "kind": "line",
+          "text": "/// A link the task left in its worktree, or a linked folder in the checkout: neither is followed.",
+          "sha256": "68b6ecc4265e9f89453ff236c0ec9518959ca8d685c6694087d641e4c5e3913c"
+        },
+        {
+          "id": 172,
+          "line": 1820,
+          "end_line": 1820,
+          "kind": "line",
+          "text": "// A folder link in the checkout (a junction on Windows, which needs no privilege).",
+          "sha256": "6fa1a624f9e37853d41f823746a3bc86e599d396604c59e518586ba19ed19cc5"
+        },
+        {
+          "id": 173,
+          "line": 1837,
+          "end_line": 1837,
+          "kind": "line",
+          "text": "// A file link in the worktree, where the platform lets this user create one.",
+          "sha256": "ff4499c94b75d0633db6962b8f6e3b166ec6f833188b85f2ea372accf409e42a"
+        },
+        {
+          "id": 174,
+          "line": 1874,
+          "end_line": 1874,
+          "kind": "line",
+          "text": "// Accepting again changes nothing: the checkout already matches.",
+          "sha256": "1f32e3de969bb38882665d082555250f554c7edfdf9db559fe01d4e1eefc7c93"
+        },
+        {
+          "id": 175,
+          "line": 1927,
+          "end_line": 1927,
+          "kind": "line",
+          "text": "// The user's own edit survives; the other file comes over.",
+          "sha256": "430a58cb9724d72543e09ee737f40210a6068d5833a67a1c34446edb52ca801a"
+        }
+      ]
+    },
+    {
       "module": "dbsql",
       "rank": 36,
       "source": "crates/ide-db/src/sql.rs",

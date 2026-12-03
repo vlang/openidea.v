@@ -1,0 +1,1303 @@
+{
+  "schema": 1,
+  "module": "agentworktree",
+  "source": "crates/ide-agent/src/worktree.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_sha256": "0a37636748ebc4d44bcabf77c697ffd493f6e774348091c9bf4740d15ef85d44",
+  "source_counts": {
+    "functions": 89,
+    "function_bodies": 89,
+    "abstract_functions": 0,
+    "test_functions": 29,
+    "production_functions": 60,
+    "nested_functions": 0,
+    "comments": 175,
+    "declarations": {
+      "const": 3,
+      "enum": 1,
+      "mod": 1,
+      "struct": 5,
+      "type": 1
+    }
+  },
+  "comment_ledger": "agentworktree/source_comments.v",
+  "ownership": "Requires v -ownership. Worktrees owns its typed Services/Context; operations borrow these owners, paths, change lists and snapshots. Task constructors consume roots/revisions; returned records own all strings, maps and byte arrays. IClone snapshots are independent. Native metadata/canonicalization FFI closes handles before returning; the Windows test lock has a Drop owner.",
+  "functions": [
+    {
+      "rust_id": "L20:discover",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "Worktrees.discover"
+        }
+      ],
+      "notes": "The typed repository-discovery primitive returns an absent/present owned record; this selected wrapper enables Git execution exactly as in Rust."
+    },
+    {
+      "rust_id": "L31:nested_repos",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "Worktrees.nested_repos"
+        }
+      ]
+    },
+    {
+      "rust_id": "L46:spans_repos",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "Worktrees.spans_repos"
+        }
+      ]
+    },
+    {
+      "rust_id": "L59:of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "Worktrees.turn_repos"
+        }
+      ]
+    },
+    {
+      "rust_id": "L67:owner",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "TurnRepos.owner"
+        }
+      ]
+    },
+    {
+      "rust_id": "L72:head_then",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "TurnRepos.head_then"
+        }
+      ]
+    },
+    {
+      "rust_id": "L77:root_key",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "root_key"
+        }
+      ]
+    },
+    {
+      "rust_id": "L81:owning_repo",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "owning_repo"
+        }
+      ]
+    },
+    {
+      "rust_id": "L87:nested_rel",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "nested_rel"
+        }
+      ]
+    },
+    {
+      "rust_id": "L98:nested_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "Worktrees.nested_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L138:repo_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "Worktrees.repo_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L143:head_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "Worktrees.head_of"
+        }
+      ]
+    },
+    {
+      "rust_id": "L150:head_commit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "Worktrees.head_commit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L161:create",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "Worktrees.create"
+        }
+      ],
+      "notes": "The unique-slug predicate is expanded into the equivalent native loop so callback captures do not retain untracked owning contexts in the pinned compiler."
+    },
+    {
+      "rust_id": "L188:remove",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "Worktrees.remove"
+        }
+      ]
+    },
+    {
+      "rust_id": "L210:retrying",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "retrying"
+        }
+      ],
+      "notes": "A mutable typed RetryOperation replaces FnMut; native OS NotFound (code 2) remains distinct from application ErrorKind values."
+    },
+    {
+      "rust_id": "L225:changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "Worktrees.changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L259:rename_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "Worktrees.rename_sources"
+        }
+      ]
+    },
+    {
+      "rust_id": "L284:added",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "added"
+        }
+      ]
+    },
+    {
+      "rust_id": "L291:commits",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "Worktrees.commits"
+        }
+      ]
+    },
+    {
+      "rust_id": "L341:same_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "same_file"
+        }
+      ]
+    },
+    {
+      "rust_id": "L349:existing",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "existing"
+        }
+      ]
+    },
+    {
+      "rust_id": "L357:crlf_to_lf",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "crlf_to_lf"
+        }
+      ]
+    },
+    {
+      "rust_id": "L378:cwd",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/types_d_ownership.v",
+          "symbol": "TaskBase.cwd"
+        }
+      ],
+      "notes": "Returns an owned path snapshot instead of an escaping borrowed field reference; the selected variant dispatch is unchanged."
+    },
+    {
+      "rust_id": "L385:changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "TaskBase.changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L396:read_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "TaskBase.read_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L464:grouped_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "TaskBase.grouped_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L495:rev",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "TaskBase.rev"
+        }
+      ]
+    },
+    {
+      "rust_id": "L523:new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "new_confined"
+        },
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "canonical"
+        },
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "resolve_real"
+        },
+        {
+          "file": "agentworktree/windows_paths_d_ownership.v",
+          "symbol": "simplify_windows_canonical"
+        }
+      ],
+      "notes": "The native canonical path retains dunce 1.0.5's exact safe-VerbatimDisk policy: unsafe disk paths and all VerbatimUNC paths keep their prefixes. Interior NUL fails before crossing the C string boundary."
+    },
+    {
+      "rust_id": "L534:allows",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "Confined.allows"
+        },
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "names_git_dir"
+        },
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "reaches_git_dir"
+        },
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "component_prefix"
+        },
+        {
+          "file": "agentworktree/stamp_d_ownership.c.v",
+          "symbol": "direct_link"
+        },
+        {
+          "file": "agentworktree/windows_paths_d_ownership.v",
+          "symbol": "windows_name_surrogate"
+        }
+      ],
+      "notes": "Direct-link checks use lstat on Unix and the Windows reparse-tag name-surrogate bit, preserving non-surrogate cloud/WOF files. The imported real-path algorithm keeps missing trailing components and verbatim-prefix path semantics."
+    },
+    {
+      "rust_id": "L551:accept",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/accept_d_ownership.v",
+          "symbol": "Worktrees.accept"
+        },
+        {
+          "file": "agentworktree/accept_d_ownership.v",
+          "symbol": "Worktrees.accept_target"
+        },
+        {
+          "file": "agentworktree/accept_d_ownership.v",
+          "symbol": "accept_write"
+        },
+        {
+          "file": "agentworktree/accept_d_ownership.v",
+          "symbol": "Worktrees.accept_apply"
+        },
+        {
+          "file": "agentworktree/accept_d_ownership.v",
+          "symbol": "skip"
+        },
+        {
+          "file": "agentworktree/accept_d_ownership.v",
+          "symbol": "refuse"
+        },
+        {
+          "file": "agentworktree/unicode_d_ownership.v",
+          "symbol": "unicode_lower"
+        }
+      ],
+      "notes": "Named native helpers replace the source closures. Both rename paths are preflighted before writes; unreadable checkout files remain protected. Rust Unicode lowercase controls the case-only branch."
+    },
+    {
+      "rust_id": "L682:stamp",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/stamp_d_ownership.c.v",
+          "symbol": "stamp"
+        }
+      ],
+      "notes": "Native metadata supplies file length and nanosecond timestamps. Two u64 limbs retain the complete u128 value; missing metadata and times before the Unix epoch remain None."
+    },
+    {
+      "rust_id": "L689:snapshot",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "Worktrees.snapshot"
+        }
+      ]
+    },
+    {
+      "rust_id": "L722:changed_between",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "changed_between"
+        }
+      ]
+    },
+    {
+      "rust_id": "L731:made_by_task",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "made_by_task"
+        }
+      ]
+    },
+    {
+      "rust_id": "L740:without_untouched",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "without_untouched"
+        }
+      ]
+    },
+    {
+      "rust_id": "L747:saved_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "saved_name"
+        },
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "sip_round"
+        }
+      ],
+      "notes": "Native zero-key SipHash-1-3 includes Rust str Hash's 0xff terminator and fixed 16-digit hexadecimal output, preserving legacy saved-copy names."
+    },
+    {
+      "rust_id": "L757:save_before",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "Worktrees.save_before"
+        }
+      ]
+    },
+    {
+      "rust_id": "L778:restore_content",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "Worktrees.restore_content"
+        }
+      ]
+    },
+    {
+      "rust_id": "L811:restore",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "Worktrees.restore"
+        }
+      ]
+    },
+    {
+      "rust_id": "L823:plan_restore",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "Worktrees.plan_restore"
+        }
+      ]
+    },
+    {
+      "rust_id": "L850:put",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/accept_d_ownership.v",
+          "symbol": "put"
+        }
+      ]
+    },
+    {
+      "rust_id": "L867:saved_copy",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "saved_copy"
+        }
+      ]
+    },
+    {
+      "rust_id": "L898:is_false",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "is_false"
+        }
+      ]
+    },
+    {
+      "rust_id": "L903:turn_copy_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "turn_copy_name"
+        }
+      ],
+      "notes": "Native BLAKE3 hashes the exact path/NUL/presence/length/u128 little-endian byte sequence."
+    },
+    {
+      "rust_id": "L918:copy_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "TurnStart.copy_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L929:start_turn",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "Worktrees.start_turn"
+        }
+      ]
+    },
+    {
+      "rust_id": "L963:prune_turn_copies",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "prune_turn_copies"
+        }
+      ]
+    },
+    {
+      "rust_id": "L985:rewind",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "Worktrees.rewind"
+        },
+        {
+          "file": "agentworktree/unicode_d_ownership.v",
+          "symbol": "unicode_lower"
+        }
+      ],
+      "notes": "All reads and restoration planning finish before any file changes. Case-colliding paths retain their writes even when current bytes compare equal."
+    },
+    {
+      "rust_id": "L1012:put_back",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "put_back"
+        }
+      ],
+      "notes": "Two stable passes implement the source stable sort: removals precede writes. Only exact saved pre-task copies are restamped."
+    },
+    {
+      "rust_id": "L1036:changed_in_turn",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "Worktrees.changed_in_turn"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1058:at_turn_start",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "Worktrees.at_turn_start"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1083:line_stats",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "Worktrees.line_stats"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1094:turn_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "Worktrees.turn_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1133:turn_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "Worktrees.turn_text"
+        },
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "Worktrees.selected_encoding"
+        }
+      ],
+      "notes": "Dispatches the imported Encoding.decode primitive, which recognizes BOMs independently of the selected encoding."
+    },
+    {
+      "rust_id": "L1150:rel_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "rel_in"
+        },
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "relative_file"
+        },
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "relative"
+        },
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "lossy_utf8"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1166:restore_turn",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "Worktrees.restore_turn"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1172:file_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/turns_d_ownership.v",
+          "symbol": "Worktrees.file_at"
+        }
+      ],
+      "notes": "Dispatches the separate imported repository decode_raw primitive, which strips only a matching BOM and decodes without BOM override. No ASCII conversion is applied by From<&Encoding>."
+    },
+    {
+      "rust_id": "L1184:slugify",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "slugify"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1200:unique_slug",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/paths_d_ownership.v",
+          "symbol": "unique_slug"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1212:removing_is_retried_while_a_file_is_still_in_use",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_removing_is_retried_while_a_file_is_still_in_use"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1236:removing_waits_for_a_windows_file_lock_to_be_released",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_removing_waits_for_a_windows_file_lock_to_be_released"
+        }
+      ],
+      "notes": "Preserves the real Windows sharing-denied file lock and delayed owned release; the body is Windows-gated and is not executed on Linux."
+    },
+    {
+      "rust_id": "L1260:slugs_are_branch_safe",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_slugs_are_branch_safe"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1269:outside_a_repository_there_is_nothing_to_compare",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_outside_a_repository_there_is_nothing_to_compare"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1282:git",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "git"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1306:attributed_changes_only_diff_the_owning_checkout",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_attributed_changes_only_diff_the_owning_checkout"
+        }
+      ],
+      "notes": "Fifteen real repository fixtures retain the touched-owner requirement; a typed guard refuses any diff dispatched to the other fourteen roots."
+    },
+    {
+      "rust_id": "L1356:a_project_with_nested_repositories_sees_changes_in_each_one",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_a_project_with_nested_repositories_sees_changes_in_each_one"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1410:worktree_changes_are_listed_against_the_base",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_worktree_changes_are_listed_against_the_base"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1449:a_turn_copies_only_what_changed_since_the_last_one",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_a_turn_copies_only_what_changed_since_the_last_one"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1493:put_back_removes_new_name_before_writing_old_name_for_case_only_rename",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_put_back_removes_new_name_before_writing_old_name_for_case_only_rename"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1521:a_turns_start_is_found_through_another_spelling_of_the_checkout",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_a_turns_start_is_found_through_another_spelling_of_the_checkout"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1544:commits_since_the_base_are_listed_with_their_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_commits_since_the_base_are_listed_with_their_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1584:a_rename_in_a_commit_keeps_its_old_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_a_rename_in_a_commit_keeps_its_old_path"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1609:a_local_task_has_no_commits",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_a_local_task_has_no_commits"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1626:a_broken_worktree_registration_still_leaves_a_deletable_folder",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_a_broken_worktree_registration_still_leaves_a_deletable_folder"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1656:accept_repo",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "accept_repo"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1672:listed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "listed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1677:accept_moves_a_renamed_file_and_maps_paths_from_a_project_folder",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_accept_moves_a_renamed_file_and_maps_paths_from_a_project_folder"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1698:accept_treats_a_crlf_checkout_of_the_base_as_unchanged",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_accept_treats_a_crlf_checkout_of_the_base_as_unchanged"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1713:accept_applies_a_case_only_rename",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_accept_applies_a_case_only_rename"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1728:a_case_only_rename_keeps_a_file_the_checkout_has_at_the_new_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_a_case_only_rename_keeps_a_file_the_checkout_has_at_the_new_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1745:accept_leaves_a_checkout_file_it_cannot_read",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_accept_leaves_a_checkout_file_it_cannot_read"
+        }
+      ],
+      "notes": "Retains the Unix read-permission fixture and source skip when the current account can still read the chmod-protected file."
+    },
+    {
+      "rust_id": "L1764:accept_does_not_write_into_the_checkouts_git_folder_through_its_short_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_accept_does_not_write_into_the_checkouts_git_folder_through_its_short_name"
+        }
+      ],
+      "notes": "Preserves the Windows 8.3-name regression and its explicit skip when short-name creation is disabled."
+    },
+    {
+      "rust_id": "L1787:accept_refuses_paths_that_lead_into_git_metadata_under_any_spelling",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_accept_refuses_paths_that_lead_into_git_metadata_under_any_spelling"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1815:accept_does_not_follow_links_on_either_side",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_accept_does_not_follow_links_on_either_side"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1860:accept_copies_new_modified_and_deleted_files_into_the_checkout",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_accept_copies_new_modified_and_deleted_files_into_the_checkout"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1882:a_local_task_goes_back_to_its_start_unless_the_user_committed_on_top_of_it",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_a_local_task_goes_back_to_its_start_unless_the_user_committed_on_top_of_it"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1915:accept_leaves_files_the_checkout_changed_itself",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_accept_leaves_files_the_checkout_changed_itself"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1933:a_turn_changed_the_files_whose_state_moved",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/runtime_test.v",
+          "symbol": "test_a_turn_changed_the_files_whose_state_moved"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L11:Created",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/types_d_ownership.v",
+          "symbol": "Created"
+        }
+      ]
+    },
+    {
+      "rust_id": "L51:TurnRepos",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/types_d_ownership.v",
+          "symbol": "TurnRepos"
+        }
+      ]
+    },
+    {
+      "rust_id": "L207:REMOVE_ATTEMPTS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "remove_attempts"
+        }
+      ]
+    },
+    {
+      "rust_id": "L208:REMOVE_PAUSE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "remove_pause"
+        }
+      ]
+    },
+    {
+      "rust_id": "L368:TaskBase",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/types_d_ownership.v",
+          "symbol": "TaskBase"
+        },
+        {
+          "file": "agentworktree/types_d_ownership.v",
+          "symbol": "TaskKind"
+        },
+        {
+          "file": "agentworktree/types_d_ownership.v",
+          "symbol": "worktree"
+        },
+        {
+          "file": "agentworktree/types_d_ownership.v",
+          "symbol": "local"
+        }
+      ],
+      "notes": "A native tagged owned record and consuming constructors represent the worktree/local variants. Local start remains optional; the worktree constructor requires its base revision."
+    },
+    {
+      "rust_id": "L517:Confined",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/types_d_ownership.v",
+          "symbol": "Confined"
+        }
+      ]
+    },
+    {
+      "rust_id": "L680:Stamp",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/types_d_ownership.v",
+          "symbol": "Stamp"
+        }
+      ],
+      "notes": "present distinguishes None from Some; modified_high/modified_low are the exact unsigned 128-bit nanosecond value. The explicit TurnStart codec emits the Rust tuple/null representation."
+    },
+    {
+      "rust_id": "L745:SAVED_MAX",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/changes_d_ownership.v",
+          "symbol": "saved_max"
+        }
+      ]
+    },
+    {
+      "rust_id": "L876:TurnStart",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/types_d_ownership.v",
+          "symbol": "TurnStart"
+        },
+        {
+          "file": "agentworktree/wire_d_ownership.v",
+          "symbol": "TurnStart.to_json"
+        },
+        {
+          "file": "agentworktree/wire_d_ownership.v",
+          "symbol": "decode_turn_start"
+        }
+      ],
+      "notes": "Explicit serde-compatible JSON preserves omitted fields, changed=None versus Some(empty), Stamp=null, and exact unsigned u64/u128 JSON integers. Use this codec rather than generic V JSON for persistence."
+    },
+    {
+      "rust_id": "L975:PutBack",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentworktree/types_d_ownership.v",
+          "symbol": "PutBack"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "ide_vcs::Repos::discover",
+      "reason": "Complete nested-repository discovery, including the imported repository exclusion/ownership policy.",
+      "behavior": "Services exposes an owning typed context and borrowed callback inputs. Missing fallible adapters return explicit errors; missing infallible adapters panic explicitly. Deterministic test adapters are confined to runtime_test.v and are not production defaults.",
+      "targets": [
+        {
+          "file": "agentworktree/services_d_ownership.v",
+          "symbol": "missing_repositories"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::status",
+      "reason": "The unselected status engine, including staged/unstaged and original rename paths.",
+      "behavior": "Services exposes an owning typed context and borrowed callback inputs. Missing fallible adapters return explicit errors; missing infallible adapters panic explicitly. Deterministic test adapters are confined to runtime_test.v and are not production defaults.",
+      "targets": [
+        {
+          "file": "agentworktree/services_d_ownership.v",
+          "symbol": "missing_status"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::diff_with_worktree",
+      "reason": "The unselected worktree diff engine and its rename classification.",
+      "behavior": "Services exposes an owning typed context and borrowed callback inputs. Missing fallible adapters return explicit errors; missing infallible adapters panic explicitly. Deterministic test adapters are confined to runtime_test.v and are not production defaults.",
+      "targets": [
+        {
+          "file": "agentworktree/services_d_ownership.v",
+          "symbol": "missing_diff_worktree"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::numstat_with_worktree",
+      "reason": "The unselected worktree statistics engine.",
+      "behavior": "Services exposes an owning typed context and borrowed callback inputs. Missing fallible adapters return explicit errors; missing infallible adapters panic explicitly. Deterministic test adapters are confined to runtime_test.v and are not production defaults.",
+      "targets": [
+        {
+          "file": "agentworktree/services_d_ownership.v",
+          "symbol": "missing_numstat_worktree"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::log",
+      "reason": "The unselected history query engine and its ordered commit records.",
+      "behavior": "Services exposes an owning typed context and borrowed callback inputs. Missing fallible adapters return explicit errors; missing infallible adapters panic explicitly. Deterministic test adapters are confined to runtime_test.v and are not production defaults.",
+      "targets": [
+        {
+          "file": "agentworktree/services_d_ownership.v",
+          "symbol": "missing_log"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::commit_files",
+      "reason": "The unselected per-commit file/rename engine.",
+      "behavior": "Services exposes an owning typed context and borrowed callback inputs. Missing fallible adapters return explicit errors; missing infallible adapters panic explicitly. Deterministic test adapters are confined to runtime_test.v and are not production defaults.",
+      "targets": [
+        {
+          "file": "agentworktree/services_d_ownership.v",
+          "symbol": "missing_commit_files"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::diff_numstat",
+      "reason": "The unselected revision statistics engine.",
+      "behavior": "Services exposes an owning typed context and borrowed callback inputs. Missing fallible adapters return explicit errors; missing infallible adapters panic explicitly. Deterministic test adapters are confined to runtime_test.v and are not production defaults.",
+      "targets": [
+        {
+          "file": "agentworktree/services_d_ownership.v",
+          "symbol": "missing_diff_numstat"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::Repo::diff_revisions",
+      "reason": "The unselected revision diff engine and its rename classification.",
+      "behavior": "Services exposes an owning typed context and borrowed callback inputs. Missing fallible adapters return explicit errors; missing infallible adapters panic explicitly. Deterministic test adapters are confined to runtime_test.v and are not production defaults.",
+      "targets": [
+        {
+          "file": "agentworktree/services_d_ownership.v",
+          "symbol": "missing_diff_revisions"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::diff_hunks",
+      "reason": "The exact imported Histogram hunk algorithm; source-local byte/text conversion and count aggregation remain native.",
+      "behavior": "Services exposes an owning typed context and borrowed callback inputs. Missing fallible adapters return explicit errors; missing infallible adapters panic explicitly. Deterministic test adapters are confined to runtime_test.v and are not production defaults.",
+      "targets": [
+        {
+          "file": "agentworktree/services_d_ownership.v",
+          "symbol": "missing_line_diff"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vfs::load_text",
+      "reason": "The imported live-document text/encoding loader.",
+      "behavior": "Services exposes an owning typed context and borrowed callback inputs. Missing fallible adapters return explicit errors; missing infallible adapters panic explicitly. Deterministic test adapters are confined to runtime_test.v and are not production defaults.",
+      "targets": [
+        {
+          "file": "agentworktree/services_d_ownership.v",
+          "symbol": "missing_load_encoding"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "encoding_rs::Encoding::for_label",
+      "reason": "The imported encoding-label registry, including aliases and absent labels.",
+      "behavior": "Services exposes an owning typed context and borrowed callback inputs. Missing fallible adapters return explicit errors; missing infallible adapters panic explicitly. Deterministic test adapters are confined to runtime_test.v and are not production defaults.",
+      "targets": [
+        {
+          "file": "agentworktree/services_d_ownership.v",
+          "symbol": "missing_encoding_for_label"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vfs::detect_encoding",
+      "reason": "The imported text encoding detector.",
+      "behavior": "Services exposes an owning typed context and borrowed callback inputs. Missing fallible adapters return explicit errors; missing infallible adapters panic explicitly. Deterministic test adapters are confined to runtime_test.v and are not production defaults.",
+      "targets": [
+        {
+          "file": "agentworktree/services_d_ownership.v",
+          "symbol": "missing_detect_encoding"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "encoding_rs::Encoding::decode",
+      "reason": "The imported BOM-aware decoder used by turn_text.",
+      "behavior": "Services exposes an owning typed context and borrowed callback inputs. Missing fallible adapters return explicit errors; missing infallible adapters panic explicitly. Deterministic test adapters are confined to runtime_test.v and are not production defaults.",
+      "targets": [
+        {
+          "file": "agentworktree/services_d_ownership.v",
+          "symbol": "missing_decode"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_vcs::text_encoding::decode_raw",
+      "reason": "The imported selected-encoding decoder used by repository file_at: strip only a matching BOM and do not override the encoding from a different BOM.",
+      "behavior": "Services exposes an owning typed context and borrowed callback inputs. Missing fallible adapters return explicit errors; missing infallible adapters panic explicitly. Deterministic test adapters are confined to runtime_test.v and are not production defaults.",
+      "targets": [
+        {
+          "file": "agentworktree/services_d_ownership.v",
+          "symbol": "missing_decode_raw"
+        }
+      ]
+    }
+  ],
+  "native_adapters": [
+    "gitcli argv execution for repository discovery, full branch identity, HEAD, merge-base, worktree add/remove and literal-path blob reads",
+    "Rust-style path joining/components, exact dunce 1.0.5 Windows canonical prefixes, real ancestor resolution and name-surrogate metadata confinement",
+    "OS metadata with full nanosecond timestamp arithmetic; no runtime Rust dependency",
+    "SipHash-1-3 legacy names, BLAKE3 shared-copy names and exact lexical u128 JSON persistence",
+    "Rust 1.96 Unicode 17 lowercase, including dotted-I expansion and contextual final sigma; table provenance/license retained in the module"
+  ]
+}

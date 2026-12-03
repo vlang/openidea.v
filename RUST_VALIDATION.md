@@ -270,6 +270,68 @@ The exact pinned Rust source and unchanged `top100.txt` are retained. See
 [`toolsmanager/README.md`](toolsmanager/README.md) for the complete native
 service contracts and sanitizer reproduction commands.
 
+## Rank 33
+
+The agent-worktree port passed its complete registered gate on Linux with
+unmodified V 0.5.2 at `675daad7e308485b49b6dee6b499df8dc628dcc0`, GCC, and
+`-ownership -no-skip-unused -no-parallel`. Whole-production checking, the full
+native build, smoke program, 36-function runtime suite and positive ownership
+fixture passed. Both negative fixtures produced only their intended moved-root
+and missing-ownership diagnostics.
+
+The same final reviewed runtime suite passed with `-gc none`, GCC
+AddressSanitizer and `ASAN_OPTIONS=detect_leaks=0:halt_on_error=1`, with empty
+runtime output. Leak freedom is not established. The source's Windows-only
+file-lock and 8.3-name tests retain their platform conditions, and the unreadable
+file test retains its account-permission skip. A further guarded Windows case
+checks a real trailing-dot directory. These Windows assertion bodies were
+checked but were not executed on this Linux host.
+
+Real temporary Git repositories exercise worktree creation/removal, broken
+registrations, nested attribution, base revisions and commit/file history,
+shared turn-copy retention/pruning, CRLF acceptance, case-only renames,
+checkout-edit protection and link/metadata confinement. Focused regressions
+cover complete restore preflights, missing required copies, removal-before-write
+ordering, typed errors, exact serde omission rules, full u128 timestamp tokens,
+and distinct saved-text versus repository BOM decoding contracts.
+
+Independent source/FFI review checked timestamp limb arithmetic and native
+resource cleanup. Four identified path-boundary differences were corrected
+before the final gate: pinned `dunce` verbatim-prefix policy, Windows
+name-surrogate reparse classification, missing trailing-component resolution,
+and rejection of embedded NUL before native queries. Portable policy tests
+exercise these cases on Linux; the Windows whole-surface ownership check also
+passed. Windows native execution and macOS execution remain unverified.
+
+Mapping freshness, native formatting and the full registered source audit
+passed. All 89 functions, 10 non-module declarations and 175 comments are
+preserved. The two short skip/refuse constructors were reviewed with the
+complete acceptance group. Generated Unicode lowercase properties were also
+checked against the pinned Rust data for all 1,112,064 Unicode scalar values.
+
+Fourteen typed imported callbacks retain unselected nested discovery,
+status/history/diff, Histogram and encoding services. Deterministic test
+adapters make these selected-source decisions observable; they do not certify
+the remaining engines or automatically connect this module to `agentmanager`.
+Required missing services fail explicitly. The native Git transport reuses
+the existing `gitcli` module.
+
+Reproduce from the repository root with writable `TMPDIR` and `VMODULES`:
+
+```sh
+python3 scripts/check_rust_ports.py --v /path/to/v \
+  --vflags='-cc gcc -no-parallel' --mode all --modules agentworktree
+python3 scripts/generate_agentworktree_mapping.py --check
+python3 agentworktree/generate_unicode.py --check --verify-all
+python3 scripts/audit_rust_ports.py
+```
+
+The registered report is written to ignored
+`bin/rust_ports/all_agentworktree_results.json`. The exact pinned source and
+unchanged `top100.txt` are retained. See
+[`agentworktree/README.md`](agentworktree/README.md) for integration contracts,
+ownership rules and direct sanitizer/Windows-check commands.
+
 ## Rank 21
 
 The filesystem watcher passed its complete registered gate on Linux with

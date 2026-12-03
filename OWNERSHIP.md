@@ -5,7 +5,8 @@ The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`
 `vcscommands`, `coresettings`, `dapmanager`, `tomcatrun`, `vcsrepo`, `dbmanager`,
 `vfswatch`, `vcswrite`, `sdkhost`, `sdkdiscover`, `dbconn`, `jdtls`, `dbsql`,
 `gradlemodel`, `childprocess`, `languageregistry`, `runimport`, `toolregistry`,
-`gitcli`, `pluginsandbox`, `javacbuild`, `javacompile`, and `toolsmanager` modules require
+`gitcli`, `pluginsandbox`, `javacbuild`, `javacompile`, `toolsmanager`, and
+`agentworktree` modules require
 **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
@@ -317,6 +318,29 @@ cancellation-token lifetime. `toolsmanager_moved_info` requires the moved `info.
 diagnostic, and `toolsmanager_without_ownership` requires the module guard.
 Wire regressions also serialize the same borrowed information repeatedly and
 check that its nested arrays and optional strings remain intact.
+
+## Worktree and rollback ownership
+
+The rank 33 `agentworktree` service consumes its retained callback context.
+Callbacks borrow that context, repository handles, paths and snapshots for
+each call and return owned data. Task constructors consume their root and
+revision inputs. Task paths returned to callers are independent snapshots;
+turn records, change lists and restore plans own their strings, bytes, arrays
+and maps. Wide timestamps are scalar limbs, preserving all source bits without
+an owning numeric wrapper or floating-point conversion.
+
+Restore planning collects and validates every required content copy before
+the separate write phase. The resulting owned plan survives the read scopes,
+and applying it removes old names before writing replacements. Native
+filesystem helpers copy canonical paths into owned V strings and close/free
+their OS resources on every reviewed exit. Windows file-lock tests transfer
+one owning Drop resource to the release worker.
+
+The positive ownership fixture checks consuming construction, independent
+snapshot clones and exact wide-stamp persistence. Negative fixtures require
+the moved `root` diagnostic and missing-ownership guard. The runtime suite
+checks shared saved copies, complete restore preflights and native resource
+handling under ownership and AddressSanitizer.
 
 ## Ownership behavior, not just a compiler flag
 

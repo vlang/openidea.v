@@ -50,6 +50,7 @@ SOURCES = (
     ("jdtls", 27, "crates/ide-lsp/src/jdtls.rs", "reference/ide_lsp_jdtls.rs"),
     ("javacompile", 28, "crates/ide-build/src/compile/mod.rs", "reference/ide_build_compile_mod.rs"),
     ("toolsmanager", 31, "crates/ide-tools/src/lib.rs", "reference/ide_tools_lib.rs"),
+    ("agentworktree", 33, "crates/ide-agent/src/worktree.rs", "reference/ide_agent_worktree.rs"),
     ("dbsql", 36, "crates/ide-db/src/sql.rs", "reference/ide_db_sql.rs"),
     ("lspconvert", 57, "crates/ide-lsp/src/convert.rs", "reference/ide_lsp_convert.rs"),
     ("gradlemodel", 60, "crates/ide-build/src/gradle.rs", "reference/ide_build_gradle.rs"),

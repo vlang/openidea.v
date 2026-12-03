@@ -58,6 +58,7 @@ MODULES = (
     "javacbuild",
     "toolsmanager",
     "javacompile",
+    "agentworktree",
 )
 OWNERSHIP_PREFIXES = {
     "agentmanager": "agent",
@@ -94,8 +95,11 @@ OWNERSHIP_PREFIXES = {
     "javacbuild": "javacbuild",
     "toolsmanager": "toolsmanager",
     "javacompile": "javacompile",
+    "agentworktree": "agentworktree",
 }
 NEGATIVE = {
+    "agentworktree_without_ownership": ('agentworktree requires v -ownership',),
+    "agentworktree_moved_root": ('use of moved value', '`root`'),
     "javacompile_without_ownership": ('javacompile requires v -ownership',),
     "javacompile_moved_plan": ('use of moved value', '`plan.title`'),
     "toolsmanager_without_ownership": ('toolsmanager requires v -ownership',),

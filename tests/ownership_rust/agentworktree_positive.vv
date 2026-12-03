@@ -1,0 +1,19 @@
+module main
+
+import agentworktree
+
+fn consume(task agentworktree.TaskBase) string { return task.cwd() }
+
+fn main() {
+	root := 'owned-project'.to_owned()
+	task := agentworktree.worktree(root.clone(), 'base'.to_owned())
+	assert consume(task) == root
+	start := agentworktree.TurnStart{head: 'head', before: {'a': agentworktree.Stamp{present: true, length: 1, modified_high: 1, modified_low: 9}}, changed: agentworktree.Touched{present: true}}
+	mut independent := start.clone()
+	independent.before['a'] = agentworktree.Stamp{}
+	assert start.before['a'].present
+	assert start.before['a'].modified_high == 1
+	decoded := agentworktree.decode_turn_start(start.to_json()) or { panic(err) }
+	assert decoded == start
+	assert decoded.changed.present
+}

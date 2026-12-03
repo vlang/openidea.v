@@ -41,6 +41,7 @@ the source being translated.
 | 27 | `crates/ide-lsp/src/jdtls.rs` | 91,685 | 1,941 | `jdtls` |
 | 28 | `crates/ide-build/src/compile/mod.rs` | 91,422 | 2,165 | `javacompile` |
 | 31 | `crates/ide-tools/src/lib.rs` | 87,914 | 1,981 | `toolsmanager` |
+| 33 | `crates/ide-agent/src/worktree.rs` | 87,285 | 1,947 | `agentworktree` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
 | 57 | `crates/ide-lsp/src/convert.rs` | 72,606 | 1,746 | `lspmanager` |
 | 60 | `crates/ide-build/src/gradle.rs` | 71,467 | 1,751 | `gradlemodel` |
@@ -361,6 +362,38 @@ missing adapters fail explicitly. Native argv execution is available, while
 live package registries and archive installers require those host adapters.
 See [`toolsmanager/README.md`](toolsmanager/README.md) for the service contracts,
 ownership rules and validation commands.
+
+## Agent worktrees and rollback
+
+`agentworktree` translates rank 33's worktree lifecycle, task baselines and
+turn rollback. Nested repositories retain their own HEADs and own their paths;
+attribution restricts diff queries to the touched repositories when paths can
+be mapped back reliably. Local tasks distinguish the task-start revision from
+later user commits, while isolated worktrees retain their recorded base.
+
+Acceptance preserves the checkout's own edits and unreadable files, recognizes
+the committed LF text in a CRLF checkout, and preflights both sides of case-only
+renames. Both roots reject paths into Git metadata or through direct links and
+resolved escapes. Canonicalization retains the pinned dependency's Windows
+verbatim-path rules, and direct-link detection distinguishes name-surrogate
+reparse points from ordinary reparse files. Missing trailing components are
+preserved; native path and stamp queries reject embedded NUL before entering C.
+
+Snapshots retain exact length/nanosecond stamps. Saved pre-task edits, shared
+turn copies, pruning and rollback keep their original SipHash/BLAKE3 naming and
+read-before-write policy. Restore planning validates every required saved copy
+before writes; application removes old names before restoring content. Native
+serde preserves omitted fields, absent versus empty change sets, and full
+unsigned 128-bit timestamp tokens.
+
+All 89 functions, 10 non-module declarations and 175 comments are mapped and
+preserved. Native Git primitives reuse `gitcli`. Fourteen explicit imported
+callbacks supply unselected nested discovery, status/history/diff, Histogram
+and encoding engines; required missing services fail explicitly. Separate
+saved-text and repository decoders retain their distinct BOM contracts.
+The real-repository regression fixtures do not replace these production
+adapters. See [`agentworktree/README.md`](agentworktree/README.md) for native
+integration, ownership and validation details.
 
 ## Database SQL
 
