@@ -1,5 +1,50 @@
 # Validation of ranked Rust sources
 
+## Rank 21
+
+The filesystem watcher passed its complete registered gate on Linux with
+unmodified V 0.5.2 at `675daad7e308485b49b6dee6b499df8dc628dcc0`, GCC, and
+`-ownership -no-skip-unused -no-parallel`. Production checking, the full native
+build, smoke program, all 41 runtime test functions and the positive ownership
+fixture passed. Both negative fixtures produced only their intended moved-path
+and missing-ownership diagnostics.
+
+The same final 41-function suite passed with `-gc none`, GCC AddressSanitizer and
+`ASAN_OPTIONS=detect_leaks=0:halt_on_error=1`; build and runtime logs were empty.
+This does not establish leak freedom. The original Windows-specific quick-removal
+test retains its platform condition; the equivalent Linux regression exercises
+inotify. Native macOS and Windows notification backends were not exercised and
+remain explicit unavailable adapters with polling fallback.
+
+The suite covers exhaustive distinct event-history triples, a 100,000-event
+coalescing case, debounce and maximum-delay behavior, rule invalidation, ignored
+and excluded trees, registration budgets, native notifications, polling after
+watch-limit exhaustion and joined callback-owner release. The final handoff
+regressions cover a real inotify backlog larger than the four-read budget and
+an empty surfaced batch with unread native records. Retaining the old backend
+across bounded worker iterations preserves those changes while allowing deadline
+and shutdown checks between drains.
+
+Mapping freshness, native formatting and the complete registered source audit
+passed. All 102 functions, 20 non-module declarations and 246 comments are
+accounted for. The short Windows-only test wrapper is mapped with its full helper
+and reviewed platform notes. Seven genuine sibling rule, cache, listing,
+repository-identity and atomic-temp primitives remain typed dependencies.
+The exact pinned source and unchanged `top100.txt` are retained.
+
+Reproduce with writable `TMPDIR` and `VMODULES` directories:
+
+```sh
+python3 scripts/check_rust_ports.py --v /path/to/v \
+  --vflags='-cc gcc -no-parallel' --mode all --modules vfswatch
+python3 vfswatch/generate_mapping.py --check
+python3 scripts/audit_rust_ports.py
+```
+
+The registered report is written to ignored
+`bin/rust_ports/all_vfswatch_results.json`; the module README records the
+sanitizer command and backend contracts.
+
 ## Rank 24
 
 The plugin SDK host passed its complete registered gate on Linux with unmodified

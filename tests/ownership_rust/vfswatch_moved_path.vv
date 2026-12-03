@@ -1,0 +1,10 @@
+module main
+
+import vfswatch
+
+fn main() {
+    path := 'root/source.rs'.to_owned()
+    mut queued := vfswatch.QueuedChanges{}
+    queued.push(path, vfswatch.PathChange{change: .modified})
+    println(path)
+}

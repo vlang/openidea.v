@@ -41,6 +41,7 @@ MODULES = (
     "tomcatrun",
     "vcsrepo",
     "dbmanager",
+    "vfswatch",
     "sdkhost",
     "dbsql",
     "gradlemodel",
@@ -70,6 +71,7 @@ OWNERSHIP_PREFIXES = {
     "tomcatrun": "tomcatrun",
     "vcsrepo": "vcsrepo",
     "dbmanager": "dbmanager",
+    "vfswatch": "vfswatch",
     "sdkhost": "sdkhost",
     "dbsql": "dbsql",
     "gradlemodel": "gradlemodel",
@@ -82,6 +84,8 @@ OWNERSHIP_PREFIXES = {
     "javacbuild": "javacbuild",
 }
 NEGATIVE = {
+    "vfswatch_moved_path": ("use of moved value", "`path`"),
+    "vfswatch_without_ownership": ("vfswatch requires v -ownership",),
     "sdkhost_moved_command": ("use of moved value", "`command`"),
     "sdkhost_without_ownership": ("sdkhost requires v -ownership",),
     "tomcatrun_moved_config": ("use of moved value", "`config.name`"),

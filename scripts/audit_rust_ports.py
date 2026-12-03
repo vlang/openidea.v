@@ -42,6 +42,7 @@ SOURCES = (
     ("tomcatrun", 16, "crates/ide-run/src/tomcat.rs", "reference/ide_run_tomcat.rs"),
     ("vcsrepo", 19, "crates/ide-vcs/src/lib.rs", "reference/ide_vcs_lib.rs"),
     ("dbmanager", 20, "crates/ide-db/src/lib.rs", "reference/ide_db_lib.rs"),
+    ("vfswatch", 21, "crates/ide-vfs/src/watch.rs", "reference/ide_vfs_watch.rs"),
     ("sdkhost", 24, "sdk/rust/openidea-plugin/src/host.rs", "reference/openidea_plugin_host.rs"),
     ("dbsql", 36, "crates/ide-db/src/sql.rs", "reference/ide_db_sql.rs"),
     ("lspconvert", 57, "crates/ide-lsp/src/convert.rs", "reference/ide_lsp_convert.rs"),

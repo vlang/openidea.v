@@ -33,6 +33,7 @@ the source being translated.
 | 16 | `crates/ide-run/src/tomcat.rs` | 113,839 | 2,420 | `tomcatrun` |
 | 19 | `crates/ide-vcs/src/lib.rs` | 111,110 | 2,723 | `vcsrepo` |
 | 20 | `crates/ide-db/src/lib.rs` | 109,734 | 2,527 | `dbmanager` |
+| 21 | `crates/ide-vfs/src/watch.rs` | 109,640 | 2,347 | `vfswatch` |
 | 24 | `sdk/rust/openidea-plugin/src/host.rs` | 98,150 | 2,424 | `sdkhost` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
 | 57 | `crates/ide-lsp/src/convert.rs` | 72,606 | 1,746 | `lspmanager` |
@@ -182,6 +183,25 @@ failure and cancellation paths, without claiming live driver integration.
 
 See [`dbmanager/README.md`](dbmanager/README.md) for callback resource contracts,
 scope identities and validation commands.
+
+## Filesystem watcher
+
+`vfswatch` translates rank 21's event queue, debounce worker, filtering and
+directory registration. Distinct transitions retain their arrival order, and
+the 100 ms quiet window is bounded by a 1,000 ms maximum delay. Native Linux
+inotify and portable polling feed the same source-local decisions. Watch-limit
+exhaustion replaces the native tree with polling while retaining queued changes.
+
+All 102 functions, 20 non-module declarations and 246 comments are mapped and
+preserved. Seven typed callbacks supply the actual imported exclusion, ignore
+cache, repository identity, directory listing and atomic-temp primitives.
+The test matcher is only a fixture. Native macOS and Windows notification
+adapters remain unavailable, with an explicit reason and polling fallback.
+
+The unique watcher joins its worker on destruction. A separate stop signal can
+interrupt tree registration while it owns the state gate; callback contexts
+remain alive until worker shutdown completes. See
+[`vfswatch/README.md`](vfswatch/README.md) for backend and callback contracts.
 
 ## Plugin SDK host API
 
@@ -618,11 +638,11 @@ not to the registered ownership-checked backend modules.
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 4,083 named functions: 3,956 bodies and 127 abstract trait
+`rust_ports.json` contains 4,185 named functions: 4,058 bodies and 127 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 6,725 comments. Every source function has
+hashes, embedded-test context, and all 6,971 comments. Every source function has
 one mapping in its module's `translation.json`, including the 12 explicitly
-excluded browser-only functions/tests. Thus 4,071 functions/signatures require
+excluded browser-only functions/tests. Thus 4,173 functions/signatures require
 native targets. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.

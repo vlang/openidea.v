@@ -1,0 +1,20 @@
+module main
+
+import vfswatch
+
+fn main() {
+    path := 'root/source.rs'.to_owned()
+    mut queued := vfswatch.QueuedChanges{}
+    queued.push(path.clone(), vfswatch.PathChange{change: .modified})
+    assert path == 'root/source.rs'
+    mut pending := vfswatch.PendingEvents{}
+    pending.add(queued, 0)
+    assert pending.deadline() or { panic('missing deadline') } == i64(vfswatch.debounce)
+    events := pending.into_events()
+    assert events.len == 1 && events[0].paths == [path.clone()]
+    snapshot := events.clone()
+    assert snapshot[0].paths == events[0].paths
+    metadata := '.git/worktrees/topic/HEAD'.to_owned()
+    assert vfswatch.git_internal(&metadata) or { false }
+    assert metadata == '.git/worktrees/topic/HEAD'
+}

@@ -1,0 +1,1349 @@
+{
+  "schema": 1,
+  "source": "crates/ide-vfs/src/watch.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "module": "vfswatch",
+  "comment_ledger": "vfswatch/source_comments.v",
+  "ownership": "Unique Watcher joins its worker on Drop; Arc state and filter owners retain borrowed callback contexts. Raw events, queues and batches own their storage. Shared excludes serialize owned patterns. Native descriptors and polling snapshots close before final state release.",
+  "functions": [
+    {
+      "rust_id": "L49:default",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "default_watch_mode"
+        }
+      ],
+      "notes": "Linux defaults to per-directory, other platforms to recursive exactly as the source."
+    },
+    {
+      "rust_id": "L76:start",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "start"
+        }
+      ]
+    },
+    {
+      "rust_id": "L80:start_with",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "start_with"
+        }
+      ],
+      "notes": "Caller supplies the genuinely imported rules/listing/encoding primitives through Dependencies. The source-local canonicalization, emission routing, native attempt and polling fallback are native V."
+    },
+    {
+      "rust_id": "L124:polling",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "Watcher.polling"
+        }
+      ]
+    },
+    {
+      "rust_id": "L131:unwatched_reason",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "Watcher.unwatched_reason"
+        }
+      ]
+    },
+    {
+      "rust_id": "L138:set_excludes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "Watcher.set_excludes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L143:reload_ignore_rules",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "Watcher.reload_ignore_rules"
+        }
+      ]
+    },
+    {
+      "rust_id": "L153:root",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "Watcher.root"
+        }
+      ],
+      "notes": "Returns an owned path snapshot instead of a borrow that could outlive the unique watcher."
+    },
+    {
+      "rust_id": "L158:repo_root",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "Watcher.repo_root"
+        }
+      ],
+      "notes": "Owned optional path snapshot of the imported rules engine repository identity."
+    },
+    {
+      "rust_id": "L165:read_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "Watcher.read_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L171:watch_count",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "Watcher.watch_count"
+        }
+      ]
+    },
+    {
+      "rust_id": "L175:start_native",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "start_native"
+        }
+      ]
+    },
+    {
+      "rust_id": "L181:start_polling",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "start_polling"
+        }
+      ]
+    },
+    {
+      "rust_id": "L187:start_queued",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "start_queued"
+        }
+      ],
+      "notes": "BackendFactory replaces notify generic monomorphization. Native and polling adapters own descriptors/snapshots. Startup registration is synchronous up to the exact source budget, then transfers deferred entries to the worker."
+    },
+    {
+      "rust_id": "L234:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "Inner.drop"
+        }
+      ],
+      "notes": "Signals a stop channel independent of the directory-state gate, wakes and joins the worker, then releases state. The joined worker is the sole native backend reader; no callback can run after this returns."
+    },
+    {
+      "rust_id": "L251:is_change_event",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/filter_d_ownership.v",
+          "symbol": "is_change_event"
+        }
+      ]
+    },
+    {
+      "rust_id": "L255:io_error",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "io_error"
+        }
+      ]
+    },
+    {
+      "rust_id": "L259:event_handler",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "event_handler"
+        }
+      ],
+      "notes": "Runs under the serialized state owner instead of notify weak callback capture. The native backend is read by the owned worker, so a callback cannot outlive its state; access events and polled directory touches are discarded here."
+    },
+    {
+      "rust_id": "L289:push",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/queue_d_ownership.v",
+          "symbol": "QueuedChanges.push"
+        }
+      ]
+    },
+    {
+      "rust_id": "L300:queue_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/queue_d_ownership.v",
+          "symbol": "queue_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L372:is_dir_touch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/filter_d_ownership.v",
+          "symbol": "is_dir_touch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L384:watch_limit_hint",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "watch_limit_hint"
+        }
+      ]
+    },
+    {
+      "rust_id": "L396:watcher_error",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "watcher_error"
+        }
+      ]
+    },
+    {
+      "rust_id": "L416:is_empty",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/queue_d_ownership.v",
+          "symbol": "PendingEvents.is_empty"
+        }
+      ]
+    },
+    {
+      "rust_id": "L420:add",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/queue_d_ownership.v",
+          "symbol": "PendingEvents.add"
+        }
+      ]
+    },
+    {
+      "rust_id": "L434:deadline",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/queue_d_ownership.v",
+          "symbol": "PendingEvents.deadline"
+        }
+      ]
+    },
+    {
+      "rust_id": "L442:into_events",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/queue_d_ownership.v",
+          "symbol": "PendingEvents.into_events"
+        }
+      ]
+    },
+    {
+      "rust_id": "L490:stopped",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "DirState.stopped"
+        }
+      ]
+    },
+    {
+      "rust_id": "L497:enqueue",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "DirState.enqueue"
+        },
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "DirectoryData.enqueue"
+        }
+      ]
+    },
+    {
+      "rust_id": "L510:run",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "DirState.run"
+        }
+      ],
+      "notes": "A joined native thread explicitly releases its consumed shared owners, owns the serialized data gate, checks monotonic debounce/max-delay deadlines and releases the gate before callbacks. A bounded 5ms select wait services native nonblocking reads and is interrupted by enqueue or stop."
+    },
+    {
+      "rust_id": "L572:update_watches",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "DirectoryData.update_watches"
+        }
+      ]
+    },
+    {
+      "rust_id": "L630:add_watch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "DirectoryData.add_watch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L662:poll_if_exhausted",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "DirectoryData.poll_if_exhausted"
+        },
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "DirectoryData.drain_retiring"
+        }
+      ],
+      "notes": "Rewatch is an explicit boolean selecting the sole source-local update_watches callback. Keeps the native backend live through all polling registration. DirectoryData.drain_retiring retains it across bounded worker iterations until its complete backlog is consumed, including empty surfaced batches with unread records; the active backend already polls during this overlap."
+    },
+    {
+      "rust_id": "L689:remove_watch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "DirectoryData.remove_watch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L701:watch_tree",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "DirectoryData.watch_tree"
+        }
+      ]
+    },
+    {
+      "rust_id": "L707:watch_tree_bounded",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "DirectoryData.watch_tree_bounded"
+        }
+      ]
+    },
+    {
+      "rust_id": "L711:watch_stack",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "DirectoryData.watch_stack"
+        }
+      ],
+      "notes": "Independent stop channel is checked for each directory, including while the traversal owns the data gate. Exact synchronous budget, explicit-exclude pruning and ignored-directory registration are retained."
+    },
+    {
+      "rust_id": "L747:unwatch_tree",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "DirectoryData.unwatch_tree"
+        }
+      ]
+    },
+    {
+      "rust_id": "L755:resync",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "DirectoryData.resync"
+        }
+      ]
+    },
+    {
+      "rust_id": "L777:merge",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/filter_d_ownership.v",
+          "symbol": "merge"
+        }
+      ]
+    },
+    {
+      "rust_id": "L802:new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "new_event_filter"
+        }
+      ]
+    },
+    {
+      "rust_id": "L815:worktree_metadata",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/filter_d_ownership.v",
+          "symbol": "worktree_metadata"
+        }
+      ]
+    },
+    {
+      "rust_id": "L827:watch_worktree_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/filter_d_ownership.v",
+          "symbol": "watch_worktree_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L833:git_internal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/filter_d_ownership.v",
+          "symbol": "git_internal"
+        }
+      ]
+    },
+    {
+      "rust_id": "L869:should_watch_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/filter_d_ownership.v",
+          "symbol": "EventFilter.should_watch_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L874:should_watch_child_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/filter_d_ownership.v",
+          "symbol": "EventFilter.should_watch_child_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L878:should_watch_dir_inner",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/filter_d_ownership.v",
+          "symbol": "EventFilter.should_watch_dir_inner"
+        }
+      ]
+    },
+    {
+      "rust_id": "L899:report_discovered",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/filter_d_ownership.v",
+          "symbol": "EventFilter.report_discovered"
+        }
+      ]
+    },
+    {
+      "rust_id": "L914:classify",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/filter_d_ownership.v",
+          "symbol": "EventFilter.classify"
+        }
+      ]
+    },
+    {
+      "rust_id": "L934:batch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/filter_d_ownership.v",
+          "symbol": "EventFilter.batch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L940:batch_detailed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/filter_d_ownership.v",
+          "symbol": "EventFilter.batch_detailed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1065:ev",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "ev"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1069:push_event",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "push_event"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1080:storm_coalescing_numbers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_storm_coalescing_numbers"
+        }
+      ],
+      "notes": "The originally ignored measurement test is included in the native runtime suite and asserts all 100000 events compact into 1000 single-change paths."
+    },
+    {
+      "rust_id": "L1098:pending_modifications_keep_the_original_debounce_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_pending_modifications_keep_the_original_debounce_window"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1125:pending_coalesces_a_storm_into_one_change_per_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_pending_coalesces_a_storm_into_one_change_per_path"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1157:pending_keeps_different_spellings_of_the_same_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_pending_keeps_different_spellings_of_the_same_path"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1179:assert_same_batch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "assert_same_batch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1190:pending_compaction_matches_uncompressed_change_sequences",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_pending_compaction_matches_uncompressed_change_sequences"
+        }
+      ],
+      "notes": "Exhaustive triples cover all ten distinct native event branches and both final existence states for ordinary, ignored, excluded and VCS paths. Rust modify subkinds with identical source handling share one native kind."
+    },
+    {
+      "rust_id": "L1243:pending_compaction_keeps_rule_reload_and_rename_endpoints",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_pending_compaction_keeps_rule_reload_and_rename_endpoints"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1287:new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "new_transient"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1291:watch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "TransientWatcher.watch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1318:unwatch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "TransientWatcher.unwatch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1322:kind",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "TransientWatcher.kind"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1328:debounce_preserves_transient_removals_and_atomic_replacements",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_debounce_preserves_transient_removals_and_atomic_replacements"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1355:native_watch_reports_quickly_removed_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_native_watch_reports_quickly_removed_files"
+        },
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "quick_removal_case"
+        }
+      ],
+      "notes": "Retains the source Windows conditional. Native Windows notifications remain an explicit platform adapter limitation and this test requires that adapter; it is not claimed to execute or pass on Linux. An additional Linux test executes the same assertions with the inotify backend."
+    },
+    {
+      "rust_id": "L1397:coalesces_and_filters",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_coalesces_and_filters"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1436:fsevents_deletion_with_history_flags_is_a_removal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_fsevents_deletion_with_history_flags_is_a_removal"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1452:atomic_save_temp_files_are_not_reported",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_atomic_save_temp_files_are_not_reported"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1470:excluded_directories_are_pruned_and_ignored_contents_are_index_only",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_excluded_directories_are_pruned_and_ignored_contents_are_index_only"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1526:git_internal_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_git_internal_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1559:fsmonitor_queries_in_linked_worktrees_do_not_refresh_vcs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_fsmonitor_queries_in_linked_worktrees_do_not_refresh_vcs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1588:git_metadata_directory_touches_do_not_refresh_vcs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_git_metadata_directory_touches_do_not_refresh_vcs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1625:nested_gitignore_and_rule_changes_in_one_batch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_nested_gitignore_and_rule_changes_in_one_batch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1663:only_rule_file_mutations_invalidate_subtrees",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_only_rule_file_mutations_invalidate_subtrees"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1698:access_events_do_not_reload_rules_or_report_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_access_events_do_not_reload_rules_or_report_changes"
+        }
+      ],
+      "notes": "Rust access subkinds all follow the same source branch; the native access variant is tested against every source path category and verifies cached rules do not reload."
+    },
+    {
+      "rust_id": "L1752:watch_dir_selection",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_watch_dir_selection"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1775:watcher_state",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "watcher_state"
+        }
+      ],
+      "notes": "Returns a temporary shared state owner for test observations rather than an escaping borrowed reference."
+    },
+    {
+      "rust_id": "L1779:wait_for",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "wait_for"
+        }
+      ],
+      "notes": "The test wait predicate is expressed as an explicit expected path set and VCS inclusion flag; fixtures retain the source ten-second deadline."
+    },
+    {
+      "rust_id": "L1790:all_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "all_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1795:per_directory_mode_skips_excluded_dirs_and_follows_new_ones",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_per_directory_mode_skips_excluded_dirs_and_follows_new_ones"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1880:per_directory_mode_watches_the_rest_of_a_large_tree_after_start",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_per_directory_mode_watches_the_rest_of_a_large_tree_after_start"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1916:per_directory_mode_follows_worktree_registrations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_per_directory_mode_follows_worktree_registrations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1961:flat_mode_reports_the_roots_own_entries_only",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_flat_mode_reports_the_roots_own_entries_only"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1995:new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "new_limited"
+        }
+      ],
+      "notes": "Runtime allowed count replaces the source const generic; injected backend behaviors are unchanged."
+    },
+    {
+      "rust_id": "L1999:watch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "LimitedWatcher.watch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2010:unwatch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "LimitedWatcher.unwatch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2014:kind",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "LimitedWatcher.kind"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2019:quiet_directory_state",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "quiet_directory_state"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2038:per_directory_and_polling_register_ignored_but_not_excluded_directories",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_per_directory_and_polling_register_ignored_but_not_excluded_directories"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2072:ignored_subtree_arrivals_and_removals_are_index_only",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_ignored_subtree_arrivals_and_removals_are_index_only"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2129:new_directory_scan_keeps_nested_ignored_files_out_of_worktree_events",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_new_directory_scan_keeps_nested_ignored_files_out_of_worktree_events"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2160:start_limited",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "start_limited"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2173:a_watch_refused_for_the_limit_fails_the_start_with_a_hint",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_a_watch_refused_for_the_limit_fails_the_start_with_a_hint"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2189:other_watch_errors_skip_only_that_directory",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_other_watch_errors_skip_only_that_directory"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2201:a_watch_refused_for_the_limit_after_start_polls_the_whole_tree",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_a_watch_refused_for_the_limit_after_start_polls_the_whole_tree"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2224:a_new_directory_refused_for_the_limit_still_reports_its_contents",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_a_new_directory_refused_for_the_limit_still_reports_its_contents"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2245:polling_watcher",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "polling_watcher"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2254:polling_skips_excluded_dirs_and_follows_new_ones",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_polling_skips_excluded_dirs_and_follows_new_ones"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2289:ordinary_watcher_errors_keep_the_bare_message",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_ordinary_watcher_errors_keep_the_bare_message"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2299:inotify_limits_get_a_sysctl_hint",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_inotify_limits_get_a_sysctl_hint"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2316:unwatched_reason_reports_the_watch_limit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "test_unwatched_reason_reports_the_watch_limit"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L27:DEBOUNCE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "debounce"
+        }
+      ]
+    },
+    {
+      "rust_id": "L29:MAX_DELAY",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "max_delay"
+        }
+      ]
+    },
+    {
+      "rust_id": "L31:POLL_INTERVAL",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "poll_interval"
+        }
+      ]
+    },
+    {
+      "rust_id": "L34:SYNC_WATCH_BUDGET",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "sync_watch_budget"
+        }
+      ]
+    },
+    {
+      "rust_id": "L38:WatchMode",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "WatchMode"
+        }
+      ]
+    },
+    {
+      "rust_id": "L54:OnChange",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "OnChange"
+        }
+      ]
+    },
+    {
+      "rust_id": "L55:Emit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "Emit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L60:Watcher",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "Watcher"
+        }
+      ]
+    },
+    {
+      "rust_id": "L68:SharedExcludes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "SharedExcludes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L70:Inner",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "Inner"
+        }
+      ]
+    },
+    {
+      "rust_id": "L274:PathChange",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "PathChange"
+        }
+      ]
+    },
+    {
+      "rust_id": "L284:QueuedChanges",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "QueuedChanges"
+        }
+      ]
+    },
+    {
+      "rust_id": "L376:MAX_WATCHES_HINT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "max_watches_hint"
+        }
+      ]
+    },
+    {
+      "rust_id": "L408:PendingEvents",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "PendingEvents"
+        }
+      ]
+    },
+    {
+      "rust_id": "L475:DirState",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "DirState"
+        },
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "DirCell"
+        },
+        {
+          "file": "vfswatch/watcher_d_ownership.v",
+          "symbol": "DirectoryData"
+        }
+      ],
+      "notes": "Arc-backed shared identity, capacity-one data gate and independent stop/wake channels preserve synchronization and joined worker ownership."
+    },
+    {
+      "rust_id": "L767:Change",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "Change"
+        }
+      ]
+    },
+    {
+      "rust_id": "L795:EventFilter",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "EventFilter"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1281:TRANSIENT_PATHS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "transient_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1284:TransientWatcher",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "TransientWatcher"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1990:LimitedWatcher",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vfswatch/runtime_test.v",
+          "symbol": "LimitedWatcher"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "rules::ExcludeMatcher::{new,is_match,is_excluded}",
+      "reason": "The implementation belongs to an unselected VFS sibling module, not watch.rs.",
+      "behavior": "Explicit unavailable error for listing; explicit panic naming an unavailable infallible imported primitive for rule/encoding operations. Hosts must supply the exact typed callbacks; the test-only matcher is never selected in production.",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "missing_match_exclude"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "rules::GitignoreStack::{new,is_ignored,is_ignored_self}",
+      "reason": "The implementation belongs to an unselected VFS sibling module, not watch.rs.",
+      "behavior": "Explicit unavailable error for listing; explicit panic naming an unavailable infallible imported primitive for rule/encoding operations. Hosts must supply the exact typed callbacks; the test-only matcher is never selected in production.",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "missing_is_ignored"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "rules::GitignoreStack::{invalidate,invalidate_tree}",
+      "reason": "The implementation belongs to an unselected VFS sibling module, not watch.rs.",
+      "behavior": "Explicit unavailable error for listing; explicit panic naming an unavailable infallible imported primitive for rule/encoding operations. Hosts must supply the exact typed callbacks; the test-only matcher is never selected in production.",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "missing_invalidate"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "rules::GitignoreStack::reload_repo_level",
+      "reason": "The implementation belongs to an unselected VFS sibling module, not watch.rs.",
+      "behavior": "Explicit unavailable error for listing; explicit panic naming an unavailable infallible imported primitive for rule/encoding operations. Hosts must supply the exact typed callbacks; the test-only matcher is never selected in production.",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "missing_reload_repo_level"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "rules::GitignoreStack::repo_root",
+      "reason": "The implementation belongs to an unselected VFS sibling module, not watch.rs.",
+      "behavior": "Explicit unavailable error for listing; explicit panic naming an unavailable infallible imported primitive for rule/encoding operations. Hosts must supply the exact typed callbacks; the test-only matcher is never selected in production.",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "missing_repo_root"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "encoding::is_atomic_temp",
+      "reason": "The implementation belongs to an unselected VFS sibling module, not watch.rs.",
+      "behavior": "Explicit unavailable error for listing; explicit panic naming an unavailable infallible imported primitive for rule/encoding operations. Hosts must supply the exact typed callbacks; the test-only matcher is never selected in production.",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "missing_is_atomic_temp"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::read_dir_with",
+      "reason": "The implementation belongs to an unselected VFS sibling module, not watch.rs.",
+      "behavior": "Explicit unavailable error for listing; explicit panic naming an unavailable infallible imported primitive for rule/encoding operations. Hosts must supply the exact typed callbacks; the test-only matcher is never selected in production.",
+      "targets": [
+        {
+          "file": "vfswatch/types_d_ownership.v",
+          "symbol": "missing_read_dir"
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`, `sdkhost`,
-`vcscommands`, `coresettings`, `dapmanager`, `tomcatrun`, `vcsrepo`, `dbmanager`,
+`vcscommands`, `coresettings`, `dapmanager`, `tomcatrun`, `vcsrepo`, `dbmanager`, `vfswatch`,
 `dbsql`, `gradlemodel`, `childprocess`, `languageregistry`, `runimport`,
 `toolregistry`, `gitcli`, `pluginsandbox`, and `javacbuild` modules require
 **`v -ownership`**.
@@ -336,6 +336,22 @@ the expected ownership error.
 The relevant ownership-checker file is unchanged between the validated compiler
 and the reviewed guide revision `c23cc1e8421aef547fe555768709e7408c9e2eea`.
 No compiler patch or disabled ownership check is used.
+
+## Filesystem watcher ownership
+
+Rank 21's `vfswatch.Watcher` uniquely owns its joined worker. Shared state and
+filter identities use `Arc`, while a capacity-one channel transfers each mutable
+state owner. An independent stop signal remains available during tree traversal.
+Destruction signals shutdown, wakes and joins the worker, then closes backend
+resources and releases state. No callback runs after destruction returns.
+
+The event queue owns its paths and preserves independent delivery snapshots.
+Callbacks borrow their owned context and run after the state gate is returned,
+allowing read-only watcher queries during delivery. A callback must not drop the
+watcher whose worker is executing it, because that would try to join itself.
+Negative fixtures reject reading a consumed path and importing without ownership
+checking. Runtime regressions cover final callback-owner release, startup failure
+and shutdown during traversal.
 
 ## Plugin SDK host ownership
 

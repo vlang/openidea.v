@@ -106802,6 +106802,4382 @@
       ]
     },
     {
+      "module": "vfswatch",
+      "rank": 21,
+      "source": "crates/ide-vfs/src/watch.rs",
+      "snapshot": "reference/ide_vfs_watch.rs",
+      "bytes": 109640,
+      "lines": 2347,
+      "sha256": "297673200a421ff0916d448abb1003d78288c87480542fb9554636fe56d346ce",
+      "summary": {
+        "functions": 102,
+        "function_bodies": 102,
+        "abstract_functions": 0,
+        "test_functions": 52,
+        "production_functions": 50,
+        "nested_functions": 0,
+        "comments": 246,
+        "declarations": {
+          "const": 6,
+          "enum": 3,
+          "mod": 2,
+          "struct": 8,
+          "type": 3
+        }
+      },
+      "functions": [
+        {
+          "id": "L49:default",
+          "name": "default",
+          "line": 49,
+          "end_line": 51,
+          "has_body": true,
+          "signature": "fn default() -> Self",
+          "body_sha256": "b037c8ee0717c3061d330f88dc5497dbbd5070be7103a68d228e1e09cfbb6c97",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "WatchMode",
+              "line": 48,
+              "trait": "Default"
+            }
+          ],
+          "qualified_name": "WatchMode::default",
+          "is_test": false
+        },
+        {
+          "id": "L76:start",
+          "name": "start",
+          "line": 76,
+          "end_line": 78,
+          "has_body": true,
+          "signature": "pub fn start(root: &Path, excludes: Vec<String>, sink: SharedSink, on_change: OnChange) -> IdeResult<Self>",
+          "body_sha256": "af014a61319778a5cf3de6bd85e588124fd2a76c3fd3102f797659ce84e7bcd7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Watcher",
+              "line": 75,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Watcher::start",
+          "is_test": false
+        },
+        {
+          "id": "L80:start_with",
+          "name": "start_with",
+          "line": 80,
+          "end_line": 121,
+          "has_body": true,
+          "signature": "pub fn start_with(\n        root: &Path,\n        excludes: Vec<String>,\n        sink: SharedSink,\n        on_change: OnChange,\n        mode: WatchMode,\n    ) -> IdeResult<Self>",
+          "body_sha256": "76890b00788113e22ecc41c2c2eff6e7f284d662157d67246b25b8020e1c2228",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Watcher",
+              "line": 75,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Watcher::start_with",
+          "is_test": false
+        },
+        {
+          "id": "L124:polling",
+          "name": "polling",
+          "line": 124,
+          "end_line": 126,
+          "has_body": true,
+          "signature": "pub fn polling(&self) -> Option<&str>",
+          "body_sha256": "a3111088ead7e259505301664036872764daeae43a7c706e8f19aa07d411010b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Watcher",
+              "line": 75,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Watcher::polling",
+          "is_test": false
+        },
+        {
+          "id": "L131:unwatched_reason",
+          "name": "unwatched_reason",
+          "line": 131,
+          "end_line": 133,
+          "has_body": true,
+          "signature": "pub fn unwatched_reason(&self) -> Option<String>",
+          "body_sha256": "649609a17fd629e24e16cc36246a88df9fac4404ae3376b2586357fafdd9962b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Watcher",
+              "line": 75,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Watcher::unwatched_reason",
+          "is_test": false
+        },
+        {
+          "id": "L138:set_excludes",
+          "name": "set_excludes",
+          "line": 138,
+          "end_line": 140,
+          "has_body": true,
+          "signature": "pub fn set_excludes(&self, excludes: &[String])",
+          "body_sha256": "a4a43f2e98258f201c87b159d6588f925e4cda60a0b88f06572a9cf42cb58421",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Watcher",
+              "line": 75,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Watcher::set_excludes",
+          "is_test": false
+        },
+        {
+          "id": "L143:reload_ignore_rules",
+          "name": "reload_ignore_rules",
+          "line": 143,
+          "end_line": 150,
+          "has_body": true,
+          "signature": "pub fn reload_ignore_rules(&self)",
+          "body_sha256": "52639a1e3d892b392f2f963202eec0005db9fc84e58e4e6a7a232c0c79cfe7d1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Watcher",
+              "line": 75,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Watcher::reload_ignore_rules",
+          "is_test": false
+        },
+        {
+          "id": "L153:root",
+          "name": "root",
+          "line": 153,
+          "end_line": 155,
+          "has_body": true,
+          "signature": "pub fn root(&self) -> &Path",
+          "body_sha256": "e61fe205315d222706c3dd6a6c3496cd8db9a04c8551d8f15a3970b614e9fad6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Watcher",
+              "line": 75,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Watcher::root",
+          "is_test": false
+        },
+        {
+          "id": "L158:repo_root",
+          "name": "repo_root",
+          "line": 158,
+          "end_line": 160,
+          "has_body": true,
+          "signature": "pub fn repo_root(&self) -> Option<&Path>",
+          "body_sha256": "9cc3dedcda5f65ef0022df5ff1b54f147aa2adb96e23fd8b5241fdf87ace3b05",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Watcher",
+              "line": 75,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Watcher::repo_root",
+          "is_test": false
+        },
+        {
+          "id": "L165:read_dir",
+          "name": "read_dir",
+          "line": 165,
+          "end_line": 168,
+          "has_body": true,
+          "signature": "pub fn read_dir(&self, dir: &Path, excludes: &[String]) -> IdeResult<Vec<crate::FileEntry>>",
+          "body_sha256": "7c495cc61eb32a04ca6a6620b1fa90f703f7248a23cff74308fcd6d7fda43916",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Watcher",
+              "line": 75,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Watcher::read_dir",
+          "is_test": false
+        },
+        {
+          "id": "L171:watch_count",
+          "name": "watch_count",
+          "line": 171,
+          "end_line": 173,
+          "has_body": true,
+          "signature": "pub fn watch_count(&self) -> usize",
+          "body_sha256": "cf17b1377862997b666f8dc96f808010ae4b854053fd4bd88c48b3c82f90abdd",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Watcher",
+              "line": 75,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Watcher::watch_count",
+          "is_test": false
+        },
+        {
+          "id": "L175:start_native",
+          "name": "start_native",
+          "line": 175,
+          "end_line": 177,
+          "has_body": true,
+          "signature": "fn start_native(root: &Path, filter: EventFilter, emit: Emit, mode: WatchMode) -> IdeResult<Inner>",
+          "body_sha256": "00722eaccd11defe20976312d44a027388b4de8a8cfb1bdb4a2c5e42235e5850",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Watcher",
+              "line": 75,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Watcher::start_native",
+          "is_test": false
+        },
+        {
+          "id": "L181:start_polling",
+          "name": "start_polling",
+          "line": 181,
+          "end_line": 185,
+          "has_body": true,
+          "signature": "fn start_polling(root: &Path, filter: EventFilter, emit: Emit, mode: WatchMode) -> IdeResult<Inner>",
+          "body_sha256": "5471cf94672d48e0b2359319ea9107252f850dcacb54c433bfbe47ddb2d4d7e5",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Watcher",
+              "line": 75,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Watcher::start_polling",
+          "is_test": false
+        },
+        {
+          "id": "L187:start_queued",
+          "name": "start_queued",
+          "line": 187,
+          "end_line": 230,
+          "has_body": true,
+          "signature": "fn start_queued<W: notify::Watcher + Send + 'static>(\n        root: &Path,\n        filter: EventFilter,\n        emit: Emit,\n        mode: WatchMode,\n        config: notify::Config,\n    ) -> IdeResult<Inner>",
+          "body_sha256": "427e6c0a8a789a3f523b0405ea7996f66e053a4b54bf09c165fd8852c8bd2186",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Watcher",
+              "line": 75,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Watcher::start_queued",
+          "is_test": false
+        },
+        {
+          "id": "L234:drop",
+          "name": "drop",
+          "line": 234,
+          "end_line": 246,
+          "has_body": true,
+          "signature": "fn drop(&mut self)",
+          "body_sha256": "5ea2afb0bdb8979ad69cefb8f4994d23f52a29022df41a42923bcebb32e3474b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Inner",
+              "line": 233,
+              "trait": "Drop"
+            }
+          ],
+          "qualified_name": "Inner::drop",
+          "is_test": false
+        },
+        {
+          "id": "L251:is_change_event",
+          "name": "is_change_event",
+          "line": 251,
+          "end_line": 253,
+          "has_body": true,
+          "signature": "fn is_change_event(event: &Event) -> bool",
+          "body_sha256": "ae4314a2fc7dc2ccfc213ebdb379bb014f9dfa55e911168cf798c773a7f48fbc",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_change_event",
+          "is_test": false
+        },
+        {
+          "id": "L255:io_error",
+          "name": "io_error",
+          "line": 255,
+          "end_line": 257,
+          "has_body": true,
+          "signature": "fn io_error(msg: String) -> IdeError",
+          "body_sha256": "b686481e84b8063b31e192d30566de070bc12b4aff92d2b2541f5a9d78b9bbef",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "io_error",
+          "is_test": false
+        },
+        {
+          "id": "L259:event_handler",
+          "name": "event_handler",
+          "line": 259,
+          "end_line": 269,
+          "has_body": true,
+          "signature": "fn event_handler(state: Weak<DirState>, polled: bool) -> impl FnMut(notify::Result<Event>) + Send + 'static",
+          "body_sha256": "1660b38fa91b807b82de9722e861531e6624ce61d5a544af08fc70cd14a3926c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "event_handler",
+          "is_test": false
+        },
+        {
+          "id": "L289:push",
+          "name": "push",
+          "line": 289,
+          "end_line": 294,
+          "has_body": true,
+          "signature": "fn push(&mut self, path: PathBuf, change: PathChange)",
+          "body_sha256": "0b06b5977c4f28325f31b06ba65833e2fac9a4e19a2008b8c7580f09928191ac",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "QueuedChanges",
+              "line": 288,
+              "trait": null
+            }
+          ],
+          "qualified_name": "QueuedChanges::push",
+          "is_test": false
+        },
+        {
+          "id": "L300:queue_changes",
+          "name": "queue_changes",
+          "line": 300,
+          "end_line": 368,
+          "has_body": true,
+          "signature": "fn queue_changes(filter: &EventFilter, event: &Event, out: &mut QueuedChanges)",
+          "body_sha256": "9f669370a23b2745657469b4d1de78755d91cacc6ce4a71db80f552a7484c7b9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "queue_changes",
+          "is_test": false
+        },
+        {
+          "id": "L372:is_dir_touch",
+          "name": "is_dir_touch",
+          "line": 372,
+          "end_line": 374,
+          "has_body": true,
+          "signature": "fn is_dir_touch(event: &notify::Event) -> bool",
+          "body_sha256": "b832e2374761ec4117af5bfe1698a8803a07f4bdbe6b52de9f45faf785222544",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_dir_touch",
+          "is_test": false
+        },
+        {
+          "id": "L384:watch_limit_hint",
+          "name": "watch_limit_hint",
+          "line": 384,
+          "end_line": 394,
+          "has_body": true,
+          "signature": "fn watch_limit_hint(error: &notify::Error) -> Option<&'static str>",
+          "body_sha256": "ca18c84b91ff62d74dfb720ef70019146c38386db3e1f8ff39d377434f556de0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "watch_limit_hint",
+          "is_test": false
+        },
+        {
+          "id": "L396:watcher_error",
+          "name": "watcher_error",
+          "line": 396,
+          "end_line": 401,
+          "has_body": true,
+          "signature": "fn watcher_error(what: &str, error: notify::Error) -> IdeError",
+          "body_sha256": "c02465253afb0f551ccf018308c3fc8672d3e1d84a5a6196f75ab3eca4e37e53",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "watcher_error",
+          "is_test": false
+        },
+        {
+          "id": "L416:is_empty",
+          "name": "is_empty",
+          "line": 416,
+          "end_line": 418,
+          "has_body": true,
+          "signature": "fn is_empty(&self) -> bool",
+          "body_sha256": "a434b5fa246b9f15b4b28c3c7f7262e56eaf636ba2bfaf1d451fe2bc1bf3b48d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "PendingEvents",
+              "line": 415,
+              "trait": null
+            }
+          ],
+          "qualified_name": "PendingEvents::is_empty",
+          "is_test": false
+        },
+        {
+          "id": "L420:add",
+          "name": "add",
+          "line": 420,
+          "end_line": 432,
+          "has_body": true,
+          "signature": "fn add(&mut self, changes: QueuedChanges, now: Instant)",
+          "body_sha256": "2d69735c33760608710ea2057a3b3bbc25f77fa055d7ee7115375e49d117263f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "PendingEvents",
+              "line": 415,
+              "trait": null
+            }
+          ],
+          "qualified_name": "PendingEvents::add",
+          "is_test": false
+        },
+        {
+          "id": "L434:deadline",
+          "name": "deadline",
+          "line": 434,
+          "end_line": 436,
+          "has_body": true,
+          "signature": "fn deadline(&self) -> Option<Instant>",
+          "body_sha256": "7715010ec09a417569890038b9f25c2ad892eecc5f97e2e40d90b9628e8b473c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "PendingEvents",
+              "line": 415,
+              "trait": null
+            }
+          ],
+          "qualified_name": "PendingEvents::deadline",
+          "is_test": false
+        },
+        {
+          "id": "L442:into_events",
+          "name": "into_events",
+          "line": 442,
+          "end_line": 471,
+          "has_body": true,
+          "signature": "fn into_events(self) -> Vec<Event>",
+          "body_sha256": "c5f6c9cdeabb9faa3b76f0fd11c0cf2f7c7074d9c2de44098a005c9cedc1ce48",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "PendingEvents",
+              "line": 415,
+              "trait": null
+            }
+          ],
+          "qualified_name": "PendingEvents::into_events",
+          "is_test": false
+        },
+        {
+          "id": "L490:stopped",
+          "name": "stopped",
+          "line": 490,
+          "end_line": 492,
+          "has_body": true,
+          "signature": "fn stopped(&self) -> bool",
+          "body_sha256": "91f0e5117b96a65cd942a14f8f9312b7c3dfe1985810511dada1371f2c2c3519",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DirState",
+              "line": 489,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DirState::stopped",
+          "is_test": false
+        },
+        {
+          "id": "L497:enqueue",
+          "name": "enqueue",
+          "line": 497,
+          "end_line": 505,
+          "has_body": true,
+          "signature": "fn enqueue(&self, event: Event)",
+          "body_sha256": "e67d90487d234ede18ebe15b922821e1dc9c17e1b9423d1154bd9d2a08618ab7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DirState",
+              "line": 489,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DirState::enqueue",
+          "is_test": false
+        },
+        {
+          "id": "L510:run",
+          "name": "run",
+          "line": 510,
+          "end_line": 569,
+          "has_body": true,
+          "signature": "fn run(self: &Arc<Self>, deferred: Vec<(PathBuf, bool)>, mut polled: bool, emit: impl Fn(&FsBatch))",
+          "body_sha256": "7e376f966af35f317a23eb04821c5c9a80c06dbedf82614f326eefa362c3e3cf",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DirState",
+              "line": 489,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DirState::run",
+          "is_test": false
+        },
+        {
+          "id": "L572:update_watches",
+          "name": "update_watches",
+          "line": 572,
+          "end_line": 628,
+          "has_body": true,
+          "signature": "fn update_watches(&self, batch: &mut FsBatch, rule_dirs: &[PathBuf])",
+          "body_sha256": "4f62fed8a2998a6feb6bf3718a56a27dc710f150c3e27c98f826fb95a59541ce",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DirState",
+              "line": 489,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DirState::update_watches",
+          "is_test": false
+        },
+        {
+          "id": "L630:add_watch",
+          "name": "add_watch",
+          "line": 630,
+          "end_line": 656,
+          "has_body": true,
+          "signature": "fn add_watch(&self, dir: &Path) -> bool",
+          "body_sha256": "eb0c91b296db84c05828beb78fd443b3f3e676044dad3a055cfcd873cbd30877",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DirState",
+              "line": 489,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DirState::add_watch",
+          "is_test": false
+        },
+        {
+          "id": "L662:poll_if_exhausted",
+          "name": "poll_if_exhausted",
+          "line": 662,
+          "end_line": 687,
+          "has_body": true,
+          "signature": "fn poll_if_exhausted(self: &Arc<Self>, rewatch: impl FnOnce()) -> bool",
+          "body_sha256": "5408cd28caac869daf787267a22becf90ef6d9ab7835f4aceab45e19e93ce6a6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DirState",
+              "line": 489,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DirState::poll_if_exhausted",
+          "is_test": false
+        },
+        {
+          "id": "L689:remove_watch",
+          "name": "remove_watch",
+          "line": 689,
+          "end_line": 696,
+          "has_body": true,
+          "signature": "fn remove_watch(&self, dir: &Path)",
+          "body_sha256": "788b477c131c410a6ed26f2605b0e9513640fceb78f96e9f45bfd53fc8870ce6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DirState",
+              "line": 489,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DirState::remove_watch",
+          "is_test": false
+        },
+        {
+          "id": "L701:watch_tree",
+          "name": "watch_tree",
+          "line": 701,
+          "end_line": 703,
+          "has_body": true,
+          "signature": "fn watch_tree(&self, dir: &Path, report: bool, found: &mut FsBatch)",
+          "body_sha256": "bb3b0a1ff9a2fe87c5dbd67431818ba602a5f64c8054e416a930f757cd1d123d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DirState",
+              "line": 489,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DirState::watch_tree",
+          "is_test": false
+        },
+        {
+          "id": "L707:watch_tree_bounded",
+          "name": "watch_tree_bounded",
+          "line": 707,
+          "end_line": 709,
+          "has_body": true,
+          "signature": "fn watch_tree_bounded(&self, dir: &Path, budget: usize) -> Vec<(PathBuf, bool)>",
+          "body_sha256": "81a6beb3061afc4cd9ab3ca1800ef385c7102554c695edfe6ee904008c9e136b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DirState",
+              "line": 489,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DirState::watch_tree_bounded",
+          "is_test": false
+        },
+        {
+          "id": "L711:watch_stack",
+          "name": "watch_stack",
+          "line": 711,
+          "end_line": 745,
+          "has_body": true,
+          "signature": "fn watch_stack(\n        &self,\n        mut stack: Vec<(PathBuf, bool)>,\n        report: bool,\n        found: &mut FsBatch,\n        budget: Option<usize>,\n    ) -> Vec<(PathBuf, bool)>",
+          "body_sha256": "f81123e679b7e783ddafe1ff14fd9a261de399a3e329b8aa3762603ee73eb9da",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DirState",
+              "line": 489,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DirState::watch_stack",
+          "is_test": false
+        },
+        {
+          "id": "L747:unwatch_tree",
+          "name": "unwatch_tree",
+          "line": 747,
+          "end_line": 752,
+          "has_body": true,
+          "signature": "fn unwatch_tree(&self, dir: &Path)",
+          "body_sha256": "3ad6c548992012ee1b297df1ef1829466647d0781ea3d99830b14cc951a662bb",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DirState",
+              "line": 489,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DirState::unwatch_tree",
+          "is_test": false
+        },
+        {
+          "id": "L755:resync",
+          "name": "resync",
+          "line": 755,
+          "end_line": 763,
+          "has_body": true,
+          "signature": "fn resync(&self, dir: &Path)",
+          "body_sha256": "0fc5068fd46118975e061885a4f93b8dfca527058735a4c773f0e3e72c44d4d1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "DirState",
+              "line": 489,
+              "trait": null
+            }
+          ],
+          "qualified_name": "DirState::resync",
+          "is_test": false
+        },
+        {
+          "id": "L777:merge",
+          "name": "merge",
+          "line": 777,
+          "end_line": 792,
+          "has_body": true,
+          "signature": "fn merge(prev: Option<Change>, next: Change) -> Change",
+          "body_sha256": "280687848add4a5325c692c2ec7aaf5a87a39de870885eceea4f1c4d977c9dc8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "merge",
+          "is_test": false
+        },
+        {
+          "id": "L802:new",
+          "name": "new",
+          "line": 802,
+          "end_line": 808,
+          "has_body": true,
+          "signature": "pub fn new(root: PathBuf, excludes: &[String]) -> Self",
+          "body_sha256": "5b1dc5112a826b46ee01bb19fe2a6c07e1d5bab61fcc75920929254664a29ebf",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "EventFilter",
+              "line": 801,
+              "trait": null
+            }
+          ],
+          "qualified_name": "EventFilter::new",
+          "is_test": false
+        },
+        {
+          "id": "L815:worktree_metadata",
+          "name": "worktree_metadata",
+          "line": 815,
+          "end_line": 824,
+          "has_body": true,
+          "signature": "fn worktree_metadata(parts: &[&OsStr]) -> bool",
+          "body_sha256": "81eb0e7be1db844529d51477ca0db2c8e3f21998c5b618aa765c4a8619d04675",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "EventFilter",
+              "line": 801,
+              "trait": null
+            }
+          ],
+          "qualified_name": "EventFilter::worktree_metadata",
+          "is_test": false
+        },
+        {
+          "id": "L827:watch_worktree_dir",
+          "name": "watch_worktree_dir",
+          "line": 827,
+          "end_line": 829,
+          "has_body": true,
+          "signature": "fn watch_worktree_dir(parts: &[&OsStr]) -> bool",
+          "body_sha256": "ef96717997bba266da6b29091b4eed4c9d6d53180c8fe01e1b34c072dbb86961",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "EventFilter",
+              "line": 801,
+              "trait": null
+            }
+          ],
+          "qualified_name": "EventFilter::watch_worktree_dir",
+          "is_test": false
+        },
+        {
+          "id": "L833:git_internal",
+          "name": "git_internal",
+          "line": 833,
+          "end_line": 864,
+          "has_body": true,
+          "signature": "fn git_internal(rel: &Path) -> Option<bool>",
+          "body_sha256": "c6274add98908d35461f3ff0aeab2fb6d187d6a3625b4f0c198f042aad1bef2d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "EventFilter",
+              "line": 801,
+              "trait": null
+            }
+          ],
+          "qualified_name": "EventFilter::git_internal",
+          "is_test": false
+        },
+        {
+          "id": "L869:should_watch_dir",
+          "name": "should_watch_dir",
+          "line": 869,
+          "end_line": 871,
+          "has_body": true,
+          "signature": "pub fn should_watch_dir(&self, dir: &Path) -> bool",
+          "body_sha256": "3f633dbb7baada57f944312df245a9c09e85ee1173ba4a9081dd4ac5e2a7cff0",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "EventFilter",
+              "line": 801,
+              "trait": null
+            }
+          ],
+          "qualified_name": "EventFilter::should_watch_dir",
+          "is_test": false
+        },
+        {
+          "id": "L874:should_watch_child_dir",
+          "name": "should_watch_child_dir",
+          "line": 874,
+          "end_line": 876,
+          "has_body": true,
+          "signature": "fn should_watch_child_dir(&self, dir: &Path) -> bool",
+          "body_sha256": "4cd10bc15169a8cd808d3ebb7881e69a9ef1f09d0482afc0fbf847ea92458c70",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "EventFilter",
+              "line": 801,
+              "trait": null
+            }
+          ],
+          "qualified_name": "EventFilter::should_watch_child_dir",
+          "is_test": false
+        },
+        {
+          "id": "L878:should_watch_dir_inner",
+          "name": "should_watch_dir_inner",
+          "line": 878,
+          "end_line": 895,
+          "has_body": true,
+          "signature": "fn should_watch_dir_inner(&self, dir: &Path, parent_ok: bool) -> bool",
+          "body_sha256": "533d5d121d71002779ef748682c17d154479859cb96b411407ad8c40148700c6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "EventFilter",
+              "line": 801,
+              "trait": null
+            }
+          ],
+          "qualified_name": "EventFilter::should_watch_dir_inner",
+          "is_test": false
+        },
+        {
+          "id": "L899:report_discovered",
+          "name": "report_discovered",
+          "line": 899,
+          "end_line": 912,
+          "has_body": true,
+          "signature": "fn report_discovered(&self, path: &Path, is_dir: bool, found: &mut FsBatch)",
+          "body_sha256": "49a31728f7ab455386e3e20c2600ecd8b5bc01aa411dcebc07cc9347e31dbde7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "EventFilter",
+              "line": 801,
+              "trait": null
+            }
+          ],
+          "qualified_name": "EventFilter::report_discovered",
+          "is_test": false
+        },
+        {
+          "id": "L914:classify",
+          "name": "classify",
+          "line": 914,
+          "end_line": 931,
+          "has_body": true,
+          "signature": "fn classify(&self, path: &Path, change: Change, out: &mut BTreeMap<PathBuf, Change>)",
+          "body_sha256": "951fb7230dadfea2012bbd979272f88066dc34084c6fc249eccb63ec2ce48ef7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "EventFilter",
+              "line": 801,
+              "trait": null
+            }
+          ],
+          "qualified_name": "EventFilter::classify",
+          "is_test": false
+        },
+        {
+          "id": "L934:batch",
+          "name": "batch",
+          "line": 934,
+          "end_line": 936,
+          "has_body": true,
+          "signature": "#[cfg(test)]\n    pub fn batch(&self, events: &[Event]) -> FsBatch",
+          "body_sha256": "7f2eb4796aa5bc92dbe9531933752cbe92e570b47eccc06ec4601de7ec0044ea",
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "EventFilter",
+              "line": 801,
+              "trait": null
+            }
+          ],
+          "qualified_name": "EventFilter::batch",
+          "is_test": true
+        },
+        {
+          "id": "L940:batch_detailed",
+          "name": "batch_detailed",
+          "line": 940,
+          "end_line": 1053,
+          "has_body": true,
+          "signature": "pub fn batch_detailed(&self, events: &[Event]) -> (FsBatch, Vec<PathBuf>)",
+          "body_sha256": "70fc48ff6c0212af2b279ade4e01cbe670d22df827979500a221e0ae0f67ebae",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "EventFilter",
+              "line": 801,
+              "trait": null
+            }
+          ],
+          "qualified_name": "EventFilter::batch_detailed",
+          "is_test": false
+        },
+        {
+          "id": "L1065:ev",
+          "name": "ev",
+          "line": 1065,
+          "end_line": 1067,
+          "has_body": true,
+          "signature": "fn ev(kind: EventKind, paths: Vec<PathBuf>) -> Event",
+          "body_sha256": "4142458267aa46854b699a905a1d31d7ca55ac56bd586fe83ff9a62e1012a679",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::ev",
+          "is_test": true
+        },
+        {
+          "id": "L1069:push_event",
+          "name": "push_event",
+          "line": 1069,
+          "end_line": 1073,
+          "has_body": true,
+          "signature": "fn push_event(pending: &mut PendingEvents, filter: &EventFilter, event: &Event)",
+          "body_sha256": "be350339c31515da8322c959d066fd0124293149ebfeaa6659e488ddcea67404",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::push_event",
+          "is_test": true
+        },
+        {
+          "id": "L1080:storm_coalescing_numbers",
+          "name": "storm_coalescing_numbers",
+          "line": 1080,
+          "end_line": 1095,
+          "has_body": true,
+          "signature": "#[test]\n    #[ignore = \"prints queued entries for a storm; see issue #3936\"]\n    fn storm_coalescing_numbers()",
+          "body_sha256": "6f2dbd30a2b5ecfe943df23f698dc7d4ef5dffdc9a34881324975559b2e146c2",
+          "attributes": [
+            "[test]",
+            "[ignore=\"prints queued entries for a storm; see issue #3936\"]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::storm_coalescing_numbers",
+          "is_test": true
+        },
+        {
+          "id": "L1098:pending_modifications_keep_the_original_debounce_window",
+          "name": "pending_modifications_keep_the_original_debounce_window",
+          "line": 1098,
+          "end_line": 1122,
+          "has_body": true,
+          "signature": "#[test]\n    fn pending_modifications_keep_the_original_debounce_window()",
+          "body_sha256": "f961453d358a1d12b531c45c23b371e48fa33b36de573196f52a54a822ce29f8",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::pending_modifications_keep_the_original_debounce_window",
+          "is_test": true
+        },
+        {
+          "id": "L1125:pending_coalesces_a_storm_into_one_change_per_path",
+          "name": "pending_coalesces_a_storm_into_one_change_per_path",
+          "line": 1125,
+          "end_line": 1154,
+          "has_body": true,
+          "signature": "#[test]\n    fn pending_coalesces_a_storm_into_one_change_per_path()",
+          "body_sha256": "eb16c28ea217b8562c6264e01cd8cecf4ce556d50e2567d78f6657e97b98cae8",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::pending_coalesces_a_storm_into_one_change_per_path",
+          "is_test": true
+        },
+        {
+          "id": "L1157:pending_keeps_different_spellings_of_the_same_path",
+          "name": "pending_keeps_different_spellings_of_the_same_path",
+          "line": 1157,
+          "end_line": 1177,
+          "has_body": true,
+          "signature": "#[test]\n    fn pending_keeps_different_spellings_of_the_same_path()",
+          "body_sha256": "b6daa3ebde38474024d4e2df23fe9d3d95eac688a1e603cf07f55533df784556",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::pending_keeps_different_spellings_of_the_same_path",
+          "is_test": true
+        },
+        {
+          "id": "L1179:assert_same_batch",
+          "name": "assert_same_batch",
+          "line": 1179,
+          "end_line": 1187,
+          "has_body": true,
+          "signature": "fn assert_same_batch(left: &FsBatch, right: &FsBatch)",
+          "body_sha256": "8c0843080e67fcbd69a58822ff9cdbec23bbacda3355a85ecb7015b021040be8",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::assert_same_batch",
+          "is_test": true
+        },
+        {
+          "id": "L1190:pending_compaction_matches_uncompressed_change_sequences",
+          "name": "pending_compaction_matches_uncompressed_change_sequences",
+          "line": 1190,
+          "end_line": 1240,
+          "has_body": true,
+          "signature": "#[test]\n    fn pending_compaction_matches_uncompressed_change_sequences()",
+          "body_sha256": "2f9b2fbb270880da10f2230887ceef96cd68bf2dbcb3a8b26466aa3547a2ccd8",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::pending_compaction_matches_uncompressed_change_sequences",
+          "is_test": true
+        },
+        {
+          "id": "L1243:pending_compaction_keeps_rule_reload_and_rename_endpoints",
+          "name": "pending_compaction_keeps_rule_reload_and_rename_endpoints",
+          "line": 1243,
+          "end_line": 1279,
+          "has_body": true,
+          "signature": "#[test]\n    fn pending_compaction_keeps_rule_reload_and_rename_endpoints()",
+          "body_sha256": "7d396ad73456de25cfeefc38ac43df7fff75bba7234ea9bcdea08b115f6aeb90",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::pending_compaction_keeps_rule_reload_and_rename_endpoints",
+          "is_test": true
+        },
+        {
+          "id": "L1287:new",
+          "name": "new",
+          "line": 1287,
+          "end_line": 1289,
+          "has_body": true,
+          "signature": "fn new<F: notify::EventHandler>(handler: F, _: notify::Config) -> notify::Result<Self>",
+          "body_sha256": "3998ff2860a85a04a39ff8e945db20331a0f5e0be62902b7fd59191850394f6c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            },
+            {
+              "kind": "impl",
+              "name": "TransientWatcher",
+              "line": 1286,
+              "trait": "notify::Watcher"
+            }
+          ],
+          "qualified_name": "tests::TransientWatcher::new",
+          "is_test": true
+        },
+        {
+          "id": "L1291:watch",
+          "name": "watch",
+          "line": 1291,
+          "end_line": 1316,
+          "has_body": true,
+          "signature": "fn watch(&mut self, root: &Path, _: RecursiveMode) -> notify::Result<()>",
+          "body_sha256": "ff3108c1274d031ccf44ffe7d4f50dcf161c222ca5d3025953cfd114f63a57dc",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            },
+            {
+              "kind": "impl",
+              "name": "TransientWatcher",
+              "line": 1286,
+              "trait": "notify::Watcher"
+            }
+          ],
+          "qualified_name": "tests::TransientWatcher::watch",
+          "is_test": true
+        },
+        {
+          "id": "L1318:unwatch",
+          "name": "unwatch",
+          "line": 1318,
+          "end_line": 1320,
+          "has_body": true,
+          "signature": "fn unwatch(&mut self, _: &Path) -> notify::Result<()>",
+          "body_sha256": "853bc384170af46ef44a00f0335741b9e9171c7e8fd80fc80ee0c1db4a84acbe",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            },
+            {
+              "kind": "impl",
+              "name": "TransientWatcher",
+              "line": 1286,
+              "trait": "notify::Watcher"
+            }
+          ],
+          "qualified_name": "tests::TransientWatcher::unwatch",
+          "is_test": true
+        },
+        {
+          "id": "L1322:kind",
+          "name": "kind",
+          "line": 1322,
+          "end_line": 1324,
+          "has_body": true,
+          "signature": "fn kind() -> WatcherKind",
+          "body_sha256": "eec5835ab99ce0b8c26edf80b5095436c6bc543737ac8e786b785e86b002d477",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            },
+            {
+              "kind": "impl",
+              "name": "TransientWatcher",
+              "line": 1286,
+              "trait": "notify::Watcher"
+            }
+          ],
+          "qualified_name": "tests::TransientWatcher::kind",
+          "is_test": true
+        },
+        {
+          "id": "L1328:debounce_preserves_transient_removals_and_atomic_replacements",
+          "name": "debounce_preserves_transient_removals_and_atomic_replacements",
+          "line": 1328,
+          "end_line": 1351,
+          "has_body": true,
+          "signature": "#[test]\n    fn debounce_preserves_transient_removals_and_atomic_replacements()",
+          "body_sha256": "079ca0f1b92fa5e663226f6a09eee7c27100a95c8d70c7de5ecfa4ae60a4e49a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::debounce_preserves_transient_removals_and_atomic_replacements",
+          "is_test": true
+        },
+        {
+          "id": "L1355:native_watch_reports_quickly_removed_files",
+          "name": "native_watch_reports_quickly_removed_files",
+          "line": 1355,
+          "end_line": 1394,
+          "has_body": true,
+          "signature": "#[cfg(windows)]\n    #[test]\n    fn native_watch_reports_quickly_removed_files()",
+          "body_sha256": "92d0c979703a461d6ea1ebb22ba95ee9dd4f53cf6e1380a7831dcd74db803dbf",
+          "attributes": [
+            "[cfg(windows)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::native_watch_reports_quickly_removed_files",
+          "is_test": true
+        },
+        {
+          "id": "L1397:coalesces_and_filters",
+          "name": "coalesces_and_filters",
+          "line": 1397,
+          "end_line": 1431,
+          "has_body": true,
+          "signature": "#[test]\n    fn coalesces_and_filters()",
+          "body_sha256": "ece4916646a9334d1381a8372ae50ed323d2cfb5356473e73d472451c531b3d6",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::coalesces_and_filters",
+          "is_test": true
+        },
+        {
+          "id": "L1436:fsevents_deletion_with_history_flags_is_a_removal",
+          "name": "fsevents_deletion_with_history_flags_is_a_removal",
+          "line": 1436,
+          "end_line": 1449,
+          "has_body": true,
+          "signature": "#[test]\n    fn fsevents_deletion_with_history_flags_is_a_removal()",
+          "body_sha256": "dff2f7c9135f97f9be8dbc29f5686e284165313718e75591aafae4d99659a4c9",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::fsevents_deletion_with_history_flags_is_a_removal",
+          "is_test": true
+        },
+        {
+          "id": "L1452:atomic_save_temp_files_are_not_reported",
+          "name": "atomic_save_temp_files_are_not_reported",
+          "line": 1452,
+          "end_line": 1466,
+          "has_body": true,
+          "signature": "#[test]\n    fn atomic_save_temp_files_are_not_reported()",
+          "body_sha256": "434ac22cbd51425c651cdabbc3e7006a7b5e104d1d3abb112efc6db184c985a2",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::atomic_save_temp_files_are_not_reported",
+          "is_test": true
+        },
+        {
+          "id": "L1470:excluded_directories_are_pruned_and_ignored_contents_are_index_only",
+          "name": "excluded_directories_are_pruned_and_ignored_contents_are_index_only",
+          "line": 1470,
+          "end_line": 1523,
+          "has_body": true,
+          "signature": "#[test]\n    fn excluded_directories_are_pruned_and_ignored_contents_are_index_only()",
+          "body_sha256": "48130f9731af591bb354376552c9fffa81f7f5344936574e64dfeab2ed64dc7c",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::excluded_directories_are_pruned_and_ignored_contents_are_index_only",
+          "is_test": true
+        },
+        {
+          "id": "L1526:git_internal_paths",
+          "name": "git_internal_paths",
+          "line": 1526,
+          "end_line": 1556,
+          "has_body": true,
+          "signature": "#[test]\n    fn git_internal_paths()",
+          "body_sha256": "081d512c051cf88211b4495cfdd9286f2f5ce8a78c0f01c2d5291ae67793005d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::git_internal_paths",
+          "is_test": true
+        },
+        {
+          "id": "L1559:fsmonitor_queries_in_linked_worktrees_do_not_refresh_vcs",
+          "name": "fsmonitor_queries_in_linked_worktrees_do_not_refresh_vcs",
+          "line": 1559,
+          "end_line": 1585,
+          "has_body": true,
+          "signature": "#[test]\n    fn fsmonitor_queries_in_linked_worktrees_do_not_refresh_vcs()",
+          "body_sha256": "134dc7d1dc27ae946752c189febb9731338f3cbb529ed01f3912f0a9cbf68fbb",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::fsmonitor_queries_in_linked_worktrees_do_not_refresh_vcs",
+          "is_test": true
+        },
+        {
+          "id": "L1588:git_metadata_directory_touches_do_not_refresh_vcs",
+          "name": "git_metadata_directory_touches_do_not_refresh_vcs",
+          "line": 1588,
+          "end_line": 1622,
+          "has_body": true,
+          "signature": "#[test]\n    fn git_metadata_directory_touches_do_not_refresh_vcs()",
+          "body_sha256": "49c73b7429c46673684cbf4944397bdcd245eec9f6c5ce826bcfaa45aa2b3ea2",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::git_metadata_directory_touches_do_not_refresh_vcs",
+          "is_test": true
+        },
+        {
+          "id": "L1625:nested_gitignore_and_rule_changes_in_one_batch",
+          "name": "nested_gitignore_and_rule_changes_in_one_batch",
+          "line": 1625,
+          "end_line": 1660,
+          "has_body": true,
+          "signature": "#[test]\n    fn nested_gitignore_and_rule_changes_in_one_batch()",
+          "body_sha256": "c6d74d976d669c0e26d7585134b3818e442ad1a0710fc430ed990c0710e685a5",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::nested_gitignore_and_rule_changes_in_one_batch",
+          "is_test": true
+        },
+        {
+          "id": "L1663:only_rule_file_mutations_invalidate_subtrees",
+          "name": "only_rule_file_mutations_invalidate_subtrees",
+          "line": 1663,
+          "end_line": 1695,
+          "has_body": true,
+          "signature": "#[test]\n    fn only_rule_file_mutations_invalidate_subtrees()",
+          "body_sha256": "1a76f7e6cedc031cec7a688a2ca2351e37b628b3a10ffc2c0551b58cb6ee20fa",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::only_rule_file_mutations_invalidate_subtrees",
+          "is_test": true
+        },
+        {
+          "id": "L1698:access_events_do_not_reload_rules_or_report_changes",
+          "name": "access_events_do_not_reload_rules_or_report_changes",
+          "line": 1698,
+          "end_line": 1749,
+          "has_body": true,
+          "signature": "#[test]\n    fn access_events_do_not_reload_rules_or_report_changes()",
+          "body_sha256": "25c240975ff43f75cf2ca05487bc269d775d6c61ba5c90c2d9ce2dcdb09c570e",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::access_events_do_not_reload_rules_or_report_changes",
+          "is_test": true
+        },
+        {
+          "id": "L1752:watch_dir_selection",
+          "name": "watch_dir_selection",
+          "line": 1752,
+          "end_line": 1773,
+          "has_body": true,
+          "signature": "#[test]\n    fn watch_dir_selection()",
+          "body_sha256": "2953bfbbea90fbbe7a0a33dfedf5095596112e14ab4e564c2e8fac3211181af1",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::watch_dir_selection",
+          "is_test": true
+        },
+        {
+          "id": "L1775:watcher_state",
+          "name": "watcher_state",
+          "line": 1775,
+          "end_line": 1777,
+          "has_body": true,
+          "signature": "fn watcher_state(w: &Watcher) -> &DirState",
+          "body_sha256": "2a79181293caf855ff50816de6bb421f4c376db962325301272c5eba2c3ff526",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::watcher_state",
+          "is_test": true
+        },
+        {
+          "id": "L1779:wait_for",
+          "name": "wait_for",
+          "line": 1779,
+          "end_line": 1788,
+          "has_body": true,
+          "signature": "fn wait_for(events: &Mutex<Vec<FsBatch>>, pred: impl Fn(&[FsBatch]) -> bool) -> bool",
+          "body_sha256": "6f3cdabf9f0b2f7a460d4015f035f496a4daa93b6e755372e189f5da62df6a7a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::wait_for",
+          "is_test": true
+        },
+        {
+          "id": "L1790:all_paths",
+          "name": "all_paths",
+          "line": 1790,
+          "end_line": 1792,
+          "has_body": true,
+          "signature": "fn all_paths(b: &[FsBatch]) -> BTreeSet<PathBuf>",
+          "body_sha256": "faca7ac823618470af75b0456603fd73660cc14b26a0d80ea3db2f3f324ff240",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::all_paths",
+          "is_test": true
+        },
+        {
+          "id": "L1795:per_directory_mode_skips_excluded_dirs_and_follows_new_ones",
+          "name": "per_directory_mode_skips_excluded_dirs_and_follows_new_ones",
+          "line": 1795,
+          "end_line": 1877,
+          "has_body": true,
+          "signature": "#[test]\n    fn per_directory_mode_skips_excluded_dirs_and_follows_new_ones()",
+          "body_sha256": "af1c45eca0af3f55c04dc3e84db011b1d8813aaad0811fccbc07bbbc2973c3e5",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::per_directory_mode_skips_excluded_dirs_and_follows_new_ones",
+          "is_test": true
+        },
+        {
+          "id": "L1880:per_directory_mode_watches_the_rest_of_a_large_tree_after_start",
+          "name": "per_directory_mode_watches_the_rest_of_a_large_tree_after_start",
+          "line": 1880,
+          "end_line": 1913,
+          "has_body": true,
+          "signature": "#[test]\n    fn per_directory_mode_watches_the_rest_of_a_large_tree_after_start()",
+          "body_sha256": "69d9a9720ea22c67d3fd9d40004b5b403a763ba5bf26a552a573cd374c22d70a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::per_directory_mode_watches_the_rest_of_a_large_tree_after_start",
+          "is_test": true
+        },
+        {
+          "id": "L1916:per_directory_mode_follows_worktree_registrations",
+          "name": "per_directory_mode_follows_worktree_registrations",
+          "line": 1916,
+          "end_line": 1958,
+          "has_body": true,
+          "signature": "#[test]\n    fn per_directory_mode_follows_worktree_registrations()",
+          "body_sha256": "b82f3a75cde62ef7794ce143c1da68b59df83a9303f7a61e2ded67613444b12a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::per_directory_mode_follows_worktree_registrations",
+          "is_test": true
+        },
+        {
+          "id": "L1961:flat_mode_reports_the_roots_own_entries_only",
+          "name": "flat_mode_reports_the_roots_own_entries_only",
+          "line": 1961,
+          "end_line": 1984,
+          "has_body": true,
+          "signature": "#[test]\n    fn flat_mode_reports_the_roots_own_entries_only()",
+          "body_sha256": "9559277a40a20b82f90747d40be0d5130d76de3f59d4270f7719524fac96c911",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::flat_mode_reports_the_roots_own_entries_only",
+          "is_test": true
+        },
+        {
+          "id": "L1995:new",
+          "name": "new",
+          "line": 1995,
+          "end_line": 1997,
+          "has_body": true,
+          "signature": "fn new<F: notify::EventHandler>(_: F, _: notify::Config) -> notify::Result<Self>",
+          "body_sha256": "39bb6209aa310593fa6355f46bc16363c13c70f23169b0d96a20f96744f849c5",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            },
+            {
+              "kind": "impl",
+              "name": "LimitedWatcher",
+              "line": 1994,
+              "trait": "notify::Watcher"
+            }
+          ],
+          "qualified_name": "tests::LimitedWatcher::new",
+          "is_test": true
+        },
+        {
+          "id": "L1999:watch",
+          "name": "watch",
+          "line": 1999,
+          "end_line": 2008,
+          "has_body": true,
+          "signature": "fn watch(&mut self, path: &Path, _: RecursiveMode) -> notify::Result<()>",
+          "body_sha256": "da25e66c97408344c0eec65a4093ba6e07307ded5a40c51fc3a43730c13e88d3",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            },
+            {
+              "kind": "impl",
+              "name": "LimitedWatcher",
+              "line": 1994,
+              "trait": "notify::Watcher"
+            }
+          ],
+          "qualified_name": "tests::LimitedWatcher::watch",
+          "is_test": true
+        },
+        {
+          "id": "L2010:unwatch",
+          "name": "unwatch",
+          "line": 2010,
+          "end_line": 2012,
+          "has_body": true,
+          "signature": "fn unwatch(&mut self, _: &Path) -> notify::Result<()>",
+          "body_sha256": "853bc384170af46ef44a00f0335741b9e9171c7e8fd80fc80ee0c1db4a84acbe",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            },
+            {
+              "kind": "impl",
+              "name": "LimitedWatcher",
+              "line": 1994,
+              "trait": "notify::Watcher"
+            }
+          ],
+          "qualified_name": "tests::LimitedWatcher::unwatch",
+          "is_test": true
+        },
+        {
+          "id": "L2014:kind",
+          "name": "kind",
+          "line": 2014,
+          "end_line": 2016,
+          "has_body": true,
+          "signature": "fn kind() -> WatcherKind",
+          "body_sha256": "02f0a449026724c252409cd1cc6deb4e19b4dcd7b2013752c43ba0fc719e101f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            },
+            {
+              "kind": "impl",
+              "name": "LimitedWatcher",
+              "line": 1994,
+              "trait": "notify::Watcher"
+            }
+          ],
+          "qualified_name": "tests::LimitedWatcher::kind",
+          "is_test": true
+        },
+        {
+          "id": "L2019:quiet_directory_state",
+          "name": "quiet_directory_state",
+          "line": 2019,
+          "end_line": 2035,
+          "has_body": true,
+          "signature": "fn quiet_directory_state(root: &Path, polled: bool) -> DirState",
+          "body_sha256": "47eb0c0d7936bc64d312491e3f625069324875ea1c457dbe2c682ebaa5771970",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::quiet_directory_state",
+          "is_test": true
+        },
+        {
+          "id": "L2038:per_directory_and_polling_register_ignored_but_not_excluded_directories",
+          "name": "per_directory_and_polling_register_ignored_but_not_excluded_directories",
+          "line": 2038,
+          "end_line": 2069,
+          "has_body": true,
+          "signature": "#[test]\n    fn per_directory_and_polling_register_ignored_but_not_excluded_directories()",
+          "body_sha256": "7c207bb7999511257cc8e132b63c2eb59ecbccb91785d5693580917385c6f644",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::per_directory_and_polling_register_ignored_but_not_excluded_directories",
+          "is_test": true
+        },
+        {
+          "id": "L2072:ignored_subtree_arrivals_and_removals_are_index_only",
+          "name": "ignored_subtree_arrivals_and_removals_are_index_only",
+          "line": 2072,
+          "end_line": 2126,
+          "has_body": true,
+          "signature": "#[test]\n    fn ignored_subtree_arrivals_and_removals_are_index_only()",
+          "body_sha256": "6aabfbae69e022f33c7cdb7c5551e4bf3882497799d44c4eec9deb9a312b7669",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::ignored_subtree_arrivals_and_removals_are_index_only",
+          "is_test": true
+        },
+        {
+          "id": "L2129:new_directory_scan_keeps_nested_ignored_files_out_of_worktree_events",
+          "name": "new_directory_scan_keeps_nested_ignored_files_out_of_worktree_events",
+          "line": 2129,
+          "end_line": 2158,
+          "has_body": true,
+          "signature": "#[test]\n    fn new_directory_scan_keeps_nested_ignored_files_out_of_worktree_events()",
+          "body_sha256": "04047670cff350c1225469ca360b28e0452bd8d260dd14fe3726f72a3ab64130",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::new_directory_scan_keeps_nested_ignored_files_out_of_worktree_events",
+          "is_test": true
+        },
+        {
+          "id": "L2160:start_limited",
+          "name": "start_limited",
+          "line": 2160,
+          "end_line": 2170,
+          "has_body": true,
+          "signature": "fn start_limited<const ALLOWED: usize>(root: &Path, batches: Arc<Mutex<Vec<FsBatch>>>) -> IdeResult<Inner>",
+          "body_sha256": "e8e720f3f15ca55534736a79ea9e40c4eeebf37e9e63b3c044e259bd106e6481",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::start_limited",
+          "is_test": true
+        },
+        {
+          "id": "L2173:a_watch_refused_for_the_limit_fails_the_start_with_a_hint",
+          "name": "a_watch_refused_for_the_limit_fails_the_start_with_a_hint",
+          "line": 2173,
+          "end_line": 2186,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_watch_refused_for_the_limit_fails_the_start_with_a_hint()",
+          "body_sha256": "69764d03146ec39c50f1060487bbdb734e418df7b996f007e1bcecae237f096a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::a_watch_refused_for_the_limit_fails_the_start_with_a_hint",
+          "is_test": true
+        },
+        {
+          "id": "L2189:other_watch_errors_skip_only_that_directory",
+          "name": "other_watch_errors_skip_only_that_directory",
+          "line": 2189,
+          "end_line": 2198,
+          "has_body": true,
+          "signature": "#[test]\n    fn other_watch_errors_skip_only_that_directory()",
+          "body_sha256": "46be2f424905fb8960875759bb3ff9ab2aafe11b03ce358964e9b2e17ff353d8",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::other_watch_errors_skip_only_that_directory",
+          "is_test": true
+        },
+        {
+          "id": "L2201:a_watch_refused_for_the_limit_after_start_polls_the_whole_tree",
+          "name": "a_watch_refused_for_the_limit_after_start_polls_the_whole_tree",
+          "line": 2201,
+          "end_line": 2221,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_watch_refused_for_the_limit_after_start_polls_the_whole_tree()",
+          "body_sha256": "5ec445691ce9e31e13190f949744c19ab21ad118312bda87a30f076319168207",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::a_watch_refused_for_the_limit_after_start_polls_the_whole_tree",
+          "is_test": true
+        },
+        {
+          "id": "L2224:a_new_directory_refused_for_the_limit_still_reports_its_contents",
+          "name": "a_new_directory_refused_for_the_limit_still_reports_its_contents",
+          "line": 2224,
+          "end_line": 2242,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_new_directory_refused_for_the_limit_still_reports_its_contents()",
+          "body_sha256": "02ef786304d3d9c60b69f12ac868236bbee61ccd24a2781742aa472b32271bd9",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::a_new_directory_refused_for_the_limit_still_reports_its_contents",
+          "is_test": true
+        },
+        {
+          "id": "L2245:polling_watcher",
+          "name": "polling_watcher",
+          "line": 2245,
+          "end_line": 2251,
+          "has_body": true,
+          "signature": "fn polling_watcher(root: &Path, excludes: Vec<String>, batches: Arc<Mutex<Vec<FsBatch>>>) -> Watcher",
+          "body_sha256": "687f21aa2b116fbabaf38fe2b89b7fea200516f8bde6c62a2e62bac75dfe3074",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::polling_watcher",
+          "is_test": true
+        },
+        {
+          "id": "L2254:polling_skips_excluded_dirs_and_follows_new_ones",
+          "name": "polling_skips_excluded_dirs_and_follows_new_ones",
+          "line": 2254,
+          "end_line": 2286,
+          "has_body": true,
+          "signature": "#[test]\n    fn polling_skips_excluded_dirs_and_follows_new_ones()",
+          "body_sha256": "9c84cea3a8e72ee643ebd31df08832e42b172a7dcc6359c09974a3b021983d96",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::polling_skips_excluded_dirs_and_follows_new_ones",
+          "is_test": true
+        },
+        {
+          "id": "L2289:ordinary_watcher_errors_keep_the_bare_message",
+          "name": "ordinary_watcher_errors_keep_the_bare_message",
+          "line": 2289,
+          "end_line": 2295,
+          "has_body": true,
+          "signature": "#[test]\n    fn ordinary_watcher_errors_keep_the_bare_message()",
+          "body_sha256": "b1ddaf35f54ffd045619f6b7aed10267a184cb926d5687a2c36d45ff3b6e3076",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::ordinary_watcher_errors_keep_the_bare_message",
+          "is_test": true
+        },
+        {
+          "id": "L2299:inotify_limits_get_a_sysctl_hint",
+          "name": "inotify_limits_get_a_sysctl_hint",
+          "line": 2299,
+          "end_line": 2310,
+          "has_body": true,
+          "signature": "#[cfg(target_os = \"linux\")]\n    #[test]\n    fn inotify_limits_get_a_sysctl_hint()",
+          "body_sha256": "cbbf97083a38a6a631557f32fc5f0afe6c78426477ac877f272854517ced5421",
+          "attributes": [
+            "[cfg(target_os=\"linux\")]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::inotify_limits_get_a_sysctl_hint",
+          "is_test": true
+        },
+        {
+          "id": "L2316:unwatched_reason_reports_the_watch_limit",
+          "name": "unwatched_reason_reports_the_watch_limit",
+          "line": 2316,
+          "end_line": 2346,
+          "has_body": true,
+          "signature": "#[test]\n    fn unwatched_reason_reports_the_watch_limit()",
+          "body_sha256": "1c8c6976a1db188fccf810d5d911c74c8ab2648556319ec4b837765ed5e5a1d5",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::unwatched_reason_reports_the_watch_limit",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L27:DEBOUNCE",
+          "name": "DEBOUNCE",
+          "kind": "const",
+          "line": 27,
+          "end_line": 27,
+          "attributes": [],
+          "signature": "const DEBOUNCE: Duration = Duration::from_millis(100)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "DEBOUNCE",
+          "is_test": false
+        },
+        {
+          "id": "L29:MAX_DELAY",
+          "name": "MAX_DELAY",
+          "kind": "const",
+          "line": 29,
+          "end_line": 29,
+          "attributes": [],
+          "signature": "const MAX_DELAY: Duration = Duration::from_millis(1000)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_DELAY",
+          "is_test": false
+        },
+        {
+          "id": "L31:POLL_INTERVAL",
+          "name": "POLL_INTERVAL",
+          "kind": "const",
+          "line": 31,
+          "end_line": 31,
+          "attributes": [],
+          "signature": "const POLL_INTERVAL: Duration = Duration::from_secs(2)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "POLL_INTERVAL",
+          "is_test": false
+        },
+        {
+          "id": "L34:SYNC_WATCH_BUDGET",
+          "name": "SYNC_WATCH_BUDGET",
+          "kind": "const",
+          "line": 34,
+          "end_line": 34,
+          "attributes": [],
+          "signature": "const SYNC_WATCH_BUDGET: usize = 256",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "SYNC_WATCH_BUDGET",
+          "is_test": false
+        },
+        {
+          "id": "L38:WatchMode",
+          "name": "WatchMode",
+          "kind": "enum",
+          "line": 38,
+          "end_line": 46,
+          "attributes": [
+            "[derive(Clone,Copy,Debug,PartialEq,Eq)]"
+          ],
+          "signature": "#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub enum WatchMode",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "WatchMode",
+          "is_test": false
+        },
+        {
+          "id": "L54:OnChange",
+          "name": "OnChange",
+          "kind": "type",
+          "line": 54,
+          "end_line": 54,
+          "attributes": [],
+          "signature": "type OnChange = Box<dyn Fn(&FsBatch) + Send + Sync>",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "OnChange",
+          "is_test": false
+        },
+        {
+          "id": "L55:Emit",
+          "name": "Emit",
+          "kind": "type",
+          "line": 55,
+          "end_line": 55,
+          "attributes": [],
+          "signature": "type Emit = Arc<dyn Fn(&FsBatch) + Send + Sync>",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "Emit",
+          "is_test": false
+        },
+        {
+          "id": "L60:Watcher",
+          "name": "Watcher",
+          "kind": "struct",
+          "line": 60,
+          "end_line": 66,
+          "attributes": [],
+          "signature": "pub struct Watcher",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Watcher",
+          "is_test": false
+        },
+        {
+          "id": "L68:SharedExcludes",
+          "name": "SharedExcludes",
+          "kind": "type",
+          "line": 68,
+          "end_line": 68,
+          "attributes": [],
+          "signature": "type SharedExcludes = Arc<RwLock<ExcludeMatcher>>",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "SharedExcludes",
+          "is_test": false
+        },
+        {
+          "id": "L70:Inner",
+          "name": "Inner",
+          "kind": "struct",
+          "line": 70,
+          "end_line": 73,
+          "attributes": [],
+          "signature": "struct Inner",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Inner",
+          "is_test": false
+        },
+        {
+          "id": "L274:PathChange",
+          "name": "PathChange",
+          "kind": "enum",
+          "line": 274,
+          "end_line": 277,
+          "attributes": [
+            "[derive(Clone,Copy,Debug,PartialEq,Eq)]"
+          ],
+          "signature": "#[derive(Clone, Copy, Debug, PartialEq, Eq)]\nenum PathChange",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "PathChange",
+          "is_test": false
+        },
+        {
+          "id": "L284:QueuedChanges",
+          "name": "QueuedChanges",
+          "kind": "struct",
+          "line": 284,
+          "end_line": 286,
+          "attributes": [
+            "[derive(Default)]"
+          ],
+          "signature": "#[derive(Default)]\nstruct QueuedChanges",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "QueuedChanges",
+          "is_test": false
+        },
+        {
+          "id": "L376:MAX_WATCHES_HINT",
+          "name": "MAX_WATCHES_HINT",
+          "kind": "const",
+          "line": 376,
+          "end_line": 377,
+          "attributes": [],
+          "signature": "const MAX_WATCHES_HINT: &str = \"the inotify watch limit is exhausted (fs.inotify.max_user_watches); raise it, e.g. \\\n                                `sudo sysctl -w fs.inotify.max_user_watches=524288`\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_WATCHES_HINT",
+          "is_test": false
+        },
+        {
+          "id": "L408:PendingEvents",
+          "name": "PendingEvents",
+          "kind": "struct",
+          "line": 408,
+          "end_line": 413,
+          "attributes": [
+            "[derive(Default)]"
+          ],
+          "signature": "#[derive(Default)]\nstruct PendingEvents",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "PendingEvents",
+          "is_test": false
+        },
+        {
+          "id": "L475:DirState",
+          "name": "DirState",
+          "kind": "struct",
+          "line": 475,
+          "end_line": 487,
+          "attributes": [],
+          "signature": "struct DirState",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "DirState",
+          "is_test": false
+        },
+        {
+          "id": "L767:Change",
+          "name": "Change",
+          "kind": "enum",
+          "line": 767,
+          "end_line": 775,
+          "attributes": [
+            "[derive(Clone,Copy,Debug,PartialEq,Eq)]"
+          ],
+          "signature": "#[derive(Clone, Copy, Debug, PartialEq, Eq)]\nenum Change",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Change",
+          "is_test": false
+        },
+        {
+          "id": "L795:EventFilter",
+          "name": "EventFilter",
+          "kind": "struct",
+          "line": 795,
+          "end_line": 799,
+          "attributes": [
+            "[derive(Clone)]"
+          ],
+          "signature": "#[derive(Clone)]\npub(crate) struct EventFilter",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "EventFilter",
+          "is_test": false
+        },
+        {
+          "id": "L1058:pipeline_tests",
+          "name": "pipeline_tests",
+          "kind": "mod",
+          "line": 1058,
+          "end_line": 1058,
+          "attributes": [
+            "[cfg(test)]",
+            "[path=\"watch_pipeline_tests.rs\"]"
+          ],
+          "signature": "#[cfg(test)]\n#[path = \"watch_pipeline_tests.rs\"]\nmod pipeline_tests",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "pipeline_tests",
+          "is_test": true
+        },
+        {
+          "id": "L1061:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 1061,
+          "end_line": 2347,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        },
+        {
+          "id": "L1281:TRANSIENT_PATHS",
+          "name": "TRANSIENT_PATHS",
+          "kind": "const",
+          "line": 1281,
+          "end_line": 1281,
+          "attributes": [],
+          "signature": "const TRANSIENT_PATHS: &[&str] = &[\"fresh.txt\", \"src/fresh.rs\", \"src/tasks/fresh.py\"]",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::TRANSIENT_PATHS",
+          "is_test": true
+        },
+        {
+          "id": "L1284:TransientWatcher",
+          "name": "TransientWatcher",
+          "kind": "struct",
+          "line": 1284,
+          "end_line": 1284,
+          "attributes": [],
+          "signature": "struct TransientWatcher(Box<dyn notify::EventHandler>)",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::TransientWatcher",
+          "is_test": true
+        },
+        {
+          "id": "L1990:LimitedWatcher",
+          "name": "LimitedWatcher",
+          "kind": "struct",
+          "line": 1990,
+          "end_line": 1992,
+          "attributes": [
+            "[derive(Default)]"
+          ],
+          "signature": "#[derive(Default)]\n    struct LimitedWatcher<const ALLOWED: usize>",
+          "has_body": true,
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1061
+            }
+          ],
+          "qualified_name": "tests::LimitedWatcher",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Debounced file watching with ignore filtering and coalescing.",
+          "sha256": "2b931a96701d088f6fd8196e91cd28d891d0364110f00e65f09662acbef7df2e"
+        },
+        {
+          "id": 2,
+          "line": 2,
+          "end_line": 2,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 3,
+          "line": 3,
+          "end_line": 3,
+          "kind": "line",
+          "text": "//! Two strategies: the platform's native recursive watch (FSEvents on macOS,",
+          "sha256": "b44a0b337f56d9028126dcc08963784693c798cf592e267cfc681f1dc928b00b"
+        },
+        {
+          "id": 4,
+          "line": 4,
+          "end_line": 4,
+          "kind": "line",
+          "text": "//! ReadDirectoryChangesW on Windows), or one non-recursive watch per directory",
+          "sha256": "7dede6a4cc7f855d4fe298d1b811b16a37e2ee9a0def4c68af0543ea3f391bca"
+        },
+        {
+          "id": 5,
+          "line": 5,
+          "end_line": 5,
+          "kind": "line",
+          "text": "//! that skips explicitly excluded directories (Linux, where a recursive",
+          "sha256": "72244453674b8c45d936eb06a7d06e2ac778c5d0badeeeaeb1e0fc8cca4e1fe5"
+        },
+        {
+          "id": 6,
+          "line": 6,
+          "end_line": 6,
+          "kind": "line",
+          "text": "//! inotify watch would register every excluded dependency/build directory and",
+          "sha256": "4fde118192787e065b8c24b192fec9a83ecb5ee905daf7594a122293b6582f5c"
+        },
+        {
+          "id": 7,
+          "line": 7,
+          "end_line": 7,
+          "kind": "line",
+          "text": "//! exhaust `max_user_watches`). Ignored directories remain watched for filenames.",
+          "sha256": "b07c9bd83be570a3dd9db9f466005d232de6cbb075341459a9f59504e0defeb7"
+        },
+        {
+          "id": 8,
+          "line": 8,
+          "end_line": 8,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 9,
+          "line": 9,
+          "end_line": 9,
+          "kind": "line",
+          "text": "//! When the OS watcher cannot start or runs out of watches (inotify limits",
+          "sha256": "820bde59c814fdb4d88fa905ef0f418ecb4b6bb73ae11ac278c7951cd16281ed"
+        },
+        {
+          "id": 10,
+          "line": 10,
+          "end_line": 10,
+          "kind": "line",
+          "text": "//! used up, a file system without change notifications), the same directories",
+          "sha256": "aad90b0ac2db811843ca0f274b93330f22db4efd9613f8530e9e215bdb651165"
+        },
+        {
+          "id": 11,
+          "line": 11,
+          "end_line": 11,
+          "kind": "line",
+          "text": "//! are polled instead.",
+          "sha256": "4fc24090888272e8ce446d1e1a2c1f9fe221de84f95c0d36c6d15c964f4c0910"
+        },
+        {
+          "id": 12,
+          "line": 28,
+          "end_line": 28,
+          "kind": "line",
+          "text": "/// Upper bound on how long a continuous stream of events is held back.",
+          "sha256": "3db46280e200c4f7ab46b2b26b521836943a20fcf42a909486c6bd5a9cd6f0ab"
+        },
+        {
+          "id": 13,
+          "line": 30,
+          "end_line": 30,
+          "kind": "line",
+          "text": "/// How often the polling fallback rescans the watched directories.",
+          "sha256": "4f02ffa38d757c4d7331aeb3dcd7cb93a045c8931ddb09592e725eb3bdcad88b"
+        },
+        {
+          "id": 14,
+          "line": 32,
+          "end_line": 32,
+          "kind": "line",
+          "text": "/// Directories watched synchronously in [`Watcher::start`] before handing the",
+          "sha256": "f7b775d103503f539274530b219c9e699e015ecefd6c7c7472a677d63f7fd1f5"
+        },
+        {
+          "id": 15,
+          "line": 33,
+          "end_line": 33,
+          "kind": "line",
+          "text": "/// remainder of a large tree to the watcher thread.",
+          "sha256": "ab445daf1352d3f9dcec7a11d6c22bf09b0dbb05b687b6a3980c886c28469251"
+        },
+        {
+          "id": 16,
+          "line": 36,
+          "end_line": 36,
+          "kind": "line",
+          "text": "/// How directories are registered with the OS.",
+          "sha256": "b26a105fd679c8561dad4f7e631b25c0e500568b26908ce039fbc499585fdaaf"
+        },
+        {
+          "id": 17,
+          "line": 39,
+          "end_line": 39,
+          "kind": "line",
+          "text": "/// One recursive watch on the root.",
+          "sha256": "2bd47392a4d3db01591ae2d42256df69a8a745ef38b201e4c3231cbf206572d2"
+        },
+        {
+          "id": 18,
+          "line": 41,
+          "end_line": 41,
+          "kind": "line",
+          "text": "/// One non-recursive watch per directory, skipping explicit exclusions;",
+          "sha256": "1084b1b1c5292294fb4c5c85a91949588281410ea6a5f862c89e998158156e9f"
+        },
+        {
+          "id": 19,
+          "line": 42,
+          "end_line": 42,
+          "kind": "line",
+          "text": "/// new directories are picked up as they appear.",
+          "sha256": "b17cb166c11f824fab061b748cde4cdd408e48a064964e88db50b59a87d723a0"
+        },
+        {
+          "id": 20,
+          "line": 44,
+          "end_line": 44,
+          "kind": "line",
+          "text": "/// The root's own entries only (loose files edited outside a project).",
+          "sha256": "d5c7e09b565cec2f2ca54a3217b3fc0f9f2b8e61f8ad3c5e89f571869952a9b4"
+        },
+        {
+          "id": 21,
+          "line": 57,
+          "end_line": 57,
+          "kind": "line",
+          "text": "/// Debounced watcher. Emits `IdeEvent::FsChanged` to `sink` and invokes",
+          "sha256": "7573135d7385007aaf8170da484420bbe3a72c089aff7641e885550cbbd6a056"
+        },
+        {
+          "id": 22,
+          "line": 58,
+          "end_line": 58,
+          "kind": "line",
+          "text": "/// `on_change` (used by the index) with the same batch. Stops when dropped;",
+          "sha256": "664ed53c65788f41bfd8e1035f796664d1822b7aa91c9f0d9f72fda5b4da664a"
+        },
+        {
+          "id": 23,
+          "line": 59,
+          "end_line": 59,
+          "kind": "line",
+          "text": "/// no callback runs after `drop` returns.",
+          "sha256": "3fca8e171302f9bec81a10917fe5e7ee6c850c7f9eadf06574f0986ca1b8cd8e"
+        },
+        {
+          "id": 24,
+          "line": 92,
+          "end_line": 92,
+          "kind": "line",
+          "text": "// VCS-metadata-only batches (`batch.vcs`) carry no worktree paths:",
+          "sha256": "65b6de100ecec2d250046117137f2ac4cec01cbd1cf5db6dcb738687b3d4ce4b"
+        },
+        {
+          "id": 25,
+          "line": 93,
+          "end_line": 93,
+          "kind": "line",
+          "text": "// consumers that refresh on any `fsChanged` would reschedule purely",
+          "sha256": "97de298de8c3414cbc8581547829789b95dc9400b98eb2d1f9d9468cf6d438ae"
+        },
+        {
+          "id": 26,
+          "line": 94,
+          "end_line": 94,
+          "kind": "line",
+          "text": "// from the backend's own `.git/index` write.",
+          "sha256": "8795da53fdd4edec607e4c9aec5166ebd3d3b894c40176003d144847eb90bad1"
+        },
+        {
+          "id": 27,
+          "line": 114,
+          "end_line": 114,
+          "kind": "line",
+          "text": "// Rather than failing to open the project, keep it in sync a little later.",
+          "sha256": "ffbad42a7b883499ff7ac5c21f45645616f7f597f8766a7a4c67ce997b5d26ad"
+        },
+        {
+          "id": 28,
+          "line": 123,
+          "end_line": 123,
+          "kind": "line",
+          "text": "/// Why changes are polled for instead of reported by the OS; `None` when they are.",
+          "sha256": "d85dfb8f90e411bfd4576477bfb1ae8017cb373e3845b9db263f72c74923c5d6"
+        },
+        {
+          "id": 29,
+          "line": 128,
+          "end_line": 128,
+          "kind": "line",
+          "text": "/// A watch failure past startup (the OS watch limit ran out mid-tree): the",
+          "sha256": "112de423699d59226a161739cfe292cf2413c9eb450b13a606228cdd9b3636f0"
+        },
+        {
+          "id": 30,
+          "line": 129,
+          "end_line": 129,
+          "kind": "line",
+          "text": "/// whole tree is polled from then on, as directories past the limit would",
+          "sha256": "a5f8b0fa721acbc3f3991cd179d69c62ae76cfc5ef21f2809c775bb6f2680432"
+        },
+        {
+          "id": 31,
+          "line": 130,
+          "end_line": 130,
+          "kind": "line",
+          "text": "/// never sync (issue #1915). `None` while every directory has a live watch.",
+          "sha256": "b2928780d0d0ccbce278ee1cfcb4328cc60ea34e7e4aa661eb66dca7a791b442"
+        },
+        {
+          "id": 32,
+          "line": 135,
+          "end_line": 135,
+          "kind": "line",
+          "text": "/// Replaces the exclude globs (Settings › Project Structure / File Types",
+          "sha256": "464de9845ac7a63bfd3a77835a88c42316d601c0251a2c2a3546a0b54509f984"
+        },
+        {
+          "id": 33,
+          "line": 136,
+          "end_line": 136,
+          "kind": "line",
+          "text": "/// changed): later events below newly excluded folders are dropped. In",
+          "sha256": "71b5fe8b0c14fb7dd6abb9f4035cbcbf02e7824a5ef24ef8cb4efa93583878a3"
+        },
+        {
+          "id": 34,
+          "line": 137,
+          "end_line": 137,
+          "kind": "line",
+          "text": "/// per-directory mode, folders no longer excluded are watched once they change.",
+          "sha256": "7920acf83704fcc9189061496b9b0097a1cb56c09b6b0a5671fed68bcefeecc5"
+        },
+        {
+          "id": 35,
+          "line": 142,
+          "end_line": 142,
+          "kind": "line",
+          "text": "/// Explicit refresh for writes to Git common metadata outside the watched root.",
+          "sha256": "7e4a5f8fb0e5a3732c1762e8175b6f40fee430358055fabe5d6cf1fa4a67d5cd"
+        },
+        {
+          "id": 36,
+          "line": 145,
+          "end_line": 145,
+          "kind": "line",
+          "text": "// Outside a repository, everything cached up to the filesystem root may have probed for a",
+          "sha256": "057e0c77cfe61d71a3e50268dad29dff06c26a5e9738080a96e08b647b1d1543"
+        },
+        {
+          "id": 37,
+          "line": 146,
+          "end_line": 146,
+          "kind": "line",
+          "text": "// `.git` that now exists (`git init`). `/` is no ancestor of `C:\\…` on Windows, so take",
+          "sha256": "679b3a3bb2a840ec1605cbc9974b9b82785896a8262a7a5e0312f60b05ce9b38"
+        },
+        {
+          "id": 38,
+          "line": 147,
+          "end_line": 147,
+          "kind": "line",
+          "text": "// the watch root's own topmost ancestor.",
+          "sha256": "544802500c5d96f8ef24f0339a70eb24ff4940397ed4af2ef195ebfd71ad2baf"
+        },
+        {
+          "id": 39,
+          "line": 152,
+          "end_line": 152,
+          "kind": "line",
+          "text": "/// The watched directory (canonical).",
+          "sha256": "c3e1dfb50507bda7638fac8f7af895624c607cc578f1a18cf94258d7cb2bb064"
+        },
+        {
+          "id": 40,
+          "line": 157,
+          "end_line": 157,
+          "kind": "line",
+          "text": "/// Repository enclosing the watched root, if any.",
+          "sha256": "2ae66876d7006734925fd66f23cb3cc3e452e043c4c8f87f8fc6031bc12151a7"
+        },
+        {
+          "id": 41,
+          "line": 162,
+          "end_line": 162,
+          "kind": "line",
+          "text": "/// [`crate::read_dir`] reusing this watcher's ignore rules for directories below its root.",
+          "sha256": "9672816858338b8365199a4520ded40698991414da94adb3d0110667b5e51f22"
+        },
+        {
+          "id": 42,
+          "line": 163,
+          "end_line": 163,
+          "kind": "line",
+          "text": "/// They are invalidated by the watcher's own events, so expanding folder after folder does not",
+          "sha256": "2a242f715a5d8dfa4a5dadabbc64b405be7bd8e284ddb2003d07b93a68e96972"
+        },
+        {
+          "id": 43,
+          "line": 164,
+          "end_line": 164,
+          "kind": "line",
+          "text": "/// look for `.git` and re-read every `.gitignore` up to the repository root each time.",
+          "sha256": "7828b30233a7de5da79f21bfe53a1a3279fe8c888247ac747f606b09e5e74af9"
+        },
+        {
+          "id": 44,
+          "line": 170,
+          "end_line": 170,
+          "kind": "line",
+          "text": "/// Number of OS-level watches (1 in recursive and flat mode).",
+          "sha256": "735dfe3f6a9b0d11bde697c28e9d2f34c9d653424c8b07e34dfc61d698a5d148"
+        },
+        {
+          "id": 45,
+          "line": 179,
+          "end_line": 179,
+          "kind": "line",
+          "text": "/// Polls per directory unless flat: a recursive poll would rescan",
+          "sha256": "d9be6ea4cff5e2242b6ac0286869ba1d9fbae720b4851292b8398749873af7f3"
+        },
+        {
+          "id": 46,
+          "line": 180,
+          "end_line": 180,
+          "kind": "line",
+          "text": "/// `node_modules` and `target` every round.",
+          "sha256": "766e5f027a4f35f4c56dd608f4f8015618ee9e49a8d4b006a7eceffb87339215"
+        },
+        {
+          "id": 47,
+          "line": 214,
+          "end_line": 214,
+          "kind": "line",
+          "text": "// A partly watched tree would never report changes in the rest of it:",
+          "sha256": "684256a63921902908aa4d178f6bdd0c3a4cd5a54db7b0bf7e9f179046854042"
+        },
+        {
+          "id": 48,
+          "line": 215,
+          "end_line": 215,
+          "kind": "line",
+          "text": "// the caller polls instead. A poller has nothing to fall back to.",
+          "sha256": "ef0d2b0d3d994434b52ada195f3a8c0408e1702dee6a3bc5758cd0707cd43bfe"
+        },
+        {
+          "id": 49,
+          "line": 249,
+          "end_line": 249,
+          "kind": "line",
+          "text": "// Reads include our own ignore-rule loads and directory scans, so must never",
+          "sha256": "a2a743ba8a43ff89def45efe66ac6144a3d33d9b8f4ed6f6c158cb254d6c125c"
+        },
+        {
+          "id": 50,
+          "line": 250,
+          "end_line": 250,
+          "kind": "line",
+          "text": "// schedule another reload or resync. Writes are reported as Modify events.",
+          "sha256": "244dd19e150ea3880da2c0ef299c0cfd203aae710fa132ca681f016badb83e87"
+        },
+        {
+          "id": 51,
+          "line": 271,
+          "end_line": 271,
+          "kind": "line",
+          "text": "/// One queued change for a path. A rename without a peer stays a rename so the batch",
+          "sha256": "6d9a100d449f37152eb6c80d8b0a24edb6d98cf64ba2f4ba297f28c7f56bc2cb"
+        },
+        {
+          "id": 52,
+          "line": 272,
+          "end_line": 272,
+          "kind": "line",
+          "text": "/// resolves its existence after the quiet window, as it always did.",
+          "sha256": "cc3dad3b8d6d9df68e5d7ed473cd8315d0e8790ecebc1abde5e816c3e16bc8d8"
+        },
+        {
+          "id": 53,
+          "line": 279,
+          "end_line": 279,
+          "kind": "line",
+          "text": "/// The per-path result of one raw event, in arrival order. `merge` in the batch is",
+          "sha256": "089bc0235ecfe8ad94b323e4c51a25df8462e7f23b5f1cc401f7b5ae92dad24a"
+        },
+        {
+          "id": 54,
+          "line": 280,
+          "end_line": 280,
+          "kind": "line",
+          "text": "/// order-sensitive (create+remove ≠ remove+create), so a path keeps its sequence of",
+          "sha256": "c59bda3540aff692b6001cc9a881493a3864b5df7e7f561c03959aa1328f6974"
+        },
+        {
+          "id": 55,
+          "line": 281,
+          "end_line": 281,
+          "kind": "line",
+          "text": "/// distinct changes, with repetitions collapsed. A storm repeating the same change",
+          "sha256": "617f1a0d655f9a2faaa80dffa4a22f95aaf39003b1819022ed95c7e69e328215"
+        },
+        {
+          "id": 56,
+          "line": 282,
+          "end_line": 282,
+          "kind": "line",
+          "text": "/// still leaves one entry per path; the order of real transitions is preserved.",
+          "sha256": "5bc75c67bcbf59c86202dd70d360c6eac3ba63b1d7b69e0ebcf6a3fcd491dfcd"
+        },
+        {
+          "id": 57,
+          "line": 297,
+          "end_line": 297,
+          "kind": "line",
+          "text": "/// The per-path changes one raw event contributes, classified exactly as `batch_detailed`",
+          "sha256": "707669732c14029a52c5b9c9de459770512b7a929493b30043026a3e738b3e66"
+        },
+        {
+          "id": 58,
+          "line": 298,
+          "end_line": 298,
+          "kind": "line",
+          "text": "/// classifies it. A rename with both paths keeps from/removal and to/creation apart; one",
+          "sha256": "7f200ad44d5e2c5effbbeaa1469f6fcecd0e07a01eac2364c4500d5a2b8ccf67"
+        },
+        {
+          "id": 59,
+          "line": 299,
+          "end_line": 299,
+          "kind": "line",
+          "text": "/// without a peer is left for the batch to resolve by the path's existence.",
+          "sha256": "b6aebb976c1c517543ca4161f7418b599029039a4995fddbaa48265466b7aa5a"
+        },
+        {
+          "id": 60,
+          "line": 301,
+          "end_line": 301,
+          "kind": "line",
+          "text": "// `classify` drops `.git/info/exclude` as VCS noise (the index handles it), but",
+          "sha256": "ec07b73ebd07a7829fa6f6c93dc6d42fd59c80192d91c1b6341a73d9114bea8a"
+        },
+        {
+          "id": 61,
+          "line": 302,
+          "end_line": 302,
+          "kind": "line",
+          "text": "// `batch_detailed` needs the event to reload repo-level ignore rules. Keep it queued;",
+          "sha256": "eedb1b9371bf0426a8f41fc84d553043acb191cd3d6f88d2ba8a9f399b81315e"
+        },
+        {
+          "id": 62,
+          "line": 303,
+          "end_line": 303,
+          "kind": "line",
+          "text": "// classification at batch time still drops it from the reported paths.",
+          "sha256": "faf4d3444be9d05b14ce2e1c4722833d9858e5e5ec49e630ee820d28f046ddc3"
+        },
+        {
+          "id": 63,
+          "line": 308,
+          "end_line": 308,
+          "kind": "line",
+          "text": "// `classify` applies the VCS/atomic-temp filters and merges; we only need to",
+          "sha256": "2895b996a6db185cfb4708542c104f79f28188753514f7cb8f5a70faa3778ff9"
+        },
+        {
+          "id": 64,
+          "line": 309,
+          "end_line": 309,
+          "kind": "line",
+          "text": "// know the resulting single change for this one event at this path.",
+          "sha256": "a3432d106f870e1921a5418b95ee21b0f40ae519c59c13a406fd6a0365eb7669"
+        },
+        {
+          "id": 65,
+          "line": 317,
+          "end_line": 317,
+          "kind": "line",
+          "text": "// A rename without a peer keeps the same resolution the batch applies to its",
+          "sha256": "cd72ef8ca14ddc6b44464106ca0c78d04f5643515e0559d1a9eb3c6935a108e7"
+        },
+        {
+          "id": 66,
+          "line": 318,
+          "end_line": 318,
+          "kind": "line",
+          "text": "// `Modify(Name(_))` arm (created if the path exists, removed otherwise).",
+          "sha256": "e08f799fe60f29b8b726dfe217472bc5766fb6c189c0832e2c986ca86ed6947c"
+        },
+        {
+          "id": 67,
+          "line": 338,
+          "end_line": 338,
+          "kind": "line",
+          "text": "// Some backends emit a `Both` rename with a missing endpoint.",
+          "sha256": "d4c74833898ae3785ce52c5df764691b3368050139d2acb5c872773f0b6acb18"
+        },
+        {
+          "id": 68,
+          "line": 355,
+          "end_line": 355,
+          "kind": "line",
+          "text": "// Defer resolution: the batch checks existence after the quiet window, so a",
+          "sha256": "c628f4331066e11ad286f9ea95e17b6e8efc05d44515ede1ba54ae9f3e00c21b"
+        },
+        {
+          "id": 69,
+          "line": 356,
+          "end_line": 356,
+          "kind": "line",
+          "text": "// file created and removed within one window is not reported as created.",
+          "sha256": "239e045ec73d97bf7bc206ea888a96c055d32e01ebd37b0ea0e8a8787460d37d"
+        },
+        {
+          "id": 70,
+          "line": 370,
+          "end_line": 370,
+          "kind": "line",
+          "text": "/// A directory's own mtime moving as entries come and go. Polling also reports",
+          "sha256": "74296d42a0e33dcc63a8df694af003c40d5ca348a5c57d0fa0b1c6cb375764a7"
+        },
+        {
+          "id": 71,
+          "line": 371,
+          "end_line": 371,
+          "kind": "line",
+          "text": "/// each changed entry through that directory's watch.",
+          "sha256": "35f97decf5ca7dd8a77ccab7a7e2d1c5170389f93e82bd8eb76d9802053d7238"
+        },
+        {
+          "id": 72,
+          "line": 379,
+          "end_line": 379,
+          "kind": "line",
+          "text": "/// `io_error` with a fix hint when Linux's inotify limits are exhausted: one",
+          "sha256": "d89051becd36bd4fb4e024b770389d107cf6b66b5294e60d250bcdd702edd786"
+        },
+        {
+          "id": 73,
+          "line": 380,
+          "end_line": 380,
+          "kind": "line",
+          "text": "/// instance per watcher (`EMFILE`, os error 24) or one watch per directory",
+          "sha256": "66dc4982b6569d82a884b4ee7351739b517620af9468d67c0d3109acee295227"
+        },
+        {
+          "id": 74,
+          "line": 381,
+          "end_line": 381,
+          "kind": "line",
+          "text": "/// (`ENOSPC`, mapped by notify to [`ErrorKind::MaxFilesWatch`]). A bare OS",
+          "sha256": "4b0cbf9a4d25ac4c3478fc0a1a0f7e93b78a28447ac4311554f64600054cb9c0"
+        },
+        {
+          "id": 75,
+          "line": 382,
+          "end_line": 382,
+          "kind": "line",
+          "text": "/// error sends users off to search engines otherwise (issue #788).",
+          "sha256": "e526db5699c6706a47e1da2074c1bcfe4f9741f1a3afd1a0fd43864a82638a14"
+        },
+        {
+          "id": 76,
+          "line": 383,
+          "end_line": 383,
+          "kind": "line",
+          "text": "/// The fix hint when an OS watch limit is hit, or `None` for other errors.",
+          "sha256": "e79e52a749b5fa66369487f9dffbc48d757076b0bfe0c2e7eebc7d097e336d75"
+        },
+        {
+          "id": 77,
+          "line": 403,
+          "end_line": 403,
+          "kind": "line",
+          "text": "/// Events waiting for the debounce window, coalesced by path: each path keeps its distinct",
+          "sha256": "8468bd600249791e9c9c1f4d9b465803ef65f0e8f1d9b5e3f548f42847c77fd4"
+        },
+        {
+          "id": 78,
+          "line": 404,
+          "end_line": 404,
+          "kind": "line",
+          "text": "/// changes in arrival order, so a storm repeating one change collapses to a single entry",
+          "sha256": "0d04fac87097e19a2347cea0a4fb6429843a7457ed6146462d9ea876a49078d6"
+        },
+        {
+          "id": 79,
+          "line": 405,
+          "end_line": 405,
+          "kind": "line",
+          "text": "/// while the batch still sees the exact sequence it would have received. Memory is bounded",
+          "sha256": "3c0f7a846d14083655238b7e939a848ad911a07ff977d59d392f79c4616f0639"
+        },
+        {
+          "id": 80,
+          "line": 406,
+          "end_line": 406,
+          "kind": "line",
+          "text": "/// by the number of paths and real transitions touched in the window, not by raw events.",
+          "sha256": "52e35b21266f71ce8e25f66cd26a3ab40f836222ccc2cfdd794bfecb04cfc555"
+        },
+        {
+          "id": 81,
+          "line": 438,
+          "end_line": 438,
+          "kind": "line",
+          "text": "/// Rebuild the events for `batch_detailed`, in the order each path received them.",
+          "sha256": "01fa4ce32e2220a787bf131c7eb7ae95dd11b9ecf5afa3f00825fe88b21a9eed"
+        },
+        {
+          "id": 82,
+          "line": 439,
+          "end_line": 439,
+          "kind": "line",
+          "text": "/// `merge` is order-sensitive, so this preserves the exact transition sequence with",
+          "sha256": "a56356d89e9b12b9dc9a100d2f11c6254cff3cfc31537e6a15ca1ee628898351"
+        },
+        {
+          "id": 83,
+          "line": 440,
+          "end_line": 440,
+          "kind": "line",
+          "text": "/// repetitions removed. A rename is emitted as `Modify(Name(Any))` so its existence",
+          "sha256": "a7d5c67fc9dffcc72558913cb579f1a5c602198043bd882929ef3ef62135c3ae"
+        },
+        {
+          "id": 84,
+          "line": 441,
+          "end_line": 441,
+          "kind": "line",
+          "text": "/// check stays in the batch, and a transient path stays a create+remove pair.",
+          "sha256": "63d2bc8778d5b77843c980b8c464b9cc4857be9cedeff6d1d786883c9e10f437"
+        },
+        {
+          "id": 85,
+          "line": 456,
+          "end_line": 456,
+          "kind": "line",
+          "text": "// Any kind classifies a VCS path as `Vcs` again, except a modified",
+          "sha256": "985a8885f08fbd3bf77d236aae7d0b4f394b1c43f94750ce4f108b0aa612c968"
+        },
+        {
+          "id": 86,
+          "line": 457,
+          "end_line": 457,
+          "kind": "line",
+          "text": "// directory, which the batch drops as a lock-file touch.",
+          "sha256": "f658db7ee89e41a64c3674940755f76c13ef50969e731cd54f577c0268e0b8f7"
+        },
+        {
+          "id": 87,
+          "line": 474,
+          "end_line": 474,
+          "kind": "line",
+          "text": "/// Shared with the notify callback (weakly) and the debounce thread.",
+          "sha256": "96827122135cde6e08a21b3257584135423a74623ae67e22b0cdc6a4a5cbabbb"
+        },
+        {
+          "id": 88,
+          "line": 483,
+          "end_line": 483,
+          "kind": "line",
+          "text": "/// Set when a `watch()` call reports the OS watch limit (inotify",
+          "sha256": "7b7f99ec8479460b0f2a1b374a2e0375c9556f2a6ca7dfe01f77093eb22fefc1"
+        },
+        {
+          "id": 89,
+          "line": 484,
+          "end_line": 484,
+          "kind": "line",
+          "text": "/// `ENOSPC`/`EMFILE`): later directories are never seen, so the tree is",
+          "sha256": "e692cac55921a70875b3af62f2f5e7309d3e7769c04f9b98c2d476c3dd96471b"
+        },
+        {
+          "id": 90,
+          "line": 485,
+          "end_line": 485,
+          "kind": "line",
+          "text": "/// polled instead — surfaced via [`Watcher::unwatched_reason`].",
+          "sha256": "863d6c4feeec61ea9739a2d0cca54f18d8513fda27ac6903d345894b303c38b1"
+        },
+        {
+          "id": 91,
+          "line": 494,
+          "end_line": 494,
+          "kind": "line",
+          "text": "/// Coalesces one raw event into the pending batch. Everything `batch_detailed` does to",
+          "sha256": "b3a5ecd561d97eb2882a0351a352454549d1a0f2db443ef0bfca864fb1168615"
+        },
+        {
+          "id": 92,
+          "line": 495,
+          "end_line": 495,
+          "kind": "line",
+          "text": "/// a path (VCS metadata, atomic-save temps, `merge` of repeated changes) is applied here",
+          "sha256": "a9c949f8c7225ef41b71297dfde7c9915676c7e06a284a57659ae48051c52e63"
+        },
+        {
+          "id": 93,
+          "line": 496,
+          "end_line": 496,
+          "kind": "line",
+          "text": "/// through `classify`, so the batch gets the same final state per path it always did.",
+          "sha256": "b028691851390132849b8f88c61fc17efbc2f1f3c51cb43b118cb32301aaa7e9"
+        },
+        {
+          "id": 94,
+          "line": 507,
+          "end_line": 507,
+          "kind": "line",
+          "text": "/// Debounce loop: finishes any deferred startup watches, then waits for a",
+          "sha256": "bc584d1a3cda491d8238e3a2ec7dc1e151426855d5c88e2d8bbfbf591dc25d82"
+        },
+        {
+          "id": 95,
+          "line": 508,
+          "end_line": 508,
+          "kind": "line",
+          "text": "/// quiet period and processes each batch. `polled` is whether the watcher",
+          "sha256": "024f942050523fa6ff93bd6eee2de85b315a90e2fdaa7e03c49ca7abe6c3fdd6"
+        },
+        {
+          "id": 96,
+          "line": 509,
+          "end_line": 509,
+          "kind": "line",
+          "text": "/// already polls.",
+          "sha256": "6dee73f735bb02c0b6c02d6db6f8059f16be13aeaac36ec3cb387fc8cec9d2d0"
+        },
+        {
+          "id": 97,
+          "line": 542,
+          "end_line": 542,
+          "kind": "line",
+          "text": "// One event can contribute two path changes (a `Both` rename), so the queued",
+          "sha256": "a64aadb97e11657f860a0d61da385d6afb964ec4ef6d5cbf172d0986b0a1ab73"
+        },
+        {
+          "id": 98,
+          "line": 543,
+          "end_line": 543,
+          "kind": "line",
+          "text": "// count can exceed the raw event count; never let the log arithmetic underflow.",
+          "sha256": "73126853ba57f981914ebe3d2f4da8a9c363c912670ab19c121b1154426448e4"
+        },
+        {
+          "id": 99,
+          "line": 550,
+          "end_line": 550,
+          "kind": "line",
+          "text": "// Again once polling: a refused directory was not read, and",
+          "sha256": "a4d819b3847dcda16ba4a82b1cb3e05481bf06da04fdb7db3c62dc3d8ec6f72d"
+        },
+        {
+          "id": 100,
+          "line": 551,
+          "end_line": 551,
+          "kind": "line",
+          "text": "// the poller won't report what is already in it.",
+          "sha256": "5f40137f7af63b8dc1db50b9729206c25f6f2aabc56e5b4a1197927e79aab57d"
+        },
+        {
+          "id": 101,
+          "line": 571,
+          "end_line": 571,
+          "kind": "line",
+          "text": "/// Follows directory creation / removal and ignore-rule changes.",
+          "sha256": "eedc49ee38a8dda2ac68d6ab9e89934ba276a95be2a881f3dc4a8b41cb6ce455"
+        },
+        {
+          "id": 102,
+          "line": 579,
+          "end_line": 579,
+          "kind": "line",
+          "text": "// Renames / atomic replaces of directories surface as `modified`.",
+          "sha256": "9079b65558ec36c5459602f6e53ebaee138091d1ea9fdfce5f2716c140cfb941"
+        },
+        {
+          "id": 103,
+          "line": 585,
+          "end_line": 585,
+          "kind": "line",
+          "text": "// Ignored paths are index-only, but their directories still need watches",
+          "sha256": "a71edc3b3b90986d72b15867394691912c09c44f2ec1dc9f487501ae201fc31e"
+        },
+        {
+          "id": 104,
+          "line": 586,
+          "end_line": 586,
+          "kind": "line",
+          "text": "// and scans for files that arrived before registration.",
+          "sha256": "93e4dfd979f45b48197c9c862178cc1d783545af6aabd11bbcf8fba6953e2a38"
+        },
+        {
+          "id": 105,
+          "line": 600,
+          "end_line": 600,
+          "kind": "line",
+          "text": "// VCS metadata directories (`.git`, `.git/worktrees/<name>`) need",
+          "sha256": "0b20ead99bc9d7eaa0dc5b0390c4568b27d41da3e69e4a8f8da433ca3760bf28"
+        },
+        {
+          "id": 106,
+          "line": 601,
+          "end_line": 601,
+          "kind": "line",
+          "text": "// watches too: a worktree registered in the main gitdir writes its",
+          "sha256": "31b184e72e1de0177eaffb65ddece20f8936e4b609c94762b1febcc86125be40"
+        },
+        {
+          "id": 107,
+          "line": 602,
+          "end_line": 602,
+          "kind": "line",
+          "text": "// entry below `.git/worktrees`, and the events in a gitdir created",
+          "sha256": "848b13e770b329f1f1e8897a870155a02c59a9e008abe29b50304ce329c68c1b"
+        },
+        {
+          "id": 108,
+          "line": 603,
+          "end_line": 603,
+          "kind": "line",
+          "text": "// during this batch would otherwise never be seen.",
+          "sha256": "eeedb9a13acf312e2ca9bcb4857b1c3946b940758406f7557df48a8f66139748"
+        },
+        {
+          "id": 109,
+          "line": 646,
+          "end_line": 646,
+          "kind": "line",
+          "text": "// Recorded, not delivered: the watch may fail after start,",
+          "sha256": "8c7d92d02757bee2d7e0160e8bc51e4e6e80cb9eedaa7381e9a931db84644d80"
+        },
+        {
+          "id": 110,
+          "line": 647,
+          "end_line": 647,
+          "kind": "line",
+          "text": "// on the debounce thread — the UI picks it up via",
+          "sha256": "2e21fc2debb915fcdbbc63190952cfd90d4c72eb20e430d0bd5fe75633c28b39"
+        },
+        {
+          "id": 111,
+          "line": 648,
+          "end_line": 648,
+          "kind": "line",
+          "text": "// `unwatched_reason()`.",
+          "sha256": "3cebda9a72c8219d75d29913f9f415aea1f6fc029796f82ee00f803ba49469f6"
+        },
+        {
+          "id": 112,
+          "line": 658,
+          "end_line": 658,
+          "kind": "line",
+          "text": "/// Once the OS refused a watch for its limit, the directories left without",
+          "sha256": "2345ac13ac242a6941d9a11323f1a98855eb9605c7cacd8517f9e801c482ccc9"
+        },
+        {
+          "id": 113,
+          "line": 659,
+          "end_line": 659,
+          "kind": "line",
+          "text": "/// one would never report changes: polls the whole tree instead, running",
+          "sha256": "1f96a8c622e4716ab8580ef3a1d55cc08c9948b18464f4825d0fdaf23097ca51"
+        },
+        {
+          "id": 114,
+          "line": 660,
+          "end_line": 660,
+          "kind": "line",
+          "text": "/// `rewatch` before the rest of the tree. Returns whether the limit was",
+          "sha256": "91fbf63b99df51f09224fced13873a777b8ff55c7e3a10d4cc8abb6f018cc0d1"
+        },
+        {
+          "id": 115,
+          "line": 661,
+          "end_line": 661,
+          "kind": "line",
+          "text": "/// hit, so the caller stops asking.",
+          "sha256": "2d99b40191231f9a5a0b7ddb83cc01a7da146ab9c2ef7839a761ea5391a2ac32"
+        },
+        {
+          "id": 116,
+          "line": 672,
+          "end_line": 672,
+          "kind": "line",
+          "text": "// The OS watcher keeps reporting until the poller has seen the whole",
+          "sha256": "3a1132070ecba945d8c1622a0ac2a15dbd604da21599f1481522e1b9564e63d1"
+        },
+        {
+          "id": 117,
+          "line": 673,
+          "end_line": 673,
+          "kind": "line",
+          "text": "// tree: a change in between would be neither reported nor polled.",
+          "sha256": "a17e0f1351638fe552422a53c53fc9853a00d07c2f2af1efd9447fad9587d196"
+        },
+        {
+          "id": 118,
+          "line": 676,
+          "end_line": 676,
+          "kind": "line",
+          "text": "// `None` once the watcher is being dropped.",
+          "sha256": "06c4cbde281476b0de96feda40a20abd0cde1f43792f94998a5283d2485cf9ed"
+        },
+        {
+          "id": 119,
+          "line": 693,
+          "end_line": 693,
+          "kind": "line",
+          "text": "// Fails harmlessly when the OS already dropped the watch.",
+          "sha256": "3dff6b6e1007520144ebc993893e6cf052b504aec8b7dfd87860f94d6d573947"
+        },
+        {
+          "id": 120,
+          "line": 698,
+          "end_line": 698,
+          "kind": "line",
+          "text": "/// Watches `dir` and every watchable directory below it. With `report`,",
+          "sha256": "59d5b972fa583358b753d2e893c3d78b6acfa3d2b129c56875f8cd270cdf772b"
+        },
+        {
+          "id": 121,
+          "line": 699,
+          "end_line": 699,
+          "kind": "line",
+          "text": "/// files and directories found inside (created before the watch was in",
+          "sha256": "89bac73ebdeda4de766adcb4ff5988e6920c93b899809855b927b693b2fe4f47"
+        },
+        {
+          "id": 122,
+          "line": 700,
+          "end_line": 700,
+          "kind": "line",
+          "text": "/// place) are appended to `found`.",
+          "sha256": "0693613a334e6dd7a7f0f60f1a3bbb833376184e8314d348efd0a62e966e8349"
+        },
+        {
+          "id": 123,
+          "line": 705,
+          "end_line": 705,
+          "kind": "line",
+          "text": "/// Watches up to `budget` directories synchronously and returns any",
+          "sha256": "31c45b027233e9b8af7d00c922960878de0802f11e3b78a27c84f3172f3db8e7"
+        },
+        {
+          "id": 124,
+          "line": 706,
+          "end_line": 706,
+          "kind": "line",
+          "text": "/// remaining `(dir, parent_verified)` entries for background registration.",
+          "sha256": "4656b412387c4d5a1bbf4973ffdcc7d73fd3515fbde973be502f430043938a55"
+        },
+        {
+          "id": 125,
+          "line": 754,
+          "end_line": 754,
+          "kind": "line",
+          "text": "/// Re-applies ignore rules below `dir` after a `.gitignore` changed.",
+          "sha256": "9455e61b0fe36597aafce1e5465637462ca2fb484e4e20c8f7039a0216c7bb6d"
+        },
+        {
+          "id": 126,
+          "line": 771,
+          "end_line": 771,
+          "kind": "line",
+          "text": "/// Created and removed again within the batch.",
+          "sha256": "fb570c317725e14c667bdce57e6ad1242e10b832b2141b393ad90373a758ae17"
+        },
+        {
+          "id": 127,
+          "line": 773,
+          "end_line": 773,
+          "kind": "line",
+          "text": "/// VCS metadata (`.git/HEAD`, …): always reported as modified.",
+          "sha256": "00dd1f8b0157fd4461aa3a06a74dd8b88a8b9d8d1da3a4db79fa701e6a39e89b"
+        },
+        {
+          "id": 128,
+          "line": 782,
+          "end_line": 782,
+          "kind": "line",
+          "text": "// FSEvents reports a deleted file's history as create, remove, then modify: a",
+          "sha256": "2b1f558cf99e39ce58ed8042c264b6e7f8ef135dea4fb5639c34f93a7cbe140c"
+        },
+        {
+          "id": 129,
+          "line": 783,
+          "end_line": 783,
+          "kind": "line",
+          "text": "// modify can't bring back a path that went away, only a create can.",
+          "sha256": "508a8733a56b22d2688ea92d4ba18745915c8fb287900f63c91b711278751861"
+        },
+        {
+          "id": 130,
+          "line": 810,
+          "end_line": 810,
+          "kind": "line",
+          "text": "/// Relative to `.git/worktrees`: the first component is the worktree ID. Like the main",
+          "sha256": "9dd0f67a9d0a1888025399ecda1322271210718b247081a88c0d4c6f3d2262bf"
+        },
+        {
+          "id": 131,
+          "line": 811,
+          "end_line": 811,
+          "kind": "line",
+          "text": "/// gitdir, a linked worktree's gitdir only reports the files that describe its state; the",
+          "sha256": "4e40bc19677327e4cfb66c1cb6491ddbd34d7504d3496e8ccdc6c6beaf23fff3"
+        },
+        {
+          "id": 132,
+          "line": 812,
+          "end_line": 812,
+          "kind": "line",
+          "text": "/// rest is Git's (and our own) scratch space. Even read-only queries write there",
+          "sha256": "889bd4caf1afb4ff825704b39ace3f1c776d8328f035d6eb73f1307f7df2432f"
+        },
+        {
+          "id": 133,
+          "line": 813,
+          "end_line": 813,
+          "kind": "line",
+          "text": "/// (fsmonitor cookies, temporary indexes, reflogs), and reporting those would schedule",
+          "sha256": "154573adbadf57b800e8e098b82c33e6c9e5ad5aae1d9b63ec2f42ec8a2f9762"
+        },
+        {
+          "id": 134,
+          "line": 814,
+          "end_line": 814,
+          "kind": "line",
+          "text": "/// another query.",
+          "sha256": "9d94951008831f309c4f6acc924c75079722b9ebdf9e623770199ed9e870473a"
+        },
+        {
+          "id": 135,
+          "line": 826,
+          "end_line": 826,
+          "kind": "line",
+          "text": "/// Directories below `.git/worktrees` that need a watch: the worktree entries and their refs.",
+          "sha256": "eebc4417ec31b90e0e0a101c8e9e90a8d323898ca675c2e28dd1ff98781991f8"
+        },
+        {
+          "id": 136,
+          "line": 831,
+          "end_line": 831,
+          "kind": "line",
+          "text": "/// `Some(true)` for interesting VCS metadata, `Some(false)` for other `.git`",
+          "sha256": "0cc82e69a9a0e80ebe5b79d94f651ff036bbb17a3e4fdf8cddad915ec62090f6"
+        },
+        {
+          "id": 137,
+          "line": 832,
+          "end_line": 832,
+          "kind": "line",
+          "text": "/// internals, `None` outside `.git`.",
+          "sha256": "47b49cddf64b83cc98da7279a76652314aa2775474275e1497a96d7c91b1e8b7"
+        },
+        {
+          "id": 138,
+          "line": 844,
+          "end_line": 844,
+          "kind": "line",
+          "text": "// `refs` and `worktrees` are directories whose creation is itself a",
+          "sha256": "e0e6df374d3210281cc93da516a91e513062a15a5632dcec2f6022647b3fc3e0"
+        },
+        {
+          "id": 139,
+          "line": 845,
+          "end_line": 845,
+          "kind": "line",
+          "text": "// registration event (`git init`, the first `git worktree add`);",
+          "sha256": "76c058b11d45d5b4490ea6f4dff9f8dfc53bc8fe80c7ac2c40d6222e313a87da"
+        },
+        {
+          "id": 140,
+          "line": 846,
+          "end_line": 846,
+          "kind": "line",
+          "text": "// they must surface even though the depth below them is handled",
+          "sha256": "11c17abc058fc40f93a8f9eb479ec31a14df7f9c94cdbdce1d6cabe18dcbb106"
+        },
+        {
+          "id": 141,
+          "line": 847,
+          "end_line": 847,
+          "kind": "line",
+          "text": "// separately.",
+          "sha256": "2d598b3e76b7ba5ca1e6fa05f21cf3a4ae04ae7264df9ca4e6b252267b18c5f4"
+        },
+        {
+          "id": 142,
+          "line": 854,
+          "end_line": 854,
+          "kind": "line",
+          "text": "// Linked-worktree gitdirs: a worktree added or removed below",
+          "sha256": "66639f8cff7b03895cd6e992780e7725fc5e4bf82497051576441be1ba5ad339"
+        },
+        {
+          "id": 143,
+          "line": 855,
+          "end_line": 855,
+          "kind": "line",
+          "text": "// the project writes its HEAD here.",
+          "sha256": "6c34b90bb64104d44a06bf84b215b216f7f17f5df0101891f78c3eaf4dc85f44"
+        },
+        {
+          "id": 144,
+          "line": 859,
+          "end_line": 859,
+          "kind": "line",
+          "text": "// The `.git` path itself: a linked worktree's `.git` is a plain",
+          "sha256": "c9f6245d783a39db7408716bb82b8b3a6f531970ca3fc419bd98e44a290eaf85"
+        },
+        {
+          "id": 145,
+          "line": 860,
+          "end_line": 860,
+          "kind": "line",
+          "text": "// file (gitfile), and it is the only marker a new worktree writes",
+          "sha256": "49ed8f9637d72ada022a96f6238a86f6277e46ee3cb10b93749db3bcfed41d3f"
+        },
+        {
+          "id": 146,
+          "line": 861,
+          "end_line": 861,
+          "kind": "line",
+          "text": "// inside its own directory.",
+          "sha256": "df9444a27515b899f16cea8a4dbf9b1b33f26d4c91d7a5b18630b2c289ab5f68"
+        },
+        {
+          "id": 147,
+          "line": 866,
+          "end_line": 866,
+          "kind": "line",
+          "text": "/// Whether a directory deserves its own watch in per-directory mode: not",
+          "sha256": "2a7f09daec2aafd1b96bf163500781cbf4da13cc1946f62b946e050f50fe4d22"
+        },
+        {
+          "id": 148,
+          "line": 867,
+          "end_line": 867,
+          "kind": "line",
+          "text": "/// explicitly excluded; inside `.git` only metadata needed by VCS and",
+          "sha256": "48ffe937cc0961bfc7fd2cde0176e3c59e77526980eb86abae86d8b0b8f1d173"
+        },
+        {
+          "id": 149,
+          "line": 868,
+          "end_line": 868,
+          "kind": "line",
+          "text": "/// repository-level ignore rules is watched.",
+          "sha256": "8809ae8048f57224eafbf29a321270c97495730790bb6c1157a482b3a745a4f1"
+        },
+        {
+          "id": 150,
+          "line": 873,
+          "end_line": 873,
+          "kind": "line",
+          "text": "/// Fast path when `dir`'s parent directory is already known to be watchable.",
+          "sha256": "3b960e859547f832db5f8bf037d9f3d50c31f7f8651582926491333cbaedfc1f"
+        },
+        {
+          "id": 151,
+          "line": 897,
+          "end_line": 897,
+          "kind": "line",
+          "text": "/// Files found before a new directory gained its watch need the same",
+          "sha256": "0a0d854cc2bcedd5b3927f57c262d0c8a4cc7bdea200d3283df1de92089af789"
+        },
+        {
+          "id": 152,
+          "line": 898,
+          "end_line": 898,
+          "kind": "line",
+          "text": "/// index-only routing as ignored paths reported by the OS.",
+          "sha256": "9859bc55968efccf5c1957f42bb611e5818bd4aec1c5a873618b497040e63aaa"
+        },
+        {
+          "id": 153,
+          "line": 921,
+          "end_line": 921,
+          "kind": "line",
+          "text": "// Windows also reports a directory modification when Git creates or removes a lock.",
+          "sha256": "111a03290bbc6852276dc173336fc6eb0628f967b09497eeedc9696f129ed0eb"
+        },
+        {
+          "id": 154,
+          "line": 922,
+          "end_line": 922,
+          "kind": "line",
+          "text": "// The entries carry the actual changes, including edits to a linked worktree's gitfile.",
+          "sha256": "7238f969422eccf9f19a0177eda9d20f0dcda972e9743ac91c428b6ba421d745"
+        },
+        {
+          "id": 155,
+          "line": 938,
+          "end_line": 938,
+          "kind": "line",
+          "text": "/// The coalesced, filtered batch plus the directories whose ignore rules",
+          "sha256": "854fe65d8a9edab09432562f9fcd836329b98735795e5f0083e8226dba1bd46c"
+        },
+        {
+          "id": 156,
+          "line": 939,
+          "end_line": 939,
+          "kind": "line",
+          "text": "/// changed (their cached matchers have been rebuilt already).",
+          "sha256": "78aeb2621be041c4ba2d31a7a171d2bdf5b8ed7d58b3eddb20a153a1bdd62208"
+        },
+        {
+          "id": 157,
+          "line": 969,
+          "end_line": 969,
+          "kind": "line",
+          "text": "// Rebuild ignore rules first, so files in the same batch are filtered",
+          "sha256": "3c3f244dd76d4fab6ec01dac96bfc836afa13052f8f144131c241268eae5c3fb"
+        },
+        {
+          "id": 158,
+          "line": 970,
+          "end_line": 970,
+          "kind": "line",
+          "text": "// by the new rules regardless of path order.",
+          "sha256": "442a5e51a99e797f2ed92d967171b9581890da41c7216e950fba1b16840b9cff"
+        },
+        {
+          "id": 159,
+          "line": 989,
+          "end_line": 989,
+          "kind": "line",
+          "text": "// A directory that appeared or vanished takes its cached rules with it.",
+          "sha256": "61cfb1f80a003fa1017ab320058efab9c1f2254f555c0f9c5d6038a5e9028316"
+        },
+        {
+          "id": 160,
+          "line": 1004,
+          "end_line": 1004,
+          "kind": "line",
+          "text": "// FSEvents coalesces history into one event with both \"created\" and",
+          "sha256": "970199d0245cd26e3f9c56f7cdacd3baa75740707b43259cab9142937ec7fb37"
+        },
+        {
+          "id": 161,
+          "line": 1005,
+          "end_line": 1005,
+          "kind": "line",
+          "text": "// \"removed\" flags, so a transient path may well be a real deletion of",
+          "sha256": "07771fb22dfe150e5fa7d0a9d4d087c2790ba503d4b18a79693ec683ee6fb45b"
+        },
+        {
+          "id": 162,
+          "line": 1006,
+          "end_line": 1006,
+          "kind": "line",
+          "text": "// something the consumer knows; reporting an unknown path as removed",
+          "sha256": "3faf43fe7b0936e0b478837ce9acc2e7d4ad0ea7262b42ad2c0aeeaef0bc0223"
+        },
+        {
+          "id": 163,
+          "line": 1007,
+          "end_line": 1007,
+          "kind": "line",
+          "text": "// is harmless, missing a deletion is not.",
+          "sha256": "7cc20f61b6c12603a8b87268c83858f28333ebd53f4f68d81c86cdb71ac3dafd"
+        },
+        {
+          "id": 164,
+          "line": 1018,
+          "end_line": 1018,
+          "kind": "line",
+          "text": "// Directories that match an exclude / gitignore rule themselves",
+          "sha256": "b53bc6bdcecc26379c0f4c2fa37523f0af406b21a02eda31b28aec15ef130434"
+        },
+        {
+          "id": 165,
+          "line": 1019,
+          "end_line": 1019,
+          "kind": "line",
+          "text": "// still report their own create / remove / modify — the tree",
+          "sha256": "692768d9445a72c865f1a78acbc828354b90caa03183f52455f447e9f3852c69"
+        },
+        {
+          "id": 166,
+          "line": 1020,
+          "end_line": 1020,
+          "kind": "line",
+          "text": "// needs to see `target/` or `node_modules/` appear (marked",
+          "sha256": "ba3f9e7919c2f3262f4627357fb84df3d74ba1128760ce9d240f9f19c4360a5e"
+        },
+        {
+          "id": 167,
+          "line": 1021,
+          "end_line": 1021,
+          "kind": "line",
+          "text": "// excluded/ignored) instead of silently swallowing the events",
+          "sha256": "986979e34c9f1af41dd1816e767efca792aa65dd8cd7613cc564e3536e018be0"
+        },
+        {
+          "id": 168,
+          "line": 1022,
+          "end_line": 1022,
+          "kind": "line",
+          "text": "// `client install` produces.",
+          "sha256": "145bf5eb32398fc80a99d956511972d2b95a992d71913d7c5fdae2c0636630cc"
+        },
+        {
+          "id": 169,
+          "line": 1023,
+          "end_line": 1023,
+          "kind": "line",
+          "text": "// A removed path has no metadata to tell file from directory;",
+          "sha256": "241782a38ac0ff201ad60edd42436f3bed3be677bfd30ef7c6cb0d919c93d229"
+        },
+        {
+          "id": 170,
+          "line": 1024,
+          "end_line": 1024,
+          "kind": "line",
+          "text": "// let it through on the off chance it is the excluded directory",
+          "sha256": "43d9a43f919483a97500e59ac97a2abdbb752084b86f42ee37c33ccaab8d6b24"
+        },
+        {
+          "id": 171,
+          "line": 1025,
+          "end_line": 1025,
+          "kind": "line",
+          "text": "// itself — reporting one extra file removal is harmless.",
+          "sha256": "478b58bda4bcb857eafe8f46e4fb33cb19bc77313d7bfcd49903f825ac45f6fe"
+        },
+        {
+          "id": 172,
+          "line": 1029,
+          "end_line": 1029,
+          "kind": "line",
+          "text": "// Only a file appearing or going changes what the folder lists.",
+          "sha256": "31eb5739fdd245c6029200d68c33c986874273719a75ff1588e51fa4021b594a"
+        },
+        {
+          "id": 173,
+          "line": 1039,
+          "end_line": 1039,
+          "kind": "line",
+          "text": "// Also report the directory itself for subtree arrivals/removals.",
+          "sha256": "9d9fa602f1ac666cc6115dc05eb7e957a81a76e672a1412a8f51937fa1b7ce4a"
+        },
+        {
+          "id": 174,
+          "line": 1075,
+          "end_line": 1075,
+          "kind": "line",
+          "text": "/// Evidence for the bounded queue (issue #3936): 100,000 notifications over 1,000",
+          "sha256": "a9720fad7fb4a68252b752f695d15fd13a488dcef4a5271cec84e53dd9c021f3"
+        },
+        {
+          "id": 175,
+          "line": 1076,
+          "end_line": 1076,
+          "kind": "line",
+          "text": "/// distinct paths, measured before (one raw event each) and after (one change per path).",
+          "sha256": "6e180245c24c1edcef99a950f1d07efcfdaa18c3d06f9316a32102d707bf6f70"
+        },
+        {
+          "id": 176,
+          "line": 1077,
+          "end_line": 1077,
+          "kind": "line",
+          "text": "/// `cargo test -p ide-vfs --release --lib -- --ignored --nocapture storm_coalescing_numbers`",
+          "sha256": "42f65c2975662151a0b476cc8802968748c23de2c4a06a0f12e722cc0d400766"
+        },
+        {
+          "id": 177,
+          "line": 1092,
+          "end_line": 1092,
+          "kind": "line",
+          "text": "// One entry per path: a repeat of the same change never grows the queue.",
+          "sha256": "892b13deb12149fc3f93f3ca4e36f008c9bd058b6c92fd844cc44b8c14331bac"
+        },
+        {
+          "id": 178,
+          "line": 1100,
+          "end_line": 1100,
+          "kind": "line",
+          "text": "// ReadDirectoryChangesW reports ordinary Windows writes as Modify(Any).",
+          "sha256": "8d9eca321695da188642253b0e07cf3c3de988cf57eac6fa231f5bfc1aa94699"
+        },
+        {
+          "id": 179,
+          "line": 1129,
+          "end_line": 1129,
+          "kind": "line",
+          "text": "// create → modify → modify → remove resolves to the final state of the path;",
+          "sha256": "0c89e3364d2d845f5c0f889d7cb2d7dbe21d5adeb45813ec78613aeb3add8618"
+        },
+        {
+          "id": 180,
+          "line": 1130,
+          "end_line": 1130,
+          "kind": "line",
+          "text": "// the event stream is lossless for every consumer that sees that final state.",
+          "sha256": "e660cae4f06aab8dba59a13bc1ff5ff3a1138c30344aa353d0499e70edac3d9c"
+        },
+        {
+          "id": 181,
+          "line": 1174,
+          "end_line": 1174,
+          "kind": "line",
+          "text": "// Path equality merges the spellings; one final state is all any consumer can see.",
+          "sha256": "3264a10f0a160b7720eae317a5cb7377b69508663d47d0b2e9b66bc20b9b9a88"
+        },
+        {
+          "id": 182,
+          "line": 1205,
+          "end_line": 1205,
+          "kind": "line",
+          "text": "// The macOS FSEvents rename (no peer), and whole-event kinds the batch handles.",
+          "sha256": "c8af00b7b5d96e88d02fcf70efa67db02a1e0a078409bd3ccf6007d1b426094e"
+        },
+        {
+          "id": 183,
+          "line": 1210,
+          "end_line": 1210,
+          "kind": "line",
+          "text": "// A `Both` rename missing its second endpoint (some inotify backends).",
+          "sha256": "3cb8ce2a305fad833e146b8053a9efccb354989e5087327bfab9516798697732"
+        },
+        {
+          "id": 184,
+          "line": 1213,
+          "end_line": 1213,
+          "kind": "line",
+          "text": "// All three-event histories, with both present and absent final state.",
+          "sha256": "fafbf46fee02cfb8cc6c734ce7bd7990ee53e1147294289427075fc7e3aba8ee"
+        },
+        {
+          "id": 185,
+          "line": 1228,
+          "end_line": 1228,
+          "kind": "line",
+          "text": "// Each event is repeated to exercise coalescing after transitions.",
+          "sha256": "f507216ac409a1011fb4734224d8597a47122e5a08f8bdb5e4b3d9d4f3e68f7e"
+        },
+        {
+          "id": 186,
+          "line": 1283,
+          "end_line": 1283,
+          "kind": "line",
+          "text": "/// Delivers a whole debounce window without depending on OS scheduling.",
+          "sha256": "be167eca6b2c5164fe7eef1db99c6ce7def863e6bc464603891762e6a39555f2"
+        },
+        {
+          "id": 187,
+          "line": 1433,
+          "end_line": 1433,
+          "kind": "line",
+          "text": "/// What FSEvents delivers when a file is deleted: its coalesced history flags as",
+          "sha256": "1f240b3d33fb52c6602de97f53ff42bf08ae614cc2730952f6c374243d9a9249"
+        },
+        {
+          "id": 188,
+          "line": 1434,
+          "end_line": 1434,
+          "kind": "line",
+          "text": "/// create, remove, then modify events, all for a path that no longer exists.",
+          "sha256": "95f90d3e278fe78925238a11af4aa11a2c89283ae3da64a6902315b244619d80"
+        },
+        {
+          "id": 189,
+          "line": 1468,
+          "end_line": 1468,
+          "kind": "line",
+          "text": "/// Excluded contents remain pruned; ignored contents go only to the index.",
+          "sha256": "370a10f8ecf740a8be3550390a3a8f223d7c68f4d2e8c0ed6465b4f154a76cb7"
+        },
+        {
+          "id": 190,
+          "line": 1485,
+          "end_line": 1485,
+          "kind": "line",
+          "text": "// The ignored / excluded directory itself is reported.",
+          "sha256": "66ea7dabca5e1514edc3c5bd526903fa36c4e9540af88a7c7e0610de82806d6f"
+        },
+        {
+          "id": 191,
+          "line": 1489,
+          "end_line": 1489,
+          "kind": "line",
+          "text": "// Ignored contents, including files below ignored folders, stay apart",
+          "sha256": "06bb2f0617620e20fa3112722f6e731a0ea2734c3735f9c7037078b32fbbe15d"
+        },
+        {
+          "id": 192,
+          "line": 1490,
+          "end_line": 1490,
+          "kind": "line",
+          "text": "// from normal worktree events. Explicitly excluded contents stay absent.",
+          "sha256": "29ca73be1ced1b9436b08ea4f0f0b2096f074392c4cb98ca3c14265ecca74aa0"
+        },
+        {
+          "id": 193,
+          "line": 1500,
+          "end_line": 1500,
+          "kind": "line",
+          "text": "// An ignored file's edit and removal reach the index too (nothing else changes).",
+          "sha256": "4a6ae1efd0e6a263e10c08c4e00a7912978b55a5e9b1cdafa87f40dfb1543e6c"
+        },
+        {
+          "id": 194,
+          "line": 1511,
+          "end_line": 1511,
+          "kind": "line",
+          "text": "// A removed path can't tell file from folder: it goes out as a removal, as before.",
+          "sha256": "e2884012a306550ca1175f903337689d91c8dcb80be931baa58abb909e1fbc66"
+        },
+        {
+          "id": 195,
+          "line": 1515,
+          "end_line": 1515,
+          "kind": "line",
+          "text": "// Sibling files in unignored directories still come through.",
+          "sha256": "f352e8ba8950fb6ab75a2932ee27b04dcbb4d36bdead55b2076ab20608d263f6"
+        },
+        {
+          "id": 196,
+          "line": 1519,
+          "end_line": 1519,
+          "kind": "line",
+          "text": "// Removing the ignored / excluded directory reports the directory.",
+          "sha256": "00ee1b49a451ce5af4471af8c0df935b8fa49ac3825c24c4d08f679682dae5be"
+        },
+        {
+          "id": 197,
+          "line": 1537,
+          "end_line": 1537,
+          "kind": "line",
+          "text": "// The `.git` path itself: a repo dir, or a linked worktree's gitfile.",
+          "sha256": "c3bb4ac8f78e1401583ec7609763abf5c030ad6d48533987b5ecb89448d6441a"
+        },
+        {
+          "id": 198,
+          "line": 1540,
+          "end_line": 1540,
+          "kind": "line",
+          "text": "// Linked-worktree gitdir metadata below the main repository.",
+          "sha256": "bcd38ff0c984bcc146eaea8d1f6cd41921a0dd20c081a1743b48f8b1f065ce29"
+        },
+        {
+          "id": 199,
+          "line": 1546,
+          "end_line": 1546,
+          "kind": "line",
+          "text": "// Scratch files Git and the IDE write during read-only queries.",
+          "sha256": "377e844ad2de82281f867ca33bfb7b2ebddc93793b81a1c5e95079ffe6f2284d"
+        },
+        {
+          "id": 200,
+          "line": 1550,
+          "end_line": 1550,
+          "kind": "line",
+          "text": "// The depth-1 directories themselves: `git init` or the first",
+          "sha256": "6f4ed53de9dfdb7c1e3dc39aa65bbca81935eee5eaa9534194ba749d6c8115cb"
+        },
+        {
+          "id": 201,
+          "line": 1551,
+          "end_line": 1551,
+          "kind": "line",
+          "text": "// `git worktree add` creates them in an already-watched gitdir.",
+          "sha256": "f1e28a93b3503b74b014711ef4955e7e241fc2ae0ae1cda47009b22f7b3b390c"
+        },
+        {
+          "id": 202,
+          "line": 1643,
+          "end_line": 1643,
+          "kind": "line",
+          "text": "// The nested .gitignore changes in the same batch as files it governs;",
+          "sha256": "3e57a6f2882dde538aa44ff900111c66921af52e3c9d1bf0a3b302637f0ee3a1"
+        },
+        {
+          "id": 203,
+          "line": 1644,
+          "end_line": 1644,
+          "kind": "line",
+          "text": "// `pkg/.gitignore` sorts after `pkg/-x.tmp`, so order must not matter.",
+          "sha256": "2037b9fc81592e43117e83b3bf931d9d9f53c059716690f674df698164cbe81d"
+        },
+        {
+          "id": 204,
+          "line": 1653,
+          "end_line": 1653,
+          "kind": "line",
+          "text": "// .git/info/exclude is not reported but rebuilds the repository rules.",
+          "sha256": "5bd46d3a88cd093547a2402af5bfbc55330a2dd9525828ee887a4a1ab5533902"
+        },
+        {
+          "id": 205,
+          "line": 1765,
+          "end_line": 1765,
+          "kind": "line",
+          "text": "// Linked-worktree gitdirs are watched so worktrees added below the",
+          "sha256": "6d0490f14c938b72b78fb135d0091da7bfaaddefb175db6c3001d6daf5e45861"
+        },
+        {
+          "id": 206,
+          "line": 1766,
+          "end_line": 1766,
+          "kind": "line",
+          "text": "// project while it is open are discovered.",
+          "sha256": "05d43683c6cb252a00bee9dd4f27faafbf449f8f959def353cc1b332310d383d"
+        },
+        {
+          "id": 207,
+          "line": 1770,
+          "end_line": 1770,
+          "kind": "line",
+          "text": "// Excludes are replaced in place (Watcher::set_excludes).",
+          "sha256": "84b3ccadf8514f160c1df9dda0f4b5e76f5242d79efbda829d190105b857ae8c"
+        },
+        {
+          "id": 208,
+          "line": 1815,
+          "end_line": 1815,
+          "kind": "line",
+          "text": "// root, src, src/a, lib, lib/out, .git, .git/refs, .git/refs/heads",
+          "sha256": "562ebbcddb15669700845aae2d06aef35ade099f21c3f3ead5b9e2071de46c28"
+        },
+        {
+          "id": 209,
+          "line": 1818,
+          "end_line": 1818,
+          "kind": "line",
+          "text": "// A new directory tree created in one go: its contents are reported",
+          "sha256": "85f93e94fff4767e8768492b79161c3dc99ec476ba0ccc57aec4a1fd2a4adc8b"
+        },
+        {
+          "id": 210,
+          "line": 1819,
+          "end_line": 1819,
+          "kind": "line",
+          "text": "// even when written before the watch on it was registered.",
+          "sha256": "da236895d920023d3bbeede25f156e89da7bdd28f847ba1428b6c992a4bf639a"
+        },
+        {
+          "id": 211,
+          "line": 1828,
+          "end_line": 1828,
+          "kind": "line",
+          "text": "// ...and later writes inside it are seen through the new watches.",
+          "sha256": "71dc073cea365d52c3822c4986ed01ec2ac21cb5099d8a6e42a1d3b7d71a6ec5"
+        },
+        {
+          "id": 212,
+          "line": 1842,
+          "end_line": 1842,
+          "kind": "line",
+          "text": "// Un-ignoring lib/out keeps its existing filename watch.",
+          "sha256": "114e35017171acf46330a1f093a62b69b97ce01f7f98ccb185e03f9f789a50d4"
+        },
+        {
+          "id": 213,
+          "line": 1850,
+          "end_line": 1850,
+          "kind": "line",
+          "text": "// Removed directories drop their watches. Only checked with inotify:",
+          "sha256": "509214f596dbc70e4cafe950fb76c770c961382ab7006da25bee99de3921fa93"
+        },
+        {
+          "id": 214,
+          "line": 1851,
+          "end_line": 1851,
+          "kind": "line",
+          "text": "// FSEvents (where this mode is not the default) sometimes drops the",
+          "sha256": "cc81e3dfdc7b60af38728bdc6f65d59a74d47709d29ec172661ecede946c2d0c"
+        },
+        {
+          "id": 215,
+          "line": 1852,
+          "end_line": 1852,
+          "kind": "line",
+          "text": "// removal of a directory that is itself a watch root.",
+          "sha256": "f000d4ae3753e243f414bac75c31259f076f14cd22325355c386bb0c75959d0f"
+        },
+        {
+          "id": 216,
+          "line": 1905,
+          "end_line": 1905,
+          "kind": "line",
+          "text": "// root and every d*, but not node_modules",
+          "sha256": "89f2729222f7a52dfb77fb154402dae9dec144f08bf88985f195eee30c7e1df9"
+        },
+        {
+          "id": 217,
+          "line": 1922,
+          "end_line": 1922,
+          "kind": "line",
+          "text": "// The worktree's gitfile is written before any watch on the worktree",
+          "sha256": "da2b9de95a4e21aa4d6c8f4389fa46c2d6e03e753e3969d2c9f857e50c06a1bb"
+        },
+        {
+          "id": 218,
+          "line": 1923,
+          "end_line": 1923,
+          "kind": "line",
+          "text": "// directory could register it — the same window a real",
+          "sha256": "410de7428a430e0d476350ae2fe3abf0230cac988a414b8ea309f0a81fa11cc5"
+        },
+        {
+          "id": 219,
+          "line": 1924,
+          "end_line": 1924,
+          "kind": "line",
+          "text": "// `git worktree add` runs into.",
+          "sha256": "f0a60e4c61d77e9f1f36df2bf790776b7de932e0d6063043b8a1fd04ea6f6e70"
+        },
+        {
+          "id": 220,
+          "line": 1939,
+          "end_line": 1939,
+          "kind": "line",
+          "text": "// Registering the worktree in the main gitdir surfaces as VCS metadata",
+          "sha256": "287aee6d57c4aa4c9eb2d87727b3cc3271b1431c6e0799caf15cc115296349a4"
+        },
+        {
+          "id": 221,
+          "line": 1940,
+          "end_line": 1940,
+          "kind": "line",
+          "text": "// (the deepest directory itself may be created before its parent gains",
+          "sha256": "228e2b2a6dde3475c25fbd650fd057f3a974346192c5102713862ebf0e71aa25"
+        },
+        {
+          "id": 222,
+          "line": 1941,
+          "end_line": 1941,
+          "kind": "line",
+          "text": "// a watch, so `.git/worktrees` is the event that reliably fires)...",
+          "sha256": "ca9020dd3b849387d833895265fa091becb3febb688dd13cb79535fc478d1475"
+        },
+        {
+          "id": 223,
+          "line": 1948,
+          "end_line": 1948,
+          "kind": "line",
+          "text": "// ...and the registered gitdir gains a watch, so writes inside it are",
+          "sha256": "46da9ef8a4d543f27c56f64871429826cb296b7fb6bd9e1e42ae28d0463da95a"
+        },
+        {
+          "id": 224,
+          "line": 1949,
+          "end_line": 1949,
+          "kind": "line",
+          "text": "// seen even though nothing reported the directory itself.",
+          "sha256": "94bed3fd9efe293f04288834360b89bee9b80c1814d93adc7ccc8e4870aadbcc"
+        },
+        {
+          "id": 225,
+          "line": 1986,
+          "end_line": 1986,
+          "kind": "line",
+          "text": "/// inotify that accepts `ALLOWED` watches and then runs out (`ENOSPC`, which",
+          "sha256": "f234ce0e586f21af3a80d637f589e202e7d7af90a8a48e4ce9a34360bb5e395e"
+        },
+        {
+          "id": 226,
+          "line": 1987,
+          "end_line": 1987,
+          "kind": "line",
+          "text": "/// notify reports as `MaxFilesWatch`), and can't read directories named",
+          "sha256": "6f462c92365539eb7a693ab7d8a36bc8120646fd9fe8acaa2afec18daf548ebb"
+        },
+        {
+          "id": 227,
+          "line": 1988,
+          "end_line": 1988,
+          "kind": "line",
+          "text": "/// `locked`. It reports no events, so only polling sees changes.",
+          "sha256": "746703fe1998050924a383647bc2d27928da0ea82fa04ff5b91d3c6d962cf65d"
+        },
+        {
+          "id": 228,
+          "line": 2059,
+          "end_line": 2059,
+          "kind": "line",
+          "text": "// Rule changes reclassify filenames without dropping ignored watches.",
+          "sha256": "585415a5d90dfd1b86008b7e77f87bb97aebb04ad34f587197974960fd171a2c"
+        },
+        {
+          "id": 229,
+          "line": 2090,
+          "end_line": 2090,
+          "kind": "line",
+          "text": "// Only the subtree arrival is delivered; its existing files",
+          "sha256": "e11a09ad06433ebb6bd744776f12570ed9bfe5b9660b52c70209bf68dfd8ee8c"
+        },
+        {
+          "id": 230,
+          "line": 2091,
+          "end_line": 2091,
+          "kind": "line",
+          "text": "// predate their watches and must be discovered by the scan.",
+          "sha256": "53bc2d9bee481357db813f9ce7191ba9939c29d90da0f776cac2ae48133e8723"
+        },
+        {
+          "id": 231,
+          "line": 2118,
+          "end_line": 2118,
+          "kind": "line",
+          "text": "// A directory-only ignore must still match after metadata is gone.",
+          "sha256": "3e8693c47b87a6a8fee04e9f5bffddc152bd08288515ee5937a8f14f047bf1ae"
+        },
+        {
+          "id": 232,
+          "line": 2179,
+          "end_line": 2179,
+          "kind": "line",
+          "text": "// On the last of its 4 directories, and on the root: either way part",
+          "sha256": "c213ee8ac1e3b3c897c6bb918c4d930030ec74a9d8b85ed71aa51cf721105739"
+        },
+        {
+          "id": 233,
+          "line": 2180,
+          "end_line": 2180,
+          "kind": "line",
+          "text": "// of the tree would go unwatched, so the caller polls it instead.",
+          "sha256": "6e6e69534fd4659297fca07fd148f76814a2fbffd099e8207df2be3025df9593"
+        },
+        {
+          "id": 234,
+          "line": 2196,
+          "end_line": 2196,
+          "kind": "line",
+          "text": "// root, a, c",
+          "sha256": "4bd354adb83d03ad224455123495aba5266d519e2df18f0a5f840ccb52936849"
+        },
+        {
+          "id": 235,
+          "line": 2209,
+          "end_line": 2209,
+          "kind": "line",
+          "text": "// Runs out while the rest of the tree is watched in the background.",
+          "sha256": "2bef480f404bdca2ac94f2a2a88ed7a3100367f65e4072ad5587527ead1beb21"
+        },
+        {
+          "id": 236,
+          "line": 2231,
+          "end_line": 2231,
+          "kind": "line",
+          "text": "// root, a, c: started with the last watch the OS had.",
+          "sha256": "8d8170956f24fc73dc8410a2067c499bd237f18333e7123904be25c8d4b44664"
+        },
+        {
+          "id": 237,
+          "line": 2238,
+          "end_line": 2238,
+          "kind": "line",
+          "text": "// Written before polling took over, so the poller never reports it.",
+          "sha256": "b7ef52abc1240380508490af84daaf14dbe3783c883b1899763810f56742ff0a"
+        },
+        {
+          "id": 238,
+          "line": 2240,
+          "end_line": 2240,
+          "kind": "line",
+          "text": "// root, a, c, new, new/inner",
+          "sha256": "bfd772da656b6af2f27c4c821e2414ee14dd0eb1c4a0d4ccb2fd76d040d4c26e"
+        },
+        {
+          "id": 239,
+          "line": 2244,
+          "end_line": 2244,
+          "kind": "line",
+          "text": "/// The fallback used when the OS watcher cannot start.",
+          "sha256": "5e243134d85f650e7f4954ac8a1df379023a201a73c0e842c9334d1484e67a08"
+        },
+        {
+          "id": 240,
+          "line": 2262,
+          "end_line": 2262,
+          "kind": "line",
+          "text": "// root, src, src/a",
+          "sha256": "723b5c9a16c0b28288233a45ffaacb00539645959c5b4424dba3fa14b0fc753e"
+        },
+        {
+          "id": 241,
+          "line": 2279,
+          "end_line": 2279,
+          "kind": "line",
+          "text": "// Folders whose entries changed aren't reported as modified, as with inotify.",
+          "sha256": "492e7b3bee5b7599aa2aa20efc20e7249ee4498de71782d1f411c799a2acfcd9"
+        },
+        {
+          "id": 242,
+          "line": 2283,
+          "end_line": 2283,
+          "kind": "line",
+          "text": "// Later writes inside a new folder are seen through its own poll.",
+          "sha256": "d4a42c533123dfb55e6ed37662a4457a3af8e8218270563d7edbe68ea92a976a"
+        },
+        {
+          "id": 243,
+          "line": 2312,
+          "end_line": 2312,
+          "kind": "line",
+          "text": "/// #1915: a watch refused mid-tree must not stay silent — the limit is",
+          "sha256": "c2cd3763a26c173718125eb39b1abd2f5e0f02f7b20cb6c88113dab5838eafac"
+        },
+        {
+          "id": 244,
+          "line": 2313,
+          "end_line": 2313,
+          "kind": "line",
+          "text": "/// reported through `unwatched_reason` so the UI can warn like the",
+          "sha256": "6731af462a6dd81a4e2ff1a3d65333c0be9f7cc33e8f74d2738ba268bb6187e8"
+        },
+        {
+          "id": 245,
+          "line": 2314,
+          "end_line": 2314,
+          "kind": "line",
+          "text": "/// polling fallback does.",
+          "sha256": "0c1fc112c56f6ee8254a9c320a42ebe80237ea837497e822cdbd4d2447a12047"
+        },
+        {
+          "id": 246,
+          "line": 2319,
+          "end_line": 2319,
+          "kind": "line",
+          "text": "// Past startup: a limit hit while the project opens fails the start instead.",
+          "sha256": "df8975db34d5dfb055eca05b50902b53879124d1a9049757e43b1093aaaa5bdb"
+        }
+      ]
+    },
+    {
       "module": "sdkhost",
       "rank": 24,
       "source": "sdk/rust/openidea-plugin/src/host.rs",
