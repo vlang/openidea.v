@@ -157,6 +157,64 @@ The registered report is written to ignored
 `bin/rust_ports/all_jdtls_results.json`; the module README records the
 sanitizer commands.
 
+## Rank 31
+
+The managed-tool port passed its whole-production ownership check, full native
+build, smoke program, 25 runtime regressions, six wire regressions and positive
+ownership fixture on Linux. Validation used unmodified V 0.5.2 at
+`675daad7e308485b49b6dee6b499df8dc628dcc0`, GCC, and
+`-ownership -no-skip-unused -no-parallel`. Both negative fixtures reject their
+intended moved-field and missing-ownership cases without unrelated errors.
+
+The initial all-mode run passed every production, runtime and positive check;
+its no-ownership fixture also referenced a definition excluded by that build,
+producing an unrelated unknown-enum error. The fixture now imports the module
+with an empty main, and the complete ownership-only rerun passed. Production
+code was unchanged between those runs. The original and corrected evidence is
+retained in ignored `bin/rust_ports/all_toolsmanager_results.json` and
+`bin/rust_ports/ownership_toolsmanager_results.json` respectively.
+
+Both final runtime suites also passed with `-gc none`, GCC AddressSanitizer and
+`ASAN_OPTIONS=detect_leaks=0:halt_on_error=1`; their runtime logs are empty.
+Leak freedom is not established. These runs exposed owning-option aliases,
+duplicate string cleanup in nested checksum returns and partial-move cleanup
+of shared install slots. Inline payload clones, a single owning checksum scope
+and explicit Arc clones resolved them without compiler modifications or
+disabled destructor execution.
+
+Regressions cover official-checksum trust for mirrors, fallback and partial-file
+cleanup, cancellation before publication, failed-directory-swap rollback,
+joined install cancellation, full and closed event queues, scoped runtime
+environments, pip/uv/Go command planning and failure cleanup, custom-path
+status, subprocess cancellation/timeouts, strict manifests and exact JSON
+variant shapes. Dynamically allocated optional strings and nested arrays remain
+intact after repeated borrowed serialization. Channel regressions distinguish
+a real empty line from a closed channel's default packet and retain buffered
+events in source order.
+
+Mapping freshness, formatting and the complete registered source audit passed.
+All 86 functions, 12 non-module declarations and 189 comments are preserved.
+Four short helper warnings were reviewed together with their complete native
+delegation groups. Twenty-six typed imported boundaries cover unselected
+transport, registry, release, archive and runtime services. Deterministic hosts
+exercise the selected source's policy; live package registries, authenticated
+downloads, archive codecs and Windows/macOS execution were not exercised.
+The native process adapter preserves valid UTF-8 output; imported legacy-code-
+page decoding and NuGet diagnostic selection require host adapters.
+
+Reproduce from the repository root with writable `TMPDIR` and `VMODULES`:
+
+```sh
+python3 scripts/check_rust_ports.py --v /path/to/v \
+  --vflags='-cc gcc -no-parallel' --mode all --modules toolsmanager
+python3 scripts/generate_toolsmanager_mapping.py --check
+python3 scripts/audit_rust_ports.py
+```
+
+The exact pinned Rust source and unchanged `top100.txt` are retained. See
+[`toolsmanager/README.md`](toolsmanager/README.md) for the complete native
+service contracts and sanitizer reproduction commands.
+
 ## Rank 21
 
 The filesystem watcher passed its complete registered gate on Linux with

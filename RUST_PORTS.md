@@ -39,6 +39,7 @@ the source being translated.
 | 25 | `crates/ide-sdk/src/discover.rs` | 93,390 | 2,103 | `sdkdiscover` |
 | 26 | `crates/ide-db/src/conn.rs` | 92,295 | 2,202 | `dbconn` |
 | 27 | `crates/ide-lsp/src/jdtls.rs` | 91,685 | 1,941 | `jdtls` |
+| 31 | `crates/ide-tools/src/lib.rs` | 87,914 | 1,981 | `toolsmanager` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
 | 57 | `crates/ide-lsp/src/convert.rs` | 72,606 | 1,746 | `lspmanager` |
 | 60 | `crates/ide-build/src/gradle.rs` | 71,467 | 1,751 | `gradlemodel` |
@@ -306,6 +307,32 @@ quietly presenting an incomplete discovery result as an empty installation
 list. Source-local filesystem, naming and version-query functions can be used
 independently. See [`sdkdiscover/README.md`](sdkdiscover/README.md) for the
 API, platform-specific behavior and exact mappings.
+
+## Managed language tools
+
+`toolsmanager` translates rank 31's language-server and debugger tool manager.
+It reuses `toolregistry` for the installable tool definitions and preserves
+managed/custom/PATH detection, language usage and alternatives, runtime-scoped
+installer commands, update checks, and uninstall policy. Native installation
+coordination lets concurrent callers join one operation and share cancellation.
+Buffered progress is drained before the independently owned final result is
+returned, including when the event channel has already closed.
+
+Release selection retains GitHub API-to-web fallback and the original error
+precedence. Download retries discard the previous candidate's partial archive.
+A mirror requires an official checksum; a mirror mismatch can fall back to the
+official host, while an official-host mismatch fails. Replacing an installation
+restores the previous directory if the new directory cannot be moved into place.
+The explicit JSON encoders preserve camelCase tool fields, `onPath`, tagged
+install events and nullable progress.
+
+All 86 functions, 12 non-module declarations and 189 comments are mapped and
+preserved. Twenty-six typed imported boundaries cover HTTP, release metadata,
+archive operations, mirrors, tool paths and sibling runtime helpers. Required
+missing adapters fail explicitly. Native argv execution is available, while
+live package registries and archive installers require those host adapters.
+See [`toolsmanager/README.md`](toolsmanager/README.md) for the service contracts,
+ownership rules and validation commands.
 
 ## Database SQL
 

@@ -133546,6 +133546,3470 @@
       ]
     },
     {
+      "module": "toolsmanager",
+      "rank": 31,
+      "source": "crates/ide-tools/src/lib.rs",
+      "snapshot": "reference/ide_tools_lib.rs",
+      "bytes": 87914,
+      "lines": 1981,
+      "sha256": "7b27aac78f10f9766466fdd5ec62d29c726db27296294e57294332da23b096ef",
+      "summary": {
+        "functions": 86,
+        "function_bodies": 86,
+        "abstract_functions": 0,
+        "test_functions": 0,
+        "production_functions": 86,
+        "nested_functions": 0,
+        "comments": 189,
+        "declarations": {
+          "const": 1,
+          "enum": 2,
+          "mod": 14,
+          "static": 2,
+          "struct": 7
+        }
+      },
+      "functions": [
+        {
+          "id": "L140:npm_name",
+          "name": "npm_name",
+          "line": 140,
+          "end_line": 145,
+          "has_body": true,
+          "signature": "fn npm_name(spec: &str) -> &str",
+          "body_sha256": "f867bdd447ace7f9d9a32bea0ae516699b8cc1efbf8d9e51470f170c5a6737ea",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "npm_name",
+          "is_test": false
+        },
+        {
+          "id": "L147:tools_dir",
+          "name": "tools_dir",
+          "line": 147,
+          "end_line": 149,
+          "has_body": true,
+          "signature": "pub fn tools_dir(app_data: &Path) -> PathBuf",
+          "body_sha256": "6d49430e92d97699e34829e13fed72896c824c577e0807334b15812f18b6f97f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "tools_dir",
+          "is_test": false
+        },
+        {
+          "id": "L152:python_lib_dir",
+          "name": "python_lib_dir",
+          "line": 152,
+          "end_line": 154,
+          "has_body": true,
+          "signature": "pub fn python_lib_dir(tools_root: &Path, name: &str) -> PathBuf",
+          "body_sha256": "3d8e8427e4b59e950d3f89dea853814dc58367948acf49d02e0a98091795247d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "python_lib_dir",
+          "is_test": false
+        },
+        {
+          "id": "L158:tools_bin_dirs",
+          "name": "tools_bin_dirs",
+          "line": 158,
+          "end_line": 160,
+          "has_body": true,
+          "signature": "pub fn tools_bin_dirs(app_data: &Path) -> Vec<PathBuf>",
+          "body_sha256": "83d61529febe3e0d6ab6c23b6ec3113bb0c65eb4147dd47077c30ebb773aa6f8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "tools_bin_dirs",
+          "is_test": false
+        },
+        {
+          "id": "L162:bin_dirs_in",
+          "name": "bin_dirs_in",
+          "line": 162,
+          "end_line": 172,
+          "has_body": true,
+          "signature": "fn bin_dirs_in(root: &Path, platform: Platform) -> Vec<PathBuf>",
+          "body_sha256": "9681157bc7a4ddddfa63ea6765facd89d012220cc4fb0847b44fdbc3e7983da8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "bin_dirs_in",
+          "is_test": false
+        },
+        {
+          "id": "L174:managed_bin_dir",
+          "name": "managed_bin_dir",
+          "line": 174,
+          "end_line": 189,
+          "has_body": true,
+          "signature": "fn managed_bin_dir(root: &Path, spec: &ToolSpec, platform: Platform) -> Option<PathBuf>",
+          "body_sha256": "b3f41e087667b4ca03c8c9b35a6b01dc0fa01596fe5e7c44c17688ffa225f1cf",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "managed_bin_dir",
+          "is_test": false
+        },
+        {
+          "id": "L196:extend_process_path",
+          "name": "extend_process_path",
+          "line": 196,
+          "end_line": 203,
+          "has_body": true,
+          "signature": "pub fn extend_process_path(app_data: &Path)",
+          "body_sha256": "6307c225fa5f6d88941b3804f8c708592cf0311f83f43d45b96d76d68a8b49d5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "extend_process_path",
+          "is_test": false
+        },
+        {
+          "id": "L207:path_with_tools",
+          "name": "path_with_tools",
+          "line": 207,
+          "end_line": 217,
+          "has_body": true,
+          "signature": "pub fn path_with_tools(app_data: &Path, path: &std::ffi::OsStr) -> OsString",
+          "body_sha256": "c4edcd2b527e6890c62a0e69e7513fbf1e25f7da05ef5dd87d2c5c17f6c874dd",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "path_with_tools",
+          "is_test": false
+        },
+        {
+          "id": "L231:broadcast",
+          "name": "broadcast",
+          "line": 231,
+          "end_line": 233,
+          "has_body": true,
+          "signature": "fn broadcast(&self, e: InstallEvent)",
+          "body_sha256": "c14e25ec0d9df5d737afd8b8714a8c66f977e5e78afa24a4302b6554aebc37a6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "InstallSlot",
+              "line": 230,
+              "trait": null
+            }
+          ],
+          "qualified_name": "InstallSlot::broadcast",
+          "is_test": false
+        },
+        {
+          "id": "L235:finish",
+          "name": "finish",
+          "line": 235,
+          "end_line": 238,
+          "has_body": true,
+          "signature": "fn finish(&self, result: IdeResult<ToolInfo>)",
+          "body_sha256": "80d9152465a42a634a1fd54d9c88c6a87965b2eb9dede7345852d813afaee6cf",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "InstallSlot",
+              "line": 230,
+              "trait": null
+            }
+          ],
+          "qualified_name": "InstallSlot::finish",
+          "is_test": false
+        },
+        {
+          "id": "L250:acquire",
+          "name": "acquire",
+          "line": 250,
+          "end_line": 256,
+          "has_body": true,
+          "signature": "pub(crate) fn acquire(name: &str) -> IdeResult<Self>",
+          "body_sha256": "2013720b332cc5b6c035295027ca3e86d81dd186667bff6c96787bd4c55c3564",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "InstallGuard",
+              "line": 249,
+              "trait": null
+            }
+          ],
+          "qualified_name": "InstallGuard::acquire",
+          "is_test": false
+        },
+        {
+          "id": "L260:drop",
+          "name": "drop",
+          "line": 260,
+          "end_line": 264,
+          "has_body": true,
+          "signature": "fn drop(&mut self)",
+          "body_sha256": "a1bc4219e4425cb1743e674d1fad679cb339e24c435cbf0a82fd6fc303708366",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "InstallGuard",
+              "line": 259,
+              "trait": "Drop"
+            }
+          ],
+          "qualified_name": "InstallGuard::drop",
+          "is_test": false
+        },
+        {
+          "id": "L269:install_slot",
+          "name": "install_slot",
+          "line": 269,
+          "end_line": 285,
+          "has_body": true,
+          "signature": "fn install_slot(name: &str, cancel: &CancellationToken) -> Result<Arc<InstallSlot>, Arc<InstallSlot>>",
+          "body_sha256": "b71b0190a33b6e495cde7c2fcdd4ae8cf2de748f648b8afa85399bc036101491",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "install_slot",
+          "is_test": false
+        },
+        {
+          "id": "L287:release_install_slot",
+          "name": "release_install_slot",
+          "line": 287,
+          "end_line": 295,
+          "has_body": true,
+          "signature": "fn release_install_slot(name: &str, slot: &Arc<InstallSlot>)",
+          "body_sha256": "597a583a4a584b1feea2f1adeb28bde05a85bdee0fe7c51c53a2e9e2b7737626",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "release_install_slot",
+          "is_test": false
+        },
+        {
+          "id": "L299:join_install",
+          "name": "join_install",
+          "line": 299,
+          "end_line": 335,
+          "has_body": true,
+          "signature": "fn join_install(slot: &Arc<InstallSlot>, cancel: &CancellationToken, emit: Emit) -> IdeResult<ToolInfo>",
+          "body_sha256": "c8578a56537734f914c74a6aa25b2f567fc3e2e33dc94fbca09fb9aca5173026",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "join_install",
+          "is_test": false
+        },
+        {
+          "id": "L350:usages",
+          "name": "usages",
+          "line": 350,
+          "end_line": 416,
+          "has_body": true,
+          "signature": "fn usages(langs: &[LanguageConfig]) -> BTreeMap<String, Usage>",
+          "body_sha256": "001904618eed66d97a47b3806ecbd1305fa69dadd099c07b7d90fdcc22cb8590",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "usages",
+          "is_test": false
+        },
+        {
+          "id": "L419:parse_version",
+          "name": "parse_version",
+          "line": 419,
+          "end_line": 432,
+          "has_body": true,
+          "signature": "pub fn parse_version(text: &str) -> Option<String>",
+          "body_sha256": "7cef1c617e88fa5d87a45e4e1bb824e0f1f977356404b572db9fcb24bcc04688",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_version",
+          "is_test": false
+        },
+        {
+          "id": "L435:is_app_execution_alias",
+          "name": "is_app_execution_alias",
+          "line": 435,
+          "end_line": 437,
+          "has_body": true,
+          "signature": "fn is_app_execution_alias(path: &Path) -> bool",
+          "body_sha256": "f93569fd28f82749684ecd01d450a67bf644ccf59c5fd353e8d00e1f16a88ec1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_app_execution_alias",
+          "is_test": false
+        },
+        {
+          "id": "L440:is_bundle",
+          "name": "is_bundle",
+          "line": 440,
+          "end_line": 442,
+          "has_body": true,
+          "signature": "fn is_bundle(command: &str) -> bool",
+          "body_sha256": "a055c4eb85c2d43e441e270dccda24666225641fc5daf71ffcd4fa1ebada1120",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_bundle",
+          "is_test": false
+        },
+        {
+          "id": "L445:managed_bundle",
+          "name": "managed_bundle",
+          "line": 445,
+          "end_line": 453,
+          "has_body": true,
+          "signature": "pub fn managed_bundle(app_data: &Path, name: &str) -> Option<PathBuf>",
+          "body_sha256": "507b74fa402c1d6cb49b66b2815bcbed0df29fb6dd0bdce3cac23f814d12725c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "managed_bundle",
+          "is_test": false
+        },
+        {
+          "id": "L457:managed_npm_plugin",
+          "name": "managed_npm_plugin",
+          "line": 457,
+          "end_line": 461,
+          "has_body": true,
+          "signature": "pub fn managed_npm_plugin(app_data: &Path, name: &str) -> Option<PathBuf>",
+          "body_sha256": "d34dcedd289e31ec484d4c269110e6d5077e1e840ba9409f63c52dffcd7e85dd",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "managed_npm_plugin",
+          "is_test": false
+        },
+        {
+          "id": "L465:npm_plugin_version",
+          "name": "npm_plugin_version",
+          "line": 465,
+          "end_line": 473,
+          "has_body": true,
+          "signature": "fn npm_plugin_version(root: &Path, spec: &ToolSpec) -> Option<(String, bool)>",
+          "body_sha256": "c3a55b2c6234106fe66906ff03a89fd19aec5ee7750ba2fddcfa5b72e5d9c0a8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "npm_plugin_version",
+          "is_test": false
+        },
+        {
+          "id": "L500:new",
+          "name": "new",
+          "line": 500,
+          "end_line": 502,
+          "has_body": true,
+          "signature": "pub fn new(app_data: &Path) -> Self",
+          "body_sha256": "1fb618fa208c5e718597c4bb54b4f180f936baa852b43bcb53ebed17d788b474",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::new",
+          "is_test": false
+        },
+        {
+          "id": "L504:with_paths",
+          "name": "with_paths",
+          "line": 504,
+          "end_line": 522,
+          "has_body": true,
+          "signature": "pub fn with_paths(root: PathBuf, search_path: OsString, platform: Platform) -> Self",
+          "body_sha256": "51738f4270f66cc52f76addebe33b2813e8b0af5604429ac472cacf6fdf013f4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::with_paths",
+          "is_test": false
+        },
+        {
+          "id": "L525:with_downloads",
+          "name": "with_downloads",
+          "line": 525,
+          "end_line": 528,
+          "has_body": true,
+          "signature": "pub fn with_downloads(mut self, downloads: ToolDownloadSettings) -> Self",
+          "body_sha256": "0c8b07161e8d3300bf9fcb331177fccdd18c48df75e5d07abc8f7733420c20c0",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::with_downloads",
+          "is_test": false
+        },
+        {
+          "id": "L531:with_runtime",
+          "name": "with_runtime",
+          "line": 531,
+          "end_line": 535,
+          "has_body": true,
+          "signature": "pub fn with_runtime(mut self, commands: BTreeMap<String, PathBuf>, env: BTreeMap<String, String>) -> Self",
+          "body_sha256": "2028f7ee8a45b4a1f5503e3c1dbe34cba10780c67ff5155b1fe9d6eda321616d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::with_runtime",
+          "is_test": false
+        },
+        {
+          "id": "L537:for_method",
+          "name": "for_method",
+          "line": 537,
+          "end_line": 556,
+          "has_body": true,
+          "signature": "fn for_method(&self, method: Method) -> Self",
+          "body_sha256": "a11808db361646811b9ab72b8a098b69626b24f570bf0c23f6eda48c1a5b69bd",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::for_method",
+          "is_test": false
+        },
+        {
+          "id": "L559:with_custom_paths",
+          "name": "with_custom_paths",
+          "line": 559,
+          "end_line": 562,
+          "has_body": true,
+          "signature": "pub fn with_custom_paths(mut self, custom: BTreeMap<String, PathBuf>) -> Self",
+          "body_sha256": "14c9a60c7a68b3a7435a1c9db94e312cd58dc15c0f048ddb2e9dad89dcca7829",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::with_custom_paths",
+          "is_test": false
+        },
+        {
+          "id": "L565:with_found_paths",
+          "name": "with_found_paths",
+          "line": 565,
+          "end_line": 568,
+          "has_body": true,
+          "signature": "pub fn with_found_paths(mut self, found: BTreeMap<String, PathBuf>) -> Self",
+          "body_sha256": "4a8a07817b3feccd1161995c8c4e7be7a662e286d78e50de7f7f49198a46e2e6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::with_found_paths",
+          "is_test": false
+        },
+        {
+          "id": "L571:with_work_dir",
+          "name": "with_work_dir",
+          "line": 571,
+          "end_line": 574,
+          "has_body": true,
+          "signature": "pub fn with_work_dir(mut self, dir: Option<PathBuf>) -> Self",
+          "body_sha256": "b230e332ad36fa822f1ca10ca44b48b2bcd76f5474d06346cbbce3b136e7b5ef",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::with_work_dir",
+          "is_test": false
+        },
+        {
+          "id": "L576:root",
+          "name": "root",
+          "line": 576,
+          "end_line": 578,
+          "has_body": true,
+          "signature": "pub fn root(&self) -> &Path",
+          "body_sha256": "e61fe205315d222706c3dd6a6c3496cd8db9a04c8551d8f15a3970b614e9fad6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::root",
+          "is_test": false
+        },
+        {
+          "id": "L580:http",
+          "name": "http",
+          "line": 580,
+          "end_line": 582,
+          "has_body": true,
+          "signature": "pub(crate) fn http(&self) -> IdeResult<Http>",
+          "body_sha256": "b04fe306e938a528d222eb2570e4e33025a86d3be745ce0c51521f024de6e1ed",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::http",
+          "is_test": false
+        },
+        {
+          "id": "L585:command_in_project",
+          "name": "command_in_project",
+          "line": 585,
+          "end_line": 591,
+          "has_body": true,
+          "signature": "fn command_in_project(&self, program: impl AsRef<std::ffi::OsStr>) -> Command",
+          "body_sha256": "bb356dae947f433df019f2662d423fe56e8d838605f285aba9c7b463f12f60a6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::command_in_project",
+          "is_test": false
+        },
+        {
+          "id": "L593:which",
+          "name": "which",
+          "line": 593,
+          "end_line": 598,
+          "has_body": true,
+          "signature": "fn which(&self, cmd: &str) -> Option<PathBuf>",
+          "body_sha256": "8da435ecdca12bb6c61b51d3f7f748af2caca6134a45e7cd47434b015397986c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::which",
+          "is_test": false
+        },
+        {
+          "id": "L600:which_any",
+          "name": "which_any",
+          "line": 600,
+          "end_line": 602,
+          "has_body": true,
+          "signature": "fn which_any(&self, cmds: &[&str]) -> Option<PathBuf>",
+          "body_sha256": "704ec355468d873535d31c775f21c3eeb58416222c1401bb5e6d0a299c139a82",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::which_any",
+          "is_test": false
+        },
+        {
+          "id": "L604:command",
+          "name": "command",
+          "line": 604,
+          "end_line": 608,
+          "has_body": true,
+          "signature": "fn command(&self, program: impl AsRef<std::ffi::OsStr>) -> Command",
+          "body_sha256": "7c02ca67174c3c522aa2587438fba985dc98209f53e4d0e68966f050d88188c3",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::command",
+          "is_test": false
+        },
+        {
+          "id": "L614:python_command",
+          "name": "python_command",
+          "line": 614,
+          "end_line": 621,
+          "has_body": true,
+          "signature": "fn python_command(&self, python: impl AsRef<std::ffi::OsStr>) -> Command",
+          "body_sha256": "05dec57a9db24e0cc1ba7ff0e48b5985b60df0d66cb67ab07005fab436b64296",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::python_command",
+          "is_test": false
+        },
+        {
+          "id": "L627:python",
+          "name": "python",
+          "line": 627,
+          "end_line": 652,
+          "has_body": true,
+          "signature": "fn python(&self) -> Option<PathBuf>",
+          "body_sha256": "6340edb0c4234b112990b48be54017718b8cb9194dcc2574b989eb3e2c6e10e8",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::python",
+          "is_test": false
+        },
+        {
+          "id": "L655:exe_in",
+          "name": "exe_in",
+          "line": 655,
+          "end_line": 662,
+          "has_body": true,
+          "signature": "fn exe_in(&self, dir: &Path, cmd: &str) -> Option<PathBuf>",
+          "body_sha256": "0444cc2bd574d6f154c52ecda6e74d0aaddcc13f87af935f9d9db5994d343be4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::exe_in",
+          "is_test": false
+        },
+        {
+          "id": "L664:manifest",
+          "name": "manifest",
+          "line": 664,
+          "end_line": 668,
+          "has_body": true,
+          "signature": "fn manifest(&self, name: &str) -> Option<Manifest>",
+          "body_sha256": "20f5779f63b9456871ad67c951abd7ae1552293fc5c01091df81200cb5c6989a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::manifest",
+          "is_test": false
+        },
+        {
+          "id": "L670:write_manifest",
+          "name": "write_manifest",
+          "line": 670,
+          "end_line": 675,
+          "has_body": true,
+          "signature": "fn write_manifest(&self, name: &str, m: &Manifest) -> IdeResult<()>",
+          "body_sha256": "7cfbd638e28dd0be90b6aecc49c150a1d206839a4291d7399c89ee4b02ff053c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::write_manifest",
+          "is_test": false
+        },
+        {
+          "id": "L677:npm_package_version",
+          "name": "npm_package_version",
+          "line": 677,
+          "end_line": 682,
+          "has_body": true,
+          "signature": "fn npm_package_version(&self, pkg: &str) -> Option<String>",
+          "body_sha256": "d4fe8af827bdf8dcd8dd5776e979a4568d3d159841d4a41a69b333202da26aa0",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::npm_package_version",
+          "is_test": false
+        },
+        {
+          "id": "L685:npm_dependency_in_use",
+          "name": "npm_dependency_in_use",
+          "line": 685,
+          "end_line": 693,
+          "has_body": true,
+          "signature": "fn npm_dependency_in_use(&self, tool: &str, package: &str) -> bool",
+          "body_sha256": "957545e9f6a99a25c59b477c5cac9916a15d959611dfaebce7291a387531ccc9",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::npm_dependency_in_use",
+          "is_test": false
+        },
+        {
+          "id": "L695:query_version",
+          "name": "query_version",
+          "line": 695,
+          "end_line": 706,
+          "has_body": true,
+          "signature": "fn query_version(&self, spec: &ToolSpec, found: &Path) -> Option<String>",
+          "body_sha256": "7a190ef292d069dfe2488fff2ef7f9e1df9d7248c78d8d2e75e3343f355a8059",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::query_version",
+          "is_test": false
+        },
+        {
+          "id": "L710:install_method",
+          "name": "install_method",
+          "line": 710,
+          "end_line": 716,
+          "has_body": true,
+          "signature": "fn install_method(&self, spec: &ToolSpec) -> Method",
+          "body_sha256": "fc6528e7a38f671e1b4005ed91c34db1ac098f69ce8d702a67643b754e12fc9b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::install_method",
+          "is_test": false
+        },
+        {
+          "id": "L720:method_label",
+          "name": "method_label",
+          "line": 720,
+          "end_line": 725,
+          "has_body": true,
+          "signature": "fn method_label(&self, method: Method) -> &'static str",
+          "body_sha256": "66cbf09e84543ac138f9411f9ce8827600b99f16199d0fafba6f34ce187b05e7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::method_label",
+          "is_test": false
+        },
+        {
+          "id": "L728:unavailable_reason",
+          "name": "unavailable_reason",
+          "line": 728,
+          "end_line": 731,
+          "has_body": true,
+          "signature": "fn unavailable_reason(&self, spec: &ToolSpec) -> Option<String>",
+          "body_sha256": "e0bf1ca7ac42ac6d7401735526024ac2efea66c018539cbeec4e15e48e5c0e42",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::unavailable_reason",
+          "is_test": false
+        },
+        {
+          "id": "L734:method_missing",
+          "name": "method_missing",
+          "line": 734,
+          "end_line": 768,
+          "has_body": true,
+          "signature": "fn method_missing(&self, method: Method) -> Option<String>",
+          "body_sha256": "5b2414d32ef137feaa1e33137ca87a556cd8e60cb6d47d0aeeede54fea55c9bf",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::method_missing",
+          "is_test": false
+        },
+        {
+          "id": "L770:info_for",
+          "name": "info_for",
+          "line": 770,
+          "end_line": 775,
+          "has_body": true,
+          "signature": "fn info_for(&self, name: &str, usage: Option<&Usage>) -> Option<ToolInfo>",
+          "body_sha256": "fda5c49fe225906b97c2b60299f28109d1a2d73a6b215bb1137b20cd3ecaf7cb",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::info_for",
+          "is_test": false
+        },
+        {
+          "id": "L777:info_for_runtime",
+          "name": "info_for_runtime",
+          "line": 777,
+          "end_line": 834,
+          "has_body": true,
+          "signature": "fn info_for_runtime(&self, name: &str, usage: Option<&Usage>) -> Option<ToolInfo>",
+          "body_sha256": "b0f02fea391371dfe68e900599ed6fcb85eeecb6647025df0e2e9a96f2a68cce",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::info_for_runtime",
+          "is_test": false
+        },
+        {
+          "id": "L837:apply_custom",
+          "name": "apply_custom",
+          "line": 837,
+          "end_line": 859,
+          "has_body": true,
+          "signature": "fn apply_custom(&self, mut info: ToolInfo, spec: Option<&ToolSpec>) -> ToolInfo",
+          "body_sha256": "c16d0b99dffec55317934cb799a8be9e5e465eb04f76293e49ec9ee06e2598b9",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::apply_custom",
+          "is_test": false
+        },
+        {
+          "id": "L861:detect",
+          "name": "detect",
+          "line": 861,
+          "end_line": 947,
+          "has_body": true,
+          "signature": "fn detect(&self, spec: &ToolSpec) -> (ToolStatus, Option<PathBuf>, Option<String>)",
+          "body_sha256": "e94e6a9a2374d67e114f76c7872e88eb8d15c3605fe09349f07911fbc4df7624",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::detect",
+          "is_test": false
+        },
+        {
+          "id": "L951:list",
+          "name": "list",
+          "line": 951,
+          "end_line": 977,
+          "has_body": true,
+          "signature": "pub fn list(&self, langs: &[LanguageConfig]) -> Vec<ToolInfo>",
+          "body_sha256": "c992c9736d0b07312e9f2412ffdd565a5560075cc73658ae55dba96d09514ff7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::list",
+          "is_test": false
+        },
+        {
+          "id": "L979:info",
+          "name": "info",
+          "line": 979,
+          "end_line": 982,
+          "has_body": true,
+          "signature": "pub fn info(&self, name: &str, langs: &[LanguageConfig]) -> IdeResult<ToolInfo>",
+          "body_sha256": "9ab887555c5a77f3043c610f4eeec78c22d335b34357e8ac42dc15cf13fab84f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::info",
+          "is_test": false
+        },
+        {
+          "id": "L988:install",
+          "name": "install",
+          "line": 988,
+          "end_line": 999,
+          "has_body": true,
+          "signature": "pub fn install(\n        &self,\n        name: &str,\n        langs: &[LanguageConfig],\n        cancel: &CancellationToken,\n        emit: Emit,\n    ) -> IdeResult<ToolInfo>",
+          "body_sha256": "865ae9f71825ab3f331012ee7918e8e01b8bac7857ccf449f5b79554034045f5",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::install",
+          "is_test": false
+        },
+        {
+          "id": "L1001:install_for_runtime",
+          "name": "install_for_runtime",
+          "line": 1001,
+          "end_line": 1073,
+          "has_body": true,
+          "signature": "fn install_for_runtime(\n        &self,\n        name: &str,\n        langs: &[LanguageConfig],\n        cancel: &CancellationToken,\n        emit: Emit,\n    ) -> IdeResult<ToolInfo>",
+          "body_sha256": "561cf8608bbc7e6a2c8154a714f82fd3af60b5f78bece5ad8cd7465ea6b0dd55",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::install_for_runtime",
+          "is_test": false
+        },
+        {
+          "id": "L1075:npm_manager",
+          "name": "npm_manager",
+          "line": 1075,
+          "end_line": 1084,
+          "has_body": true,
+          "signature": "fn npm_manager(&self) -> IdeResult<(PathBuf, bool)>",
+          "body_sha256": "d6e18caacb8d570be4ff91aea23b71b20daabf76f62682f6efb119006c0a7b49",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::npm_manager",
+          "is_test": false
+        },
+        {
+          "id": "L1086:ensure_package_json",
+          "name": "ensure_package_json",
+          "line": 1086,
+          "end_line": 1092,
+          "has_body": true,
+          "signature": "fn ensure_package_json(&self) -> IdeResult<()>",
+          "body_sha256": "6d16b411f4d6104001c62afa5e2023ded96c312c5e0657c648361b990b52b2c4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::ensure_package_json",
+          "is_test": false
+        },
+        {
+          "id": "L1094:install_npm",
+          "name": "install_npm",
+          "line": 1094,
+          "end_line": 1120,
+          "has_body": true,
+          "signature": "fn install_npm(&self, packages: &[&str], cancel: &CancellationToken, emit: Emit) -> IdeResult<()>",
+          "body_sha256": "67a2c4118b111a51dbb8e8a45dc502e6ae0075ab7fe83b822ddb3d75ddf415c8",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::install_npm",
+          "is_test": false
+        },
+        {
+          "id": "L1122:install_go",
+          "name": "install_go",
+          "line": 1122,
+          "end_line": 1146,
+          "has_body": true,
+          "signature": "fn install_go(&self, spec: &ToolSpec, module: &str, cancel: &CancellationToken, emit: Emit) -> IdeResult<()>",
+          "body_sha256": "20cb5d748b9807cc8b1f149fe80b8c3a0f4e54c7246bfa5ec4c7e5a84450b656",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::install_go",
+          "is_test": false
+        },
+        {
+          "id": "L1149:gem_bin_dirs",
+          "name": "gem_bin_dirs",
+          "line": 1149,
+          "end_line": 1157,
+          "has_body": true,
+          "signature": "fn gem_bin_dirs(&self) -> Vec<PathBuf>",
+          "body_sha256": "71fea069f80dfdaa3871071278d21d33470726099d5446d5c1facb002829ad7e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::gem_bin_dirs",
+          "is_test": false
+        },
+        {
+          "id": "L1160:gem_executable",
+          "name": "gem_executable",
+          "line": 1160,
+          "end_line": 1162,
+          "has_body": true,
+          "signature": "fn gem_executable(&self, cmd: &str) -> Option<PathBuf>",
+          "body_sha256": "da10e12a6b53251469b28650b0b2fad58d2a502f77bd9be114d35254e7080b64",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::gem_executable",
+          "is_test": false
+        },
+        {
+          "id": "L1165:install_gem_active",
+          "name": "install_gem_active",
+          "line": 1165,
+          "end_line": 1181,
+          "has_body": true,
+          "signature": "fn install_gem_active(&self, gem: &str, cancel: &CancellationToken, emit: Emit) -> IdeResult<()>",
+          "body_sha256": "aa8bca9a4589d483f7544edca971c7e209687e8fbd32ee6a334fa0fd15c6e693",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::install_gem_active",
+          "is_test": false
+        },
+        {
+          "id": "L1183:install_gem",
+          "name": "install_gem",
+          "line": 1183,
+          "end_line": 1215,
+          "has_body": true,
+          "signature": "fn install_gem(&self, spec: &ToolSpec, gem: &str, cancel: &CancellationToken, emit: Emit) -> IdeResult<()>",
+          "body_sha256": "e030dd6e25a35a2ceedffd7de3b6e8fca1d57b9c9143703cd7ff6d23f31e62a3",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::install_gem",
+          "is_test": false
+        },
+        {
+          "id": "L1217:install_dotnet_tool",
+          "name": "install_dotnet_tool",
+          "line": 1217,
+          "end_line": 1265,
+          "has_body": true,
+          "signature": "fn install_dotnet_tool(\n        &self,\n        spec: &ToolSpec,\n        package: &str,\n        cancel: &CancellationToken,\n        emit: Emit,\n    ) -> IdeResult<()>",
+          "body_sha256": "e7406216bf07abdd87bdf8d2e46a1e187c70561b3594a86e99bc37a037f5b73a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::install_dotnet_tool",
+          "is_test": false
+        },
+        {
+          "id": "L1269:dotnet_tool_version",
+          "name": "dotnet_tool_version",
+          "line": 1269,
+          "end_line": 1318,
+          "has_body": true,
+          "signature": "fn dotnet_tool_version(\n        &self,\n        spec: &ToolSpec,\n        package: &str,\n        dotnet: &Path,\n        cancel: &CancellationToken,\n        emit: Emit,\n    ) -> IdeResult<Option<String>>",
+          "body_sha256": "4b829a104ab954e38fa115c2aa9b2af18bd76b9399306a1d82977f5783fa95b6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::dotnet_tool_version",
+          "is_test": false
+        },
+        {
+          "id": "L1321:dotnet_root",
+          "name": "dotnet_root",
+          "line": 1321,
+          "end_line": 1328,
+          "has_body": true,
+          "signature": "fn dotnet_root(&self, dotnet: &Path) -> Option<PathBuf>",
+          "body_sha256": "1807d123e7013bf224cbcb26398b3e3693ba1c103c7e5a48c8484a218e03e51a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::dotnet_root",
+          "is_test": false
+        },
+        {
+          "id": "L1330:install_venv",
+          "name": "install_venv",
+          "line": 1330,
+          "end_line": 1365,
+          "has_body": true,
+          "signature": "fn install_venv(&self, spec: &ToolSpec, package: &str, cancel: &CancellationToken, emit: Emit) -> IdeResult<()>",
+          "body_sha256": "faebb68a2d3362519b0ceb0701ec10c30c6765acf78d216368e7970a25c36cbf",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::install_venv",
+          "is_test": false
+        },
+        {
+          "id": "L1367:install_pip_user",
+          "name": "install_pip_user",
+          "line": 1367,
+          "end_line": 1392,
+          "has_body": true,
+          "signature": "fn install_pip_user(&self, package: &str, cancel: &CancellationToken, emit: Emit) -> IdeResult<()>",
+          "body_sha256": "558298678f528f52ece77942f54bbf18363644e559a5364e4b40aef39f9785c2",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::install_pip_user",
+          "is_test": false
+        },
+        {
+          "id": "L1397:pip_command",
+          "name": "pip_command",
+          "line": 1397,
+          "end_line": 1428,
+          "has_body": true,
+          "signature": "fn pip_command(&self, python: PathBuf, emit: Emit) -> Command",
+          "body_sha256": "2678f2e7bc7d38cff2afdccb0b7a852c63aade3be2b356ac53c007c32fffe7a8",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::pip_command",
+          "is_test": false
+        },
+        {
+          "id": "L1432:install_pip_target",
+          "name": "install_pip_target",
+          "line": 1432,
+          "end_line": 1460,
+          "has_body": true,
+          "signature": "fn install_pip_target(\n        &self,\n        spec: &ToolSpec,\n        package: &str,\n        cancel: &CancellationToken,\n        emit: Emit,\n    ) -> IdeResult<()>",
+          "body_sha256": "47f8506206c9092d63685792e68d6a0d4a9cbb92bb8d7b9c654bb0b4b225cce1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::install_pip_target",
+          "is_test": false
+        },
+        {
+          "id": "L1462:resolve_release",
+          "name": "resolve_release",
+          "line": 1462,
+          "end_line": 1512,
+          "has_body": true,
+          "signature": "fn resolve_release(\n        &self,\n        http: &Http,\n        source: ReleaseSource,\n        assets: &[platform::AssetRule],\n        cancel: &CancellationToken,\n    ) -> IdeResult<sources::Download>",
+          "body_sha256": "27c309bd4fcbc96dfda2752ad40b3f08691bcaf8cfb731f8bdbf2bc3d2289744",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::resolve_release",
+          "is_test": false
+        },
+        {
+          "id": "L1514:resolve_github_release",
+          "name": "resolve_github_release",
+          "line": 1514,
+          "end_line": 1542,
+          "has_body": true,
+          "signature": "fn resolve_github_release(\n        &self,\n        http: &Http,\n        repo: &str,\n        tag: Option<&str>,\n        assets: &[platform::AssetRule],\n        cancel: &CancellationToken,\n    ) -> IdeResult<sources::Download>",
+          "body_sha256": "701590dd604f217f4235cd7a79b1154c7866d0506a612b2488b865e1f8b346a4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::resolve_github_release",
+          "is_test": false
+        },
+        {
+          "id": "L1545:resolve_github_web",
+          "name": "resolve_github_web",
+          "line": 1545,
+          "end_line": 1569,
+          "has_body": true,
+          "signature": "fn resolve_github_web(\n        &self,\n        http: &Http,\n        repo: &str,\n        tag: Option<&str>,\n        assets: &[platform::AssetRule],\n        cancel: &CancellationToken,\n    ) -> IdeResult<sources::Download>",
+          "body_sha256": "60b14282bb2ab6c7d728d3d2cefcf988a7f8d4be297d88ce93baab75d933a3b4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::resolve_github_web",
+          "is_test": false
+        },
+        {
+          "id": "L1571:install_release",
+          "name": "install_release",
+          "line": 1571,
+          "end_line": 1594,
+          "has_body": true,
+          "signature": "fn install_release(\n        &self,\n        spec: &ToolSpec,\n        source: ReleaseSource,\n        assets: &[platform::AssetRule],\n        locate: &[&str],\n        cancel: &CancellationToken,\n        emit: Emit,\n    ) -> IdeResult<()>",
+          "body_sha256": "d50510956792634c24e74afc4a009c1e70895eb929298523cbc3e5eddbdabb27",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::install_release",
+          "is_test": false
+        },
+        {
+          "id": "L1597:download_and_unpack",
+          "name": "download_and_unpack",
+          "line": 1597,
+          "end_line": 1666,
+          "has_body": true,
+          "signature": "#[allow(clippy::too_many_arguments)]\n    fn download_and_unpack(\n        &self,\n        spec: &ToolSpec,\n        http: &Http,\n        dl: &sources::Download,\n        locate: &[&str],\n        staging: &Path,\n        cancel: &CancellationToken,\n        emit: Emit,\n    ) -> IdeResult<()>",
+          "body_sha256": "2cd65610de695959587f40583293a64a1513a4257aa09d7e3407f33ea5cc5649",
+          "attributes": [
+            "[allow(clippy::too_many_arguments)]"
+          ],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::download_and_unpack",
+          "is_test": false
+        },
+        {
+          "id": "L1671:updates",
+          "name": "updates",
+          "line": 1671,
+          "end_line": 1701,
+          "has_body": true,
+          "signature": "pub fn updates(&self, cancel: &CancellationToken) -> IdeResult<Vec<ToolUpdate>>",
+          "body_sha256": "3b467d4452d2785de96a91a608e90a698b5ee40c110248bc8c24be2bea02637d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::updates",
+          "is_test": false
+        },
+        {
+          "id": "L1705:installed_version",
+          "name": "installed_version",
+          "line": 1705,
+          "end_line": 1715,
+          "has_body": true,
+          "signature": "fn installed_version(&self, spec: &ToolSpec, method: Method) -> Option<String>",
+          "body_sha256": "af1734edc5182abcabf74ec81b8fa395ed622b2896e375c077ef107584d706ea",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::installed_version",
+          "is_test": false
+        },
+        {
+          "id": "L1718:latest_version",
+          "name": "latest_version",
+          "line": 1718,
+          "end_line": 1751,
+          "has_body": true,
+          "signature": "fn latest_version(&self, method: Method, cancel: &CancellationToken) -> IdeResult<Option<String>>",
+          "body_sha256": "0269c613f531eb4009e50d393a37fe09d18a599008f549b2e7cb3095147897a3",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::latest_version",
+          "is_test": false
+        },
+        {
+          "id": "L1754:uninstall",
+          "name": "uninstall",
+          "line": 1754,
+          "end_line": 1759,
+          "has_body": true,
+          "signature": "pub fn uninstall(&self, name: &str, langs: &[LanguageConfig]) -> IdeResult<ToolInfo>",
+          "body_sha256": "7910419ec449acd298a06ccbf339784c2a82b1f8017522c031cc9c48947c688b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::uninstall",
+          "is_test": false
+        },
+        {
+          "id": "L1761:uninstall_for_runtime",
+          "name": "uninstall_for_runtime",
+          "line": 1761,
+          "end_line": 1840,
+          "has_body": true,
+          "signature": "fn uninstall_for_runtime(&self, name: &str, langs: &[LanguageConfig]) -> IdeResult<ToolInfo>",
+          "body_sha256": "ba2652d7d00d2e86f63bf9e68298e73a7eae325dedd43638316189f33a2c24ca",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Tools",
+              "line": 498,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Tools::uninstall_for_runtime",
+          "is_test": false
+        },
+        {
+          "id": "L1849:fetch_verified",
+          "name": "fetch_verified",
+          "line": 1849,
+          "end_line": 1903,
+          "has_body": true,
+          "signature": "fn fetch_verified(\n    downloads: &ToolDownloadSettings,\n    http: &Http,\n    dl: &sources::Download,\n    staging: &Path,\n    cancel: &CancellationToken,\n    emit: Emit,\n) -> IdeResult<PathBuf>",
+          "body_sha256": "bad32848abb46c7cf83b33ec026e13e0ca2fd1855e05ad30be31603148fff5ac",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "fetch_verified",
+          "is_test": false
+        },
+        {
+          "id": "L1909:expected_sha256",
+          "name": "expected_sha256",
+          "line": 1909,
+          "end_line": 1919,
+          "has_body": true,
+          "signature": "fn expected_sha256(http: &Http, dl: &sources::Download, cancel: &CancellationToken) -> IdeResult<Option<String>>",
+          "body_sha256": "48652e0dbe64480552e2710a55a715fdb4990da5219f3cc288b303670ec9c4be",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "expected_sha256",
+          "is_test": false
+        },
+        {
+          "id": "L1923:check_sha256",
+          "name": "check_sha256",
+          "line": 1923,
+          "end_line": 1949,
+          "has_body": true,
+          "signature": "fn check_sha256(\n    archive: &Path,\n    dl: &sources::Download,\n    expected: Option<&str>,\n    via_mirror: bool,\n    emit: Emit,\n) -> IdeResult<()>",
+          "body_sha256": "08eb159e90a0391baad36ae1395bb62bb66b78918578d22546c1159991586cbd",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "check_sha256",
+          "is_test": false
+        },
+        {
+          "id": "L1954:put_in_place",
+          "name": "put_in_place",
+          "line": 1954,
+          "end_line": 1969,
+          "has_body": true,
+          "signature": "fn put_in_place(pkg: &Path, dest: &Path, aside: &Path, cancel: &CancellationToken) -> IdeResult<()>",
+          "body_sha256": "e955ae1dcbd3092dccb9df12dfd8eaaa054aa75d70c2e7e8b3ca703a6a91dc52",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "put_in_place",
+          "is_test": false
+        },
+        {
+          "id": "L1971:clear_quarantine",
+          "name": "clear_quarantine",
+          "line": 1971,
+          "end_line": 1978,
+          "has_body": true,
+          "signature": "fn clear_quarantine(dir: &Path)",
+          "body_sha256": "6b38b496378cf7e7650f810790d6e0ee288c86bbfd14257c9cc61f2a1f25f22e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "clear_quarantine",
+          "is_test": false
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L18:archive",
+          "name": "archive",
+          "kind": "mod",
+          "line": 18,
+          "end_line": 18,
+          "attributes": [],
+          "signature": "pub mod archive",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "archive",
+          "is_test": false
+        },
+        {
+          "id": "L19:bundled",
+          "name": "bundled",
+          "kind": "mod",
+          "line": 19,
+          "end_line": 19,
+          "attributes": [],
+          "signature": "mod bundled",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "bundled",
+          "is_test": false
+        },
+        {
+          "id": "L20:dotnet",
+          "name": "dotnet",
+          "kind": "mod",
+          "line": 20,
+          "end_line": 20,
+          "attributes": [],
+          "signature": "mod dotnet",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "dotnet",
+          "is_test": false
+        },
+        {
+          "id": "L21:formatter",
+          "name": "formatter",
+          "kind": "mod",
+          "line": 21,
+          "end_line": 21,
+          "attributes": [],
+          "signature": "pub mod formatter",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "formatter",
+          "is_test": false
+        },
+        {
+          "id": "L22:jdk",
+          "name": "jdk",
+          "kind": "mod",
+          "line": 22,
+          "end_line": 22,
+          "attributes": [],
+          "signature": "pub mod jdk",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "jdk",
+          "is_test": false
+        },
+        {
+          "id": "L23:mirror",
+          "name": "mirror",
+          "kind": "mod",
+          "line": 23,
+          "end_line": 23,
+          "attributes": [],
+          "signature": "pub mod mirror",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "mirror",
+          "is_test": false
+        },
+        {
+          "id": "L24:moved_venv",
+          "name": "moved_venv",
+          "kind": "mod",
+          "line": 24,
+          "end_line": 24,
+          "attributes": [],
+          "signature": "mod moved_venv",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "moved_venv",
+          "is_test": false
+        },
+        {
+          "id": "L25:platform",
+          "name": "platform",
+          "kind": "mod",
+          "line": 25,
+          "end_line": 25,
+          "attributes": [],
+          "signature": "pub mod platform",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "platform",
+          "is_test": false
+        },
+        {
+          "id": "L27:portable_update",
+          "name": "portable_update",
+          "kind": "mod",
+          "line": 27,
+          "end_line": 27,
+          "attributes": [
+            "[cfg(any(windows,test))]"
+          ],
+          "signature": "#[cfg(any(windows, test))]\npub mod portable_update",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "portable_update",
+          "is_test": true
+        },
+        {
+          "id": "L28:process",
+          "name": "process",
+          "kind": "mod",
+          "line": 28,
+          "end_line": 28,
+          "attributes": [],
+          "signature": "mod process",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "process",
+          "is_test": false
+        },
+        {
+          "id": "L29:registry",
+          "name": "registry",
+          "kind": "mod",
+          "line": 29,
+          "end_line": 29,
+          "attributes": [],
+          "signature": "pub mod registry",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "registry",
+          "is_test": false
+        },
+        {
+          "id": "L30:server",
+          "name": "server",
+          "kind": "mod",
+          "line": 30,
+          "end_line": 30,
+          "attributes": [],
+          "signature": "pub mod server",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "server",
+          "is_test": false
+        },
+        {
+          "id": "L31:sources",
+          "name": "sources",
+          "kind": "mod",
+          "line": 31,
+          "end_line": 31,
+          "attributes": [],
+          "signature": "pub mod sources",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "sources",
+          "is_test": false
+        },
+        {
+          "id": "L61:ToolStatus",
+          "name": "ToolStatus",
+          "kind": "enum",
+          "line": 61,
+          "end_line": 69,
+          "attributes": [
+            "[derive(Clone,Copy,Debug,PartialEq,Eq,Serialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub enum ToolStatus",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "ToolStatus",
+          "is_test": false
+        },
+        {
+          "id": "L74:ToolInfo",
+          "name": "ToolInfo",
+          "kind": "struct",
+          "line": 74,
+          "end_line": 108,
+          "attributes": [
+            "[derive(Clone,Debug,Serialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, Serialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct ToolInfo",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "ToolInfo",
+          "is_test": false
+        },
+        {
+          "id": "L113:InstallEvent",
+          "name": "InstallEvent",
+          "kind": "enum",
+          "line": 113,
+          "end_line": 118,
+          "attributes": [
+            "[derive(Clone,Debug,Serialize,Type)]",
+            "[serde(tag=\"type\",rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, Serialize, Type)]\n#[serde(tag = \"type\", rename_all = \"camelCase\")]\npub enum InstallEvent",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "InstallEvent",
+          "is_test": false
+        },
+        {
+          "id": "L123:ToolUpdate",
+          "name": "ToolUpdate",
+          "kind": "struct",
+          "line": 123,
+          "end_line": 129,
+          "attributes": [
+            "[derive(Clone,Debug,PartialEq,Serialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, PartialEq, Serialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct ToolUpdate",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "ToolUpdate",
+          "is_test": false
+        },
+        {
+          "id": "L132:Manifest",
+          "name": "Manifest",
+          "kind": "struct",
+          "line": 132,
+          "end_line": 135,
+          "attributes": [
+            "[derive(Serialize,Deserialize)]"
+          ],
+          "signature": "#[derive(Serialize, Deserialize)]\nstruct Manifest",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Manifest",
+          "is_test": false
+        },
+        {
+          "id": "L137:MANIFEST",
+          "name": "MANIFEST",
+          "kind": "const",
+          "line": 137,
+          "end_line": 137,
+          "attributes": [],
+          "signature": "const MANIFEST: &str = \".openidea-tool.json\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MANIFEST",
+          "is_test": false
+        },
+        {
+          "id": "L224:InstallSlot",
+          "name": "InstallSlot",
+          "kind": "struct",
+          "line": 224,
+          "end_line": 228,
+          "attributes": [],
+          "signature": "struct InstallSlot",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "InstallSlot",
+          "is_test": false
+        },
+        {
+          "id": "L241:INSTALLING",
+          "name": "INSTALLING",
+          "kind": "static",
+          "line": 241,
+          "end_line": 241,
+          "attributes": [],
+          "signature": "static INSTALLING: Mutex<Option<HashMap<String, Arc<InstallSlot>>>> = Mutex::new(None)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "INSTALLING",
+          "is_test": false
+        },
+        {
+          "id": "L245:EXCLUSIVE",
+          "name": "EXCLUSIVE",
+          "kind": "static",
+          "line": 245,
+          "end_line": 245,
+          "attributes": [],
+          "signature": "static EXCLUSIVE: Mutex<Option<HashSet<String>>> = Mutex::new(None)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "EXCLUSIVE",
+          "is_test": false
+        },
+        {
+          "id": "L247:InstallGuard",
+          "name": "InstallGuard",
+          "kind": "struct",
+          "line": 247,
+          "end_line": 247,
+          "attributes": [],
+          "signature": "pub(crate) struct InstallGuard(String)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "InstallGuard",
+          "is_test": false
+        },
+        {
+          "id": "L339:Usage",
+          "name": "Usage",
+          "kind": "struct",
+          "line": 339,
+          "end_line": 348,
+          "attributes": [
+            "[derive(Default)]"
+          ],
+          "signature": "#[derive(Default)]\nstruct Usage",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Usage",
+          "is_test": false
+        },
+        {
+          "id": "L477:Tools",
+          "name": "Tools",
+          "kind": "struct",
+          "line": 477,
+          "end_line": 496,
+          "attributes": [
+            "[derive(Clone)]"
+          ],
+          "signature": "#[derive(Clone)]\npub struct Tools",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Tools",
+          "is_test": false
+        },
+        {
+          "id": "L1981:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 1981,
+          "end_line": 1981,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Language server / debug adapter installer.",
+          "sha256": "5b77ac073c6163822323b5c6f4842726315fe8d48df4c16f33bdfc3e90865867"
+        },
+        {
+          "id": 2,
+          "line": 2,
+          "end_line": 2,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 3,
+          "line": 3,
+          "end_line": 3,
+          "kind": "line",
+          "text": "//! A registry of installable tools keyed by the server / adapter `name` used",
+          "sha256": "95a74f81f4b5a8786562527fcbb7e859f6628fd474b591b8a67e521a332f05de"
+        },
+        {
+          "id": 4,
+          "line": 4,
+          "end_line": 4,
+          "kind": "line",
+          "text": "//! in `languages/*.toml`, detection (managed tools dir, then `PATH`), and",
+          "sha256": "70823669727b782043dd4894e2baa5a2b7eed425b944896c4799606235ce5a01"
+        },
+        {
+          "id": 5,
+          "line": 5,
+          "end_line": 5,
+          "kind": "line",
+          "text": "//! installers that never need `sudo`: everything goes to",
+          "sha256": "5ed38261263f27131c66fc91b957e3d7126f2651c88067175a71985990461219"
+        },
+        {
+          "id": 6,
+          "line": 6,
+          "end_line": 6,
+          "kind": "line",
+          "text": "//! `<app-data>/tools/<name>/` (npm packages to `<app-data>/tools/node_modules`),",
+          "sha256": "29f824e9116bac28e3c39d086814c4fdd2ad35506051b4ee8b4d84d78fcff1f9"
+        },
+        {
+          "id": 7,
+          "line": 7,
+          "end_line": 7,
+          "kind": "line",
+          "text": "//! except toolchain-managed components (`rustup component`, `pip --user`).",
+          "sha256": "3eec604d9744f60d62f0b93b68c7fbccb4c96b07b51041695e3bea29be5f1864"
+        },
+        {
+          "id": 8,
+          "line": 8,
+          "end_line": 8,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 9,
+          "line": 9,
+          "end_line": 9,
+          "kind": "line",
+          "text": "//! Language servers find managed tools once [`extend_process_path`] has put",
+          "sha256": "0b90d56ad75e1ff0b0d81163a19d504e5b98446fc1a6d02964367664ecdd2102"
+        },
+        {
+          "id": 10,
+          "line": 10,
+          "end_line": 10,
+          "kind": "line",
+          "text": "//! [`tools_bin_dirs`] on the process `PATH` at startup.",
+          "sha256": "fa3f158dc834c70285f471df8acc80b94b99642edc612ba18fba3eb06ca05e09"
+        },
+        {
+          "id": 11,
+          "line": 11,
+          "end_line": 11,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 12,
+          "line": 12,
+          "end_line": 12,
+          "kind": "line",
+          "text": "//! GitHub API downloads prefer `GITHUB_TOKEN`, then `GH_TOKEN`, then the active",
+          "sha256": "8b0bf54bab8f7261aec7e3f1ab94f1bb2406c564231ba5674a15c395ca4b941d"
+        },
+        {
+          "id": 13,
+          "line": 13,
+          "end_line": 13,
+          "kind": "line",
+          "text": "//! `github.com` account from `gh auth token --hostname github.com`. The CLI is",
+          "sha256": "d99fd11e56070257c061311317422d6c2a9378adc4515e1ba100423bb3d3659c"
+        },
+        {
+          "id": 14,
+          "line": 14,
+          "end_line": 14,
+          "kind": "line",
+          "text": "//! optional; absent credentials retain anonymous downloads. Tokens are passed",
+          "sha256": "5f9a9f8706dc64df99240fc6715df8eb7cd4bd9754d58ebdc6aafe89d344ba88"
+        },
+        {
+          "id": 15,
+          "line": 15,
+          "end_line": 15,
+          "kind": "line",
+          "text": "//! to curl over stdin, never stored in tool manifests or command arguments, and",
+          "sha256": "02465aad24f24f7033dbe856f128a472cad2a8f8d45db5a9ef97526e3b2e9587"
+        },
+        {
+          "id": 16,
+          "line": 16,
+          "end_line": 16,
+          "kind": "line",
+          "text": "//! are not sent to other download origins. CLI lookup is cancellable and bounded.",
+          "sha256": "752e2e290ca87c0c2b1d44d7a3a702aed86cc309d3eec689991b30ca79517dcf"
+        },
+        {
+          "id": 17,
+          "line": 62,
+          "end_line": 62,
+          "kind": "line",
+          "text": "/// Installed by the IDE (managed tools dir or a toolchain component it manages).",
+          "sha256": "1432a6af560a2d26afd90d1f53ac78bcb508e1b63e2705c8d4a2a2c943db77c9"
+        },
+        {
+          "id": 18,
+          "line": 64,
+          "end_line": 64,
+          "kind": "line",
+          "text": "/// Found on the system `PATH`.",
+          "sha256": "0d2a58d75f6cc02c67ee46e8176d6a880158cc7f9e262601a28248e3c1c10d1c"
+        },
+        {
+          "id": 19,
+          "line": 66,
+          "end_line": 66,
+          "kind": "line",
+          "text": "/// The executable chosen in settings.",
+          "sha256": "7c349646c4956e0bcaf114f3c5445953f12f5596c51b027ef69449fae5ef5164"
+        },
+        {
+          "id": 20,
+          "line": 71,
+          "end_line": 71,
+          "kind": "line",
+          "text": "/// UI-facing state of one tool.",
+          "sha256": "5a025dd6d868d2d373d83666b3c89aeab8d13fccb6276d47561060d175d41083"
+        },
+        {
+          "id": 21,
+          "line": 75,
+          "end_line": 75,
+          "kind": "line",
+          "text": "/// Server / adapter name from `languages/*.toml`.",
+          "sha256": "b30c31c21f39d476218b170955c24e6f1597a22ec612d88280d217d090b97f13"
+        },
+        {
+          "id": 22,
+          "line": 79,
+          "end_line": 79,
+          "kind": "line",
+          "text": "/// The executable the IDE launches.",
+          "sha256": "a751b7351637e6636868e66b42c86a69d84be203173c0cf11ff2ff6dac9f679d"
+        },
+        {
+          "id": 23,
+          "line": 81,
+          "end_line": 81,
+          "kind": "line",
+          "text": "/// Names of the languages using this tool.",
+          "sha256": "9f29915d302de2cd4fbab494559b3f6422be6b6181b1b7e57aeb859d48366409"
+        },
+        {
+          "id": 24,
+          "line": 86,
+          "end_line": 86,
+          "kind": "line",
+          "text": "/// How it gets installed, e.g. `npm`, `GitHub release`; `None` when not installable.",
+          "sha256": "be4be92de71fe8eb2b1e2e7bace8e8f94121603535c22164b4c3596dced240b9"
+        },
+        {
+          "id": 25,
+          "line": 89,
+          "end_line": 89,
+          "kind": "line",
+          "text": "/// Why install is impossible right now (missing npm, no build for this platform, …).",
+          "sha256": "e9309d6992862a4588dfdd40f17d7190766b24f5df68dd6dcdadd270cc318562"
+        },
+        {
+          "id": 26,
+          "line": 92,
+          "end_line": 92,
+          "kind": "line",
+          "text": "/// Manual install instructions from the language definition.",
+          "sha256": "abf90c0aee238adcb11029038ce3705504c9b77ddc252a23ef3f14b4ee10d05a"
+        },
+        {
+          "id": 27,
+          "line": 95,
+          "end_line": 95,
+          "kind": "line",
+          "text": "/// Why the executable chosen in settings cannot be used (status is then `Missing`).",
+          "sha256": "abb393999323b4b5269c3bbe6c1ed4ea9980822993addab50721b12347df05e0"
+        },
+        {
+          "id": 28,
+          "line": 97,
+          "end_line": 97,
+          "kind": "line",
+          "text": "/// A language server's arguments from its language definition.",
+          "sha256": "b06cdc225457decdb2d0139664c5c3e717b835216f97df9768e358784cf0d0cd"
+        },
+        {
+          "id": 29,
+          "line": 99,
+          "end_line": 99,
+          "kind": "line",
+          "text": "/// A language server's `initializationOptions` from its language definition, as JSON text.",
+          "sha256": "5ef0f1144d97e73124bd0eb1aa259a019827f73f2394df743c85fd2e417f476b"
+        },
+        {
+          "id": 30,
+          "line": 101,
+          "end_line": 101,
+          "kind": "line",
+          "text": "/// The interchangeable servers this one belongs to, in preference order: a",
+          "sha256": "a9ce4cf67ab482aa9600d698268280f88c70804322f5687c99172ba90598b2a7"
+        },
+        {
+          "id": 31,
+          "line": 102,
+          "end_line": 102,
+          "kind": "line",
+          "text": "/// server and the `fallback` ones after it. Empty when it has none.",
+          "sha256": "bbe48c445eef30d93c44b741b29e7843c5168f3661992ee6990a3c7abca097be"
+        },
+        {
+          "id": 32,
+          "line": 104,
+          "end_line": 104,
+          "kind": "line",
+          "text": "/// A language server used for part of what its languages need (`features` in its",
+          "sha256": "2b6e21b8d212907a98885402fac0bfc13eb77a3b7bcb097b9de6fac1d4408b9b"
+        },
+        {
+          "id": 33,
+          "line": 105,
+          "end_line": 105,
+          "kind": "line",
+          "text": "/// definition: pylsp-rope's refactorings next to basedpyright). Not offered for install",
+          "sha256": "e4ef2718f16227752ded1a5a3493e1dbfdbe0f31e197211f75cc05059cc0e3a8"
+        },
+        {
+          "id": 34,
+          "line": 106,
+          "end_line": 106,
+          "kind": "line",
+          "text": "/// when missing; the Language Servers page lists it.",
+          "sha256": "526abaf4738c332db6128cb919b3521969ded42a9a2b0eacb40060b087df7e49"
+        },
+        {
+          "id": 35,
+          "line": 110,
+          "end_line": 110,
+          "kind": "line",
+          "text": "/// Streamed install progress.",
+          "sha256": "b24ed169d7f785a8eb72a3915c88e7f0f442c057b5bf9cc7a8c78065aaed8152"
+        },
+        {
+          "id": 36,
+          "line": 114,
+          "end_line": 114,
+          "kind": "line",
+          "text": "/// One line of installer output.",
+          "sha256": "934a3d7f16e92dbe8dd2dc69c31434ec74ef176554de63b8dde489df091c72f9"
+        },
+        {
+          "id": 37,
+          "line": 116,
+          "end_line": 116,
+          "kind": "line",
+          "text": "/// Download progress; `fraction` is 0..1 when the size is known.",
+          "sha256": "ace4ee9a09733d809b81bcb5c9db0d6079a8a6b82e27fc5afda3b8a66a85052e"
+        },
+        {
+          "id": 38,
+          "line": 120,
+          "end_line": 120,
+          "kind": "line",
+          "text": "/// A newer version of a tool the IDE installed, as its install source offers it now.",
+          "sha256": "45bee76a629b795aaeb1a66f9733e6234f8ee67525abdb2a4ba977a08d660fbd"
+        },
+        {
+          "id": 39,
+          "line": 125,
+          "end_line": 125,
+          "kind": "line",
+          "text": "/// The installed version.",
+          "sha256": "5dede4fd7f1ccea94279994c59a168e7bd1901285280525f3df276148ad10ad3"
+        },
+        {
+          "id": 40,
+          "line": 127,
+          "end_line": 127,
+          "kind": "line",
+          "text": "/// The version installing the tool again would get.",
+          "sha256": "29b593f86e675c754df870837c2f331732c70b001435d2b76904e0a5ffd49c4e"
+        },
+        {
+          "id": 41,
+          "line": 139,
+          "end_line": 139,
+          "kind": "line",
+          "text": "/// `typescript@6` → `typescript`, `@vue/language-server` unchanged.",
+          "sha256": "0e69350d7e8e9406d01c8d525309bba3565d0e2673440fb5ab6dca6d2143639c"
+        },
+        {
+          "id": 42,
+          "line": 151,
+          "end_line": 151,
+          "kind": "line",
+          "text": "/// Where a [`registry::Method::PipTarget`] tool's package lives (`<tools>/<name>/lib`).",
+          "sha256": "0b584d38dc09a58588c12f7248ca40526d5f039237b3064513b65e1d4b160b98"
+        },
+        {
+          "id": 43,
+          "line": 156,
+          "end_line": 156,
+          "kind": "line",
+          "text": "/// Every directory a managed tool's executables can live in (existing or not,",
+          "sha256": "3e3319eb6b1da81b471fa0e985d926f12b1c30182b86c2f6c21f15911cbec04c"
+        },
+        {
+          "id": 44,
+          "line": 157,
+          "end_line": 157,
+          "kind": "line",
+          "text": "/// so a `PATH` computed at startup also covers tools installed later).",
+          "sha256": "0d4336e58e76d483e067b72f66e3a0270fcf2ca7952b24a3555b3f4a1100a2de"
+        },
+        {
+          "id": 45,
+          "line": 191,
+          "end_line": 191,
+          "kind": "line",
+          "text": "/// Prepends [`tools_bin_dirs`] to this process's `PATH` so language servers,",
+          "sha256": "3bea0b6416b47b59f1a891c6a5335d56acd667548eec73cc123151835bbfd17d"
+        },
+        {
+          "id": 46,
+          "line": 192,
+          "end_line": 192,
+          "kind": "line",
+          "text": "/// debug adapters and terminals find managed tools, and appends the Windows user",
+          "sha256": "ad5573fe8ae7ac5ce9c66d769fda94db549a528823274c8a4d22996073c23636"
+        },
+        {
+          "id": 47,
+          "line": 193,
+          "end_line": 193,
+          "kind": "line",
+          "text": "/// `PATH` entries a process may not inherit, for agent detection and for what the",
+          "sha256": "da7b981bd7daa8c229c42f1608ada011cdb0d658f899b936035097aea679e0f0"
+        },
+        {
+          "id": 48,
+          "line": 194,
+          "end_line": 194,
+          "kind": "line",
+          "text": "/// tools found there run in turn. Call once at startup, before other threads start",
+          "sha256": "1adbd73b87344c0094a8dd420dec5d401765aa73476bce2694e7c3ea41875a09"
+        },
+        {
+          "id": 49,
+          "line": 195,
+          "end_line": 195,
+          "kind": "line",
+          "text": "/// (it mutates the process environment).",
+          "sha256": "ff6be12d72beeaa6e1bc77e35e6808a87685b05253adf4dc87030599cd314f44"
+        },
+        {
+          "id": 50,
+          "line": 200,
+          "end_line": 200,
+          "kind": "line",
+          "text": "// SAFETY: documented to run at startup before any other thread reads the environment.",
+          "sha256": "26dbf131491ff53b4cbd44a8ab0efe1da5ed927d76d167193cc8eb1722d3a3eb"
+        },
+        {
+          "id": 51,
+          "line": 205,
+          "end_line": 205,
+          "kind": "line",
+          "text": "/// `path` (a `PATH` value) with [`tools_bin_dirs`] in front, those it lacks, and the",
+          "sha256": "9af511b646d30f71c2f433545fd92cda7d585b8f847762e3e1311862a380b449"
+        },
+        {
+          "id": 52,
+          "line": 206,
+          "end_line": 206,
+          "kind": "line",
+          "text": "/// mise / asdf shims when their shell hook didn't put them there.",
+          "sha256": "ecc304ad34dd95ae6e62515eaf10bd95dd26869ec8a4f8c76c0b62ad7f8a33bb"
+        },
+        {
+          "id": 53,
+          "line": 219,
+          "end_line": 219,
+          "kind": "line",
+          "text": "/// An in-flight install another request can join: extra callers subscribe to",
+          "sha256": "b2b018110ced5844bf4b24f7f44fac39caf06e786ff2bbd870fdd4e3494c6d65"
+        },
+        {
+          "id": 54,
+          "line": 220,
+          "end_line": 220,
+          "kind": "line",
+          "text": "/// its event stream, share its cancellation (any caller cancels it) and wait",
+          "sha256": "4d907e4ef06ccc930c254ee76b6158e7813f37d5fe99a5e61b7db818a0a136e2"
+        },
+        {
+          "id": 55,
+          "line": 221,
+          "end_line": 221,
+          "kind": "line",
+          "text": "/// for the same result instead of failing with \"already being installed\".",
+          "sha256": "ae65d3e6a3a0e3b5301195ab97406c1fef9057344d237eff3752cd2dc47eb4fd"
+        },
+        {
+          "id": 56,
+          "line": 222,
+          "end_line": 222,
+          "kind": "line",
+          "text": "/// A second Settings window (its own JS state) hits this when it re-installs",
+          "sha256": "49946e0cf818780e55dd7f2633d3d32815bb847f42ec90f33579051accd325dd"
+        },
+        {
+          "id": 57,
+          "line": 223,
+          "end_line": 223,
+          "kind": "line",
+          "text": "/// while a first window's install is still running.",
+          "sha256": "5065fa532fa3714ebff7311e1bd20e8597d3318bfb896236b0241fc3beedead0"
+        },
+        {
+          "id": 58,
+          "line": 243,
+          "end_line": 243,
+          "kind": "line",
+          "text": "/// Mutual exclusion for work that cannot be joined (JDK downloads, uninstalls):",
+          "sha256": "96435f743b2f2b3496953f708d3b2fac15b4545ea600ece55def99162ca11958"
+        },
+        {
+          "id": 59,
+          "line": 244,
+          "end_line": 244,
+          "kind": "line",
+          "text": "/// a second caller while the name is busy fails fast.",
+          "sha256": "600f1fdc937abb40f7a2b99a6201fe2c8dfd688c0d686ae8312b2f736c1d30df"
+        },
+        {
+          "id": 60,
+          "line": 267,
+          "end_line": 267,
+          "kind": "line",
+          "text": "/// Marks `name` as installing (the slot is removed when the owner finishes) or",
+          "sha256": "7c17772a5ccaa68431b008c2edfde2431c7734ef7f4359c3b9616279d14020e7"
+        },
+        {
+          "id": 61,
+          "line": 268,
+          "end_line": 268,
+          "kind": "line",
+          "text": "/// returns the existing slot to join.",
+          "sha256": "61f732844d9a08f5330f319a57a856208f6044087a95bbd8fc8c09d020d52cbe"
+        },
+        {
+          "id": 62,
+          "line": 276,
+          "end_line": 276,
+          "kind": "line",
+          "text": "// The owner's token: its own Cancel and a joined caller's both stop the run.",
+          "sha256": "92bb8392b500fc4da1df8d44e433ffae53ad2e33882ddb4459f5068b2e079fad"
+        },
+        {
+          "id": 63,
+          "line": 289,
+          "end_line": 289,
+          "kind": "line",
+          "text": "// Only the owner removes its slot (a replaced one is not ours).",
+          "sha256": "d467c344930b8a15886b3e0bc5b0305d9811f2e76cad045b6b3ea03b11db1f11"
+        },
+        {
+          "id": 64,
+          "line": 297,
+          "end_line": 297,
+          "kind": "line",
+          "text": "/// Follows a running install: forwards its events to `emit`, lets `cancel`",
+          "sha256": "32c407b001c72e2f27f7d676a84eec27d305bf401a8bd3c19caddd47e0f940bb"
+        },
+        {
+          "id": 65,
+          "line": 298,
+          "end_line": 298,
+          "kind": "line",
+          "text": "/// cancel it, and waits for its result.",
+          "sha256": "cea5fff837560496b402c56f824d449e2dc6a25e99607fb85916a62c2b4ab6ba"
+        },
+        {
+          "id": 66,
+          "line": 300,
+          "end_line": 300,
+          "kind": "line",
+          "text": "// Fast path: already done.",
+          "sha256": "797cb16215ab19d4f799d97884de74402691b6cfbb71c5b400aa334cb82691e8"
+        },
+        {
+          "id": 67,
+          "line": 307,
+          "end_line": 307,
+          "kind": "line",
+          "text": "// Re-check: the install may have finished between the fast path and subscribing.",
+          "sha256": "b819e477895c5fd9d06961390256eb6f67e1d89f329e1e26ddd57777fcd660f0"
+        },
+        {
+          "id": 68,
+          "line": 309,
+          "end_line": 309,
+          "kind": "line",
+          "text": "// Drain whatever was queued so the listener vector drops our sender.",
+          "sha256": "456d19e5dd431a5045f692eb6d83a0281944c0ee024eda55c14d98a1c1fe3212"
+        },
+        {
+          "id": 69,
+          "line": 316,
+          "end_line": 316,
+          "kind": "line",
+          "text": "// Events wake the loop; a timeout wakes it for cancellation/result checks.",
+          "sha256": "a19487c5556ede5d83884c2a966aaf9e48c62bfef1a6000fd8572b0d48f31159"
+        },
+        {
+          "id": 70,
+          "line": 320,
+          "end_line": 320,
+          "kind": "line",
+          "text": "// `finish` cleared the listeners: the channel closed, the result is up.",
+          "sha256": "5f547690bc94a5fd769cf56433a8d89a0c11f0d88b5d515fe149bff7f897370c"
+        },
+        {
+          "id": 71,
+          "line": 327,
+          "end_line": 327,
+          "kind": "line",
+          "text": "// Drain events emitted before the result landed so the log stays ordered.",
+          "sha256": "21e34dcbdbb63ea6a42f0b1f3a9060a7591b3ce0939c544f00ad0ca3298e149a"
+        },
+        {
+          "id": 72,
+          "line": 337,
+          "end_line": 337,
+          "kind": "line",
+          "text": "/// Which languages use which tool, from the language definitions.",
+          "sha256": "5801379edc129fc979ed40c2e794a0d659903e9f8d060260051a2661e064ada4"
+        },
+        {
+          "id": 73,
+          "line": 374,
+          "end_line": 374,
+          "kind": "line",
+          "text": "// An adapter named like a server but launched differently (ElixirLS's",
+          "sha256": "8c3cdac1d608297fc19da27f450680fc66081b5aac55a845d16f4e42bac6276a"
+        },
+        {
+          "id": 74,
+          "line": 375,
+          "end_line": 375,
+          "kind": "line",
+          "text": "// `elixir-ls-debugger`) is a tool of its own, listed by its command.",
+          "sha256": "10b34f190f8ec7076850db61eeb7116770500589b003cb67e2962df2c45b1f8c"
+        },
+        {
+          "id": 75,
+          "line": 390,
+          "end_line": 390,
+          "kind": "line",
+          "text": "// A server's defaults come from the first definition using it.",
+          "sha256": "d7836e46dfb8581259ae4850a2b732c2d7ee153fec0a5fe935c69dadea88e8f1"
+        },
+        {
+          "id": 76,
+          "line": 418,
+          "end_line": 418,
+          "kind": "line",
+          "text": "/// Extracts the first version-looking token (`1.2.3`, `v0.16.1`, `2024-12-18`) from tool output.",
+          "sha256": "581ec3fbe4221d3dc4b15746b8a928f8f6d0f05fb9b52a7018aaec8fe45188a7"
+        },
+        {
+          "id": 77,
+          "line": 434,
+          "end_line": 434,
+          "kind": "line",
+          "text": "/// A Windows App Execution Alias (`%LOCALAPPDATA%\\Microsoft\\WindowsApps\\python.exe`).",
+          "sha256": "3992d52aa48cf1a1959f38bb23174b242945cc5de7fb90621eda9435c53ca976"
+        },
+        {
+          "id": 78,
+          "line": 439,
+          "end_line": 439,
+          "kind": "line",
+          "text": "/// A tool whose \"command\" is a plugin jar (e.g. a jdtls bundle) rather than an executable.",
+          "sha256": "4bb19dad49a66acc6f7e7b2af25d8ed2d3e59033881beae2a4a05a6dbb0ab8e8"
+        },
+        {
+          "id": 79,
+          "line": 444,
+          "end_line": 444,
+          "kind": "line",
+          "text": "/// Path of an app-provided or installed plugin jar. Embedded jars are materialized on demand.",
+          "sha256": "80dab760c420c1e138fe372fc6bf948e4889ff788d3ced0e660cbc96f2da9b58"
+        },
+        {
+          "id": 80,
+          "line": 455,
+          "end_line": 455,
+          "kind": "line",
+          "text": "/// The `location` of the npm tsserver plugin `name` (the folder holding its `node_modules`),",
+          "sha256": "eef2ba83123b3e9ce50d9254ea0fca0563006f354da47ea6e3af1d6e23a3b081"
+        },
+        {
+          "id": 81,
+          "line": 456,
+          "end_line": 456,
+          "kind": "line",
+          "text": "/// when the package is installed at the registry's pinned version.",
+          "sha256": "a037ce0ff9afd845c1d33e69088904bdfdbb1c5b57ac4a47870830afa47bd9d7"
+        },
+        {
+          "id": 82,
+          "line": 463,
+          "end_line": 463,
+          "kind": "line",
+          "text": "/// The installed version of an npm plugin's package, and whether it is the pinned one",
+          "sha256": "69dcec2fac7f3602fcc49f25c68575fbcde2c6997cc33fa00c6770703a6171bc"
+        },
+        {
+          "id": 83,
+          "line": 464,
+          "end_line": 464,
+          "kind": "line",
+          "text": "/// (any version when unpinned). `None` for other tools or when it is not installed.",
+          "sha256": "efd562f5ce251a4d49d7c9120d0409f4b6533d74f441acfdccc155e4b6928870"
+        },
+        {
+          "id": 84,
+          "line": 475,
+          "end_line": 475,
+          "kind": "line",
+          "text": "/// Installer and detector over one tools directory.",
+          "sha256": "a426c4f072b7a16d94139563ce7150ec92a9523a72baca7d0ac71e83dd5bcc95"
+        },
+        {
+          "id": 85,
+          "line": 479,
+          "end_line": 479,
+          "kind": "line",
+          "text": "/// Search path for system tools (excludes our own dirs).",
+          "sha256": "925b3569b85752ffda008fd244139c4d799b29c3a1c586131a5c4c522be0f123"
+        },
+        {
+          "id": 86,
+          "line": 481,
+          "end_line": 481,
+          "kind": "line",
+          "text": "/// `PATH` handed to installer child processes.",
+          "sha256": "effd5398f707c908382b88a08de397f5a2c89bf66128ac86a9d71120a4232719"
+        },
+        {
+          "id": 87,
+          "line": 484,
+          "end_line": 484,
+          "kind": "line",
+          "text": "/// Executables chosen in settings, by command.",
+          "sha256": "129e3a52e5f8be1a09f124d7a47fe678f1b896dc034fe96af2c8a5b13e7f9030"
+        },
+        {
+          "id": 88,
+          "line": 486,
+          "end_line": 486,
+          "kind": "line",
+          "text": "/// Executables found outside the search path (app bundles), by command.",
+          "sha256": "8ff4d908fd0eacc116fc6e6238b4900c7d5c229ab450d6bfc3e9b3edc33cefb8"
+        },
+        {
+          "id": 89,
+          "line": 491,
+          "end_line": 491,
+          "kind": "line",
+          "text": "/// The project the tools are used for: tools that install into \"the active runtime\" (gems) run here,",
+          "sha256": "fb1b9ea6239bec0c7d6b4d32c89e859f847c1569ce8aa633d313a211fe365837"
+        },
+        {
+          "id": 90,
+          "line": 492,
+          "end_line": 492,
+          "kind": "line",
+          "text": "/// so a version manager picks the project's Ruby.",
+          "sha256": "990f19122ef3637e03cc6b2300d7d2d171f7d2f4732032d396b758f72c203b66"
+        },
+        {
+          "id": 91,
+          "line": 494,
+          "end_line": 494,
+          "kind": "line",
+          "text": "/// Tools › Download sources: the mirror prefix and its fallback behaviour.",
+          "sha256": "4c46a4f3edfcd975d9cf8674b2dc6361056f46ba4a0714dd48ad08b726b5a99e"
+        },
+        {
+          "id": 92,
+          "line": 499,
+          "end_line": 499,
+          "kind": "line",
+          "text": "/// Tools under `<app_data>/tools` using [`ide_core::tool_path::search_path`].",
+          "sha256": "055c1d6134a160917b06ed040f84906eed920401bd4f8bbcda4b4ca48d819a70"
+        },
+        {
+          "id": 93,
+          "line": 524,
+          "end_line": 524,
+          "kind": "line",
+          "text": "/// [`Self::downloads`] from Tools › Download sources.",
+          "sha256": "87231d1d9e217abe59bf80feb6190f089d93fab91cc4e588d636465f653d49ef"
+        },
+        {
+          "id": 94,
+          "line": 530,
+          "end_line": 530,
+          "kind": "line",
+          "text": "/// Applies the project's SDKs to prerequisite lookup, probes and installer children.",
+          "sha256": "cddb6fa0bfa9cfd3269f180882c91c9f474419339c0eb70c4a8c4486d8689961"
+        },
+        {
+          "id": 95,
+          "line": 558,
+          "end_line": 558,
+          "kind": "line",
+          "text": "/// Reports the executables chosen in settings (command → path) as the tools' location.",
+          "sha256": "e8def1399bb6004efc2fc49013837b9c467b9c36d9381cbbf00e477d9a3d57c7"
+        },
+        {
+          "id": 96,
+          "line": 564,
+          "end_line": 564,
+          "kind": "line",
+          "text": "/// Reports executables located outside the search path (command → path) as on the PATH.",
+          "sha256": "527ddac53399a6b61d9147619f84c219265660f3f58ef9eb3b70f708d98ab1ad"
+        },
+        {
+          "id": 97,
+          "line": 570,
+          "end_line": 570,
+          "kind": "line",
+          "text": "/// Runs per-project installs (see [`registry::Method::GemActive`]) in `dir`.",
+          "sha256": "2f7f0ae899ef232b49666b188b9dc8f282e16bebc506a3527d4c00b7dcd72164"
+        },
+        {
+          "id": 98,
+          "line": 584,
+          "end_line": 584,
+          "kind": "line",
+          "text": "/// [`Tools::command`] in the project directory.",
+          "sha256": "9f99c77f585638c8466ce4e207d7f9f9f7feccf900976c57a79c46cd0ab4987f"
+        },
+        {
+          "id": 99,
+          "line": 610,
+          "end_line": 610,
+          "kind": "line",
+          "text": "/// `python` started in an empty private directory: Python puts the working directory",
+          "sha256": "799346057e6d3f95d01f448c7b4f1fe8e32122de0750a505e10a6c5aefb6c627"
+        },
+        {
+          "id": 100,
+          "line": 611,
+          "end_line": 611,
+          "kind": "line",
+          "text": "/// first on `sys.path` for `-c` / `-m`, and the IDE's own (inherited from wherever it",
+          "sha256": "fbb51550c6b877ef99042aca8b322c00d7b8c89a413317221a20910f74df7a53"
+        },
+        {
+          "id": 101,
+          "line": 612,
+          "end_line": 612,
+          "kind": "line",
+          "text": "/// was launched, e.g. a project) could hold modules that shadow the standard library,",
+          "sha256": "a8fb2e96e0f5868a9b122e6c9d88e20b306ab7683c1c5e77eafc3ac443496d6e"
+        },
+        {
+          "id": 102,
+          "line": 613,
+          "end_line": 613,
+          "kind": "line",
+          "text": "/// pip or the tool being probed. Not `-I`: that also hides `pip install --user` packages.",
+          "sha256": "17708c3752aedc2e4446e67d1070731acfff95187678ce61c5cd1ff707f774bd"
+        },
+        {
+          "id": 103,
+          "line": 623,
+          "end_line": 623,
+          "kind": "line",
+          "text": "/// The interpreter that installs and probes Python tools. Windows installs `python.exe`",
+          "sha256": "c8a61a0d60dd266e1c1a91381f47ed6fa19ef1eb73f6317946d3ac746987bb7e"
+        },
+        {
+          "id": 104,
+          "line": 624,
+          "end_line": 624,
+          "kind": "line",
+          "text": "/// and the `py` launcher, not `python3.exe`; its `WindowsApps` entries are App Execution",
+          "sha256": "b377699aa14736b5972548343b5482caec785bfc41e844b5e42f890fc57b6c1a"
+        },
+        {
+          "id": 105,
+          "line": 625,
+          "end_line": 625,
+          "kind": "line",
+          "text": "/// Aliases that only open the Store unless the Store's Python is installed, so they count",
+          "sha256": "5ec439242c7a9e2cf9b8a20eb6a2556d9c735aca3c671ea2c79d6f16b939e97b"
+        },
+        {
+          "id": 106,
+          "line": 626,
+          "end_line": 626,
+          "kind": "line",
+          "text": "/// only when they run.",
+          "sha256": "014436211cfaa8d5b169d53d82ce36926a3ede4f72814e5f4a8c4507709f301f"
+        },
+        {
+          "id": 107,
+          "line": 654,
+          "end_line": 654,
+          "kind": "line",
+          "text": "/// Executable `cmd` inside `dir`, honouring Windows suffixes.",
+          "sha256": "5ae453cb3d1c67e7719f67990299f8e457fa83f713d895be7bd2cebfc52d76f2"
+        },
+        {
+          "id": 108,
+          "line": 684,
+          "end_line": 684,
+          "kind": "line",
+          "text": "/// Whether an installed npm tool other than `tool` also installs `package`.",
+          "sha256": "d74bf2bfc8740455de00568314f6a029f07cf97f3faaf29e68bc5d1988001013"
+        },
+        {
+          "id": 109,
+          "line": 708,
+          "end_line": 708,
+          "kind": "line",
+          "text": "/// The installer that owns this tool: a managed copy is refreshed and removed by the",
+          "sha256": "bc01b5a1a68191e33fad15ba0dffa37f748e28c17b584a3cc5f24016378a91f7"
+        },
+        {
+          "id": 110,
+          "line": 709,
+          "end_line": 709,
+          "kind": "line",
+          "text": "/// fallback that made it, even if the primary installer has appeared since.",
+          "sha256": "1ff32a28d2253a48bff9c4a7be450f0cefc18d319954c2783c5a888f450451a3"
+        },
+        {
+          "id": 111,
+          "line": 718,
+          "end_line": 718,
+          "kind": "line",
+          "text": "/// [`Method::label`], naming the installer that will actually run: a virtualenv is",
+          "sha256": "76e0ce2a97ce78ae316005d6da18b711cc56cfceead1564a69f94a481caf9972"
+        },
+        {
+          "id": 112,
+          "line": 719,
+          "end_line": 719,
+          "kind": "line",
+          "text": "/// made with uv when it is on `PATH` (see `install_venv`).",
+          "sha256": "2b3d8790d103f303fdd6eeb2e341664c291aca8e51a375a60cf8199f66f5ae89"
+        },
+        {
+          "id": 113,
+          "line": 727,
+          "end_line": 727,
+          "kind": "line",
+          "text": "/// Requirement check for installing `spec` right now.",
+          "sha256": "15285d38bb4c83ef03affdf159d287f63fd931be0f9886c6c8a8c890d9ba2bab"
+        },
+        {
+          "id": 114,
+          "line": 733,
+          "end_line": 733,
+          "kind": "line",
+          "text": "/// What the install method itself lacks (npm, a build for this platform, …).",
+          "sha256": "4db9a7b241ba2731811e51de2e518c64c93a99583711050d16baaa8486a73f0a"
+        },
+        {
+          "id": 115,
+          "line": 836,
+          "end_line": 836,
+          "kind": "line",
+          "text": "/// Overrides the detected location with the executable chosen in settings.",
+          "sha256": "21c1b52d210467a0a06a413291a55756393db7993f5723b5a6a7e61a9a8b22cb"
+        },
+        {
+          "id": 116,
+          "line": 848,
+          "end_line": 848,
+          "kind": "line",
+          "text": "// The version command is the tool itself, whatever the chosen file is called.",
+          "sha256": "cace0342f4a1aefd0c9e6dff4ea4d1b0a9fe7ce8e7b6f06a5e969e8e1e066b3a"
+        },
+        {
+          "id": 117,
+          "line": 891,
+          "end_line": 891,
+          "kind": "line",
+          "text": "// The rustup proxy exists even without the component; it only answers when installed.",
+          "sha256": "e7c70658f8eb05983ed919a909306c3dc2d3b155c4da36e4cf96683d6871c19e"
+        },
+        {
+          "id": 118,
+          "line": 905,
+          "end_line": 905,
+          "kind": "line",
+          "text": "// Importable by the default interpreter (pip install --user / a system package).",
+          "sha256": "fe1467257f5e2a85afece8e35e5073b933588f3b396ae3e569482b49e039166c"
+        },
+        {
+          "id": 119,
+          "line": 924,
+          "end_line": 924,
+          "kind": "line",
+          "text": "// Installed for the Ruby active in the project, not merely a shim of some other version's.",
+          "sha256": "f5d00d79d10fc198c02cec12aec4df964d41bb0e8dbf3b2a80478baba71e18c0"
+        },
+        {
+          "id": 120,
+          "line": 930,
+          "end_line": 930,
+          "kind": "line",
+          "text": "// Homebrew's Ruby keeps its gem bindir off PATH: ask the Ruby where it is.",
+          "sha256": "3ddc10d999e9b560fcba9f28a5098d402981e36630b18ba8c6d7f1fcd8c02379"
+        },
+        {
+          "id": 121,
+          "line": 949,
+          "end_line": 949,
+          "kind": "line",
+          "text": "/// Status of every registry tool plus every other server / adapter the",
+          "sha256": "26d3ca210ff3b600c34d4a32325a1ab7cae80b38ead7452946f87ab6fb56c382"
+        },
+        {
+          "id": 122,
+          "line": 950,
+          "end_line": 950,
+          "kind": "line",
+          "text": "/// language definitions mention, sorted by display name.",
+          "sha256": "ef4406a60115206970ddc0cb9fc8dcc97dcc2739e87b5ccf937c1fa93998713d"
+        },
+        {
+          "id": 123,
+          "line": 984,
+          "end_line": 984,
+          "kind": "line",
+          "text": "/// Installs (or reinstalls / updates) `name`, streaming output to `emit`.",
+          "sha256": "e989e893a32a9adda77751668271d70285b76f719def1f4b7452f015398e9a7a"
+        },
+        {
+          "id": 124,
+          "line": 985,
+          "end_line": 985,
+          "kind": "line",
+          "text": "/// A second call for a name already installing joins that run: it gets the",
+          "sha256": "f9b87f4ca1aa5e25a7a09acd827d3110e535ddbcb1623ba6e3a7c668f0e36b83"
+        },
+        {
+          "id": 125,
+          "line": 986,
+          "end_line": 986,
+          "kind": "line",
+          "text": "/// same live events and result instead of an \"already installing\" error,",
+          "sha256": "ab24f3d6d1f8171976ead658b0d24ba53fef76e04665ca0383ee41e8e9facf68"
+        },
+        {
+          "id": 126,
+          "line": 987,
+          "end_line": 987,
+          "kind": "line",
+          "text": "/// and cancelling either request cancels the shared run.",
+          "sha256": "6b9ebf7fa9ee957d3aa56c9efc219539ea7750f0337483c2551db51c8d6ff214"
+        },
+        {
+          "id": 127,
+          "line": 1022,
+          "end_line": 1022,
+          "kind": "line",
+          "text": "// The install uses the slot's token: every caller's cancel reaches it.",
+          "sha256": "d4b6147d1ca7496360afd19dac918a99096207240f09ed051dc520177bf83736"
+        },
+        {
+          "id": 128,
+          "line": 1024,
+          "end_line": 1024,
+          "kind": "line",
+          "text": "// Fan the events out to joined callers as well as this request's emit.",
+          "sha256": "7faa21f77a315189b6e163e95fca72fe82aa5d738dfb24bb0dd16da0310606b4"
+        },
+        {
+          "id": 129,
+          "line": 1148,
+          "end_line": 1148,
+          "kind": "line",
+          "text": "/// Where the project's Ruby installs gem executables (`Gem.bindir`, `Gem.user_dir`'s `bin`).",
+          "sha256": "4c254bca81226052bff638baf6d8e256eddc38c5f3f45e402372b10c9dc0e2b7"
+        },
+        {
+          "id": 130,
+          "line": 1159,
+          "end_line": 1159,
+          "kind": "line",
+          "text": "/// An installed gem's executable: on the search path, else in one of the Ruby's gem bin directories.",
+          "sha256": "3de55e854603750558084679e9404919ecaaa4cac5f4685fe82343ae315b68af"
+        },
+        {
+          "id": 131,
+          "line": 1164,
+          "end_line": 1164,
+          "kind": "line",
+          "text": "/// `gem install` into the active Ruby, then makes version-manager shims see the new executable.",
+          "sha256": "f86c83833c7c0542c2825b496d1afe0e6796a83ac02ee0da8968e392441cf0db"
+        },
+        {
+          "id": 132,
+          "line": 1169,
+          "end_line": 1169,
+          "kind": "line",
+          "text": "// mise / asdf / rbenv list executables in shims written at install time; a gem installed",
+          "sha256": "1a0e923919661386501476cb5426f03563f2d703fbdc40b9d16773bccd85a9f8"
+        },
+        {
+          "id": 133,
+          "line": 1170,
+          "end_line": 1170,
+          "kind": "line",
+          "text": "// afterwards has none until they are regenerated. Best effort: the tool may not be installed.",
+          "sha256": "cdaaa8824842d65731c2113c6744c4f3294b6820f202a0f24a60aee0ec9f2e13"
+        },
+        {
+          "id": 134,
+          "line": 1191,
+          "end_line": 1191,
+          "kind": "line",
+          "text": "// RubyGems' stubs only find their gems through GEM_HOME / GEM_PATH.",
+          "sha256": "40ea03303a070d85fb463a1a39fac423916e0aaba93598c915e4bd55d439646c"
+        },
+        {
+          "id": 135,
+          "line": 1205,
+          "end_line": 1205,
+          "kind": "line",
+          "text": "// `gems/gems/<gem>-<version>/`",
+          "sha256": "dc1628de388254791514093e1f2a97bb42775b534aba6b776a8c0a69dfb76c66"
+        },
+        {
+          "id": 136,
+          "line": 1236,
+          "end_line": 1236,
+          "kind": "line",
+          "text": "// The tool's apphost looks for .NET in the default location only; a",
+          "sha256": "812bdd7b0b138fee5b72b9f08afba3b7a1d0a7a28251c2b21414d6c30df18f43"
+        },
+        {
+          "id": 137,
+          "line": 1237,
+          "end_line": 1237,
+          "kind": "line",
+          "text": "// Homebrew / user-local SDK must be named through DOTNET_ROOT.",
+          "sha256": "20061d0804cf3ef98730172d05bf5815fa9c14e85a697e640cfe31ca30fdd231"
+        },
+        {
+          "id": 138,
+          "line": 1254,
+          "end_line": 1254,
+          "kind": "line",
+          "text": "// `Package Id      Version      Commands` table.",
+          "sha256": "13b4a0fcae4a572830b166595b8351da9d96f49591ae91b5563118ee3a813355"
+        },
+        {
+          "id": 139,
+          "line": 1267,
+          "end_line": 1267,
+          "kind": "line",
+          "text": "/// The `--version` to install `package` with: `None` for the latest, or the newest version",
+          "sha256": "cf7973fb06f975ef5a6bf9ed4223ed5511ed9e25515113d2aadbdd82883c36b6"
+        },
+        {
+          "id": 140,
+          "line": 1268,
+          "end_line": 1268,
+          "kind": "line",
+          "text": "/// the installed SDK supports. Fails when there is no SDK, or no version runs on it.",
+          "sha256": "2b0c1cd2ca8ecc532105ecdab1530681a1ad7cf725fb5233a12f45d6df62bcb4"
+        },
+        {
+          "id": 141,
+          "line": 1320,
+          "end_line": 1320,
+          "kind": "line",
+          "text": "/// The .NET install `dotnet` runs from: `Microsoft.NETCore.App 9.0.1 [<root>/shared/Microsoft.NETCore.App]`.",
+          "sha256": "7d00183c0e15a59e56fe3102c449a049f0ce9ca4ac5afa8b653a146c630f0de2"
+        },
+        {
+          "id": 142,
+          "line": 1394,
+          "end_line": 1394,
+          "kind": "line",
+          "text": "/// A command running pip, before its arguments. The interpreter's own pip when it has one;",
+          "sha256": "cef4c26ddeb10d3d839e26fe9c9df24b9a7f9b52e1ccc67d3653f77e8eedbe06"
+        },
+        {
+          "id": 143,
+          "line": 1395,
+          "end_line": 1395,
+          "kind": "line",
+          "text": "/// a virtualenv made by uv has none, so then pip through `uv tool run`, or another Python",
+          "sha256": "3757a78828623556c09e9df705a9850d9c8825f7c84a1c81c587b80a017a7ea0"
+        },
+        {
+          "id": 144,
+          "line": 1396,
+          "end_line": 1396,
+          "kind": "line",
+          "text": "/// on `PATH` that has it.",
+          "sha256": "ba34b0deae8429f0aade4abf9de2b3df70c6072cf1ed3cb14de49923a6c0b72f"
+        },
+        {
+          "id": 145,
+          "line": 1414,
+          "end_line": 1414,
+          "kind": "line",
+          "text": "// pip runs in uv's own Python: the same private working directory applies.",
+          "sha256": "b8cab3be94324c8aea7f143712f35cebf4ff93ffde8e7516c4a9969c45164abd"
+        },
+        {
+          "id": 146,
+          "line": 1430,
+          "end_line": 1430,
+          "kind": "line",
+          "text": "/// The universal (`py3-none-any`) wheel, so the copy works with every interpreter",
+          "sha256": "ad7fb9f965335ae6ba50b2db6f669a03017023df5d88344f9812a5f4cf4637af"
+        },
+        {
+          "id": 147,
+          "line": 1431,
+          "end_line": 1431,
+          "kind": "line",
+          "text": "/// version a project selects, not just the one that installed it.",
+          "sha256": "97021e5de766472528be42f9acb5a12a8d339f771c6cc54dad728d8a744ab4e9"
+        },
+        {
+          "id": 148,
+          "line": 1526,
+          "end_line": 1526,
+          "kind": "line",
+          "text": "// Shared IP addresses can run out of unauthenticated API requests (403/429).",
+          "sha256": "7083f413f63e048ca168d2fd785fc45f2034ebedc191cb93bc54137e3361f8ec"
+        },
+        {
+          "id": 149,
+          "line": 1544,
+          "end_line": 1544,
+          "kind": "line",
+          "text": "/// Resolve a GitHub release from its web pages when the API is unavailable.",
+          "sha256": "752d2cf9fdfad6f4268fc7e2c4b93db8909a71156369a83dc3047790781432c7"
+        },
+        {
+          "id": 150,
+          "line": 1612,
+          "end_line": 1612,
+          "kind": "line",
+          "text": "// A PHP archive keeps its name and runs through `php` (Windows can't launch it itself).",
+          "sha256": "9ecf63a3547099ba256e62a9ef73bc6333515715fea602b670c9b94b6c2adc44"
+        },
+        {
+          "id": 151,
+          "line": 1635,
+          "end_line": 1635,
+          "kind": "line",
+          "text": "// Downloads made by the IDE itself are not quarantined, but archives may carry the flag.",
+          "sha256": "0f78e990e64212e6c9cbf5f732ed1ab8d9283bbe780a73ed5cf1955eb8f0190a"
+        },
+        {
+          "id": 152,
+          "line": 1637,
+          "end_line": 1637,
+          "kind": "line",
+          "text": "// The previous install is removed in the background once replaced: deleting a large",
+          "sha256": "7cf8a15fcacdd8ca60663cc09a80e24b928123a45540e3a13fe42c9515a2da98"
+        },
+        {
+          "id": 153,
+          "line": 1638,
+          "end_line": 1638,
+          "kind": "line",
+          "text": "// tool takes a while, and there is nothing left to cancel by then.",
+          "sha256": "f7c3d33624dc072a948e96345857358b52432e5b6d17743a7c2dcf7495e10180"
+        },
+        {
+          "id": 154,
+          "line": 1648,
+          "end_line": 1648,
+          "kind": "line",
+          "text": "// A plugin jar loaded by another tool: a stable name, no launcher script.",
+          "sha256": "8e6228f31b2c131f2e45699acbeb033a440c179647f3286ac1428869db5cd344"
+        },
+        {
+          "id": 155,
+          "line": 1668,
+          "end_line": 1668,
+          "kind": "line",
+          "text": "/// Newer versions of the tools the IDE installed into its tools folder, for the install",
+          "sha256": "0169c238ab8b4f9afb86f908bb00e33770d828c8f76477a408d0b8579ae01bd1"
+        },
+        {
+          "id": 156,
+          "line": 1669,
+          "end_line": 1669,
+          "kind": "line",
+          "text": "/// sources that can be asked: release downloads (GitHub, Open VSX, Maven Central, …) and",
+          "sha256": "929c141bf7cc2eda8a06aa389e73b323c882bb987dc2ee90056a8582de513e22"
+        },
+        {
+          "id": 157,
+          "line": 1670,
+          "end_line": 1670,
+          "kind": "line",
+          "text": "/// npm packages. A tool whose lookup fails (offline, rate limited) is left out.",
+          "sha256": "38f9337ed0b00c1e1c6a831457ab78e9d252ebf3e6ebe6753da6fc5fa0ae9b3e"
+        },
+        {
+          "id": 158,
+          "line": 1703,
+          "end_line": 1703,
+          "kind": "line",
+          "text": "/// The version of `spec` in the IDE's tools folder, when `method` (how it was installed)",
+          "sha256": "b7571462d432dc2d4f7c54f8aed99a3f21708ef01bb4ff4a046509f86632ece9"
+        },
+        {
+          "id": 159,
+          "line": 1704,
+          "end_line": 1704,
+          "kind": "line",
+          "text": "/// can tell the latest one.",
+          "sha256": "e0ba1505cbce65a1d4adc5ba673e1d04897b296f6cb85bd7441e605d12b03556"
+        },
+        {
+          "id": 160,
+          "line": 1711,
+          "end_line": 1711,
+          "kind": "line",
+          "text": "// A pinned package (`typescript@6`) stays on its major version.",
+          "sha256": "9410246ddb7588d36a4a6725110d214dcb98344ee09d7fccda59e10d4221f878"
+        },
+        {
+          "id": 161,
+          "line": 1717,
+          "end_line": 1717,
+          "kind": "line",
+          "text": "/// The version installing with `method` would get now.",
+          "sha256": "9cf489a3c8343ea5e26962243214ae40e89bfb60fa032c204ca9c40bd9ab75be"
+        },
+        {
+          "id": 162,
+          "line": 1731,
+          "end_line": 1731,
+          "kind": "line",
+          "text": "// The registry the user's npm configuration names (a mirror, a proxy). A cold npm",
+          "sha256": "5397884215c09d3037c5a88a582375e14fb2ac226dac787a71e01b404dc95e1b"
+        },
+        {
+          "id": 163,
+          "line": 1732,
+          "end_line": 1732,
+          "kind": "line",
+          "text": "// on a slow registry takes several seconds per package, more when run side by side.",
+          "sha256": "0bacc2a9b77b20b27a6571f9c5a6d99813e2e103f63a61f171a0e6fd6109f32a"
+        },
+        {
+          "id": 164,
+          "line": 1753,
+          "end_line": 1753,
+          "kind": "line",
+          "text": "/// Removes a tool the IDE installed.",
+          "sha256": "99c37b01f3d0dc58905ccca8782f74f0be7d4e76ac40be6566e985d43b01076b"
+        },
+        {
+          "id": 165,
+          "line": 1763,
+          "end_line": 1763,
+          "kind": "line",
+          "text": "// Uninstalling mid-install would tear down the directory under the running installer.",
+          "sha256": "1c6daa3358d4c41f4890047cf40c59651de036d5b111707e19ecc3e8bd4dbac7"
+        },
+        {
+          "id": 166,
+          "line": 1771,
+          "end_line": 1771,
+          "kind": "line",
+          "text": "// App-owned resources remain available for every project/window.",
+          "sha256": "e3bb068c57bebc72d4ba4886ce317b3435a9a1be18e63ef38c56ab3f826c43ba"
+        },
+        {
+          "id": 167,
+          "line": 1797,
+          "end_line": 1797,
+          "kind": "line",
+          "text": "// Shared dependencies (`typescript`) stay while another installed tool needs them.",
+          "sha256": "f0b79e8d4472ac8ecf1a1ebf3cd0d87f2d8af5b838f344d73006c2b626b5718a"
+        },
+        {
+          "id": 168,
+          "line": 1821,
+          "end_line": 1821,
+          "kind": "line",
+          "text": "// A copy an older version installed under the tools directory.",
+          "sha256": "e807debf82a90d52cf2576b365325abf106e864b2a9215b0f05a3b2f9d877878"
+        },
+        {
+          "id": 169,
+          "line": 1843,
+          "end_line": 1843,
+          "kind": "line",
+          "text": "/// Downloads `dl` from the best source that answers (Tools › Download sources) and checks its",
+          "sha256": "3f0c695ed20dbf82ffc2d94b43a30b461c691f04081f83a295c388cedc1f46c1"
+        },
+        {
+          "id": 170,
+          "line": 1844,
+          "end_line": 1844,
+          "kind": "line",
+          "text": "/// SHA-256 when one is published; returns the downloaded file.",
+          "sha256": "5f4eaf518bfe5e7039f8dfcdeb7c1d052cedef9b4481441beeca8f2b6d39d3ef"
+        },
+        {
+          "id": 171,
+          "line": 1845,
+          "end_line": 1845,
+          "kind": "line",
+          "text": "///",
+          "sha256": "732c4e9711639ed1436dd90d3951ca347d737084fc0cea250eed823bef07d0f1"
+        },
+        {
+          "id": 172,
+          "line": 1846,
+          "end_line": 1846,
+          "kind": "line",
+          "text": "/// A mirror may only deliver bytes that can be checked: when neither the release nor its",
+          "sha256": "c2f2bed5dcb329cfc884ae583841aca32d7680755e4d3ebd2139186c445f5427"
+        },
+        {
+          "id": 173,
+          "line": 1847,
+          "end_line": 1847,
+          "kind": "line",
+          "text": "/// checksum file gives a hash, an archive from a mirror is discarded and the official host is",
+          "sha256": "9097bb1769dfe0256e8bf45b37cb602a5c08a61ac890b77bcc077900f8b511a7"
+        },
+        {
+          "id": 174,
+          "line": 1848,
+          "end_line": 1848,
+          "kind": "line",
+          "text": "/// tried, because a third party must not be the only word on what gets installed.",
+          "sha256": "5d4c826247febdbeea954e91021d0b410a6e1be0c4627c4b36668824cf82e9b5"
+        },
+        {
+          "id": 175,
+          "line": 1865,
+          "end_line": 1865,
+          "kind": "line",
+          "text": "// Bytes a failed source left behind must not be resumed or mistaken for this one's.",
+          "sha256": "254cdc1c173550ba95374221c4514a049681132afa28cd66f89c49c00b0c7177"
+        },
+        {
+          "id": 176,
+          "line": 1869,
+          "end_line": 1869,
+          "kind": "line",
+          "text": "// Only worth saying when there is a choice of source: with one candidate the line",
+          "sha256": "758f87ca345765a98256ec16060a2a6890ff73ce7fb7101097ede479019ce509"
+        },
+        {
+          "id": 177,
+          "line": 1870,
+          "end_line": 1870,
+          "kind": "line",
+          "text": "// would just repeat the download message that follows.",
+          "sha256": "14e8decc091154d8704506db590e57f0c14311e098b138b1b0a59289f28e29c8"
+        },
+        {
+          "id": 178,
+          "line": 1890,
+          "end_line": 1890,
+          "kind": "line",
+          "text": "// A mismatch from a mirror is that mirror's failure: the official host below",
+          "sha256": "473626cdcf4b9a6da375f0631a989a0eeeeab1170846cd767e64cb8175b0ec4f"
+        },
+        {
+          "id": 179,
+          "line": 1891,
+          "end_line": 1891,
+          "kind": "line",
+          "text": "// still gets its chance. From the official host it is the download's failure.",
+          "sha256": "ffa5f0689283dad5b1b27c10137ebaff687644953cbfc52a4ad226c9cd0b161d"
+        },
+        {
+          "id": 180,
+          "line": 1897,
+          "end_line": 1897,
+          "kind": "line",
+          "text": "// Cancelling stops the install: the remaining sources are not tried.",
+          "sha256": "d1fcf36c298bbe9d5592de901eb19f524b4eeebe6f2dcaec25f6691a3b044dcf"
+        },
+        {
+          "id": 181,
+          "line": 1905,
+          "end_line": 1905,
+          "kind": "line",
+          "text": "/// The SHA-256 `dl` must match, when one is published.",
+          "sha256": "1cf1be88aa9c019e352a50014054f9a385df2f1e5463cc6cfe8da8a2dcc9b7ee"
+        },
+        {
+          "id": 182,
+          "line": 1906,
+          "end_line": 1906,
+          "kind": "line",
+          "text": "///",
+          "sha256": "732c4e9711639ed1436dd90d3951ca347d737084fc0cea250eed823bef07d0f1"
+        },
+        {
+          "id": 183,
+          "line": 1907,
+          "end_line": 1907,
+          "kind": "line",
+          "text": "/// The checksum file is read from its official URL, never through the mirror: otherwise a",
+          "sha256": "0244526883232ab6498c4f9d362a92f4ed68fde9a3c2c88af5beb450b7d92d57"
+        },
+        {
+          "id": 184,
+          "line": 1908,
+          "end_line": 1908,
+          "kind": "line",
+          "text": "/// mirror could vouch for bytes it chose itself.",
+          "sha256": "f09c9d07e5012a0805ed401f7594c5f49d3239dbff52e466b6428639e9c9b68a"
+        },
+        {
+          "id": 185,
+          "line": 1921,
+          "end_line": 1921,
+          "kind": "line",
+          "text": "/// Checks `archive` against `expected`, if any. `via_mirror` refuses an archive nothing can",
+          "sha256": "c4f567ba2c1b87d74dd2a4b6f130e0c714cd286a268629938c77f889a608a01e"
+        },
+        {
+          "id": 186,
+          "line": 1922,
+          "end_line": 1922,
+          "kind": "line",
+          "text": "/// vouch for rather than installing unverifiable bytes from a third party.",
+          "sha256": "99acc5461d49250c91affd5f4146ec66bbfe3105cb847a2120bb7b7d46787543"
+        },
+        {
+          "id": 187,
+          "line": 1951,
+          "end_line": 1951,
+          "kind": "line",
+          "text": "/// Removes the quarantine flag archives may carry, so macOS runs what was unpacked.",
+          "sha256": "2c403b590838766a3d7e0716669868dfafe277122736c754a15443153a991b4c"
+        },
+        {
+          "id": 188,
+          "line": 1952,
+          "end_line": 1952,
+          "kind": "line",
+          "text": "/// Moves the unpacked `pkg` to `dest`, moving a previous install aside to `aside`.",
+          "sha256": "7892abdc1bed59b7fb5ee8ab4b058124bacdbe14ef7893fba4f0af2541977472"
+        },
+        {
+          "id": 189,
+          "line": 1953,
+          "end_line": 1953,
+          "kind": "line",
+          "text": "/// Cancelling stops it until then: the last point where the previous install is untouched.",
+          "sha256": "5b88cf753ee3bb204e945c80d95c14b72743f1833179c504214ce86794cd3996"
+        }
+      ]
+    },
+    {
       "module": "dbsql",
       "rank": 36,
       "source": "crates/ide-db/src/sql.rs",

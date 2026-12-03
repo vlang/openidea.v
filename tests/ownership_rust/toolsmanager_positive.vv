@@ -1,0 +1,19 @@
+module main
+import toolsmanager
+
+fn main() {
+ mut original := toolsmanager.new_cancellation_token()
+ defer { original.drop() }
+ mut copied := original.clone()
+ defer { copied.drop() }
+ copied.cancel()
+ assert original.is_cancelled()
+ info := toolsmanager.ToolInfo{name:'tool'.to_owned(),languages:['Rust'.to_owned()],version:'1.2'.to_owned()}
+ mut snapshot := info.clone()
+ snapshot.languages << 'V'
+ snapshot.name='copy'.to_owned()
+ assert info.name=='tool' && info.languages==['Rust']
+ source:='tool v1.2.3'
+ assert (toolsmanager.parse_version(&source) or { '' })=='1.2.3'
+ assert source=='tool v1.2.3'
+}

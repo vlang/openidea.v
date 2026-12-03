@@ -1,0 +1,9 @@
+module main
+import toolsmanager
+
+fn consume(info toolsmanager.ToolInfo) int { return info.languages.len }
+fn main() {
+ info := toolsmanager.ToolInfo{name:'tool'.to_owned(),languages:['Rust'.to_owned()]}
+ assert consume(info)==1
+ println(info.name)
+}

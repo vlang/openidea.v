@@ -56,6 +56,7 @@ MODULES = (
     "gitcli",
     "pluginsandbox",
     "javacbuild",
+    "toolsmanager",
 )
 OWNERSHIP_PREFIXES = {
     "agentmanager": "agent",
@@ -90,8 +91,11 @@ OWNERSHIP_PREFIXES = {
     "gitcli": "gitcli",
     "pluginsandbox": "pluginsandbox",
     "javacbuild": "javacbuild",
+    "toolsmanager": "toolsmanager",
 }
 NEGATIVE = {
+    "toolsmanager_without_ownership": ('toolsmanager requires v -ownership',),
+    "toolsmanager_moved_info": ('use of moved value', '`info.name`'),
     "sdkdiscover_moved_sdk": ("use of moved value", "`sdk.name`"),
     "sdkdiscover_without_ownership": ("sdkdiscover requires v -ownership",),
     "jdtls_moved_root": ("use of moved value", "`root`"),

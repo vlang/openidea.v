@@ -1,0 +1,1533 @@
+{
+  "schema": 1,
+  "source": "crates/ide-tools/src/lib.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_sha256": "7b27aac78f10f9766466fdd5ec62d29c726db27296294e57294332da23b096ef",
+  "source_counts": {
+    "functions": 86,
+    "function_bodies": 86,
+    "abstract_functions": 0,
+    "test_functions": 0,
+    "production_functions": 86,
+    "nested_functions": 0,
+    "comments": 189,
+    "declarations": {
+      "const": 1,
+      "enum": 2,
+      "mod": 14,
+      "static": 2,
+      "struct": 7
+    }
+  },
+  "module": "toolsmanager",
+  "comment_ledger": "toolsmanager/source_comments.v",
+  "ownership": "Tools owns configuration and an Arc retaining the host context. Global install slots and cancellation use explicit Arc ownership; outcomes clone all owning fields. Sinks are borrowed for a synchronous call with explicit lifetimes and cannot be retained by imported adapters. Workers consume snapshots and transfer owning results through channels. Native processes close handles and kill/reap cancelled or timed-out children.",
+  "functions": [
+    {
+      "rust_id": "L140:npm_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "npm_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L147:tools_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "tools_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L152:python_lib_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "python_lib_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L158:tools_bin_dirs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "tools_bin_dirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L162:bin_dirs_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "bin_dirs_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L174:managed_bin_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "managed_bin_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L196:extend_process_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "extend_process_path"
+        }
+      ]
+    },
+    {
+      "rust_id": "L207:path_with_tools",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "path_with_tools"
+        }
+      ]
+    },
+    {
+      "rust_id": "L231:broadcast",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/state_d_ownership.v",
+          "symbol": "InstallSlot.broadcast"
+        }
+      ]
+    },
+    {
+      "rust_id": "L235:finish",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/state_d_ownership.v",
+          "symbol": "InstallSlot.finish"
+        }
+      ]
+    },
+    {
+      "rust_id": "L250:acquire",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/state_d_ownership.v",
+          "symbol": "acquire_install_guard"
+        }
+      ]
+    },
+    {
+      "rust_id": "L260:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/state_d_ownership.v",
+          "symbol": "InstallGuard.drop"
+        }
+      ]
+    },
+    {
+      "rust_id": "L269:install_slot",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/state_d_ownership.v",
+          "symbol": "install_slot"
+        }
+      ]
+    },
+    {
+      "rust_id": "L287:release_install_slot",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/state_d_ownership.v",
+          "symbol": "release_install_slot"
+        }
+      ]
+    },
+    {
+      "rust_id": "L299:join_install",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/state_d_ownership.v",
+          "symbol": "join_install"
+        },
+        {
+          "file": "toolsmanager/state_d_ownership.v",
+          "symbol": "drain_events"
+        },
+        {
+          "file": "toolsmanager/state_d_ownership.v",
+          "symbol": "InstallSlot.snapshot"
+        },
+        {
+          "file": "toolsmanager/state_d_ownership.v",
+          "symbol": "Outcome.result"
+        }
+      ],
+      "notes": "Typed event packets distinguish real empty lines from V closed-channel defaults. Buffered packets are received directly after close, preserving Rust try_recv draining. Either caller cancellation reaches the shared token, and the outcome is independently cloned."
+    },
+    {
+      "rust_id": "L350:usages",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/detection_d_ownership.v",
+          "symbol": "usages"
+        }
+      ],
+      "notes": "Native usage records preserve first tool kind/command/hint, ordered unique languages, first server defaults, plugin-host languages, companion status and fallback-chain precedence. Returned maps are explicitly cloned for the pinned compiler return-ownership inference."
+    },
+    {
+      "rust_id": "L419:parse_version",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/detection_d_ownership.v",
+          "symbol": "parse_version"
+        }
+      ]
+    },
+    {
+      "rust_id": "L435:is_app_execution_alias",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "is_app_execution_alias"
+        }
+      ]
+    },
+    {
+      "rust_id": "L440:is_bundle",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "is_bundle"
+        }
+      ]
+    },
+    {
+      "rust_id": "L445:managed_bundle",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/detection_d_ownership.v",
+          "symbol": "managed_bundle"
+        }
+      ]
+    },
+    {
+      "rust_id": "L457:managed_npm_plugin",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/detection_d_ownership.v",
+          "symbol": "managed_npm_plugin"
+        }
+      ]
+    },
+    {
+      "rust_id": "L465:npm_plugin_version",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/detection_d_ownership.v",
+          "symbol": "npm_plugin_version"
+        }
+      ]
+    },
+    {
+      "rust_id": "L500:new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "new_tools"
+        }
+      ]
+    },
+    {
+      "rust_id": "L504:with_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "with_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L525:with_downloads",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "Tools.with_downloads"
+        }
+      ],
+      "notes": "V builder method takes an exclusive mutable receiver and consumes the supplied configuration. The Rust builder returns the same consumed receiver; the retained configuration and ownership contract are equivalent."
+    },
+    {
+      "rust_id": "L531:with_runtime",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "Tools.with_runtime"
+        }
+      ],
+      "notes": "V builder method takes an exclusive mutable receiver and consumes the supplied configuration. The Rust builder returns the same consumed receiver; the retained configuration and ownership contract are equivalent."
+    },
+    {
+      "rust_id": "L537:for_method",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "Tools.for_method"
+        }
+      ]
+    },
+    {
+      "rust_id": "L559:with_custom_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "Tools.with_custom_paths"
+        }
+      ],
+      "notes": "V builder method takes an exclusive mutable receiver and consumes the supplied configuration. The Rust builder returns the same consumed receiver; the retained configuration and ownership contract are equivalent."
+    },
+    {
+      "rust_id": "L565:with_found_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "Tools.with_found_paths"
+        }
+      ],
+      "notes": "V builder method takes an exclusive mutable receiver and consumes the supplied configuration. The Rust builder returns the same consumed receiver; the retained configuration and ownership contract are equivalent."
+    },
+    {
+      "rust_id": "L571:with_work_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "Tools.with_work_dir"
+        }
+      ],
+      "notes": "V builder method takes an exclusive mutable receiver and consumes the supplied configuration. The Rust builder returns the same consumed receiver; the retained configuration and ownership contract are equivalent."
+    },
+    {
+      "rust_id": "L576:root",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "Tools.root"
+        }
+      ]
+    },
+    {
+      "rust_id": "L580:http",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Tools.http"
+        }
+      ]
+    },
+    {
+      "rust_id": "L585:command_in_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Tools.command_in_project"
+        }
+      ]
+    },
+    {
+      "rust_id": "L593:which",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "Tools.which"
+        }
+      ]
+    },
+    {
+      "rust_id": "L600:which_any",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "Tools.which_any"
+        }
+      ]
+    },
+    {
+      "rust_id": "L604:command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Tools.command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L614:python_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Tools.python_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L627:python",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/detection_d_ownership.v",
+          "symbol": "Tools.python"
+        }
+      ]
+    },
+    {
+      "rust_id": "L655:exe_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/paths_d_ownership.v",
+          "symbol": "Tools.exe_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L664:manifest",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/detection_d_ownership.v",
+          "symbol": "Tools.manifest"
+        },
+        {
+          "file": "toolsmanager/manifest_d_ownership.v",
+          "symbol": "read_manifest"
+        }
+      ]
+    },
+    {
+      "rust_id": "L670:write_manifest",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/detection_d_ownership.v",
+          "symbol": "Tools.write_manifest"
+        },
+        {
+          "file": "toolsmanager/manifest_d_ownership.v",
+          "symbol": "manifest_to_json"
+        }
+      ]
+    },
+    {
+      "rust_id": "L677:npm_package_version",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/detection_d_ownership.v",
+          "symbol": "Tools.npm_package_version"
+        }
+      ]
+    },
+    {
+      "rust_id": "L685:npm_dependency_in_use",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/detection_d_ownership.v",
+          "symbol": "Tools.npm_dependency_in_use"
+        }
+      ]
+    },
+    {
+      "rust_id": "L695:query_version",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/detection_d_ownership.v",
+          "symbol": "Tools.query_version"
+        }
+      ]
+    },
+    {
+      "rust_id": "L710:install_method",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/detection_d_ownership.v",
+          "symbol": "Tools.install_method"
+        }
+      ]
+    },
+    {
+      "rust_id": "L720:method_label",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/detection_d_ownership.v",
+          "symbol": "Tools.method_label"
+        }
+      ]
+    },
+    {
+      "rust_id": "L728:unavailable_reason",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/detection_d_ownership.v",
+          "symbol": "Tools.unavailable_reason"
+        }
+      ]
+    },
+    {
+      "rust_id": "L734:method_missing",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/detection_d_ownership.v",
+          "symbol": "Tools.method_missing"
+        }
+      ]
+    },
+    {
+      "rust_id": "L770:info_for",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/info_d_ownership.v",
+          "symbol": "Tools.info_for"
+        }
+      ]
+    },
+    {
+      "rust_id": "L777:info_for_runtime",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/info_d_ownership.v",
+          "symbol": "Tools.info_for_runtime"
+        }
+      ]
+    },
+    {
+      "rust_id": "L837:apply_custom",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/info_d_ownership.v",
+          "symbol": "Tools.apply_custom"
+        }
+      ]
+    },
+    {
+      "rust_id": "L861:detect",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/info_d_ownership.v",
+          "symbol": "Tools.detect"
+        },
+        {
+          "file": "toolsmanager/info_d_ownership.v",
+          "symbol": "Tools.detect_python_module"
+        }
+      ]
+    },
+    {
+      "rust_id": "L951:list",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/info_d_ownership.v",
+          "symbol": "Tools.list"
+        },
+        {
+          "file": "toolsmanager/info_d_ownership.v",
+          "symbol": "info_worker"
+        }
+      ],
+      "notes": "Eight native workers retain owned managers and task snapshots, return through owned result channels, and the combined result sorts by lowercased display name."
+    },
+    {
+      "rust_id": "L979:info",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/info_d_ownership.v",
+          "symbol": "Tools.info"
+        }
+      ]
+    },
+    {
+      "rust_id": "L988:install",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.install"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1001:install_for_runtime",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.install_for_runtime"
+        },
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.perform_install"
+        },
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.perform_install_fan"
+        },
+        {
+          "file": "toolsmanager/state_d_ownership.v",
+          "symbol": "FanSink.emit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1075:npm_manager",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.npm_manager"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1086:ensure_package_json",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.ensure_package_json"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1094:install_npm",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.install_npm"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1122:install_go",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.install_go"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1149:gem_bin_dirs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.gem_bin_dirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1160:gem_executable",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.gem_executable"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1165:install_gem_active",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.install_gem_active"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1183:install_gem",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.install_gem"
+        },
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.install_gem_commands"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1217:install_dotnet_tool",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.install_dotnet_tool"
+        },
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.install_dotnet_commands"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1269:dotnet_tool_version",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.dotnet_tool_version"
+        },
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.pick_dotnet"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1321:dotnet_root",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/install_d_ownership.v",
+          "symbol": "Tools.dotnet_root"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1330:install_venv",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/python_d_ownership.v",
+          "symbol": "Tools.install_venv"
+        },
+        {
+          "file": "toolsmanager/python_d_ownership.v",
+          "symbol": "Tools.venv_commands"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1367:install_pip_user",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/python_d_ownership.v",
+          "symbol": "Tools.install_pip_user"
+        },
+        {
+          "file": "toolsmanager/python_d_ownership.v",
+          "symbol": "Tools.pip_user_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1397:pip_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/python_d_ownership.v",
+          "symbol": "Tools.pip_command"
+        },
+        {
+          "file": "toolsmanager/python_d_ownership.v",
+          "symbol": "Tools.has_pip"
+        },
+        {
+          "file": "toolsmanager/python_d_ownership.v",
+          "symbol": "Tools.pip_module"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1432:install_pip_target",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/python_d_ownership.v",
+          "symbol": "Tools.install_pip_target"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1462:resolve_release",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/release_d_ownership.v",
+          "symbol": "Tools.resolve_release"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1514:resolve_github_release",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/release_d_ownership.v",
+          "symbol": "Tools.resolve_github_release"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1545:resolve_github_web",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/release_d_ownership.v",
+          "symbol": "Tools.resolve_github_web"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1571:install_release",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/release_d_ownership.v",
+          "symbol": "Tools.install_release"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1597:download_and_unpack",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/release_d_ownership.v",
+          "symbol": "Tools.download_and_unpack"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1671:updates",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/updates_d_ownership.v",
+          "symbol": "Tools.updates"
+        },
+        {
+          "file": "toolsmanager/updates_d_ownership.v",
+          "symbol": "update_worker"
+        }
+      ],
+      "notes": "One native worker per installed update source; replies are collected in registry order. Failed lookups are omitted and cancellation is checked after all workers finish, as in the source."
+    },
+    {
+      "rust_id": "L1705:installed_version",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/updates_d_ownership.v",
+          "symbol": "Tools.installed_version"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1718:latest_version",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/updates_d_ownership.v",
+          "symbol": "Tools.latest_version"
+        },
+        {
+          "file": "toolsmanager/updates_d_ownership.v",
+          "symbol": "Tools.npm_view"
+        },
+        {
+          "file": "toolsmanager/updates_d_ownership.v",
+          "symbol": "latest_npm_error"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1754:uninstall",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/uninstall_d_ownership.v",
+          "symbol": "Tools.uninstall"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1761:uninstall_for_runtime",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/uninstall_d_ownership.v",
+          "symbol": "Tools.uninstall_for_runtime"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1849:fetch_verified",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/release_d_ownership.v",
+          "symbol": "fetch_verified"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1909:expected_sha256",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/release_d_ownership.v",
+          "symbol": "expected_sha256"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1923:check_sha256",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/release_d_ownership.v",
+          "symbol": "check_sha256"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1954:put_in_place",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/release_d_ownership.v",
+          "symbol": "put_in_place"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1971:clear_quarantine",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/release_d_ownership.v",
+          "symbol": "clear_quarantine"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L61:ToolStatus",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/types_d_ownership.v",
+          "symbol": "ToolStatus"
+        },
+        {
+          "file": "toolsmanager/wire_d_ownership.v",
+          "symbol": "tool_status_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L74:ToolInfo",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/types_d_ownership.v",
+          "symbol": "ToolInfo"
+        },
+        {
+          "file": "toolsmanager/wire_d_ownership.v",
+          "symbol": "tool_info_to_json"
+        }
+      ]
+    },
+    {
+      "rust_id": "L113:InstallEvent",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/types_d_ownership.v",
+          "symbol": "InstallEvent"
+        },
+        {
+          "file": "toolsmanager/types_d_ownership.v",
+          "symbol": "EventKind"
+        },
+        {
+          "file": "toolsmanager/wire_d_ownership.v",
+          "symbol": "install_event_to_json"
+        }
+      ]
+    },
+    {
+      "rust_id": "L123:ToolUpdate",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/types_d_ownership.v",
+          "symbol": "ToolUpdate"
+        },
+        {
+          "file": "toolsmanager/wire_d_ownership.v",
+          "symbol": "tool_update_to_json"
+        }
+      ]
+    },
+    {
+      "rust_id": "L132:Manifest",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/types_d_ownership.v",
+          "symbol": "Manifest"
+        },
+        {
+          "file": "toolsmanager/manifest_d_ownership.v",
+          "symbol": "read_manifest"
+        },
+        {
+          "file": "toolsmanager/manifest_d_ownership.v",
+          "symbol": "manifest_to_json"
+        }
+      ]
+    },
+    {
+      "rust_id": "L137:MANIFEST",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/types_d_ownership.v",
+          "symbol": "manifest_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L224:InstallSlot",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/state_d_ownership.v",
+          "symbol": "InstallSlot"
+        },
+        {
+          "file": "toolsmanager/state_d_ownership.v",
+          "symbol": "SlotCell"
+        },
+        {
+          "file": "toolsmanager/state_d_ownership.v",
+          "symbol": "SlotState"
+        }
+      ]
+    },
+    {
+      "rust_id": "L241:INSTALLING",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/state_d_ownership.v",
+          "symbol": "installing"
+        }
+      ]
+    },
+    {
+      "rust_id": "L245:EXCLUSIVE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/state_d_ownership.v",
+          "symbol": "exclusive"
+        }
+      ]
+    },
+    {
+      "rust_id": "L247:InstallGuard",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/state_d_ownership.v",
+          "symbol": "InstallGuard"
+        }
+      ]
+    },
+    {
+      "rust_id": "L339:Usage",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/types_d_ownership.v",
+          "symbol": "Usage"
+        }
+      ]
+    },
+    {
+      "rust_id": "L477:Tools",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "toolsmanager/types_d_ownership.v",
+          "symbol": "Tools"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "ide_core::tool_path::search_path",
+      "reason": "Complete shell/user/version-manager search-path discovery belongs to an unselected sibling module.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.search_path"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.search_path"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_core::version_managers::path_with_shims",
+      "reason": "Version-manager registry and shim discovery belong to an unselected sibling module.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.path_with_shims"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.path_with_shims"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_core::tool_path::find_command",
+      "reason": "Exact managed-root exclusion and command lookup policy belong to the imported core tool-path module.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.find_command"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.find_command"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "process::run_quiet/run_streamed/run_collect/run_streamed_picking",
+      "reason": "NativeHost supplies bounded/cancellable native argv execution; platform output decoding and NuGet diagnostic selection require a host adapter. No borrowed callbacks may escape.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.run"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.run"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "process::Http::get_text",
+      "reason": "HTTP transport and GitHub-only environment/gh-token authentication belong to the process sibling. The adapter must never expose tokens in argv or send them to unrelated origins.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.http_get"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.http_get"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "process::Http::effective_url",
+      "reason": "Bounded, cancellable effective-URL lookup belongs to the process sibling.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.http_effective_url"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.http_effective_url"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "process::Http::download",
+      "reason": "HTTP download and progress transport belong to the process sibling and must honor cancellation and token-origin restrictions.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.http_download"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.http_download"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "sources::{github_pick,github_pick_web,hashicorp_pick,jdtls_download,openvsx_pick,maven_pick}",
+      "reason": "Source-specific release parsing and asset selection belong to sources.rs. SourceRequest retains every parser input and selected platform.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.source_pick"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.source_pick"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "sources::openvsx_platform_url",
+      "reason": "Open VSX platform redirect selection belongs to sources.rs.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.openvsx_platform_url"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.openvsx_platform_url"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "sources::jdtls_latest_milestone",
+      "reason": "Eclipse milestone parsing belongs to sources.rs.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.jdtls_latest_milestone"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.jdtls_latest_milestone"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "sources::github_tag_from_url",
+      "reason": "GitHub URL tag parsing belongs to sources.rs.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.github_tag_from_url"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.github_tag_from_url"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "sources::parse_checksum",
+      "reason": "Published checksum-file format parsing belongs to sources.rs; source-local trust and retry decisions remain native.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.parse_checksum"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.parse_checksum"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "mirror::candidates",
+      "reason": "Mirror ordering, prefix parsing and cooldown policy belong to mirror.rs; settings retain the complete github_mirror/configured_registries_only fields.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.mirror_candidates"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.mirror_candidates"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "mirror::report",
+      "reason": "Mirror-health reporting belongs to mirror.rs.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.mirror_report"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.mirror_report"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "bundled::install",
+      "reason": "Embedded-archive materialization and repair belong to bundled.rs; the actual registry bytes are available in toolregistry.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.bundled_install"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.bundled_install"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "archive::extract",
+      "reason": "Archive codecs and extraction confinement belong to archive.rs.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.extract"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.extract"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "archive::ArchiveKind::from_name",
+      "reason": "Exact archive-extension classification belongs to archive.rs; all six archive kinds are represented.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.archive_kind"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.archive_kind"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "archive::env_wrapper",
+      "reason": "Platform-specific launcher generation and quoting belong to archive.rs.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.env_wrapper"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.env_wrapper"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "archive::link_executable_with_runtime",
+      "reason": "Platform-specific launcher/symlink creation belongs to archive.rs.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.link_executable"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.link_executable"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "dotnet::newest_sdk",
+      "reason": ".NET SDK version parsing belongs to dotnet.rs.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.newest_dotnet_sdk"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.newest_dotnet_sdk"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "dotnet::pick_tool_version",
+      "reason": "NuGet version and target-framework resolution belong to dotnet.rs; the source-local fallback and diagnostic decisions remain native.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.pick_dotnet_tool_version"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.pick_dotnet_tool_version"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_core::tool_path::RUBY_GEM_BIN_SCRIPT",
+      "reason": "Ruby introspection script belongs to the core tool-path sibling.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.ruby_gem_bin_script"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.ruby_gem_bin_script"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_core::tool_path::gem_bin_dirs",
+      "reason": "Ruby introspection output parsing belongs to the core tool-path sibling.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.gem_bin_dirs"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.gem_bin_dirs"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "process::is_npm_registry_miss",
+      "reason": "Exact registry failure classification belongs to the process sibling.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.npm_registry_miss"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.npm_registry_miss"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "process::npm_public_registry_args",
+      "reason": "Scoped npm/pnpm public-registry flags belong to the process sibling.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.npm_public_registry_args"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.npm_public_registry_args"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "process::run_npm_with_public_fallback",
+      "reason": "The imported retry runner appends configured fallback arguments and packages to the native command prefix. Package pinning, manager selection and configured-only policy remain native.",
+      "behavior": "The typed Host method is required. MissingHost returns an explicit unavailable error for fallible operations and explicitly panics for infallible/optional imported operations, rather than reporting fabricated success or empty discovery.",
+      "targets": [
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "Host.npm_install"
+        },
+        {
+          "file": "toolsmanager/host_d_ownership.v",
+          "symbol": "MissingHost.npm_install"
+        }
+      ]
+    }
+  ],
+  "native_adapters": [
+    "toolregistry exact registry/types and archive locate",
+    "childprocess environment/process-group management",
+    "native filesystem, strict manifest decoding, SHA-256 streaming and rollback",
+    "exact serde-style ToolInfo/ToolUpdate/InstallEvent encoders",
+    "Rust-compatible selected-file version parser and path-list handling"
+  ]
+}
