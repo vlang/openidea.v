@@ -1,0 +1,1612 @@
+{
+  "source": "sdk/rust/openidea-plugin/src/lib.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_sha256": "b149dbf5e4dca9e6e9c2a83ec8e815c538fcf039bf85812df44486e7d2a4929a",
+  "source_counts": {
+    "functions": 108,
+    "function_bodies": 106,
+    "abstract_functions": 2,
+    "test_functions": 0,
+    "production_functions": 108,
+    "nested_functions": 1,
+    "comments": 77,
+    "declarations": {
+      "const": 3,
+      "mod": 48,
+      "static": 1,
+      "struct": 1,
+      "trait": 2
+    }
+  },
+  "ownership": "Requires unmodified v -ownership. Component<T> is move-only, owns its factory and a zero-or-one plugin array, and serializes calls by exclusive mutable borrow plus reentrancy detection. Activation failure retains T; deactivation lazily creates if needed, calls the hook, drops T and permits recreation. All DTOs own nested strings/arrays/options; invocation views borrow sdkhost Client and token for the call. Imported callback state belongs in the retained T, never in an unretained closure capture.",
+  "functions": [
+    {
+      "rust_id": "L302:activate",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "DefaultPlugin.activate"
+        }
+      ],
+      "notes": "The exact source default hook is implemented by the embeddable DefaultPlugin; no optional provider behavior is substituted."
+    },
+    {
+      "rust_id": "L307:deactivate",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "DefaultPlugin.deactivate"
+        }
+      ],
+      "notes": "The exact source default hook is implemented by the embeddable DefaultPlugin; no optional provider behavior is substituted."
+    },
+    {
+      "rust_id": "L312:run_command",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "Plugin.run_command"
+        }
+      ],
+      "notes": "Required Plugin/McpProvider method remains an abstract typed native interface; implementations are supplied by the plugin."
+    },
+    {
+      "rust_id": "L315:handle_events",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "DefaultPlugin.handle_events"
+        }
+      ],
+      "notes": "The exact source default hook is implemented by the embeddable DefaultPlugin; no optional provider behavior is substituted."
+    },
+    {
+      "rust_id": "L392:highlights",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.highlights"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "token_out"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "offset"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::highlights are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L400:outline",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.outline"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "symbol_out"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "offset"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::outline are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L408:folding",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.folding"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "fold_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::folding are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L431:completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.completion_list"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "completion_item_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::completion are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L456:hover_actions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.hover_actions"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::hover_actions are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L497:completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.completion"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "completion_item_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::completion are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L505:inline_completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.inline_completion"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::inline_completion are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L512:code_actions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.code_actions"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "action_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::code_actions are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L519:resolve_code_action",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.resolve_code_action"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "action_in"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "action_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::resolve_code_action are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L529:definition",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.definition"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::definition are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L536:line_markers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.line_markers"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::line_markers are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L553:render",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.render_view"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "view_out"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "field_value_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::render are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L564:handle",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.view_event"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "view_event_in"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::handle are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L582:code_actions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.file_actions"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "file_action_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::code_actions are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L589:resolve",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.resolve_file_action"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "file_action_in"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "file_action_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::resolve are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L608:index",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.index_document"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "index_doc"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "edges_out"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "anchor"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::index are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L622:search",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.search"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "search_page_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::search are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L636:endpoints",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.endpoints"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::endpoints are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L653:detail",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.service_detail"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "detail_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::detail are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L674:check",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.commit_check"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::check are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L694:semantic_tokens",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.semantic_tokens"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::semantic_tokens are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L711:diagnostics",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.diagnostics"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::diagnostics are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L726:hover",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.hover"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::hover are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L742:inlay_hints",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.inlay_hints"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::inlay_hints are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L758:activate",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "Component.activate"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::activate are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L764:deactivate",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "Component.deactivate"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::deactivate are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L770:run",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "Component.run_command"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::run are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L783:handle",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "Component.handle_events"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::handle are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L808:with",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "with_plugin"
+        },
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "Component.begin"
+        },
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "Component.finish"
+        }
+      ],
+      "notes": "The zero-or-one owned Component<T> slot, lazy factory and exclusive mutable borrow replace thread-local RefCell<Option<Box<dyn Any>>>; T prevents cross-type downcasts and the busy guard rejects reentrancy. No plugin is cloned for dispatch."
+    },
+    {
+      "rust_id": "L816:activate",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "Component.activate"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::activate are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L826:deactivate",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "Component.deactivate"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::deactivate are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L831:run_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "Component.run_command"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::run_command are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L864:doc",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "doc"
+        }
+      ],
+      "notes": "Source-local conversion retained as a native helper; references are borrowed and all outbound strings, nested arrays and optional payloads are independently owned. Struct-shaped tuple cases preserve every payload field."
+    },
+    {
+      "rust_id": "L868:at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "at"
+        }
+      ],
+      "notes": "Source-local conversion retained as a native helper; references are borrowed and all outbound strings, nested arrays and optional payloads are independently owned. Struct-shaped tuple cases preserve every payload field."
+    },
+    {
+      "rust_id": "L872:loc",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "loc"
+        }
+      ],
+      "notes": "Source-local conversion retained as a native helper; references are borrowed and all outbound strings, nested arrays and optional payloads are independently owned. Struct-shaped tuple cases preserve every payload field."
+    },
+    {
+      "rust_id": "L876:completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.completion"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "completion_item_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::completion are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L888:completion_list",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.completion_list"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "completion_item_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::completion_list are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L902:inline_completion",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.inline_completion"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::inline_completion are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L913:code_actions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.code_actions"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "action_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::code_actions are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L921:resolve_code_action",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.resolve_code_action"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "action_in"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "action_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::resolve_code_action are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L929:edit_out",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "edit_out"
+        }
+      ],
+      "notes": "Source-local conversion retained as a native helper; references are borrowed and all outbound strings, nested arrays and optional payloads are independently owned. Struct-shaped tuple cases preserve every payload field."
+    },
+    {
+      "rust_id": "L933:action_out",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "action_out"
+        }
+      ],
+      "notes": "Source-local conversion retained as a native helper; references are borrowed and all outbound strings, nested arrays and optional payloads are independently owned. Struct-shaped tuple cases preserve every payload field."
+    },
+    {
+      "rust_id": "L947:action_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "action_in"
+        }
+      ],
+      "notes": "Source-local conversion retained as a native helper; references are borrowed and all outbound strings, nested arrays and optional payloads are independently owned. Struct-shaped tuple cases preserve every payload field."
+    },
+    {
+      "rust_id": "L968:definition",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.definition"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::definition are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L976:line_markers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.line_markers"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::line_markers are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L984:index_document",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.index_document"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "index_doc"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "edges_out"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "anchor"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::index_document are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1004:anchor",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "anchor"
+        }
+      ],
+      "notes": "Source-local conversion retained as a native helper; references are borrowed and all outbound strings, nested arrays and optional payloads are independently owned. Struct-shaped tuple cases preserve every payload field."
+    },
+    {
+      "rust_id": "L1015:semantic_tokens",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.semantic_tokens"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::semantic_tokens are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1030:diagnostics",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.diagnostics"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::diagnostics are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1037:hover",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.hover"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::hover are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1047:inlay_hints",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.inlay_hints"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::inlay_hints are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1066:file_actions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.file_actions"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "file_action_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::file_actions are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1075:resolve_file_action",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.resolve_file_action"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "file_action_in"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "file_action_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::resolve_file_action are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1084:file_doc",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "file_doc"
+        }
+      ],
+      "notes": "Source-local conversion retained as a native helper; references are borrowed and all outbound strings, nested arrays and optional payloads are independently owned. Struct-shaped tuple cases preserve every payload field."
+    },
+    {
+      "rust_id": "L1088:file_action_out",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "file_action_out"
+        }
+      ],
+      "notes": "Source-local conversion retained as a native helper; references are borrowed and all outbound strings, nested arrays and optional payloads are independently owned. Struct-shaped tuple cases preserve every payload field."
+    },
+    {
+      "rust_id": "L1120:file_action_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "file_action_in"
+        }
+      ],
+      "notes": "Source-local conversion retained as a native helper; references are borrowed and all outbound strings, nested arrays and optional payloads are independently owned. Struct-shaped tuple cases preserve every payload field."
+    },
+    {
+      "rust_id": "L1162:error_out",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "error_out"
+        }
+      ],
+      "notes": "Source-local conversion retained as a native helper; references are borrowed and all outbound strings, nested arrays and optional payloads are independently owned. Struct-shaped tuple cases preserve every payload field."
+    },
+    {
+      "rust_id": "L1174:view_out",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "view_out"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "field_value_out"
+        }
+      ],
+      "notes": "Source-local conversion retained as a native helper; references are borrowed and all outbound strings, nested arrays and optional payloads are independently owned. Struct-shaped tuple cases preserve every payload field."
+    },
+    {
+      "rust_id": "L1236:render_view",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.render_view"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "view_out"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "field_value_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::render_view are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1246:mcp_call",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "Component.mcp_call"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::mcp_call are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1255:run_anything_suggest",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.run_anything_suggest"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::run_anything_suggest are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1267:run_anything_run",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.run_anything_run"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::run_anything_run are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1271:run_configuration_complete",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.run_configuration_complete"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::run_configuration_complete are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1292:validate_run_target",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.validate_run_target"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::validate_run_target are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1309:configurations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.configurations"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::configurations are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1326:launch_configurations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.launch_configurations"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "launch_out"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "debugger_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::launch_configurations are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1351:execution_configurations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.execution_configurations"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "execution_out"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "launch_out"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "debugger_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::execution_configurations are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1382:select_tests",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.select_tests"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::select_tests are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1388:test_results",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.test_results"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "test_event_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::test_results are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1428:search",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.search"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "search_page_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::search are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1457:endpoints",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.endpoints"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::endpoints are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1479:service_detail",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.service_detail"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "detail_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::service_detail are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1507:commit_check",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.commit_check"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::commit_check are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1528:view_event",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.view_event"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "view_event_in"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::view_event are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1550:handle_events",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "Component.handle_events"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::handle_events are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1556:offset",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "offset"
+        }
+      ],
+      "notes": "Source-local conversion retained as a native helper; references are borrowed and all outbound strings, nested arrays and optional payloads are independently owned. Struct-shaped tuple cases preserve every payload field."
+    },
+    {
+      "rust_id": "L1560:highlights",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.highlights"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "token_out"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "offset"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::highlights are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1567:outline",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.outline"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "symbol_out"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "offset"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::outline are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1583:folding",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/providers_d_ownership.v",
+          "symbol": "Component.folding"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "fold_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::folding are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1641:configurations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.configurations"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::configurations are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1653:configurations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.launch_configurations"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "launch_out"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "debugger_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::configurations are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1665:configurations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.execution_configurations"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "execution_out"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "launch_out"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "debugger_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::configurations are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1677:parse",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.test_results"
+        },
+        {
+          "file": "pluginsdk/conversions_d_ownership.v",
+          "symbol": "test_event_out"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::parse are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1680:select_tests",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.select_tests"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::select_tests are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1704:format",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "Component.format"
+        }
+      ],
+      "notes": "This selected inline Guest macro body forwards the exact wire-shaped input and output to the typed unselected language_features::wasm boundary. It passes the retained mutable T; default missing adapters fail explicitly and are mapped only as external dependencies."
+    },
+    {
+      "rust_id": "L1705:signature_help",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "Component.signature_help"
+        }
+      ],
+      "notes": "This selected inline Guest macro body forwards the exact wire-shaped input and output to the typed unselected language_features::wasm boundary. It passes the retained mutable T; default missing adapters fail explicitly and are mapped only as external dependencies."
+    },
+    {
+      "rust_id": "L1706:document_highlights",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "Component.document_highlights"
+        }
+      ],
+      "notes": "This selected inline Guest macro body forwards the exact wire-shaped input and output to the typed unselected language_features::wasm boundary. It passes the retained mutable T; default missing adapters fail explicitly and are mapped only as external dependencies."
+    },
+    {
+      "rust_id": "L1707:document_links",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "Component.document_links"
+        }
+      ],
+      "notes": "This selected inline Guest macro body forwards the exact wire-shaped input and output to the typed unselected language_features::wasm boundary. It passes the retained mutable T; default missing adapters fail explicitly and are mapped only as external dependencies."
+    },
+    {
+      "rust_id": "L1708:code_lenses",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "Component.code_lenses"
+        }
+      ],
+      "notes": "This selected inline Guest macro body forwards the exact wire-shaped input and output to the typed unselected language_features::wasm boundary. It passes the retained mutable T; default missing adapters fail explicitly and are mapped only as external dependencies."
+    },
+    {
+      "rust_id": "L1709:selection_ranges",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "Component.selection_ranges"
+        }
+      ],
+      "notes": "This selected inline Guest macro body forwards the exact wire-shaped input and output to the typed unselected language_features::wasm boundary. It passes the retained mutable T; default missing adapters fail explicitly and are mapped only as external dependencies."
+    },
+    {
+      "rust_id": "L1710:folding",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "Component.language_folding"
+        }
+      ],
+      "notes": "This selected inline Guest macro body forwards the exact wire-shaped input and output to the typed unselected language_features::wasm boundary. It passes the retained mutable T; default missing adapters fail explicitly and are mapped only as external dependencies."
+    },
+    {
+      "rust_id": "L1711:colors",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "Component.colors"
+        }
+      ],
+      "notes": "This selected inline Guest macro body forwards the exact wire-shaped input and output to the typed unselected language_features::wasm boundary. It passes the retained mutable T; default missing adapters fail explicitly and are mapped only as external dependencies."
+    },
+    {
+      "rust_id": "L1712:color_presentations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "Component.color_presentations"
+        }
+      ],
+      "notes": "This selected inline Guest macro body forwards the exact wire-shaped input and output to the typed unselected language_features::wasm boundary. It passes the retained mutable T; default missing adapters fail explicitly and are mapped only as external dependencies."
+    },
+    {
+      "rust_id": "L1713:document_symbols",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "Component.document_symbols"
+        }
+      ],
+      "notes": "This selected inline Guest macro body forwards the exact wire-shaped input and output to the typed unselected language_features::wasm boundary. It passes the retained mutable T; default missing adapters fail explicitly and are mapped only as external dependencies."
+    },
+    {
+      "rust_id": "L1714:implementation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "Component.implementation"
+        }
+      ],
+      "notes": "This selected inline Guest macro body forwards the exact wire-shaped input and output to the typed unselected language_features::wasm boundary. It passes the retained mutable T; default missing adapters fail explicitly and are mapped only as external dependencies."
+    },
+    {
+      "rust_id": "L1715:type_definition",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "Component.type_definition"
+        }
+      ],
+      "notes": "This selected inline Guest macro body forwards the exact wire-shaped input and output to the typed unselected language_features::wasm boundary. It passes the retained mutable T; default missing adapters fail explicitly and are mapped only as external dependencies."
+    },
+    {
+      "rust_id": "L1716:gutter_actions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "Component.gutter_actions"
+        }
+      ],
+      "notes": "This selected inline Guest macro body forwards the exact wire-shaped input and output to the typed unselected language_features::wasm boundary. It passes the retained mutable T; default missing adapters fail explicitly and are mapped only as external dependencies."
+    },
+    {
+      "rust_id": "L1736:injections",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "Component.injections"
+        }
+      ],
+      "notes": "This selected inline Guest macro body forwards the exact wire-shaped input and output to the typed unselected language_features::wasm boundary. It passes the retained mutable T; default missing adapters fail explicitly and are mapped only as external dependencies."
+    },
+    {
+      "rust_id": "L1749:call",
+      "status": "abstract",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "McpProvider.call"
+        }
+      ],
+      "notes": "Required Plugin/McpProvider method remains an abstract typed native interface; implementations are supplied by the plugin."
+    },
+    {
+      "rust_id": "L1767:call",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "Component.mcp_call"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::call are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1794:complete",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.run_configuration_complete"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::complete are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1807:suggest",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.run_anything_suggest"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::suggest are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1810:run",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.run_anything_run"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::run are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    },
+    {
+      "rust_id": "L1830:validate",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/exports_d_ownership.v",
+          "symbol": "Component.validate_run_target"
+        }
+      ],
+      "notes": "The selected Guest macro wrapper and __rt::validate are consolidated into the native exported Component method. Registered exports use the same lazy T; the listed conversion helpers preserve all fields, variants, options and error semantics. Shared DTO shapes are field-complete owned IClone records in types_d_ownership.v."
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L295:API_VERSION",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "api_version"
+        }
+      ],
+      "notes": "Native registration retains the explicit factory, concrete plugin type and selected export set. Component is the isolated native instance owner; API version and required interfaces preserve their source contracts. Component Model binary emission remains the distinct imported wit-bindgen boundary."
+    },
+    {
+      "rust_id": "L299:Plugin",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "Plugin"
+        },
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "DefaultPlugin"
+        }
+      ],
+      "notes": "Native registration retains the explicit factory, concrete plugin type and selected export set. Component is the isolated native instance owner; API version and required interfaces preserve their source contracts. Component Model binary emission remains the distinct imported wit-bindgen boundary."
+    },
+    {
+      "rust_id": "L325:_",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "register_plugin"
+        }
+      ],
+      "notes": "Native registration retains the explicit factory, concrete plugin type and selected export set. Component is the isolated native instance owner; API version and required interfaces preserve their source contracts. Component Model binary emission remains the distinct imported wit-bindgen boundary."
+    },
+    {
+      "rust_id": "L327:_",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "register_plugin"
+        },
+        {
+          "file": "pluginsdk/enums_d_ownership.v",
+          "symbol": "Export"
+        }
+      ],
+      "notes": "Native registration retains the explicit factory, concrete plugin type and selected export set. Component is the isolated native instance owner; API version and required interfaces preserve their source contracts. Component Model binary emission remains the distinct imported wit-bindgen boundary."
+    },
+    {
+      "rust_id": "L328:__OpenideaComponent",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "Component"
+        }
+      ],
+      "notes": "Native registration retains the explicit factory, concrete plugin type and selected export set. Component is the isolated native instance owner; API version and required interfaces preserve their source contracts. Component Model binary emission remains the distinct imported wit-bindgen boundary."
+    },
+    {
+      "rust_id": "L805:INSTANCE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "Component"
+        },
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "Component.begin"
+        }
+      ],
+      "notes": "Native registration retains the explicit factory, concrete plugin type and selected export set. Component is the isolated native instance owner; API version and required interfaces preserve their source contracts. Component Model binary emission remains the distinct imported wit-bindgen boundary."
+    },
+    {
+      "rust_id": "L1748:McpProvider",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "McpProvider"
+        }
+      ],
+      "notes": "Native registration retains the explicit factory, concrete plugin type and selected export set. Component is the isolated native instance owner; API version and required interfaces preserve their source contracts. Component Model binary emission remains the distinct imported wit-bindgen boundary."
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "wit_bindgen::generate! / generated world export macros",
+      "reason": "The Component Model code generator and Wasm ABI are unselected external engines. All selected Guest dispatcher bodies are implemented natively.",
+      "behavior": "emit_wasm_component fails explicitly with an unavailable-engine error. Native Component exports and their typed wire-shaped records remain fully callable without claiming a Wasm binary was generated.",
+      "targets": [
+        {
+          "file": "pluginsdk/component_d_ownership.v",
+          "symbol": "emit_wasm_component"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::language_features::wasm",
+      "reason": "The fourteen conversion engines called by inline Guest macros live in the unselected language_features.rs sibling, whose exact signatures and DTOs were inspected at the pinned commit.",
+      "behavior": "LanguageFeatureApi<T> receives the same retained mutable plugin T and complete typed WIT input/output. Missing formatting returns a typed WireError; infallible protocols panic with the exact unavailable import name. Installed adapters are exercised for every selected wrapper.",
+      "targets": [
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "LanguageFeatureApi"
+        },
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "missing_code_lenses"
+        },
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "missing_color_presentations"
+        },
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "missing_colors"
+        },
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "missing_document_highlights"
+        },
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "missing_document_links"
+        },
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "missing_document_symbols"
+        },
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "missing_format"
+        },
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "missing_gutter_actions"
+        },
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "missing_implementation"
+        },
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "missing_injections"
+        },
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "missing_language_folding"
+        },
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "missing_selection_ranges"
+        },
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "missing_signature_help"
+        },
+        {
+          "file": "pluginsdk/language_boundary_d_ownership.v",
+          "symbol": "missing_type_definition"
+        }
+      ]
+    }
+  ],
+  "comment_ledger": "pluginsdk/source_comments.v"
+}

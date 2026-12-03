@@ -52,6 +52,7 @@ SOURCES = (
     ("toolsmanager", 31, "crates/ide-tools/src/lib.rs", "reference/ide_tools_lib.rs"),
     ("agentworktree", 33, "crates/ide-agent/src/worktree.rs", "reference/ide_agent_worktree.rs"),
     ("dbsql", 36, "crates/ide-db/src/sql.rs", "reference/ide_db_sql.rs"),
+    ("pluginsdk", 39, "sdk/rust/openidea-plugin/src/lib.rs", "reference/openidea_plugin_lib.rs"),
     ("lspconvert", 57, "crates/ide-lsp/src/convert.rs", "reference/ide_lsp_convert.rs"),
     ("gradlemodel", 60, "crates/ide-build/src/gradle.rs", "reference/ide_build_gradle.rs"),
     ("childprocess", 65, "crates/ide-core/src/process.rs", "reference/ide_core_process.rs"),

@@ -1,0 +1,11 @@
+module main
+
+import pluginsdk
+
+fn consume(context pluginsdk.Context) { println(context.plugin_id) }
+
+fn main() {
+    context := pluginsdk.Context{plugin_id: 'plugin'.clone(), capabilities: ['project.read'.clone()]}
+    consume(context)
+    println(context.plugin_id)
+}

@@ -5,8 +5,8 @@ The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`
 `vcscommands`, `coresettings`, `dapmanager`, `tomcatrun`, `vcsrepo`, `dbmanager`,
 `vfswatch`, `vcswrite`, `sdkhost`, `sdkdiscover`, `dbconn`, `jdtls`, `dbsql`,
 `gradlemodel`, `childprocess`, `languageregistry`, `runimport`, `toolregistry`,
-`gitcli`, `pluginsandbox`, `javacbuild`, `javacompile`, `toolsmanager`, and
-`agentworktree` modules require
+`gitcli`, `pluginsandbox`, `javacbuild`, `javacompile`, `toolsmanager`,
+`agentworktree`, and `pluginsdk` modules require
 **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
@@ -501,6 +501,22 @@ on success, failure and timeout. Imported registry functions receive typed
 arguments and must return owned results. The positive fixture exercises
 borrowing and independent SDK clones; negative fixtures reject reuse of a
 transferred SDK and importing the module without ownership mode.
+
+## Plugin SDK component ownership
+
+Rank 39's `pluginsdk.Component[T]` uniquely owns its lazy plugin slot. Exclusive
+mutable borrows serialize dispatch, and a reentrancy check detects a second
+mutable call. The factory runs only when the slot is empty. Failed activation
+retains the instance; deactivation calls the hook, drops the plugin and permits
+later recreation. Separate components have independent instances.
+
+Host invocations borrow their client and invocation token for the call. SDK
+records own their nested strings, arrays, options and variants; explicit clones
+make retained conversions independent. Language-feature adapters receive the
+same mutable `T`, so their state stays in the component owner. The native tests
+exercise plugin destruction, repeated lifecycles, error retention, invocation
+borrows and all optional dispatch groups. The negative fixtures require a moved
+`Context.plugin_id` rejection and the explicit ownership-mode import guard.
 
 ## Separate ui2 build
 

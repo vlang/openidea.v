@@ -1165,3 +1165,39 @@ so independent runs do not overwrite their evidence.
 
 See `RUST_PORTS.md`, `OWNERSHIP.md`, and each module's README and
 `translation.json` for source mapping, interfaces and dependency contracts.
+
+## Rank 39 — plugin SDK registration and exports
+
+The `pluginsdk` registered gate passed on Linux with the unmodified V 0.5.2
+compiler at `675daad7e308485b49b6dee6b499df8dc628dcc0`, using
+`-ownership -no-skip-unused -nocache -cc gcc -no-parallel` for native builds.
+A separate final AddressSanitizer build ran all eight tests with `-gc none`,
+`-fsanitize=address -fno-omit-frame-pointer -g`, and
+`ASAN_OPTIONS=detect_leaks=0:halt_on_error=1`; it exited zero without diagnostics.
+All nine registered checks passed: frontend and complete native builds, smoke
+execution, the eight-test native executable, positive ownership build/run,
+and the two expected negative diagnostics. No allocator diagnostic was emitted.
+
+The eight integration tests instantiate all optional export groups and the
+14 language/injection adapters, and exercise retained state, activation-error
+retention, deactivate-before-first-use, recreation, final destruction, invocation
+borrows, field conversions, view and file-operation variants, plugin errors and
+syntax offset saturation. The selected Rust file has no embedded tests; these
+are native behavioral regressions for its dispatch and conversion contracts.
+
+The source audit and mapping generator pass for all 108 source signatures
+(106 bodies, two abstract methods), seven non-module declarations and 77 exact
+comments. The generator additionally validates 102 native record shapes and ten
+variant sets against the pinned imported SDK/WIT contract manifest.
+
+```sh
+python3 scripts/generate_pluginsdk_mapping.py --check
+python3 scripts/audit_rust_ports.py
+python3 scripts/check_rust_ports.py --v /path/to/v \
+  --vflags='-cc gcc -no-parallel' --mode all --modules pluginsdk
+```
+
+The registered evidence is `bin/rust_ports/all_pluginsdk_results.json` and its
+per-check logs. Native dispatch is validated; actual WebAssembly component
+emission and production host/language adapters remain external integration
+work, as described in [`pluginsdk/README.md`](pluginsdk/README.md).

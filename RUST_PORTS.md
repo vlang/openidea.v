@@ -43,6 +43,7 @@ the source being translated.
 | 31 | `crates/ide-tools/src/lib.rs` | 87,914 | 1,981 | `toolsmanager` |
 | 33 | `crates/ide-agent/src/worktree.rs` | 87,285 | 1,947 | `agentworktree` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
+| 39 | `sdk/rust/openidea-plugin/src/lib.rs` | 83,459 | 1,836 | `pluginsdk` |
 | 57 | `crates/ide-lsp/src/convert.rs` | 72,606 | 1,746 | `lspmanager` |
 | 60 | `crates/ide-build/src/gradle.rs` | 71,467 | 1,751 | `gradlemodel` |
 | 65 | `crates/ide-core/src/process.rs` | 69,109 | 1,561 | `childprocess` |
@@ -784,6 +785,32 @@ Imported services and supporting data are documented separately in
 translated ranked files. Native regression tests and ownership fixtures exercise
 the selected implementation and its dependency boundaries.
 
+## Plugin SDK registration and exports (rank 39)
+
+`pluginsdk` translates the SDK entry point's lifecycle, registration, dispatch
+and boundary conversions. A native `Component[T]` lazily creates one plugin,
+retains it across commands and provider calls, preserves it after failed
+activation, and releases it after deactivation. All 25 optional export labels
+route through the same instance. The default lifecycle and event hooks remain
+available through `DefaultPlugin`; the command and MCP call contracts remain
+required interfaces.
+
+The selected macro-generated wrappers are implemented as native methods,
+including syntax, providers, views, indexing, diagnostics, execution, search,
+commit checks and the 14 language-feature/injection forwarding wrappers.
+Conversions retain every field of the pinned SDK/WIT contracts, distinguish
+file operations and all view/event variants, preserve plugin error variants,
+and saturate syntax byte offsets at the WIT `u32` boundary.
+
+The inventory maps 108 named functions/signatures (106 bodies and two abstract
+methods), seven non-module declarations and 77 exact source comments. A pinned
+contract manifest also checks the native shapes of 102 records and ten variant
+sets. The `language_features::wasm` sibling remains a typed callback boundary;
+missing callbacks report unavailability. Actual WebAssembly Component Model
+binary generation belongs to the external `wit-bindgen` toolchain. These
+imported engines are separate from the native selected dispatch implementation.
+See [`pluginsdk/README.md`](pluginsdk/README.md).
+
 ## Imported modules and UI
 
 The selected Rust files import substantial functionality from other source
@@ -810,11 +837,11 @@ not to the registered ownership-checked backend modules.
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 4,592 named functions: 4,465 bodies and 127 abstract trait
+`rust_ports.json` contains 4,956 named functions: 4,827 bodies and 129 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 7,542 comments. Every source function has
+hashes, embedded-test context, and all 8,096 comments. Every source function has
 one mapping in its module's `translation.json`, including the 12 explicitly
-excluded browser-only functions/tests. Thus 4,580 functions/signatures require
+excluded browser-only functions/tests. Thus 4,944 functions/signatures require
 native targets. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.

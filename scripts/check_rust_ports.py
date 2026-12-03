@@ -59,6 +59,7 @@ MODULES = (
     "toolsmanager",
     "javacompile",
     "agentworktree",
+    "pluginsdk",
 )
 OWNERSHIP_PREFIXES = {
     "agentmanager": "agent",
@@ -96,8 +97,11 @@ OWNERSHIP_PREFIXES = {
     "toolsmanager": "toolsmanager",
     "javacompile": "javacompile",
     "agentworktree": "agentworktree",
+    "pluginsdk": "pluginsdk",
 }
 NEGATIVE = {
+    "pluginsdk_without_ownership": ('pluginsdk requires v -ownership',),
+    "pluginsdk_moved_context": ('use of moved value', '`context.plugin_id`'),
     "agentworktree_without_ownership": ('agentworktree requires v -ownership',),
     "agentworktree_moved_root": ('use of moved value', '`root`'),
     "javacompile_without_ownership": ('javacompile requires v -ownership',),

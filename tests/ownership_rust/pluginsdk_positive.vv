@@ -1,0 +1,17 @@
+module main
+
+import pluginsdk
+
+fn consume(context pluginsdk.Context) { assert context.capabilities == ['project.read'] }
+
+fn main() {
+    context := pluginsdk.Context{plugin_id: 'plugin'.clone(), plugin_version: '1.0'.clone(), api_version: pluginsdk.api_version, capabilities: ['project.read'.clone()]}
+    consume(context.clone())
+    assert context.plugin_id == 'plugin'
+    assert context.capabilities == ['project.read']
+    original := pluginsdk.FileAction{title: 'rename'.clone(), operations: [pluginsdk.FileOperation(pluginsdk.RenameFile{from: 'old'.clone(), to: 'new'.clone()})], open: 'new'.clone()}
+    wire := pluginsdk.file_action_out(&original)
+    restored := pluginsdk.file_action_in(&wire)
+    assert restored == original
+    assert original.title == 'rename'
+}

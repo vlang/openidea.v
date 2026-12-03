@@ -144628,6 +144628,3570 @@
       ]
     },
     {
+      "module": "pluginsdk",
+      "rank": 39,
+      "source": "sdk/rust/openidea-plugin/src/lib.rs",
+      "snapshot": "reference/openidea_plugin_lib.rs",
+      "bytes": 83459,
+      "lines": 1836,
+      "sha256": "b149dbf5e4dca9e6e9c2a83ec8e815c538fcf039bf85812df44486e7d2a4929a",
+      "summary": {
+        "functions": 108,
+        "function_bodies": 106,
+        "abstract_functions": 2,
+        "test_functions": 0,
+        "production_functions": 108,
+        "nested_functions": 1,
+        "comments": 77,
+        "declarations": {
+          "const": 3,
+          "mod": 48,
+          "static": 1,
+          "struct": 1,
+          "trait": 2
+        }
+      },
+      "functions": [
+        {
+          "id": "L302:activate",
+          "name": "activate",
+          "line": 302,
+          "end_line": 304,
+          "has_body": true,
+          "signature": "fn activate(&mut self, _ctx: &Context) -> Result<(), Error>",
+          "body_sha256": "ed0527f1025bcd2e0a2b838873a41569f2e5ace7d81c8ea48091f5410e981383",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "trait",
+              "name": "Plugin",
+              "line": 299
+            }
+          ],
+          "qualified_name": "Plugin::activate",
+          "is_test": false
+        },
+        {
+          "id": "L307:deactivate",
+          "name": "deactivate",
+          "line": 307,
+          "end_line": 307,
+          "has_body": true,
+          "signature": "fn deactivate(&mut self)",
+          "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "trait",
+              "name": "Plugin",
+              "line": 299
+            }
+          ],
+          "qualified_name": "Plugin::deactivate",
+          "is_test": false
+        },
+        {
+          "id": "L312:run_command",
+          "name": "run_command",
+          "line": 312,
+          "end_line": 312,
+          "has_body": false,
+          "signature": "fn run_command(&mut self, id: &str, ctx: &Invocation, arg: Option<&str>) -> Result<Option<String>, Error>",
+          "body_sha256": null,
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "trait",
+              "name": "Plugin",
+              "line": 299
+            }
+          ],
+          "qualified_name": "Plugin::run_command",
+          "is_test": false
+        },
+        {
+          "id": "L315:handle_events",
+          "name": "handle_events",
+          "line": 315,
+          "end_line": 315,
+          "has_body": true,
+          "signature": "fn handle_events(&mut self, _events: &[Event], _ctx: &Invocation)",
+          "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "trait",
+              "name": "Plugin",
+              "line": 299
+            }
+          ],
+          "qualified_name": "Plugin::handle_events",
+          "is_test": false
+        },
+        {
+          "id": "L392:highlights",
+          "name": "highlights",
+          "line": 392,
+          "end_line": 398,
+          "has_body": true,
+          "signature": "fn highlights(\n                language: ::std::string::String,\n                text: ::std::string::String,\n            ) -> ::std::vec::Vec<$crate::syntax_bindings::exports::openidea::plugin::syntax_provider::Token>",
+          "body_sha256": "66f133b1f7fa8b2f40253b7b69c13dafef582da14f42710a5569dfba7c5c8217",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 391,
+              "trait": "$crate::syntax_bindings::exports::openidea::plugin::syntax_provider::Guest"
+            }
+          ],
+          "qualified_name": "component::highlights",
+          "is_test": false
+        },
+        {
+          "id": "L400:outline",
+          "name": "outline",
+          "line": 400,
+          "end_line": 406,
+          "has_body": true,
+          "signature": "fn outline(\n                language: ::std::string::String,\n                text: ::std::string::String,\n            ) -> ::std::vec::Vec<$crate::syntax_bindings::exports::openidea::plugin::syntax_provider::Symbol>",
+          "body_sha256": "04d0be7e1a73466d240cd6df5bafaf283be97ab72b85b485ba511f0ee8db0dcf",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 391,
+              "trait": "$crate::syntax_bindings::exports::openidea::plugin::syntax_provider::Guest"
+            }
+          ],
+          "qualified_name": "component::outline",
+          "is_test": false
+        },
+        {
+          "id": "L408:folding",
+          "name": "folding",
+          "line": 408,
+          "end_line": 414,
+          "has_body": true,
+          "signature": "fn folding(\n                language: ::std::string::String,\n                text: ::std::string::String,\n            ) -> ::std::vec::Vec<$crate::syntax_bindings::exports::openidea::plugin::syntax_provider::Fold>",
+          "body_sha256": "1ce20ef5d18740d292cd3fb2a51d8bd0297183c0d8d6a13cf0c985f7e5f58bd4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 391,
+              "trait": "$crate::syntax_bindings::exports::openidea::plugin::syntax_provider::Guest"
+            }
+          ],
+          "qualified_name": "component::folding",
+          "is_test": false
+        },
+        {
+          "id": "L431:completion",
+          "name": "completion",
+          "line": 431,
+          "end_line": 438,
+          "has_body": true,
+          "signature": "fn completion(\n                doc: $crate::completion_list_bindings::exports::openidea::plugin::completion_list_provider::Document,\n                at: $crate::bindings::openidea::plugin::types::Position,\n                trigger: ::core::option::Option<::std::string::String>,\n            ) -> $crate::completion_list_bindings::exports::openidea::plugin::completion_list_provider::CompletionList",
+          "body_sha256": "e5dc7765dcbf112d5d08134876139e58c4671a435b175498c82d965f1489dbae",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 428,
+              "trait": "$crate::completion_list_bindings::exports::openidea::plugin::completion_list_provider::Guest"
+            }
+          ],
+          "qualified_name": "component::completion",
+          "is_test": false
+        },
+        {
+          "id": "L456:hover_actions",
+          "name": "hover_actions",
+          "line": 456,
+          "end_line": 483,
+          "has_body": true,
+          "signature": "fn hover_actions(\n                doc: $crate::hover_actions_bindings::exports::openidea::plugin::hover_actions::Document,\n            ) -> ::std::vec::Vec<\n                $crate::hover_actions_bindings::exports::openidea::plugin::hover_actions::HoverAction,\n            >",
+          "body_sha256": "92de2a7f0f2126a33763ccb63d8b62bbb1f4ad253adbc758d370a78342a2a938",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 453,
+              "trait": "$crate::hover_actions_bindings::exports::openidea::plugin::hover_actions::Guest"
+            }
+          ],
+          "qualified_name": "component::hover_actions",
+          "is_test": false
+        },
+        {
+          "id": "L497:completion",
+          "name": "completion",
+          "line": 497,
+          "end_line": 503,
+          "has_body": true,
+          "signature": "fn completion(\n                doc: $crate::providers_bindings::exports::openidea::plugin::providers::Document,\n                at: $crate::bindings::openidea::plugin::types::Position,\n                trigger: ::core::option::Option<::std::string::String>,\n            ) -> ::std::vec::Vec<$crate::providers_bindings::exports::openidea::plugin::providers::CompletionItem>",
+          "body_sha256": "262f0f472459988aa61a8bead6e3bbff3ebe7e06f5609515ee9c45a47f13d4ab",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 496,
+              "trait": "$crate::providers_bindings::exports::openidea::plugin::providers::Guest"
+            }
+          ],
+          "qualified_name": "component::completion",
+          "is_test": false
+        },
+        {
+          "id": "L505:inline_completion",
+          "name": "inline_completion",
+          "line": 505,
+          "end_line": 510,
+          "has_body": true,
+          "signature": "fn inline_completion(\n                doc: $crate::providers_bindings::exports::openidea::plugin::providers::Document,\n                at: $crate::bindings::openidea::plugin::types::Position,\n            ) -> ::core::option::Option<$crate::providers_bindings::exports::openidea::plugin::providers::InlineSuggestion>",
+          "body_sha256": "9375f1c9a7271a351bb568a5b0a53d6b6a6d9e1219af30f9e31ee1a4fbdfadd4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 496,
+              "trait": "$crate::providers_bindings::exports::openidea::plugin::providers::Guest"
+            }
+          ],
+          "qualified_name": "component::inline_completion",
+          "is_test": false
+        },
+        {
+          "id": "L512:code_actions",
+          "name": "code_actions",
+          "line": 512,
+          "end_line": 517,
+          "has_body": true,
+          "signature": "fn code_actions(\n                doc: $crate::providers_bindings::exports::openidea::plugin::providers::Document,\n                selection: $crate::bindings::openidea::plugin::types::Range,\n            ) -> ::std::vec::Vec<$crate::providers_bindings::exports::openidea::plugin::providers::CodeAction>",
+          "body_sha256": "1ebd886b232e2674a62e86bfabf50a2833791cc224d377c1d678cf3c881f1732",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 496,
+              "trait": "$crate::providers_bindings::exports::openidea::plugin::providers::Guest"
+            }
+          ],
+          "qualified_name": "component::code_actions",
+          "is_test": false
+        },
+        {
+          "id": "L519:resolve_code_action",
+          "name": "resolve_code_action",
+          "line": 519,
+          "end_line": 527,
+          "has_body": true,
+          "signature": "fn resolve_code_action(\n                doc: $crate::providers_bindings::exports::openidea::plugin::providers::Document,\n                action: $crate::providers_bindings::exports::openidea::plugin::providers::CodeAction,\n            ) -> ::core::result::Result<\n                $crate::providers_bindings::exports::openidea::plugin::providers::CodeAction,\n                $crate::bindings::openidea::plugin::types::Error,\n            >",
+          "body_sha256": "33041e233d1ce21541bf61ebc1f10a9c16a92258e860d8f7ba2de24ad909f03f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 496,
+              "trait": "$crate::providers_bindings::exports::openidea::plugin::providers::Guest"
+            }
+          ],
+          "qualified_name": "component::resolve_code_action",
+          "is_test": false
+        },
+        {
+          "id": "L529:definition",
+          "name": "definition",
+          "line": 529,
+          "end_line": 534,
+          "has_body": true,
+          "signature": "fn definition(\n                doc: $crate::providers_bindings::exports::openidea::plugin::providers::Document,\n                at: $crate::bindings::openidea::plugin::types::Position,\n            ) -> ::std::vec::Vec<$crate::bindings::openidea::plugin::types::Location>",
+          "body_sha256": "c51bf6612daa7830324ea16fd04e60023eeac40b7e35476707964ea1b66d9b7a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 496,
+              "trait": "$crate::providers_bindings::exports::openidea::plugin::providers::Guest"
+            }
+          ],
+          "qualified_name": "component::definition",
+          "is_test": false
+        },
+        {
+          "id": "L536:line_markers",
+          "name": "line_markers",
+          "line": 536,
+          "end_line": 540,
+          "has_body": true,
+          "signature": "fn line_markers(\n                doc: $crate::providers_bindings::exports::openidea::plugin::providers::Document,\n            ) -> ::std::vec::Vec<$crate::providers_bindings::exports::openidea::plugin::providers::LineMarker>",
+          "body_sha256": "889c340a874c8e95196c920b16476f16ef230f2acdedc160115c9fb12143cfd8",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 496,
+              "trait": "$crate::providers_bindings::exports::openidea::plugin::providers::Guest"
+            }
+          ],
+          "qualified_name": "component::line_markers",
+          "is_test": false
+        },
+        {
+          "id": "L553:render",
+          "name": "render",
+          "line": 553,
+          "end_line": 562,
+          "has_body": true,
+          "signature": "fn render(\n                view: ::std::string::String,\n                viewport: ::core::option::Option<$crate::views_bindings::openidea::plugin::view_types::Viewport>,\n                ctx: &$crate::bindings::openidea::plugin::invocation::Invocation,\n            ) -> ::core::result::Result<\n                $crate::views_bindings::openidea::plugin::view_types::View,\n                $crate::bindings::openidea::plugin::types::Error,\n            >",
+          "body_sha256": "c13f405a82f69b3a4225aaf403edac4b7101c349b4d5d631b6e867df1e729a47",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 552,
+              "trait": "$crate::views_bindings::exports::openidea::plugin::view_provider::Guest"
+            }
+          ],
+          "qualified_name": "component::render",
+          "is_test": false
+        },
+        {
+          "id": "L564:handle",
+          "name": "handle",
+          "line": 564,
+          "end_line": 570,
+          "has_body": true,
+          "signature": "fn handle(\n                view: ::std::string::String,\n                event: $crate::views_bindings::openidea::plugin::view_types::ViewEvent,\n                ctx: &$crate::bindings::openidea::plugin::invocation::Invocation,\n            ) -> ::core::result::Result<(), $crate::bindings::openidea::plugin::types::Error>",
+          "body_sha256": "3ef9c06cc4bb225d19ff7cb2345a4da21fe54f4339ea2a0c9b782208e4ef156a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 552,
+              "trait": "$crate::views_bindings::exports::openidea::plugin::view_provider::Guest"
+            }
+          ],
+          "qualified_name": "component::handle",
+          "is_test": false
+        },
+        {
+          "id": "L582:code_actions",
+          "name": "code_actions",
+          "line": 582,
+          "end_line": 587,
+          "has_body": true,
+          "signature": "fn code_actions(\n                doc: $crate::file_actions_bindings::exports::openidea::plugin::file_actions::Document,\n                selection: $crate::bindings::openidea::plugin::types::Range,\n            ) -> ::std::vec::Vec<$crate::file_actions_bindings::exports::openidea::plugin::file_actions::FileAction>",
+          "body_sha256": "48dbcbeb673ca3dbe68def7ead5eacbc31cd661ad18d2708c9de61a7c0c86c7d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 581,
+              "trait": "$crate::file_actions_bindings::exports::openidea::plugin::file_actions::Guest"
+            }
+          ],
+          "qualified_name": "component::code_actions",
+          "is_test": false
+        },
+        {
+          "id": "L589:resolve",
+          "name": "resolve",
+          "line": 589,
+          "end_line": 597,
+          "has_body": true,
+          "signature": "fn resolve(\n                doc: $crate::file_actions_bindings::exports::openidea::plugin::file_actions::Document,\n                action: $crate::file_actions_bindings::exports::openidea::plugin::file_actions::FileAction,\n            ) -> ::core::result::Result<\n                $crate::file_actions_bindings::exports::openidea::plugin::file_actions::FileAction,\n                $crate::bindings::openidea::plugin::types::Error,\n            >",
+          "body_sha256": "dacbde4162987d30284c7ee8b70842cf94c20ada7dba0e21a95124812beff452",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 581,
+              "trait": "$crate::file_actions_bindings::exports::openidea::plugin::file_actions::Guest"
+            }
+          ],
+          "qualified_name": "component::resolve",
+          "is_test": false
+        },
+        {
+          "id": "L608:index",
+          "name": "index",
+          "line": 608,
+          "end_line": 611,
+          "has_body": true,
+          "signature": "fn index(doc: $crate::indexing_bindings::exports::openidea::plugin::document_indexer::Document)\n                -> $crate::indexing_bindings::exports::openidea::plugin::document_indexer::Edges",
+          "body_sha256": "4903957a0be889a53b919875a00018b1965cdf90fcc8da6ab3183ecf23c2f891",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 607,
+              "trait": "$crate::indexing_bindings::exports::openidea::plugin::document_indexer::Guest"
+            }
+          ],
+          "qualified_name": "component::index",
+          "is_test": false
+        },
+        {
+          "id": "L622:search",
+          "name": "search",
+          "line": 622,
+          "end_line": 625,
+          "has_body": true,
+          "signature": "fn search(category: String, query: String, limit: u32, ctx: &$crate::bindings::openidea::plugin::invocation::Invocation) -> ::core::result::Result<\n                $crate::search_bindings::exports::openidea::plugin::search_provider::SearchPage,\n                $crate::bindings::openidea::plugin::types::Error,\n            >",
+          "body_sha256": "60b49a198cbbf545a79459d542198d3b696185d7b9a03eed703c0871681c5d68",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 621,
+              "trait": "$crate::search_bindings::exports::openidea::plugin::search_provider::Guest"
+            }
+          ],
+          "qualified_name": "component::search",
+          "is_test": false
+        },
+        {
+          "id": "L636:endpoints",
+          "name": "endpoints",
+          "line": 636,
+          "end_line": 641,
+          "has_body": true,
+          "signature": "fn endpoints(ctx: &$crate::bindings::openidea::plugin::invocation::Invocation) -> ::core::result::Result<\n                ::std::vec::Vec<$crate::endpoints_bindings::exports::openidea::plugin::endpoints_provider::Endpoint>,\n                $crate::bindings::openidea::plugin::types::Error,\n            >",
+          "body_sha256": "9f222bb7f1504f719c2a9196d4eeba7a096bcd00b8b002ccb83714baec04665a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 635,
+              "trait": "$crate::endpoints_bindings::exports::openidea::plugin::endpoints_provider::Guest"
+            }
+          ],
+          "qualified_name": "component::endpoints",
+          "is_test": false
+        },
+        {
+          "id": "L653:detail",
+          "name": "detail",
+          "line": 653,
+          "end_line": 662,
+          "has_body": true,
+          "signature": "fn detail(\n                view: ::std::string::String,\n                key: ::std::string::String,\n                ctx: &$crate::bindings::openidea::plugin::invocation::Invocation,\n            ) -> ::core::result::Result<\n                ::std::vec::Vec<$crate::details_bindings::openidea::plugin::detail_types::Tab>,\n                $crate::bindings::openidea::plugin::types::Error,\n            >",
+          "body_sha256": "a065e4f51571d3cad6be56dd0ad6b44f52c3a1b069a0aa136759ba394888dcea",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 652,
+              "trait": "$crate::details_bindings::exports::openidea::plugin::detail_provider::Guest"
+            }
+          ],
+          "qualified_name": "component::detail",
+          "is_test": false
+        },
+        {
+          "id": "L674:check",
+          "name": "check",
+          "line": 674,
+          "end_line": 683,
+          "has_body": true,
+          "signature": "fn check(\n                check: ::std::string::String,\n                draft: $crate::bindings::openidea::plugin::commit::CommitDraft,\n                ctx: &$crate::bindings::openidea::plugin::invocation::Invocation,\n            ) -> ::core::result::Result<\n                ::std::vec::Vec<$crate::commit_checks_bindings::exports::openidea::plugin::commit_checker::CommitProblem>,\n                $crate::bindings::openidea::plugin::types::Error,\n            >",
+          "body_sha256": "e6ab41dd132d441f24a47f1491d92e14084e5ee315ae6795f3de8c657c1edce2",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 673,
+              "trait": "$crate::commit_checks_bindings::exports::openidea::plugin::commit_checker::Guest"
+            }
+          ],
+          "qualified_name": "component::check",
+          "is_test": false
+        },
+        {
+          "id": "L694:semantic_tokens",
+          "name": "semantic_tokens",
+          "line": 694,
+          "end_line": 700,
+          "has_body": true,
+          "signature": "fn semantic_tokens(\n                doc: $crate::semantic_bindings::exports::openidea::plugin::semantic_tokens_provider::Document,\n            ) -> ::std::vec::Vec<\n                $crate::semantic_bindings::exports::openidea::plugin::semantic_tokens_provider::SemanticToken,\n            >",
+          "body_sha256": "6fe5140a1fb728af42e3b904a15a958d892aaae567a0176d5e8a83c4a608677a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 693,
+              "trait": "$crate::semantic_bindings::exports::openidea::plugin::semantic_tokens_provider::Guest"
+            }
+          ],
+          "qualified_name": "component::semantic_tokens",
+          "is_test": false
+        },
+        {
+          "id": "L711:diagnostics",
+          "name": "diagnostics",
+          "line": 711,
+          "end_line": 715,
+          "has_body": true,
+          "signature": "fn diagnostics(\n                doc: $crate::diagnostics_bindings::exports::openidea::plugin::diagnostics_provider::Document,\n            ) -> ::std::vec::Vec<$crate::bindings::openidea::plugin::diagnostics::Diagnostic>",
+          "body_sha256": "85524f217fc66d589f98caed0cd2d341db0997bef33c0edb098409fe1f00a2b8",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 710,
+              "trait": "$crate::diagnostics_bindings::exports::openidea::plugin::diagnostics_provider::Guest"
+            }
+          ],
+          "qualified_name": "component::diagnostics",
+          "is_test": false
+        },
+        {
+          "id": "L726:hover",
+          "name": "hover",
+          "line": 726,
+          "end_line": 731,
+          "has_body": true,
+          "signature": "fn hover(\n                doc: $crate::hover_bindings::exports::openidea::plugin::hover_provider::Document,\n                at: $crate::bindings::openidea::plugin::types::Position,\n            ) -> ::core::option::Option<$crate::hover_bindings::exports::openidea::plugin::hover_provider::HoverContent>",
+          "body_sha256": "ecd9733942f846c6e1962ea16a4c28d7d023b22281ec611d01abded87cef565b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 725,
+              "trait": "$crate::hover_bindings::exports::openidea::plugin::hover_provider::Guest"
+            }
+          ],
+          "qualified_name": "component::hover",
+          "is_test": false
+        },
+        {
+          "id": "L742:inlay_hints",
+          "name": "inlay_hints",
+          "line": 742,
+          "end_line": 747,
+          "has_body": true,
+          "signature": "fn inlay_hints(\n                doc: $crate::inlay_bindings::exports::openidea::plugin::inlay_hints_provider::Document,\n                range: $crate::bindings::openidea::plugin::types::Range,\n            ) -> ::std::vec::Vec<$crate::inlay_bindings::exports::openidea::plugin::inlay_hints_provider::InlayHint>",
+          "body_sha256": "90aa052a0eb401334d1d2af7bc320dc1f2e593025e755de2ff8969bf313e08c3",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 741,
+              "trait": "$crate::inlay_bindings::exports::openidea::plugin::inlay_hints_provider::Guest"
+            }
+          ],
+          "qualified_name": "component::inlay_hints",
+          "is_test": false
+        },
+        {
+          "id": "L758:activate",
+          "name": "activate",
+          "line": 758,
+          "end_line": 762,
+          "has_body": true,
+          "signature": "fn activate(\n                ctx: $crate::bindings::openidea::plugin::types::Context,\n            ) -> ::core::result::Result<(), $crate::bindings::openidea::plugin::types::Error>",
+          "body_sha256": "a0acffecb01fe32fe820197297943f8eb618d9ceec42c64e348eb773647ced5d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 757,
+              "trait": "$crate::bindings::exports::openidea::plugin::lifecycle::Guest"
+            }
+          ],
+          "qualified_name": "component::activate",
+          "is_test": false
+        },
+        {
+          "id": "L764:deactivate",
+          "name": "deactivate",
+          "line": 764,
+          "end_line": 766,
+          "has_body": true,
+          "signature": "fn deactivate()",
+          "body_sha256": "bd57c8df0b5514efbc20fa5ccd0a715340842fa35b2defc9ea6ce320a3785f9f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 757,
+              "trait": "$crate::bindings::exports::openidea::plugin::lifecycle::Guest"
+            }
+          ],
+          "qualified_name": "component::deactivate",
+          "is_test": false
+        },
+        {
+          "id": "L770:run",
+          "name": "run",
+          "line": 770,
+          "end_line": 779,
+          "has_body": true,
+          "signature": "fn run(\n                id: ::std::string::String,\n                ctx: &$crate::bindings::openidea::plugin::invocation::Invocation,\n                arg: ::core::option::Option<::std::string::String>,\n            ) -> ::core::result::Result<\n                ::core::option::Option<::std::string::String>,\n                $crate::bindings::openidea::plugin::types::Error,\n            >",
+          "body_sha256": "b462610f287d7a614c1088d0b12b7ce349010e3bcaa13239040f3145e73ab4f6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 769,
+              "trait": "$crate::bindings::exports::openidea::plugin::commands::Guest"
+            }
+          ],
+          "qualified_name": "component::run",
+          "is_test": false
+        },
+        {
+          "id": "L783:handle",
+          "name": "handle",
+          "line": 783,
+          "end_line": 788,
+          "has_body": true,
+          "signature": "fn handle(\n                events: ::std::vec::Vec<$crate::bindings::openidea::plugin::events::Event>,\n                ctx: &$crate::bindings::openidea::plugin::invocation::Invocation,\n            )",
+          "body_sha256": "b7b02971ea546f831acf450ebe229bd0c644e6b1b872608faf562a92456db9f6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 782,
+              "trait": "$crate::bindings::exports::openidea::plugin::event_handler::Guest"
+            }
+          ],
+          "qualified_name": "component::handle",
+          "is_test": false
+        },
+        {
+          "id": "L808:with",
+          "name": "with",
+          "line": 808,
+          "end_line": 814,
+          "has_body": true,
+          "signature": "pub fn with<T: Plugin + Default, R>(f: impl FnOnce(&mut T) -> R) -> R",
+          "body_sha256": "ed3e07ab9f471e0dc17863ac8164e7914bb399557916137f6965768b343ba82f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::with",
+          "is_test": false
+        },
+        {
+          "id": "L816:activate",
+          "name": "activate",
+          "line": 816,
+          "end_line": 824,
+          "has_body": true,
+          "signature": "pub fn activate<T: Plugin + Default>(ctx: b::types::Context) -> Result<(), b::types::Error>",
+          "body_sha256": "dbb8d1f796ff407b84d428b485f670bc03762ff793ae39b8fb1f761487047b85",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::activate",
+          "is_test": false
+        },
+        {
+          "id": "L826:deactivate",
+          "name": "deactivate",
+          "line": 826,
+          "end_line": 829,
+          "has_body": true,
+          "signature": "pub fn deactivate<T: Plugin + Default>()",
+          "body_sha256": "9b363b9db9a92bde9c8866258b890d015753e04406c34e5fc8d6d1f326dcbb3b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::deactivate",
+          "is_test": false
+        },
+        {
+          "id": "L831:run_command",
+          "name": "run_command",
+          "line": 831,
+          "end_line": 838,
+          "has_body": true,
+          "signature": "pub fn run_command<T: Plugin + Default>(\n        id: String,\n        ctx: &b::invocation::Invocation,\n        arg: Option<String>,\n    ) -> Result<Option<String>, b::types::Error>",
+          "body_sha256": "14a28add19e06bfc51d5240520058578a7070fc51f8ffdf966afb9bb138d6568",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::run_command",
+          "is_test": false
+        },
+        {
+          "id": "L864:doc",
+          "name": "doc",
+          "line": 864,
+          "end_line": 866,
+          "has_body": true,
+          "signature": "fn doc(d: w::Document) -> p::Document",
+          "body_sha256": "788b44f33a8e237fd9892e28caeb9928700d7e2048ca3337bdc5e046dd5d5cec",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::doc",
+          "is_test": false
+        },
+        {
+          "id": "L868:at",
+          "name": "at",
+          "line": 868,
+          "end_line": 870,
+          "has_body": true,
+          "signature": "fn at(p: b::types::Position) -> crate::Position",
+          "body_sha256": "cb443dd347a7364be158ed19d66558b054bfe967761804bf0a571ebd84ae9c34",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::at",
+          "is_test": false
+        },
+        {
+          "id": "L872:loc",
+          "name": "loc",
+          "line": 872,
+          "end_line": 874,
+          "has_body": true,
+          "signature": "fn loc(l: crate::Location) -> b::types::Location",
+          "body_sha256": "f09b62eb65e3824882c9ad1f20004b638c153d7045750e0e94703d2d1dd4c0e3",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::loc",
+          "is_test": false
+        },
+        {
+          "id": "L876:completion",
+          "name": "completion",
+          "line": 876,
+          "end_line": 886,
+          "has_body": true,
+          "signature": "pub fn completion<T: Plugin + p::Providers + Default>(\n        d: w::Document,\n        pos: b::types::Position,\n        trigger: Option<String>,\n    ) -> Vec<w::CompletionItem>",
+          "body_sha256": "5ecadeb8724e162881bfcbdec4292acec6d4c4714a11610f7f4f5db565171255",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::completion",
+          "is_test": false
+        },
+        {
+          "id": "L888:completion_list",
+          "name": "completion_list",
+          "line": 888,
+          "end_line": 900,
+          "has_body": true,
+          "signature": "pub fn completion_list<T: Plugin + p::Providers + Default>(\n        d: crate::completion_list_bindings::exports::openidea::plugin::completion_list_provider::Document,\n        pos: b::types::Position,\n        trigger: Option<String>,\n    ) -> crate::completion_list_bindings::exports::openidea::plugin::completion_list_provider::CompletionList",
+          "body_sha256": "4868f5b325c186c7f79b4b248d81b565b09d606dbdf71d0e8eeb371b088aa7cf",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::completion_list",
+          "is_test": false
+        },
+        {
+          "id": "L902:inline_completion",
+          "name": "inline_completion",
+          "line": 902,
+          "end_line": 911,
+          "has_body": true,
+          "signature": "pub fn inline_completion<T: Plugin + p::Providers + Default>(\n        d: w::Document,\n        pos: b::types::Position,\n    ) -> Option<w::InlineSuggestion>",
+          "body_sha256": "70d0e4984506ba8745184d0305ff81650956617c5016b3b933ad7da3fc33fe21",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::inline_completion",
+          "is_test": false
+        },
+        {
+          "id": "L913:code_actions",
+          "name": "code_actions",
+          "line": 913,
+          "end_line": 919,
+          "has_body": true,
+          "signature": "pub fn code_actions<T: Plugin + p::Providers + Default>(\n        d: w::Document,\n        sel: b::types::Range,\n    ) -> Vec<w::CodeAction>",
+          "body_sha256": "3bf938b32b02a8220eb1345a76fd1eb4ea211ab0ba437811e535c87d9347b1d5",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::code_actions",
+          "is_test": false
+        },
+        {
+          "id": "L921:resolve_code_action",
+          "name": "resolve_code_action",
+          "line": 921,
+          "end_line": 927,
+          "has_body": true,
+          "signature": "pub fn resolve_code_action<T: Plugin + p::Providers + Default>(\n        d: w::Document,\n        action: w::CodeAction,\n    ) -> Result<w::CodeAction, b::types::Error>",
+          "body_sha256": "def9575e8391e68665f1dbe10ac93dc2b901719c410da9b5801e30c65aa57a80",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::resolve_code_action",
+          "is_test": false
+        },
+        {
+          "id": "L929:edit_out",
+          "name": "edit_out",
+          "line": 929,
+          "end_line": 931,
+          "has_body": true,
+          "signature": "fn edit_out(e: crate::TextEdit) -> b::types::TextEdit",
+          "body_sha256": "a10412d2baac6e442b1820c5788ff45c26387b11bab13ad1b2a3162410ab0bb4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::edit_out",
+          "is_test": false
+        },
+        {
+          "id": "L933:action_out",
+          "name": "action_out",
+          "line": 933,
+          "end_line": 945,
+          "has_body": true,
+          "signature": "fn action_out(a: p::CodeAction) -> w::CodeAction",
+          "body_sha256": "c38be045cb411dc428e9b1f689b642f30a0a99b483074bedd105e40502ba4684",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::action_out",
+          "is_test": false
+        },
+        {
+          "id": "L947:action_in",
+          "name": "action_in",
+          "line": 947,
+          "end_line": 966,
+          "has_body": true,
+          "signature": "fn action_in(a: w::CodeAction) -> p::CodeAction",
+          "body_sha256": "5de1dcd2cc02bab5e6dca351ffc2cf9bdbb35e25dd58b3edb9ed59611e8f0b4a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::action_in",
+          "is_test": false
+        },
+        {
+          "id": "L968:definition",
+          "name": "definition",
+          "line": 968,
+          "end_line": 974,
+          "has_body": true,
+          "signature": "pub fn definition<T: Plugin + p::Providers + Default>(\n        d: w::Document,\n        pos: b::types::Position,\n    ) -> Vec<b::types::Location>",
+          "body_sha256": "09f49687ce74fb7f51c924eea9f9f473245a18a33b5171432e3acc8b8c7adcb9",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::definition",
+          "is_test": false
+        },
+        {
+          "id": "L976:line_markers",
+          "name": "line_markers",
+          "line": 976,
+          "end_line": 982,
+          "has_body": true,
+          "signature": "pub fn line_markers<T: Plugin + p::Providers + Default>(d: w::Document) -> Vec<w::LineMarker>",
+          "body_sha256": "bf25c1ebaf155495cf05d2483994bfb28b4a3f53010c21082b2dd1a502c15a54",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::line_markers",
+          "is_test": false
+        },
+        {
+          "id": "L984:index_document",
+          "name": "index_document",
+          "line": 984,
+          "end_line": 1013,
+          "has_body": true,
+          "signature": "pub fn index_document<T: Plugin + crate::indexing::DocumentIndexer + Default>(\n        d: crate::indexing_bindings::exports::openidea::plugin::document_indexer::Document,\n    ) -> crate::indexing_bindings::exports::openidea::plugin::document_indexer::Edges",
+          "body_sha256": "ab265af1d911a2252f6038becc8553d3a5f04bac74682c3afafc61464aed9222",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::index_document",
+          "is_test": false
+        },
+        {
+          "id": "L1004:anchor",
+          "name": "anchor",
+          "line": 1004,
+          "end_line": 1006,
+          "has_body": true,
+          "signature": "fn anchor(a: i::Anchor) -> w::Anchor",
+          "body_sha256": "77914f1115151e342ead488637e1d490c414d4464061ea613d09397a9803f68c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            },
+            {
+              "kind": "function",
+              "name": "index_document",
+              "line": 984
+            }
+          ],
+          "qualified_name": "__rt::index_document::anchor",
+          "is_test": false
+        },
+        {
+          "id": "L1015:semantic_tokens",
+          "name": "semantic_tokens",
+          "line": 1015,
+          "end_line": 1028,
+          "has_body": true,
+          "signature": "pub fn semantic_tokens<T: Plugin + crate::semantic_tokens::SemanticTokens + Default>(\n        d: crate::semantic_bindings::exports::openidea::plugin::semantic_tokens_provider::Document,\n    ) -> Vec<crate::semantic_bindings::exports::openidea::plugin::semantic_tokens_provider::SemanticToken>",
+          "body_sha256": "d2a527297599303cddcba7378bfe36ce22fa34fd38945baad8eca31f72a5693b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::semantic_tokens",
+          "is_test": false
+        },
+        {
+          "id": "L1030:diagnostics",
+          "name": "diagnostics",
+          "line": 1030,
+          "end_line": 1035,
+          "has_body": true,
+          "signature": "pub fn diagnostics<T: Plugin + crate::diagnostics::DiagnosticsProvider + Default>(\n        d: crate::diagnostics_bindings::exports::openidea::plugin::diagnostics_provider::Document,\n    ) -> Vec<b::diagnostics::Diagnostic>",
+          "body_sha256": "d2eaa4983bb5dee86d675dfca5abd942a4457faeb8b0ecf66e71a3852c2ec139",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::diagnostics",
+          "is_test": false
+        },
+        {
+          "id": "L1037:hover",
+          "name": "hover",
+          "line": 1037,
+          "end_line": 1045,
+          "has_body": true,
+          "signature": "pub fn hover<T: Plugin + crate::hover::HoverProvider + Default>(\n        d: crate::hover_bindings::exports::openidea::plugin::hover_provider::Document,\n        pos: b::types::Position,\n    ) -> Option<crate::hover_bindings::exports::openidea::plugin::hover_provider::HoverContent>",
+          "body_sha256": "e06484e7afb67325f0bf0268edcaa27dad364698fab8ca5b4cbebad852b7fcf5",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::hover",
+          "is_test": false
+        },
+        {
+          "id": "L1047:inlay_hints",
+          "name": "inlay_hints",
+          "line": 1047,
+          "end_line": 1064,
+          "has_body": true,
+          "signature": "pub fn inlay_hints<T: Plugin + crate::inlay_hints::InlayHints + Default>(\n        d: crate::inlay_bindings::exports::openidea::plugin::inlay_hints_provider::Document,\n        range: b::types::Range,\n    ) -> Vec<crate::inlay_bindings::exports::openidea::plugin::inlay_hints_provider::InlayHint>",
+          "body_sha256": "35edd302ba364b488a2b32a2afd3e6a55596eea4583911ffa7d45d28fc3fb61d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::inlay_hints",
+          "is_test": false
+        },
+        {
+          "id": "L1066:file_actions",
+          "name": "file_actions",
+          "line": 1066,
+          "end_line": 1073,
+          "has_body": true,
+          "signature": "pub fn file_actions<T: Plugin + crate::file_actions::FileActions + Default>(\n        d: crate::file_actions_bindings::exports::openidea::plugin::file_actions::Document,\n        sel: b::types::Range,\n    ) -> Vec<crate::file_actions_bindings::exports::openidea::plugin::file_actions::FileAction>",
+          "body_sha256": "a347cb5bc5f6e22968088b5c6325447b78265302f6fcb5bd005de2d00ffde15e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::file_actions",
+          "is_test": false
+        },
+        {
+          "id": "L1075:resolve_file_action",
+          "name": "resolve_file_action",
+          "line": 1075,
+          "end_line": 1082,
+          "has_body": true,
+          "signature": "pub fn resolve_file_action<T: Plugin + crate::file_actions::FileActions + Default>(\n        d: crate::file_actions_bindings::exports::openidea::plugin::file_actions::Document,\n        action: crate::file_actions_bindings::exports::openidea::plugin::file_actions::FileAction,\n    ) -> Result<crate::file_actions_bindings::exports::openidea::plugin::file_actions::FileAction, b::types::Error>",
+          "body_sha256": "444de2ad292a5970289f97087e0baa9aa021295838b5e002f9309e269e5aa930",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::resolve_file_action",
+          "is_test": false
+        },
+        {
+          "id": "L1084:file_doc",
+          "name": "file_doc",
+          "line": 1084,
+          "end_line": 1086,
+          "has_body": true,
+          "signature": "fn file_doc(d: crate::file_actions_bindings::exports::openidea::plugin::file_actions::Document) -> p::Document",
+          "body_sha256": "788b44f33a8e237fd9892e28caeb9928700d7e2048ca3337bdc5e046dd5d5cec",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::file_doc",
+          "is_test": false
+        },
+        {
+          "id": "L1088:file_action_out",
+          "name": "file_action_out",
+          "line": 1088,
+          "end_line": 1118,
+          "has_body": true,
+          "signature": "fn file_action_out(\n        a: crate::file_actions::FileAction,\n    ) -> crate::file_actions_bindings::exports::openidea::plugin::file_actions::FileAction",
+          "body_sha256": "ef074503ce798413971c83ccf541ee34efa041aab26431ff62d45840203213f4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::file_action_out",
+          "is_test": false
+        },
+        {
+          "id": "L1120:file_action_in",
+          "name": "file_action_in",
+          "line": 1120,
+          "end_line": 1155,
+          "has_body": true,
+          "signature": "fn file_action_in(\n        a: crate::file_actions_bindings::exports::openidea::plugin::file_actions::FileAction,\n    ) -> crate::file_actions::FileAction",
+          "body_sha256": "25e5f0abad73e6c13b342e0695e5d3d641b4a4217cf4838d6d31f0746d0c86c9",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::file_action_in",
+          "is_test": false
+        },
+        {
+          "id": "L1162:error_out",
+          "name": "error_out",
+          "line": 1162,
+          "end_line": 1172,
+          "has_body": true,
+          "signature": "fn error_out(e: crate::Error) -> b::types::Error",
+          "body_sha256": "a7ff62ef235f54d4a262873235ef9e46ecf301b1d89271a6841c8e1fd335b020",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::error_out",
+          "is_test": false
+        },
+        {
+          "id": "L1174:view_out",
+          "name": "view_out",
+          "line": 1174,
+          "end_line": 1234,
+          "has_body": true,
+          "signature": "fn view_out(view: v::View) -> vt::View",
+          "body_sha256": "d4a30c572f2097f1aaee215ac3bff4d05bc4bc877433e0a2fc5158b6cd237a1a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::view_out",
+          "is_test": false
+        },
+        {
+          "id": "L1236:render_view",
+          "name": "render_view",
+          "line": 1236,
+          "end_line": 1244,
+          "has_body": true,
+          "signature": "pub fn render_view<T: Plugin + v::Views + Default>(\n        view: String,\n        viewport: Option<vt::Viewport>,\n        ctx: &b::invocation::Invocation,\n    ) -> Result<vt::View, b::types::Error>",
+          "body_sha256": "3f0702a2d02af896634163d4af7b3940a050b31070a0f47c59b8022c79035d9b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::render_view",
+          "is_test": false
+        },
+        {
+          "id": "L1246:mcp_call",
+          "name": "mcp_call",
+          "line": 1246,
+          "end_line": 1253,
+          "has_body": true,
+          "signature": "pub fn mcp_call<T: Plugin + crate::McpProvider + Default>(\n        tool: &str,\n        arguments: &str,\n        ctx: &b::invocation::Invocation,\n    ) -> Result<String, b::types::Error>",
+          "body_sha256": "933e22fec7b2a0a334823618f6d09a6f5107b4906c8977e043f36ad1b9b7323a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::mcp_call",
+          "is_test": false
+        },
+        {
+          "id": "L1255:run_anything_suggest",
+          "name": "run_anything_suggest",
+          "line": 1255,
+          "end_line": 1265,
+          "has_body": true,
+          "signature": "pub fn run_anything_suggest<T: Plugin + crate::RunAnything + Default>(\n        project: &str,\n        prefix: &str,\n        text: &str,\n    ) -> Vec<crate::run_anything_bindings::exports::openidea::plugin::run_anything_provider::RunAnythingItem>",
+          "body_sha256": "67b2d11dcae956dbf92e9499963e8fc37d887fe5ef95fd6ed7890a1c7c896659",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::run_anything_suggest",
+          "is_test": false
+        },
+        {
+          "id": "L1267:run_anything_run",
+          "name": "run_anything_run",
+          "line": 1267,
+          "end_line": 1269,
+          "has_body": true,
+          "signature": "pub fn run_anything_run<T: Plugin + crate::RunAnything + Default>(project: &str, prefix: &str, line: &str) -> bool",
+          "body_sha256": "17b278ac3bce90bc9b90999ae9fbadc72a7650fe91053266f201c66af40891e7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::run_anything_run",
+          "is_test": false
+        },
+        {
+          "id": "L1271:run_configuration_complete",
+          "name": "run_configuration_complete",
+          "line": 1271,
+          "end_line": 1290,
+          "has_body": true,
+          "signature": "pub fn run_configuration_complete<T: Plugin + crate::RunConfigurationCompletion + Default>(\n        project: &str,\n        config: &str,\n        field: &str,\n        text: &str,\n        caret: u32,\n    ) -> Vec<crate::run_configuration_completion_bindings::exports::openidea::plugin::run_configuration_completion::CompletionItem>",
+          "body_sha256": "70b73f93eec381507eb0bf1c7a5bb7153d8f75cf021d75d922def0dfad3122be",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::run_configuration_complete",
+          "is_test": false
+        },
+        {
+          "id": "L1292:validate_run_target",
+          "name": "validate_run_target",
+          "line": 1292,
+          "end_line": 1307,
+          "has_body": true,
+          "signature": "pub fn validate_run_target<T: Plugin + crate::RunTargetValidation + Default>(\n        root: &str,\n        target: &str,\n        launch: crate::run_target_validation_bindings::exports::openidea::plugin::run_target_validation::LaunchInfo,\n    ) -> Result<(), String>",
+          "body_sha256": "428401f9aca3a9654d294a6c58ae1846775be6dd200145e2195c7c14d30f7cab",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::validate_run_target",
+          "is_test": false
+        },
+        {
+          "id": "L1309:configurations",
+          "name": "configurations",
+          "line": 1309,
+          "end_line": 1325,
+          "has_body": true,
+          "signature": "pub fn configurations<T: Plugin + crate::RunConfigurations + Default>(\n        root: &str,\n    ) -> Vec<crate::run_configurations_bindings::exports::openidea::plugin::run_configurations::RunConfiguration>",
+          "body_sha256": "3582ef839dbdb8c8b2157b55d37f1f519217c9aeee0507a031413ccedb8ac97f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::configurations",
+          "is_test": false
+        },
+        {
+          "id": "L1326:launch_configurations",
+          "name": "launch_configurations",
+          "line": 1326,
+          "end_line": 1350,
+          "has_body": true,
+          "signature": "pub fn launch_configurations<T: Plugin + crate::LaunchConfigurations + Default>(\n        root: &str,\n    ) -> Vec<crate::launch_configurations_bindings::exports::openidea::plugin::launch_configurations::LaunchConfiguration>",
+          "body_sha256": "76f720ebac198282e1999f37138afe2d34127bd3d9a5b7379659b4c58e61d575",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::launch_configurations",
+          "is_test": false
+        },
+        {
+          "id": "L1351:execution_configurations",
+          "name": "execution_configurations",
+          "line": 1351,
+          "end_line": 1381,
+          "has_body": true,
+          "signature": "pub fn execution_configurations<T: Plugin + crate::ExecutionConfigurations + Default>(\n        root: &str,\n    ) -> Vec<crate::execution_configurations_bindings::exports::openidea::plugin::execution_configurations::ExecutionConfiguration>",
+          "body_sha256": "a44dc1c4298b731676753dfdac4e235bc7b7750ae3616a991f582094b7220ff2",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::execution_configurations",
+          "is_test": false
+        },
+        {
+          "id": "L1382:select_tests",
+          "name": "select_tests",
+          "line": 1382,
+          "end_line": 1387,
+          "has_body": true,
+          "signature": "pub fn select_tests<T: Plugin + crate::TestResults + Default>(\n        config: &str,\n        tests: &[Vec<String>],\n    ) -> Option<Vec<String>>",
+          "body_sha256": "3552ee2397173cfba1c8a9c4e979bee3ab0aa89668df23c481458fb93457022e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::select_tests",
+          "is_test": false
+        },
+        {
+          "id": "L1388:test_results",
+          "name": "test_results",
+          "line": 1388,
+          "end_line": 1426,
+          "has_body": true,
+          "signature": "pub fn test_results<T: Plugin + crate::TestResults + Default>(\n        config: &str,\n        chunk: &str,\n    ) -> Vec<crate::test_results_bindings::exports::openidea::plugin::test_results::TestEvent>",
+          "body_sha256": "7ae056dd3db98787db54bcbb147724e7f7e776c94c527fb2d3bbd45e1f9860c0",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::test_results",
+          "is_test": false
+        },
+        {
+          "id": "L1428:search",
+          "name": "search",
+          "line": 1428,
+          "end_line": 1455,
+          "has_body": true,
+          "signature": "pub fn search<T: Plugin + crate::search::SearchProvider + Default>(\n        category: String,\n        query: String,\n        limit: u32,\n        ctx: &b::invocation::Invocation,\n    ) -> Result<crate::search_bindings::exports::openidea::plugin::search_provider::SearchPage, b::types::Error>",
+          "body_sha256": "ebdac2ea2f333e5625113357286cc9af19c7170fa0701a0ac30055c4659cb846",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::search",
+          "is_test": false
+        },
+        {
+          "id": "L1457:endpoints",
+          "name": "endpoints",
+          "line": 1457,
+          "end_line": 1477,
+          "has_body": true,
+          "signature": "pub fn endpoints<T: Plugin + crate::endpoints::EndpointsProvider + Default>(\n        ctx: &b::invocation::Invocation,\n    ) -> Result<Vec<crate::endpoints_bindings::exports::openidea::plugin::endpoints_provider::Endpoint>, b::types::Error>",
+          "body_sha256": "46c988eba04b721c696ea8da03f84ef154b2bfd16b31ec50f6ff8187e864ba5e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::endpoints",
+          "is_test": false
+        },
+        {
+          "id": "L1479:service_detail",
+          "name": "service_detail",
+          "line": 1479,
+          "end_line": 1505,
+          "has_body": true,
+          "signature": "pub fn service_detail<T: Plugin + crate::details::Details + Default>(\n        view: String,\n        key: String,\n        ctx: &b::invocation::Invocation,\n    ) -> Result<Vec<crate::details_bindings::openidea::plugin::detail_types::Tab>, b::types::Error>",
+          "body_sha256": "5c238bda21063f1b223446245bcd23d2d5e039ea764f1fa750f21269d2e5513a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::service_detail",
+          "is_test": false
+        },
+        {
+          "id": "L1507:commit_check",
+          "name": "commit_check",
+          "line": 1507,
+          "end_line": 1526,
+          "has_body": true,
+          "signature": "pub fn commit_check<T: Plugin + crate::commit::CommitChecks + Default>(\n        check: String,\n        draft: b::commit::CommitDraft,\n        ctx: &b::invocation::Invocation,\n    ) -> Result<\n        Vec<crate::commit_checks_bindings::exports::openidea::plugin::commit_checker::CommitProblem>,\n        b::types::Error,\n    >",
+          "body_sha256": "3fb5205582f76fb5940dfbd7f6a1690a03e5e3eac019c097e3beb70dc0a12003",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::commit_check",
+          "is_test": false
+        },
+        {
+          "id": "L1528:view_event",
+          "name": "view_event",
+          "line": 1528,
+          "end_line": 1548,
+          "has_body": true,
+          "signature": "pub fn view_event<T: Plugin + v::Views + Default>(\n        view: String,\n        event: vt::ViewEvent,\n        ctx: &b::invocation::Invocation,\n    ) -> Result<(), b::types::Error>",
+          "body_sha256": "81a77ec1c7fed882ffcc9a91b3f3f6159e77419d7ab4e0646cee3f58e0e0108b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::view_event",
+          "is_test": false
+        },
+        {
+          "id": "L1550:handle_events",
+          "name": "handle_events",
+          "line": 1550,
+          "end_line": 1554,
+          "has_body": true,
+          "signature": "pub fn handle_events<T: Plugin + Default>(events: Vec<b::events::Event>, ctx: &b::invocation::Invocation)",
+          "body_sha256": "98dcaab92b2b55213ae8e5b818487fdb6351132e3ccd21d02753556fcc516195",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::handle_events",
+          "is_test": false
+        },
+        {
+          "id": "L1556:offset",
+          "name": "offset",
+          "line": 1556,
+          "end_line": 1558,
+          "has_body": true,
+          "signature": "fn offset(n: usize) -> u32",
+          "body_sha256": "20b69fdeb668a57a38f1e3ea20bebad8708f9212728ff32553de541a19244c82",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::offset",
+          "is_test": false
+        },
+        {
+          "id": "L1560:highlights",
+          "name": "highlights",
+          "line": 1560,
+          "end_line": 1565,
+          "has_body": true,
+          "signature": "pub fn highlights<T: Plugin + SyntaxProvider + Default>(language: &str, text: &str) -> Vec<wit::Token>",
+          "body_sha256": "12efa290b8835cc1e6e6c116a62f130e12058e5e69c9cf51f93edc7dc9683e61",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::highlights",
+          "is_test": false
+        },
+        {
+          "id": "L1567:outline",
+          "name": "outline",
+          "line": 1567,
+          "end_line": 1581,
+          "has_body": true,
+          "signature": "pub fn outline<T: Plugin + SyntaxProvider + Default>(language: &str, text: &str) -> Vec<wit::Symbol>",
+          "body_sha256": "eec4789346abf8f196417df6663c18ea4554302544f12bbc63a6b93c598edde6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::outline",
+          "is_test": false
+        },
+        {
+          "id": "L1583:folding",
+          "name": "folding",
+          "line": 1583,
+          "end_line": 1597,
+          "has_body": true,
+          "signature": "pub fn folding<T: Plugin + SyntaxProvider + Default>(language: &str, text: &str) -> Vec<wit::Fold>",
+          "body_sha256": "882cb598bb1a7c1446ee1664d3a8714f27bfbe61b64709327fe3f58f4a09ae95",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::folding",
+          "is_test": false
+        },
+        {
+          "id": "L1641:configurations",
+          "name": "configurations",
+          "line": 1641,
+          "end_line": 1643,
+          "has_body": true,
+          "signature": "fn configurations(root: String) -> Vec<$crate::run_configurations_bindings::exports::openidea::plugin::run_configurations::RunConfiguration>",
+          "body_sha256": "8110d9efb78a93cf789b97324a5ea34468dbda47ca1a140195c36441b4cf254b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1640,
+              "trait": "$crate::run_configurations_bindings::exports::openidea::plugin::run_configurations::Guest"
+            }
+          ],
+          "qualified_name": "component::configurations",
+          "is_test": false
+        },
+        {
+          "id": "L1653:configurations",
+          "name": "configurations",
+          "line": 1653,
+          "end_line": 1655,
+          "has_body": true,
+          "signature": "fn configurations(root: String) -> Vec<$crate::launch_configurations_bindings::exports::openidea::plugin::launch_configurations::LaunchConfiguration>",
+          "body_sha256": "59ed96b4e2a0f706009298bded1b310ed57f254936d86732358169634ca6d452",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1652,
+              "trait": "$crate::launch_configurations_bindings::exports::openidea::plugin::launch_configurations::Guest"
+            }
+          ],
+          "qualified_name": "component::configurations",
+          "is_test": false
+        },
+        {
+          "id": "L1665:configurations",
+          "name": "configurations",
+          "line": 1665,
+          "end_line": 1667,
+          "has_body": true,
+          "signature": "fn configurations(root: String) -> Vec<$crate::execution_configurations_bindings::exports::openidea::plugin::execution_configurations::ExecutionConfiguration>",
+          "body_sha256": "a14ffb0b3ed53fff30208b2a4788d470f91d993995beea0afe3aff4dd7270299",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1664,
+              "trait": "$crate::execution_configurations_bindings::exports::openidea::plugin::execution_configurations::Guest"
+            }
+          ],
+          "qualified_name": "component::configurations",
+          "is_test": false
+        },
+        {
+          "id": "L1677:parse",
+          "name": "parse",
+          "line": 1677,
+          "end_line": 1679,
+          "has_body": true,
+          "signature": "fn parse(config: String, chunk: String) -> Vec<$crate::test_results_bindings::exports::openidea::plugin::test_results::TestEvent>",
+          "body_sha256": "354e3e10d0fc508969aed99b21993e3ddef420b35fd5d524eac772a750f4e007",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1676,
+              "trait": "$crate::test_results_bindings::exports::openidea::plugin::test_results::Guest"
+            }
+          ],
+          "qualified_name": "component::parse",
+          "is_test": false
+        },
+        {
+          "id": "L1680:select_tests",
+          "name": "select_tests",
+          "line": 1680,
+          "end_line": 1682,
+          "has_body": true,
+          "signature": "fn select_tests(config: String, tests: Vec<Vec<String>>) -> Option<Vec<String>>",
+          "body_sha256": "44304832b3cce019311b5f7c7a0325a0045bb0b8606344ed316ed3513f56633f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1676,
+              "trait": "$crate::test_results_bindings::exports::openidea::plugin::test_results::Guest"
+            }
+          ],
+          "qualified_name": "component::select_tests",
+          "is_test": false
+        },
+        {
+          "id": "L1704:format",
+          "name": "format",
+          "line": 1704,
+          "end_line": 1704,
+          "has_body": true,
+          "signature": "fn format(doc: $crate::language_features_bindings::exports::openidea::plugin::language_features::Document, range: Option<$crate::bindings::openidea::plugin::types::Range>, options: $crate::language_features_bindings::exports::openidea::plugin::language_features::FormatOptions) -> Result<Vec<$crate::bindings::openidea::plugin::types::TextEdit>, $crate::bindings::openidea::plugin::types::Error>",
+          "body_sha256": "9aca4e6477cd163d203167426fa6e431403157a3e01543dde618be8a4390884f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1703,
+              "trait": "$crate::language_features_bindings::exports::openidea::plugin::language_features::Guest"
+            }
+          ],
+          "qualified_name": "component::format",
+          "is_test": false
+        },
+        {
+          "id": "L1705:signature_help",
+          "name": "signature_help",
+          "line": 1705,
+          "end_line": 1705,
+          "has_body": true,
+          "signature": "fn signature_help(doc: $crate::language_features_bindings::exports::openidea::plugin::language_features::Document, at: $crate::bindings::openidea::plugin::types::Position) -> Option<$crate::language_features_bindings::exports::openidea::plugin::language_features::SignatureHelpResult>",
+          "body_sha256": "1f038dcbc78c68a999cf117a6458805d286d47d83f92054a2aa29ca1979aa2d4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1703,
+              "trait": "$crate::language_features_bindings::exports::openidea::plugin::language_features::Guest"
+            }
+          ],
+          "qualified_name": "component::signature_help",
+          "is_test": false
+        },
+        {
+          "id": "L1706:document_highlights",
+          "name": "document_highlights",
+          "line": 1706,
+          "end_line": 1706,
+          "has_body": true,
+          "signature": "fn document_highlights(doc: $crate::language_features_bindings::exports::openidea::plugin::language_features::Document, at: $crate::bindings::openidea::plugin::types::Position) -> Vec<$crate::language_features_bindings::exports::openidea::plugin::language_features::Highlight>",
+          "body_sha256": "7ab01d36af35d20e1f82e2496619568d565837cd004538cf37d57f675f3906d1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1703,
+              "trait": "$crate::language_features_bindings::exports::openidea::plugin::language_features::Guest"
+            }
+          ],
+          "qualified_name": "component::document_highlights",
+          "is_test": false
+        },
+        {
+          "id": "L1707:document_links",
+          "name": "document_links",
+          "line": 1707,
+          "end_line": 1707,
+          "has_body": true,
+          "signature": "fn document_links(doc: $crate::language_features_bindings::exports::openidea::plugin::language_features::Document) -> Vec<$crate::language_features_bindings::exports::openidea::plugin::language_features::DocumentLink>",
+          "body_sha256": "56ef6d0e10599318ac9015e549d35e4ee32e354a4abba02f07411777b47c969a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1703,
+              "trait": "$crate::language_features_bindings::exports::openidea::plugin::language_features::Guest"
+            }
+          ],
+          "qualified_name": "component::document_links",
+          "is_test": false
+        },
+        {
+          "id": "L1708:code_lenses",
+          "name": "code_lenses",
+          "line": 1708,
+          "end_line": 1708,
+          "has_body": true,
+          "signature": "fn code_lenses(doc: $crate::language_features_bindings::exports::openidea::plugin::language_features::Document) -> Vec<$crate::language_features_bindings::exports::openidea::plugin::language_features::CodeLens>",
+          "body_sha256": "23bee6a99ec35be2594c5ff2ba5a0ef0ee799e2fb0c86a1dea47e0bb5b6e4b36",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1703,
+              "trait": "$crate::language_features_bindings::exports::openidea::plugin::language_features::Guest"
+            }
+          ],
+          "qualified_name": "component::code_lenses",
+          "is_test": false
+        },
+        {
+          "id": "L1709:selection_ranges",
+          "name": "selection_ranges",
+          "line": 1709,
+          "end_line": 1709,
+          "has_body": true,
+          "signature": "fn selection_ranges(doc: $crate::language_features_bindings::exports::openidea::plugin::language_features::Document, at: $crate::bindings::openidea::plugin::types::Position) -> Vec<$crate::bindings::openidea::plugin::types::Range>",
+          "body_sha256": "5a66191c2d908788f60d1d9146caa27ce3d64c4fe4eaf6bed5d5226879ef0c3a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1703,
+              "trait": "$crate::language_features_bindings::exports::openidea::plugin::language_features::Guest"
+            }
+          ],
+          "qualified_name": "component::selection_ranges",
+          "is_test": false
+        },
+        {
+          "id": "L1710:folding",
+          "name": "folding",
+          "line": 1710,
+          "end_line": 1710,
+          "has_body": true,
+          "signature": "fn folding(doc: $crate::language_features_bindings::exports::openidea::plugin::language_features::Document) -> Vec<$crate::language_features_bindings::exports::openidea::plugin::language_features::FoldRange>",
+          "body_sha256": "ebf23cba994e54699a01d6ebfaf3078a52201e768f5725b031a8b7a02601e672",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1703,
+              "trait": "$crate::language_features_bindings::exports::openidea::plugin::language_features::Guest"
+            }
+          ],
+          "qualified_name": "component::folding",
+          "is_test": false
+        },
+        {
+          "id": "L1711:colors",
+          "name": "colors",
+          "line": 1711,
+          "end_line": 1711,
+          "has_body": true,
+          "signature": "fn colors(doc: $crate::language_features_bindings::exports::openidea::plugin::language_features::Document) -> Vec<$crate::language_features_bindings::exports::openidea::plugin::language_features::ColorInfo>",
+          "body_sha256": "71eeea9dfb74996b72a8b12a196cbc2dd17ca160290dd0ac37ccefdb53004d92",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1703,
+              "trait": "$crate::language_features_bindings::exports::openidea::plugin::language_features::Guest"
+            }
+          ],
+          "qualified_name": "component::colors",
+          "is_test": false
+        },
+        {
+          "id": "L1712:color_presentations",
+          "name": "color_presentations",
+          "line": 1712,
+          "end_line": 1712,
+          "has_body": true,
+          "signature": "fn color_presentations(doc: $crate::language_features_bindings::exports::openidea::plugin::language_features::Document, color: $crate::language_features_bindings::exports::openidea::plugin::language_features::ColorInfo) -> Vec<String>",
+          "body_sha256": "923e6dd1e84028e34581bb266b71c3cbd1df03c31365b477df935e7e7a1a0ca2",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1703,
+              "trait": "$crate::language_features_bindings::exports::openidea::plugin::language_features::Guest"
+            }
+          ],
+          "qualified_name": "component::color_presentations",
+          "is_test": false
+        },
+        {
+          "id": "L1713:document_symbols",
+          "name": "document_symbols",
+          "line": 1713,
+          "end_line": 1713,
+          "has_body": true,
+          "signature": "fn document_symbols(doc: $crate::language_features_bindings::exports::openidea::plugin::language_features::Document) -> Vec<$crate::language_features_bindings::exports::openidea::plugin::language_features::DocumentSymbol>",
+          "body_sha256": "6e01f638d9c924272af64bd4df00c4083b8faaccb553dcafe3458c909c6948f0",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1703,
+              "trait": "$crate::language_features_bindings::exports::openidea::plugin::language_features::Guest"
+            }
+          ],
+          "qualified_name": "component::document_symbols",
+          "is_test": false
+        },
+        {
+          "id": "L1714:implementation",
+          "name": "implementation",
+          "line": 1714,
+          "end_line": 1714,
+          "has_body": true,
+          "signature": "fn implementation(doc: $crate::language_features_bindings::exports::openidea::plugin::language_features::Document, at: $crate::bindings::openidea::plugin::types::Position) -> Vec<$crate::bindings::openidea::plugin::types::Location>",
+          "body_sha256": "b3a9f8d55158e1fa77b7777675d83374d5b0b117695084f48d745b7a33615631",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1703,
+              "trait": "$crate::language_features_bindings::exports::openidea::plugin::language_features::Guest"
+            }
+          ],
+          "qualified_name": "component::implementation",
+          "is_test": false
+        },
+        {
+          "id": "L1715:type_definition",
+          "name": "type_definition",
+          "line": 1715,
+          "end_line": 1715,
+          "has_body": true,
+          "signature": "fn type_definition(doc: $crate::language_features_bindings::exports::openidea::plugin::language_features::Document, at: $crate::bindings::openidea::plugin::types::Position) -> Vec<$crate::bindings::openidea::plugin::types::Location>",
+          "body_sha256": "81f9783a4e7e69af93065144ac6009e97b7b770059bfbfd031a13cfcdcfa9fd7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1703,
+              "trait": "$crate::language_features_bindings::exports::openidea::plugin::language_features::Guest"
+            }
+          ],
+          "qualified_name": "component::type_definition",
+          "is_test": false
+        },
+        {
+          "id": "L1716:gutter_actions",
+          "name": "gutter_actions",
+          "line": 1716,
+          "end_line": 1716,
+          "has_body": true,
+          "signature": "fn gutter_actions(doc: $crate::language_features_bindings::exports::openidea::plugin::language_features::Document) -> Vec<$crate::language_features_bindings::exports::openidea::plugin::language_features::GutterAction>",
+          "body_sha256": "61730b708aaf3d059f1d5092626f519f0e2f3cf04a114c2f4e5a938f486d9316",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1703,
+              "trait": "$crate::language_features_bindings::exports::openidea::plugin::language_features::Guest"
+            }
+          ],
+          "qualified_name": "component::gutter_actions",
+          "is_test": false
+        },
+        {
+          "id": "L1736:injections",
+          "name": "injections",
+          "line": 1736,
+          "end_line": 1736,
+          "has_body": true,
+          "signature": "fn injections(doc: $crate::injections_bindings::exports::openidea::plugin::injections::Document) -> Vec<$crate::injections_bindings::exports::openidea::plugin::injections::Injection>",
+          "body_sha256": "445bfeca1b0db63d3c2f9d377977b2533171cf26e8c44e704e611a6792f23042",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1735,
+              "trait": "$crate::injections_bindings::exports::openidea::plugin::injections::Guest"
+            }
+          ],
+          "qualified_name": "component::injections",
+          "is_test": false
+        },
+        {
+          "id": "L1749:call",
+          "name": "call",
+          "line": 1749,
+          "end_line": 1749,
+          "has_body": false,
+          "signature": "fn call(&mut self, tool: &str, arguments: &str, ctx: &Invocation) -> Result<String, Error>",
+          "body_sha256": null,
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "trait",
+              "name": "McpProvider",
+              "line": 1748
+            }
+          ],
+          "qualified_name": "McpProvider::call",
+          "is_test": false
+        },
+        {
+          "id": "L1767:call",
+          "name": "call",
+          "line": 1767,
+          "end_line": 1769,
+          "has_body": true,
+          "signature": "fn call(tool: String, arguments: String, ctx: &$crate::bindings::openidea::plugin::invocation::Invocation) -> Result<String, $crate::bindings::openidea::plugin::types::Error>",
+          "body_sha256": "e1283f3c30975e007dbb45efd2beda1ed24dcb0404827ae1decd29f56ad8593f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1766,
+              "trait": "$crate::mcp_bindings::exports::openidea::plugin::mcp_provider::Guest"
+            }
+          ],
+          "qualified_name": "component::call",
+          "is_test": false
+        },
+        {
+          "id": "L1794:complete",
+          "name": "complete",
+          "line": 1794,
+          "end_line": 1796,
+          "has_body": true,
+          "signature": "fn complete(project: String, config: String, field: String, text: String, caret: u32) -> Vec<$crate::run_configuration_completion_bindings::exports::openidea::plugin::run_configuration_completion::CompletionItem>",
+          "body_sha256": "29d5acac61d871f7b0af5b374a8a6ac0531a2f4c12a62ffd70c030c4ab61acef",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1793,
+              "trait": "$crate::run_configuration_completion_bindings::exports::openidea::plugin::run_configuration_completion::Guest"
+            }
+          ],
+          "qualified_name": "component::complete",
+          "is_test": false
+        },
+        {
+          "id": "L1807:suggest",
+          "name": "suggest",
+          "line": 1807,
+          "end_line": 1809,
+          "has_body": true,
+          "signature": "fn suggest(project: String, prefix: String, text: String) -> Vec<$crate::run_anything_bindings::exports::openidea::plugin::run_anything_provider::RunAnythingItem>",
+          "body_sha256": "71d7ad1775c93a9fe932481a8df475c3e154fe57e01edb09b6e690de9c679266",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1806,
+              "trait": "$crate::run_anything_bindings::exports::openidea::plugin::run_anything_provider::Guest"
+            }
+          ],
+          "qualified_name": "component::suggest",
+          "is_test": false
+        },
+        {
+          "id": "L1810:run",
+          "name": "run",
+          "line": 1810,
+          "end_line": 1812,
+          "has_body": true,
+          "signature": "fn run(project: String, prefix: String, line: String) -> bool",
+          "body_sha256": "00b3f2e322326234864d1060ba4a690bdaa826f48c14156dea6c83247b5f5ea5",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1806,
+              "trait": "$crate::run_anything_bindings::exports::openidea::plugin::run_anything_provider::Guest"
+            }
+          ],
+          "qualified_name": "component::run",
+          "is_test": false
+        },
+        {
+          "id": "L1830:validate",
+          "name": "validate",
+          "line": 1830,
+          "end_line": 1832,
+          "has_body": true,
+          "signature": "fn validate(project: String, target: String, launch: $crate::run_target_validation_bindings::exports::openidea::plugin::run_target_validation::LaunchInfo) -> Result<(), String>",
+          "body_sha256": "dc59b159d4a0267e03eda851ebd8e9ee3e72d688ddf49a946f32b05dbcb5ae9e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "component",
+              "line": 1829,
+              "trait": "$crate::run_target_validation_bindings::exports::openidea::plugin::run_target_validation::Guest"
+            }
+          ],
+          "qualified_name": "component::validate",
+          "is_test": false
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L42:commit",
+          "name": "commit",
+          "kind": "mod",
+          "line": 42,
+          "end_line": 42,
+          "attributes": [],
+          "signature": "pub mod commit",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "commit",
+          "is_test": false
+        },
+        {
+          "id": "L43:details",
+          "name": "details",
+          "kind": "mod",
+          "line": 43,
+          "end_line": 43,
+          "attributes": [],
+          "signature": "pub mod details",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "details",
+          "is_test": false
+        },
+        {
+          "id": "L44:diagnostics",
+          "name": "diagnostics",
+          "kind": "mod",
+          "line": 44,
+          "end_line": 44,
+          "attributes": [],
+          "signature": "pub mod diagnostics",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "diagnostics",
+          "is_test": false
+        },
+        {
+          "id": "L45:endpoints",
+          "name": "endpoints",
+          "kind": "mod",
+          "line": 45,
+          "end_line": 45,
+          "attributes": [],
+          "signature": "pub mod endpoints",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "endpoints",
+          "is_test": false
+        },
+        {
+          "id": "L46:file_actions",
+          "name": "file_actions",
+          "kind": "mod",
+          "line": 46,
+          "end_line": 46,
+          "attributes": [],
+          "signature": "pub mod file_actions",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "file_actions",
+          "is_test": false
+        },
+        {
+          "id": "L47:host",
+          "name": "host",
+          "kind": "mod",
+          "line": 47,
+          "end_line": 47,
+          "attributes": [],
+          "signature": "pub mod host",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "host",
+          "is_test": false
+        },
+        {
+          "id": "L48:hover",
+          "name": "hover",
+          "kind": "mod",
+          "line": 48,
+          "end_line": 48,
+          "attributes": [],
+          "signature": "pub mod hover",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "hover",
+          "is_test": false
+        },
+        {
+          "id": "L49:indexing",
+          "name": "indexing",
+          "kind": "mod",
+          "line": 49,
+          "end_line": 49,
+          "attributes": [],
+          "signature": "pub mod indexing",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "indexing",
+          "is_test": false
+        },
+        {
+          "id": "L50:inlay_hints",
+          "name": "inlay_hints",
+          "kind": "mod",
+          "line": 50,
+          "end_line": 50,
+          "attributes": [],
+          "signature": "pub mod inlay_hints",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "inlay_hints",
+          "is_test": false
+        },
+        {
+          "id": "L52:mock",
+          "name": "mock",
+          "kind": "mod",
+          "line": 52,
+          "end_line": 52,
+          "attributes": [
+            "[cfg(not(target_arch=\"wasm32\"))]"
+          ],
+          "signature": "#[cfg(not(target_arch = \"wasm32\"))]\npub mod mock",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "mock",
+          "is_test": false
+        },
+        {
+          "id": "L53:providers",
+          "name": "providers",
+          "kind": "mod",
+          "line": 53,
+          "end_line": 53,
+          "attributes": [],
+          "signature": "pub mod providers",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "providers",
+          "is_test": false
+        },
+        {
+          "id": "L54:search",
+          "name": "search",
+          "kind": "mod",
+          "line": 54,
+          "end_line": 54,
+          "attributes": [],
+          "signature": "pub mod search",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "search",
+          "is_test": false
+        },
+        {
+          "id": "L55:semantic_tokens",
+          "name": "semantic_tokens",
+          "kind": "mod",
+          "line": 55,
+          "end_line": 55,
+          "attributes": [],
+          "signature": "pub mod semantic_tokens",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "semantic_tokens",
+          "is_test": false
+        },
+        {
+          "id": "L56:sse",
+          "name": "sse",
+          "kind": "mod",
+          "line": 56,
+          "end_line": 56,
+          "attributes": [],
+          "signature": "pub mod sse",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "sse",
+          "is_test": false
+        },
+        {
+          "id": "L57:syntax",
+          "name": "syntax",
+          "kind": "mod",
+          "line": 57,
+          "end_line": 57,
+          "attributes": [],
+          "signature": "pub mod syntax",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "syntax",
+          "is_test": false
+        },
+        {
+          "id": "L58:text",
+          "name": "text",
+          "kind": "mod",
+          "line": 58,
+          "end_line": 58,
+          "attributes": [],
+          "signature": "pub mod text",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "text",
+          "is_test": false
+        },
+        {
+          "id": "L59:types",
+          "name": "types",
+          "kind": "mod",
+          "line": 59,
+          "end_line": 59,
+          "attributes": [],
+          "signature": "mod types",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "types",
+          "is_test": false
+        },
+        {
+          "id": "L60:views",
+          "name": "views",
+          "kind": "mod",
+          "line": 60,
+          "end_line": 60,
+          "attributes": [],
+          "signature": "pub mod views",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "views",
+          "is_test": false
+        },
+        {
+          "id": "L68:bindings",
+          "name": "bindings",
+          "kind": "mod",
+          "line": 68,
+          "end_line": 76,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "bindings",
+          "is_test": false
+        },
+        {
+          "id": "L82:syntax_bindings",
+          "name": "syntax_bindings",
+          "kind": "mod",
+          "line": 82,
+          "end_line": 90,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod syntax_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "syntax_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L96:hover_actions_bindings",
+          "name": "hover_actions_bindings",
+          "kind": "mod",
+          "line": 96,
+          "end_line": 104,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod hover_actions_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "hover_actions_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L110:completion_list_bindings",
+          "name": "completion_list_bindings",
+          "kind": "mod",
+          "line": 110,
+          "end_line": 121,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod completion_list_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "completion_list_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L127:providers_bindings",
+          "name": "providers_bindings",
+          "kind": "mod",
+          "line": 127,
+          "end_line": 138,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod providers_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "providers_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L144:views_bindings",
+          "name": "views_bindings",
+          "kind": "mod",
+          "line": 144,
+          "end_line": 158,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod views_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "views_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L162:indexing_bindings",
+          "name": "indexing_bindings",
+          "kind": "mod",
+          "line": 162,
+          "end_line": 169,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod indexing_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "indexing_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L173:details_bindings",
+          "name": "details_bindings",
+          "kind": "mod",
+          "line": 173,
+          "end_line": 185,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod details_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "details_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L189:semantic_bindings",
+          "name": "semantic_bindings",
+          "kind": "mod",
+          "line": 189,
+          "end_line": 196,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod semantic_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "semantic_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L200:diagnostics_bindings",
+          "name": "diagnostics_bindings",
+          "kind": "mod",
+          "line": 200,
+          "end_line": 210,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod diagnostics_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "diagnostics_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L214:hover_bindings",
+          "name": "hover_bindings",
+          "kind": "mod",
+          "line": 214,
+          "end_line": 221,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod hover_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "hover_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L225:commit_checks_bindings",
+          "name": "commit_checks_bindings",
+          "kind": "mod",
+          "line": 225,
+          "end_line": 238,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod commit_checks_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "commit_checks_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L242:inlay_bindings",
+          "name": "inlay_bindings",
+          "kind": "mod",
+          "line": 242,
+          "end_line": 249,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod inlay_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "inlay_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L253:file_actions_bindings",
+          "name": "file_actions_bindings",
+          "kind": "mod",
+          "line": 253,
+          "end_line": 260,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod file_actions_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "file_actions_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L264:endpoints_bindings",
+          "name": "endpoints_bindings",
+          "kind": "mod",
+          "line": 264,
+          "end_line": 276,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod endpoints_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "endpoints_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L280:search_bindings",
+          "name": "search_bindings",
+          "kind": "mod",
+          "line": 280,
+          "end_line": 292,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod search_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "search_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L295:API_VERSION",
+          "name": "API_VERSION",
+          "kind": "const",
+          "line": 295,
+          "end_line": 295,
+          "attributes": [],
+          "signature": "pub const API_VERSION: &str = \"1.19\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "API_VERSION",
+          "is_test": false
+        },
+        {
+          "id": "L299:Plugin",
+          "name": "Plugin",
+          "kind": "trait",
+          "line": 299,
+          "end_line": 316,
+          "attributes": [],
+          "signature": "pub trait Plugin: 'static",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Plugin",
+          "is_test": false
+        },
+        {
+          "id": "L325:_",
+          "name": "_",
+          "kind": "const",
+          "line": 325,
+          "end_line": 325,
+          "attributes": [
+            "[cfg(not(target_arch=\"wasm32\"))]"
+          ],
+          "signature": "#[cfg(not(target_arch = \"wasm32\"))]\n        const _: fn() -> $plugin = <$plugin as ::core::default::Default>::default",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "_",
+          "is_test": false
+        },
+        {
+          "id": "L327:_",
+          "name": "_",
+          "kind": "const",
+          "line": 327,
+          "end_line": 332,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n        const _: () = {\n            struct __OpenideaComponent;\n            $crate::__plugin_exports!($plugin, __OpenideaComponent, $crate::bindings);\n            $($crate::__optional_exports!($export, $plugin, __OpenideaComponent);)*\n    $crate::bindings::__export_plugin_world!(__OpenideaComponent with_types_in $crate::bindings);\n        }",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "_",
+          "is_test": false
+        },
+        {
+          "id": "L328:__OpenideaComponent",
+          "name": "__OpenideaComponent",
+          "kind": "struct",
+          "line": 328,
+          "end_line": 328,
+          "attributes": [],
+          "signature": "struct __OpenideaComponent",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "__OpenideaComponent",
+          "is_test": false
+        },
+        {
+          "id": "L795:__rt",
+          "name": "__rt",
+          "kind": "mod",
+          "line": 795,
+          "end_line": 1598,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod __rt",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "__rt",
+          "is_test": false
+        },
+        {
+          "id": "L805:INSTANCE",
+          "name": "INSTANCE",
+          "kind": "static",
+          "line": 805,
+          "end_line": 805,
+          "attributes": [],
+          "signature": "static INSTANCE: RefCell<Option<Box<dyn Any>>> = const { RefCell::new(None) }",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "__rt",
+              "line": 795
+            }
+          ],
+          "qualified_name": "__rt::INSTANCE",
+          "is_test": false
+        },
+        {
+          "id": "L1600:execution",
+          "name": "execution",
+          "kind": "mod",
+          "line": 1600,
+          "end_line": 1600,
+          "attributes": [],
+          "signature": "pub mod execution",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "execution",
+          "is_test": false
+        },
+        {
+          "id": "L1605:run_configurations_bindings",
+          "name": "run_configurations_bindings",
+          "kind": "mod",
+          "line": 1605,
+          "end_line": 1608,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod run_configurations_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "run_configurations_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L1611:launch_configurations_bindings",
+          "name": "launch_configurations_bindings",
+          "kind": "mod",
+          "line": 1611,
+          "end_line": 1616,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod launch_configurations_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "launch_configurations_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L1619:execution_configurations_bindings",
+          "name": "execution_configurations_bindings",
+          "kind": "mod",
+          "line": 1619,
+          "end_line": 1627,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod execution_configurations_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "execution_configurations_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L1630:test_results_bindings",
+          "name": "test_results_bindings",
+          "kind": "mod",
+          "line": 1630,
+          "end_line": 1635,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod test_results_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "test_results_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L1688:language_features",
+          "name": "language_features",
+          "kind": "mod",
+          "line": 1688,
+          "end_line": 1688,
+          "attributes": [],
+          "signature": "pub mod language_features",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "language_features",
+          "is_test": false
+        },
+        {
+          "id": "L1692:language_features_bindings",
+          "name": "language_features_bindings",
+          "kind": "mod",
+          "line": 1692,
+          "end_line": 1697,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod language_features_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "language_features_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L1724:injections_bindings",
+          "name": "injections_bindings",
+          "kind": "mod",
+          "line": 1724,
+          "end_line": 1729,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod injections_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "injections_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L1743:injections",
+          "name": "injections",
+          "kind": "mod",
+          "line": 1743,
+          "end_line": 1745,
+          "attributes": [],
+          "signature": "pub mod injections",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "injections",
+          "is_test": false
+        },
+        {
+          "id": "L1748:McpProvider",
+          "name": "McpProvider",
+          "kind": "trait",
+          "line": 1748,
+          "end_line": 1750,
+          "attributes": [],
+          "signature": "pub trait McpProvider",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "McpProvider",
+          "is_test": false
+        },
+        {
+          "id": "L1753:mcp_bindings",
+          "name": "mcp_bindings",
+          "kind": "mod",
+          "line": 1753,
+          "end_line": 1761,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod mcp_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "mcp_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L1777:run_anything_bindings",
+          "name": "run_anything_bindings",
+          "kind": "mod",
+          "line": 1777,
+          "end_line": 1781,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod run_anything_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "run_anything_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L1784:run_configuration_completion_bindings",
+          "name": "run_configuration_completion_bindings",
+          "kind": "mod",
+          "line": 1784,
+          "end_line": 1788,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod run_configuration_completion_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "run_configuration_completion_bindings",
+          "is_test": false
+        },
+        {
+          "id": "L1820:run_target_validation_bindings",
+          "name": "run_target_validation_bindings",
+          "kind": "mod",
+          "line": 1820,
+          "end_line": 1824,
+          "attributes": [
+            "[cfg(target_arch=\"wasm32\")]",
+            "[doc(hidden)]"
+          ],
+          "signature": "#[cfg(target_arch = \"wasm32\")]\n#[doc(hidden)]\npub mod run_target_validation_bindings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "run_target_validation_bindings",
+          "is_test": false
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! SDK for OpenIDEA plugins written in Rust (plugin API 1.0).",
+          "sha256": "9299a445718039a794418c78a0d806126bf2570ac46acc2958fa2923e62a7660"
+        },
+        {
+          "id": 2,
+          "line": 2,
+          "end_line": 2,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 3,
+          "line": 3,
+          "end_line": 3,
+          "kind": "line",
+          "text": "//! ```ignore",
+          "sha256": "597ac40f8d3d51a20676defba5735333559a9a1c5af020b298f3392aa5264d7a"
+        },
+        {
+          "id": 4,
+          "line": 4,
+          "end_line": 4,
+          "kind": "line",
+          "text": "//! use openidea_plugin::{Error, Invocation, Plugin, register_plugin};",
+          "sha256": "81f54b1de1e0957b1c466aa607faa4739fe8a2214d7949474d84ee6aefd63675"
+        },
+        {
+          "id": 5,
+          "line": 5,
+          "end_line": 5,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 6,
+          "line": 6,
+          "end_line": 6,
+          "kind": "line",
+          "text": "//! #[derive(Default)]",
+          "sha256": "9a30e8104244704068a5297d8935956333b8f0432af9dc27c07255c0e1c997e5"
+        },
+        {
+          "id": 7,
+          "line": 7,
+          "end_line": 7,
+          "kind": "line",
+          "text": "//! struct Shout;",
+          "sha256": "a538014ed366edfae53c763f751dd19d1165bc37282af83515d9704a484ee218"
+        },
+        {
+          "id": 8,
+          "line": 8,
+          "end_line": 8,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 9,
+          "line": 9,
+          "end_line": 9,
+          "kind": "line",
+          "text": "//! impl Plugin for Shout {",
+          "sha256": "bf0942417977505ccd44c12df86bfd69ed5a3fd4f7e4eff98160f0168ddb8731"
+        },
+        {
+          "id": 10,
+          "line": 10,
+          "end_line": 10,
+          "kind": "line",
+          "text": "//!     fn run_command(&mut self, id: &str, ctx: &Invocation, _arg: Option<&str>) -> Result<Option<String>, Error> {",
+          "sha256": "5676234efa294c6a95f8a367363edff3ac03dd920f5a4f80bae5cbd6a4b3b5f4"
+        },
+        {
+          "id": 11,
+          "line": 11,
+          "end_line": 11,
+          "kind": "line",
+          "text": "//!         match id {",
+          "sha256": "0a6365400bb0c69ba850f7bf706080402f60788b16277297b251be5fd2fc3eb5"
+        },
+        {
+          "id": 12,
+          "line": 12,
+          "end_line": 12,
+          "kind": "line",
+          "text": "//!             \"shout\" => {",
+          "sha256": "5ffc27feda85be2384d0f15234062781f4547fa0a358122f83eb900555e2043b"
+        },
+        {
+          "id": 13,
+          "line": 13,
+          "end_line": 13,
+          "kind": "line",
+          "text": "//!                 let editor = ctx.editor().ok_or(\"no editor is focused\")?;",
+          "sha256": "573bbe3fc4a2cf0f4ed0f4c96da7f088820de15fbcfe12fc8208e2f3006b4b71"
+        },
+        {
+          "id": 14,
+          "line": 14,
+          "end_line": 14,
+          "kind": "line",
+          "text": "//!                 editor.transform_selections(|s| s.to_uppercase())?;",
+          "sha256": "08501317faaffc8ddfbb0c8e57ac56c43b130eb26274ed934668143a1f246bf6"
+        },
+        {
+          "id": 15,
+          "line": 15,
+          "end_line": 15,
+          "kind": "line",
+          "text": "//!                 Ok(None)",
+          "sha256": "68064e8c64d0f63500f8099ddcf521636c7b67a0abc54707d8edf5a79f9f8df8"
+        },
+        {
+          "id": 16,
+          "line": 16,
+          "end_line": 16,
+          "kind": "line",
+          "text": "//!             }",
+          "sha256": "103ce3a0181d80ec0e6b2fbcb674167820b8b68a16e86245ace6d1cf161d59c3"
+        },
+        {
+          "id": 17,
+          "line": 17,
+          "end_line": 17,
+          "kind": "line",
+          "text": "//!             _ => Err(Error::NotFound(format!(\"command {id}\"))),",
+          "sha256": "8ed4bf509eed72fd1edf2d853c0fad28dcd94cac6fdf55f0bbe2c4da0b3d2c8f"
+        },
+        {
+          "id": 18,
+          "line": 18,
+          "end_line": 18,
+          "kind": "line",
+          "text": "//!         }",
+          "sha256": "c7ea6eddb9eff64576578b06c71148c6893610c9e2f440ca2bdacf81953d4065"
+        },
+        {
+          "id": 19,
+          "line": 19,
+          "end_line": 19,
+          "kind": "line",
+          "text": "//!     }",
+          "sha256": "9ea117dd359de16399640cdc6455c508f6dba99806bd32f7d90eecffa73155f6"
+        },
+        {
+          "id": 20,
+          "line": 20,
+          "end_line": 20,
+          "kind": "line",
+          "text": "//! }",
+          "sha256": "d6cd7c1918473f93873c0ebebe23b745cf8cc9a8fc3dd2f8cf45877f23fcc17e"
+        },
+        {
+          "id": 21,
+          "line": 21,
+          "end_line": 21,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 22,
+          "line": 22,
+          "end_line": 22,
+          "kind": "line",
+          "text": "//! register_plugin!(Shout);",
+          "sha256": "7c3155366b454953c270a3b81e2af4cf5a41c3bb1b6f94016ceb49ab46e409b3"
+        },
+        {
+          "id": 23,
+          "line": 23,
+          "end_line": 23,
+          "kind": "line",
+          "text": "//! ```",
+          "sha256": "5569ea43e94ed149166d351b83ba1891ec014a89466c6eb899c3d8ef45627a22"
+        },
+        {
+          "id": 24,
+          "line": 24,
+          "end_line": 24,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 25,
+          "line": 25,
+          "end_line": 25,
+          "kind": "line",
+          "text": "//! On `wasm32-wasip2` the [`host`] functions and handles call the IDE through",
+          "sha256": "92b6154e231b6370d0a245139b71722b899b06dbb54674f7da1304c0ceadceb6"
+        },
+        {
+          "id": 26,
+          "line": 26,
+          "end_line": 26,
+          "kind": "line",
+          "text": "//! the `openidea:plugin@1.0.0` WIT world. On any other target they call the",
+          "sha256": "d975c9e87d14ac254e33409e08e801eb1cd05f17891e723bb6cf7691573e866f"
+        },
+        {
+          "id": 27,
+          "line": 27,
+          "end_line": 27,
+          "kind": "line",
+          "text": "//! [`mock`] host, so plugin logic is tested with plain `cargo test`:",
+          "sha256": "397bcf6ff2fbe05ec7daf9931563503765204a1d18dec925103c5c8076eda642"
+        },
+        {
+          "id": 28,
+          "line": 28,
+          "end_line": 28,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 29,
+          "line": 29,
+          "end_line": 29,
+          "kind": "line",
+          "text": "//! ```ignore",
+          "sha256": "597ac40f8d3d51a20676defba5735333559a9a1c5af020b298f3392aa5264d7a"
+        },
+        {
+          "id": 30,
+          "line": 30,
+          "end_line": 30,
+          "kind": "line",
+          "text": "//! let host = openidea_plugin::mock::MockHost::install();",
+          "sha256": "e30dbc8dea69e67cb0f2c92ce387ec03f89a49eebd82699f59eda54b1de61af8"
+        },
+        {
+          "id": 31,
+          "line": 31,
+          "end_line": 31,
+          "kind": "line",
+          "text": "//! host.open_editor(\"/project/a.txt\", \"rust\", \"hi there\", &[(0, 0, 0, 2)]);",
+          "sha256": "8998a33f1608c668381da6e0d901ae308573d9d638373dc47a81015e0ad391a0"
+        },
+        {
+          "id": 32,
+          "line": 32,
+          "end_line": 32,
+          "kind": "line",
+          "text": "//! Shout.run_command(\"shout\", &host.invocation(), None).unwrap();",
+          "sha256": "789e6c42043a442851f23ae96449dba5ae131c4e37e26ab2f87fe1d5842cc83e"
+        },
+        {
+          "id": 33,
+          "line": 33,
+          "end_line": 33,
+          "kind": "line",
+          "text": "//! assert_eq!(host.editor_text(), \"HI there\");",
+          "sha256": "2ca1f096face072935df8d0519185fdfad90ffdc56b57f85705251933e7d05fa"
+        },
+        {
+          "id": 34,
+          "line": 34,
+          "end_line": 34,
+          "kind": "line",
+          "text": "//! ```",
+          "sha256": "5569ea43e94ed149166d351b83ba1891ec014a89466c6eb899c3d8ef45627a22"
+        },
+        {
+          "id": 35,
+          "line": 35,
+          "end_line": 35,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 36,
+          "line": 36,
+          "end_line": 36,
+          "kind": "line",
+          "text": "//! Instance memory is a cache: the instance is dropped after a crash or when",
+          "sha256": "4ddaeccaf6360ac8d7d45a2ac801df0363ddb9b98352e6840bd14e8de0e9e72c"
+        },
+        {
+          "id": 37,
+          "line": 37,
+          "end_line": 37,
+          "kind": "line",
+          "text": "//! idle. Keep what must survive in [`host::storage`].",
+          "sha256": "d530760707685c4a1ff141a3d10a8c567e71f30e91a5d080bd2f29d501854f80"
+        },
+        {
+          "id": 38,
+          "line": 38,
+          "end_line": 38,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 39,
+          "line": 39,
+          "end_line": 39,
+          "kind": "line",
+          "text": "//! Build with `openidea-plugin build` (or `cargo build --release --target",
+          "sha256": "bb57a11241d22e89fc22b5acfccaf2be8e6b6e6d62ac462514a00563f4620519"
+        },
+        {
+          "id": 40,
+          "line": 40,
+          "end_line": 40,
+          "kind": "line",
+          "text": "//! wasm32-wasip2`); see `plugins/README.md`.",
+          "sha256": "298221eb6fada93727e60e879733109c6501d7f8f2c7234422915c285ec797ef"
+        },
+        {
+          "id": 41,
+          "line": 78,
+          "end_line": 78,
+          "kind": "line",
+          "text": "/// The `syntax` world: only the `syntax-provider` export, merged with",
+          "sha256": "4c9b808549a852b6bdadbe89120b610cba7f3692b6f0775266f29d844bbe3945"
+        },
+        {
+          "id": 42,
+          "line": 79,
+          "end_line": 79,
+          "kind": "line",
+          "text": "/// `plugin` into one component (world `plugin-syntax`).",
+          "sha256": "f3a98edb44ce0e9eb1b205b501d58a810078f96e0c5e5cf95addfd50f0db8e64"
+        },
+        {
+          "id": 43,
+          "line": 92,
+          "end_line": 92,
+          "kind": "line",
+          "text": "/// The optional `hover-actions` export: clickable actions shown at the",
+          "sha256": "37ff576f50a652ed25b81ba8f636983879a8aebcdeeac839d2045c9e6a8992cb"
+        },
+        {
+          "id": 44,
+          "line": 93,
+          "end_line": 93,
+          "kind": "line",
+          "text": "/// left edge of a line while the pointer is in its trigger strip.",
+          "sha256": "1d4478934b158112f55c829008202ad66bc1c5ee739579697cbc2ba51f345827"
+        },
+        {
+          "id": 45,
+          "line": 106,
+          "end_line": 106,
+          "kind": "line",
+          "text": "/// The optional `completion-list-provider` export (API 1.16): completion that",
+          "sha256": "c498dc32f4fb8a3aa0e25ecea2591856f3b6f0239fb1e0f7f94d786936e1f474"
+        },
+        {
+          "id": 46,
+          "line": 107,
+          "end_line": 107,
+          "kind": "line",
+          "text": "/// can mark its list incomplete.",
+          "sha256": "0dcf664e9dceca7473031d0d63f84db45f4bb0420a09561d1a988136b9ca47ec"
+        },
+        {
+          "id": 47,
+          "line": 123,
+          "end_line": 123,
+          "kind": "line",
+          "text": "/// The `editor-providers` world: only the `providers` export, merged with",
+          "sha256": "13f9e59147cebffcaf8d559145c858764939d22f34fa869debf3a467f31aed5d"
+        },
+        {
+          "id": 48,
+          "line": 124,
+          "end_line": 124,
+          "kind": "line",
+          "text": "/// `plugin` (world `plugin-providers`).",
+          "sha256": "f9ada6edfc5a29ead8e907c71e89567808deb3030259df140d2b61f1b15dabf1"
+        },
+        {
+          "id": 49,
+          "line": 140,
+          "end_line": 140,
+          "kind": "line",
+          "text": "/// The `views-provider` world: only the `view-provider` export, merged with",
+          "sha256": "5e2f525a13f047ff48647914b5e87ed974862c415fbf481a2c44809591442df1"
+        },
+        {
+          "id": 50,
+          "line": 141,
+          "end_line": 141,
+          "kind": "line",
+          "text": "/// `plugin` (world `plugin-views`).",
+          "sha256": "009a8f37b6e925378bb7e002e75960d7c4c0a8d6fac8dda4246cd7b5ece15acd"
+        },
+        {
+          "id": 51,
+          "line": 294,
+          "end_line": 294,
+          "kind": "line",
+          "text": "/// The plugin API version this SDK targets.",
+          "sha256": "d2483b2e15f053e2549f13058cb9f81b2dcabd61994223ee4fd62e0725bb8d1d"
+        },
+        {
+          "id": 52,
+          "line": 297,
+          "end_line": 297,
+          "kind": "line",
+          "text": "/// A plugin. One instance lives as long as the plugin's Wasm instance (until",
+          "sha256": "3e701831bf930c6668a5ef7f2aa95707b199c898f8dea597a820d9838e610438"
+        },
+        {
+          "id": 53,
+          "line": 298,
+          "end_line": 298,
+          "kind": "line",
+          "text": "/// it is disabled, crashes or is reclaimed when idle).",
+          "sha256": "1c5784451dcdc0ef0f29c45c87561b15a5d074c0ba02205a95a18e6cf6fa6876"
+        },
+        {
+          "id": 54,
+          "line": 300,
+          "end_line": 300,
+          "kind": "line",
+          "text": "/// Called once when the instance is created: subscribe to events and",
+          "sha256": "f3ba77a7ac5db161de807315ad4641d188bca2bab9ca801f9a9dc4c425aee5ca"
+        },
+        {
+          "id": 55,
+          "line": 301,
+          "end_line": 301,
+          "kind": "line",
+          "text": "/// restore state from [`host::storage`]. An error fails the activation.",
+          "sha256": "81166d682ec472d6d455b2fc3ceb84e47152d906e6071cb3e9fdbaf4053dca6e"
+        },
+        {
+          "id": 56,
+          "line": 306,
+          "end_line": 306,
+          "kind": "line",
+          "text": "/// Called before the instance is dropped.",
+          "sha256": "cd82b7dbc86712139ae82d4afd600800ff515bba251ee26a4206993fd01953be"
+        },
+        {
+          "id": 57,
+          "line": 309,
+          "end_line": 309,
+          "kind": "line",
+          "text": "/// Runs one of the plugin's commands; `Ok(Some(text))` is shown to the user.",
+          "sha256": "88afdc5056b395e3c84bcf0fef9d17f00751c9b6d84e0bb3a1547c36186d2a1a"
+        },
+        {
+          "id": 58,
+          "line": 310,
+          "end_line": 310,
+          "kind": "line",
+          "text": "/// A plain message (`Err(\"…\".into())`, or `?` on a `String` error) is",
+          "sha256": "ae43c2b2c584d0ec8a57f23531056014227bcae1f7a28bb2b085f5d2f26a0318"
+        },
+        {
+          "id": 59,
+          "line": 311,
+          "end_line": 311,
+          "kind": "line",
+          "text": "/// [`Error::Failed`]; return [`Error::Cancelled`] when the user gave up.",
+          "sha256": "09aabe6f92eb91c928f64a0d160b47ac00537baa9470049de01db961f21053e7"
+        },
+        {
+          "id": 60,
+          "line": 314,
+          "end_line": 314,
+          "kind": "line",
+          "text": "/// A batch of subscribed events (see [`host::subscribe`]), oldest first.",
+          "sha256": "1fd8faa4a2c4e99ceac3cd154f52cae79ec49a7c5cdb5bba50d07fd16d21d2f8"
+        },
+        {
+          "id": 61,
+          "line": 318,
+          "end_line": 318,
+          "kind": "line",
+          "text": "/// Exports `T` (a [`Plugin`] + `Default`) as the plugin's component. With",
+          "sha256": "1d6e94983e5360aa365d4b3cdb74d4069505682ae702a85be5621416b52fb845"
+        },
+        {
+          "id": 62,
+          "line": 319,
+          "end_line": 319,
+          "kind": "line",
+          "text": "/// `syntax`, `T` is also a [`syntax::SyntaxProvider`] for its languages.",
+          "sha256": "677e9298f730355deaff3eeb0a409bd51d003ee9c8d6ea87bc7b2a745301e07e"
+        },
+        {
+          "id": 63,
+          "line": 323,
+          "end_line": 323,
+          "kind": "line",
+          "text": "// Natively (tests) nothing is exported; keep the type \"used\".",
+          "sha256": "6570925e03def24577fab10ffebdf9e62327b5932f7b5f24578a3044d9937c84"
+        },
+        {
+          "id": 64,
+          "line": 421,
+          "end_line": 421,
+          "kind": "line",
+          "text": "/// `register_plugin!(T, providers, completion_list)`: `T` also exports",
+          "sha256": "469c1056572fa7fd323a3323a64458222a4c6662851f8f83805f28f316011f7e"
+        },
+        {
+          "id": 65,
+          "line": 422,
+          "end_line": 422,
+          "kind": "line",
+          "text": "/// [`Providers::completion_list`](crate::providers::Providers::completion_list).",
+          "sha256": "ebe45249149063f8fb6ac0769adf02de9f04b62dfcedb3beae670d3337e3f36d"
+        },
+        {
+          "id": 66,
+          "line": 446,
+          "end_line": 446,
+          "kind": "line",
+          "text": "/// `register_plugin!(T, hover_actions)`: `T` also exports",
+          "sha256": "e24cc476ef7832338256cffe58017fbbfd447ffe0fc10c7e797e9f0a7891d6d5"
+        },
+        {
+          "id": 67,
+          "line": 447,
+          "end_line": 447,
+          "kind": "line",
+          "text": "/// [`HoverActions`](crate::HoverActions).",
+          "sha256": "75110ac347b85cf126e11fe01fb9c13063fb6eceee55a5d3177f70beab9f3291"
+        },
+        {
+          "id": 68,
+          "line": 491,
+          "end_line": 491,
+          "kind": "line",
+          "text": "/// `register_plugin!(T, providers)`: `T` is also a [`providers::Providers`].",
+          "sha256": "0125754fa10a5a83d66aa5fef5fe7cf428a93e4870c38aa343af6ea435ded120"
+        },
+        {
+          "id": 69,
+          "line": 547,
+          "end_line": 547,
+          "kind": "line",
+          "text": "/// `register_plugin!(T, views)`: `T` is also a [`views::Views`].",
+          "sha256": "900bde480def7ff50ec72dccebefc70ec199933aae360bbaa2dd51e76589dbd6"
+        },
+        {
+          "id": 70,
+          "line": 647,
+          "end_line": 647,
+          "kind": "line",
+          "text": "/// `register_plugin!(T, details)`: `T` is also a [`details::Details`].",
+          "sha256": "6ce8196492cf1fe8eef1f8bf5ada0db1137d6c88e26b841e7730b0bd6d321bde"
+        },
+        {
+          "id": 71,
+          "line": 668,
+          "end_line": 668,
+          "kind": "line",
+          "text": "/// `register_plugin!(T, commit_checks)`: `T` is also a [`commit::CommitChecks`].",
+          "sha256": "39839f49068e279b57f9ca94e83b5c563828b6688229158734357259877a0ce4"
+        },
+        {
+          "id": 72,
+          "line": 796,
+          "end_line": 796,
+          "kind": "line",
+          "text": "//! The single plugin instance behind the exports.",
+          "sha256": "e177de9cc83a369f1452c69aea9855981d9e52c58f47e8ec01c953406a59fc32"
+        },
+        {
+          "id": 73,
+          "line": 840,
+          "end_line": 840,
+          "kind": "line",
+          "text": "// ---- providers ----",
+          "sha256": "56f03758dddbbcbc0b83268892fec8a5083b7388b1f22d854c2b7316a43fcca6"
+        },
+        {
+          "id": 74,
+          "line": 845,
+          "end_line": 845,
+          "kind": "line",
+          "text": "/// A completion item in the bindings of `$m` (`providers` or `completion-list-provider`).",
+          "sha256": "b8e53a98f78da160b7d3627206d532376fe1e7ea18e28d28919a73e840f75a53"
+        },
+        {
+          "id": 75,
+          "line": 1157,
+          "end_line": 1157,
+          "kind": "line",
+          "text": "// ---- views ----",
+          "sha256": "52691a89b05e1745fbfc3f3384666218b3ea0c28709e936d2999e6214dd30675"
+        },
+        {
+          "id": 76,
+          "line": 1742,
+          "end_line": 1742,
+          "kind": "line",
+          "text": "/// Embedded-language range providers (API 1.4).",
+          "sha256": "9188a09759386bc872e6b94e92cf5b49a45bb7cd01f1a293394bba036484cb18"
+        },
+        {
+          "id": 77,
+          "line": 1747,
+          "end_line": 1747,
+          "kind": "line",
+          "text": "/// Implements tools declared in contributes.mcpTools. Arguments/results are JSON/text.",
+          "sha256": "7a081d5936f766c490d12859956eeebc3dee4044e76771677e7e527b84229c22"
+        }
+      ]
+    },
+    {
       "module": "lspconvert",
       "rank": 57,
       "source": "crates/ide-lsp/src/convert.rs",

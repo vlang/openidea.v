@@ -1,17 +1,17 @@
 # OpenIDEA in V
 
-This repository translates 39 selected files in the size-ranked Rust/TypeScript sources of
+This repository translates 40 selected files in the size-ranked Rust/TypeScript sources of
 [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) at commit
 [`37e2e250e935cbf0f8db9d00535bae027d5045f3`](https://github.com/l0ng-ai/openidea/commit/37e2e250e935cbf0f8db9d00535bae027d5045f3)
 to native V. The exact selected sources and ranks are listed below.
 
-Together they contain 116,491 source lines. Their native modules are
+Together they contain 118,327 source lines. Their native modules are
 `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
 `vcscommands`, `coresettings`, `dapmanager`, `tomcatrun`, `vcsrepo`, `dbmanager`,
 `vfswatch`, `vcswrite`, `sdkhost`, `sdkdiscover`, `dbconn`, `jdtls`, `dbsql`,
 `gradlemodel`, `childprocess`, `languageregistry`, `runimport`, `toolregistry`,
-`gitcli`, `pluginsandbox`, `javacbuild`, `toolsmanager`, `javacompile`, `agentworktree`.
+`gitcli`, `pluginsandbox`, `javacbuild`, `toolsmanager`, `javacompile`, `agentworktree`, `pluginsdk`.
 All require `v -ownership`. Browser-only WebKit/WebView2 setup from rank 7
 is explicitly excluded under the native `ui2` requirement; its original comments
 remain in the audit. Imported modules that have not been ported have explicit
@@ -63,6 +63,7 @@ harnesses. The pinned checkout has **2,886 eligible files** after excluding
 | 31 | 87,914 | 1,981 | `crates/ide-tools/src/lib.rs` |
 | 33 | 87,285 | 1,947 | `crates/ide-agent/src/worktree.rs` |
 | 36 | 84,912 | 1,568 | `crates/ide-db/src/sql.rs` |
+| 39 | 83,459 | 1,836 | `sdk/rust/openidea-plugin/src/lib.rs` |
 | 57 | 72,606 | 1,746 | `crates/ide-lsp/src/convert.rs` |
 | 60 | 71,467 | 1,751 | `crates/ide-build/src/gradle.rs` |
 | 65 | 69,109 | 1,561 | `crates/ide-core/src/process.rs` |
@@ -137,6 +138,7 @@ for repeatable generation and independent audits.
 | `toolsmanager/` | Managed-tool discovery, joined installations, installer command planning, verified downloads and uninstall coordination from rank 31 |
 | `javacompile/` | Build-system detection and planning, cancellable execution, diagnostic coordinates and launch-build coordination from rank 28 |
 | `agentworktree/` | Agent worktree lifecycle, nested-repository changes, guarded acceptance, saved snapshots and turn rollback from rank 33 |
+| `pluginsdk/` | Native plugin traits, retained registration, typed export dispatch and plugin API boundary conversions from rank 39 |
 | `rust_ports.json` | Exact Rust function/declaration/comment inventory and source provenance |
 | `translation.json` in each Rust module and `agentmanager/agentskills_translation.json` | Source-to-V function mappings, reviewed browser-only exclusions and external placeholders |
 | Each Rust module’s `cmd/check_<module>` | Native ownership build entry points |
@@ -167,8 +169,9 @@ Ranks 25, 26, 27 add 301 function bodies and 447 comments.
 Rank 31 adds 86 function bodies and 189 comments.
 Rank 28 adds 81 function bodies and 113 comments.
 Rank 33 adds 89 function bodies and 175 comments.
+Rank 39 adds 108 named functions/signatures and 77 comments.
 The Rust inventory contains
-**4,848 named functions/signatures and 8,019 comments**.
+**4,956 named functions/signatures and 8,096 comments**.
 Twelve browser-only functions/tests
 from rank 7 are documented UI exclusions; they are not counted as translated
 bodies. Four WebKit-only helper declarations are excluded on the same basis.

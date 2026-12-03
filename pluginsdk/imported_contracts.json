@@ -1,0 +1,1677 @@
+{
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "sources": {
+    "types.rs": {
+      "path": "sdk/rust/openidea-plugin/src/types.rs",
+      "git_blob": "a70e85cabc78e80980e867b9e18a809b837e8865"
+    },
+    "providers.rs": {
+      "path": "sdk/rust/openidea-plugin/src/providers.rs",
+      "git_blob": "48616cff8daf38f9bba53f83ebc1e05d98edefad"
+    },
+    "views.rs": {
+      "path": "sdk/rust/openidea-plugin/src/views.rs",
+      "git_blob": "a9b8264dfe16829c45f1fe5fbba693c0f53a2d3d"
+    },
+    "execution.rs": {
+      "path": "sdk/rust/openidea-plugin/src/execution.rs",
+      "git_blob": "d77ff09479b4267bef3b2e00385770196b021ba5"
+    },
+    "syntax.rs": {
+      "path": "sdk/rust/openidea-plugin/src/syntax.rs",
+      "git_blob": "74e860a93e91928fe0d2ca9b529d5ac2cd575013"
+    },
+    "file_actions.rs": {
+      "path": "sdk/rust/openidea-plugin/src/file_actions.rs",
+      "git_blob": "7ec6dd9dd37cf6e17d4394f912dfae43044ca8db"
+    },
+    "language_features.rs": {
+      "path": "sdk/rust/openidea-plugin/src/language_features.rs",
+      "git_blob": "7b1c2396270e2638e85aac454d6b8b07d662e0a1"
+    },
+    "indexing.rs": {
+      "path": "sdk/rust/openidea-plugin/src/indexing.rs",
+      "git_blob": "bb55b9272c9ba269277582116bd2b54ecb582993"
+    },
+    "semantic_tokens.rs": {
+      "path": "sdk/rust/openidea-plugin/src/semantic_tokens.rs",
+      "git_blob": "b61387dc205934c2138a09d8a53ae0794728e3d1"
+    },
+    "search.rs": {
+      "path": "sdk/rust/openidea-plugin/src/search.rs",
+      "git_blob": "3d6921a313ffecb61c49bda7e1548eee40594850"
+    },
+    "endpoints.rs": {
+      "path": "sdk/rust/openidea-plugin/src/endpoints.rs",
+      "git_blob": "777dd5c54b6cf2e97bb6ea59db6c070cf2b5307d"
+    },
+    "details.rs": {
+      "path": "sdk/rust/openidea-plugin/src/details.rs",
+      "git_blob": "bf6806ec96ba9fc24ef1c5bd6bb6cf3e55f5a63a"
+    },
+    "inlay_hints.rs": {
+      "path": "sdk/rust/openidea-plugin/src/inlay_hints.rs",
+      "git_blob": "c9febbf445372c07f5fdb24011cc1bf891049d0e"
+    },
+    "diagnostics.rs": {
+      "path": "sdk/rust/openidea-plugin/src/diagnostics.rs",
+      "git_blob": "06b9a6e10443a1c48e57a04dfd692b97f859409c"
+    },
+    "hover.rs": {
+      "path": "sdk/rust/openidea-plugin/src/hover.rs",
+      "git_blob": "0c2647d4d4de4b94b42f370d5866e0fbe052630f"
+    },
+    "commit.rs": {
+      "path": "sdk/rust/openidea-plugin/src/commit.rs",
+      "git_blob": "2c2d5a87098b0ba0c8fbbd0be164af0cd0fdec9c"
+    },
+    "plugin.wit": {
+      "path": "sdk/rust/openidea-plugin/wit/plugin.wit",
+      "git_blob": "86ccc2b1e30a0daa1dbe692171101e771d88f2ef"
+    },
+    "types.wit": {
+      "path": "sdk/rust/openidea-plugin/wit/types.wit",
+      "git_blob": "c2202811f6ad27e634ab157afceafc9b44a583dc"
+    },
+    "providers.wit": {
+      "path": "sdk/rust/openidea-plugin/wit/providers.wit",
+      "git_blob": "6ff67abeb80bf1870f66791487a1e8807357fd78"
+    },
+    "views.wit": {
+      "path": "sdk/rust/openidea-plugin/wit/views.wit",
+      "git_blob": "32cd767717a59d5554b4f83a7d1f05d3fe360a9f"
+    },
+    "language-features.wit": {
+      "path": "sdk/rust/openidea-plugin/wit/language-features.wit",
+      "git_blob": "1ee1f7ab21ae34f9d364d2004ce67ff3c6a6e265"
+    },
+    "file-actions.wit": {
+      "path": "sdk/rust/openidea-plugin/wit/file-actions.wit",
+      "git_blob": "eef30c8407576fcd3320332b22cf445a896cdedc"
+    },
+    "completion-list.wit": {
+      "path": "sdk/rust/openidea-plugin/wit/completion-list.wit",
+      "git_blob": "2f72c39a5f2b28e173169013fcabb8db11cc6509"
+    },
+    "hover-actions.wit": {
+      "path": "sdk/rust/openidea-plugin/wit/hover-actions.wit",
+      "git_blob": "eb9451f9e64db34b7a92cda242817d928a701392"
+    }
+  },
+  "notes": [
+    "SDK DTOs are imported contracts, not additional completed top100 files.",
+    "SDK and WIT records with identical fields share one native owned record. File-edit and environment tuple pairs use named records with both fields preserved.",
+    "The language_features::wasm sibling is an explicit generic callback boundary; its algorithms are not counted as translated lib.rs bodies.",
+    "Positions and ranges reuse sdkhost's zero-based UTF-16 types. Syntax ByteRange uses 64-bit native usize values and saturates to WIT u32 at dispatch.",
+    "All 25 optional export labels are represented by Export. The Rust core and optional Guest wrappers dispatch to the same retained Component<T> instance."
+  ],
+  "native_records": {
+    "Context": [
+      [
+        "plugin_id",
+        "string"
+      ],
+      [
+        "plugin_version",
+        "string"
+      ],
+      [
+        "api_version",
+        "string"
+      ],
+      [
+        "capabilities",
+        "[]string"
+      ]
+    ],
+    "Document": [
+      [
+        "path",
+        "string"
+      ],
+      [
+        "language",
+        "string"
+      ],
+      [
+        "version",
+        "u64"
+      ],
+      [
+        "text",
+        "string"
+      ]
+    ],
+    "CompletionItem": [
+      [
+        "label",
+        "string"
+      ],
+      [
+        "detail",
+        "?string"
+      ],
+      [
+        "kind",
+        "?CompletionKind"
+      ],
+      [
+        "insert_text",
+        "string"
+      ],
+      [
+        "snippet",
+        "bool"
+      ],
+      [
+        "replace",
+        "?sdkhost.Range"
+      ],
+      [
+        "sort_text",
+        "?string"
+      ],
+      [
+        "filter_text",
+        "?string"
+      ],
+      [
+        "documentation",
+        "?string"
+      ],
+      [
+        "additional_edits",
+        "[]sdkhost.TextEdit"
+      ]
+    ],
+    "WireCompletionItem": [
+      [
+        "label",
+        "string"
+      ],
+      [
+        "detail",
+        "?string"
+      ],
+      [
+        "kind",
+        "?string"
+      ],
+      [
+        "insert_text",
+        "string"
+      ],
+      [
+        "snippet",
+        "bool"
+      ],
+      [
+        "replace",
+        "?sdkhost.Range"
+      ],
+      [
+        "sort_text",
+        "?string"
+      ],
+      [
+        "filter_text",
+        "?string"
+      ],
+      [
+        "documentation",
+        "?string"
+      ],
+      [
+        "additional_edits",
+        "[]sdkhost.TextEdit"
+      ]
+    ],
+    "CompletionList": [
+      [
+        "items",
+        "[]CompletionItem"
+      ],
+      [
+        "incomplete",
+        "bool"
+      ]
+    ],
+    "WireCompletionList": [
+      [
+        "items",
+        "[]WireCompletionItem"
+      ],
+      [
+        "incomplete",
+        "bool"
+      ]
+    ],
+    "InlineSuggestion": [
+      [
+        "insert_text",
+        "string"
+      ],
+      [
+        "replace",
+        "?sdkhost.Range"
+      ]
+    ],
+    "FileEdit": [
+      [
+        "path",
+        "string"
+      ],
+      [
+        "edits",
+        "[]sdkhost.TextEdit"
+      ]
+    ],
+    "CodeAction": [
+      [
+        "title",
+        "string"
+      ],
+      [
+        "kind",
+        "?string"
+      ],
+      [
+        "preferred",
+        "bool"
+      ],
+      [
+        "edits",
+        "[]FileEdit"
+      ],
+      [
+        "data",
+        "?string"
+      ]
+    ],
+    "LineMarker": [
+      [
+        "line",
+        "u32"
+      ],
+      [
+        "icon",
+        "?string"
+      ],
+      [
+        "tooltip",
+        "string"
+      ],
+      [
+        "target",
+        "?sdkhost.Location"
+      ]
+    ],
+    "IndexSymbol": [
+      [
+        "name",
+        "string"
+      ],
+      [
+        "kind",
+        "string"
+      ],
+      [
+        "container",
+        "?string"
+      ],
+      [
+        "range",
+        "sdkhost.Range"
+      ]
+    ],
+    "IndexDocument": [
+      [
+        "path",
+        "string"
+      ],
+      [
+        "text",
+        "string"
+      ],
+      [
+        "symbols",
+        "[]IndexSymbol"
+      ]
+    ],
+    "Anchor": [
+      [
+        "key",
+        "string"
+      ],
+      [
+        "range",
+        "sdkhost.Range"
+      ]
+    ],
+    "Alias": [
+      [
+        "prefix",
+        "string"
+      ],
+      [
+        "target",
+        "string"
+      ]
+    ],
+    "Edges": [
+      [
+        "definitions",
+        "[]Anchor"
+      ],
+      [
+        "references",
+        "[]Anchor"
+      ],
+      [
+        "aliases",
+        "[]Alias"
+      ],
+      [
+        "markers",
+        "[]Anchor"
+      ]
+    ],
+    "SemanticToken": [
+      [
+        "range",
+        "sdkhost.Range"
+      ],
+      [
+        "kind",
+        "TokenKind"
+      ],
+      [
+        "modifiers",
+        "[]TokenModifier"
+      ]
+    ],
+    "WireSemanticToken": [
+      [
+        "range",
+        "sdkhost.Range"
+      ],
+      [
+        "kind",
+        "string"
+      ],
+      [
+        "modifiers",
+        "[]string"
+      ]
+    ],
+    "Hover": [
+      [
+        "markdown",
+        "string"
+      ],
+      [
+        "range",
+        "?sdkhost.Range"
+      ]
+    ],
+    "InlayHint": [
+      [
+        "position",
+        "sdkhost.Position"
+      ],
+      [
+        "label",
+        "string"
+      ],
+      [
+        "kind",
+        "InlayKind"
+      ],
+      [
+        "tooltip",
+        "?string"
+      ],
+      [
+        "padding_left",
+        "bool"
+      ],
+      [
+        "padding_right",
+        "bool"
+      ]
+    ],
+    "WireInlayHint": [
+      [
+        "position",
+        "sdkhost.Position"
+      ],
+      [
+        "label",
+        "string"
+      ],
+      [
+        "kind",
+        "string"
+      ],
+      [
+        "tooltip",
+        "?string"
+      ],
+      [
+        "padding_left",
+        "bool"
+      ],
+      [
+        "padding_right",
+        "bool"
+      ]
+    ],
+    "CreateFile": [
+      [
+        "path",
+        "string"
+      ],
+      [
+        "text",
+        "string"
+      ],
+      [
+        "overwrite",
+        "bool"
+      ]
+    ],
+    "RenameFile": [
+      [
+        "from",
+        "string"
+      ],
+      [
+        "to",
+        "string"
+      ]
+    ],
+    "WireRenameFile": [
+      [
+        "path",
+        "string"
+      ],
+      [
+        "new_path",
+        "string"
+      ]
+    ],
+    "DeleteFile": [
+      [
+        "path",
+        "string"
+      ]
+    ],
+    "FileAction": [
+      [
+        "title",
+        "string"
+      ],
+      [
+        "kind",
+        "?string"
+      ],
+      [
+        "preferred",
+        "bool"
+      ],
+      [
+        "operations",
+        "[]FileOperation"
+      ],
+      [
+        "edits",
+        "[]FileEdit"
+      ],
+      [
+        "open",
+        "?string"
+      ],
+      [
+        "data",
+        "?string"
+      ]
+    ],
+    "WireFileAction": [
+      [
+        "title",
+        "string"
+      ],
+      [
+        "kind",
+        "?string"
+      ],
+      [
+        "preferred",
+        "bool"
+      ],
+      [
+        "operations",
+        "[]WireFileOperation"
+      ],
+      [
+        "edits",
+        "[]FileEdit"
+      ],
+      [
+        "open",
+        "?string"
+      ],
+      [
+        "data",
+        "?string"
+      ]
+    ],
+    "Extension": [
+      [
+        "kind",
+        "string"
+      ],
+      [
+        "data",
+        "string"
+      ]
+    ],
+    "Button": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "label",
+        "string"
+      ],
+      [
+        "icon",
+        "?string"
+      ],
+      [
+        "enabled",
+        "bool"
+      ]
+    ],
+    "TreeItem": [
+      [
+        "key",
+        "string"
+      ],
+      [
+        "parent",
+        "?string"
+      ],
+      [
+        "label",
+        "string"
+      ],
+      [
+        "icon",
+        "?string"
+      ],
+      [
+        "detail",
+        "?string"
+      ],
+      [
+        "expandable",
+        "bool"
+      ],
+      [
+        "expanded",
+        "bool"
+      ]
+    ],
+    "ListItem": [
+      [
+        "key",
+        "string"
+      ],
+      [
+        "label",
+        "string"
+      ],
+      [
+        "icon",
+        "?string"
+      ],
+      [
+        "detail",
+        "?string"
+      ]
+    ],
+    "TextField": [
+      [
+        "text",
+        "string"
+      ]
+    ],
+    "MultilineField": [
+      [
+        "text",
+        "string"
+      ]
+    ],
+    "CheckboxField": [
+      [
+        "checked",
+        "bool"
+      ]
+    ],
+    "ChoiceField": [
+      [
+        "options",
+        "[]string"
+      ],
+      [
+        "selected",
+        "string"
+      ]
+    ],
+    "Field": [
+      [
+        "key",
+        "string"
+      ],
+      [
+        "label",
+        "string"
+      ],
+      [
+        "value",
+        "FieldValue"
+      ]
+    ],
+    "Table": [
+      [
+        "columns",
+        "[]string"
+      ],
+      [
+        "total_rows",
+        "u32"
+      ],
+      [
+        "first_row",
+        "u32"
+      ],
+      [
+        "rows",
+        "[][]string"
+      ],
+      [
+        "editable",
+        "bool"
+      ]
+    ],
+    "BodyMessage": [
+      [
+        "text",
+        "string"
+      ]
+    ],
+    "BodyTree": [
+      [
+        "items",
+        "[]TreeItem"
+      ]
+    ],
+    "BodyList": [
+      [
+        "items",
+        "[]ListItem"
+      ]
+    ],
+    "BodyForm": [
+      [
+        "fields",
+        "[]Field"
+      ]
+    ],
+    "BodyHtml": [
+      [
+        "html",
+        "string"
+      ]
+    ],
+    "View": [
+      [
+        "toolbar",
+        "[]Button"
+      ],
+      [
+        "body",
+        "Body"
+      ],
+      [
+        "status",
+        "?string"
+      ]
+    ],
+    "Viewport": [
+      [
+        "first_row",
+        "u32"
+      ],
+      [
+        "rows",
+        "u32"
+      ]
+    ],
+    "MaybeViewport": [
+      [
+        "value",
+        "?Viewport"
+      ]
+    ],
+    "ButtonEvent": [
+      [
+        "id",
+        "string"
+      ]
+    ],
+    "ActivateEvent": [
+      [
+        "key",
+        "string"
+      ]
+    ],
+    "SelectEvent": [
+      [
+        "key",
+        "string"
+      ]
+    ],
+    "ExpandEvent": [
+      [
+        "key",
+        "string"
+      ]
+    ],
+    "CollapseEvent": [
+      [
+        "key",
+        "string"
+      ]
+    ],
+    "FieldEvent": [
+      [
+        "key",
+        "string"
+      ],
+      [
+        "value",
+        "string"
+      ]
+    ],
+    "CellEvent": [
+      [
+        "row",
+        "u32"
+      ],
+      [
+        "column",
+        "u32"
+      ],
+      [
+        "value",
+        "string"
+      ]
+    ],
+    "InsertRowEvent": [
+      [
+        "row",
+        "u32"
+      ]
+    ],
+    "DeleteRowsEvent": [
+      [
+        "rows",
+        "[]u32"
+      ]
+    ],
+    "MessageEvent": [
+      [
+        "message",
+        "string"
+      ]
+    ],
+    "RunAnythingItem": [
+      [
+        "label",
+        "string"
+      ],
+      [
+        "detail",
+        "?string"
+      ],
+      [
+        "line",
+        "?string"
+      ]
+    ],
+    "RunConfigurationCompletionItem": [
+      [
+        "label",
+        "string"
+      ],
+      [
+        "detail",
+        "?string"
+      ],
+      [
+        "insert",
+        "?string"
+      ],
+      [
+        "replace_start",
+        "u32"
+      ],
+      [
+        "replace_end",
+        "u32"
+      ]
+    ],
+    "RunTargetLaunch": [
+      [
+        "operation",
+        "RunTargetOperation"
+      ],
+      [
+        "program",
+        "string"
+      ],
+      [
+        "cwd",
+        "string"
+      ]
+    ],
+    "RunConfiguration": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "name",
+        "string"
+      ],
+      [
+        "program",
+        "string"
+      ],
+      [
+        "args",
+        "[]string"
+      ],
+      [
+        "cwd",
+        "?string"
+      ],
+      [
+        "test",
+        "bool"
+      ],
+      [
+        "framework",
+        "?string"
+      ]
+    ],
+    "LaunchDebugger": [
+      [
+        "language",
+        "string"
+      ]
+    ],
+    "AttachChildDebugger": [
+      [
+        "kind",
+        "string"
+      ],
+      [
+        "command_contains",
+        "?string"
+      ]
+    ],
+    "LaunchConfiguration": [
+      [
+        "config",
+        "RunConfiguration"
+      ],
+      [
+        "env",
+        "[]sdkhost.Pair"
+      ],
+      [
+        "debugger",
+        "?Debugger"
+      ]
+    ],
+    "ExecutionConfiguration": [
+      [
+        "launch",
+        "LaunchConfiguration"
+      ],
+      [
+        "output_mode",
+        "sdkhost.OutputMode"
+      ]
+    ],
+    "WireLaunchConfiguration": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "name",
+        "string"
+      ],
+      [
+        "program",
+        "string"
+      ],
+      [
+        "args",
+        "[]string"
+      ],
+      [
+        "cwd",
+        "?string"
+      ],
+      [
+        "test",
+        "bool"
+      ],
+      [
+        "framework",
+        "?string"
+      ],
+      [
+        "env",
+        "[]sdkhost.Pair"
+      ],
+      [
+        "debugger",
+        "?Debugger"
+      ]
+    ],
+    "WireExecutionConfiguration": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "name",
+        "string"
+      ],
+      [
+        "program",
+        "string"
+      ],
+      [
+        "args",
+        "[]string"
+      ],
+      [
+        "cwd",
+        "?string"
+      ],
+      [
+        "test",
+        "bool"
+      ],
+      [
+        "framework",
+        "?string"
+      ],
+      [
+        "env",
+        "[]sdkhost.Pair"
+      ],
+      [
+        "debugger",
+        "?Debugger"
+      ],
+      [
+        "output_mode",
+        "sdkhost.OutputMode"
+      ]
+    ],
+    "SuiteStarted": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "parent",
+        "?string"
+      ],
+      [
+        "name",
+        "string"
+      ],
+      [
+        "location",
+        "?sdkhost.Location"
+      ]
+    ],
+    "TestStarted": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "parent",
+        "?string"
+      ],
+      [
+        "name",
+        "string"
+      ],
+      [
+        "location",
+        "?sdkhost.Location"
+      ]
+    ],
+    "TestPassed": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "duration_ms",
+        "?u32"
+      ]
+    ],
+    "TestFailed": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "duration_ms",
+        "?u32"
+      ],
+      [
+        "message",
+        "string"
+      ],
+      [
+        "expected",
+        "?string"
+      ],
+      [
+        "actual",
+        "?string"
+      ],
+      [
+        "location",
+        "?sdkhost.Location"
+      ]
+    ],
+    "TestSkipped": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "reason",
+        "?string"
+      ]
+    ],
+    "TestOutput": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "text",
+        "string"
+      ]
+    ],
+    "CommandTarget": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "arg",
+        "?string"
+      ]
+    ],
+    "SearchItem": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "title",
+        "string"
+      ],
+      [
+        "description",
+        "?string"
+      ],
+      [
+        "target",
+        "SearchTarget"
+      ]
+    ],
+    "SearchPage": [
+      [
+        "items",
+        "[]SearchItem"
+      ],
+      [
+        "has_more",
+        "bool"
+      ]
+    ],
+    "Endpoint": [
+      [
+        "method",
+        "?string"
+      ],
+      [
+        "path",
+        "string"
+      ],
+      [
+        "framework",
+        "string"
+      ],
+      [
+        "handler",
+        "?string"
+      ],
+      [
+        "location",
+        "sdkhost.Location"
+      ]
+    ],
+    "LogToggle": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "label",
+        "string"
+      ],
+      [
+        "args",
+        "[]string"
+      ]
+    ],
+    "ProcessLog": [
+      [
+        "program",
+        "string"
+      ],
+      [
+        "args",
+        "[]string"
+      ],
+      [
+        "toggles",
+        "[]LogToggle"
+      ]
+    ],
+    "PaneMessage": [
+      [
+        "text",
+        "string"
+      ]
+    ],
+    "PaneText": [
+      [
+        "text",
+        "string"
+      ]
+    ],
+    "DetailTab": [
+      [
+        "id",
+        "string"
+      ],
+      [
+        "label",
+        "string"
+      ],
+      [
+        "body",
+        "Pane"
+      ]
+    ],
+    "CommitProblem": [
+      [
+        "message",
+        "string"
+      ],
+      [
+        "location",
+        "?sdkhost.Location"
+      ]
+    ],
+    "ByteRange": [
+      [
+        "start",
+        "u64"
+      ],
+      [
+        "end",
+        "u64"
+      ]
+    ],
+    "SyntaxToken": [
+      [
+        "range",
+        "ByteRange"
+      ],
+      [
+        "kind",
+        "HighlightKind"
+      ]
+    ],
+    "SyntaxSymbol": [
+      [
+        "name",
+        "string"
+      ],
+      [
+        "detail",
+        "?string"
+      ],
+      [
+        "kind",
+        "SymbolKind"
+      ],
+      [
+        "range",
+        "ByteRange"
+      ],
+      [
+        "name_range",
+        "ByteRange"
+      ],
+      [
+        "parent",
+        "?u64"
+      ]
+    ],
+    "SyntaxFold": [
+      [
+        "start_line",
+        "u32"
+      ],
+      [
+        "end_line",
+        "u32"
+      ],
+      [
+        "kind",
+        "FoldKind"
+      ]
+    ],
+    "WireSyntaxToken": [
+      [
+        "start",
+        "u32"
+      ],
+      [
+        "end",
+        "u32"
+      ],
+      [
+        "kind",
+        "string"
+      ]
+    ],
+    "WireSyntaxSymbol": [
+      [
+        "name",
+        "string"
+      ],
+      [
+        "detail",
+        "?string"
+      ],
+      [
+        "kind",
+        "string"
+      ],
+      [
+        "start",
+        "u32"
+      ],
+      [
+        "end",
+        "u32"
+      ],
+      [
+        "name_start",
+        "u32"
+      ],
+      [
+        "name_end",
+        "u32"
+      ],
+      [
+        "parent",
+        "?u32"
+      ]
+    ],
+    "WireSyntaxFold": [
+      [
+        "start_line",
+        "u32"
+      ],
+      [
+        "end_line",
+        "u32"
+      ],
+      [
+        "kind",
+        "string"
+      ]
+    ],
+    "HoverAction": [
+      [
+        "line",
+        "u32"
+      ],
+      [
+        "start_line",
+        "u32"
+      ],
+      [
+        "end_line",
+        "u32"
+      ],
+      [
+        "icon",
+        "?string"
+      ],
+      [
+        "label",
+        "string"
+      ],
+      [
+        "tooltip",
+        "?string"
+      ],
+      [
+        "command",
+        "string"
+      ],
+      [
+        "argument",
+        "?string"
+      ]
+    ],
+    "FormatOptions": [
+      [
+        "tab_size",
+        "u32"
+      ],
+      [
+        "insert_spaces",
+        "bool"
+      ]
+    ],
+    "TextParameter": [
+      [
+        "text",
+        "string"
+      ]
+    ],
+    "OffsetParameter": [
+      [
+        "start",
+        "u32"
+      ],
+      [
+        "end",
+        "u32"
+      ]
+    ],
+    "Parameter": [
+      [
+        "label",
+        "ParameterLabel"
+      ],
+      [
+        "documentation",
+        "?string"
+      ]
+    ],
+    "Signature": [
+      [
+        "label",
+        "string"
+      ],
+      [
+        "documentation",
+        "?string"
+      ],
+      [
+        "parameters",
+        "[]Parameter"
+      ]
+    ],
+    "SignatureHelp": [
+      [
+        "signatures",
+        "[]Signature"
+      ],
+      [
+        "active_signature",
+        "u32"
+      ],
+      [
+        "active_parameter",
+        "u32"
+      ]
+    ],
+    "DocumentHighlight": [
+      [
+        "range",
+        "sdkhost.Range"
+      ],
+      [
+        "kind",
+        "string"
+      ]
+    ],
+    "DocumentLink": [
+      [
+        "range",
+        "sdkhost.Range"
+      ],
+      [
+        "target",
+        "string"
+      ]
+    ],
+    "CodeLens": [
+      [
+        "range",
+        "sdkhost.Range"
+      ],
+      [
+        "title",
+        "string"
+      ],
+      [
+        "command",
+        "string"
+      ],
+      [
+        "argument",
+        "?string"
+      ]
+    ],
+    "FoldRange": [
+      [
+        "start_line",
+        "u32"
+      ],
+      [
+        "end_line",
+        "u32"
+      ],
+      [
+        "kind",
+        "string"
+      ]
+    ],
+    "ColorInfo": [
+      [
+        "range",
+        "sdkhost.Range"
+      ],
+      [
+        "red",
+        "f32"
+      ],
+      [
+        "green",
+        "f32"
+      ],
+      [
+        "blue",
+        "f32"
+      ],
+      [
+        "alpha",
+        "f32"
+      ]
+    ],
+    "DocumentSymbol": [
+      [
+        "name",
+        "string"
+      ],
+      [
+        "detail",
+        "string"
+      ],
+      [
+        "kind",
+        "string"
+      ],
+      [
+        "range",
+        "sdkhost.Range"
+      ],
+      [
+        "selection_range",
+        "sdkhost.Range"
+      ],
+      [
+        "parent",
+        "?u32"
+      ]
+    ],
+    "GutterAction": [
+      [
+        "line",
+        "u32"
+      ],
+      [
+        "icon",
+        "?string"
+      ],
+      [
+        "tooltip",
+        "string"
+      ],
+      [
+        "command",
+        "string"
+      ],
+      [
+        "argument",
+        "?string"
+      ]
+    ],
+    "Injection": [
+      [
+        "range",
+        "sdkhost.Range"
+      ],
+      [
+        "language",
+        "string"
+      ]
+    ]
+  },
+  "native_variants": {
+    "FileOperation": [
+      "CreateFile",
+      "RenameFile",
+      "DeleteFile"
+    ],
+    "WireFileOperation": [
+      "CreateFile",
+      "WireRenameFile",
+      "DeleteFile"
+    ],
+    "FieldValue": [
+      "TextField",
+      "MultilineField",
+      "CheckboxField",
+      "ChoiceField",
+      "Extension"
+    ],
+    "Body": [
+      "BodyMessage",
+      "BodyTree",
+      "BodyList",
+      "BodyForm",
+      "Table",
+      "BodyHtml",
+      "Extension"
+    ],
+    "ViewEvent": [
+      "ButtonEvent",
+      "ActivateEvent",
+      "SelectEvent",
+      "ExpandEvent",
+      "CollapseEvent",
+      "FieldEvent",
+      "CellEvent",
+      "InsertRowEvent",
+      "DeleteRowsEvent",
+      "MessageEvent",
+      "Extension"
+    ],
+    "Debugger": [
+      "LaunchDebugger",
+      "AttachChildDebugger"
+    ],
+    "TestEvent": [
+      "SuiteStarted",
+      "TestStarted",
+      "TestPassed",
+      "TestFailed",
+      "TestSkipped",
+      "TestOutput",
+      "Extension"
+    ],
+    "SearchTarget": [
+      "sdkhost.Location",
+      "CommandTarget"
+    ],
+    "Pane": [
+      "PaneMessage",
+      "PaneText",
+      "ProcessLog"
+    ],
+    "ParameterLabel": [
+      "TextParameter",
+      "OffsetParameter"
+    ]
+  }
+}
