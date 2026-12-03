@@ -1,11 +1,11 @@
 # Ownership in the V translation
 
 The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
-`windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`, `sdkhost`,
+`windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
 `vcscommands`, `coresettings`, `dapmanager`, `tomcatrun`, `vcsrepo`, `dbmanager`,
-`vfswatch`, `vcswrite`,
-`dbsql`, `gradlemodel`, `childprocess`, `languageregistry`, `runimport`,
-`toolregistry`, `gitcli`, `pluginsandbox`, and `javacbuild` modules require
+`vfswatch`, `vcswrite`, `sdkhost`, `dbconn`, `dbsql`, `gradlemodel`, `childprocess`,
+`languageregistry`, `runimport`, `toolregistry`, `gitcli`, `pluginsandbox`, and
+`javacbuild` modules require
 **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
@@ -386,6 +386,19 @@ fixtures reject command reuse after a consuming builder and importing the module
 without ownership mode. Native source support keeps the SSE last-event ID in an
 owned optional-value record, avoiding a mutable optional extraction that consumed
 the retained parser state in the pinned compiler.
+
+## Database connections and execution ownership
+
+`dbconn` retains backend services in an explicit Arc owner shared by pools
+and checked-out connections. A serialized pool state owns idle physical
+connections; each held value owns its checkout until it returns, releases or
+discards it. Driver and engine resource identities remain tied to the retained
+context. Row cells preserve SQL NULL separately from an owned empty string.
+Cancellation tokens share their cancellation flag and propagate a single
+absolute deadline through workspace reads; cleanup uses its own bounded
+context. Native regressions exercise checkout/release, cancellation ordering,
+context restoration and failed-rollback disposal. Positive and negative
+fixtures verify owned input transfer and the required ownership build mode.
 
 ## Separate ui2 build
 

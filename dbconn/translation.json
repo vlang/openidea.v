@@ -1,0 +1,1690 @@
+{
+  "schema": 1,
+  "source": "crates/ide-db/src/conn.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "module": "dbconn",
+  "comment_ledger": "dbconn/source_comments.v",
+  "functions": [
+    {
+      "rust_id": "L70:fnv1a_utf16",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/cells_d_ownership.v",
+          "symbol": "fnv1a_utf16"
+        }
+      ]
+    },
+    {
+      "rust_id": "L85:cap_cells",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/cells_d_ownership.v",
+          "symbol": "QueryResult.cap_cells"
+        }
+      ]
+    },
+    {
+      "rust_id": "L121:new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/types_d_ownership.v",
+          "symbol": "new_context"
+        }
+      ]
+    },
+    {
+      "rust_id": "L125:set_current",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/types_d_ownership.v",
+          "symbol": "Context.set_current"
+        }
+      ]
+    },
+    {
+      "rust_id": "L129:wanted",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/types_d_ownership.v",
+          "symbol": "Context.wanted"
+        }
+      ]
+    },
+    {
+      "rust_id": "L156:deref",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Physical.deref"
+        }
+      ],
+      "notes": "Both SQLx macro-generated handle dereferences borrow the live numeric resource identity. Ownership remains in Physical/Held; driver callbacks do not take ownership of that identity."
+    },
+    {
+      "rust_id": "L162:deref_mut",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Physical.deref_mut"
+        }
+      ],
+      "notes": "Mutable dereference checks the same live resource as the shared handle accessor. Actual mutable connection use is serialized by the owning Held value and its driver primitive."
+    },
+    {
+      "rust_id": "L168:initialize",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Manager.initialize"
+        },
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Manager.initialize_with_cancel"
+        }
+      ],
+      "notes": "The Rust sqlx_pool macro expands for PostgreSQL and MySQL. A typed Manager dispatches to their distinct initialization functions; the helper carries the connection attempt cancellation/deadline through the native primitive boundary."
+    },
+    {
+      "rust_id": "L185:connect",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Manager.connect"
+        },
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Manager.connect_with_cancel"
+        }
+      ],
+      "notes": "The macro-generated connect behavior is shared by PostgreSQL/MySQL, with one deadline token for connect, verification and initialization. Protocol connection is an explicit imported native driver primitive."
+    },
+    {
+      "rust_id": "L191:is_valid",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Manager.is_valid"
+        }
+      ]
+    },
+    {
+      "rust_id": "L195:has_broken",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Manager.has_broken"
+        }
+      ]
+    },
+    {
+      "rust_id": "L220:connect",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "PostgresOptions.connect"
+        }
+      ]
+    },
+    {
+      "rust_id": "L227:verify_read_only",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "PostgresOptions.verify_read_only"
+        }
+      ]
+    },
+    {
+      "rust_id": "L240:verify_startup_script",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "PostgresOptions.verify_startup_script"
+        }
+      ]
+    },
+    {
+      "rust_id": "L251:pg_setting_on",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "pg_setting_on"
+        }
+      ]
+    },
+    {
+      "rust_id": "L256:postgres_read_only_hint",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/setup_d_ownership.v",
+          "symbol": "postgres_read_only_hint"
+        }
+      ]
+    },
+    {
+      "rust_id": "L272:postgres_connect_error",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/setup_d_ownership.v",
+          "symbol": "postgres_connect_error"
+        }
+      ]
+    },
+    {
+      "rust_id": "L283:initialize_postgres",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "initialize_postgres"
+        }
+      ]
+    },
+    {
+      "rust_id": "L310:initialize_mysql",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "initialize_mysql"
+        }
+      ]
+    },
+    {
+      "rust_id": "L334:get",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Pool.get"
+        },
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Pool.get_with_cancel"
+        },
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Pool.fresh_with_cancel"
+        },
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Pool.release"
+        }
+      ],
+      "notes": "Native Arc-backed pools retain at most four physical owners and preserve physical context across checkouts, validate on checkout, wait with the configured timeout, and reject closed pools. Cancellation-aware checkout supports the source workspace read."
+    },
+    {
+      "rust_id": "L357:deref",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Physical.deref"
+        }
+      ],
+      "notes": "The SQL Server alias uses the same live resource accessor as SQLx handles; the identity is borrowed only for one callback, while the Physical owner retains release responsibility."
+    },
+    {
+      "rust_id": "L363:deref_mut",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Physical.deref_mut"
+        }
+      ],
+      "notes": "SQL Server mutable dereference shares the guarded native accessor; the held resource remains exclusively owned across driver callbacks."
+    },
+    {
+      "rust_id": "L372:connect",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "MssqlConnectionManager.connect"
+        },
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "MssqlConnectionManager.connect_with_cancel"
+        }
+      ]
+    },
+    {
+      "rust_id": "L397:is_valid",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "MssqlConnectionManager.is_valid"
+        }
+      ]
+    },
+    {
+      "rust_id": "L402:has_broken",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "MssqlConnectionManager.has_broken"
+        }
+      ]
+    },
+    {
+      "rust_id": "L420:legacy_eof",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/setup_d_ownership.v",
+          "symbol": "legacy_eof"
+        }
+      ]
+    },
+    {
+      "rust_id": "L427:tls_failed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/setup_d_ownership.v",
+          "symbol": "tls_failed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L435:db_err",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/setup_d_ownership.v",
+          "symbol": "db_err"
+        }
+      ]
+    },
+    {
+      "rust_id": "L453:mssql_err",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/setup_d_ownership.v",
+          "symbol": "mssql_err"
+        }
+      ]
+    },
+    {
+      "rust_id": "L471:mssql_pool_err",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/setup_d_ownership.v",
+          "symbol": "mssql_pool_err"
+        }
+      ]
+    },
+    {
+      "rust_id": "L480:apply_sqlserver_ssl",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/setup_d_ownership.v",
+          "symbol": "apply_sqlserver_ssl"
+        }
+      ]
+    },
+    {
+      "rust_id": "L491:format_date",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/cells_d_ownership.v",
+          "symbol": "format_date"
+        }
+      ]
+    },
+    {
+      "rust_id": "L505:format_hms",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/cells_d_ownership.v",
+          "symbol": "format_hms"
+        }
+      ]
+    },
+    {
+      "rust_id": "L515:format_time",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/cells_d_ownership.v",
+          "symbol": "format_time"
+        }
+      ]
+    },
+    {
+      "rust_id": "L521:format_numeric",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/cells_d_ownership.v",
+          "symbol": "format_numeric"
+        }
+      ]
+    },
+    {
+      "rust_id": "L532:tiberius_cell",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/cells_d_ownership.v",
+          "symbol": "tiberius_cell"
+        }
+      ]
+    },
+    {
+      "rust_id": "L586:hex",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/cells_d_ownership.v",
+          "symbol": "hex"
+        }
+      ]
+    },
+    {
+      "rust_id": "L607:is_binary",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/cells_d_ownership.v",
+          "symbol": "is_binary"
+        }
+      ]
+    },
+    {
+      "rust_id": "L616:binary_type",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/cells_d_ownership.v",
+          "symbol": "binary_type"
+        }
+      ]
+    },
+    {
+      "rust_id": "L622:bytes_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/cells_d_ownership.v",
+          "symbol": "bytes_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L631:cell",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/cells_d_ownership.v",
+          "symbol": "cell"
+        }
+      ]
+    },
+    {
+      "rust_id": "L654:result_columns",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/cells_d_ownership.v",
+          "symbol": "result_columns"
+        }
+      ]
+    },
+    {
+      "rust_id": "L669:default",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/types_d_ownership.v",
+          "symbol": "new_reader"
+        }
+      ]
+    },
+    {
+      "rust_id": "L682:drain",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/stream_d_ownership.v",
+          "symbol": "drain"
+        }
+      ]
+    },
+    {
+      "rust_id": "L756:mssql_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/stream_d_ownership.v",
+          "symbol": "mssql_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L763:mssql_fetch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/stream_d_ownership.v",
+          "symbol": "mssql_fetch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L812:cursor_statement",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/stream_d_ownership.v",
+          "symbol": "cursor_statement"
+        }
+      ]
+    },
+    {
+      "rust_id": "L817:query_result",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/stream_d_ownership.v",
+          "symbol": "query_result"
+        }
+      ]
+    },
+    {
+      "rust_id": "L833:context_may_change",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/stream_d_ownership.v",
+          "symbol": "context_may_change"
+        }
+      ]
+    },
+    {
+      "rust_id": "L845:looks_like_query",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/stream_d_ownership.v",
+          "symbol": "looks_like_query"
+        }
+      ]
+    },
+    {
+      "rust_id": "L859:file_setting",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/setup_d_ownership.v",
+          "symbol": "file_setting"
+        }
+      ]
+    },
+    {
+      "rust_id": "L864:is_identifier",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/setup_d_ownership.v",
+          "symbol": "is_identifier"
+        }
+      ]
+    },
+    {
+      "rust_id": "L873:mysql_mode_flags",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/setup_d_ownership.v",
+          "symbol": "mysql_mode_flags"
+        }
+      ]
+    },
+    {
+      "rust_id": "L878:mysql_value",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/setup_d_ownership.v",
+          "symbol": "mysql_value"
+        }
+      ]
+    },
+    {
+      "rust_id": "L902:of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/setup_d_ownership.v",
+          "symbol": "setup_with_services"
+        }
+      ],
+      "notes": "Native options, property validation, driver-specific settings and startup-script ordering. The unported dialect splitter is a typed imported primitive; configured services are required only when a startup script is present."
+    },
+    {
+      "rust_id": "L981:transaction_read_only",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Pool.transaction_read_only"
+        }
+      ]
+    },
+    {
+      "rust_id": "L985:driver",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Pool.driver"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1000:ping",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Pool.ping"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1008:ping_sql",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Pool.ping_sql"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1016:connect",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "connect_with_services"
+        },
+        {
+          "file": "dbconn/setup_d_ownership.v",
+          "symbol": "connection_options"
+        },
+        {
+          "file": "dbconn/setup_d_ownership.v",
+          "symbol": "setup_with_services"
+        }
+      ],
+      "notes": "Connection option construction, server retries, TLS policy, read-only fallback and first-connection validation are native. Driver protocol and sibling Oracle/ClickHouse/Snowflake engines remain typed primitive adapters with named unavailable defaults."
+    },
+    {
+      "rust_id": "L1257:close",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Pool.close"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1269:is_closed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Pool.is_closed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1284:keeps_cursors",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Pool.keeps_cursors"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1288:cancel_query",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/execution_d_ownership.v",
+          "symbol": "Pool.cancel_query"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1312:rows",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/execution_d_ownership.v",
+          "symbol": "Pool.rows"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1333:read_workspace_postgres",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/execution_d_ownership.v",
+          "symbol": "Pool.read_workspace_postgres"
+        },
+        {
+          "file": "dbconn/execution_d_ownership.v",
+          "symbol": "workspace_on"
+        },
+        {
+          "file": "dbconn/types_d_ownership.v",
+          "symbol": "CancellationToken.with_deadline"
+        }
+      ],
+      "notes": "Native transaction/read-only verification, backend identity, cancellation and rollback/discard ordering. The workspace reader is imported; all read primitives receive one absolute 30-second deadline. Cleanup gets an independent bounded token."
+    },
+    {
+      "rust_id": "L1400:execute",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/execution_d_ownership.v",
+          "symbol": "Pool.execute"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1406:execute_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/execution_d_ownership.v",
+          "symbol": "Pool.execute_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1436:transaction",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/execution_d_ownership.v",
+          "symbol": "Pool.transaction"
+        },
+        {
+          "file": "dbconn/execution_d_ownership.v",
+          "symbol": "transaction_on"
+        }
+      ],
+      "notes": "Native transaction control and per-statement expected-row checks for SQLx and SQL Server; Oracle/Snowflake transaction engines are explicitly imported as in the selected source. Failed SQL Server rollback discards its physical owner."
+    },
+    {
+      "rust_id": "L1530:acquire",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "acquire"
+        },
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "acquire_with_cancel"
+        }
+      ],
+      "notes": "Native pooled checkout plus explicit Oracle engine acquire/release metadata; ClickHouse/Snowflake retain the shared external engine owner. Jdbc manual acquisition rejects as upstream."
+    },
+    {
+      "rust_id": "L1553:context",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held.context"
+        }
+      ],
+      "notes": "Internal context updates use the held Physical record. This public observer returns an owned snapshot of its Context rather than exposing a mutable borrow across an engine callback."
+    },
+    {
+      "rust_id": "L1563:invalidate_context",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held.invalidate_context"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1569:before_statement",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held.before_statement"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1585:after_statement",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held.after_statement"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1593:apply_context",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held.apply_context"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1651:restore_default",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held.restore_default"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1655:fetch_rows",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held.fetch_rows"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1673:command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held.command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1683:begin_manual",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held.begin_manual"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1691:finish_manual",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held.finish_manual"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1698:run_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held.run_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1707:raw_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held.raw_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1742:discard",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held.discard"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1765:execute",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held.execute"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1777:execute_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held.execute_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1807:run_statement",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held.run_statement"
+        },
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held.signal_cancel"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1868:begin_statement",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/stream_d_ownership.v",
+          "symbol": "begin_statement"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1877:statement_columns",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/cells_d_ownership.v",
+          "symbol": "statement_columns"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1889:rows",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "rows"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1894:capping_cells_bounds_a_page_and_reports_the_whole_length",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_capping_cells_bounds_a_page_and_reports_the_whole_length"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1912:a_cut_cell_is_hashed_by_its_utf16_units",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_a_cut_cell_is_hashed_by_its_utf16_units"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1925:capping_cells_keeps_values_at_or_under_the_limit_whole",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_capping_cells_keeps_values_at_or_under_the_limit_whole"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1943:capping_cells_never_splits_a_character_or_a_surrogate_pair",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_capping_cells_never_splits_a_character_or_a_surrogate_pair"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1959:postgres_read_only_guidance_identifies_what_the_pooler_rejected",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_postgres_read_only_guidance_identifies_what_the_pooler_rejected"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1975:prefer_retries_without_tls_only_after_a_failed_handshake",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_prefer_retries_without_tls_only_after_a_failed_handshake"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1987:sqlserver_debug",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "sqlserver_debug"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1994:sqlserver_disable_does_not_require_tls",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_sqlserver_disable_does_not_require_tls"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2001:sqlserver_prefer_trusts_the_server_certificate",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_sqlserver_prefer_trusts_the_server_certificate"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2008:sqlserver_require_keeps_validated_tls",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_sqlserver_require_keeps_validated_tls"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2015:discarded_sqlserver_connections_are_broken",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_discarded_sqlserver_connections_are_broken"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2021:sqlserver_connect_reports_io_errors",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_sqlserver_connect_reports_io_errors"
+        }
+      ],
+      "notes": "Translated source regression. Startup splitting is exercised through an explicit deterministic sibling-parser fixture; SQL Server I/O failure uses a real closed local TCP port with a minimal native connect primitive, and does not claim a TDS handshake implementation."
+    },
+    {
+      "rust_id": "L2032:sqlserver_cells_preserve_values_and_nulls",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_sqlserver_cells_preserve_values_and_nulls"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2103:prop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "prop"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2108:postgres_options_become_runtime_parameters",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_postgres_options_become_runtime_parameters"
+        }
+      ],
+      "notes": "Translated source regression. Startup splitting is exercised through an explicit deterministic sibling-parser fixture; SQL Server I/O failure uses a real closed local TCP port with a minimal native connect primitive, and does not claim a TDS handshake implementation."
+    },
+    {
+      "rust_id": "L2129:mysql_properties_become_session_variables",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_mysql_properties_become_session_variables"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2158:starrocks_disables_the_non_constant_sql_mode_handshake",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_starrocks_disables_the_non_constant_sql_mode_handshake"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2167:sqlite_properties_become_pragmas",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_sqlite_properties_become_pragmas"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2173:only_bytes_typed_values_are_binary",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_only_bytes_typed_values_are_binary"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2194:catalog_bytes_are_names_and_grid_bytes_are_hex",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/runtime_test.v",
+          "symbol": "test_catalog_bytes_are_names_and_grid_bytes_are_hex"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L31:ResultColumn",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/types_d_ownership.v",
+          "symbol": "ResultColumn"
+        }
+      ]
+    },
+    {
+      "rust_id": "L39:QueryResult",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/types_d_ownership.v",
+          "symbol": "QueryResult"
+        }
+      ]
+    },
+    {
+      "rust_id": "L59:TruncatedCell",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/types_d_ownership.v",
+          "symbol": "TruncatedCell"
+        }
+      ]
+    },
+    {
+      "rust_id": "L114:Context",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/types_d_ownership.v",
+          "symbol": "Context"
+        }
+      ]
+    },
+    {
+      "rust_id": "L155:Target",
+      "status": "inlined",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Physical"
+        }
+      ],
+      "notes": "Associated concrete resource/error types are expressed by the typed native handle or error record instead of Rust generic associated types."
+    },
+    {
+      "rust_id": "L182:Connection",
+      "status": "inlined",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Physical"
+        }
+      ],
+      "notes": "Associated concrete resource/error types are expressed by the typed native handle or error record instead of Rust generic associated types."
+    },
+    {
+      "rust_id": "L183:Error",
+      "status": "inlined",
+      "targets": [
+        {
+          "file": "dbconn/types_d_ownership.v",
+          "symbol": "NativeError"
+        }
+      ],
+      "notes": "Associated concrete resource/error types are expressed by the typed native handle or error record instead of Rust generic associated types."
+    },
+    {
+      "rust_id": "L203:PgReadOnly",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/types_d_ownership.v",
+          "symbol": "PgReadOnly"
+        }
+      ]
+    },
+    {
+      "rust_id": "L210:PostgresOptions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "PostgresOptions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L216:PG_READ_ONLY_HINT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/setup_d_ownership.v",
+          "symbol": "pg_read_only_hint"
+        }
+      ]
+    },
+    {
+      "rust_id": "L327:ServerPool",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "ServerPool"
+        }
+      ]
+    },
+    {
+      "rust_id": "L349:MssqlConnectionManager",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "MssqlConnectionManager"
+        }
+      ]
+    },
+    {
+      "rust_id": "L351:MssqlClient",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "MssqlClient"
+        }
+      ]
+    },
+    {
+      "rust_id": "L353:MssqlConnection",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "MssqlConnection"
+        }
+      ]
+    },
+    {
+      "rust_id": "L356:Target",
+      "status": "inlined",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "MssqlClient"
+        }
+      ],
+      "notes": "Associated concrete resource/error types are expressed by the typed native handle or error record instead of Rust generic associated types."
+    },
+    {
+      "rust_id": "L369:Connection",
+      "status": "inlined",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "MssqlConnection"
+        }
+      ],
+      "notes": "Associated concrete resource/error types are expressed by the typed native handle or error record instead of Rust generic associated types."
+    },
+    {
+      "rust_id": "L370:Error",
+      "status": "inlined",
+      "targets": [
+        {
+          "file": "dbconn/types_d_ownership.v",
+          "symbol": "NativeError"
+        }
+      ],
+      "notes": "Associated concrete resource/error types are expressed by the typed native handle or error record instead of Rust generic associated types."
+    },
+    {
+      "rust_id": "L407:Pool",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/pool_d_ownership.v",
+          "symbol": "Pool"
+        }
+      ]
+    },
+    {
+      "rust_id": "L488:DAYS_1900_01_01",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/cells_d_ownership.v",
+          "symbol": "days_1900_01_01"
+        }
+      ]
+    },
+    {
+      "rust_id": "L597:Cells",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/types_d_ownership.v",
+          "symbol": "Cells"
+        }
+      ]
+    },
+    {
+      "rust_id": "L663:Reader",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/types_d_ownership.v",
+          "symbol": "Reader"
+        }
+      ]
+    },
+    {
+      "rust_id": "L677:ROWS_PULLED",
+      "status": "inlined",
+      "targets": [
+        {
+          "file": "dbconn/types_d_ownership.v",
+          "symbol": "Reader"
+        }
+      ],
+      "notes": "The instrumentation counter is reader-local, so concurrent streams do not share mutable global/test state. drain increments only for newly pulled rows, never its carried row."
+    },
+    {
+      "rust_id": "L754:Fetched",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/types_d_ownership.v",
+          "symbol": "Fetched"
+        }
+      ]
+    },
+    {
+      "rust_id": "L889:Setup",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/types_d_ownership.v",
+          "symbol": "Setup"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1017:MAX",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/setup_d_ownership.v",
+          "symbol": "max_connections"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1518:Held",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbconn/held_d_ownership.v",
+          "symbol": "Held"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "imported database primitive: command",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_command"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: connect",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_connect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: disconnect",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_disconnect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: engine_acquire",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_engine_acquire"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: engine_close",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_engine_close"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: engine_closed",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_engine_closed"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: engine_execute",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_engine_execute"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: engine_release",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_engine_release"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: engine_transaction",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_engine_transaction"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: expand_path",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_expand_path"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: pg_check_single",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_pg_check_single"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: pg_end",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_pg_end"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: pg_select_path",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_pg_select_path"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: pg_start",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_pg_start"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: pg_startup",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_pg_startup"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: pg_validate",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_pg_validate"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: ping",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_ping"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: prepare",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_prepare"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: split",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_split"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: stream_close",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_stream_close"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: stream_next",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_stream_next"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: stream_open",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_stream_open"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "imported database primitive: workspace_read",
+      "reason": "Driver protocols (sqlx/bb8/Tiberius) and sibling oracle/clickhouse/snowflake/jdbc, split, ide_ssh, pg_read_only and workspace_input implementations live outside conn.rs. Only primitive transport/driver/sibling operations are delegated; selected-source policy and state remain native.",
+      "behavior": "Unconfigured fallible primitives return a named unavailable error. Missing release callbacks cannot have allocated a resource; missing closed-state lookup reports closed. Adapters must retain numeric identities until explicit release and honor cancellation plus the minimum of per-call timeout and token absolute deadline.",
+      "targets": [
+        {
+          "file": "dbconn/dependencies_d_ownership.v",
+          "symbol": "missing_workspace_read"
+        }
+      ]
+    }
+  ]
+}

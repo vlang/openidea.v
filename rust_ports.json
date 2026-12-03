@@ -123449,6 +123449,3356 @@
       ]
     },
     {
+      "module": "dbconn",
+      "rank": 26,
+      "source": "crates/ide-db/src/conn.rs",
+      "snapshot": "reference/ide_db_conn.rs",
+      "bytes": 92295,
+      "lines": 2202,
+      "sha256": "b2b21ff4e6f2790a4f90a0de62bc94324aeeff17903fe9ac7d5ef01bce929f26",
+      "summary": {
+        "functions": 109,
+        "function_bodies": 109,
+        "abstract_functions": 0,
+        "test_functions": 21,
+        "production_functions": 88,
+        "nested_functions": 0,
+        "comments": 115,
+        "declarations": {
+          "const": 3,
+          "enum": 4,
+          "mod": 3,
+          "static": 1,
+          "struct": 10,
+          "type": 8
+        }
+      },
+      "functions": [
+        {
+          "id": "L70:fnv1a_utf16",
+          "name": "fnv1a_utf16",
+          "line": 70,
+          "end_line": 79,
+          "has_body": true,
+          "signature": "fn fnv1a_utf16(text: &str) -> u32",
+          "body_sha256": "887119e13671a6c0ca722d43153574161de1a9cfd33b69508e210bdbcaa002c0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "fnv1a_utf16",
+          "is_test": false
+        },
+        {
+          "id": "L85:cap_cells",
+          "name": "cap_cells",
+          "line": 85,
+          "end_line": 109,
+          "has_body": true,
+          "signature": "pub fn cap_cells(&mut self, limit: usize)",
+          "body_sha256": "0ad471fadff8dc0aaa654f6b95a7aff6ecb2c3323065c89fb05eb8d0a8b31ba3",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "QueryResult",
+              "line": 81,
+              "trait": null
+            }
+          ],
+          "qualified_name": "QueryResult::cap_cells",
+          "is_test": false
+        },
+        {
+          "id": "L121:new",
+          "name": "new",
+          "line": 121,
+          "end_line": 123,
+          "has_body": true,
+          "signature": "pub(crate) fn new(default: Option<String>) -> Self",
+          "body_sha256": "ef20c055014a005bd5b693571643b8fc48d8dbdec0c49980b3e30537bf190d16",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Context",
+              "line": 120,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Context::new",
+          "is_test": false
+        },
+        {
+          "id": "L125:set_current",
+          "name": "set_current",
+          "line": 125,
+          "end_line": 127,
+          "has_body": true,
+          "signature": "pub(crate) fn set_current(&mut self, current: Option<String>)",
+          "body_sha256": "ac40fd85bf4e5ede2bbced84afa80fda35af5b45a93a961ca8b1b171303d32b6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Context",
+              "line": 120,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Context::set_current",
+          "is_test": false
+        },
+        {
+          "id": "L129:wanted",
+          "name": "wanted",
+          "line": 129,
+          "end_line": 134,
+          "has_body": true,
+          "signature": "fn wanted(&self, driver: DbDriver, schema: Option<&str>) -> Option<String>",
+          "body_sha256": "5db9cd1c153ac50913e016b6a53e6d6911238af56a9ec26fd4b1f858b3a8359c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Context",
+              "line": 120,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Context::wanted",
+          "is_test": false
+        },
+        {
+          "id": "L156:deref",
+          "name": "deref",
+          "line": 156,
+          "end_line": 158,
+          "has_body": true,
+          "signature": "fn deref(&self) -> &Self::Target",
+          "body_sha256": "839f7901771d20af3408f7921c54afc84dca097c238df43ca7eb87d5f2adcf65",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "handle",
+              "line": 154,
+              "trait": "std::ops::Deref"
+            }
+          ],
+          "qualified_name": "handle::deref",
+          "is_test": false
+        },
+        {
+          "id": "L162:deref_mut",
+          "name": "deref_mut",
+          "line": 162,
+          "end_line": 164,
+          "has_body": true,
+          "signature": "fn deref_mut(&mut self) -> &mut Self::Target",
+          "body_sha256": "03b7139efd6196441cc9adc71cc0ee0d39d40b0034340be86d5d834d0544a7bb",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "handle",
+              "line": 161,
+              "trait": "std::ops::DerefMut"
+            }
+          ],
+          "qualified_name": "handle::deref_mut",
+          "is_test": false
+        },
+        {
+          "id": "L168:initialize",
+          "name": "initialize",
+          "line": 168,
+          "end_line": 178,
+          "has_body": true,
+          "signature": "async fn initialize(&self, mut conn: $connection) -> Result<$handle, sqlx::Error>",
+          "body_sha256": "28cbc6862f6ed6c230f7b86c293cadcd896e8fbbeee6a50c916060e60c913721",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "manager",
+              "line": 167,
+              "trait": null
+            }
+          ],
+          "qualified_name": "manager::initialize",
+          "is_test": false
+        },
+        {
+          "id": "L185:connect",
+          "name": "connect",
+          "line": 185,
+          "end_line": 189,
+          "has_body": true,
+          "signature": "async fn connect(&self) -> Result<Self::Connection, Self::Error>",
+          "body_sha256": "60c40cb263cdd85b37e146f8f841f75fcee7826b4a9760809a1b98d224a6913b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "manager",
+              "line": 181,
+              "trait": "ManageConnection"
+            }
+          ],
+          "qualified_name": "manager::connect",
+          "is_test": false
+        },
+        {
+          "id": "L191:is_valid",
+          "name": "is_valid",
+          "line": 191,
+          "end_line": 193,
+          "has_body": true,
+          "signature": "async fn is_valid(&self, conn: &mut Self::Connection) -> Result<(), Self::Error>",
+          "body_sha256": "f0b9852c389240de0d34e4e099696b6340ec183e53e1c94e0d451d940408feb8",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "manager",
+              "line": 181,
+              "trait": "ManageConnection"
+            }
+          ],
+          "qualified_name": "manager::is_valid",
+          "is_test": false
+        },
+        {
+          "id": "L195:has_broken",
+          "name": "has_broken",
+          "line": 195,
+          "end_line": 197,
+          "has_body": true,
+          "signature": "fn has_broken(&self, conn: &mut Self::Connection) -> bool",
+          "body_sha256": "cc964473eb170a8ef13096da39e4f0ce1c588f621baa91df4557f1545c26df90",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "manager",
+              "line": 181,
+              "trait": "ManageConnection"
+            }
+          ],
+          "qualified_name": "manager::has_broken",
+          "is_test": false
+        },
+        {
+          "id": "L220:connect",
+          "name": "connect",
+          "line": 220,
+          "end_line": 225,
+          "has_body": true,
+          "signature": "async fn connect(&self) -> Result<PgConnection, sqlx::Error>",
+          "body_sha256": "7a741cba91ca9956140f00c2dbbdd34ff31849306a52e6e340007708cedbe8d8",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "PostgresOptions",
+              "line": 219,
+              "trait": null
+            }
+          ],
+          "qualified_name": "PostgresOptions::connect",
+          "is_test": false
+        },
+        {
+          "id": "L227:verify_read_only",
+          "name": "verify_read_only",
+          "line": 227,
+          "end_line": 238,
+          "has_body": true,
+          "signature": "async fn verify_read_only(&self, conn: &mut PgConnection) -> Result<(), sqlx::Error>",
+          "body_sha256": "3c40df881dc9b8db5ef5bdc49070532b157a7cbd1d9bbf8227adb08fbcbcf726",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "PostgresOptions",
+              "line": 219,
+              "trait": null
+            }
+          ],
+          "qualified_name": "PostgresOptions::verify_read_only",
+          "is_test": false
+        },
+        {
+          "id": "L240:verify_startup_script",
+          "name": "verify_startup_script",
+          "line": 240,
+          "end_line": 248,
+          "has_body": true,
+          "signature": "async fn verify_startup_script(&self, conn: &mut PgConnection) -> Result<(), sqlx::Error>",
+          "body_sha256": "30b149edbf47f13630d4df57ff1ec98df0b97bda9c1c32c846d3f3e026d8211e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "PostgresOptions",
+              "line": 219,
+              "trait": null
+            }
+          ],
+          "qualified_name": "PostgresOptions::verify_startup_script",
+          "is_test": false
+        },
+        {
+          "id": "L251:pg_setting_on",
+          "name": "pg_setting_on",
+          "line": 251,
+          "end_line": 254,
+          "has_body": true,
+          "signature": "async fn pg_setting_on(conn: &mut PgConnection, show: &'static str) -> Result<bool, sqlx::Error>",
+          "body_sha256": "b1418a60e6e1c2fc529ba0070819b876491996c732203bb0255df5566622dfc2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "pg_setting_on",
+          "is_test": false
+        },
+        {
+          "id": "L256:postgres_read_only_hint",
+          "name": "postgres_read_only_hint",
+          "line": 256,
+          "end_line": 270,
+          "has_body": true,
+          "signature": "fn postgres_read_only_hint(read_only: bool, code: Option<&str>, message: &str) -> Option<&'static str>",
+          "body_sha256": "7801c6fb26ba86e985d9abe5b63c0eb1bdc7e48cc049b95d9ac3d9b3969937e3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "postgres_read_only_hint",
+          "is_test": false
+        },
+        {
+          "id": "L272:postgres_connect_error",
+          "name": "postgres_connect_error",
+          "line": 272,
+          "end_line": 281,
+          "has_body": true,
+          "signature": "fn postgres_connect_error(error: sqlx::Error, read_only: bool) -> IdeError",
+          "body_sha256": "cffb1450691de26040e3889f1126e8afc0cf30d652b274f0f5eacdf847fa3542",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "postgres_connect_error",
+          "is_test": false
+        },
+        {
+          "id": "L283:initialize_postgres",
+          "name": "initialize_postgres",
+          "line": 283,
+          "end_line": 308,
+          "has_body": true,
+          "signature": "async fn initialize_postgres(\n    options: &PostgresOptions,\n    conn: &mut PgConnection,\n    init: &[String],\n) -> Result<Option<String>, sqlx::Error>",
+          "body_sha256": "f3d80ceb2eaae81ace7818d57decf98cb9c0b47eabfa589bec6e7d48f16c908f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "initialize_postgres",
+          "is_test": false
+        },
+        {
+          "id": "L310:initialize_mysql",
+          "name": "initialize_mysql",
+          "line": 310,
+          "end_line": 320,
+          "has_body": true,
+          "signature": "async fn initialize_mysql(\n    _: &MySqlConnectOptions,\n    conn: &mut MySqlConnection,\n    init: &[String],\n) -> Result<Option<String>, sqlx::Error>",
+          "body_sha256": "03d8edff165bb1a66304ad2acd942b9b7924a0698cc374f8348f7706258cefff",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "initialize_mysql",
+          "is_test": false
+        },
+        {
+          "id": "L334:get",
+          "name": "get",
+          "line": 334,
+          "end_line": 345,
+          "has_body": true,
+          "signature": "async fn get(&self) -> IdeResult<bb8::PooledConnection<'static, M>>\n    where\n        M::Error: std::fmt::Display,",
+          "body_sha256": "9124064b80e6be1665860b5bd0fa01e468fecc1d7b54a47049b6674798ab4c47",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ServerPool",
+              "line": 333,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ServerPool::get",
+          "is_test": false
+        },
+        {
+          "id": "L357:deref",
+          "name": "deref",
+          "line": 357,
+          "end_line": 359,
+          "has_body": true,
+          "signature": "fn deref(&self) -> &Self::Target",
+          "body_sha256": "af4244a603e3fe6031877fffd8dfad5f0c0363fbddbfc8745cedf2b6c49e7aa6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "MssqlConnection",
+              "line": 355,
+              "trait": "std::ops::Deref"
+            }
+          ],
+          "qualified_name": "MssqlConnection::deref",
+          "is_test": false
+        },
+        {
+          "id": "L363:deref_mut",
+          "name": "deref_mut",
+          "line": 363,
+          "end_line": 365,
+          "has_body": true,
+          "signature": "fn deref_mut(&mut self) -> &mut Self::Target",
+          "body_sha256": "561fff4d57be9ffcaa06daad5ba1360c1edbaaf2479daefeeea53472e5ae42b7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "MssqlConnection",
+              "line": 362,
+              "trait": "std::ops::DerefMut"
+            }
+          ],
+          "qualified_name": "MssqlConnection::deref_mut",
+          "is_test": false
+        },
+        {
+          "id": "L372:connect",
+          "name": "connect",
+          "line": 372,
+          "end_line": 395,
+          "has_body": true,
+          "signature": "async fn connect(&self) -> Result<Self::Connection, Self::Error>",
+          "body_sha256": "fd6ea9225e927399059ca76f0681bddad0346f79b9d24b1e1a0794353c0704e3",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "MssqlConnectionManager",
+              "line": 368,
+              "trait": "ManageConnection"
+            }
+          ],
+          "qualified_name": "MssqlConnectionManager::connect",
+          "is_test": false
+        },
+        {
+          "id": "L397:is_valid",
+          "name": "is_valid",
+          "line": 397,
+          "end_line": 400,
+          "has_body": true,
+          "signature": "async fn is_valid(&self, conn: &mut Self::Connection) -> Result<(), Self::Error>",
+          "body_sha256": "f8284dbb367809fc45ef420f45f9232760ef79471bc2a987bec6f63c8f743828",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "MssqlConnectionManager",
+              "line": 368,
+              "trait": "ManageConnection"
+            }
+          ],
+          "qualified_name": "MssqlConnectionManager::is_valid",
+          "is_test": false
+        },
+        {
+          "id": "L402:has_broken",
+          "name": "has_broken",
+          "line": 402,
+          "end_line": 404,
+          "has_body": true,
+          "signature": "fn has_broken(&self, conn: &mut Self::Connection) -> bool",
+          "body_sha256": "17194629212343082d7f8051bd86ceb9454e60e8909f1f7876bdcd6220b1bdb4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "MssqlConnectionManager",
+              "line": 368,
+              "trait": "ManageConnection"
+            }
+          ],
+          "qualified_name": "MssqlConnectionManager::has_broken",
+          "is_test": false
+        },
+        {
+          "id": "L420:legacy_eof",
+          "name": "legacy_eof",
+          "line": 420,
+          "end_line": 422,
+          "has_body": true,
+          "signature": "fn legacy_eof(e: &sqlx::Error) -> bool",
+          "body_sha256": "26260e5c3284d9e762e4bb26a5e51f486cfec237f338a95720ab4b81844a0dd4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "legacy_eof",
+          "is_test": false
+        },
+        {
+          "id": "L427:tls_failed",
+          "name": "tls_failed",
+          "line": 427,
+          "end_line": 433,
+          "has_body": true,
+          "signature": "fn tls_failed(e: &sqlx::Error) -> bool",
+          "body_sha256": "652e151fd66268562e640f531b6c24ee87de3fc79769749765d8d4b55fa01635",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "tls_failed",
+          "is_test": false
+        },
+        {
+          "id": "L435:db_err",
+          "name": "db_err",
+          "line": 435,
+          "end_line": 451,
+          "has_body": true,
+          "signature": "pub(crate) fn db_err(e: sqlx::Error) -> IdeError",
+          "body_sha256": "6c481cdf2df833bfe9e0e20ff2e254366313862b5b160ea8c015a9d2fc6df56f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "db_err",
+          "is_test": false
+        },
+        {
+          "id": "L453:mssql_err",
+          "name": "mssql_err",
+          "line": 453,
+          "end_line": 469,
+          "has_body": true,
+          "signature": "pub(crate) fn mssql_err(e: tiberius::error::Error) -> IdeError",
+          "body_sha256": "abe055b8ce5a4c8c1a3a4fe9c73cb5bfd078bf44beff0a5714edacad8bfb1452",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "mssql_err",
+          "is_test": false
+        },
+        {
+          "id": "L471:mssql_pool_err",
+          "name": "mssql_pool_err",
+          "line": 471,
+          "end_line": 476,
+          "has_body": true,
+          "signature": "fn mssql_pool_err(e: bb8::RunError<tiberius::error::Error>) -> IdeError",
+          "body_sha256": "ee891e831df091ea5db333bb13e63080be4a3316651b622a4aa1f7bff5d0c7e9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "mssql_pool_err",
+          "is_test": false
+        },
+        {
+          "id": "L480:apply_sqlserver_ssl",
+          "name": "apply_sqlserver_ssl",
+          "line": 480,
+          "end_line": 486,
+          "has_body": true,
+          "signature": "fn apply_sqlserver_ssl(config: &mut tiberius::Config, ssl: DbSslMode)",
+          "body_sha256": "454c6b74f621117c7152dcbab6d953d11001a9143dded68dd046e1af5ace9d71",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "apply_sqlserver_ssl",
+          "is_test": false
+        },
+        {
+          "id": "L491:format_date",
+          "name": "format_date",
+          "line": 491,
+          "end_line": 503,
+          "has_body": true,
+          "signature": "fn format_date(days: i64) -> String",
+          "body_sha256": "01aec5ae558b559ffc1639b461259379d9839ae0761379541c34a75a8864424c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "format_date",
+          "is_test": false
+        },
+        {
+          "id": "L505:format_hms",
+          "name": "format_hms",
+          "line": 505,
+          "end_line": 513,
+          "has_body": true,
+          "signature": "fn format_hms(secs: u64, frac: u64, scale: u8) -> String",
+          "body_sha256": "3b40251788471e486d2d8b70bda3cda80ef223839c6561858df97572a37c4f34",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "format_hms",
+          "is_test": false
+        },
+        {
+          "id": "L515:format_time",
+          "name": "format_time",
+          "line": 515,
+          "end_line": 519,
+          "has_body": true,
+          "signature": "fn format_time(t: tiberius::time::Time) -> String",
+          "body_sha256": "a23e203e38f17cb45a083d06005ac13d5bf22e9847e8d3d2bf68bf94a626053e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "format_time",
+          "is_test": false
+        },
+        {
+          "id": "L521:format_numeric",
+          "name": "format_numeric",
+          "line": 521,
+          "end_line": 530,
+          "has_body": true,
+          "signature": "fn format_numeric(n: tiberius::numeric::Numeric) -> String",
+          "body_sha256": "1e411fe791b8fc25d5e8068973b6bbfbe1b387fbada4c7fdfc286a7cab3ddfff",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "format_numeric",
+          "is_test": false
+        },
+        {
+          "id": "L532:tiberius_cell",
+          "name": "tiberius_cell",
+          "line": 532,
+          "end_line": 584,
+          "has_body": true,
+          "signature": "fn tiberius_cell(cell: &tiberius::ColumnData<'_>, ty: tiberius::ColumnType) -> Option<String>",
+          "body_sha256": "59539e46bc03effc76b97bd945476713fa57a856ac21e474136c674fafbaa569",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "tiberius_cell",
+          "is_test": false
+        },
+        {
+          "id": "L586:hex",
+          "name": "hex",
+          "line": 586,
+          "end_line": 593,
+          "has_body": true,
+          "signature": "pub(crate) fn hex(bytes: &[u8]) -> String",
+          "body_sha256": "7573102dd8bb8c3a0ccc8573b37248fef91898e99e9053158984c663101a0a80",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "hex",
+          "is_test": false
+        },
+        {
+          "id": "L607:is_binary",
+          "name": "is_binary",
+          "line": 607,
+          "end_line": 612,
+          "has_body": true,
+          "signature": "fn is_binary<DB: sqlx::Database>(ty: &DB::TypeInfo) -> bool\nwhere\n    String: sqlx::Type<DB>,",
+          "body_sha256": "e401ee4eda32937651e8004c8c36bc5cb6df1ef506e6c3d16cb00ce8dca1a10a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_binary",
+          "is_test": false
+        },
+        {
+          "id": "L616:binary_type",
+          "name": "binary_type",
+          "line": 616,
+          "end_line": 619,
+          "has_body": true,
+          "signature": "fn binary_type(name: &str, text: bool) -> bool",
+          "body_sha256": "3d3cc3fdbe3e006bf41b5327b194d6ac4ee021337be356ed79f0b0ca1e1f4aad",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "binary_type",
+          "is_test": false
+        },
+        {
+          "id": "L622:bytes_text",
+          "name": "bytes_text",
+          "line": 622,
+          "end_line": 628,
+          "has_body": true,
+          "signature": "pub(crate) fn bytes_text(bytes: Vec<u8>, mode: Cells) -> String",
+          "body_sha256": "e2a370475d3d2e71b3c1d5f53d52a704579f3770988cf720617bd2ffa43a1527",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "bytes_text",
+          "is_test": false
+        },
+        {
+          "id": "L631:cell",
+          "name": "cell",
+          "line": 631,
+          "end_line": 652,
+          "has_body": true,
+          "signature": "fn cell<R: Row>(row: &R, i: usize, mode: Cells) -> Option<String>\nwhere\n    usize: ColumnIndex<R>,\n    String: sqlx::Type<R::Database>,\n    for<'r> String: Decode<'r, R::Database>,\n    for<'r> Vec<u8>: Decode<'r, R::Database>,",
+          "body_sha256": "39298106ab2de9eba9a7bff7686dcc9a340311270b2020c7990ca91e22bc6eb0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "cell",
+          "is_test": false
+        },
+        {
+          "id": "L654:result_columns",
+          "name": "result_columns",
+          "line": 654,
+          "end_line": 659,
+          "has_body": true,
+          "signature": "fn result_columns<R: Row>(row: &R) -> Vec<ResultColumn>",
+          "body_sha256": "60f725782d64eb8b441a7ef1bbbde01e1090b8d69a91d93dca2604299d8f011a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "result_columns",
+          "is_test": false
+        },
+        {
+          "id": "L669:default",
+          "name": "default",
+          "line": 669,
+          "end_line": 671,
+          "has_body": true,
+          "signature": "fn default() -> Self",
+          "body_sha256": "63a72c74873a3626243ea2f69ba8ddb2d359e17cfe26c3a949ecc21c68631dca",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Reader",
+              "line": 668,
+              "trait": "Default"
+            }
+          ],
+          "qualified_name": "Reader::default",
+          "is_test": false
+        },
+        {
+          "id": "L682:drain",
+          "name": "drain",
+          "line": 682,
+          "end_line": 739,
+          "has_body": true,
+          "signature": "async fn drain<S, D, R>(\n    stream: &mut S,\n    reader: &mut Reader<R>,\n    skip: usize,\n    max: usize,\n    mode: Cells,\n    rows_affected: impl Fn(&D) -> u64,\n) -> IdeResult<Fetched>\nwhere\n    S: futures::Stream<Item = Result<sqlx::Either<D, R>, sqlx::Error>> + Unpin,\n    R: Row,\n    usize: ColumnIndex<R>,\n    String: sqlx::Type<R::Database>,\n    for<'r> String: Decode<'r, R::Database>,\n    for<'r> Vec<u8>: Decode<'r, R::Database>,",
+          "body_sha256": "dd9250c1793f4a91c67f64de88edfb4097ea00ece597b3384f2e09b063e58e7f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "drain",
+          "is_test": false
+        },
+        {
+          "id": "L756:mssql_command",
+          "name": "mssql_command",
+          "line": 756,
+          "end_line": 760,
+          "has_body": true,
+          "signature": "async fn mssql_command(conn: &mut MssqlClient, sql: &str) -> IdeResult<()>",
+          "body_sha256": "33ec8b16293ff6122490526c644b08f2750e43600bde12d6cd2d29ee51b31bb6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "mssql_command",
+          "is_test": false
+        },
+        {
+          "id": "L763:mssql_fetch",
+          "name": "mssql_fetch",
+          "line": 763,
+          "end_line": 791,
+          "has_body": true,
+          "signature": "async fn mssql_fetch(conn: &mut MssqlClient, sql: &str, skip: usize, max: usize) -> IdeResult<Fetched>",
+          "body_sha256": "54cd0a2e1e51d8f1a81be59557bd4e1d7bddce298ed9977e9cdb287800e245e8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "mssql_fetch",
+          "is_test": false
+        },
+        {
+          "id": "L812:cursor_statement",
+          "name": "cursor_statement",
+          "line": 812,
+          "end_line": 814,
+          "has_body": true,
+          "signature": "pub(crate) fn cursor_statement(sql: &str) -> bool",
+          "body_sha256": "cb12129e2a9c47f22719fb58b3061f6bef6085fb3b564d5aaabb0667df3f4cad",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "cursor_statement",
+          "is_test": false
+        },
+        {
+          "id": "L817:query_result",
+          "name": "query_result",
+          "line": 817,
+          "end_line": 830,
+          "has_body": true,
+          "signature": "pub(crate) fn query_result(sql: &str, fetched: Fetched, started: Instant) -> QueryResult",
+          "body_sha256": "4f4d0a6b566a90f6b1ca34859f4d596100220c679bdb6aed97dee14fc1b3b8c5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "query_result",
+          "is_test": false
+        },
+        {
+          "id": "L833:context_may_change",
+          "name": "context_may_change",
+          "line": 833,
+          "end_line": 843,
+          "has_body": true,
+          "signature": "fn context_may_change(sql: &str) -> bool",
+          "body_sha256": "9849f57dc2252defedbae0d9f13766316693678053f4addc9976ec4ec84eb846",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "context_may_change",
+          "is_test": false
+        },
+        {
+          "id": "L845:looks_like_query",
+          "name": "looks_like_query",
+          "line": 845,
+          "end_line": 857,
+          "has_body": true,
+          "signature": "fn looks_like_query(sql: &str) -> bool",
+          "body_sha256": "74db2ab273b2cc49953c962fc8d9adcbf5a782eaeadf488af8ad630e1a9b8191",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "looks_like_query",
+          "is_test": false
+        },
+        {
+          "id": "L859:file_setting",
+          "name": "file_setting",
+          "line": 859,
+          "end_line": 862,
+          "has_body": true,
+          "signature": "fn file_setting(path: &str) -> Option<PathBuf>",
+          "body_sha256": "631104d853df66884791a3fde355bf935a99e141b3ffe5348297ad3541b193c9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "file_setting",
+          "is_test": false
+        },
+        {
+          "id": "L864:is_identifier",
+          "name": "is_identifier",
+          "line": 864,
+          "end_line": 868,
+          "has_body": true,
+          "signature": "fn is_identifier(name: &str) -> bool",
+          "body_sha256": "29be4559185524ddeb5f4a67023ffbef64ca46c5b1bbfdfe849ffe98f4b53c70",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_identifier",
+          "is_test": false
+        },
+        {
+          "id": "L873:mysql_mode_flags",
+          "name": "mysql_mode_flags",
+          "line": 873,
+          "end_line": 875,
+          "has_body": true,
+          "signature": "fn mysql_mode_flags(vendor: &str) -> (bool, bool)",
+          "body_sha256": "cf8651f2fd38d217accdea456722cd743f2825e3ad5e003e9fb9170323ae95b1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "mysql_mode_flags",
+          "is_test": false
+        },
+        {
+          "id": "L878:mysql_value",
+          "name": "mysql_value",
+          "line": 878,
+          "end_line": 885,
+          "has_body": true,
+          "signature": "fn mysql_value(v: &str) -> String",
+          "body_sha256": "7facfc159893fd44ea119b67f8c749ce5a86e5af581ef2a67284a52e2cccccff",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "mysql_value",
+          "is_test": false
+        },
+        {
+          "id": "L902:of",
+          "name": "of",
+          "line": 902,
+          "end_line": 977,
+          "has_body": true,
+          "signature": "pub fn of(source: &DataSource) -> IdeResult<Self>",
+          "body_sha256": "2cf05123889cb411bd524af7fa164c6f56ddf352cb1afd07b7effd409e875ac5",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Setup",
+              "line": 901,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Setup::of",
+          "is_test": false
+        },
+        {
+          "id": "L981:transaction_read_only",
+          "name": "transaction_read_only",
+          "line": 981,
+          "end_line": 983,
+          "has_body": true,
+          "signature": "pub(crate) fn transaction_read_only(&self) -> bool",
+          "body_sha256": "3bede4cce841acb1287c8eba46e80d799e6d31030db400373c2153f8bf712c01",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Pool",
+              "line": 980,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Pool::transaction_read_only",
+          "is_test": false
+        },
+        {
+          "id": "L985:driver",
+          "name": "driver",
+          "line": 985,
+          "end_line": 996,
+          "has_body": true,
+          "signature": "pub fn driver(&self) -> DbDriver",
+          "body_sha256": "745b30e3630592eb58cdaf9eeabff6bc0b6c0ecfe361a38565e734b800b48e55",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Pool",
+              "line": 980,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Pool::driver",
+          "is_test": false
+        },
+        {
+          "id": "L1000:ping",
+          "name": "ping",
+          "line": 1000,
+          "end_line": 1006,
+          "has_body": true,
+          "signature": "pub async fn ping(&self) -> IdeResult<()>",
+          "body_sha256": "47bae9d3188fa6ab35a1d79916c90044fe9167b729029710b4d20fcc5e4a75d4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Pool",
+              "line": 980,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Pool::ping",
+          "is_test": false
+        },
+        {
+          "id": "L1008:ping_sql",
+          "name": "ping_sql",
+          "line": 1008,
+          "end_line": 1013,
+          "has_body": true,
+          "signature": "pub fn ping_sql(&self) -> &'static str",
+          "body_sha256": "0bf4039822931b950fa2ed3199a692daa1c06f4e993c5fb691aeadd6c146b28a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Pool",
+              "line": 980,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Pool::ping_sql",
+          "is_test": false
+        },
+        {
+          "id": "L1016:connect",
+          "name": "connect",
+          "line": 1016,
+          "end_line": 1255,
+          "has_body": true,
+          "signature": "pub async fn connect(source: &DataSource, password: Option<&str>, root: Option<&Path>) -> IdeResult<Self>",
+          "body_sha256": "6f274cf484064b410df0ea9d738e9dc7e59df6ba37ee0e2fc86284693830faeb",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Pool",
+              "line": 980,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Pool::connect",
+          "is_test": false
+        },
+        {
+          "id": "L1257:close",
+          "name": "close",
+          "line": 1257,
+          "end_line": 1267,
+          "has_body": true,
+          "signature": "pub async fn close(&self)",
+          "body_sha256": "8e8bd16497e92c3a315216d30682dad321d2e4a80462f5a32db5b3e5bce21126",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Pool",
+              "line": 980,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Pool::close",
+          "is_test": false
+        },
+        {
+          "id": "L1269:is_closed",
+          "name": "is_closed",
+          "line": 1269,
+          "end_line": 1280,
+          "has_body": true,
+          "signature": "pub fn is_closed(&self) -> bool",
+          "body_sha256": "8c8fa16843b5efe5562a5e1d084b60ca316c7ab86274b4b33c10cc38f05612c9",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Pool",
+              "line": 980,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Pool::is_closed",
+          "is_test": false
+        },
+        {
+          "id": "L1284:keeps_cursors",
+          "name": "keeps_cursors",
+          "line": 1284,
+          "end_line": 1286,
+          "has_body": true,
+          "signature": "pub(crate) fn keeps_cursors(&self) -> bool",
+          "body_sha256": "a5f06fb493f4da971636a3a6be1f7d7807ce8c00abccec048f297bd2f9691976",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Pool",
+              "line": 980,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Pool::keeps_cursors",
+          "is_test": false
+        },
+        {
+          "id": "L1288:cancel_query",
+          "name": "cancel_query",
+          "line": 1288,
+          "end_line": 1309,
+          "has_body": true,
+          "signature": "async fn cancel_query(&self, sql: String)",
+          "body_sha256": "2c820111f716da216f8928de9ad4794ecd32d932ceaf8ee650e0ff5737fa9573",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Pool",
+              "line": 980,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Pool::cancel_query",
+          "is_test": false
+        },
+        {
+          "id": "L1312:rows",
+          "name": "rows",
+          "line": 1312,
+          "end_line": 1331,
+          "has_body": true,
+          "signature": "pub async fn rows(&self, sql: &str, max: usize) -> IdeResult<Vec<Vec<Option<String>>>>",
+          "body_sha256": "2f351bdc1040fac74bfa1ab5bc0b1173b2ee713b68faef7963350d57e7ecda13",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Pool",
+              "line": 980,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Pool::rows",
+          "is_test": false
+        },
+        {
+          "id": "L1333:read_workspace_postgres",
+          "name": "read_workspace_postgres",
+          "line": 1333,
+          "end_line": 1396,
+          "has_body": true,
+          "signature": "pub(crate) async fn read_workspace_postgres(\n        &self,\n        request: &crate::workspace_input::WorkspaceInputRequest,\n        selection: Option<&[&str]>,\n        cancel: &CancellationToken,\n    ) -> IdeResult<crate::workspace_input::WorkspaceInput>",
+          "body_sha256": "2a4d5e128ed9c2a3c1534fb29920b6e577ce367b54c6733d7b3a56ec0f0bed2b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Pool",
+              "line": 980,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Pool::read_workspace_postgres",
+          "is_test": false
+        },
+        {
+          "id": "L1400:execute",
+          "name": "execute",
+          "line": 1400,
+          "end_line": 1402,
+          "has_body": true,
+          "signature": "pub async fn execute(&self, sql: &str, max_rows: usize, cancel: &CancellationToken) -> IdeResult<QueryResult>",
+          "body_sha256": "af1d3e247f423c42acb9cff45023744523ae032a375ae71522215a358167f8d1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Pool",
+              "line": 980,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Pool::execute",
+          "is_test": false
+        },
+        {
+          "id": "L1406:execute_from",
+          "name": "execute_from",
+          "line": 1406,
+          "end_line": 1432,
+          "has_body": true,
+          "signature": "pub async fn execute_from(\n        &self,\n        sql: &str,\n        skip: usize,\n        max_rows: usize,\n        cancel: &CancellationToken,\n    ) -> IdeResult<QueryResult>",
+          "body_sha256": "635a2add668b851dcac388bc8fd45a5fede0e0640b5a7e924da61b8210234e2e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Pool",
+              "line": 980,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Pool::execute_from",
+          "is_test": false
+        },
+        {
+          "id": "L1436:transaction",
+          "name": "transaction",
+          "line": 1436,
+          "end_line": 1513,
+          "has_body": true,
+          "signature": "pub async fn transaction(&self, statements: &[(String, bool)]) -> IdeResult<u64>",
+          "body_sha256": "12af607eb1009e811825ab6931cad23e3ef856cc59dc31c7b796901fd2385531",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Pool",
+              "line": 980,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Pool::transaction",
+          "is_test": false
+        },
+        {
+          "id": "L1530:acquire",
+          "name": "acquire",
+          "line": 1530,
+          "end_line": 1551,
+          "has_body": true,
+          "signature": "pub async fn acquire(pool: &Pool) -> IdeResult<Self>",
+          "body_sha256": "0b7cf0cbd0a6df5412bc008399b7e4134f728ca60129f3482ce353848095c836",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Held",
+              "line": 1529,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Held::acquire",
+          "is_test": false
+        },
+        {
+          "id": "L1553:context",
+          "name": "context",
+          "line": 1553,
+          "end_line": 1561,
+          "has_body": true,
+          "signature": "fn context(&mut self) -> Option<&mut Context>",
+          "body_sha256": "941242e6451da94701d514ea19df1ddb5c8e0c0ea4a655dc0b8ebee663ae39eb",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Held",
+              "line": 1529,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Held::context",
+          "is_test": false
+        },
+        {
+          "id": "L1563:invalidate_context",
+          "name": "invalidate_context",
+          "line": 1563,
+          "end_line": 1567,
+          "has_body": true,
+          "signature": "fn invalidate_context(&mut self)",
+          "body_sha256": "74b5d9feedffc6e4310a6c4904e3f8ab812e7c77fb984727d8ec30f25b10204f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Held",
+              "line": 1529,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Held::invalidate_context",
+          "is_test": false
+        },
+        {
+          "id": "L1569:before_statement",
+          "name": "before_statement",
+          "line": 1569,
+          "end_line": 1583,
+          "has_body": true,
+          "signature": "fn before_statement(&mut self, sql: &str)",
+          "body_sha256": "b9146ab868c80200eeaba58faad294d31bef96b0cd761357daaf373dcc1f46b9",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Held",
+              "line": 1529,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Held::before_statement",
+          "is_test": false
+        },
+        {
+          "id": "L1585:after_statement",
+          "name": "after_statement",
+          "line": 1585,
+          "end_line": 1591,
+          "has_body": true,
+          "signature": "fn after_statement(&mut self, sql: &str)",
+          "body_sha256": "48faa3216655f54bd84b2892a2650c9e7ac511f69d20adb3c87fb2498e37d1e0",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Held",
+              "line": 1529,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Held::after_statement",
+          "is_test": false
+        },
+        {
+          "id": "L1593:apply_context",
+          "name": "apply_context",
+          "line": 1593,
+          "end_line": 1648,
+          "has_body": true,
+          "signature": "pub async fn apply_context(&mut self, schema: Option<&str>) -> IdeResult<()>",
+          "body_sha256": "6a222d9e425b575fb550e3d182bd4fe86ca045579ead19c82f5993952634d450",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Held",
+              "line": 1529,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Held::apply_context",
+          "is_test": false
+        },
+        {
+          "id": "L1651:restore_default",
+          "name": "restore_default",
+          "line": 1651,
+          "end_line": 1653,
+          "has_body": true,
+          "signature": "pub async fn restore_default(&mut self) -> IdeResult<()>",
+          "body_sha256": "a652839cb1d077576497de5d64090bcbc1ef2c97b26210396cff7e52744e5318",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Held",
+              "line": 1529,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Held::restore_default",
+          "is_test": false
+        },
+        {
+          "id": "L1655:fetch_rows",
+          "name": "fetch_rows",
+          "line": 1655,
+          "end_line": 1670,
+          "has_body": true,
+          "signature": "async fn fetch_rows(&mut self, sql: &str, max: usize) -> IdeResult<Fetched>",
+          "body_sha256": "7ade8dfa5c3da6c678a041d3e242d238f79180feecadb1d7d3aa3fafe60fb5a1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Held",
+              "line": 1529,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Held::fetch_rows",
+          "is_test": false
+        },
+        {
+          "id": "L1673:command",
+          "name": "command",
+          "line": 1673,
+          "end_line": 1681,
+          "has_body": true,
+          "signature": "pub async fn command(&mut self, sql: &str) -> IdeResult<()>",
+          "body_sha256": "63239484f761bf4fcf9e0cfa279dc5756f54427391a16db048a0e0b1d150c6aa",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Held",
+              "line": 1529,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Held::command",
+          "is_test": false
+        },
+        {
+          "id": "L1683:begin_manual",
+          "name": "begin_manual",
+          "line": 1683,
+          "end_line": 1689,
+          "has_body": true,
+          "signature": "pub(crate) async fn begin_manual(&mut self, driver: DbDriver) -> IdeResult<()>",
+          "body_sha256": "eb37ca35813152fe4460248115262c369c9d4a9862181c3a9f00c3609d6a57f8",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Held",
+              "line": 1529,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Held::begin_manual",
+          "is_test": false
+        },
+        {
+          "id": "L1691:finish_manual",
+          "name": "finish_manual",
+          "line": 1691,
+          "end_line": 1696,
+          "has_body": true,
+          "signature": "pub(crate) async fn finish_manual(&mut self, commit: bool) -> IdeResult<()>",
+          "body_sha256": "89d8f9dd73ca3553b9c315fbb3b9630fd82f8045697675854e2bb9030209effc",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Held",
+              "line": 1529,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Held::finish_manual",
+          "is_test": false
+        },
+        {
+          "id": "L1698:run_command",
+          "name": "run_command",
+          "line": 1698,
+          "end_line": 1705,
+          "has_body": true,
+          "signature": "async fn run_command(&mut self, sql: &str) -> IdeResult<()>",
+          "body_sha256": "a599ae6f5cfc91a2fe911c7af328e4f1cb566dcf84749cb74fd18599b12a4ae3",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Held",
+              "line": 1529,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Held::run_command",
+          "is_test": false
+        },
+        {
+          "id": "L1707:raw_command",
+          "name": "raw_command",
+          "line": 1707,
+          "end_line": 1738,
+          "has_body": true,
+          "signature": "async fn raw_command(&mut self, sql: &str) -> IdeResult<()>",
+          "body_sha256": "36f6aad342230d5f2bd2251bdc3a88fb6e0b6bfa616136ed54f9d3dd1c607e5c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Held",
+              "line": 1529,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Held::raw_command",
+          "is_test": false
+        },
+        {
+          "id": "L1742:discard",
+          "name": "discard",
+          "line": 1742,
+          "end_line": 1761,
+          "has_body": true,
+          "signature": "pub async fn discard(self)",
+          "body_sha256": "1edc19aaf74c5cac0f15d8080cc218a9084c5b805fb10b534440ee8eacc6172e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Held",
+              "line": 1529,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Held::discard",
+          "is_test": false
+        },
+        {
+          "id": "L1765:execute",
+          "name": "execute",
+          "line": 1765,
+          "end_line": 1773,
+          "has_body": true,
+          "signature": "pub async fn execute(\n        &mut self,\n        pool: &Pool,\n        sql: &str,\n        max_rows: usize,\n        cancel: &CancellationToken,\n    ) -> IdeResult<QueryResult>",
+          "body_sha256": "cf347602327496b3c50f81b6c3ff11229a55eeaa38b1d2781ebd58d167dbe225",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Held",
+              "line": 1529,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Held::execute",
+          "is_test": false
+        },
+        {
+          "id": "L1777:execute_from",
+          "name": "execute_from",
+          "line": 1777,
+          "end_line": 1805,
+          "has_body": true,
+          "signature": "pub async fn execute_from(\n        &mut self,\n        pool: &Pool,\n        sql: &str,\n        skip: usize,\n        max_rows: usize,\n        cancel: &CancellationToken,\n    ) -> IdeResult<QueryResult>",
+          "body_sha256": "4f8f4dbdac266553b3a8086573680ea7a1485cab671dd138400c421a240e0a64",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Held",
+              "line": 1529,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Held::execute_from",
+          "is_test": false
+        },
+        {
+          "id": "L1807:run_statement",
+          "name": "run_statement",
+          "line": 1807,
+          "end_line": 1864,
+          "has_body": true,
+          "signature": "async fn run_statement(\n        &mut self,\n        pool: &Pool,\n        sql: &str,\n        skip: usize,\n        max_rows: usize,\n        cancel: &CancellationToken,\n    ) -> IdeResult<QueryResult>",
+          "body_sha256": "9293a817f5c98d17399de7f1ab66e74239c7b0ba3aa8ffdf6409ac2647481fc0",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Held",
+              "line": 1529,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Held::run_statement",
+          "is_test": false
+        },
+        {
+          "id": "L1868:begin_statement",
+          "name": "begin_statement",
+          "line": 1868,
+          "end_line": 1875,
+          "has_body": true,
+          "signature": "pub fn begin_statement(driver: DbDriver) -> &'static str",
+          "body_sha256": "2a49033b5dc96fa8ba311e3bd938a72c282d432ba81508c902066ec5c03bf73b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "begin_statement",
+          "is_test": false
+        },
+        {
+          "id": "L1877:statement_columns",
+          "name": "statement_columns",
+          "line": 1877,
+          "end_line": 1882,
+          "has_body": true,
+          "signature": "fn statement_columns<S: sqlx::Statement>(s: &S) -> Vec<ResultColumn>",
+          "body_sha256": "8219c875b64129ad48d2a9ad4b58d5e94d6d3eea43e73fb7a2547ff08dd0f0e8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "statement_columns",
+          "is_test": false
+        },
+        {
+          "id": "L1889:rows",
+          "name": "rows",
+          "line": 1889,
+          "end_line": 1891,
+          "has_body": true,
+          "signature": "fn rows(cells: Vec<Vec<Option<String>>>) -> QueryResult",
+          "body_sha256": "3748d71260cea2de5251c6030dbdcc7d617d7a9248edbb62945e66b2c2e5dda1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::rows",
+          "is_test": true
+        },
+        {
+          "id": "L1894:capping_cells_bounds_a_page_and_reports_the_whole_length",
+          "name": "capping_cells_bounds_a_page_and_reports_the_whole_length",
+          "line": 1894,
+          "end_line": 1909,
+          "has_body": true,
+          "signature": "#[test]\n    fn capping_cells_bounds_a_page_and_reports_the_whole_length()",
+          "body_sha256": "cd57ca1c1f9851bcb7ce1697a3a378eca8bbb1bf91fd654fd8e7dfe503b521d8",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::capping_cells_bounds_a_page_and_reports_the_whole_length",
+          "is_test": true
+        },
+        {
+          "id": "L1912:a_cut_cell_is_hashed_by_its_utf16_units",
+          "name": "a_cut_cell_is_hashed_by_its_utf16_units",
+          "line": 1912,
+          "end_line": 1922,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_cut_cell_is_hashed_by_its_utf16_units()",
+          "body_sha256": "626093212a5cc77c3ea44b69ecab20871ccac785c1c63499258e55ad9514f8e3",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::a_cut_cell_is_hashed_by_its_utf16_units",
+          "is_test": true
+        },
+        {
+          "id": "L1925:capping_cells_keeps_values_at_or_under_the_limit_whole",
+          "name": "capping_cells_keeps_values_at_or_under_the_limit_whole",
+          "line": 1925,
+          "end_line": 1940,
+          "has_body": true,
+          "signature": "#[test]\n    fn capping_cells_keeps_values_at_or_under_the_limit_whole()",
+          "body_sha256": "629908bfe3a660bd52846fa56b1e25a796f8069c5738e7fa23d3e411bfe88573",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::capping_cells_keeps_values_at_or_under_the_limit_whole",
+          "is_test": true
+        },
+        {
+          "id": "L1943:capping_cells_never_splits_a_character_or_a_surrogate_pair",
+          "name": "capping_cells_never_splits_a_character_or_a_surrogate_pair",
+          "line": 1943,
+          "end_line": 1956,
+          "has_body": true,
+          "signature": "#[test]\n    fn capping_cells_never_splits_a_character_or_a_surrogate_pair()",
+          "body_sha256": "c75526bb87552e8022869c03f0125d1d3bac76ba5e296af8d460f49920121c12",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::capping_cells_never_splits_a_character_or_a_surrogate_pair",
+          "is_test": true
+        },
+        {
+          "id": "L1959:postgres_read_only_guidance_identifies_what_the_pooler_rejected",
+          "name": "postgres_read_only_guidance_identifies_what_the_pooler_rejected",
+          "line": 1959,
+          "end_line": 1972,
+          "has_body": true,
+          "signature": "#[test]\n    fn postgres_read_only_guidance_identifies_what_the_pooler_rejected()",
+          "body_sha256": "5965d5dfa771ae337a7cb0f6c40337a0d5bc03c7e7354325f6ecfc5d2dd023fe",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::postgres_read_only_guidance_identifies_what_the_pooler_rejected",
+          "is_test": true
+        },
+        {
+          "id": "L1975:prefer_retries_without_tls_only_after_a_failed_handshake",
+          "name": "prefer_retries_without_tls_only_after_a_failed_handshake",
+          "line": 1975,
+          "end_line": 1985,
+          "has_body": true,
+          "signature": "#[test]\n    fn prefer_retries_without_tls_only_after_a_failed_handshake()",
+          "body_sha256": "b3faee22e0eeb0409678cdcc1f2967267f8469beedbc47b28b2a4e8ba35b614f",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::prefer_retries_without_tls_only_after_a_failed_handshake",
+          "is_test": true
+        },
+        {
+          "id": "L1987:sqlserver_debug",
+          "name": "sqlserver_debug",
+          "line": 1987,
+          "end_line": 1991,
+          "has_body": true,
+          "signature": "fn sqlserver_debug(ssl: DbSslMode) -> String",
+          "body_sha256": "43b041df6abfb1033c9b5696755b80c2862367d91bf2fbf2196769c026113e13",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::sqlserver_debug",
+          "is_test": true
+        },
+        {
+          "id": "L1994:sqlserver_disable_does_not_require_tls",
+          "name": "sqlserver_disable_does_not_require_tls",
+          "line": 1994,
+          "end_line": 1998,
+          "has_body": true,
+          "signature": "#[test]\n    fn sqlserver_disable_does_not_require_tls()",
+          "body_sha256": "3badb63edb3d96f8fc4614796a827c35934f210198f40b9c2f1797f84c8259ef",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::sqlserver_disable_does_not_require_tls",
+          "is_test": true
+        },
+        {
+          "id": "L2001:sqlserver_prefer_trusts_the_server_certificate",
+          "name": "sqlserver_prefer_trusts_the_server_certificate",
+          "line": 2001,
+          "end_line": 2005,
+          "has_body": true,
+          "signature": "#[test]\n    fn sqlserver_prefer_trusts_the_server_certificate()",
+          "body_sha256": "c71c28f33b8b606a02c7771e893981409b96ddcbfaf4af9d6565485b0038fdfb",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::sqlserver_prefer_trusts_the_server_certificate",
+          "is_test": true
+        },
+        {
+          "id": "L2008:sqlserver_require_keeps_validated_tls",
+          "name": "sqlserver_require_keeps_validated_tls",
+          "line": 2008,
+          "end_line": 2012,
+          "has_body": true,
+          "signature": "#[test]\n    fn sqlserver_require_keeps_validated_tls()",
+          "body_sha256": "cf19658ed4acd30ba554b39d30967ead98525a8fa8a5e390183c4028984ce306",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::sqlserver_require_keeps_validated_tls",
+          "is_test": true
+        },
+        {
+          "id": "L2015:discarded_sqlserver_connections_are_broken",
+          "name": "discarded_sqlserver_connections_are_broken",
+          "line": 2015,
+          "end_line": 2018,
+          "has_body": true,
+          "signature": "#[test]\n    fn discarded_sqlserver_connections_are_broken()",
+          "body_sha256": "4c1f894b2e716387c4a206e3f602c9def0f63b9f3945cf1eae4845eaadce4783",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::discarded_sqlserver_connections_are_broken",
+          "is_test": true
+        },
+        {
+          "id": "L2021:sqlserver_connect_reports_io_errors",
+          "name": "sqlserver_connect_reports_io_errors",
+          "line": 2021,
+          "end_line": 2029,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn sqlserver_connect_reports_io_errors()",
+          "body_sha256": "5be7cd2ab5c3de5810a2e2b042f4ea4a439c63d29ab9ad32d2e31c639a494a7d",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::sqlserver_connect_reports_io_errors",
+          "is_test": true
+        },
+        {
+          "id": "L2032:sqlserver_cells_preserve_values_and_nulls",
+          "name": "sqlserver_cells_preserve_values_and_nulls",
+          "line": 2032,
+          "end_line": 2101,
+          "has_body": true,
+          "signature": "#[test]\n    fn sqlserver_cells_preserve_values_and_nulls()",
+          "body_sha256": "1c7ce066e0edcae0853f84ae92c1ea0ffa6cc1e305872728cae648b5f18b28c1",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::sqlserver_cells_preserve_values_and_nulls",
+          "is_test": true
+        },
+        {
+          "id": "L2103:prop",
+          "name": "prop",
+          "line": 2103,
+          "end_line": 2105,
+          "has_body": true,
+          "signature": "fn prop(name: &str, value: &str) -> DbProperty",
+          "body_sha256": "312360082b90ea5c2e47e6239a519349a1b9c9794c005ce5a25bec3be141d443",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::prop",
+          "is_test": true
+        },
+        {
+          "id": "L2108:postgres_options_become_runtime_parameters",
+          "name": "postgres_options_become_runtime_parameters",
+          "line": 2108,
+          "end_line": 2126,
+          "has_body": true,
+          "signature": "#[test]\n    fn postgres_options_become_runtime_parameters()",
+          "body_sha256": "ab3842f91a4bb952e2469281459a331892707f06b49322c062f859b90cb4e574",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::postgres_options_become_runtime_parameters",
+          "is_test": true
+        },
+        {
+          "id": "L2129:mysql_properties_become_session_variables",
+          "name": "mysql_properties_become_session_variables",
+          "line": 2129,
+          "end_line": 2155,
+          "has_body": true,
+          "signature": "#[test]\n    fn mysql_properties_become_session_variables()",
+          "body_sha256": "9a9f5379a49c8aea77971cb2e9240afe9d54b76d5c09703d90b09a167892577f",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::mysql_properties_become_session_variables",
+          "is_test": true
+        },
+        {
+          "id": "L2158:starrocks_disables_the_non_constant_sql_mode_handshake",
+          "name": "starrocks_disables_the_non_constant_sql_mode_handshake",
+          "line": 2158,
+          "end_line": 2164,
+          "has_body": true,
+          "signature": "#[test]\n    fn starrocks_disables_the_non_constant_sql_mode_handshake()",
+          "body_sha256": "fabd00937a3a3b731eb0dd857ffa01336bff01a6245904e5a59eb42ee075f1f9",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::starrocks_disables_the_non_constant_sql_mode_handshake",
+          "is_test": true
+        },
+        {
+          "id": "L2167:sqlite_properties_become_pragmas",
+          "name": "sqlite_properties_become_pragmas",
+          "line": 2167,
+          "end_line": 2170,
+          "has_body": true,
+          "signature": "#[test]\n    fn sqlite_properties_become_pragmas()",
+          "body_sha256": "fe8a7281d942b511c23158be7df806a4eecbf653abdb86223f5aa55a2d4fee86",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::sqlite_properties_become_pragmas",
+          "is_test": true
+        },
+        {
+          "id": "L2173:only_bytes_typed_values_are_binary",
+          "name": "only_bytes_typed_values_are_binary",
+          "line": 2173,
+          "end_line": 2191,
+          "has_body": true,
+          "signature": "#[test]\n    fn only_bytes_typed_values_are_binary()",
+          "body_sha256": "53fbe695a7b481a0c43524c0c51b222b17759f3059db7fb6a93ab80fee940029",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::only_bytes_typed_values_are_binary",
+          "is_test": true
+        },
+        {
+          "id": "L2194:catalog_bytes_are_names_and_grid_bytes_are_hex",
+          "name": "catalog_bytes_are_names_and_grid_bytes_are_hex",
+          "line": 2194,
+          "end_line": 2201,
+          "has_body": true,
+          "signature": "#[test]\n    fn catalog_bytes_are_names_and_grid_bytes_are_hex()",
+          "body_sha256": "ffcdb38ff70ece242f3abe1318c6385f2811ce1c9f80bb8c21d3139c92bd5d6b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1885
+            }
+          ],
+          "qualified_name": "tests::catalog_bytes_are_names_and_grid_bytes_are_hex",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L31:ResultColumn",
+          "name": "ResultColumn",
+          "kind": "struct",
+          "line": 31,
+          "end_line": 34,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbResultColumn\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbResultColumn\")]\npub struct ResultColumn",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "ResultColumn",
+          "is_test": false
+        },
+        {
+          "id": "L39:QueryResult",
+          "name": "QueryResult",
+          "kind": "struct",
+          "line": 39,
+          "end_line": 53,
+          "attributes": [
+            "[derive(Debug,Clone,PartialEq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbQueryResult\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbQueryResult\")]\npub struct QueryResult",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "QueryResult",
+          "is_test": false
+        },
+        {
+          "id": "L59:TruncatedCell",
+          "name": "TruncatedCell",
+          "kind": "struct",
+          "line": 59,
+          "end_line": 67,
+          "attributes": [
+            "[derive(Debug,Clone,Copy,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]",
+            "[serde(rename=\"DbTruncatedCell\")]"
+          ],
+          "signature": "#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\n#[serde(rename = \"DbTruncatedCell\")]\npub struct TruncatedCell",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "TruncatedCell",
+          "is_test": false
+        },
+        {
+          "id": "L114:Context",
+          "name": "Context",
+          "kind": "struct",
+          "line": 114,
+          "end_line": 118,
+          "attributes": [
+            "[derive(Debug,Clone)]"
+          ],
+          "signature": "#[derive(Debug, Clone)]\npub struct Context",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Context",
+          "is_test": false
+        },
+        {
+          "id": "L155:Target",
+          "name": "Target",
+          "kind": "type",
+          "line": 155,
+          "end_line": 155,
+          "attributes": [],
+          "signature": "type Target = $connection",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "handle",
+              "line": 154,
+              "trait": "std::ops::Deref"
+            }
+          ],
+          "qualified_name": "handle::Target",
+          "is_test": false
+        },
+        {
+          "id": "L182:Connection",
+          "name": "Connection",
+          "kind": "type",
+          "line": 182,
+          "end_line": 182,
+          "attributes": [],
+          "signature": "type Connection = $handle",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "manager",
+              "line": 181,
+              "trait": "ManageConnection"
+            }
+          ],
+          "qualified_name": "manager::Connection",
+          "is_test": false
+        },
+        {
+          "id": "L183:Error",
+          "name": "Error",
+          "kind": "type",
+          "line": 183,
+          "end_line": 183,
+          "attributes": [],
+          "signature": "type Error = sqlx::Error",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "manager",
+              "line": 181,
+              "trait": "ManageConnection"
+            }
+          ],
+          "qualified_name": "manager::Error",
+          "is_test": false
+        },
+        {
+          "id": "L203:PgReadOnly",
+          "name": "PgReadOnly",
+          "kind": "enum",
+          "line": 203,
+          "end_line": 207,
+          "attributes": [
+            "[derive(Clone,Copy,PartialEq,Eq)]"
+          ],
+          "signature": "#[derive(Clone, Copy, PartialEq, Eq)]\nenum PgReadOnly",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "PgReadOnly",
+          "is_test": false
+        },
+        {
+          "id": "L210:PostgresOptions",
+          "name": "PostgresOptions",
+          "kind": "struct",
+          "line": 210,
+          "end_line": 214,
+          "attributes": [
+            "[derive(Clone)]"
+          ],
+          "signature": "#[derive(Clone)]\nstruct PostgresOptions",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "PostgresOptions",
+          "is_test": false
+        },
+        {
+          "id": "L216:PG_READ_ONLY_HINT",
+          "name": "PG_READ_ONLY_HINT",
+          "kind": "const",
+          "line": 216,
+          "end_line": 217,
+          "attributes": [],
+          "signature": "const PG_READ_ONLY_HINT: &str = \"Read-only requires the pooler to track default_transaction_read_only for each client. \\\n    For PgBouncer, check track_extra_parameters.\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "PG_READ_ONLY_HINT",
+          "is_test": false
+        },
+        {
+          "id": "L327:ServerPool",
+          "name": "ServerPool",
+          "kind": "struct",
+          "line": 327,
+          "end_line": 331,
+          "attributes": [],
+          "signature": "pub struct ServerPool<M: ManageConnection>",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "ServerPool",
+          "is_test": false
+        },
+        {
+          "id": "L349:MssqlConnectionManager",
+          "name": "MssqlConnectionManager",
+          "kind": "struct",
+          "line": 349,
+          "end_line": 349,
+          "attributes": [],
+          "signature": "pub struct MssqlConnectionManager(tiberius::Config)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MssqlConnectionManager",
+          "is_test": false
+        },
+        {
+          "id": "L351:MssqlClient",
+          "name": "MssqlClient",
+          "kind": "type",
+          "line": 351,
+          "end_line": 351,
+          "attributes": [],
+          "signature": "type MssqlClient = tiberius::Client<tokio_util::compat::Compat<tokio::net::TcpStream>>",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MssqlClient",
+          "is_test": false
+        },
+        {
+          "id": "L353:MssqlConnection",
+          "name": "MssqlConnection",
+          "kind": "struct",
+          "line": 353,
+          "end_line": 353,
+          "attributes": [],
+          "signature": "pub struct MssqlConnection(Option<MssqlClient>, Context)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MssqlConnection",
+          "is_test": false
+        },
+        {
+          "id": "L356:Target",
+          "name": "Target",
+          "kind": "type",
+          "line": 356,
+          "end_line": 356,
+          "attributes": [],
+          "signature": "type Target = MssqlClient",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "MssqlConnection",
+              "line": 355,
+              "trait": "std::ops::Deref"
+            }
+          ],
+          "qualified_name": "MssqlConnection::Target",
+          "is_test": false
+        },
+        {
+          "id": "L369:Connection",
+          "name": "Connection",
+          "kind": "type",
+          "line": 369,
+          "end_line": 369,
+          "attributes": [],
+          "signature": "type Connection = MssqlConnection",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "MssqlConnectionManager",
+              "line": 368,
+              "trait": "ManageConnection"
+            }
+          ],
+          "qualified_name": "MssqlConnectionManager::Connection",
+          "is_test": false
+        },
+        {
+          "id": "L370:Error",
+          "name": "Error",
+          "kind": "type",
+          "line": 370,
+          "end_line": 370,
+          "attributes": [],
+          "signature": "type Error = tiberius::error::Error",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "MssqlConnectionManager",
+              "line": 368,
+              "trait": "ManageConnection"
+            }
+          ],
+          "qualified_name": "MssqlConnectionManager::Error",
+          "is_test": false
+        },
+        {
+          "id": "L407:Pool",
+          "name": "Pool",
+          "kind": "enum",
+          "line": 407,
+          "end_line": 416,
+          "attributes": [],
+          "signature": "pub enum Pool",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Pool",
+          "is_test": false
+        },
+        {
+          "id": "L488:DAYS_1900_01_01",
+          "name": "DAYS_1900_01_01",
+          "kind": "const",
+          "line": 488,
+          "end_line": 488,
+          "attributes": [],
+          "signature": "const DAYS_1900_01_01: i64 = 693_595",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "DAYS_1900_01_01",
+          "is_test": false
+        },
+        {
+          "id": "L597:Cells",
+          "name": "Cells",
+          "kind": "enum",
+          "line": 597,
+          "end_line": 604,
+          "attributes": [
+            "[derive(Debug,Clone,Copy,PartialEq,Eq)]"
+          ],
+          "signature": "#[derive(Debug, Clone, Copy, PartialEq, Eq)]\npub(crate) enum Cells",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Cells",
+          "is_test": false
+        },
+        {
+          "id": "L663:Reader",
+          "name": "Reader",
+          "kind": "struct",
+          "line": 663,
+          "end_line": 666,
+          "attributes": [],
+          "signature": "pub(crate) struct Reader<R>",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Reader",
+          "is_test": false
+        },
+        {
+          "id": "L677:ROWS_PULLED",
+          "name": "ROWS_PULLED",
+          "kind": "static",
+          "line": 677,
+          "end_line": 677,
+          "attributes": [],
+          "signature": "pub(crate) static ROWS_PULLED: std::cell::Cell<u64> = const { std::cell::Cell::new(0) }",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "ROWS_PULLED",
+          "is_test": false
+        },
+        {
+          "id": "L754:Fetched",
+          "name": "Fetched",
+          "kind": "type",
+          "line": 754,
+          "end_line": 754,
+          "attributes": [],
+          "signature": "pub(crate) type Fetched = (Vec<ResultColumn>, Vec<Vec<Option<String>>>, Option<u64>, bool, Option<Instant>)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "Fetched",
+          "is_test": false
+        },
+        {
+          "id": "L805:cursor",
+          "name": "cursor",
+          "kind": "mod",
+          "line": 805,
+          "end_line": 805,
+          "attributes": [],
+          "signature": "mod cursor",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "cursor",
+          "is_test": false
+        },
+        {
+          "id": "L806:pg_read_only",
+          "name": "pg_read_only",
+          "kind": "mod",
+          "line": 806,
+          "end_line": 806,
+          "attributes": [],
+          "signature": "mod pg_read_only",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "pg_read_only",
+          "is_test": false
+        },
+        {
+          "id": "L889:Setup",
+          "name": "Setup",
+          "kind": "struct",
+          "line": 889,
+          "end_line": 899,
+          "attributes": [
+            "[derive(Debug,Default,PartialEq,Eq)]"
+          ],
+          "signature": "#[derive(Debug, Default, PartialEq, Eq)]\npub(crate) struct Setup",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Setup",
+          "is_test": false
+        },
+        {
+          "id": "L1017:MAX",
+          "name": "MAX",
+          "kind": "const",
+          "line": 1017,
+          "end_line": 1017,
+          "attributes": [],
+          "signature": "const MAX: u32 = 4",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Pool",
+              "line": 980,
+              "trait": null
+            },
+            {
+              "kind": "function",
+              "name": "connect",
+              "line": 1016
+            }
+          ],
+          "qualified_name": "Pool::connect::MAX",
+          "is_test": false
+        },
+        {
+          "id": "L1518:Held",
+          "name": "Held",
+          "kind": "enum",
+          "line": 1518,
+          "end_line": 1527,
+          "attributes": [],
+          "signature": "pub enum Held",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Held",
+          "is_test": false
+        },
+        {
+          "id": "L1885:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 1885,
+          "end_line": 2202,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Live connections (one small pool per data source) and statement execution.",
+          "sha256": "557be843ec38551bc7095ff181b036622a2edbc17581b5e4afccdbff99b3303e"
+        },
+        {
+          "id": 2,
+          "line": 2,
+          "end_line": 2,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 3,
+          "line": 3,
+          "end_line": 3,
+          "kind": "line",
+          "text": "//! Statements run through `raw_sql` (PostgreSQL's simple query protocol,",
+          "sha256": "011978d1b3cc37e41df44261da6dbbe77085eb4cb0fc441abd6cf18616a63603"
+        },
+        {
+          "id": 4,
+          "line": 4,
+          "end_line": 4,
+          "kind": "line",
+          "text": "//! MySQL's text protocol), so every value arrives as text and is shown as is,",
+          "sha256": "2bf644cc77ffa446b411d1d50f3f4e4bea73a64314b71034e7c9bc14e8712526"
+        },
+        {
+          "id": 5,
+          "line": 5,
+          "end_line": 5,
+          "kind": "line",
+          "text": "//! whatever its type.",
+          "sha256": "d4a0d7d7d7783db5db12e3de5652c7d2baf7fe70b0d1df8588bd3f5773d131c0"
+        },
+        {
+          "id": 6,
+          "line": 42,
+          "end_line": 42,
+          "kind": "line",
+          "text": "/// Cell text; `None` is SQL NULL. Binary values are `0x…` hex.",
+          "sha256": "0642a80fe0b4fc1d99ed45f55ff80dc6a596ad7f9da8f97a3d8f954413e2c010"
+        },
+        {
+          "id": 7,
+          "line": 44,
+          "end_line": 44,
+          "kind": "line",
+          "text": "/// Rows changed by a DML statement (`None` for queries).",
+          "sha256": "e9ad89b7f77bf92e22997c9ec979374d915568228010a43578e422a9f33ed751"
+        },
+        {
+          "id": 8,
+          "line": 46,
+          "end_line": 46,
+          "kind": "line",
+          "text": "/// More rows exist beyond the limit.",
+          "sha256": "0c3fa9461837c264a388eb58709050ae2398306919146759790e293f6827fd0e"
+        },
+        {
+          "id": 9,
+          "line": 49,
+          "end_line": 49,
+          "kind": "line",
+          "text": "/// Until the server's first answer; the rest of `elapsed_ms` is fetching.",
+          "sha256": "c6eb5dcd8796b5dea46ac9b1252747023f175befa271837fc34bda514f4b3c53"
+        },
+        {
+          "id": 10,
+          "line": 51,
+          "end_line": 51,
+          "kind": "line",
+          "text": "/// Cells of `rows` cut short by [`QueryResult::cap_cells`], in row order.",
+          "sha256": "5e16d199782de35af4060bc5af5813be83d8c8b3e1cb8814d3be814bf81620c9"
+        },
+        {
+          "id": 11,
+          "line": 55,
+          "end_line": 55,
+          "kind": "line",
+          "text": "/// A cell of a [`QueryResult`] whose text was cut to a prefix.",
+          "sha256": "41018e69d292b9631d9d31f8dee0d0c86cb0a23e3f9168af609c055298f7ec6c"
+        },
+        {
+          "id": 12,
+          "line": 62,
+          "end_line": 62,
+          "kind": "line",
+          "text": "/// Length of the whole value in UTF-16 code units (what a JavaScript string counts).",
+          "sha256": "18071ba9aa9b787bbccf6a90c37e9eac5022c6c0421cba89c2ca2b5753541032"
+        },
+        {
+          "id": 13,
+          "line": 64,
+          "end_line": 64,
+          "kind": "line",
+          "text": "/// FNV-1a (32 bits) of the whole value's UTF-16 code units, each taken as one 16-bit step,",
+          "sha256": "482da3551b47c83fc9d04c3b19e3ca6c1d379aeb9fa26cde112de0ca91d0bff3"
+        },
+        {
+          "id": 14,
+          "line": 65,
+          "end_line": 65,
+          "kind": "line",
+          "text": "/// so a client that reads the value again can tell whether it is the one that was cut.",
+          "sha256": "d7e2f2cf25d26d00f9cd30099a4f9b3ec159a9877958db9752bec51e055bd572"
+        },
+        {
+          "id": 15,
+          "line": 69,
+          "end_line": 69,
+          "kind": "line",
+          "text": "/// FNV-1a over UTF-16 code units, one step per unit (the same on the client: see `cutCells.ts`).",
+          "sha256": "a07569baeb5cad7ba46d1c4a9ed1a258e6d864adc8844561428d56120cd39310"
+        },
+        {
+          "id": 16,
+          "line": 82,
+          "end_line": 82,
+          "kind": "line",
+          "text": "/// Cuts every cell longer than `limit` UTF-16 code units to its first `limit` (never inside a",
+          "sha256": "5d064cd988dbd198b6be4516f34e52f003313a07a90b733bc51f2c521b58b77f"
+        },
+        {
+          "id": 17,
+          "line": 83,
+          "end_line": 83,
+          "kind": "line",
+          "text": "/// surrogate pair) and lists it in `truncated`, so a page's size no longer depends on how",
+          "sha256": "df7d1c773c05791a0acf65bad0eee3993f921ff7c73472e5c6f6baa69ffeedba"
+        },
+        {
+          "id": 18,
+          "line": 84,
+          "end_line": 84,
+          "kind": "line",
+          "text": "/// wide its values are. The full value is read again, one row at a time, when it is needed.",
+          "sha256": "63ef1bd5945c409272b744e43a66c69e40ec08d5277afcf0ba44ec991df3d181"
+        },
+        {
+          "id": 19,
+          "line": 89,
+          "end_line": 89,
+          "kind": "line",
+          "text": "// A UTF-16 length never exceeds the UTF-8 one.",
+          "sha256": "75e9bacf47313f2fb09b34b94033d26819ec80678967eaa9b0435476fedded5b"
+        },
+        {
+          "id": 20,
+          "line": 112,
+          "end_line": 112,
+          "kind": "line",
+          "text": "/// Session context belongs to the physical connection, including across pool checkouts.",
+          "sha256": "706aa99f43a4a8db10bedc85d7e6e4673937828f62aedb79a134368d6fc6ae33"
+        },
+        {
+          "id": 21,
+          "line": 222,
+          "end_line": 222,
+          "kind": "line",
+          "text": "// A pooler can silently discard startup options. Check before giving the startup script a connection.",
+          "sha256": "b36ee171f13ccc95d5784a223b1149d61562c245c7c43fcad7355c4e14540ca7"
+        },
+        {
+          "id": 22,
+          "line": 348,
+          "end_line": 348,
+          "kind": "line",
+          "text": "// Keep an empty slot when a connection is discarded after cancellation or rollback failure.",
+          "sha256": "764d2d974b2077badce6495508e77c9b96e16fe489fafdafb5e279b3622d4019"
+        },
+        {
+          "id": 23,
+          "line": 378,
+          "end_line": 378,
+          "kind": "line",
+          "text": "// Preserve the single redirect supported by the previous pool adapter.",
+          "sha256": "1f4df6e1f45ded8ec18d7da81d27794fecc272c6e2243005390861ee2463d80e"
+        },
+        {
+          "id": 24,
+          "line": 392,
+          "end_line": 392,
+          "kind": "line",
+          "text": "// Statements that `USE` another database must not move the pooled connection for good.",
+          "sha256": "6fa92570721bd2b817d2e26e996f3fbbcacd65abdfb257c7dbcd3b0a703a2e81"
+        },
+        {
+          "id": 25,
+          "line": 418,
+          "end_line": 418,
+          "kind": "line",
+          "text": "/// Some servers and proxies (e.g. Aliyun RDS for MySQL 5.6) advertise `CLIENT_DEPRECATE_EOF` but",
+          "sha256": "7295d280d9d5eff08e15579962adf4ccd5d6874d404327f674ae778bdac82365"
+        },
+        {
+          "id": 26,
+          "line": 419,
+          "end_line": 419,
+          "kind": "line",
+          "text": "/// still end result sets with legacy EOF packets, which sqlx then fails to read as OK packets.",
+          "sha256": "8ee149f3ccb1611f5684e1643a50426b490cef2ce32f3a67986cd33c9ccddb55"
+        },
+        {
+          "id": 27,
+          "line": 424,
+          "end_line": 424,
+          "kind": "line",
+          "text": "/// A TLS handshake that failed, e.g. with a server limited to TLS 1.0/1.1. SSL mode Prefer means",
+          "sha256": "2001a5d43bcf7ae455c586c48350ac0c9ae53014ce8264b9d344806a44a9ea8e"
+        },
+        {
+          "id": 28,
+          "line": 425,
+          "end_line": 425,
+          "kind": "line",
+          "text": "/// TLS when it works, else a plain connection, as libpq's `sslmode=prefer` and MySQL clients'",
+          "sha256": "d13cca7c035a7362f9b56c349b63c7519c9619d702db350528f754dc293b5883"
+        },
+        {
+          "id": 29,
+          "line": 426,
+          "end_line": 426,
+          "kind": "line",
+          "text": "/// PREFERRED do; sqlx only goes plain when the server offers no TLS, so such errors are retried.",
+          "sha256": "11e432f1235b7f648e42f06d6e92db4b63f546d360266a29866d9b1cbf4269bf"
+        },
+        {
+          "id": 30,
+          "line": 439,
+          "end_line": 439,
+          "kind": "line",
+          "text": "// Wrong password: PostgreSQL 28P01, MySQL 1045 (SQLSTATE 28000).",
+          "sha256": "8073ac04df85632efccc61bca70390e1a5a643af329026cd5fa38cc49d525f13"
+        },
+        {
+          "id": 31,
+          "line": 457,
+          "end_line": 457,
+          "kind": "line",
+          "text": "// Wrong login: SQL Server 18456.",
+          "sha256": "497fa7c96af0a97bb7d7d3660f5c0b70be54969ea89e154790b24c13ddbe9ee3"
+        },
+        {
+          "id": 32,
+          "line": 478,
+          "end_line": 478,
+          "kind": "line",
+          "text": "/// Tiberius requires TLS when a TLS backend is enabled. `trust_cert` only skips",
+          "sha256": "5dd1eed799ec4628af3469fd9575a8921f00880c39359d5d35f4b538f4cc430f"
+        },
+        {
+          "id": 33,
+          "line": 479,
+          "end_line": 479,
+          "kind": "line",
+          "text": "/// certificate checks, so Disable has to turn encryption off.",
+          "sha256": "2eebb09c6379737802619c2f61424acb6a0b3861f7f4918fd956dc6e44b73d67"
+        },
+        {
+          "id": 34,
+          "line": 490,
+          "end_line": 490,
+          "kind": "line",
+          "text": "/// Formats a proleptic Gregorian date given days since `0001-01-01`.",
+          "sha256": "d5d23f3dbfa37987eef57effb44bc995f86ebf52d83e25acda4969db5cacf2b8"
+        },
+        {
+          "id": 35,
+          "line": 541,
+          "end_line": 541,
+          "kind": "line",
+          "text": "// Beyond ~9e11, money precision is limited by the driver's f64 decoding.",
+          "sha256": "9b37a1de9cf7018436433167d40e65031b0a212b9b7af9cae7253ee633a78af0"
+        },
+        {
+          "id": 36,
+          "line": 595,
+          "end_line": 595,
+          "kind": "line",
+          "text": "/// How [`cell`] shows a value whose bytes are not text.",
+          "sha256": "13ec9831d5e6447d7c051e35563ff3630a0e00f3fe6e65c60a374cc96e7e55df"
+        },
+        {
+          "id": 37,
+          "line": 598,
+          "end_line": 598,
+          "kind": "line",
+          "text": "/// Result grids: binary values as `0x…` hex.",
+          "sha256": "769cba7561c26070360338996aa8a141521bc1f5ddf104aaf258a8e954f41967"
+        },
+        {
+          "id": 38,
+          "line": 600,
+          "end_line": 600,
+          "kind": "line",
+          "text": "/// Catalog queries: names and definitions, so bytes are read as UTF-8 whatever the",
+          "sha256": "53ac0608bcc55d82048db899191e7df0f840acffe0c95e9e3ef3d4c37912dfbb"
+        },
+        {
+          "id": 39,
+          "line": 601,
+          "end_line": 601,
+          "kind": "line",
+          "text": "/// column's type (MySQL flags `utf8mb3_bin` catalog columns BINARY, and sends every",
+          "sha256": "6ce486eda536c0ec1555a9c909a6595ad7b6548ab70c132470d04a20d99f0c3a"
+        },
+        {
+          "id": 40,
+          "line": 602,
+          "end_line": 602,
+          "kind": "line",
+          "text": "/// column as binary under `character_set_results = binary`).",
+          "sha256": "3cbec5c8fe8f44ff38519a711282b49cdfb49e4663edb592031cddeba739f283"
+        },
+        {
+          "id": 41,
+          "line": 606,
+          "end_line": 606,
+          "kind": "line",
+          "text": "/// Whether a value of type `ty` is binary data (see [`binary_type`]).",
+          "sha256": "19098a17bac23627908f72a728a71a76398dd568ce7ed136241e069c1f841d5d"
+        },
+        {
+          "id": 42,
+          "line": 614,
+          "end_line": 614,
+          "kind": "line",
+          "text": "/// A BLOB / BINARY type that the driver does not read as text: MySQL flags text in a",
+          "sha256": "ab1c8e7d541737ed6780c9d355029e7d0bcf57dc1bebab98cd84c43fc6d5b521"
+        },
+        {
+          "id": 43,
+          "line": 615,
+          "end_line": 615,
+          "kind": "line",
+          "text": "/// binary collation (`utf8mb4_bin`) BINARY too, and only the `binary` collation is bytes.",
+          "sha256": "a08fd778c8590edf78e5b22249b331b5b418f33fce5cadad79d939bf9a1d382e"
+        },
+        {
+          "id": 44,
+          "line": 621,
+          "end_line": 621,
+          "kind": "line",
+          "text": "/// Bytes as text: UTF-8, else hex (grids) or with invalid sequences replaced (catalog names).",
+          "sha256": "a29bf05f5c947e2813f1e37ab3f93f86476e19ffcf3a782bd6de61d3268da273"
+        },
+        {
+          "id": 45,
+          "line": 630,
+          "end_line": 630,
+          "kind": "line",
+          "text": "/// The text of column `i` of `row`.",
+          "sha256": "d95aeab3babcf98f8b00df44279c65a1e560812325198cf450fdc6dd3f6885ad"
+        },
+        {
+          "id": 46,
+          "line": 661,
+          "end_line": 661,
+          "kind": "line",
+          "text": "/// How far a statement's stream has been read: the columns seen so far, and the row that",
+          "sha256": "c0b7d775e396bad8860c8c283f296910f1bbb7c8726565611f063d38eb8d1631"
+        },
+        {
+          "id": 47,
+          "line": 662,
+          "end_line": 662,
+          "kind": "line",
+          "text": "/// showed more were coming, which the next read starts with.",
+          "sha256": "4d0c7bb69c9efe4e6983c6b8e692ae56d99b1918f22fe056a51d21f7d0aa4474"
+        },
+        {
+          "id": 48,
+          "line": 676,
+          "end_line": 676,
+          "kind": "line",
+          "text": "/// Rows pulled from statement streams on this thread (tests count what paging reads).",
+          "sha256": "cfedf562147fb91520628980bdbf58f1bbe6079edb65531d45ff03f35f925c19"
+        },
+        {
+          "id": 49,
+          "line": 680,
+          "end_line": 680,
+          "kind": "line",
+          "text": "/// Reads on from `stream`: past the next `skip` rows without decoding them, then keeping at",
+          "sha256": "fbde3bd209d2d4187287b28cf470500d3522c29fa9e7be5fddc3f3edeb31f6ac"
+        },
+        {
+          "id": 50,
+          "line": 681,
+          "end_line": 681,
+          "kind": "line",
+          "text": "/// most `max` rows with their cells read as `mode`. `rows_affected` reads a command's count.",
+          "sha256": "a0b483f5f800096696b90b1cf0cc883d24fc52c3fa26c4a584a9b014e9c9d706"
+        },
+        {
+          "id": 51,
+          "line": 741,
+          "end_line": 741,
+          "kind": "line",
+          "text": "/// Streams the results of `$sql` on executor `$exec`, reading past the first `$skip`",
+          "sha256": "35e74b13820d0ab83856bf7639bef85f7214ccd9ec6efac3df791543c26cd996"
+        },
+        {
+          "id": 52,
+          "line": 742,
+          "end_line": 742,
+          "kind": "line",
+          "text": "/// rows without decoding them, then keeping at most `$max` rows with their cells read as `$mode`.",
+          "sha256": "ce2cb8d808ef539683d505911b8d0918ce58079d35298898fd1fe8a86895e099"
+        },
+        {
+          "id": 53,
+          "line": 753,
+          "end_line": 753,
+          "kind": "line",
+          "text": "/// Columns, rows, rows affected, more rows beyond the limit, time of the first answer.",
+          "sha256": "1b4dcc4ba212aece0f594841c9207d96aae357d4dbc4bda80d95cd2beb1fda32"
+        },
+        {
+          "id": 54,
+          "line": 757,
+          "end_line": 757,
+          "kind": "line",
+          "text": "// Transaction control must be a batch: sp_executesql rejects a changed transaction count.",
+          "sha256": "e0bdfc612bfa92a944d0c2fb5d25cb2391ec844c1e8f3bcf8484a0bff42db248"
+        },
+        {
+          "id": 55,
+          "line": 762,
+          "end_line": 762,
+          "kind": "line",
+          "text": "/// Like [`fetch!`] for SQL Server: the first `skip` rows are read past without decoding.",
+          "sha256": "617bc1f5b677345873dc37bb4f27d2130de3f0fbf4581188a3e137a307d6de1f"
+        },
+        {
+          "id": 56,
+          "line": 793,
+          "end_line": 793,
+          "kind": "line",
+          "text": "/// The server-side id of a connection (to cancel its statement from another one).",
+          "sha256": "66867d6f650fe08a5e69435b247338b96ca4563a5d44fbf6470e970813ff6cc3"
+        },
+        {
+          "id": 57,
+          "line": 810,
+          "end_line": 810,
+          "kind": "line",
+          "text": "/// Whether the pages of `sql`'s result can be read by a cursor (see [`cursor`]): a query that",
+          "sha256": "0dbc3e499c0941828f235d7287bafc36c737843a85394f90fdfe9f60332828d0"
+        },
+        {
+          "id": 58,
+          "line": 811,
+          "end_line": 811,
+          "kind": "line",
+          "text": "/// leaves the session as it was.",
+          "sha256": "eb59e0830231779ae5c3c325feee63abedfb1ae510f3cba45ed254bb49457a52"
+        },
+        {
+          "id": 59,
+          "line": 816,
+          "end_line": 816,
+          "kind": "line",
+          "text": "/// A [`QueryResult`] of what `fetched` read of `sql`, run since `started`.",
+          "sha256": "606e572758583cc97cbc3a22e99d5ca1638969e952132f783fc07822f519f84a"
+        },
+        {
+          "id": 60,
+          "line": 832,
+          "end_line": 832,
+          "kind": "line",
+          "text": "// Session control, scripts and PostgreSQL set_config can invalidate the tracked context.",
+          "sha256": "b295b1c8124fda26cfaea5ed5dc0fdb273e92670dd0dfad8bbe94dbffdc67cc4"
+        },
+        {
+          "id": 61,
+          "line": 870,
+          "end_line": 870,
+          "kind": "line",
+          "text": "/// sqlx's handshake flags for `sql_mode`: with either enabled it sends",
+          "sha256": "4c2938de1a190ccab1c7de387b9270e92c841faab521eba729df7b9fb93751cd"
+        },
+        {
+          "id": 62,
+          "line": 871,
+          "end_line": 871,
+          "kind": "line",
+          "text": "/// `SET sql_mode=(SELECT CONCAT(...))`, a non-constant subquery that MySQL-protocol",
+          "sha256": "bdcd677a46338f7bff98a005f90383b20c1334c8ba0afdc62118d480de9b3aea"
+        },
+        {
+          "id": 63,
+          "line": 872,
+          "end_line": 872,
+          "kind": "line",
+          "text": "/// servers like StarRocks reject (#2452), so the StarRocks preset turns both off.",
+          "sha256": "2cbc3324131048a255f6f10e043881d53d9309a3c98fb785dffa09028db2a7ae"
+        },
+        {
+          "id": 64,
+          "line": 877,
+          "end_line": 877,
+          "kind": "line",
+          "text": "/// A MySQL `SET` value: numbers and keywords as they are, anything else quoted.",
+          "sha256": "2566b5208e61f3e398b9828953d0f8484e7e13d3a28460c46a1616bc24f912bf"
+        },
+        {
+          "id": 65,
+          "line": 887,
+          "end_line": 887,
+          "kind": "line",
+          "text": "/// How the Options and Advanced tabs reach a connection.",
+          "sha256": "2a43f13683f1f0899230948efe558c566c1d61504dc9caf5d18ee657824e8bdd"
+        },
+        {
+          "id": 66,
+          "line": 890,
+          "end_line": 890,
+          "kind": "line",
+          "text": "/// PostgreSQL run-time parameters (startup `options`), SQLite pragmas.",
+          "sha256": "b08b49c7d4686fd8c85d7e671ded6beb3bb1359ccb0bdf7db7c650eb8ef2e906"
+        },
+        {
+          "id": 67,
+          "line": 892,
+          "end_line": 892,
+          "kind": "line",
+          "text": "/// Run on every new connection: MySQL session settings, then the startup script.",
+          "sha256": "9987090ff114aedd51344cfb4efc89c7c99f79a42e381001680e2c3f87430acd"
+        },
+        {
+          "id": 68,
+          "line": 998,
+          "end_line": 998,
+          "kind": "line",
+          "text": "/// The keep-alive ping (Oracle needs a FROM clause).",
+          "sha256": "b3cb3f75ab8357d32dd9e23eb167274c3533f2745c532506372f921b422e7a0d"
+        },
+        {
+          "id": 69,
+          "line": 999,
+          "end_line": 999,
+          "kind": "line",
+          "text": "/// Keep-alive: one cheap round trip on the session.",
+          "sha256": "d775c705e252eb2fe229604cbacf6ba776cf48112788a8a2028ce2f9a234fda3"
+        },
+        {
+          "id": 70,
+          "line": 1015,
+          "end_line": 1015,
+          "kind": "line",
+          "text": "/// Opens a pool and one connection (so bad settings fail here).",
+          "sha256": "32aa4e016bf732a20f74343608759f543ae1c6e04235162f5bc98584aa54ae80"
+        },
+        {
+          "id": 71,
+          "line": 1030,
+          "end_line": 1030,
+          "kind": "line",
+          "text": "// Runs the session statements (startup script…) on every new connection.",
+          "sha256": "f151684706e558489971a4c26a25e6d40a4d96c2c27a631dd3a8cef7339b048e"
+        },
+        {
+          "id": 72,
+          "line": 1100,
+          "end_line": 1100,
+          "kind": "line",
+          "text": "// Remove only the option supplied by the Read-only checkbox on a retry.",
+          "sha256": "b5bf977cbd15b1dc8632250f6eb2be270a963b9763e2622e9837ba2f90c5ecd0"
+        },
+        {
+          "id": 73,
+          "line": 1203,
+          "end_line": 1203,
+          "kind": "line",
+          "text": "// Open once directly so authentication failures retain their database error.",
+          "sha256": "8ca82fa3bf9bb85eb66702fb629b86e9a9b1f8571369984d3923bd52b1500e30"
+        },
+        {
+          "id": 74,
+          "line": 1282,
+          "end_line": 1282,
+          "kind": "line",
+          "text": "/// Whether a later page of a result can be read from a cursor instead of by running the statement",
+          "sha256": "763b823fcfb53cf380aa7207bf3eee3a6c11b2cbccbcb84a57d20a5a588e1518"
+        },
+        {
+          "id": 75,
+          "line": 1283,
+          "end_line": 1283,
+          "kind": "line",
+          "text": "/// again: the drivers whose rows stream from one connection that can wait for the next page.",
+          "sha256": "250273a672d476d40480954bdefc29ee057cf31e86a9d7b0f5157e791ba33bc9"
+        },
+        {
+          "id": 76,
+          "line": 1292,
+          "end_line": 1292,
+          "kind": "line",
+          "text": "// The target owns its backend until cancellation finishes; all regular pool slots may be busy.",
+          "sha256": "27a08e38a0005c6e372f68511310928d1e97d455b518f1c9792ba3ca83e30fae"
+        },
+        {
+          "id": 77,
+          "line": 1298,
+          "end_line": 1298,
+          "kind": "line",
+          "text": "// Never queue a late cancel after giving up the backend whose PID it names.",
+          "sha256": "f863819aa995ff02a29b22e74ac5261ab21f9694347abb349ea30f9b799cbd86"
+        },
+        {
+          "id": 78,
+          "line": 1311,
+          "end_line": 1311,
+          "kind": "line",
+          "text": "/// Runs `sql` (no row limit beyond `max`), for introspection: cells are text (see [`Cells::Text`]).",
+          "sha256": "fa6fb43b7cf47840fac5e3c021874943c93a1d2be08f7e27aa28059b943c1401"
+        },
+        {
+          "id": 79,
+          "line": 1377,
+          "end_line": 1377,
+          "kind": "line",
+          "text": "// Do not send a PID-based cancel once a pooler may have released this backend.",
+          "sha256": "13e5f88cfe32402c9db6125b022f00edcb8acdff291a33895a2de4365484b68c"
+        },
+        {
+          "id": 80,
+          "line": 1398,
+          "end_line": 1398,
+          "kind": "line",
+          "text": "/// Runs one statement and keeps at most `max_rows` rows. Cancelling stops",
+          "sha256": "dcde089d070842919dd282a4e144aaf325e61c2dd581cf6451e7b4ba223cb9e8"
+        },
+        {
+          "id": 81,
+          "line": 1399,
+          "end_line": 1399,
+          "kind": "line",
+          "text": "/// the statement on the server (PostgreSQL, MySQL) and drops the connection.",
+          "sha256": "d9c1a8c655abdea60d2eb03deed774c02c751d6e72df8cb9397c7466dd7f39a4"
+        },
+        {
+          "id": 82,
+          "line": 1404,
+          "end_line": 1404,
+          "kind": "line",
+          "text": "/// [`execute`](Self::execute), reading past the first `skip` rows without keeping them",
+          "sha256": "abfc4e57dd964938740f2fdb7d0f297ba1bd8ac9cbb086e9101a3416074cb168"
+        },
+        {
+          "id": 83,
+          "line": 1405,
+          "end_line": 1405,
+          "kind": "line",
+          "text": "/// (a later page of a result: only that page is decoded and returned).",
+          "sha256": "6f36fb8f42c68b8c98f1fc154d17056591cb7610181db1387d8729d8feca29a8"
+        },
+        {
+          "id": 84,
+          "line": 1434,
+          "end_line": 1434,
+          "kind": "line",
+          "text": "/// Runs `statements` in one transaction; each must change `expect_one`",
+          "sha256": "7c7a2dc4e878cf2c2015d4303a8d935597a5806a93708ddf91d3813bdd88eb74"
+        },
+        {
+          "id": 85,
+          "line": 1435,
+          "end_line": 1435,
+          "kind": "line",
+          "text": "/// row when flagged (table editor submits).",
+          "sha256": "98b5e7653bae29715385fed40ed26ba5c21fa227016500023a436db8c489ef12"
+        },
+        {
+          "id": 86,
+          "line": 1465,
+          "end_line": 1465,
+          "kind": "line",
+          "text": "// A failed rollback must never return an open transaction to the pool.",
+          "sha256": "e5c6f497976d37f1350f71c7e17f92493edfdb874ff65905e5ec0afa2de414eb"
+        },
+        {
+          "id": 87,
+          "line": 1476,
+          "end_line": 1476,
+          "kind": "line",
+          "text": "// An open transaction must never return to the pool with the connection.",
+          "sha256": "8361a23866919c8a8eb9e7f5641e4906e4c21f4bf8699f728a343449a12c0837"
+        },
+        {
+          "id": 88,
+          "line": 1516,
+          "end_line": 1516,
+          "kind": "line",
+          "text": "/// A connection taken out of a pool: for one statement, or held by a",
+          "sha256": "874797996c6848162a8dd80d5f23f4acf2ca19ab7f333e13a4e9926f84d7ea43"
+        },
+        {
+          "id": 89,
+          "line": 1517,
+          "end_line": 1517,
+          "kind": "line",
+          "text": "/// manual-commit console across statements with its transaction open.",
+          "sha256": "96c39b471712aab426acedb245fa915bba4a5556f6f6349ad12ec6e233530cc7"
+        },
+        {
+          "id": 90,
+          "line": 1525,
+          "end_line": 1525,
+          "kind": "line",
+          "text": "/// The shared session, and the schema this holder's statements run in.",
+          "sha256": "46aa9c49c16cb29fd4a9ec041751dcdaad0defc28797ee18b332715f03d7ada1"
+        },
+        {
+          "id": 91,
+          "line": 1595,
+          "end_line": 1595,
+          "kind": "line",
+          "text": "// Applied with each statement, while it holds the shared session.",
+          "sha256": "27599414cdac3f8c98758f237c44b5da7ca8bfa2f8162ce19207c5d9f138e560"
+        },
+        {
+          "id": 92,
+          "line": 1624,
+          "end_line": 1624,
+          "kind": "line",
+          "text": "// MySQL cannot USE an absent database. Re-open with the original options.",
+          "sha256": "e867d879ee79315cdabe65d2c45db2c19050f545c0f6cfc470e39cc08e69a97d"
+        },
+        {
+          "id": 93,
+          "line": 1650,
+          "end_line": 1650,
+          "kind": "line",
+          "text": "/// Restore before a manual session returns its physical connection to the pool.",
+          "sha256": "ceb0e6bdfaaa14e4b59552f5c35d93cad83cb081d16ffb134a6ce1c62b8de58b"
+        },
+        {
+          "id": 94,
+          "line": 1672,
+          "end_line": 1672,
+          "kind": "line",
+          "text": "/// Runs a statement without results (`BEGIN`, `COMMIT`, `ROLLBACK`).",
+          "sha256": "4321401b58e989d4160d4cafa20b247bb11a11e5e586f19653e2abbc32928f68"
+        },
+        {
+          "id": 95,
+          "line": 1721,
+          "end_line": 1721,
+          "kind": "line",
+          "text": "// Oracle transactions open implicitly.",
+          "sha256": "1ccfbd50b64e9ca1b54259107cb0f7f4d42ee652df523b878d3a06c382ec4893"
+        },
+        {
+          "id": 96,
+          "line": 1740,
+          "end_line": 1740,
+          "kind": "line",
+          "text": "/// Closes the connection instead of returning it to the pool (its statement was",
+          "sha256": "a44c5fbf8731e378f2b0cf85b45bd827d97cff05d3bf6bc9a8705f6b3645752d"
+        },
+        {
+          "id": 97,
+          "line": 1741,
+          "end_line": 1741,
+          "kind": "line",
+          "text": "/// interrupted; an open transaction is rolled back by the server).",
+          "sha256": "bb57328f47c195a5a44b7ff8270dcfb2b6ade51e9058c729847b860e3f80ac8c"
+        },
+        {
+          "id": 98,
+          "line": 1763,
+          "end_line": 1763,
+          "kind": "line",
+          "text": "/// Runs one statement on this connection (see [`Pool::execute`]); after a",
+          "sha256": "9b7763862f6905e2eda4df651673986b63ace172f119770a47d6cd457bedb58e"
+        },
+        {
+          "id": 99,
+          "line": 1764,
+          "end_line": 1764,
+          "kind": "line",
+          "text": "/// cancellation the caller must [`discard`](Self::discard) it.",
+          "sha256": "d86bc86c15f0ab9ab388d0b1de9409919ca1a58c303fda63337ae5d1d67fef4b"
+        },
+        {
+          "id": 100,
+          "line": 1775,
+          "end_line": 1775,
+          "kind": "line",
+          "text": "/// [`execute`](Self::execute), reading past the first `skip` rows without keeping them",
+          "sha256": "abfc4e57dd964938740f2fdb7d0f297ba1bd8ac9cbb086e9101a3416074cb168"
+        },
+        {
+          "id": 101,
+          "line": 1776,
+          "end_line": 1776,
+          "kind": "line",
+          "text": "/// (see [`Pool::execute_from`]).",
+          "sha256": "f12532674665ba1d7b393278c963b8c7e6e8733d9ee732c68c10a0d785ed9168"
+        },
+        {
+          "id": 102,
+          "line": 1818,
+          "end_line": 1818,
+          "kind": "line",
+          "text": "// `$id`: the query naming the server process, `$kill`: how another connection stops it.",
+          "sha256": "ff7647dc1731f1f297f6765782851c0d31844e2efd5680f0520c25e2053b2269"
+        },
+        {
+          "id": 103,
+          "line": 1853,
+          "end_line": 1853,
+          "kind": "line",
+          "text": "// Tiberius has no attention/cancel API; stop reading and discard the connection.",
+          "sha256": "3c74d321349851a7c918ed7924ee0fd241bd12c8672f680fabc1626e4aaca86f"
+        },
+        {
+          "id": 104,
+          "line": 1867,
+          "end_line": 1867,
+          "kind": "line",
+          "text": "/// The statement opening a transaction.",
+          "sha256": "389517c2c273a9676a57d31c21928469dae1d9ef4f3560bbf367aa58b9e0740d"
+        },
+        {
+          "id": 105,
+          "line": 1872,
+          "end_line": 1872,
+          "kind": "line",
+          "text": "// opens implicitly with autocommit off",
+          "sha256": "02c86344a09133e9f17ba4ad6d1d9c5d4f4c51a58b2ca0d3a7ade5ce6b47082c"
+        },
+        {
+          "id": 106,
+          "line": 1913,
+          "end_line": 1913,
+          "kind": "line",
+          "text": "// Fixed values: the client (`cutCells.ts`) computes the same hash to recognise a value it reads again.",
+          "sha256": "1e554b034391889f347f7e9432bfd2a6a228cfb59b393e4e193648f8ffb86cf1"
+        },
+        {
+          "id": 107,
+          "line": 1927,
+          "end_line": 1927,
+          "kind": "line",
+          "text": "// 4 units, 4 units (two pairs), 3 units in 6 bytes.",
+          "sha256": "9772f536476b430c5ad003e020cbd966f67ad5b304774e82cda38e77e1495ffb"
+        },
+        {
+          "id": 108,
+          "line": 1944,
+          "end_line": 1944,
+          "kind": "line",
+          "text": "// \"a😀b\": units a=1, 😀=2, b=1. A cut inside the pair falls back to before it.",
+          "sha256": "248a7fdff024b3e64f8d6c5f586adf3a5ddbcba484aed3b3ec0ab269212bcb30"
+        },
+        {
+          "id": 109,
+          "line": 1951,
+          "end_line": 1951,
+          "kind": "line",
+          "text": "// What is kept is a prefix of the whole value, measured in UTF-16 units.",
+          "sha256": "ff4470e9d910c9b4b7c56b11bfd6b231c445dcfb80d582894550cefff0c17c00"
+        },
+        {
+          "id": 110,
+          "line": 1977,
+          "end_line": 1977,
+          "kind": "line",
+          "text": "// What a server limited to old TLS versions gives: rustls's alert inside the I/O error.",
+          "sha256": "d1adc409e42f768ecf20c045343d38c83571deae5e1f2888e1643a011b16113c"
+        },
+        {
+          "id": 111,
+          "line": 1981,
+          "end_line": 1981,
+          "kind": "line",
+          "text": "// Unreachable servers, protocol errors and wrong passwords keep their error.",
+          "sha256": "3a16a449911eae080ff16ae297bb27bbcdb778a9bd8be37deb558c083e3b1781"
+        },
+        {
+          "id": 112,
+          "line": 2159,
+          "end_line": 2159,
+          "kind": "line",
+          "text": "// MySQL and its other wire-compatible presets keep sqlx's defaults.",
+          "sha256": "f40efcafa2c34ca9bf592f7628362f335644aadf593c1183e962940ae041eb0c"
+        },
+        {
+          "id": 113,
+          "line": 2174,
+          "end_line": 2174,
+          "kind": "line",
+          "text": "// (type name as the driver reports it, the driver reads it as text, binary)",
+          "sha256": "9b722ed537758d76a33e7c5e167f1122cf81eb9ce133c85743eb9b9f63dbe0d3"
+        },
+        {
+          "id": 114,
+          "line": 2180,
+          "end_line": 2180,
+          "kind": "line",
+          "text": "// MySQL catalog columns (`utf8mb3_bin`) and `utf8mb4_bin` text: flagged BINARY.",
+          "sha256": "b83369b8acc30f748fcec8180e974f5b2caeb8eace2c456a7e3eaa1415038a13"
+        },
+        {
+          "id": 115,
+          "line": 2195,
+          "end_line": 2195,
+          "kind": "line",
+          "text": "// `oi_数据` as MySQL sends it under `character_set_results = binary`.",
+          "sha256": "074e4258952b0469d088ba5cdb231d9b8a02323dbd166afd4ae7242a6c563544"
+        }
+      ]
+    },
+    {
       "module": "dbsql",
       "rank": 36,
       "source": "crates/ide-db/src/sql.rs",

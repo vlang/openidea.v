@@ -36,6 +36,7 @@ the source being translated.
 | 21 | `crates/ide-vfs/src/watch.rs` | 109,640 | 2,347 | `vfswatch` |
 | 22 | `crates/ide-vcs/src/write.rs` | 108,916 | 2,622 | `vcswrite` |
 | 24 | `sdk/rust/openidea-plugin/src/host.rs` | 98,150 | 2,424 | `sdkhost` |
+| 26 | `crates/ide-db/src/conn.rs` | 92,295 | 2,202 | `dbconn` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
 | 57 | `crates/ide-lsp/src/convert.rs` | 72,606 | 1,746 | `lspmanager` |
 | 60 | `crates/ide-build/src/gradle.rs` | 71,467 | 1,751 | `gradlemodel` |
@@ -247,6 +248,26 @@ do not register another ranked source as a completed port.
 
 See [`sdkhost/README.md`](sdkhost/README.md) for the API, adapter contracts,
 ownership rules and observed validation.
+
+## Database connections and execution
+
+`dbconn` translates rank 26's connection setup, pooling and statement
+execution. Native logic retains PostgreSQL read-only startup/TLS fallback,
+MySQL TLS and legacy EOF retry order, SQL Server connection/error policies,
+source properties and session initialization, paged stream draining, SQL NULL
+and binary/text conversion, UTF-16 cell limits and FNV-1a truncation hashes.
+Held connections track schema and transaction state, restore their defaults,
+and discard unusable physical connections after cancellation or rollback
+failure. Oracle pool acquisition preserves the driver's session context.
+
+The selected code coordinates typed native driver primitives and explicit
+interfaces to the unselected database engines, startup-script splitter,
+PostgreSQL protected-transaction policy and workspace reader. These imports
+are not replaced by successful synthetic queries. Callbacks receive the
+retained backend context and applicable cancellation/deadline contracts.
+A workspace read shares one total time budget across its operations. See
+[`dbconn/README.md`](dbconn/README.md) for adapter obligations, native coverage
+and live-driver integration limits.
 
 ## Database SQL
 
@@ -663,11 +684,11 @@ not to the registered ownership-checked backend modules.
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 4,291 named functions: 4,164 bodies and 127 abstract trait
+`rust_ports.json` contains 4,400 named functions: 4,273 bodies and 127 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 7,095 comments. Every source function has
+hashes, embedded-test context, and all 7,210 comments. Every source function has
 one mapping in its module's `translation.json`, including the 12 explicitly
-excluded browser-only functions/tests. Thus 4,279 functions/signatures require
+excluded browser-only functions/tests. Thus 4,388 functions/signatures require
 native targets. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.

@@ -1,5 +1,55 @@
 # Validation of ranked Rust sources
 
+## Rank 26
+
+The database connection port passed its complete registered gate on Linux with
+unmodified V 0.5.2 at `675daad7e308485b49b6dee6b499df8dc628dcc0`, GCC, and
+`-ownership -no-skip-unused -no-parallel`. Production checking, the full native
+build, smoke program, all 32 runtime tests and the positive ownership fixture
+passed. Both negative fixtures produced only their intended moved-result and
+missing-ownership diagnostics.
+
+The same final 32-test suite passed with `-gc none`, GCC AddressSanitizer and
+`ASAN_OPTIONS=detect_leaks=0:halt_on_error=1`, with no sanitizer or allocator
+diagnostics. That run does not establish leak freedom. A SQLite close regression
+exposed an owning-array transfer problem; extracting scalar resource identities
+under the pool gate before releasing them resolved it without compiler changes
+or disabled ownership checking.
+
+Tests include all 18 embedded source tests and cover paged stream drainage,
+lookahead and empty-result metadata, UTF-16 limits and hashes, SQL Server value
+formatting, PostgreSQL read-only verification and bounded retries, MySQL context
+and transaction tracking, expected-row rollback, cancellation-before-discard,
+Oracle engine context and release, and closed-pool behavior. Checkout passes one
+absolute deadline through waiting, validation pings and fresh initialization.
+Workspace reads begin their separate 30-second budget after checkout, matching
+the source, and use independent bounded cleanup tokens.
+
+Mapping freshness, native formatting and the complete registered source audit
+passed. All 109 functions, 26 non-module declarations and 115 comments are
+accounted for, with no module-specific audit warnings. There are 23 explicit
+typed imported primitives; no selected-source body is counted as an unavailable
+dependency. The exact pinned Rust snapshot and unchanged `top100.txt` are retained.
+
+Deterministic native driver adapters exercise the connection and statement
+orchestration, and a real closed local TCP port exercises SQL Server I/O failure.
+Live database protocols, TLS/authentication, sibling engines and a connected
+`dbmanager` integration were not exercised. Adapter ownership, cancellation and
+stream contracts are documented in [`dbconn/README.md`](dbconn/README.md).
+
+Reproduce with writable `TMPDIR` and `VMODULES` directories:
+
+```sh
+python3 scripts/check_rust_ports.py --v /path/to/v \
+  --vflags='-cc gcc -no-parallel' --mode all --modules dbconn
+python3 dbconn/generate_mapping.py --check
+python3 scripts/audit_rust_ports.py
+```
+
+The registered report is written to ignored
+`bin/rust_ports/all_dbconn_results.json`; the module README records the
+sanitizer command.
+
 ## Rank 21
 
 The filesystem watcher passed its complete registered gate on Linux with

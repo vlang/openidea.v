@@ -1,0 +1,12 @@
+module main
+
+import dbconn
+import time
+
+fn main() {
+	statement := 'SELECT value'
+	fetched := dbconn.Fetched{ rows: [[dbconn.text_cell('owned value')]] }
+	result := dbconn.query_result(&statement, fetched, time.sys_mono_now())
+	println(result.rows.len)
+	println(fetched.rows.len)
+}

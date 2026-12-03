@@ -1,0 +1,22 @@
+module main
+
+import dbconn
+import time
+
+fn main() {
+	statement := 'SELECT value'
+	fetched := dbconn.Fetched{ columns: [dbconn.ResultColumn{ name: 'value', type_name: 'TEXT' }], rows: [[dbconn.text_cell('a😀b')]] }
+	mut result := dbconn.query_result(&statement, fetched, time.sys_mono_now())
+	mut independent := result.clone()
+	result.cap_cells(2)
+	assert result.rows[0][0].text == 'a'
+	assert independent.rows[0][0].text == 'a😀b'
+	independent.cap_cells(3)
+	assert independent.rows[0][0].text == 'a😀'
+	mut token := dbconn.new_cancellation_token()
+	mut retained := token.clone()
+	token.cancel()
+	token.drop()
+	assert retained.is_cancelled()
+	retained.drop()
+}

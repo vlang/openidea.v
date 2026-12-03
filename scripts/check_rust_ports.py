@@ -44,6 +44,7 @@ MODULES = (
     "vfswatch",
     "vcswrite",
     "sdkhost",
+    "dbconn",
     "dbsql",
     "gradlemodel",
     "childprocess",
@@ -75,6 +76,7 @@ OWNERSHIP_PREFIXES = {
     "vfswatch": "vfswatch",
     "vcswrite": "vcswrite",
     "sdkhost": "sdkhost",
+    "dbconn": "dbconn",
     "dbsql": "dbsql",
     "gradlemodel": "gradlemodel",
     "childprocess": "childprocess",
@@ -86,6 +88,8 @@ OWNERSHIP_PREFIXES = {
     "javacbuild": "javacbuild",
 }
 NEGATIVE = {
+    "dbconn_moved_result": ("use of moved value", "`fetched`"),
+    "dbconn_without_ownership": ("dbconn requires v -ownership",),
     "vcswrite_moved_repository": ("use of moved value", "`repository`"),
     "vcswrite_without_ownership": ("vcswrite requires v -ownership",),
     "vfswatch_moved_path": ("use of moved value", "`path`"),

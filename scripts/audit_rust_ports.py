@@ -45,6 +45,7 @@ SOURCES = (
     ("vfswatch", 21, "crates/ide-vfs/src/watch.rs", "reference/ide_vfs_watch.rs"),
     ("vcswrite", 22, "crates/ide-vcs/src/write.rs", "reference/ide_vcs_write.rs"),
     ("sdkhost", 24, "sdk/rust/openidea-plugin/src/host.rs", "reference/openidea_plugin_host.rs"),
+    ("dbconn", 26, "crates/ide-db/src/conn.rs", "reference/ide_db_conn.rs"),
     ("dbsql", 36, "crates/ide-db/src/sql.rs", "reference/ide_db_sql.rs"),
     ("lspconvert", 57, "crates/ide-lsp/src/convert.rs", "reference/ide_lsp_convert.rs"),
     ("gradlemodel", 60, "crates/ide-build/src/gradle.rs", "reference/ide_build_gradle.rs"),
