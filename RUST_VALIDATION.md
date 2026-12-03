@@ -50,6 +50,57 @@ The registered report is written to ignored
 `bin/rust_ports/all_dbconn_results.json`; the module README records the
 sanitizer command.
 
+## Rank 27
+
+The Java language-server extension port passed its complete registered gate on
+Linux with unmodified V 0.5.2 at `675daad7e308485b49b6dee6b499df8dc628dcc0`, GCC,
+and `-ownership -no-skip-unused -no-parallel`. Production checking, the full
+native build, smoke program, both runtime suites and the positive ownership
+fixture passed. Both negative fixtures produced only their intended moved-root
+and missing-ownership diagnostics.
+
+The 28-test settings/filesystem suite and nine-test orchestration suite also
+passed with `-gc none`, GCC AddressSanitizer and
+`ASAN_OPTIONS=detect_leaks=0:halt_on_error=1`. All four final sanitizer build/run
+logs were empty; leak freedom is not established. An owning-field self-update
+in a scripted server fixture was replaced with explicit owned clones before
+the final orchestration run. No compiler modifications or ownership exceptions
+were required.
+
+Coverage includes the embedded source cases, real temporary paths and symlinks,
+Java configuration and redirected Eclipse metadata, diagnostic dependency
+scoping, lock reuse, failed preparation and guard restoration, one-time missing
+output rebuilds, retained classpaths after failed refresh, cancellation and
+build-error precedence, scoped build-status correction, actual archive-symbol
+handles, and debug-setting failures. Numeric JSON regressions cover integral
+decoder values, and error parsing covers an empty unresolved-plugin cause.
+
+Mapping freshness, native formatting and the complete registered source audit
+passed. All 81 functions, 24 non-module declarations and 146 comments are
+accounted for. The two short asynchronous entry points are mapped together
+with their complete workers and reviewed ownership/delegation notes. Four
+explicit imported boundaries supply the live LSP manager/transport and sibling
+services; none substitutes for an omitted selected-source body.
+
+Protocol tests use a typed scripted host. They do not establish a live JDTLS
+JVM session or automatic integration with `lspmanager`. The host's shared locks,
+cancellation, deadlines and effective-configuration obligations are documented
+in [`jdtls/README.md`](jdtls/README.md). The exact pinned Rust snapshot and
+unchanged `top100.txt` are retained.
+
+Reproduce with writable `TMPDIR` and `VMODULES` directories:
+
+```sh
+python3 scripts/check_rust_ports.py --v /path/to/v \
+  --vflags='-cc gcc -no-parallel' --mode all --modules jdtls
+python3 scripts/generate_jdtls_mapping.py --check
+python3 scripts/audit_rust_ports.py
+```
+
+The registered report is written to ignored
+`bin/rust_ports/all_jdtls_results.json`; the module README records the
+sanitizer commands.
+
 ## Rank 21
 
 The filesystem watcher passed its complete registered gate on Linux with

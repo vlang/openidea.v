@@ -1,17 +1,17 @@
 # OpenIDEA in V
 
-This repository translates 34 selected files in the size-ranked Rust/TypeScript sources of
+This repository translates 35 selected files in the size-ranked Rust/TypeScript sources of
 [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) at commit
 [`37e2e250e935cbf0f8db9d00535bae027d5045f3`](https://github.com/l0ng-ai/openidea/commit/37e2e250e935cbf0f8db9d00535bae027d5045f3)
 to native V. The exact selected sources and ranks are listed below.
 
-Together they contain 106,354 source lines. Their native modules are
+Together they contain 108,295 source lines. Their native modules are
 `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
 `vcscommands`, `coresettings`, `dapmanager`, `tomcatrun`, `vcsrepo`, `dbmanager`,
-`vfswatch`, `vcswrite`, `sdkhost`, `dbconn`, `dbsql`, `gradlemodel`, `childprocess`,
-`languageregistry`, `runimport`, `toolregistry`, `gitcli`, `pluginsandbox`,
-`javacbuild`.
+`vfswatch`, `vcswrite`, `sdkhost`, `dbconn`, `jdtls`, `dbsql`, `gradlemodel`,
+`childprocess`, `languageregistry`, `runimport`, `toolregistry`, `gitcli`,
+`pluginsandbox`, `javacbuild`.
 All require `v -ownership`. Browser-only WebKit/WebView2 setup from rank 7
 is explicitly excluded under the native `ui2` requirement; its original comments
 remain in the audit. Imported modules that have not been ported have explicit
@@ -57,6 +57,7 @@ harnesses. The pinned checkout has **2,886 eligible files** after excluding
 | 22 | 108,916 | 2,622 | `crates/ide-vcs/src/write.rs` |
 | 24 | 98,150 | 2,424 | `sdk/rust/openidea-plugin/src/host.rs` |
 | 26 | 92,295 | 2,202 | `crates/ide-db/src/conn.rs` |
+| 27 | 91,685 | 1,941 | `crates/ide-lsp/src/jdtls.rs` |
 | 36 | 84,912 | 1,568 | `crates/ide-db/src/sql.rs` |
 | 57 | 72,606 | 1,746 | `crates/ide-lsp/src/convert.rs` |
 | 60 | 71,467 | 1,751 | `crates/ide-build/src/gradle.rs` |
@@ -118,6 +119,7 @@ for repeatable generation and independent audits.
 | `vcswrite/` | Index and commit writes, partial selections, branch receipts, blame, merge/rebase, stash and push coordination from rank 22 |
 | `sdkhost/` | Plugin-facing SDK host APIs, typed ABI conversions, editor selection retries, settings, resource ownership and stream transfer from rank 24 |
 | `dbconn/` | Connection setup and pooling, paged row decoding, cancellation, session context and transaction coordination from rank 26 |
+| `jdtls/` | Java server configuration, launch classpaths, build coordination, diagnostic scoping and debugger setup from rank 27 |
 | `dbsql/` | Dialect-specific database catalog queries, completion, pagination, row edits and DDL from rank 36 |
 | `gradlemodel/` | Gradle build discovery, project linkage, script parsing and sync model data from rank 60 |
 | `childprocess/` | Child environments, executable detection, Unix process groups and Windows process trees and jobs from rank 65 |
@@ -153,9 +155,9 @@ The completed ports at ranks 13, 14, 15 add 359 named functions and
 functions and 354 comments. Ranks 75 and 89 add 148 functions and 242 comments.
 Ranks 57 and 87 add 180 functions and 193 comments. Ranks 16, 19 and 20 add 368
 functions and 675 comments. Ranks 21, 22 and 24 add 560 function bodies and 745 comments.
-Rank 26 adds 109 function bodies and 115 comments.
+Ranks 26, 27 add 190 function bodies and 261 comments.
 The Rust inventory contains
-**4,400 named functions/signatures and 7,210 comments**.
+**4,481 named functions/signatures and 7,356 comments**.
 Twelve browser-only functions/tests
 from rank 7 are documented UI exclusions; they are not counted as translated
 bodies. Four WebKit-only helper declarations are excluded on the same basis.

@@ -1,0 +1,10 @@
+module main
+
+import jdtls
+
+fn main() {
+	root := '/project'.to_owned()
+	mut manager := jdtls.new_manager(root, jdtls.MissingHost{})
+	defer { manager.drop() }
+	println(root)
+}

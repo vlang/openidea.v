@@ -1,0 +1,26 @@
+module main
+
+import jdtls
+import x.json2
+
+fn consume(classpath jdtls.JavaClasspath) { assert classpath.class_paths.len == 1 }
+
+fn main() {
+	root := '/project'.to_owned()
+	mut manager := jdtls.new_manager(root.clone(), jdtls.MissingHost{})
+	defer { manager.drop() }
+	mut peer := manager.clone()
+	defer { peer.drop() }
+	value := json2.decode[json2.Any]('{"classpaths":["/project/target/classes"]}') or { panic(err) }
+	classpath := jdtls.parse_classpaths(&value)
+	consume(classpath.clone())
+	assert classpath.class_paths == ['/project/target/classes']
+	mut cancel := jdtls.new_cancellation_token()
+	defer { cancel.drop() }
+	mut token_peer := cancel.clone()
+	defer { token_peer.drop() }
+	token_peer.cancel()
+	assert cancel.is_cancelled()
+	peer.jdtls(&root, &cancel) or { assert err.msg() == 'operation cancelled'; return }
+	assert false
+}

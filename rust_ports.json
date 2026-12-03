@@ -126799,6 +126799,3218 @@
       ]
     },
     {
+      "module": "jdtls",
+      "rank": 27,
+      "source": "crates/ide-lsp/src/jdtls.rs",
+      "snapshot": "reference/ide_lsp_jdtls.rs",
+      "bytes": 91685,
+      "lines": 1941,
+      "sha256": "ba652fb7d541c25401d41a17ee422bc7b234e5fa023732a7d9011d9cdb6fee65",
+      "summary": {
+        "functions": 81,
+        "function_bodies": 81,
+        "abstract_functions": 0,
+        "test_functions": 27,
+        "production_functions": 54,
+        "nested_functions": 0,
+        "comments": 146,
+        "declarations": {
+          "const": 18,
+          "enum": 1,
+          "mod": 13,
+          "struct": 5
+        }
+      },
+      "functions": [
+        {
+          "id": "L64:configure_source_paths",
+          "name": "configure_source_paths",
+          "line": 64,
+          "end_line": 73,
+          "has_body": true,
+          "signature": "pub fn configure_source_paths(cfg: &mut ide_language::LanguageServerConfig, paths: Option<Vec<String>>)",
+          "body_sha256": "c5521a3c35cb3565ac4da0482c73ef3d2264bb6b3a95b34eabe30b177e2ba396",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "configure_source_paths",
+          "is_test": false
+        },
+        {
+          "id": "L77:configure_project_structure",
+          "name": "configure_project_structure",
+          "line": 77,
+          "end_line": 182,
+          "has_body": true,
+          "signature": "pub fn configure_project_structure(\n    cfg: &mut ide_language::LanguageServerConfig,\n    root: &Path,\n    server_root: &Path,\n    structure: &ide_core::settings::ProjectStructureSettings,\n)",
+          "body_sha256": "4250ac1685c859a20b32747ded766bec84693fff891bf6a8ea3aa2eac958ed7d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "configure_project_structure",
+          "is_test": false
+        },
+        {
+          "id": "L184:source_paths_removed",
+          "name": "source_paths_removed",
+          "line": 184,
+          "end_line": 191,
+          "has_body": true,
+          "signature": "pub(crate) fn source_paths_removed(\n    current: &ide_language::LanguageServerConfig,\n    next: &ide_language::LanguageServerConfig,\n) -> bool",
+          "body_sha256": "e2cacebf0c43f53f72ac3b1b415d97d9f83396917cbd49a75f8d6bfbec04decb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "source_paths_removed",
+          "is_test": false
+        },
+        {
+          "id": "L193:source_trigger",
+          "name": "source_trigger",
+          "line": 193,
+          "end_line": 211,
+          "has_body": true,
+          "signature": "pub(crate) fn source_trigger(root: &Path, paths: &[Value]) -> Option<PathBuf>",
+          "body_sha256": "7e975894f1698bf53a31e298e07d69e25db11054f4089b918359ec746bcca2d3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "source_trigger",
+          "is_test": false
+        },
+        {
+          "id": "L213:compiler_defaults",
+          "name": "compiler_defaults",
+          "line": 213,
+          "end_line": 244,
+          "has_body": true,
+          "signature": "fn compiler_defaults(cfg: &ide_language::LanguageServerConfig) -> Value",
+          "body_sha256": "7f19eb6909bbb5acf3df1cea75de736e5f29c750b98859b74d4da546ac7ea15d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "compiler_defaults",
+          "is_test": false
+        },
+        {
+          "id": "L246:cache_owned_maven_settings",
+          "name": "cache_owned_maven_settings",
+          "line": 246,
+          "end_line": 248,
+          "has_body": true,
+          "signature": "fn cache_owned_maven_settings(root: &Path) -> bool",
+          "body_sha256": "38e6c6268e7945234b0ae5f2840bc94e9a7872acce66ae65c4456ae621498e44",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "cache_owned_maven_settings",
+          "is_test": false
+        },
+        {
+          "id": "L250:project_path",
+          "name": "project_path",
+          "line": 250,
+          "end_line": 257,
+          "has_body": true,
+          "signature": "fn project_path(uri: &str) -> Option<PathBuf>",
+          "body_sha256": "d31567d0061128f9e5ba0ad283c1411b995a8d919468a1702d298ecd75d463e5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "project_path",
+          "is_test": false
+        },
+        {
+          "id": "L271:from_code",
+          "name": "from_code",
+          "line": 271,
+          "end_line": 278,
+          "has_body": true,
+          "signature": "pub fn from_code(code: i64) -> Self",
+          "body_sha256": "cfbd9306cbffd038166d1722f8780a94a3da883afab583467390aef1ec9c70bd",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "JavaBuildStatus",
+              "line": 270,
+              "trait": null
+            }
+          ],
+          "qualified_name": "JavaBuildStatus::from_code",
+          "is_test": false
+        },
+        {
+          "id": "L336:drop",
+          "name": "drop",
+          "line": 336,
+          "end_line": 342,
+          "has_body": true,
+          "signature": "fn drop(&mut self)",
+          "body_sha256": "6364505a724f0f6ac611761ef4478ad3f868350af53701e252294747e43fd489",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "JavaExternalBuild",
+              "line": 335,
+              "trait": "Drop"
+            }
+          ],
+          "qualified_name": "JavaExternalBuild::drop",
+          "is_test": false
+        },
+        {
+          "id": "L357:launch_message",
+          "name": "launch_message",
+          "line": 357,
+          "end_line": 364,
+          "has_body": true,
+          "signature": "fn launch_message(message: &str) -> String",
+          "body_sha256": "428c92094803d25309a0c11219e24e28ac6e18907a2ae72ee38872b1092b0fb8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "launch_message",
+          "is_test": false
+        },
+        {
+          "id": "L367:compile_errors",
+          "name": "compile_errors",
+          "line": 367,
+          "end_line": 385,
+          "has_body": true,
+          "signature": "pub fn compile_errors(\n    diagnostics: Vec<(PathBuf, lsp_types::Diagnostic)>,\n    limit: usize,\n) -> (Vec<JavaCompileError>, u32)",
+          "body_sha256": "51d0a7ada6cf1574a3dc2bb60348a86f368a592cd391f70f4adc56284b3e790a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "compile_errors",
+          "is_test": false
+        },
+        {
+          "id": "L387:launch_path",
+          "name": "launch_path",
+          "line": 387,
+          "end_line": 397,
+          "has_body": true,
+          "signature": "fn launch_path(path: &Path) -> PathBuf",
+          "body_sha256": "ea58bef7485354161a72848b042b76a3ed005b857b615e3934ba0b2aa10eb052",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "launch_path",
+          "is_test": false
+        },
+        {
+          "id": "L409:new",
+          "name": "new",
+          "line": 409,
+          "end_line": 471,
+          "has_body": true,
+          "signature": "fn new(module: &Path, test: bool, cp: Option<&JavaClasspath>) -> Self",
+          "body_sha256": "603c2d1aaa8c9ee8b657b6732f64e4caf240d4d294db3bc9aa2bb29b85b49f01",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LaunchScope",
+              "line": 408,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LaunchScope::new",
+          "is_test": false
+        },
+        {
+          "id": "L473:includes",
+          "name": "includes",
+          "line": 473,
+          "end_line": 485,
+          "has_body": true,
+          "signature": "fn includes(&self, path: &Path) -> bool",
+          "body_sha256": "da3ce6797514cc473b5bd8e0f5c9f58141a6c4457d14ceb0e01f85061d640773",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LaunchScope",
+              "line": 408,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LaunchScope::includes",
+          "is_test": false
+        },
+        {
+          "id": "L489:launch_compile_errors",
+          "name": "launch_compile_errors",
+          "line": 489,
+          "end_line": 494,
+          "has_body": true,
+          "signature": "fn launch_compile_errors(\n    scope: &LaunchScope,\n    diagnostics: Vec<(PathBuf, lsp_types::Diagnostic)>,\n) -> (Vec<JavaCompileError>, u32)",
+          "body_sha256": "4f8a3e7e418ced6b5e737803bbb6fe762866f1c73bc26e75b4dac22c8360ff7d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "launch_compile_errors",
+          "is_test": false
+        },
+        {
+          "id": "L497:parse_classpaths",
+          "name": "parse_classpaths",
+          "line": 497,
+          "end_line": 512,
+          "has_body": true,
+          "signature": "pub fn parse_classpaths(v: &Value) -> JavaClasspath",
+          "body_sha256": "a5c3bfd74ed4d59b634b744e68cc4083651b35367cb4d6303ca05db46dea3392",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_classpaths",
+          "is_test": false
+        },
+        {
+          "id": "L516:missing_outputs",
+          "name": "missing_outputs",
+          "line": 516,
+          "end_line": 523,
+          "has_body": true,
+          "signature": "fn missing_outputs(cp: &JavaClasspath, project_root: &Path) -> Vec<PathBuf>",
+          "body_sha256": "f10daf243e85ec85dfb76c3fba77b9e6b142ec7a19ab9a73783345f35533f72a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "missing_outputs",
+          "is_test": false
+        },
+        {
+          "id": "L526:parse_port",
+          "name": "parse_port",
+          "line": 526,
+          "end_line": 528,
+          "has_body": true,
+          "signature": "pub fn parse_port(v: &Value) -> Option<u16>",
+          "body_sha256": "72755519cb2232b1550bee38e8371b0a9282a9b52b4dee349efd4e85587e5ffa",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_port",
+          "is_test": false
+        },
+        {
+          "id": "L531:parse_vm_location",
+          "name": "parse_vm_location",
+          "line": 531,
+          "end_line": 533,
+          "has_body": true,
+          "signature": "pub fn parse_vm_location(v: &Value) -> Option<PathBuf>",
+          "body_sha256": "9c8e8c9313b79cc7182861dd4fdd5d7670e670225b6c3f874d8b83b27bf70c78",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_vm_location",
+          "is_test": false
+        },
+        {
+          "id": "L536:not_imported",
+          "name": "not_imported",
+          "line": 536,
+          "end_line": 542,
+          "has_body": true,
+          "signature": "fn not_imported(e: &IdeError) -> bool",
+          "body_sha256": "cf140f1fdfd3e413e6094902aa96c49b6aced47c466479ae11cb7d3425fe3976",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "not_imported",
+          "is_test": false
+        },
+        {
+          "id": "L550:build_file_errors",
+          "name": "build_file_errors",
+          "line": 550,
+          "end_line": 567,
+          "has_body": true,
+          "signature": "fn build_file_errors(diagnostics: &[(PathBuf, lsp_types::Diagnostic)], root: &Path, module: &Path) -> Vec<String>",
+          "body_sha256": "a9cec24b754f40fab6cef902f9cc87e3a692d39efc125ace974d2b8f3df2ef1e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "build_file_errors",
+          "is_test": false
+        },
+        {
+          "id": "L570:missing_bundle",
+          "name": "missing_bundle",
+          "line": 570,
+          "end_line": 573,
+          "has_body": true,
+          "signature": "fn missing_bundle(e: &IdeError) -> bool",
+          "body_sha256": "2d911d12313d436da2bcab95c6f6a735f5881902fb13b648c6f91d89ea67b2ba",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "missing_bundle",
+          "is_test": false
+        },
+        {
+          "id": "L576:cancellable_wait",
+          "name": "cancellable_wait",
+          "line": 576,
+          "end_line": 585,
+          "has_body": true,
+          "signature": "pub(crate) async fn cancellable_wait<T>(\n    cancel: &CancellationToken,\n    wait: impl std::future::Future<Output = T>,\n) -> IdeResult<T>",
+          "body_sha256": "a27470c624a29ef43441832211ee99a87bf2ba00ef5695541bcf6abc5f03a0f2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "cancellable_wait",
+          "is_test": false
+        },
+        {
+          "id": "L590:java_configure_compiler",
+          "name": "java_configure_compiler",
+          "line": 590,
+          "end_line": 626,
+          "has_body": true,
+          "signature": "async fn java_configure_compiler(&self, server: &Server, run: &Running) -> IdeResult<bool>",
+          "body_sha256": "66d2976c73975ef4b0f70d0e172cf259be047ef487c28690e7210416e0b8adee",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::java_configure_compiler",
+          "is_test": false
+        },
+        {
+          "id": "L630:prewarm_java_configuration",
+          "name": "prewarm_java_configuration",
+          "line": 630,
+          "end_line": 656,
+          "has_body": true,
+          "signature": "pub fn prewarm_java_configuration(self: &Arc<Self>)",
+          "body_sha256": "8d80e2a4fc43ae590cca783fee910442d81c4c4d94332a113b30d28bd9e63f19",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::prewarm_java_configuration",
+          "is_test": false
+        },
+        {
+          "id": "L658:java_import_ready",
+          "name": "java_import_ready",
+          "line": 658,
+          "end_line": 692,
+          "has_body": true,
+          "signature": "pub(crate) fn java_import_ready(self: &Arc<Self>, server: Arc<Server>, generation: u64)",
+          "body_sha256": "fc66bae8e7e739fbdc8c11a3922c3557c86e662a9c97c69e2c3a9dc19319ca7a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::java_import_ready",
+          "is_test": false
+        },
+        {
+          "id": "L699:java_projects_updated",
+          "name": "java_projects_updated",
+          "line": 699,
+          "end_line": 729,
+          "has_body": true,
+          "signature": "pub(crate) fn java_projects_updated(self: &Arc<Self>, server: Arc<Server>, generation: u64)",
+          "body_sha256": "ad1d7fbafb96f43897020bf1d2ba7cad29c302aeca0c5ed20d8732a485233c46",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::java_projects_updated",
+          "is_test": false
+        },
+        {
+          "id": "L734:sync_maven_generated_sources",
+          "name": "sync_maven_generated_sources",
+          "line": 734,
+          "end_line": 747,
+          "has_body": true,
+          "signature": "pub async fn sync_maven_generated_sources(&self, root: &Path)",
+          "body_sha256": "0636bf9916090e216bd7795152eff8fd61374ba012853a08a86d686c343f8ca1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::sync_maven_generated_sources",
+          "is_test": false
+        },
+        {
+          "id": "L749:sync_generated_sources",
+          "name": "sync_generated_sources",
+          "line": 749,
+          "end_line": 772,
+          "has_body": true,
+          "signature": "async fn sync_generated_sources(&self, server: &Arc<Server>, run: &Running)",
+          "body_sha256": "359949cfee792f19b6814a29222d8dbcf7a0aa5600ad9654924cf6a1cbdfdb6c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::sync_generated_sources",
+          "is_test": false
+        },
+        {
+          "id": "L776:jdtls",
+          "name": "jdtls",
+          "line": 776,
+          "end_line": 823,
+          "has_body": true,
+          "signature": "async fn jdtls(&self, path: &Path, cancel: &CancellationToken) -> IdeResult<(Arc<Server>, Running)>",
+          "body_sha256": "61466062c5bbbc6f37d46e90caeeeb1b4159bae629fe33536e37cdb5f244aaa8",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::jdtls",
+          "is_test": false
+        },
+        {
+          "id": "L825:jdtls_request",
+          "name": "jdtls_request",
+          "line": 825,
+          "end_line": 856,
+          "has_body": true,
+          "signature": "async fn jdtls_request(\n        &self,\n        path: &Path,\n        method: &str,\n        params: Value,\n        timeout: Duration,\n        cancel: &CancellationToken,\n    ) -> IdeResult<Value>",
+          "body_sha256": "64d0cf2c60658fe8c2c4a48b07b8f953bb2e99c1e60589e55340e71fb6e5791c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::jdtls_request",
+          "is_test": false
+        },
+        {
+          "id": "L859:jdtls_command",
+          "name": "jdtls_command",
+          "line": 859,
+          "end_line": 861,
+          "has_body": true,
+          "signature": "pub async fn jdtls_command(&self, path: &Path, command: &str, arguments: Vec<Value>) -> IdeResult<Value>",
+          "body_sha256": "6f80103eaaed75222c4a9e8f21988576c0d167421355c188a30521eb1e72f823",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::jdtls_command",
+          "is_test": false
+        },
+        {
+          "id": "L864:jdtls_command_cancellable",
+          "name": "jdtls_command_cancellable",
+          "line": 864,
+          "end_line": 879,
+          "has_body": true,
+          "signature": "pub async fn jdtls_command_cancellable(\n        &self,\n        path: &Path,\n        command: &str,\n        arguments: Vec<Value>,\n        cancel: &CancellationToken,\n    ) -> IdeResult<Value>",
+          "body_sha256": "dbaacb3d13797cf1e63fa5ccec399aacc809bc0d11a26fe43f21ada165878f83",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::jdtls_command_cancellable",
+          "is_test": false
+        },
+        {
+          "id": "L882:jdtls_project_command",
+          "name": "jdtls_project_command",
+          "line": 882,
+          "end_line": 903,
+          "has_body": true,
+          "signature": "async fn jdtls_project_command(\n        &self,\n        path: &Path,\n        command: &str,\n        arguments: Vec<Value>,\n        cancel: &CancellationToken,\n    ) -> IdeResult<Value>",
+          "body_sha256": "41b748cbbad982b7d36265b585c27e6bed768bfa7dd904d98ba758afbef3e403",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::jdtls_project_command",
+          "is_test": false
+        },
+        {
+          "id": "L906:unconfigured_module",
+          "name": "unconfigured_module",
+          "line": 906,
+          "end_line": 914,
+          "has_body": true,
+          "signature": "async fn unconfigured_module(&self, path: &Path, cancel: &CancellationToken) -> IdeResult<Option<IdeError>>",
+          "body_sha256": "1b3dde617109553bdd3c5b45cc63c3ed307e66e4e6ba3288b7f1606284d80957",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::unconfigured_module",
+          "is_test": false
+        },
+        {
+          "id": "L916:running_java_projects",
+          "name": "running_java_projects",
+          "line": 916,
+          "end_line": 928,
+          "has_body": true,
+          "signature": "fn running_java_projects<'a>(&self, files: &'a [PathBuf]) -> Vec<(Running, Vec<&'a Path>)>",
+          "body_sha256": "72e52b9841dabb62d7e78bdecfe989ef479833722fa77f4122a91b81f3c75714",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::running_java_projects",
+          "is_test": false
+        },
+        {
+          "id": "L932:java_update_project_configs",
+          "name": "java_update_project_configs",
+          "line": 932,
+          "end_line": 963,
+          "has_body": true,
+          "signature": "pub async fn java_update_project_configs(\n        &self,\n        files: &[PathBuf],\n        wait: Option<&CancellationToken>,\n    ) -> IdeResult<()>",
+          "body_sha256": "c16ac47a720978fcb8b4282bdf214e3731725ea1f6f989355dae6313cb70ffe9",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::java_update_project_configs",
+          "is_test": false
+        },
+        {
+          "id": "L966:java_refresh_archives",
+          "name": "java_refresh_archives",
+          "line": 966,
+          "end_line": 975,
+          "has_body": true,
+          "signature": "pub async fn java_refresh_archives(&self, files: &[PathBuf], archives: &HashSet<PathBuf>) -> IdeResult<()>",
+          "body_sha256": "319d3d04e69facf40635adb00e5ca7c5e82cb24276af684272472e82809ab9e4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::java_refresh_archives",
+          "is_test": false
+        },
+        {
+          "id": "L980:java_external_build",
+          "name": "java_external_build",
+          "line": 980,
+          "end_line": 992,
+          "has_body": true,
+          "signature": "pub async fn java_external_build(&self, path: &Path, cancel: &CancellationToken) -> IdeResult<JavaExternalBuild>",
+          "body_sha256": "4645a02fed1630d77843ad52554bbd278b1aa445ea2e57a1e1d2bb16ab11d9f0",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::java_external_build",
+          "is_test": false
+        },
+        {
+          "id": "L997:java_build",
+          "name": "java_build",
+          "line": 997,
+          "end_line": 1011,
+          "has_body": true,
+          "signature": "pub async fn java_build(&self, path: &Path, full: bool, cancel: &CancellationToken) -> IdeResult<JavaBuildStatus>",
+          "body_sha256": "5a652d0b182c532a72c6a85137460e7fbbecc62dfc0293a72dc3447fd332411d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::java_build",
+          "is_test": false
+        },
+        {
+          "id": "L1014:java_classpath",
+          "name": "java_classpath",
+          "line": 1014,
+          "end_line": 1026,
+          "has_body": true,
+          "signature": "pub async fn java_classpath(\n        &self,\n        path: &Path,\n        test: bool,\n        cancel: &CancellationToken,\n    ) -> IdeResult<JavaClasspath>",
+          "body_sha256": "1907aec61cdab39c3932d23c8590e56a402dd75ce1413d54c110064382bc8b7b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::java_classpath",
+          "is_test": false
+        },
+        {
+          "id": "L1029:java_vm_location",
+          "name": "java_vm_location",
+          "line": 1029,
+          "end_line": 1040,
+          "has_body": true,
+          "signature": "pub async fn java_vm_location(&self, path: &Path, cancel: &CancellationToken) -> IdeResult<Option<PathBuf>>",
+          "body_sha256": "648afab930cf2e101940e7607e7a1604964660dabfa570f7eb0cc7c6d79b7580",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::java_vm_location",
+          "is_test": false
+        },
+        {
+          "id": "L1046:java_launch",
+          "name": "java_launch",
+          "line": 1046,
+          "end_line": 1165,
+          "has_body": true,
+          "signature": "pub async fn java_launch(\n        &self,\n        module: &Path,\n        test: bool,\n        build: bool,\n        full_build: bool,\n        build_lock_held: bool,\n        cancel: &CancellationToken,\n    ) -> IdeResult<JavaLaunchInfo>",
+          "body_sha256": "30825ec5336392ce2970eba960faf76c58f7208b0795db36ee917d752260831e",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::java_launch",
+          "is_test": false
+        },
+        {
+          "id": "L1168:java_compile_errors",
+          "name": "java_compile_errors",
+          "line": 1168,
+          "end_line": 1181,
+          "has_body": true,
+          "signature": "async fn java_compile_errors(&self, module: &Path, scope: LaunchScope) -> IdeResult<(Vec<JavaCompileError>, u32)>",
+          "body_sha256": "5024d51ccda7da1bc08331efd4bdc7872075f11b1fd550afe49c9bcc02bb1e7b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::java_compile_errors",
+          "is_test": false
+        },
+        {
+          "id": "L1185:archive_class",
+          "name": "archive_class",
+          "line": 1185,
+          "end_line": 1205,
+          "has_body": true,
+          "signature": "pub(crate) async fn archive_class(&self, jar: PathBuf, entry: String, any_archive: bool) -> IdeResult<String>",
+          "body_sha256": "6e832c282a30b95682406bbccd421ae2e445a83e10158adfbb961846c34a13cd",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::archive_class",
+          "is_test": false
+        },
+        {
+          "id": "L1211:java_class_file",
+          "name": "java_class_file",
+          "line": 1211,
+          "end_line": 1219,
+          "has_body": true,
+          "signature": "pub async fn java_class_file(&self, path: &Path, archive: Option<(PathBuf, String)>) -> IdeResult<String>",
+          "body_sha256": "5511c2a6625cc4ca8d1ef8752d4804373b4aa38f6b377446c3d270dce914fcc1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::java_class_file",
+          "is_test": false
+        },
+        {
+          "id": "L1222:java_debug_server",
+          "name": "java_debug_server",
+          "line": 1222,
+          "end_line": 1245,
+          "has_body": true,
+          "signature": "pub async fn java_debug_server(&self, path: &Path) -> IdeResult<u16>",
+          "body_sha256": "09abefea84f06492b596d86cc6813d352d07a3e3804d8aec992fd61b6f9fb0b8",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::java_debug_server",
+          "is_test": false
+        },
+        {
+          "id": "L1248:java_debug_server_module",
+          "name": "java_debug_server_module",
+          "line": 1248,
+          "end_line": 1250,
+          "has_body": true,
+          "signature": "pub fn java_debug_server_module(&self, port: u16) -> Option<PathBuf>",
+          "body_sha256": "50d1ffbf8c9f6e633b3d21978a8e32f7d8f1a5eedb30886fc796a174b952c9fc",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::java_debug_server_module",
+          "is_test": false
+        },
+        {
+          "id": "L1256:unresolved_build_plugin",
+          "name": "unresolved_build_plugin",
+          "line": 1256,
+          "end_line": 1264,
+          "has_body": true,
+          "signature": "fn unresolved_build_plugin(message: &str) -> Option<&str>",
+          "body_sha256": "08666159b5d383a825acadb61370f916ef4595edcffc00df3a0c44dfdc972485",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "unresolved_build_plugin",
+          "is_test": false
+        },
+        {
+          "id": "L1272:build_plan_failure",
+          "name": "build_plan_failure",
+          "line": 1272,
+          "end_line": 1289,
+          "has_body": true,
+          "signature": "pub(crate) fn build_plan_failure(\n    path: &Path,\n    root: &Path,\n    diagnostics: &[lsp_types::Diagnostic],\n) -> Option<(String, String)>",
+          "body_sha256": "d30743fa9ccf6952c60d483dbe3ddb30770b783cce471263be65ba1b6015dad9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "build_plan_failure",
+          "is_test": false
+        },
+        {
+          "id": "L1293:logged_build_plan_failure",
+          "name": "logged_build_plan_failure",
+          "line": 1293,
+          "end_line": 1299,
+          "has_body": true,
+          "signature": "pub(crate) fn logged_build_plan_failure(message: &str) -> Option<(String, String)>",
+          "body_sha256": "b2578628b006e9f34c38056a3aa1e47a337f1157001a1c6f565de0e499389bdb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "logged_build_plan_failure",
+          "is_test": false
+        },
+        {
+          "id": "L1308:gradle_sync_failure",
+          "name": "gradle_sync_failure",
+          "line": 1308,
+          "end_line": 1338,
+          "has_body": true,
+          "signature": "pub(crate) fn gradle_sync_failure(message: &str) -> Option<(String, String)>",
+          "body_sha256": "63557db8082c248b31246a4e662e8e7cb1d2c7347a1ceb22fcf3b599a8da1323",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "gradle_sync_failure",
+          "is_test": false
+        },
+        {
+          "id": "L1344:report_gradle_sync_failure",
+          "name": "report_gradle_sync_failure",
+          "line": 1344,
+          "end_line": 1359,
+          "has_body": true,
+          "signature": "pub(crate) fn report_gradle_sync_failure(&self, (project, body): (String, String))",
+          "body_sha256": "b8a5c4dae7600d460930ef3c26799d13bd1dd5fb71a034e14397ee65acbcfd18",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 1340,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::report_gradle_sync_failure",
+          "is_test": false
+        },
+        {
+          "id": "L1363:report_import_failure",
+          "name": "report_import_failure",
+          "line": 1363,
+          "end_line": 1375,
+          "has_body": true,
+          "signature": "pub(crate) fn report_import_failure(&self, root: PathBuf, message: String)",
+          "body_sha256": "2d15f3dd4acbfe31502768f584ec4a77bbf7300ce52552d22a237c1bdd65464c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 1340,
+              "trait": null
+            }
+          ],
+          "qualified_name": "LspManager::report_import_failure",
+          "is_test": false
+        },
+        {
+          "id": "L1382:java_config",
+          "name": "java_config",
+          "line": 1382,
+          "end_line": 1386,
+          "has_body": true,
+          "signature": "fn java_config() -> ide_language::LanguageServerConfig",
+          "body_sha256": "bcd8d0f312f888eb86f8b5774bd663e72bf37c569148c0d17aad9c588d586cd2",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::java_config",
+          "is_test": true
+        },
+        {
+          "id": "L1389:a_module_without_java_configuration_reports_its_build_file_errors",
+          "name": "a_module_without_java_configuration_reports_its_build_file_errors",
+          "line": 1389,
+          "end_line": 1416,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_module_without_java_configuration_reports_its_build_file_errors()",
+          "body_sha256": "007caa1dbebbebab26b98b93eb5ed99e2dc7d20e9dc64ad82755bc5305d14c50",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::a_module_without_java_configuration_reports_its_build_file_errors",
+          "is_test": true
+        },
+        {
+          "id": "L1419:an_unresolvable_build_plugin_is_explained",
+          "name": "an_unresolvable_build_plugin_is_explained",
+          "line": 1419,
+          "end_line": 1443,
+          "has_body": true,
+          "signature": "#[test]\n    fn an_unresolvable_build_plugin_is_explained()",
+          "body_sha256": "b5d5a940315fca9ef49581cd4eae74af241352fcee69c03105e225ceb67711f5",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::an_unresolvable_build_plugin_is_explained",
+          "is_test": true
+        },
+        {
+          "id": "L1446:a_build_plan_failure_only_logged_is_explained",
+          "name": "a_build_plan_failure_only_logged_is_explained",
+          "line": 1446,
+          "end_line": 1467,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_build_plan_failure_only_logged_is_explained()",
+          "body_sha256": "0a8b9597693003b11e134a941278f98093f673cbe1203ae4032a4df6b4288ceb",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::a_build_plan_failure_only_logged_is_explained",
+          "is_test": true
+        },
+        {
+          "id": "L1470:a_failed_gradle_sync_is_explained_with_its_root_cause",
+          "name": "a_failed_gradle_sync_is_explained_with_its_root_cause",
+          "line": 1470,
+          "end_line": 1504,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_failed_gradle_sync_is_explained_with_its_root_cause()",
+          "body_sha256": "38b9c3206ac71650ce61c8ad8f1ac475ebd503bbc1ad32f4a5d30e422d6c3cb3",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::a_failed_gradle_sync_is_explained_with_its_root_cause",
+          "is_test": true
+        },
+        {
+          "id": "L1507:source_settings_preserve_java_defaults_and_library_resolution",
+          "name": "source_settings_preserve_java_defaults_and_library_resolution",
+          "line": 1507,
+          "end_line": 1517,
+          "has_body": true,
+          "signature": "#[test]\n    fn source_settings_preserve_java_defaults_and_library_resolution()",
+          "body_sha256": "280d73069dd09a2f439f6c7ed5394cc0c007afca2e55ebeb6fb62f5e2c5a6fb7",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::source_settings_preserve_java_defaults_and_library_resolution",
+          "is_test": true
+        },
+        {
+          "id": "L1520:unmarked_and_managed_source_models_are_not_overridden",
+          "name": "unmarked_and_managed_source_models_are_not_overridden",
+          "line": 1520,
+          "end_line": 1534,
+          "has_body": true,
+          "signature": "#[test]\n    fn unmarked_and_managed_source_models_are_not_overridden()",
+          "body_sha256": "9091aef5665d250b11816ed7bf73700bcb880f7e66a676b4f60749a60d1fea59",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::unmarked_and_managed_source_models_are_not_overridden",
+          "is_test": true
+        },
+        {
+          "id": "L1537:explicit_java_protocol_settings_override_defaults_in_either_shape",
+          "name": "explicit_java_protocol_settings_override_defaults_in_either_shape",
+          "line": 1537,
+          "end_line": 1547,
+          "has_body": true,
+          "signature": "#[test]\n    fn explicit_java_protocol_settings_override_defaults_in_either_shape()",
+          "body_sha256": "02deea96699479f498ae7efc766aa54a5efeb947c581b200cc64b9cf4c34c4c5",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::explicit_java_protocol_settings_override_defaults_in_either_shape",
+          "is_test": true
+        },
+        {
+          "id": "L1550:run_without_an_editor_discovers_a_trigger_inside_its_source_roots",
+          "name": "run_without_an_editor_discovers_a_trigger_inside_its_source_roots",
+          "line": 1550,
+          "end_line": 1557,
+          "has_body": true,
+          "signature": "#[test]\n    fn run_without_an_editor_discovers_a_trigger_inside_its_source_roots()",
+          "body_sha256": "b3e67cb6287ece674ef22355949d08947ca5a9b595da839c3f08b2d9cd8cd9eb",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::run_without_an_editor_discovers_a_trigger_inside_its_source_roots",
+          "is_test": true
+        },
+        {
+          "id": "L1560:cancellation_ends_a_pending_wait",
+          "name": "cancellation_ends_a_pending_wait",
+          "line": 1560,
+          "end_line": 1571,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn cancellation_ends_a_pending_wait()",
+          "body_sha256": "6db66248a2c1123dc28b211722cb13cd05485bfb1a9aeffe2441d367d25c8020",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::cancellation_ends_a_pending_wait",
+          "is_test": true
+        },
+        {
+          "id": "L1574:launch_errors_are_sorted_and_capped",
+          "name": "launch_errors_are_sorted_and_capped",
+          "line": 1574,
+          "end_line": 1593,
+          "has_body": true,
+          "signature": "#[test]\n    fn launch_errors_are_sorted_and_capped()",
+          "body_sha256": "b39bf72b7542bbd99778ce2e97c31634735921e1b3815256b4bfffef49fa0794",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::launch_errors_are_sorted_and_capped",
+          "is_test": true
+        },
+        {
+          "id": "L1596:compiler_defaults_require_redirected_metadata_and_respect_server_settings",
+          "name": "compiler_defaults_require_redirected_metadata_and_respect_server_settings",
+          "line": 1596,
+          "end_line": 1623,
+          "has_body": true,
+          "signature": "#[test]\n    fn compiler_defaults_require_redirected_metadata_and_respect_server_settings()",
+          "body_sha256": "1dfe651ebdea2cb1af1740939f387884e4101fc0386a70066000c9ba6fe82ae6",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::compiler_defaults_require_redirected_metadata_and_respect_server_settings",
+          "is_test": true
+        },
+        {
+          "id": "L1626:project_settings_are_never_updated_on_disk",
+          "name": "project_settings_are_never_updated_on_disk",
+          "line": 1626,
+          "end_line": 1644,
+          "has_body": true,
+          "signature": "#[test]\n    fn project_settings_are_never_updated_on_disk()",
+          "body_sha256": "442af15d3082ccfaaaf46de85dd8bd28e60aa6f6c63fa178fe7743a589a84b08",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::project_settings_are_never_updated_on_disk",
+          "is_test": true
+        },
+        {
+          "id": "L1647:a_failed_gradle_sync_keeps_its_cause_on_one_line",
+          "name": "a_failed_gradle_sync_keeps_its_cause_on_one_line",
+          "line": 1647,
+          "end_line": 1662,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_failed_gradle_sync_keeps_its_cause_on_one_line()",
+          "body_sha256": "6268ec1735b246d5de0f4f9b20712183985b9293597b277cd342f526a3bcb058",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::a_failed_gradle_sync_keeps_its_cause_on_one_line",
+          "is_test": true
+        },
+        {
+          "id": "L1665:access_warnings_do_not_hide_real_compile_errors",
+          "name": "access_warnings_do_not_hide_real_compile_errors",
+          "line": 1665,
+          "end_line": 1691,
+          "has_body": true,
+          "signature": "#[test]\n    fn access_warnings_do_not_hide_real_compile_errors()",
+          "body_sha256": "a1c2b6b78bde50babbd5ea4613b1529596f0f433324d555dcdbb858bd4249a2f",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::access_warnings_do_not_hide_real_compile_errors",
+          "is_test": true
+        },
+        {
+          "id": "L1693:error_at",
+          "name": "error_at",
+          "line": 1693,
+          "end_line": 1702,
+          "has_body": true,
+          "signature": "fn error_at(path: impl Into<PathBuf>) -> (PathBuf, lsp_types::Diagnostic)",
+          "body_sha256": "5ddbd43cd22d8d956506571b427470aa459ffb65d6d1d9f389384d1d3223a64b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::error_at",
+          "is_test": true
+        },
+        {
+          "id": "L1705:launch_errors_include_dependencies_but_only_the_launched_modules_tests",
+          "name": "launch_errors_include_dependencies_but_only_the_launched_modules_tests",
+          "line": 1705,
+          "end_line": 1729,
+          "has_body": true,
+          "signature": "#[test]\n    fn launch_errors_include_dependencies_but_only_the_launched_modules_tests()",
+          "body_sha256": "2df559349e50ff4c4651d097484e5719d4160241c1ec5c4c85fd39c33ad9310e",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::launch_errors_include_dependencies_but_only_the_launched_modules_tests",
+          "is_test": true
+        },
+        {
+          "id": "L1732:unresolved_classpaths_retain_all_errors",
+          "name": "unresolved_classpaths_retain_all_errors",
+          "line": 1732,
+          "end_line": 1747,
+          "has_body": true,
+          "signature": "#[test]\n    fn unresolved_classpaths_retain_all_errors()",
+          "body_sha256": "9820c209fc4c6c0cb21432e55ed35d18a29cafb3d656f80b528ddea1ad7fe710",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::unresolved_classpaths_retain_all_errors",
+          "is_test": true
+        },
+        {
+          "id": "L1750:launch_scope_normalizes_windows_drive_letters_and_separators",
+          "name": "launch_scope_normalizes_windows_drive_letters_and_separators",
+          "line": 1750,
+          "end_line": 1756,
+          "has_body": true,
+          "signature": "#[test]\n    fn launch_scope_normalizes_windows_drive_letters_and_separators()",
+          "body_sha256": "b62ac0612dc82a6eae39650fc8d7c18f2eb72a0592b9f6a17c970e5e8be4f5e3",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::launch_scope_normalizes_windows_drive_letters_and_separators",
+          "is_test": true
+        },
+        {
+          "id": "L1760:launch_scope_resolves_symlinks_and_project_reference_entries",
+          "name": "launch_scope_resolves_symlinks_and_project_reference_entries",
+          "line": 1760,
+          "end_line": 1780,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn launch_scope_resolves_symlinks_and_project_reference_entries()",
+          "body_sha256": "46c963a21c97e4742c4c9238db91938faad937172a1a87ae671f44d34c1134e1",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::launch_scope_resolves_symlinks_and_project_reference_entries",
+          "is_test": true
+        },
+        {
+          "id": "L1783:classpaths",
+          "name": "classpaths",
+          "line": 1783,
+          "end_line": 1796,
+          "has_body": true,
+          "signature": "#[test]\n    fn classpaths()",
+          "body_sha256": "9e75de03c2768e1b5b8e973c9f2f3f5f8073733967aeb1fdd55ab2e66a7bd943",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::classpaths",
+          "is_test": true
+        },
+        {
+          "id": "L1799:missing_outputs_are_project_folders_that_no_longer_exist",
+          "name": "missing_outputs_are_project_folders_that_no_longer_exist",
+          "line": 1799,
+          "end_line": 1812,
+          "has_body": true,
+          "signature": "#[test]\n    fn missing_outputs_are_project_folders_that_no_longer_exist()",
+          "body_sha256": "fc145e8dd74d6c2e0e6363bd73888e4e1cf0c6f13125fc9be1d42ff6e8a93668",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::missing_outputs_are_project_folders_that_no_longer_exist",
+          "is_test": true
+        },
+        {
+          "id": "L1815:ports_settings_and_status",
+          "name": "ports_settings_and_status",
+          "line": 1815,
+          "end_line": 1826,
+          "has_body": true,
+          "signature": "#[test]\n    fn ports_settings_and_status()",
+          "body_sha256": "c08179bb891f2fe2422a1754dbe4caaa897957c026a9083b1d880c6ba8121a76",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::ports_settings_and_status",
+          "is_test": true
+        },
+        {
+          "id": "L1829:error_classification",
+          "name": "error_classification",
+          "line": 1829,
+          "end_line": 1834,
+          "has_body": true,
+          "signature": "#[test]\n    fn error_classification()",
+          "body_sha256": "7d39c7257466aeabe91e9f92896278617911110912a35b3a8199899a83940a47",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::error_classification",
+          "is_test": true
+        },
+        {
+          "id": "L1837:configure_project_structure_sets_output_referenced_libraries_and_web_facets",
+          "name": "configure_project_structure_sets_output_referenced_libraries_and_web_facets",
+          "line": 1837,
+          "end_line": 1901,
+          "has_body": true,
+          "signature": "#[test]\n    fn configure_project_structure_sets_output_referenced_libraries_and_web_facets()",
+          "body_sha256": "4181f74d527c8a77b7835c26fd8a3e043f62fadfb2e781e673fb9a482aa1ffcc",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::configure_project_structure_sets_output_referenced_libraries_and_web_facets",
+          "is_test": true
+        },
+        {
+          "id": "L1904:project_libraries_preserve_existing_globs_exclusions_and_source_attachments",
+          "name": "project_libraries_preserve_existing_globs_exclusions_and_source_attachments",
+          "line": 1904,
+          "end_line": 1925,
+          "has_body": true,
+          "signature": "#[test]\n    fn project_libraries_preserve_existing_globs_exclusions_and_source_attachments()",
+          "body_sha256": "b275be897bf6753c0cda34019427c5124890f2eb95533619dda3e1639e34ad68",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::project_libraries_preserve_existing_globs_exclusions_and_source_attachments",
+          "is_test": true
+        },
+        {
+          "id": "L1928:absolute_output_inside_the_module_becomes_relative",
+          "name": "absolute_output_inside_the_module_becomes_relative",
+          "line": 1928,
+          "end_line": 1940,
+          "has_body": true,
+          "signature": "#[test]\n    fn absolute_output_inside_the_module_becomes_relative()",
+          "body_sha256": "a05dc1e781628a0487a0076e756162e6182e2c9da9577465f03991a27aa93848",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1379
+            }
+          ],
+          "qualified_name": "tests::absolute_output_inside_the_module_becomes_relative",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L21:SERVER",
+          "name": "SERVER",
+          "kind": "const",
+          "line": 21,
+          "end_line": 21,
+          "attributes": [],
+          "signature": "pub(crate) const SERVER: &str = \"jdtls\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "SERVER",
+          "is_test": false
+        },
+        {
+          "id": "L22:GENERATED_SOURCES",
+          "name": "GENERATED_SOURCES",
+          "kind": "const",
+          "line": 22,
+          "end_line": 22,
+          "attributes": [],
+          "signature": "const GENERATED_SOURCES: &str = \"openidea.java.generatedSources\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "GENERATED_SOURCES",
+          "is_test": false
+        },
+        {
+          "id": "L24:configuration",
+          "name": "configuration",
+          "kind": "mod",
+          "line": 24,
+          "end_line": 24,
+          "attributes": [],
+          "signature": "pub(crate) mod configuration",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "configuration",
+          "is_test": false
+        },
+        {
+          "id": "L25:exception_breakpoints",
+          "name": "exception_breakpoints",
+          "kind": "mod",
+          "line": 25,
+          "end_line": 25,
+          "attributes": [],
+          "signature": "pub(crate) mod exception_breakpoints",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "exception_breakpoints",
+          "is_test": false
+        },
+        {
+          "id": "L26:exception_type",
+          "name": "exception_type",
+          "kind": "mod",
+          "line": 26,
+          "end_line": 26,
+          "attributes": [],
+          "signature": "mod exception_type",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "exception_type",
+          "is_test": false
+        },
+        {
+          "id": "L27:extract_interface",
+          "name": "extract_interface",
+          "kind": "mod",
+          "line": 27,
+          "end_line": 27,
+          "attributes": [],
+          "signature": "mod extract_interface",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "extract_interface",
+          "is_test": false
+        },
+        {
+          "id": "L28:formatter",
+          "name": "formatter",
+          "kind": "mod",
+          "line": 28,
+          "end_line": 28,
+          "attributes": [],
+          "signature": "mod formatter",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "formatter",
+          "is_test": false
+        },
+        {
+          "id": "L29:generated",
+          "name": "generated",
+          "kind": "mod",
+          "line": 29,
+          "end_line": 29,
+          "attributes": [],
+          "signature": "mod generated",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "generated",
+          "is_test": false
+        },
+        {
+          "id": "L31:hierarchy",
+          "name": "hierarchy",
+          "kind": "mod",
+          "line": 31,
+          "end_line": 31,
+          "attributes": [],
+          "signature": "mod hierarchy",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "hierarchy",
+          "is_test": false
+        },
+        {
+          "id": "L32:jvm_inspect",
+          "name": "jvm_inspect",
+          "kind": "mod",
+          "line": 32,
+          "end_line": 32,
+          "attributes": [],
+          "signature": "pub(crate) mod jvm_inspect",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "jvm_inspect",
+          "is_test": false
+        },
+        {
+          "id": "L33:move_refactoring",
+          "name": "move_refactoring",
+          "kind": "mod",
+          "line": 33,
+          "end_line": 33,
+          "attributes": [],
+          "signature": "mod move_refactoring",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "move_refactoring",
+          "is_test": false
+        },
+        {
+          "id": "L34:reserved_names",
+          "name": "reserved_names",
+          "kind": "mod",
+          "line": 34,
+          "end_line": 34,
+          "attributes": [],
+          "signature": "pub(crate) mod reserved_names",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "reserved_names",
+          "is_test": false
+        },
+        {
+          "id": "L35:signature",
+          "name": "signature",
+          "kind": "mod",
+          "line": 35,
+          "end_line": 35,
+          "attributes": [],
+          "signature": "mod signature",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "signature",
+          "is_test": false
+        },
+        {
+          "id": "L36:stream_trace",
+          "name": "stream_trace",
+          "kind": "mod",
+          "line": 36,
+          "end_line": 36,
+          "attributes": [],
+          "signature": "pub(crate) mod stream_trace",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "stream_trace",
+          "is_test": false
+        },
+        {
+          "id": "L39:READY_TIMEOUT",
+          "name": "READY_TIMEOUT",
+          "kind": "const",
+          "line": 39,
+          "end_line": 39,
+          "attributes": [],
+          "signature": "const READY_TIMEOUT: Duration = Duration::from_secs(240)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "READY_TIMEOUT",
+          "is_test": false
+        },
+        {
+          "id": "L42:BUILD_TIMEOUT",
+          "name": "BUILD_TIMEOUT",
+          "kind": "const",
+          "line": 42,
+          "end_line": 42,
+          "attributes": [],
+          "signature": "const BUILD_TIMEOUT: Duration = Duration::from_secs(20 * 60)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "BUILD_TIMEOUT",
+          "is_test": false
+        },
+        {
+          "id": "L43:COMMAND_TIMEOUT",
+          "name": "COMMAND_TIMEOUT",
+          "kind": "const",
+          "line": 43,
+          "end_line": 43,
+          "attributes": [],
+          "signature": "const COMMAND_TIMEOUT: Duration = Duration::from_secs(120)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "COMMAND_TIMEOUT",
+          "is_test": false
+        },
+        {
+          "id": "L45:IMPORT_WAIT",
+          "name": "IMPORT_WAIT",
+          "kind": "const",
+          "line": 45,
+          "end_line": 45,
+          "attributes": [],
+          "signature": "const IMPORT_WAIT: Duration = Duration::from_secs(90)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "IMPORT_WAIT",
+          "is_test": false
+        },
+        {
+          "id": "L47:MAX_LAUNCH_ERRORS",
+          "name": "MAX_LAUNCH_ERRORS",
+          "kind": "const",
+          "line": 47,
+          "end_line": 47,
+          "attributes": [],
+          "signature": "const MAX_LAUNCH_ERRORS: usize = 10",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_LAUNCH_ERRORS",
+          "is_test": false
+        },
+        {
+          "id": "L49:ERRORS_WAIT",
+          "name": "ERRORS_WAIT",
+          "kind": "const",
+          "line": 49,
+          "end_line": 49,
+          "attributes": [],
+          "signature": "const ERRORS_WAIT: Duration = Duration::from_secs(2)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "ERRORS_WAIT",
+          "is_test": false
+        },
+        {
+          "id": "L51:ACCESS_OPTIONS",
+          "name": "ACCESS_OPTIONS",
+          "kind": "const",
+          "line": 51,
+          "end_line": 54,
+          "attributes": [],
+          "signature": "const ACCESS_OPTIONS: [&str; 2] = [\n    \"org.eclipse.jdt.core.compiler.problem.forbiddenReference\",\n    \"org.eclipse.jdt.core.compiler.problem.discouragedReference\",\n]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "ACCESS_OPTIONS",
+          "is_test": false
+        },
+        {
+          "id": "L56:LEVEL_OPTIONS",
+          "name": "LEVEL_OPTIONS",
+          "kind": "const",
+          "line": 56,
+          "end_line": 60,
+          "attributes": [],
+          "signature": "const LEVEL_OPTIONS: [&str; 3] = [\n    \"org.eclipse.jdt.core.compiler.source\",\n    \"org.eclipse.jdt.core.compiler.compliance\",\n    \"org.eclipse.jdt.core.compiler.codegen.targetPlatform\",\n]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "LEVEL_OPTIONS",
+          "is_test": false
+        },
+        {
+          "id": "L262:JavaBuildStatus",
+          "name": "JavaBuildStatus",
+          "kind": "enum",
+          "line": 262,
+          "end_line": 268,
+          "attributes": [
+            "[derive(Clone,Copy,Debug,PartialEq,Eq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub enum JavaBuildStatus",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "JavaBuildStatus",
+          "is_test": false
+        },
+        {
+          "id": "L285:JavaClasspath",
+          "name": "JavaClasspath",
+          "kind": "struct",
+          "line": 285,
+          "end_line": 289,
+          "attributes": [
+            "[derive(Clone,Debug,Default,PartialEq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct JavaClasspath",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "JavaClasspath",
+          "is_test": false
+        },
+        {
+          "id": "L294:JavaLaunchInfo",
+          "name": "JavaLaunchInfo",
+          "kind": "struct",
+          "line": 294,
+          "end_line": 315,
+          "attributes": [
+            "[derive(Clone,Debug,Default,PartialEq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct JavaLaunchInfo",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "JavaLaunchInfo",
+          "is_test": false
+        },
+        {
+          "id": "L320:JavaCompileError",
+          "name": "JavaCompileError",
+          "kind": "struct",
+          "line": 320,
+          "end_line": 325,
+          "attributes": [
+            "[derive(Clone,Debug,PartialEq,Serialize,Deserialize,Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct JavaCompileError",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "JavaCompileError",
+          "is_test": false
+        },
+        {
+          "id": "L329:JavaExternalBuild",
+          "name": "JavaExternalBuild",
+          "kind": "struct",
+          "line": 329,
+          "end_line": 333,
+          "attributes": [],
+          "signature": "pub struct JavaExternalBuild",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "JavaExternalBuild",
+          "is_test": false
+        },
+        {
+          "id": "L346:GRADLE_TOOLING_FAILURES",
+          "name": "GRADLE_TOOLING_FAILURES",
+          "kind": "const",
+          "line": 346,
+          "end_line": 351,
+          "attributes": [],
+          "signature": "const GRADLE_TOOLING_FAILURES: [&str; 4] = [\n    \"The supplied phased action failed with an exception\",\n    \"Could not run phased build action\",\n    \"Could not run build action\",\n    \"Could not fetch model of type\",\n]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "GRADLE_TOOLING_FAILURES",
+          "is_test": false
+        },
+        {
+          "id": "L401:LaunchScope",
+          "name": "LaunchScope",
+          "kind": "struct",
+          "line": 401,
+          "end_line": 406,
+          "attributes": [],
+          "signature": "struct LaunchScope",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "LaunchScope",
+          "is_test": false
+        },
+        {
+          "id": "L544:BUILD_FILES",
+          "name": "BUILD_FILES",
+          "kind": "const",
+          "line": 544,
+          "end_line": 545,
+          "attributes": [],
+          "signature": "const BUILD_FILES: [&str; 5] =\n    [\"pom.xml\", \"build.gradle\", \"build.gradle.kts\", \"settings.gradle\", \"settings.gradle.kts\"]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "BUILD_FILES",
+          "is_test": false
+        },
+        {
+          "id": "L667:WARMUP",
+          "name": "WARMUP",
+          "kind": "const",
+          "line": 667,
+          "end_line": 667,
+          "attributes": [],
+          "signature": "const WARMUP: &str = \"openidea.java.configuration.warmup\"",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            },
+            {
+              "kind": "function",
+              "name": "java_import_ready",
+              "line": 658
+            }
+          ],
+          "qualified_name": "LspManager::java_import_ready::WARMUP",
+          "is_test": false
+        },
+        {
+          "id": "L937:UPDATE",
+          "name": "UPDATE",
+          "kind": "const",
+          "line": 937,
+          "end_line": 937,
+          "attributes": [],
+          "signature": "const UPDATE: &str = \"openidea.java.updateProjectConfigurations\"",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "LspManager",
+              "line": 587,
+              "trait": null
+            },
+            {
+              "kind": "function",
+              "name": "java_update_project_configs",
+              "line": 932
+            }
+          ],
+          "qualified_name": "LspManager::java_update_project_configs::UPDATE",
+          "is_test": false
+        },
+        {
+          "id": "L1258:UNRESOLVED",
+          "name": "UNRESOLVED",
+          "kind": "const",
+          "line": 1258,
+          "end_line": 1258,
+          "attributes": [],
+          "signature": "const UNRESOLVED: &str = \"could not be resolved\"",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "unresolved_build_plugin",
+              "line": 1256
+            }
+          ],
+          "qualified_name": "unresolved_build_plugin::UNRESOLVED",
+          "is_test": false
+        },
+        {
+          "id": "L1266:BUILD_PLAN_FIX",
+          "name": "BUILD_PLAN_FIX",
+          "kind": "const",
+          "line": 1266,
+          "end_line": 1267,
+          "attributes": [],
+          "signature": "const BUILD_PLAN_FIX: &str =\n    \"make it available in your Maven repository or mirror, or set a version the repository has in pom.xml.\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "BUILD_PLAN_FIX",
+          "is_test": false
+        },
+        {
+          "id": "L1302:GRADLE_JDK_MESSAGE_WAIT",
+          "name": "GRADLE_JDK_MESSAGE_WAIT",
+          "kind": "const",
+          "line": 1302,
+          "end_line": 1302,
+          "attributes": [],
+          "signature": "const GRADLE_JDK_MESSAGE_WAIT: std::time::Duration = std::time::Duration::from_millis(1500)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "GRADLE_JDK_MESSAGE_WAIT",
+          "is_test": false
+        },
+        {
+          "id": "L1324:MAX",
+          "name": "MAX",
+          "kind": "const",
+          "line": 1324,
+          "end_line": 1324,
+          "attributes": [],
+          "signature": "const MAX: usize = 500",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "gradle_sync_failure",
+              "line": 1308
+            }
+          ],
+          "qualified_name": "gradle_sync_failure::MAX",
+          "is_test": false
+        },
+        {
+          "id": "L1379:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 1379,
+          "end_line": 1941,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! jdtls extensions used to run and debug Java: workspace build, runtime",
+          "sha256": "3a8427d5564ea36f14da5ac945add4651f42e7b5ac13f2b08161be3e481c9d03"
+        },
+        {
+          "id": 2,
+          "line": 2,
+          "end_line": 2,
+          "kind": "line",
+          "text": "//! classpaths and the project's JDK (`java.project.*`), and the java-debug",
+          "sha256": "e07c4faf55dba5c72f73fc1743484bdd5f657a072dc13cf22d2f9940aea0a74a"
+        },
+        {
+          "id": 3,
+          "line": 3,
+          "end_line": 3,
+          "kind": "line",
+          "text": "//! bundle's debug server (`vscode.java.startDebugSession`).",
+          "sha256": "d1ea40b68212d52ad5beb6e45acefbeca781e44cf7adad81d48766e4312f8129"
+        },
+        {
+          "id": 4,
+          "line": 4,
+          "end_line": 4,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 5,
+          "line": 5,
+          "end_line": 5,
+          "kind": "line",
+          "text": "//! jdtls is started on demand for the module, so a run configuration works",
+          "sha256": "735693f4326f3e3b3370324aa0aaed85ad8c9692c82f7c87a8210afb637ef86a"
+        },
+        {
+          "id": 6,
+          "line": 6,
+          "end_line": 6,
+          "kind": "line",
+          "text": "//! without a Java editor open.",
+          "sha256": "7c84fcd337cce02a8596d2c946db773e4cc2fe310b1aec3fcf58b152d536bc15"
+        },
+        {
+          "id": 7,
+          "line": 38,
+          "end_line": 38,
+          "kind": "line",
+          "text": "/// First start imports the Maven / Gradle model, which can take minutes.",
+          "sha256": "e5e1747cd945ce15321fe8cfd450610f49a8450e3af932d0ff8f62f0c3c7b1f0"
+        },
+        {
+          "id": 8,
+          "line": 40,
+          "end_line": 40,
+          "kind": "line",
+          "text": "/// A workspace build of a large multi-module project can take far longer than",
+          "sha256": "64a11fd5ec30077c4498bc1603525f894e5770142483e7f46983634dc2bc8adb"
+        },
+        {
+          "id": 9,
+          "line": 41,
+          "end_line": 41,
+          "kind": "line",
+          "text": "/// an editor request; the user can always cancel the launch waiting on it.",
+          "sha256": "9b3a6f426a9569ab75fdf2bf81b12ee67f552dfe872b5c9b50cea617ce029df1"
+        },
+        {
+          "id": 10,
+          "line": 44,
+          "end_line": 44,
+          "kind": "line",
+          "text": "/// How long to retry while the project is still being imported.",
+          "sha256": "5e956fe604867ac3e7dd0ba8e9914f49007ae728527ce7f704440a01738fdae0"
+        },
+        {
+          "id": 11,
+          "line": 46,
+          "end_line": 46,
+          "kind": "line",
+          "text": "/// Compile errors listed with a launch; the rest are only counted.",
+          "sha256": "bd536a9faaa1af922a60390490073431976c4f70c7a3321c1bd433b93b141310"
+        },
+        {
+          "id": 12,
+          "line": 48,
+          "end_line": 48,
+          "kind": "line",
+          "text": "/// Build markers can be published just after `java/buildWorkspace` answers.",
+          "sha256": "6572992968c1fd57f909afb98fd89a4ffa87e1692c38aa4ff5a02bc1f1ab2f1a"
+        },
+        {
+          "id": 13,
+          "line": 62,
+          "end_line": 62,
+          "kind": "line",
+          "text": "/// Keep the source model in protocol settings so jdtls's invisible-project",
+          "sha256": "529966be23597fb7b1cf3b85453a26fb53ce614762449f01cadacef7c4265ba7"
+        },
+        {
+          "id": 14,
+          "line": 63,
+          "end_line": 63,
+          "kind": "line",
+          "text": "/// initialization and configuration use the same roots as workspace builds.",
+          "sha256": "8afa76ec4e5174806613c0d42a6f67cf8648fea345f5ad6b98cb6ccbd1a42c6d"
+        },
+        {
+          "id": 15,
+          "line": 75,
+          "end_line": 75,
+          "kind": "line",
+          "text": "/// Applies Project Structure compiler output path, project libraries (and source attachments),",
+          "sha256": "24c405fec664950d024ebbead0b32c1269896f35fa305177ef9b1b2dfdabfc2f"
+        },
+        {
+          "id": 16,
+          "line": 76,
+          "end_line": 76,
+          "kind": "line",
+          "text": "/// and Web facet `WEB-INF/lib` directories to jdtls `java.project.*` settings.",
+          "sha256": "5d680a39e2e11e52581799923a6c96a06c76b302a01b103a64b4f83065455c71"
+        },
+        {
+          "id": 17,
+          "line": 89,
+          "end_line": 89,
+          "kind": "line",
+          "text": "// The dialog stores paths relative to the project, JDT expects the server root.",
+          "sha256": "b29a034d7b290746ce81c369506e570938386b48fbdb40e6c222fb01a753f214"
+        },
+        {
+          "id": 18,
+          "line": 120,
+          "end_line": 120,
+          "kind": "line",
+          "text": "// JDT resolves relative library globs against its own root, which may be a submodule.",
+          "sha256": "9258ccd1f0299506a8face3d6ebcbbbae72acf8e630173cab030625103ef9425"
+        },
+        {
+          "id": 19,
+          "line": 195,
+          "end_line": 195,
+          "kind": "line",
+          "text": "// Runs can start jdtls without an editor. Invisible-project import still",
+          "sha256": "a0b2870356dcf88fc4559fbdbaad446fe528248686ad2d0017412eccc2481bed"
+        },
+        {
+          "id": 20,
+          "line": 196,
+          "end_line": 196,
+          "kind": "line",
+          "text": "// needs a Java trigger file; discovery is bounded and runs off async workers.",
+          "sha256": "4c5694148d0dfc38d6945d0f78769cf28af216a6fe9413b266acc6546b76bcbd"
+        },
+        {
+          "id": 21,
+          "line": 214,
+          "end_line": 214,
+          "kind": "line",
+          "text": "// updateSettings persists project options. Only use it when jdtls redirects",
+          "sha256": "9c461d3cf17757751d2a97cc79f9be440e0ad678066a5b29abe9e9117ac3ec0c"
+        },
+        {
+          "id": 22,
+          "line": 215,
+          "end_line": 215,
+          "kind": "line",
+          "text": "// generated metadata into its workspace, and never touch an existing .settings.",
+          "sha256": "16c861d38b538365ffe5c317962d4314106a340eabb82b569fbcc6af27722c1c"
+        },
+        {
+          "id": 23,
+          "line": 251,
+          "end_line": 251,
+          "kind": "line",
+          "text": "// jdtls commands use Java's `file:/p` as well as LSP's `file:///p`.",
+          "sha256": "b868431e16386f3e9d1031c21ff73e0244d6dc87f39992ba2b9669e75bf75b8b"
+        },
+        {
+          "id": 24,
+          "line": 259,
+          "end_line": 259,
+          "kind": "line",
+          "text": "/// Result of `java/buildWorkspace` (jdtls `BuildWorkspaceStatus`).",
+          "sha256": "504df7dafd7377976d7f4bdbba8ca78fa86b178540778183908d15110a9e4c3c"
+        },
+        {
+          "id": 25,
+          "line": 265,
+          "end_line": 265,
+          "kind": "line",
+          "text": "/// Compiled, but some project has compile errors.",
+          "sha256": "5ab9278e2983fb7700b5c46380c6dad3427a9e62075a7b9b3d1aae694742f811"
+        },
+        {
+          "id": 26,
+          "line": 281,
+          "end_line": 281,
+          "kind": "line",
+          "text": "/// What it takes to start a JVM for a module: classpath entries in order and",
+          "sha256": "303d63eefe97b0d8891b384ee1a78dbae523145050de30f8a5be589169780106"
+        },
+        {
+          "id": 27,
+          "line": 282,
+          "end_line": 282,
+          "kind": "line",
+          "text": "/// the JDK jdtls compiles the project against.",
+          "sha256": "072457e60237acfa681588892419af1b2ee010d5329f63b9c61fd019b494315a"
+        },
+        {
+          "id": 28,
+          "line": 291,
+          "end_line": 291,
+          "kind": "line",
+          "text": "/// Everything needed to launch a class of a module: build outcome, classpath and JDK.",
+          "sha256": "0acdd4f6ad5d839b2be5408cff1c9bf2b144c806497dd400e31456f629afd8cd"
+        },
+        {
+          "id": 29,
+          "line": 295,
+          "end_line": 295,
+          "kind": "line",
+          "text": "/// `None` when no build was requested.",
+          "sha256": "92157b7b039271aa6049a062bddb0a3ed2cf81b0c91e35ae85e2b1eca002d2d8"
+        },
+        {
+          "id": 30,
+          "line": 300,
+          "end_line": 300,
+          "kind": "line",
+          "text": "/// Path list separator of the host that runs the JVM.",
+          "sha256": "965c2be1ef12d619edc3faec73ec95e23555c0149e713c4728af1ee02c3d419a"
+        },
+        {
+          "id": 31,
+          "line": 302,
+          "end_line": 302,
+          "kind": "line",
+          "text": "/// JDK home jdtls compiles the project against.",
+          "sha256": "4735c6a4ad0fa5a519156facf9d3358b41243e75ba9ddca688d959225a7aaa11"
+        },
+        {
+          "id": 32,
+          "line": 304,
+          "end_line": 304,
+          "kind": "line",
+          "text": "/// The `java` launcher to use (filled in by the caller from the installed JDKs).",
+          "sha256": "32f51ff81ea16d263886a5cc5ce7d7115ad8798981061fe39d6a6c9236e6da9f"
+        },
+        {
+          "id": 33,
+          "line": 306,
+          "end_line": 306,
+          "kind": "line",
+          "text": "/// How a launcher that builds the command line itself must shorten it (java-debug's",
+          "sha256": "4cb32b6dbc618dcde4ef7b284c2490b43d9c935a14e0d7130d1ab5f4d1735838"
+        },
+        {
+          "id": 34,
+          "line": 307,
+          "end_line": 307,
+          "kind": "line",
+          "text": "/// `shortenCommandLine`: `none` | `jarmanifest` | `argfile`; filled in by the caller).",
+          "sha256": "928e5f0110e8f088e082f48423ae7148ca5b0cddabdaca0eb20019a01bebc764"
+        },
+        {
+          "id": 35,
+          "line": 309,
+          "end_line": 309,
+          "kind": "line",
+          "text": "/// First compile errors of the workspace when the build had errors.",
+          "sha256": "d7220d5b5c55b12abed53582a9c2002c482c15084be78e2fa74c1641952447fd"
+        },
+        {
+          "id": 36,
+          "line": 311,
+          "end_line": 311,
+          "kind": "line",
+          "text": "/// All compile errors (`errors` is capped).",
+          "sha256": "53ce8144da3193ed7e628734bf9ef53b6b1a6719d0dc17bd290aab940f20a166"
+        },
+        {
+          "id": 37,
+          "line": 313,
+          "end_line": 313,
+          "kind": "line",
+          "text": "/// Likely causes of the errors worth telling the user (e.g. a missing Lombok agent).",
+          "sha256": "22fa9ca830efdddebf528fb9ee8d35b264debc7c3ecca4572cedea3fbd1d6ae2"
+        },
+        {
+          "id": 38,
+          "line": 317,
+          "end_line": 317,
+          "kind": "line",
+          "text": "/// One error diagnostic; `line` / `column` are 1-based for display.",
+          "sha256": "7585bf5d0f37491ab02fb9f92258d4a5f396bdf1bd11d99c8d1354a6cbf3f97b"
+        },
+        {
+          "id": 39,
+          "line": 327,
+          "end_line": 327,
+          "kind": "line",
+          "text": "/// Holds off JDT writers while an external compiler builds and snapshots launch outputs.",
+          "sha256": "4275a4124dd8f82c63ec8379db285ff3cc34b66b31ab4623014a64455acabf66"
+        },
+        {
+          "id": 40,
+          "line": 328,
+          "end_line": 328,
+          "kind": "line",
+          "text": "/// Restores current settings even when preparation fails or is cancelled.",
+          "sha256": "9a93a6517a07065ea9834a85abe67e8a9c57eb168122bf1a0d3f170001e568a5"
+        },
+        {
+          "id": 41,
+          "line": 345,
+          "end_line": 345,
+          "kind": "line",
+          "text": "/// The Gradle tooling API's own messages for a build that failed, ahead of its cause.",
+          "sha256": "0f77ca555cf0bd958d487f36543a1d7212b749c1a103de395b689f19cfe6a616"
+        },
+        {
+          "id": 42,
+          "line": 353,
+          "end_line": 353,
+          "kind": "line",
+          "text": "/// A diagnostic's message on one line. Buildship marks a Gradle project whose sync failed with",
+          "sha256": "e8f1b3f6d110cb06246d20aee3da37f3cd14d54cd4644caa0b08d21780f4b002"
+        },
+        {
+          "id": 43,
+          "line": 354,
+          "end_line": 354,
+          "kind": "line",
+          "text": "/// the tooling API's message on the first line and the build's own error last (\"… failed with",
+          "sha256": "1fb5f77cdfa76d127d703d6af3aac6c488c55292881dfd2b5e907354e2e98aa0"
+        },
+        {
+          "id": 44,
+          "line": 355,
+          "end_line": 355,
+          "kind": "line",
+          "text": "/// an exception.\\nA problem occurred evaluating root project 'app'.\\n<the error>\"); that error is",
+          "sha256": "35d6334b0ef028983dea9f90081fdf5df24ce9e207f30220fb4513d0ae417ee6"
+        },
+        {
+          "id": 45,
+          "line": 356,
+          "end_line": 356,
+          "kind": "line",
+          "text": "/// kept as the cause.",
+          "sha256": "0599bd9c53b49f0fb99bb550d49b2d6e33339e8c74ad63bd03955e67eb489dc6"
+        },
+        {
+          "id": 46,
+          "line": 366,
+          "end_line": 366,
+          "kind": "line",
+          "text": "/// Error diagnostics sorted by file and position, capped at `limit`, and their total.",
+          "sha256": "ce71c844651516dcffa6e408a4065f95c71fa4317a43b11043c7b61212a6665a"
+        },
+        {
+          "id": 47,
+          "line": 388,
+          "end_line": 388,
+          "kind": "line",
+          "text": "// Resolve existing ancestors too: diagnostics may name a file that was just deleted.",
+          "sha256": "53eeb0391d688db5885e75a03a5d05df19a3f595299b9534860bc6a287687d02"
+        },
+        {
+          "id": 48,
+          "line": 399,
+          "end_line": 399,
+          "kind": "line",
+          "text": "/// The runtime classpath identifies the launched module's dependencies: a directory",
+          "sha256": "701cc1b85219c1644e75c74fc9b38bc5b6eb7573d4999236561e7e9803099540"
+        },
+        {
+          "id": 49,
+          "line": 400,
+          "end_line": 400,
+          "kind": "line",
+          "text": "/// filter alone either drops their errors or includes unrelated reactor modules.",
+          "sha256": "4c1fd872f00753fee6e5a1695e8364a95470b1db0ccdbecc683700318fff99b8"
+        },
+        {
+          "id": 50,
+          "line": 403,
+          "end_line": 403,
+          "kind": "line",
+          "text": "/// None means the dependency scope could not be resolved; retain all errors.",
+          "sha256": "a513a45551ea9822c8ab447f30147e225b0890890fff7755b262cf462c099416"
+        },
+        {
+          "id": 51,
+          "line": 488,
+          "end_line": 488,
+          "kind": "line",
+          "text": "/// JDTLS reports all imported projects; report errors for the launch and its dependencies.",
+          "sha256": "1569f78c7fb2c099e6c420abb0582e21a32e52ceb30f891c62caed45aa26d7c3"
+        },
+        {
+          "id": 52,
+          "line": 496,
+          "end_line": 496,
+          "kind": "line",
+          "text": "/// `java.project.getClasspaths` result.",
+          "sha256": "bf00b3f26d4ba77b8d9febb8717ab3445dda49e1805063c4817e0ae9d5254dda"
+        },
+        {
+          "id": 53,
+          "line": 514,
+          "end_line": 514,
+          "kind": "line",
+          "text": "/// Folders of `cp` inside the project that don't exist: build outputs deleted outside",
+          "sha256": "d4e8b0e19042748bb29639357da66cbfa1cc76bedd2fdd220300ad07077c1841"
+        },
+        {
+          "id": 54,
+          "line": 515,
+          "end_line": 515,
+          "kind": "line",
+          "text": "/// the IDE. Archives and folders outside the project (dependencies) are left out.",
+          "sha256": "92fe7fca51594d3d7206824ccf4c3e3ea36a9bc0651579dbe5c94d02f0867c45"
+        },
+        {
+          "id": 55,
+          "line": 525,
+          "end_line": 525,
+          "kind": "line",
+          "text": "/// `vscode.java.startDebugSession` answers the port as a number (or numeric string).",
+          "sha256": "694c8ee889360fa847a9d759df563bff14eecccc73b050d1dad481b3e67b8a62"
+        },
+        {
+          "id": 56,
+          "line": 530,
+          "end_line": 530,
+          "kind": "line",
+          "text": "/// `java.project.getSettings` → the project's VM install location, if any.",
+          "sha256": "57c3cff046179eb08afbeba4541502b5a13a768a468c24e79f802aea78a78af8"
+        },
+        {
+          "id": 57,
+          "line": 535,
+          "end_line": 535,
+          "kind": "line",
+          "text": "/// Errors that mean \"jdtls has not imported this project (yet)\".",
+          "sha256": "7fc72ec060edd535b5397217f729d293fa2de60b49e0ca015b3501f5a2a9fad0"
+        },
+        {
+          "id": 58,
+          "line": 547,
+          "end_line": 547,
+          "kind": "line",
+          "text": "/// Errors on the build files of `module` and the builds enclosing it, nearest first, as",
+          "sha256": "dff30904dd6dcb5427006f93dfba35a5ba8e9fe2c941c7735be7b4f2b45b9566"
+        },
+        {
+          "id": 59,
+          "line": 548,
+          "end_line": 548,
+          "kind": "line",
+          "text": "/// `path: message` (relative to `root`). When m2e or Buildship can't configure a module (a build",
+          "sha256": "d6d5375b381423ed395876f396aea44618fc3bfa587bbbefcbd31378bb5f2361"
+        },
+        {
+          "id": 60,
+          "line": 549,
+          "end_line": 549,
+          "kind": "line",
+          "text": "/// plugin or parent that doesn't resolve), it stays out of the Java model and these say why.",
+          "sha256": "467aeeb7bb3bec435c3ff9d817b913059abaf4c03098fa85ec8fbcd507645c42"
+        },
+        {
+          "id": 61,
+          "line": 569,
+          "end_line": 569,
+          "kind": "line",
+          "text": "/// The java-debug bundle is not loaded into jdtls.",
+          "sha256": "fea4081da0ca9b6249fc6fce4ec9a1d9d0eb619b8db34f56fc948555ab92b722"
+        },
+        {
+          "id": 62,
+          "line": 575,
+          "end_line": 575,
+          "kind": "line",
+          "text": "/// Cancel local waits without interrupting a shared server's startup or import.",
+          "sha256": "fce0ecd1a9aee4180a28d4dc89dd1a7a2f2734c3a714266e09ad5e08d0afcd36"
+        },
+        {
+          "id": 63,
+          "line": 588,
+          "end_line": 588,
+          "kind": "line",
+          "text": "/// m2e generates a project-specific forbidden-reference error, overriding",
+          "sha256": "7c4fd0ccc1b391ce4747bdec666e80dce58aeeb9dc3f5e84006d80e6bd4cf83e"
+        },
+        {
+          "id": 64,
+          "line": 589,
+          "end_line": 589,
+          "kind": "line",
+          "text": "/// workspace defaults. Apply those defaults only to cache-owned metadata.",
+          "sha256": "e7a42be3d976e4796977fbd31898fc7693193ba7aecfc962416acbfd7309e275"
+        },
+        {
+          "id": 65,
+          "line": 612,
+          "end_line": 612,
+          "kind": "line",
+          "text": "// An existing .settings is owned by the project, even if it currently",
+          "sha256": "fffa9d4f4d33e84ec6c8e595fc1f811d37d299d7bb64f4dd87688f659bf4ce50"
+        },
+        {
+          "id": 66,
+          "line": 613,
+          "end_line": 613,
+          "kind": "line",
+          "text": "// contains preferences for another Eclipse plugin.",
+          "sha256": "2a1ae25ed1bb3bbc740a2535dfed863d7797c972b19da57152080c04388b8ac0"
+        },
+        {
+          "id": 67,
+          "line": 628,
+          "end_line": 628,
+          "kind": "line",
+          "text": "/// Start Java in trusted build-root projects during idle startup, so configuration",
+          "sha256": "c9d25746b483ab7f086e702c54be0878b46fa039e063b1ef1b273f23865625e0"
+        },
+        {
+          "id": 68,
+          "line": 629,
+          "end_line": 629,
+          "kind": "line",
+          "text": "/// navigation can warm after import even when no Java editor has been opened.",
+          "sha256": "5be82322e6450504dc565aefebb2af7b2d5920328e670b62b28e781654c1d134"
+        },
+        {
+          "id": 69,
+          "line": 665,
+          "end_line": 665,
+          "kind": "line",
+          "text": "// The extension only queues bounded, low-priority work; this request",
+          "sha256": "7641f861679a26539e67f03d2f71e8bd1fcc5cf1c31f5b6bbcb1b31218c40e24"
+        },
+        {
+          "id": 70,
+          "line": 666,
+          "end_line": 666,
+          "kind": "line",
+          "text": "// never waits for the configuration index itself to be built.",
+          "sha256": "2563796239ffaf68708f9e2792c36f2b19c82cdca0d74ca22c56f8e5f6ae0758"
+        },
+        {
+          "id": 71,
+          "line": 694,
+          "end_line": 694,
+          "kind": "line",
+          "text": "/// jdtls reports `ProjectStatus` when an import or project update ends (a POM",
+          "sha256": "6e68d00c43de42566cd978b8a2ea22f9ea315c0fc61e33bfb73b4b2d1deb4cd0"
+        },
+        {
+          "id": 72,
+          "line": 695,
+          "end_line": 695,
+          "kind": "line",
+          "text": "/// change, a Maven sync, other Maven profiles), but does not check open documents",
+          "sha256": "af9d5a7d04ecc5b03ed9e592ea261e1d998ca47a86ca8b68cfbbf0466bf752b0"
+        },
+        {
+          "id": 73,
+          "line": 696,
+          "end_line": 696,
+          "kind": "line",
+          "text": "/// again against the new classpath: their errors would stay until the next edit.",
+          "sha256": "c2c81acf44a122367caa138f70b3c5c8121a90572ec9aacdd2bce1a9c8f8b6b2"
+        },
+        {
+          "id": 74,
+          "line": 697,
+          "end_line": 697,
+          "kind": "line",
+          "text": "/// Open editors may have cached empty tokens or inheritance results during the import.",
+          "sha256": "81aa2389fb550390cf516daa7967c79cd73df352794503ecdb9c7800b433249a"
+        },
+        {
+          "id": 75,
+          "line": 698,
+          "end_line": 698,
+          "kind": "line",
+          "text": "/// Attach generated Maven sources before refreshing either, so both see the new classpath.",
+          "sha256": "1dda96a618c2e9a1cc9044d623272133325bd60430f90848c1b565d47fa8e4a8"
+        },
+        {
+          "id": 76,
+          "line": 731,
+          "end_line": 731,
+          "kind": "line",
+          "text": "/// Puts Maven plugin output that already exists on disk (`target/generated-sources/...`)",
+          "sha256": "484e942c7626a07563b508cd3e3a9a5ebe7530b799eae529a07511d109a79764"
+        },
+        {
+          "id": 77,
+          "line": 732,
+          "end_line": 732,
+          "kind": "line",
+          "text": "/// onto the jdtls classpath. Best-effort: only a jdtls that is already running is",
+          "sha256": "d4ceed7e2526fcbcf691cf97237fba0f2338e57a25efaea2c8b6441de3d723a7"
+        },
+        {
+          "id": 78,
+          "line": 733,
+          "end_line": 733,
+          "kind": "line",
+          "text": "/// touched, so a Maven build does not start the language server by itself.",
+          "sha256": "9e466e7bc2b93f5ed7c19538e221fc6267979d31ba8f6a37ee66c7169af22246"
+        },
+        {
+          "id": 79,
+          "line": 774,
+          "end_line": 774,
+          "kind": "line",
+          "text": "/// The jdtls instance serving `path` (a module directory or source file),",
+          "sha256": "7c9f7c62ebe776e09335dcd7936116fa3499578e65d6d466596ff4fb19599fbe"
+        },
+        {
+          "id": 80,
+          "line": 775,
+          "end_line": 775,
+          "kind": "line",
+          "text": "/// started if needed and waited for.",
+          "sha256": "06097d6dbf2efb8ec50b3abb4fe444f4245b1dce2f299fea72657a60203f222b"
+        },
+        {
+          "id": 81,
+          "line": 803,
+          "end_line": 803,
+          "kind": "line",
+          "text": "// A restart publishes Down while reaping its old JVM. Its successor may",
+          "sha256": "5eab8d62ab62a4030c0e7f15f9541049a42c0396b59d5a3c9f198841ae56e867"
+        },
+        {
+          "id": 82,
+          "line": 804,
+          "end_line": 804,
+          "kind": "line",
+          "text": "// also have a new identity after changing the shared workspace.",
+          "sha256": "167bf9fbed03faac27d6ef7203ce4b0f21ab20ca79eb211a2726d71d65125591"
+        },
+        {
+          "id": 83,
+          "line": 858,
+          "end_line": 858,
+          "kind": "line",
+          "text": "/// `workspace/executeCommand` on the jdtls serving `path`.",
+          "sha256": "88963f379fb7665ad15f6643784e7d23514a54ba2b50a47ca6237530129f34f1"
+        },
+        {
+          "id": 84,
+          "line": 863,
+          "end_line": 863,
+          "kind": "line",
+          "text": "/// Cancellable delegate commands for project-owned background services.",
+          "sha256": "2052db6d6eee044982798d69229a182d74ae0d2a3583b007a7e4e08c39317190"
+        },
+        {
+          "id": 85,
+          "line": 881,
+          "end_line": 881,
+          "kind": "line",
+          "text": "/// Like [`jdtls_command`](Self::jdtls_command), retried while the project is still importing.",
+          "sha256": "6d8e831367d6519983a333e8745e9f24d64fac293c7ba6a65d10308005ba3f50"
+        },
+        {
+          "id": 86,
+          "line": 893,
+          "end_line": 893,
+          "kind": "line",
+          "text": "// An import that failed on the build file won't finish by waiting.",
+          "sha256": "a63b744061ee0e06df2d3fec188bc7cb70dc284222d21d6689b09db4811640ce"
+        },
+        {
+          "id": 87,
+          "line": 905,
+          "end_line": 905,
+          "kind": "line",
+          "text": "/// Why jdtls has no Java project for the module at `path`, when its build files say so.",
+          "sha256": "fae0336a456797441f0b61bba04d30279075b7aacf6441a2a2bcf96686b0c5f7"
+        },
+        {
+          "id": 88,
+          "line": 930,
+          "end_line": 930,
+          "kind": "line",
+          "text": "/// Re-imports projects even when their build files did not change. Wait for",
+          "sha256": "03021679408a68d237b20e38ebfc5c4ed80e3bf3f03422a6e59567738436a0b6"
+        },
+        {
+          "id": 89,
+          "line": 931,
+          "end_line": 931,
+          "kind": "line",
+          "text": "/// the Maven configuration job when a source refresh depends on its binaries.",
+          "sha256": "d31edc34e39a9c8b2caaf5887c7d34b63927c05ba7878d352ed33f9caead1993"
+        },
+        {
+          "id": 90,
+          "line": 965,
+          "end_line": 965,
+          "kind": "line",
+          "text": "/// Asks jdtls to re-read library archives replaced in place.",
+          "sha256": "735ac6050adbccda6ffcc313d0d78d00b9aea9b59f12c621e764050da8ea62b0"
+        },
+        {
+          "id": 91,
+          "line": 977,
+          "end_line": 977,
+          "kind": "line",
+          "text": "/// Pause autobuild before resolving the launch classpath. That query takes the",
+          "sha256": "ac455da03a6bc5999a983094bca18627f536bfafc76136857d3e50b56c2ec11f"
+        },
+        {
+          "id": 92,
+          "line": 978,
+          "end_line": 978,
+          "kind": "line",
+          "text": "/// Java project's workspace scheduling rule, draining the interrupted autobuild.",
+          "sha256": "5b46833d3af3bda970f8a37f28f8e1270c2f5c041c57c8c6b2aa6201b63e68d2"
+        },
+        {
+          "id": 93,
+          "line": 979,
+          "end_line": 979,
+          "kind": "line",
+          "text": "/// Keep this guard until Maven outputs have been copied out of JDT's reach.",
+          "sha256": "5bf95b7225029e6823a31f44a4b4577035c0c285c67ccf52a84e087204d281e7"
+        },
+        {
+          "id": 94,
+          "line": 994,
+          "end_line": 994,
+          "kind": "line",
+          "text": "/// Incremental build of the jdtls workspace (`java/buildWorkspace`), so",
+          "sha256": "268f90e4f6dd526925db2fbdf4d4e1fa63ca84557407a64e12d6cf8337ef1d87"
+        },
+        {
+          "id": 95,
+          "line": 995,
+          "end_line": 995,
+          "kind": "line",
+          "text": "/// class files are up to date before a launch.",
+          "sha256": "eb87b136d40210c08526d8e1bc6aca6e9045e161e4d0468efa56b82183f62df7"
+        },
+        {
+          "id": 96,
+          "line": 996,
+          "end_line": 996,
+          "kind": "line",
+          "text": "/// `full` asks jdtls for a clean build (`java/buildWorkspace(true)`, IDEA's Rebuild).",
+          "sha256": "00bcbc84bec3a05acb05f50026d74b658f4c5bb1ce700d66d7baf04ed12686dd"
+        },
+        {
+          "id": 97,
+          "line": 1001,
+          "end_line": 1001,
+          "kind": "line",
+          "text": "// The first build can finish the Maven import before ServiceReady is handled.",
+          "sha256": "aa09f411d85f205be82a5aa27d08f0dfcb51d19bb8fab8c7d8f79872650730c4"
+        },
+        {
+          "id": 98,
+          "line": 1004,
+          "end_line": 1004,
+          "kind": "line",
+          "text": "// ServiceReady can update the options concurrently with that first build.",
+          "sha256": "02c908e77db81eb5ff7112d1f18f51e74ab35e493c74758a714bf2b33bdd301f"
+        },
+        {
+          "id": 99,
+          "line": 1013,
+          "end_line": 1013,
+          "kind": "line",
+          "text": "/// Runtime (`test == false`) or test classpath of the project containing `path`.",
+          "sha256": "34a5ebdba3494690ac44681d9bed2e18db329ba5318fed5cb37f461a35c31ce6"
+        },
+        {
+          "id": 100,
+          "line": 1028,
+          "end_line": 1028,
+          "kind": "line",
+          "text": "/// The JDK home jdtls uses for the project containing `path`.",
+          "sha256": "aa11feccd09d376e690c777f71e7e142413e3d637dd29769d9e152f828622317"
+        },
+        {
+          "id": 101,
+          "line": 1042,
+          "end_line": 1042,
+          "kind": "line",
+          "text": "/// Builds (when asked), then resolves the classpath and JDK of the module at `module`.",
+          "sha256": "035578e06c7e845518c94278a950d6d793fe0a238515527272c3a48e78552101"
+        },
+        {
+          "id": 102,
+          "line": 1043,
+          "end_line": 1043,
+          "kind": "line",
+          "text": "/// The classpath queries take the module's workspace scheduling rule like the build",
+          "sha256": "39e14ad105f5c0848512056a3cfde14cce4c0fa7b2e226d493349840cbaa1911"
+        },
+        {
+          "id": 103,
+          "line": 1044,
+          "end_line": 1044,
+          "kind": "line",
+          "text": "/// commands do, so they run under the build lock; pass `build_lock_held` when the caller",
+          "sha256": "fbef7a3b428bdeea6e9bba2b72a2f1513a458efbfb383af8ad47575024bb99d2"
+        },
+        {
+          "id": 104,
+          "line": 1045,
+          "end_line": 1045,
+          "kind": "line",
+          "text": "/// already holds it (the delegated external build), or the wait would deadlock.",
+          "sha256": "d10f31e6133d4e788c5f9156e031e214bd780d6f58fd44508e1a5fe80418c673"
+        },
+        {
+          "id": 105,
+          "line": 1075,
+          "end_line": 1075,
+          "kind": "line",
+          "text": "// The build \"fails\" on the build file's errors alone, with no compile errors to show.",
+          "sha256": "c0cbeba350dd06ceba9d41e6f0a496864ea201e098da58625a83caa040213bef"
+        },
+        {
+          "id": 106,
+          "line": 1094,
+          "end_line": 1094,
+          "kind": "line",
+          "text": "// An output folder deleted outside the IDE (`mvn clean` in a terminal) leaves JDT's",
+          "sha256": "3c7c6727eace23709e538e47779c226fe197d1bbb3e84c0e7ca94aef4b6bf816"
+        },
+        {
+          "id": 107,
+          "line": 1095,
+          "end_line": 1095,
+          "kind": "line",
+          "text": "// incremental state current: the build compiles nothing and the launch fails with",
+          "sha256": "bef8d17f2fc75a68b4b6ff20e34e0310b73f11833853763cd14d69995d21ce64"
+        },
+        {
+          "id": 108,
+          "line": 1096,
+          "end_line": 1096,
+          "kind": "line",
+          "text": "// NoClassDefFoundError. Rebuild fully, once per folder that stays missing.",
+          "sha256": "18bfa476ff27adee4300394ff1aa0b46090b872b6459d7df8f281561ee9d185c"
+        },
+        {
+          "id": 109,
+          "line": 1167,
+          "end_line": 1167,
+          "kind": "line",
+          "text": "/// Wait for late build markers only when no error diagnostics have arrived yet.",
+          "sha256": "8a6f360629998d9618cdce10669efca1a0e21eeb87c0155e6483eff5cb46f5f3"
+        },
+        {
+          "id": 110,
+          "line": 1183,
+          "end_line": 1183,
+          "kind": "line",
+          "text": "/// jdtls' document for class file `entry` of archive `jar`, from its Java model. With",
+          "sha256": "f3630bcfac56dd2e4c9edb339df34449342f5bb68b35c3bbca7497f0a0f1b6bc"
+        },
+        {
+          "id": 111,
+          "line": 1184,
+          "end_line": 1184,
+          "kind": "line",
+          "text": "/// `any_archive`, the one class of that name the model has when it knows `jar` by another path.",
+          "sha256": "20d78abc7a2856cca3638580b67f6ba9b186cc32fb3e0ac8466174abbcfb15a5"
+        },
+        {
+          "id": 112,
+          "line": 1207,
+          "end_line": 1207,
+          "kind": "line",
+          "text": "/// Resolve a disk/archive class to the server's class document, opened decompiled.",
+          "sha256": "5b02f9bee6ab3c76f7b6e6f513a454ac6fc756bb906b6cdc3053bcee65c090c4"
+        },
+        {
+          "id": 113,
+          "line": 1208,
+          "end_line": 1208,
+          "kind": "line",
+          "text": "/// Archive URIs must come from JDT's Java model: fabricated handles cannot map debug lines.",
+          "sha256": "9b9d040dffbbb545ebf1768ad0490250f822f107b4ca0b944ed89097b03ea198"
+        },
+        {
+          "id": 114,
+          "line": 1209,
+          "end_line": 1209,
+          "kind": "line",
+          "text": "/// A class in an output directory opens as itself even when its project source exists:",
+          "sha256": "3b6ffab417c4a6b6ba747e27d15471a4787fd330254de37ed7230f74c5c353c5"
+        },
+        {
+          "id": 115,
+          "line": 1210,
+          "end_line": 1210,
+          "kind": "line",
+          "text": "/// the user asked for the compiled class, not the file it was built from.",
+          "sha256": "c98897d0d2a9160fcaaf4cf831dce829a034722db169784eb414200e7ddad312"
+        },
+        {
+          "id": 116,
+          "line": 1217,
+          "end_line": 1217,
+          "kind": "line",
+          "text": "// classFileContents accepts file URIs for classes outside the Java model.",
+          "sha256": "16f2200dad680e15a484bf1586031e77e25b7c2d5969b08281ebbd9045841264"
+        },
+        {
+          "id": 117,
+          "line": 1221,
+          "end_line": 1221,
+          "kind": "line",
+          "text": "/// Starts (or reuses) java-debug's DAP server inside jdtls and returns its port.",
+          "sha256": "1e440ba5a93de3c220824525998a39dc059986331cd2f92360b3306803aad768"
+        },
+        {
+          "id": 118,
+          "line": 1230,
+          "end_line": 1230,
+          "kind": "line",
+          "text": "// Hot code replace after each (auto-)build; errors only cost the feature.",
+          "sha256": "fd294f47157dfd51be675ba5891c6e61c9acc1f52a70b10249c7d6dac0a77536"
+        },
+        {
+          "id": 119,
+          "line": 1233,
+          "end_line": 1233,
+          "kind": "line",
+          "text": "// java-debug NPEs on a missing level (java.util.logging names).",
+          "sha256": "c455f47a9e7f4c838c302c56c72f812650bc9ece36c9fabc11594af692cd8bcd"
+        },
+        {
+          "id": 120,
+          "line": 1247,
+          "end_line": 1247,
+          "kind": "line",
+          "text": "/// The module path whose jdtls started the debug server on `port`.",
+          "sha256": "bc69bec89ebaf7b18195f631af0b82f4d80e11a160612a1503c740b803012644"
+        },
+        {
+          "id": 121,
+          "line": 1253,
+          "end_line": 1253,
+          "kind": "line",
+          "text": "/// m2e couldn't compute a build plan because a build plugin (or one of its dependencies) doesn't",
+          "sha256": "606eb9123eddf60179bdd791d09d5195320ea0d7547956ba65e67584e0967ba9"
+        },
+        {
+          "id": 122,
+          "line": 1254,
+          "end_line": 1254,
+          "kind": "line",
+          "text": "/// resolve, e.g. a default version a company mirror lacks: \"Plugin g:a:v or one of its dependencies",
+          "sha256": "70e9870b274158c2822c23b0e9dabae07880c4549ae5260305235165c14f71c3"
+        },
+        {
+          "id": 123,
+          "line": 1255,
+          "end_line": 1255,
+          "kind": "line",
+          "text": "/// could not be resolved\", without the repository details that follow.",
+          "sha256": "8bcd90bd916bb895a89bf5b5e21a7ea22512e48b6efbc5fdc46067447f358fb3"
+        },
+        {
+          "id": 124,
+          "line": 1269,
+          "end_line": 1269,
+          "kind": "line",
+          "text": "/// The error m2e puts on a `pom.xml` whose build plan can't be computed, as (plugin, notification",
+          "sha256": "c631ba9cc8e479f300ca2fa58a2b373871bdea5cf318c7c7d9572f96c5f1b454"
+        },
+        {
+          "id": 125,
+          "line": 1270,
+          "end_line": 1270,
+          "kind": "line",
+          "text": "/// body). A plugin the Java configuration needs (`maven-compiler-plugin`) leaves the module without",
+          "sha256": "9c3403b946a171c8b7b253226ec38b6576ceb6c1bb4ad8040d7dee96273a067c"
+        },
+        {
+          "id": 126,
+          "line": 1271,
+          "end_line": 1271,
+          "kind": "line",
+          "text": "/// it, so navigation finds nothing, with only this marker to tell.",
+          "sha256": "db6748d2277e7847fc00a808f39da723b76dec797eaf23c256c43c996af27a4f"
+        },
+        {
+          "id": 127,
+          "line": 1291,
+          "end_line": 1291,
+          "kind": "line",
+          "text": "/// The same failure when m2e only logs it: an unresolved plugin of the build itself (such as",
+          "sha256": "c2b74d5b6393dbb911f563124154d9a021995a06fd330e6bde2aaaf72f7dc7a7"
+        },
+        {
+          "id": 128,
+          "line": 1292,
+          "end_line": 1292,
+          "kind": "line",
+          "text": "/// `maven-resources-plugin`) fails the import's last step and every build, but marks no file.",
+          "sha256": "592b74a6be015d40825bd6371db41de5b85e18608daf0d434022c2b5df837178"
+        },
+        {
+          "id": 129,
+          "line": 1301,
+          "end_line": 1301,
+          "kind": "line",
+          "text": "/// How long a failed Gradle sync waits for jdtls' incompatible-JDK message (sent a few ms later).",
+          "sha256": "5b32eb439e7738377de7b71a2180efd63ca3ab23553051ba92e5dea25e56afe9"
+        },
+        {
+          "id": 130,
+          "line": 1304,
+          "end_line": 1304,
+          "kind": "line",
+          "text": "/// Buildship's log when a Gradle sync fails (\"Synchronize project app failed due to an error",
+          "sha256": "cd222a566c96c00a1d5a0294e61396762298e361fea5335e4165353ec6c992fd"
+        },
+        {
+          "id": 131,
+          "line": 1305,
+          "end_line": 1305,
+          "kind": "line",
+          "text": "/// connecting to the Gradle build.\", then the stack trace), as (project, notification body).",
+          "sha256": "8b95ce4eae3578d219172fc372ab2b8d32b156e054fba5ce95d60d195189e50e"
+        },
+        {
+          "id": 132,
+          "line": 1306,
+          "end_line": 1306,
+          "kind": "line",
+          "text": "/// jdtls logs it below error level, so without this the import fails silently: every Java file",
+          "sha256": "05adf8a1c9d83f8764a18996dd487fc700ffc163101703219ffc6fe5e79bfce9"
+        },
+        {
+          "id": 133,
+          "line": 1307,
+          "end_line": 1307,
+          "kind": "line",
+          "text": "/// shows unresolved types and nothing says why. The deepest `Caused by` is the build's own error.",
+          "sha256": "0aa3896ad1541ddb5cd9278bb8755730805ed8fe24cdac89a1949f22cdd02b6d"
+        },
+        {
+          "id": 134,
+          "line": 1318,
+          "end_line": 1318,
+          "kind": "line",
+          "text": "// `org.gradle.Some.Exception: what happened` → what happened",
+          "sha256": "2ff548ea862df33eafd25c251d545494276e549a44a8261a0faa8f8faf81a2f6"
+        },
+        {
+          "id": 135,
+          "line": 1341,
+          "end_line": 1341,
+          "kind": "line",
+          "text": "/// A failed Gradle sync of `project` (see [`gradle_sync_failure`]), shown once. jdtls follows",
+          "sha256": "f7a1243100a6bd3f52f2ce37cf33a143ead468136ad8f9e74a3c0b5a6e62e7e5"
+        },
+        {
+          "id": 136,
+          "line": 1342,
+          "end_line": 1342,
+          "kind": "line",
+          "text": "/// a sync that failed on an incompatible JDK with \"Can't use Java … to import Gradle project",
+          "sha256": "2741fd0d40cd1638d73a14dce3fd08ebb73bcd3c4fd24eff32b7b209a9f82bce"
+        },
+        {
+          "id": 137,
+          "line": 1343,
+          "end_line": 1343,
+          "kind": "line",
+          "text": "/// …\", which has its own notification with the fix; wait for it so that one is the only one.",
+          "sha256": "55e59a44234fd37cf0db9fc4fe14503706b4e6f60ee3778a54fbb2f362c60668"
+        },
+        {
+          "id": 138,
+          "line": 1361,
+          "end_line": 1361,
+          "kind": "line",
+          "text": "/// JDT LS aborted its import with `message`: when reserved Windows device names",
+          "sha256": "b7c8f43614ae12f3f8f0bf4f7be7ca21d92acf915b9dcfe3dcf90fdad19a6f28"
+        },
+        {
+          "id": 139,
+          "line": 1362,
+          "end_line": 1362,
+          "kind": "line",
+          "text": "/// below `root` are the cause, say which (once). The walk runs off the RPC thread.",
+          "sha256": "f8be9fe3b3e4ed92932b1a452e4bfc64c4aa86ac66493b71012c56e31d41f9e4"
+        },
+        {
+          "id": 140,
+          "line": 1447,
+          "end_line": 1447,
+          "kind": "line",
+          "text": "// m2e's log when `maven-resources-plugin` is missing: no marker on pom.xml.",
+          "sha256": "0c94beeff0ffba09e8f0c7ee0f626f00b58acd1a378d01442b2efb14a4fdf701"
+        },
+        {
+          "id": 141,
+          "line": 1460,
+          "end_line": 1460,
+          "kind": "line",
+          "text": "// Only the message itself counts, not a cause deep in a stack trace.",
+          "sha256": "9f0aaeb562ea35e2b4de9ff406328f6261e72db95e93d93ecb0a31ca231640b0"
+        },
+        {
+          "id": 142,
+          "line": 1487,
+          "end_line": 1487,
+          "kind": "line",
+          "text": "// Without a `Caused by`, the logged exception's own message.",
+          "sha256": "4cdebc6218fa0a1f7761a58ae6f8de63e8be14bca9b91afcd37b042d14930388"
+        },
+        {
+          "id": 143,
+          "line": 1495,
+          "end_line": 1495,
+          "kind": "line",
+          "text": "// A cause that is a plain sentence keeps its colons.",
+          "sha256": "55c48b602e9633af6e58287a772428ab6b69ec2d4c615942b74e627f7c9fe623"
+        },
+        {
+          "id": 144,
+          "line": 1660,
+          "end_line": 1660,
+          "kind": "line",
+          "text": "// Other messages keep their first line only.",
+          "sha256": "dc00efd7509f0e4f278a53d140b2d47d50cf53f61803a04462068ad35f8c9a1a"
+        },
+        {
+          "id": 145,
+          "line": 1687,
+          "end_line": 1687,
+          "kind": "line",
+          "text": "// A project's explicit error severity must still be respected.",
+          "sha256": "74a5940109f7babf5160afeedb958ae751113aca81fc10f72fe6190d187c4815"
+        },
+        {
+          "id": 146,
+          "line": 1889,
+          "end_line": 1889,
+          "kind": "line",
+          "text": "// Module-specific compiler output overrides project-wide compiler output.",
+          "sha256": "2c842481bd959a0cbd9cdf8c182ebc5e3ee4abf4375837e639b6114c43bc4928"
+        }
+      ]
+    },
+    {
       "module": "dbsql",
       "rank": 36,
       "source": "crates/ide-db/src/sql.rs",

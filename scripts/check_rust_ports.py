@@ -45,6 +45,7 @@ MODULES = (
     "vcswrite",
     "sdkhost",
     "dbconn",
+    "jdtls",
     "dbsql",
     "gradlemodel",
     "childprocess",
@@ -77,6 +78,7 @@ OWNERSHIP_PREFIXES = {
     "vcswrite": "vcswrite",
     "sdkhost": "sdkhost",
     "dbconn": "dbconn",
+    "jdtls": "jdtls",
     "dbsql": "dbsql",
     "gradlemodel": "gradlemodel",
     "childprocess": "childprocess",
@@ -88,6 +90,8 @@ OWNERSHIP_PREFIXES = {
     "javacbuild": "javacbuild",
 }
 NEGATIVE = {
+    "jdtls_moved_root": ("use of moved value", "`root`"),
+    "jdtls_without_ownership": ("jdtls requires v -ownership",),
     "dbconn_moved_result": ("use of moved value", "`fetched`"),
     "dbconn_without_ownership": ("dbconn requires v -ownership",),
     "vcswrite_moved_repository": ("use of moved value", "`repository`"),

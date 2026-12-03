@@ -3,9 +3,9 @@
 The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
 `vcscommands`, `coresettings`, `dapmanager`, `tomcatrun`, `vcsrepo`, `dbmanager`,
-`vfswatch`, `vcswrite`, `sdkhost`, `dbconn`, `dbsql`, `gradlemodel`, `childprocess`,
-`languageregistry`, `runimport`, `toolregistry`, `gitcli`, `pluginsandbox`, and
-`javacbuild` modules require
+`vfswatch`, `vcswrite`, `sdkhost`, `dbconn`, `jdtls`, `dbsql`, `gradlemodel`,
+`childprocess`, `languageregistry`, `runimport`, `toolregistry`, `gitcli`,
+`pluginsandbox`, and `javacbuild` modules require
 **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
@@ -399,6 +399,18 @@ absolute deadline through workspace reads; cleanup uses its own bounded
 context. Native regressions exercise checkout/release, cancellation ordering,
 context restoration and failed-rollback disposal. Positive and negative
 fixtures verify owned input transfer and the required ownership build mode.
+
+## Java language server extensions
+
+`jdtls` retains its host context and serialized coordination state in an
+Arc-owned manager. Startup and notification workers use explicit strong or
+weak owners according to their lifetime. Settings, server snapshots, classpaths
+and diagnostics own their strings and collections. Cancellable waits stop the
+caller without cancelling shared server startup. The external-build guard
+retains the manager and server identity until it restores current settings
+and releases the host's shared build lock. Native regressions cover failed
+preparation, restoration and repeated explicit cleanup; fixtures verify a
+transferred project root cannot be reused and ownership mode is required.
 
 ## Separate ui2 build
 
