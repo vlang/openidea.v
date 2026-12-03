@@ -33,6 +33,7 @@ the source being translated.
 | 16 | `crates/ide-run/src/tomcat.rs` | 113,839 | 2,420 | `tomcatrun` |
 | 19 | `crates/ide-vcs/src/lib.rs` | 111,110 | 2,723 | `vcsrepo` |
 | 20 | `crates/ide-db/src/lib.rs` | 109,734 | 2,527 | `dbmanager` |
+| 24 | `sdk/rust/openidea-plugin/src/host.rs` | 98,150 | 2,424 | `sdkhost` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
 | 57 | `crates/ide-lsp/src/convert.rs` | 72,606 | 1,746 | `lspmanager` |
 | 60 | `crates/ide-build/src/gradle.rs` | 71,467 | 1,751 | `gradlemodel` |
@@ -181,6 +182,26 @@ failure and cancellation paths, without claiming live driver integration.
 
 See [`dbmanager/README.md`](dbmanager/README.md) for callback resource contracts,
 scope identities and validation commands.
+
+## Plugin SDK host API
+
+`sdkhost` translates rank 24's plugin-facing SDK facade. Its explicit client
+owns a typed host context; resource handles retain that client, and invocation
+handles borrow their client and call token. Native conversions retain complete
+SDK fields, ordered headers and optional values. Editor selection transforms
+keep the original selections and retry once against a fresh document version.
+Settings retain the source's boolean, string and floating-point parsing.
+
+All 352 functions, 25 non-module declarations and 375 comments are mapped and
+preserved. The 159 generated WIT imports and resource-release operation are
+explicit typed host adapters. Their absent implementations fail explicitly;
+capability checks and actual IDE effects remain the supplied host's responsibility.
+Native support for the imported event, text and SSE helpers preserves the SDK's
+data conversions and consuming response-stream transfer. These support routines
+do not register another ranked source as a completed port.
+
+See [`sdkhost/README.md`](sdkhost/README.md) for the API, adapter contracts,
+ownership rules and observed validation.
 
 ## Database SQL
 
@@ -597,11 +618,11 @@ not to the registered ownership-checked backend modules.
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 3,731 named functions: 3,604 bodies and 127 abstract trait
+`rust_ports.json` contains 4,083 named functions: 3,956 bodies and 127 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 6,350 comments. Every source function has
+hashes, embedded-test context, and all 6,725 comments. Every source function has
 one mapping in its module's `translation.json`, including the 12 explicitly
-excluded browser-only functions/tests. Thus 3,719 functions/signatures require
+excluded browser-only functions/tests. Thus 4,071 functions/signatures require
 native targets. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.
@@ -656,7 +677,7 @@ explicit lifetime signatures and keeps each owner alive throughout its actual
 borrowed use. Callers must do the same; see [OWNERSHIP.md](OWNERSHIP.md).
 
 The validated compiler is V 0.5.2 at
-`f8d1a90af9e56cb7b3bac851071e6b8845ef38ed`, without local compiler changes.
+`675daad7e308485b49b6dee6b499df8dc628dcc0`, without local compiler changes.
 Fallible owned values use explicit `or` handling to retain the move tracking
 described in [OWNERSHIP.md](OWNERSHIP.md). Native validation is performed on
 Linux; external production adapters still need their own integration testing.

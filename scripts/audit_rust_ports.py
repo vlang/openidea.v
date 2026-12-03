@@ -42,6 +42,7 @@ SOURCES = (
     ("tomcatrun", 16, "crates/ide-run/src/tomcat.rs", "reference/ide_run_tomcat.rs"),
     ("vcsrepo", 19, "crates/ide-vcs/src/lib.rs", "reference/ide_vcs_lib.rs"),
     ("dbmanager", 20, "crates/ide-db/src/lib.rs", "reference/ide_db_lib.rs"),
+    ("sdkhost", 24, "sdk/rust/openidea-plugin/src/host.rs", "reference/openidea_plugin_host.rs"),
     ("dbsql", 36, "crates/ide-db/src/sql.rs", "reference/ide_db_sql.rs"),
     ("lspconvert", 57, "crates/ide-lsp/src/convert.rs", "reference/ide_lsp_convert.rs"),
     ("gradlemodel", 60, "crates/ide-build/src/gradle.rs", "reference/ide_build_gradle.rs"),
@@ -208,7 +209,9 @@ def scan(source: str, language: str = "rust") -> tuple[list[Token], list[dict]]:
             match = IDENT.match(source, cursor + 1)
             if match and (
                 (source[cursor - 1:cursor] == "&" and re.match(r"\s+(?:\[\]|[A-Za-z_])", source[match.end():]))
-                or (source[cursor - 1:cursor] == "[" and source[match.end():match.end() + 2] == "](")
+                or (source[cursor - 1:cursor] == "["
+                    and source[match.end():match.end() + 1] == "]"
+                    and source[match.end() + 1:match.end() + 2] != "'")
             ):
                 cursor = match.end()
                 tokens.append(Token(source[start:cursor], start, cursor, line_at(start), "lifetime"))

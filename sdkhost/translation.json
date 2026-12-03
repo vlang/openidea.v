@@ -1,0 +1,5583 @@
+{
+  "schema": 1,
+  "source": "sdk/rust/openidea-plugin/src/host.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "module": "sdkhost",
+  "comment_ledger": "sdkhost/source_comments.v",
+  "ownership": "Requires v -ownership. Client owns an Arc-backed typed host context; Project, TextEditor, Task, Child, Connection, WebSocket, ResponseStream and Loopback uniquely own their resource ids and retain their Client. Invocation borrows a call lifetime. DTOs own their fields; inputs borrow them and conversions retain independent copies. Command builders and SSE transfer consume their source owners.",
+  "functions": [
+    {
+      "rust_id": "L19:error",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "error_in"
+        }
+      ],
+      "notes": "All six WIT recoverable error variants retain their exact payloads. Errorless variants drop the unused wire payload; ABI traps remain distinct native errors."
+    },
+    {
+      "rust_id": "L31:range_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "range_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L35:range_out",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "range_out"
+        }
+      ]
+    },
+    {
+      "rust_id": "L42:log",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_log"
+        }
+      ]
+    },
+    {
+      "rust_id": "L54:notify",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_notify"
+        }
+      ]
+    },
+    {
+      "rust_id": "L64:notify_with_actions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_notify_with_actions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L86:notify_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_notify_project"
+        }
+      ]
+    },
+    {
+      "rust_id": "L109:set_status_item",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_set_status_item"
+        }
+      ]
+    },
+    {
+      "rust_id": "L118:set_window_status_item",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_set_window_status_item"
+        }
+      ]
+    },
+    {
+      "rust_id": "L129:remove_window_status_item",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_remove_window_status_item"
+        }
+      ]
+    },
+    {
+      "rust_id": "L132:wit_status_item",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "wit_status_item"
+        }
+      ]
+    },
+    {
+      "rust_id": "L135:wit_status_menu",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "wit_status_menu"
+        }
+      ],
+      "notes": "The native ABI shares the exact action/separator/header variant definitions. Each action field and header label is copied into an independent owned value."
+    },
+    {
+      "rust_id": "L151:set_status_item_menu",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_set_status_item_menu"
+        }
+      ]
+    },
+    {
+      "rust_id": "L154:set_window_status_item_menu",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_set_window_status_item_menu"
+        }
+      ]
+    },
+    {
+      "rust_id": "L157:execute_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_execute_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L161:ipc_connect",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_ipc_connect"
+        }
+      ]
+    },
+    {
+      "rust_id": "L164:ipc_write",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_ipc_write"
+        }
+      ]
+    },
+    {
+      "rust_id": "L167:ipc_read",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_ipc_read"
+        }
+      ]
+    },
+    {
+      "rust_id": "L170:ipc_close",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_ipc_close"
+        }
+      ]
+    },
+    {
+      "rust_id": "L174:remove_status_item",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_remove_status_item"
+        }
+      ]
+    },
+    {
+      "rust_id": "L178:set_console_rules",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_set_console_rules"
+        }
+      ]
+    },
+    {
+      "rust_id": "L194:set_context",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_set_context"
+        }
+      ]
+    },
+    {
+      "rust_id": "L203:remove_context",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_remove_context"
+        }
+      ]
+    },
+    {
+      "rust_id": "L207:copy_to_clipboard",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_copy_to_clipboard"
+        }
+      ]
+    },
+    {
+      "rust_id": "L211:read_clipboard",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_read_clipboard"
+        }
+      ]
+    },
+    {
+      "rust_id": "L216:open_url",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_open_url"
+        }
+      ]
+    },
+    {
+      "rust_id": "L220:pick_items",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "pick_items"
+        }
+      ]
+    },
+    {
+      "rust_id": "L231:pick",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_pick"
+        }
+      ]
+    },
+    {
+      "rust_id": "L235:pick_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_pick_file"
+        }
+      ]
+    },
+    {
+      "rust_id": "L245:pick_directory",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_pick_directory"
+        }
+      ]
+    },
+    {
+      "rust_id": "L248:open_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_open_project"
+        }
+      ]
+    },
+    {
+      "rust_id": "L252:pick_many",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_pick_many"
+        }
+      ]
+    },
+    {
+      "rust_id": "L256:input",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_input"
+        }
+      ]
+    },
+    {
+      "rust_id": "L260:input_multiline",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_input_multiline"
+        }
+      ]
+    },
+    {
+      "rust_id": "L264:confirm",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_confirm"
+        }
+      ]
+    },
+    {
+      "rust_id": "L268:reveal_view",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_reveal_view"
+        }
+      ]
+    },
+    {
+      "rust_id": "L272:locale",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_locale"
+        }
+      ]
+    },
+    {
+      "rust_id": "L276:storage_get",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_storage_get"
+        }
+      ]
+    },
+    {
+      "rust_id": "L280:storage_set",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_storage_set"
+        }
+      ]
+    },
+    {
+      "rust_id": "L284:storage_delete",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_storage_delete"
+        }
+      ]
+    },
+    {
+      "rust_id": "L288:storage_keys",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_storage_keys"
+        }
+      ]
+    },
+    {
+      "rust_id": "L292:projects",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_projects"
+        }
+      ]
+    },
+    {
+      "rust_id": "L296:project_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_project_of"
+        }
+      ]
+    },
+    {
+      "rust_id": "L300:invoking_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_invoking_project"
+        }
+      ]
+    },
+    {
+      "rust_id": "L304:project_root",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_project_root"
+        }
+      ]
+    },
+    {
+      "rust_id": "L308:project_read",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_project_read"
+        }
+      ]
+    },
+    {
+      "rust_id": "L312:project_read_bytes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_project_read_bytes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L316:project_write",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_project_write"
+        }
+      ]
+    },
+    {
+      "rust_id": "L320:project_document",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_project_document"
+        }
+      ]
+    },
+    {
+      "rust_id": "L324:project_apply_document_edits",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_project_apply_document_edits"
+        }
+      ]
+    },
+    {
+      "rust_id": "L337:invocation_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_invocation_project"
+        }
+      ]
+    },
+    {
+      "rust_id": "L341:invocation_editor",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_invocation_editor"
+        }
+      ]
+    },
+    {
+      "rust_id": "L345:invocation_selected_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_invocation_selected_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L349:editor_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_editor_path"
+        }
+      ]
+    },
+    {
+      "rust_id": "L353:editor_language",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_editor_language"
+        }
+      ]
+    },
+    {
+      "rust_id": "L357:editor_document",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_editor_document"
+        }
+      ]
+    },
+    {
+      "rust_id": "L361:editor_selections",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_editor_selections"
+        }
+      ]
+    },
+    {
+      "rust_id": "L365:editor_apply",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_editor_apply"
+        }
+      ]
+    },
+    {
+      "rust_id": "L371:open_editors",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_open_editors"
+        }
+      ]
+    },
+    {
+      "rust_id": "L380:editor_open",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_editor_open"
+        }
+      ]
+    },
+    {
+      "rust_id": "L383:editor_set_selections",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_editor_set_selections"
+        }
+      ]
+    },
+    {
+      "rust_id": "L386:editor_reveal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_editor_reveal"
+        }
+      ]
+    },
+    {
+      "rust_id": "L389:project_search_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_project_search_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L412:diagnostic_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "diagnostic_in"
+        }
+      ],
+      "notes": "All related-information messages and locations survive conversion. Only unnecessary/deprecated tags become SDK booleans; unknown tags are ignored as in the source."
+    },
+    {
+      "rust_id": "L436:problems",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_problems"
+        }
+      ]
+    },
+    {
+      "rust_id": "L449:set_decorations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_set_decorations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L461:set_markdown_decorations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_set_markdown_decorations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L474:set_styled_decorations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_set_styled_decorations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L491:clear_decorations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_clear_decorations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L494:set_file_decoration",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_set_file_decoration"
+        }
+      ]
+    },
+    {
+      "rust_id": "L506:clear_file_decorations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_clear_file_decorations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L509:set_file_note",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_set_file_note"
+        }
+      ]
+    },
+    {
+      "rust_id": "L512:set_file_icon",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_set_file_icon"
+        }
+      ]
+    },
+    {
+      "rust_id": "L515:set_file_icons",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_set_file_icons"
+        }
+      ]
+    },
+    {
+      "rust_id": "L518:vcs_log",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_vcs_log"
+        }
+      ]
+    },
+    {
+      "rust_id": "L536:vcs_blame",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_vcs_blame"
+        }
+      ]
+    },
+    {
+      "rust_id": "L551:vcs_diff",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_vcs_diff"
+        }
+      ]
+    },
+    {
+      "rust_id": "L554:vcs_status",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_vcs_status"
+        }
+      ]
+    },
+    {
+      "rust_id": "L571:vcs_fetch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_vcs_fetch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L575:vcs_remotes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_vcs_remotes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L579:vcs_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_vcs_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L583:vcs_repository_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_vcs_repository_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L599:pending_commit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_pending_commit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L603:set_commit_message",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_set_commit_message"
+        }
+      ]
+    },
+    {
+      "rust_id": "L608:__draft_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "draft_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L628:subscribe_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_subscribe_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L632:subscribe_paths_with_options",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_subscribe_paths_with_options"
+        }
+      ]
+    },
+    {
+      "rust_id": "L637:subscribe",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_subscribe"
+        }
+      ]
+    },
+    {
+      "rust_id": "L641:watch_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_watch_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L645:unsubscribe",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_unsubscribe"
+        }
+      ]
+    },
+    {
+      "rust_id": "L649:begin_task",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_begin_task"
+        }
+      ]
+    },
+    {
+      "rust_id": "L653:task_report",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_task_report"
+        }
+      ]
+    },
+    {
+      "rust_id": "L657:task_cancelled",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_task_cancelled"
+        }
+      ]
+    },
+    {
+      "rust_id": "L661:project_symbols",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_project_symbols"
+        }
+      ]
+    },
+    {
+      "rust_id": "L677:project_find",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_project_find"
+        }
+      ]
+    },
+    {
+      "rust_id": "L681:project_exists",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_project_exists"
+        }
+      ]
+    },
+    {
+      "rust_id": "L685:project_stat",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_project_stat"
+        }
+      ]
+    },
+    {
+      "rust_id": "L689:project_generation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_project_generation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L693:file_kind",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "file_kind"
+        }
+      ]
+    },
+    {
+      "rust_id": "L703:file_stat",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "file_stat"
+        }
+      ]
+    },
+    {
+      "rust_id": "L707:fs_read_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_fs_read_file"
+        }
+      ]
+    },
+    {
+      "rust_id": "L711:fs_read_bytes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_fs_read_bytes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L715:fs_stat",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_fs_stat"
+        }
+      ]
+    },
+    {
+      "rust_id": "L719:fs_read_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_fs_read_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L724:fs_plugin_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_fs_plugin_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L728:fs_write_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_fs_write_file"
+        }
+      ]
+    },
+    {
+      "rust_id": "L732:fs_write_bytes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_fs_write_bytes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L736:diagnostic_to",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "diagnostic_to"
+        }
+      ],
+      "notes": "SDK booleans produce the ordered unnecessary/deprecated tags, and related messages, locations, severity and optional code/source are retained."
+    },
+    {
+      "rust_id": "L768:publish_diagnostics",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_publish_diagnostics"
+        }
+      ]
+    },
+    {
+      "rust_id": "L773:net_request",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "net_request"
+        }
+      ]
+    },
+    {
+      "rust_id": "L785:fetch_stream",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_fetch_stream"
+        }
+      ]
+    },
+    {
+      "rust_id": "L788:response_stream_status",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_response_stream_status"
+        }
+      ]
+    },
+    {
+      "rust_id": "L791:response_stream_headers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_response_stream_headers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L794:response_stream_read",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_response_stream_read"
+        }
+      ]
+    },
+    {
+      "rust_id": "L797:response_stream_close",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_response_stream_close"
+        }
+      ]
+    },
+    {
+      "rust_id": "L801:fetch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_fetch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L813:websocket_connect",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_websocket_connect"
+        }
+      ]
+    },
+    {
+      "rust_id": "L826:websocket_id",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_websocket_id"
+        }
+      ]
+    },
+    {
+      "rust_id": "L830:websocket_send",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_websocket_send"
+        }
+      ]
+    },
+    {
+      "rust_id": "L834:websocket_drain",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_websocket_drain"
+        }
+      ]
+    },
+    {
+      "rust_id": "L841:websocket_close",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_websocket_close"
+        }
+      ]
+    },
+    {
+      "rust_id": "L845:secret_set",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_secret_set"
+        }
+      ]
+    },
+    {
+      "rust_id": "L848:secret_delete",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_secret_delete"
+        }
+      ]
+    },
+    {
+      "rust_id": "L852:begin_loopback",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_begin_loopback"
+        }
+      ]
+    },
+    {
+      "rust_id": "L855:loopback_uri",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_loopback_uri"
+        }
+      ]
+    },
+    {
+      "rust_id": "L858:loopback_wait",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_loopback_wait"
+        }
+      ]
+    },
+    {
+      "rust_id": "L861:output_append",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_output_append"
+        }
+      ]
+    },
+    {
+      "rust_id": "L864:output_clear",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_output_clear"
+        }
+      ]
+    },
+    {
+      "rust_id": "L867:output_reveal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_output_reveal"
+        }
+      ]
+    },
+    {
+      "rust_id": "L870:secret_is_set",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_secret_is_set"
+        }
+      ]
+    },
+    {
+      "rust_id": "L874:refresh_view",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_refresh_view"
+        }
+      ]
+    },
+    {
+      "rust_id": "L878:post_view_message",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_post_view_message"
+        }
+      ]
+    },
+    {
+      "rust_id": "L882:content_action_to",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "content_action_to"
+        }
+      ]
+    },
+    {
+      "rust_id": "L892:content_tab_to",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "content_tab_to"
+        }
+      ]
+    },
+    {
+      "rust_id": "L904:content_diff_to",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "content_diff_to"
+        }
+      ]
+    },
+    {
+      "rust_id": "L914:file_diff_to",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "file_diff_to"
+        }
+      ]
+    },
+    {
+      "rust_id": "L924:content_tab_reply_to",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "content_tab_reply_to"
+        }
+      ]
+    },
+    {
+      "rust_id": "L935:database_upsert",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_database_upsert"
+        }
+      ]
+    },
+    {
+      "rust_id": "L952:database_remove",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_database_remove"
+        }
+      ]
+    },
+    {
+      "rust_id": "L955:database_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_database_sources"
+        }
+      ]
+    },
+    {
+      "rust_id": "L958:database_credential",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_database_credential"
+        }
+      ]
+    },
+    {
+      "rust_id": "L961:database_connect",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_database_connect"
+        }
+      ]
+    },
+    {
+      "rust_id": "L964:lsp_request",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_lsp_request"
+        }
+      ]
+    },
+    {
+      "rust_id": "L972:lsp_notify",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_lsp_notify"
+        }
+      ]
+    },
+    {
+      "rust_id": "L975:build_dependencies",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_build_dependencies"
+        }
+      ]
+    },
+    {
+      "rust_id": "L999:mcp_stdio_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_mcp_stdio_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1003:register_run_target",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_register_run_target"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1018:register_run_target_with_overrides",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_register_run_target_with_overrides"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1044:unregister_run_target",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_unregister_run_target"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1047:start_run",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_start_run"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1050:start_run_with_options",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_start_run_with_options"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1062:open_terminal_session",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_open_terminal_session"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1070:open_terminal_session_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_open_terminal_session_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1079:write_terminal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_write_terminal"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1082:open_content_tab",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_open_content_tab"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1085:reply_content_tab",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_reply_content_tab"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1088:open_diff",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_open_diff"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1091:open_file_diff",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_open_file_diff"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1095:open_terminal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_open_terminal"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1099:open_log_tab",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_open_log_tab"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1107:open_location",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_open_location"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1111:setting",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_setting"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1115:open_settings",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_open_settings"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1119:open_permissions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_open_permissions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1123:extension_contributions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_extension_contributions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1128:fork_agent_session",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_fork_agent_session"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1132:run_process",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_run_process"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1145:run_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_run_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1156:start",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_start"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1161:run_captured",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_run_captured"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1177:start_stream",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_start_stream"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1190:child_poll",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_child_poll"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1194:child_write",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_child_write"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1198:child_close_stdin",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_child_close_stdin"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1202:child_kill",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_child_kill"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1206:child_wait",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/imp_d_ownership.v",
+          "symbol": "Client.imp_child_wait"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1210:chunk_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "chunk_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1214:range_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "range_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1218:range_to",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "range_to"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1222:event",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/events_d_ownership.v",
+          "symbol": "event"
+        },
+        {
+          "file": "sdkhost/events_d_ownership.v",
+          "symbol": "event_from_other"
+        },
+        {
+          "file": "sdkhost/events_d_ownership.v",
+          "symbol": "decode_other_event"
+        }
+      ],
+      "notes": "Direct event variants and action source parsing are native. Additive events use the native typed SDK decoder, retaining unknown/malformed payloads and full-width integers."
+    },
+    {
+      "rust_id": "L1252:__new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "new_invocation"
+        }
+      ],
+      "notes": "The generic native Invocation borrows both its Client and invocation token for the call lifetime. The InvocationRef identifies the host-owned invocation; the view never releases it."
+    },
+    {
+      "rust_id": "L1257:project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Invocation.project"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1262:editor",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Invocation.editor"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1268:selected_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Invocation.selected_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1280:upsert_data_source",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.upsert_data_source"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1284:remove_data_source",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.remove_data_source"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1288:data_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.data_sources"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1294:generation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.generation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1298:set_data_source_credential",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.set_data_source_credential"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1302:connect_data_source",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.connect_data_source"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1313:language_server_request",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.language_server_request"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1317:language_server_notify",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.language_server_notify"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1327:build_dependencies",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.build_dependencies"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1333:search_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.search_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1337:vcs_log",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.vcs_log"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1341:vcs_blame",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.vcs_blame"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1345:vcs_diff",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.vcs_diff"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1353:notify",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.notify"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1364:root",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.root"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1371:read_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.read_file"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1379:read_bytes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.read_bytes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1385:document",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.document"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1391:apply_document_edits",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.apply_document_edits"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1400:write_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.write_file"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1407:exists",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.exists"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1413:stat",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.stat"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1418:vcs_status",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.vcs_status"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1423:vcs_remotes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.vcs_remotes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1428:vcs_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.vcs_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1434:vcs_repository_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.vcs_repository_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1439:vcs_fetch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.vcs_fetch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1445:find_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.find_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1456:symbols",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.symbols"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1461:run_process",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Project.run_process"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1475:pending_commit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.pending_commit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1483:set_commit_message",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.set_commit_message"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1489:publish_diagnostics",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.publish_diagnostics"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1496:fetch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.fetch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1505:fetch_stream",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Client.fetch_stream"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1524:status",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "ResponseStream.status"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1527:headers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "ResponseStream.headers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1533:read",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "ResponseStream.read"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1537:events",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/sse_d_ownership.v",
+          "symbol": "ResponseStream.events"
+        }
+      ],
+      "notes": "The consuming method transfers the ResponseStream owner into EventStream. Native support also implements the imported SSE parser, queues, timeout/EOF distinction and resource cleanup."
+    },
+    {
+      "rust_id": "L1541:close",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "ResponseStream.close"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1565:connect",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "websocket_connect"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1568:id",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "WebSocket.id"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1571:send",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "WebSocket.send"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1574:drain",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "WebSocket.drain"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1577:close",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "WebSocket.close"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1583:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "WebSocket.drop"
+        }
+      ],
+      "notes": "The explicit SDK close ignores its error as the Rust Drop body does. The imported WIT resource release follows it exactly once. Both host close/release operations must be idempotent, as in the source."
+    },
+    {
+      "rust_id": "L1592:secret_is_set",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.secret_is_set"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1597:refresh_view",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.refresh_view"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1602:post_view_message",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.post_view_message"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1609:open_terminal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.open_terminal"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1617:open_log_tab",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.open_log_tab"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1621:open_location",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.open_location"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1627:setting",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.setting"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1637:open_settings",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.open_settings"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1644:open_permissions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.open_permissions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1649:setting_bool",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/selection_settings_d_ownership.v",
+          "symbol": "Client.setting_bool"
+        }
+      ],
+      "notes": "Exact lowercase true/false parsing, without whitespace, JSON coercion or a default value."
+    },
+    {
+      "rust_id": "L1654:setting_string",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/selection_settings_d_ownership.v",
+          "symbol": "Client.setting_string"
+        },
+        {
+          "file": "sdkhost/selection_settings_d_ownership.v",
+          "symbol": "unescape_json"
+        }
+      ],
+      "notes": "The source strips one opening/closing quote and uses the permissive SDK unescape helper; this intentionally does not substitute a strict JSON-string decoder."
+    },
+    {
+      "rust_id": "L1661:setting_number",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/selection_settings_d_ownership.v",
+          "symbol": "Client.setting_number"
+        },
+        {
+          "file": "sdkhost/selection_settings_d_ownership.v",
+          "symbol": "parse_rust_float"
+        }
+      ],
+      "notes": "Rust decimal FromStr syntax, signed zero, underflow, NaN/infinity spellings and overflow to infinity are retained; trailing text and whitespace are rejected."
+    },
+    {
+      "rust_id": "L1667:run_process",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.run_process"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1686:new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/selection_settings_d_ownership.v",
+          "symbol": "new_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1691:arg",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/selection_settings_d_ownership.v",
+          "symbol": "Command.arg"
+        }
+      ],
+      "notes": "The builder consumes Command and appends an owned copy of its borrowed argument."
+    },
+    {
+      "rust_id": "L1697:args",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/selection_settings_d_ownership.v",
+          "symbol": "Command.with_args"
+        }
+      ],
+      "notes": "The native builder accepts a borrowed string array and appends owned copies in source order. V names it with_args to keep the args data field unambiguous."
+    },
+    {
+      "rust_id": "L1707:env",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/selection_settings_d_ownership.v",
+          "symbol": "Command.with_env"
+        }
+      ],
+      "notes": "The consuming with_env builder preserves duplicate environment entries and order; validation remains the host spawn operation, exactly as in this SDK facade."
+    },
+    {
+      "rust_id": "L1732:poll",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Child.poll"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1737:write",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Child.write"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1742:close_stdin",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Child.close_stdin"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1747:kill",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Child.kill"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1753:wait",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Child.wait"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1760:run_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.run_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1774:run_captured",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.run_captured"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1784:start_stream",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Client.start_stream"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1790:start",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Client.start"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1795:projects",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Client.projects"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1801:project_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Client.project_of"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1809:invoking_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Client.invoking_project"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1820:set_selections",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "TextEditor.set_selections"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1824:reveal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "TextEditor.reveal"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1828:path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "TextEditor.path"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1832:language",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "TextEditor.language"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1837:document",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "TextEditor.document"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1842:selections",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "TextEditor.selections"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1849:apply_edits",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "TextEditor.apply_edits"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1856:transform_selections",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/selection_settings_d_ownership.v",
+          "symbol": "TextEditor.transform_selections"
+        },
+        {
+          "file": "sdkhost/selection_settings_d_ownership.v",
+          "symbol": "Document.text_in"
+        },
+        {
+          "file": "sdkhost/selection_settings_d_ownership.v",
+          "symbol": "text_offset"
+        }
+      ],
+      "notes": "Selections are read once. Each of two attempts reads a fresh document, transforms each original range, skips equal text and submits even an empty edit list. Only typed Stale errors retry; the second Stale and other errors propagate. FnMut backing state is an explicit exclusively borrowed SelectionTransform interface."
+    },
+    {
+      "rust_id": "L1886:report",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Task.report"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1891:is_cancelled",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Task.is_cancelled"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1897:begin_task",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Client.begin_task"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1902:log",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.log"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1908:notify",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.notify"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1913:set_status_item",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.set_status_item"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1917:remove_status_item",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.remove_status_item"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1927:set_console_rules",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.set_console_rules"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1935:set_context",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.set_context"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1940:remove_context",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.remove_context"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1945:copy_to_clipboard",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.copy_to_clipboard"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1954:read_clipboard",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.read_clipboard"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1959:open_url",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.open_url"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1968:pick",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.pick"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1973:pick_many",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.pick_many"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1979:input",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.input"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1986:input_multiline",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.input_multiline"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1992:confirm",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.confirm"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1998:reveal_view",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.reveal_view"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2007:locale",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.locale"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2014:subscribe_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.subscribe_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2020:subscribe_paths_with_options",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.subscribe_paths_with_options"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2027:subscribe",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.subscribe"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2031:unsubscribe",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.unsubscribe"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2050:watch_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.watch_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2069:plugin_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.fs_plugin_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2083:read_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.fs_read_file"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2088:read_bytes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.fs_read_bytes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2093:stat",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.fs_stat"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2099:read_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.fs_read_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2110:write_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.fs_write_file"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2116:write_bytes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.fs_write_bytes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2127:get",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.storage_get"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2131:set",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.storage_set"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2135:delete",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.storage_delete"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2140:keys",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.storage_keys"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2151:pick_directory",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.pick_directory"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2157:pick_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.pick_file"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2165:open_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.open_project"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2172:notify_with_actions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.notify_with_actions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2183:__diagnostic_to",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/conversions_d_ownership.v",
+          "symbol": "diagnostic_to_wire"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2188:set_window_status_item",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.set_window_status_item"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2192:remove_window_status_item",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.remove_window_status_item"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2201:set_status_item_menu",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.set_status_item_menu"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2206:set_window_status_item_menu",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.set_window_status_item_menu"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2216:write",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Connection.write"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2220:read",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Connection.read"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2224:close",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Connection.close"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2229:ipc_connect",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Client.ipc_connect"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2237:execute_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.execute_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2242:secret_set",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.secret_set"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2246:secret_delete",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.secret_delete"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2255:redirect_uri",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Loopback.redirect_uri"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2259:wait",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Loopback.wait"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2264:begin_loopback",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Client.begin_loopback"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2269:output_append",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.output_append"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2273:output_clear",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.output_clear"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2277:output_reveal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.output_reveal"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2282:open_editors",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.open_editors"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2288:open_editor",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.open_editor"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2292:problems",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.problems"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2296:set_decorations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.set_decorations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2301:set_markdown_decorations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.set_markdown_decorations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2307:set_styled_decorations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.set_styled_decorations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2311:clear_decorations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.clear_decorations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2315:set_file_decoration",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.set_file_decoration"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2319:clear_file_decorations",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.clear_file_decorations"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2324:set_file_note",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.set_file_note"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2329:set_file_icon",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.set_file_icon"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2334:set_file_icons",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.set_file_icons"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2339:start_run",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.start_run"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2343:start_run_with_options",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.start_run_with_options"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2351:open_terminal_session",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.open_terminal_session"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2357:open_terminal_session_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.open_terminal_session_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2361:write_terminal",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.write_terminal"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2365:open_content_tab",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.open_content_tab"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2369:reply_content_tab",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.reply_content_tab"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2374:open_diff",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.open_diff"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2379:open_file_diff",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.open_file_diff"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2384:register_run_target",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.register_run_target"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2389:register_run_target_with_overrides",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.register_run_target_with_overrides"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2396:unregister_run_target",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.unregister_run_target"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2401:mcp_stdio_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.mcp_stdio_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2411:extension_contributions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.extension_contributions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2422:fork_agent_session",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/facade_d_ownership.v",
+          "symbol": "Client.fork_agent_session"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L14:InvocationRef",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "InvocationRef"
+        }
+      ]
+    },
+    {
+      "rust_id": "L15:ProjectRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "ProjectRes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L16:EditorRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "EditorRes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L17:TaskRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "TaskRes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L160:ConnectionRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "ConnectionRes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L783:ResponseStreamRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "ResponseStreamRes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L811:WebSocketRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "WebSocketRes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L851:LoopbackRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "LoopbackRes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1143:ChildRes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "ChildRes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1246:Invocation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Invocation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1274:Project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Project"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1511:ResponseStream",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "ResponseStream"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1517:BodyChunk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/types_d_ownership.v",
+          "symbol": "BodyChunk"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1547:WebSocket",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "WebSocket"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1552:WebSocketRequest",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/types_d_ownership.v",
+          "symbol": "WebSocketRequest"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1559:WebSocketBatch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/types_d_ownership.v",
+          "symbol": "WebSocketBatch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1673:Command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/types_d_ownership.v",
+          "symbol": "Command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1716:Chunk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/types_d_ownership.v",
+          "symbol": "Chunk"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1724:Child",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Child"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1766:ProcessOptions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/types_d_ownership.v",
+          "symbol": "ProcessOptions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1814:TextEditor",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "TextEditor"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1880:Task",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Task"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2075:DirEntry",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/types_d_ownership.v",
+          "symbol": "DirEntry"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2211:Connection",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Connection"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2250:Loopback",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkhost/resources_d_ownership.v",
+          "symbol": "Loopback"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::log",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_log"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::notify",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_notify"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::notify_with_actions",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_notify_with_actions"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::notify_project",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_notify_project"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::set_status_item",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_set_status_item"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::set_window_status_item",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_set_window_status_item"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::remove_window_status_item",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_remove_window_status_item"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::set_status_item_menu",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_set_status_item_menu"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::set_window_status_item_menu",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_set_window_status_item_menu"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::execute_command",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_execute_command"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::ipc_connect",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_ipc_connect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::ipc_write",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_ipc_write"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::ipc_read",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_ipc_read"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::ipc_close",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_ipc_close"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::remove_status_item",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_remove_status_item"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::set_console_rules",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_set_console_rules"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::set_context",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_set_context"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::remove_context",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_remove_context"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::copy_to_clipboard",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_copy_to_clipboard"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::read_clipboard",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_read_clipboard"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::open_url",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_open_url"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::pick",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_pick"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::pick_file",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_pick_file"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::pick_directory",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_pick_directory"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::open_project",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_open_project"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::pick_many",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_pick_many"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::input",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_input"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::input_multiline",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_input_multiline"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::confirm",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_confirm"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::reveal_view",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_reveal_view"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::locale",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_locale"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::storage_get",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_storage_get"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::storage_set",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_storage_set"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::storage_delete",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_storage_delete"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::storage_keys",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_storage_keys"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::projects",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_projects"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::project_of",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_project_of"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::invoking_project",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_invoking_project"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::project_root",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_project_root"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::project_read",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_project_read"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::project_read_bytes",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_project_read_bytes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::project_write",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_project_write"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::project_document",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_project_document"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::project_apply_document_edits",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_project_apply_document_edits"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::invocation_project",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_invocation_project"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::invocation_editor",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_invocation_editor"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::invocation_selected_paths",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_invocation_selected_paths"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::editor_path",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_editor_path"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::editor_language",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_editor_language"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::editor_document",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_editor_document"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::editor_selections",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_editor_selections"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::editor_apply",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_editor_apply"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::open_editors",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_open_editors"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::editor_open",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_editor_open"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::editor_set_selections",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_editor_set_selections"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::editor_reveal",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_editor_reveal"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::project_search_text",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_project_search_text"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::problems",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_problems"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::set_decorations",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_set_decorations"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::set_markdown_decorations",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_set_markdown_decorations"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::set_styled_decorations",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_set_styled_decorations"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::clear_decorations",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_clear_decorations"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::set_file_decoration",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_set_file_decoration"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::clear_file_decorations",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_clear_file_decorations"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::set_file_note",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_set_file_note"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::set_file_icon",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_set_file_icon"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::set_file_icons",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_set_file_icons"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::vcs_log",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_vcs_log"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::vcs_blame",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_vcs_blame"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::vcs_diff",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_vcs_diff"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::vcs_status",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_vcs_status"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::vcs_fetch",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_vcs_fetch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::vcs_remotes",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_vcs_remotes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::vcs_roots",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_vcs_roots"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::vcs_repository_at",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_vcs_repository_at"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::pending_commit",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_pending_commit"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::set_commit_message",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_set_commit_message"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::subscribe_paths",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_subscribe_paths"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::subscribe_paths_with_options",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_subscribe_paths_with_options"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::subscribe",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_subscribe"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::watch_paths",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_watch_paths"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::unsubscribe",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_unsubscribe"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::begin_task",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_begin_task"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::task_report",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_task_report"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::task_cancelled",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_task_cancelled"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::project_symbols",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_project_symbols"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::project_find",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_project_find"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::project_exists",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_project_exists"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::project_stat",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_project_stat"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::project_generation",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_project_generation"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::fs_read_file",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_fs_read_file"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::fs_read_bytes",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_fs_read_bytes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::fs_stat",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_fs_stat"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::fs_read_dir",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_fs_read_dir"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::fs_plugin_dir",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_fs_plugin_dir"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::fs_write_file",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_fs_write_file"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::fs_write_bytes",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_fs_write_bytes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::publish_diagnostics",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_publish_diagnostics"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::fetch_stream",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_fetch_stream"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::response_stream_status",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_response_stream_status"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::response_stream_headers",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_response_stream_headers"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::response_stream_read",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_response_stream_read"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::response_stream_close",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_response_stream_close"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::fetch",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_fetch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::websocket_connect",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_websocket_connect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::websocket_id",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_websocket_id"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::websocket_send",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_websocket_send"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::websocket_drain",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_websocket_drain"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::websocket_close",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_websocket_close"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::secret_set",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_secret_set"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::secret_delete",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_secret_delete"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::begin_loopback",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_begin_loopback"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::loopback_uri",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_loopback_uri"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::loopback_wait",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_loopback_wait"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::output_append",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_output_append"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::output_clear",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_output_clear"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::output_reveal",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_output_reveal"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::secret_is_set",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_secret_is_set"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::refresh_view",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_refresh_view"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::post_view_message",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_post_view_message"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::database_upsert",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_database_upsert"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::database_remove",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_database_remove"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::database_sources",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_database_sources"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::database_credential",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_database_credential"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::database_connect",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_database_connect"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::lsp_request",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_lsp_request"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::lsp_notify",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_lsp_notify"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::build_dependencies",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_build_dependencies"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::mcp_stdio_command",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_mcp_stdio_command"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::register_run_target",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_register_run_target"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::register_run_target_with_overrides",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_register_run_target_with_overrides"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::unregister_run_target",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_unregister_run_target"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::start_run",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_start_run"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::start_run_with_options",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_start_run_with_options"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::open_terminal_session",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_open_terminal_session"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::open_terminal_session_in",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_open_terminal_session_in"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::write_terminal",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_write_terminal"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::open_content_tab",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_open_content_tab"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::reply_content_tab",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_reply_content_tab"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::open_diff",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_open_diff"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::open_file_diff",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_open_file_diff"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::open_terminal",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_open_terminal"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::open_log_tab",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_open_log_tab"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::open_location",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_open_location"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::setting",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit panic naming the unavailable infallible ABI import; no synthetic successful value.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_setting"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::open_settings",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_open_settings"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::open_permissions",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_open_permissions"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::extension_contributions",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_extension_contributions"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::fork_agent_session",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_fork_agent_session"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::run_process",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_run_process"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::run_command",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_run_command"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::start",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_start"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::run_captured",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_run_captured"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::start_stream",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_start_stream"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::child_poll",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_child_poll"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::child_write",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_child_write"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::child_close_stdin",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_child_close_stdin"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::child_kill",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_child_kill"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated openidea:plugin@1.0.0 WIT import used by imp::child_wait",
+      "reason": "The generated component ABI and actual IDE service live outside the selected SDK host facade. Its native source-local conversion and wrapper are implemented separately.",
+      "behavior": "Explicit failed error naming the unavailable ABI import.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_child_wait"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "generated WIT resource Drop imports",
+      "reason": "The underlying component/native host owns the resource table. Each native SDK resource retains that host context and invokes its typed release boundary once.",
+      "behavior": "Explicit panic naming the resource kind and identifier when no release adapter is installed.",
+      "targets": [
+        {
+          "file": "sdkhost/abi_d_ownership.v",
+          "symbol": "missing_release_resource"
+        }
+      ]
+    }
+  ]
+}

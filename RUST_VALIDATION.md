@@ -1,5 +1,47 @@
 # Validation of ranked Rust sources
 
+## Rank 24
+
+The plugin SDK host passed its complete registered gate on Linux with unmodified
+V 0.5.2 at `675daad7e308485b49b6dee6b499df8dc628dcc0`, GCC, and
+`-ownership -no-skip-unused -no-parallel`. Production checking, the full native
+build, smoke program, all 23 runtime tests and the positive ownership fixture
+passed. Both negative fixtures produced only their intended moved-command and
+missing-ownership diagnostics.
+
+The same final 23-test suite passed with `-gc none`, GCC AddressSanitizer and
+`ASAN_OPTIONS=detect_leaks=0:halt_on_error=1`, with no sanitizer diagnostics.
+Leak freedom is not established by that run. The tests exercise exact settings
+parsing, Unicode coordinates, selection retry/error behavior, conversions,
+resource and context destruction, cross-client rejection and SSE transfer.
+A retained SSE event ID uses an owned optional-value record after runtime
+testing exposed consumption of a mutable optional field in the pinned compiler.
+
+Mapping freshness, native formatting and the complete registered source audit
+passed. The audit maps 352 functions and 25 non-module declarations and preserves
+all 375 comments, with 160 explicit imported host/resource boundaries and no
+unavailable selected-source bodies. Two scanner regressions cover lifetime-bound
+structs, return types and constructors while retaining quoted array strings.
+The exact pinned source and unchanged `top100.txt` are retained.
+
+The suite uses deterministic native host adapters. Actual IDE capability policy,
+component execution, process, database and network effects require the supplied
+host services and were not exercised as live integrations.
+
+Reproduce with writable `TMPDIR` and `VMODULES` directories:
+
+```sh
+python3 scripts/check_rust_ports.py --v /path/to/v \
+  --vflags='-cc gcc -no-parallel' --mode all --modules sdkhost
+python3 sdkhost/generate_mapping.py --check
+python3 tests/rust_port_audit_test.py
+python3 scripts/audit_rust_ports.py
+```
+
+The registered report is written to ignored
+`bin/rust_ports/all_sdkhost_results.json`; the module README records the
+sanitizer command.
+
 ## Rank 16
 
 The Tomcat deployment port passed its complete registered gate on Linux with

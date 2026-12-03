@@ -1,7 +1,7 @@
 # Ownership in the V translation
 
 The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
-`windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
+`windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`, `sdkhost`,
 `vcscommands`, `coresettings`, `dapmanager`, `tomcatrun`, `vcsrepo`, `dbmanager`,
 `dbsql`, `gradlemodel`, `childprocess`, `languageregistry`, `runimport`,
 `toolregistry`, `gitcli`, `pluginsandbox`, and `javacbuild` modules require
@@ -336,6 +336,23 @@ the expected ownership error.
 The relevant ownership-checker file is unchanged between the validated compiler
 and the reviewed guide revision `c23cc1e8421aef547fe555768709e7408c9e2eea`.
 No compiler patch or disabled ownership check is used.
+
+## Plugin SDK host ownership
+
+Rank 24's `sdkhost.Client` owns an `Arc` of its typed host API and explicit
+callback context. Resource wrappers uniquely own their host IDs and retain the
+client until release. `Invocation` borrows both the client and its call token.
+Command builders consume their command, while ordinary API calls borrow input
+records and copy any retained fields. Consuming `ResponseStream.events()`
+transfers the response into the SSE reader. Cross-client project arguments are
+rejected before host calls.
+
+The runtime contracts check resource release, final context destruction,
+independent conversions, selection retries and stream transfer. The negative
+fixtures reject command reuse after a consuming builder and importing the module
+without ownership mode. Native source support keeps the SSE last-event ID in an
+owned optional-value record, avoiding a mutable optional extraction that consumed
+the retained parser state in the pinned compiler.
 
 ## Separate ui2 build
 

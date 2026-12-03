@@ -1,0 +1,12 @@
+module main
+
+import sdkhost
+
+fn main() {
+	program := 'tool'.to_owned()
+	argument := 'next'.to_owned()
+	command := sdkhost.new_command(&program)
+	updated := command.arg(&argument)
+	println(updated.args)
+	println(command.program)
+}

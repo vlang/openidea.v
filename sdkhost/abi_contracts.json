@@ -1,0 +1,2111 @@
+{
+  "log": {
+    "rust_id": "L42:log",
+    "parameters": [
+      [
+        "level",
+        "LogLevel"
+      ],
+      [
+        "message",
+        "&string"
+      ]
+    ],
+    "return": ""
+  },
+  "notify": {
+    "rust_id": "L54:notify",
+    "parameters": [
+      [
+        "level",
+        "NotificationLevel"
+      ],
+      [
+        "title",
+        "&string"
+      ],
+      [
+        "body",
+        "&string"
+      ]
+    ],
+    "return": ""
+  },
+  "notify_with_actions": {
+    "rust_id": "L64:notify_with_actions",
+    "parameters": [
+      [
+        "level",
+        "NotificationLevel"
+      ],
+      [
+        "title",
+        "&string"
+      ],
+      [
+        "body",
+        "&string"
+      ],
+      [
+        "actions",
+        "&[]NotificationAction"
+      ]
+    ],
+    "return": "!"
+  },
+  "notify_project": {
+    "rust_id": "L86:notify_project",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ],
+      [
+        "level",
+        "NotificationLevel"
+      ],
+      [
+        "title",
+        "&string"
+      ],
+      [
+        "body",
+        "&string"
+      ],
+      [
+        "actions",
+        "&[]NotificationAction"
+      ]
+    ],
+    "return": "!"
+  },
+  "set_status_item": {
+    "rust_id": "L109:set_status_item",
+    "parameters": [
+      [
+        "id",
+        "&string"
+      ],
+      [
+        "item",
+        "&StatusItem"
+      ]
+    ],
+    "return": ""
+  },
+  "set_window_status_item": {
+    "rust_id": "L118:set_window_status_item",
+    "parameters": [
+      [
+        "id",
+        "&string"
+      ],
+      [
+        "item",
+        "&StatusItem"
+      ]
+    ],
+    "return": "!"
+  },
+  "remove_window_status_item": {
+    "rust_id": "L129:remove_window_status_item",
+    "parameters": [
+      [
+        "id",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "set_status_item_menu": {
+    "rust_id": "L151:set_status_item_menu",
+    "parameters": [
+      [
+        "id",
+        "&string"
+      ],
+      [
+        "item",
+        "&StatusItem"
+      ],
+      [
+        "menu",
+        "&[]StatusMenuEntry"
+      ]
+    ],
+    "return": "!"
+  },
+  "set_window_status_item_menu": {
+    "rust_id": "L154:set_window_status_item_menu",
+    "parameters": [
+      [
+        "id",
+        "&string"
+      ],
+      [
+        "item",
+        "&StatusItem"
+      ],
+      [
+        "menu",
+        "&[]StatusMenuEntry"
+      ]
+    ],
+    "return": "!"
+  },
+  "execute_command": {
+    "rust_id": "L157:execute_command",
+    "parameters": [
+      [
+        "id",
+        "&string"
+      ],
+      [
+        "arg",
+        "&MaybeString"
+      ]
+    ],
+    "return": "!MaybeString"
+  },
+  "ipc_connect": {
+    "rust_id": "L161:ipc_connect",
+    "parameters": [
+      [
+        "name",
+        "&string"
+      ]
+    ],
+    "return": "!ConnectionRes"
+  },
+  "ipc_write": {
+    "rust_id": "L164:ipc_write",
+    "parameters": [
+      [
+        "c",
+        "ConnectionRes"
+      ],
+      [
+        "bytes",
+        "&[]u8"
+      ]
+    ],
+    "return": "!"
+  },
+  "ipc_read": {
+    "rust_id": "L167:ipc_read",
+    "parameters": [
+      [
+        "c",
+        "ConnectionRes"
+      ],
+      [
+        "max",
+        "u32"
+      ],
+      [
+        "timeout",
+        "u32"
+      ]
+    ],
+    "return": "![]u8"
+  },
+  "ipc_close": {
+    "rust_id": "L170:ipc_close",
+    "parameters": [
+      [
+        "c",
+        "ConnectionRes"
+      ]
+    ],
+    "return": "!"
+  },
+  "remove_status_item": {
+    "rust_id": "L174:remove_status_item",
+    "parameters": [
+      [
+        "id",
+        "&string"
+      ]
+    ],
+    "return": ""
+  },
+  "set_console_rules": {
+    "rust_id": "L178:set_console_rules",
+    "parameters": [
+      [
+        "rules",
+        "&[]ConsoleRule"
+      ]
+    ],
+    "return": "!"
+  },
+  "set_context": {
+    "rust_id": "L194:set_context",
+    "parameters": [
+      [
+        "key",
+        "&string"
+      ],
+      [
+        "value",
+        "ContextValue"
+      ]
+    ],
+    "return": "!"
+  },
+  "remove_context": {
+    "rust_id": "L203:remove_context",
+    "parameters": [
+      [
+        "key",
+        "&string"
+      ]
+    ],
+    "return": ""
+  },
+  "copy_to_clipboard": {
+    "rust_id": "L207:copy_to_clipboard",
+    "parameters": [
+      [
+        "text",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "read_clipboard": {
+    "rust_id": "L211:read_clipboard",
+    "parameters": [],
+    "return": "!ClipboardContent"
+  },
+  "open_url": {
+    "rust_id": "L216:open_url",
+    "parameters": [
+      [
+        "url",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "pick": {
+    "rust_id": "L231:pick",
+    "parameters": [
+      [
+        "title",
+        "&string"
+      ],
+      [
+        "items",
+        "&[]PickItem"
+      ]
+    ],
+    "return": "!MaybeString"
+  },
+  "pick_file": {
+    "rust_id": "L235:pick_file",
+    "parameters": [
+      [
+        "title",
+        "&string"
+      ],
+      [
+        "dialog",
+        "&FileDialog"
+      ]
+    ],
+    "return": "!MaybeString"
+  },
+  "pick_directory": {
+    "rust_id": "L245:pick_directory",
+    "parameters": [
+      [
+        "title",
+        "&string"
+      ],
+      [
+        "initial",
+        "&MaybeString"
+      ]
+    ],
+    "return": "!MaybeString"
+  },
+  "open_project": {
+    "rust_id": "L248:open_project",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "new_window",
+        "bool"
+      ]
+    ],
+    "return": "!"
+  },
+  "pick_many": {
+    "rust_id": "L252:pick_many",
+    "parameters": [
+      [
+        "title",
+        "&string"
+      ],
+      [
+        "items",
+        "&[]PickItem"
+      ]
+    ],
+    "return": "!MaybeStrings"
+  },
+  "input": {
+    "rust_id": "L256:input",
+    "parameters": [
+      [
+        "prompt",
+        "&string"
+      ],
+      [
+        "value",
+        "&MaybeString"
+      ]
+    ],
+    "return": "!MaybeString"
+  },
+  "input_multiline": {
+    "rust_id": "L260:input_multiline",
+    "parameters": [
+      [
+        "prompt",
+        "&string"
+      ],
+      [
+        "value",
+        "&MaybeString"
+      ]
+    ],
+    "return": "!MaybeString"
+  },
+  "confirm": {
+    "rust_id": "L264:confirm",
+    "parameters": [
+      [
+        "title",
+        "&string"
+      ],
+      [
+        "body",
+        "&string"
+      ]
+    ],
+    "return": "!bool"
+  },
+  "reveal_view": {
+    "rust_id": "L268:reveal_view",
+    "parameters": [
+      [
+        "view",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "locale": {
+    "rust_id": "L272:locale",
+    "parameters": [],
+    "return": "string"
+  },
+  "storage_get": {
+    "rust_id": "L276:storage_get",
+    "parameters": [
+      [
+        "key",
+        "&string"
+      ]
+    ],
+    "return": "!MaybeString"
+  },
+  "storage_set": {
+    "rust_id": "L280:storage_set",
+    "parameters": [
+      [
+        "key",
+        "&string"
+      ],
+      [
+        "value",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "storage_delete": {
+    "rust_id": "L284:storage_delete",
+    "parameters": [
+      [
+        "key",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "storage_keys": {
+    "rust_id": "L288:storage_keys",
+    "parameters": [
+      [
+        "prefix",
+        "&string"
+      ]
+    ],
+    "return": "![]string"
+  },
+  "projects": {
+    "rust_id": "L292:projects",
+    "parameters": [],
+    "return": "![]ProjectRes"
+  },
+  "project_of": {
+    "rust_id": "L296:project_of",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ]
+    ],
+    "return": "?ProjectRes"
+  },
+  "invoking_project": {
+    "rust_id": "L300:invoking_project",
+    "parameters": [],
+    "return": "?ProjectRes"
+  },
+  "project_root": {
+    "rust_id": "L304:project_root",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ]
+    ],
+    "return": "!string"
+  },
+  "project_read": {
+    "rust_id": "L308:project_read",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ],
+      [
+        "path",
+        "&string"
+      ]
+    ],
+    "return": "!string"
+  },
+  "project_read_bytes": {
+    "rust_id": "L312:project_read_bytes",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ],
+      [
+        "path",
+        "&string"
+      ]
+    ],
+    "return": "![]u8"
+  },
+  "project_write": {
+    "rust_id": "L316:project_write",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ],
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "text",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "project_document": {
+    "rust_id": "L320:project_document",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ],
+      [
+        "path",
+        "&string"
+      ]
+    ],
+    "return": "!Document"
+  },
+  "project_apply_document_edits": {
+    "rust_id": "L324:project_apply_document_edits",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ],
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "version",
+        "u64"
+      ],
+      [
+        "edits",
+        "&[]TextEdit"
+      ]
+    ],
+    "return": "!u64"
+  },
+  "invocation_project": {
+    "rust_id": "L337:invocation_project",
+    "parameters": [
+      [
+        "i",
+        "InvocationRef"
+      ]
+    ],
+    "return": "?ProjectRes"
+  },
+  "invocation_editor": {
+    "rust_id": "L341:invocation_editor",
+    "parameters": [
+      [
+        "i",
+        "InvocationRef"
+      ]
+    ],
+    "return": "?EditorRes"
+  },
+  "invocation_selected_paths": {
+    "rust_id": "L345:invocation_selected_paths",
+    "parameters": [
+      [
+        "i",
+        "InvocationRef"
+      ]
+    ],
+    "return": "[]string"
+  },
+  "editor_path": {
+    "rust_id": "L349:editor_path",
+    "parameters": [
+      [
+        "e",
+        "EditorRes"
+      ]
+    ],
+    "return": "string"
+  },
+  "editor_language": {
+    "rust_id": "L353:editor_language",
+    "parameters": [
+      [
+        "e",
+        "EditorRes"
+      ]
+    ],
+    "return": "string"
+  },
+  "editor_document": {
+    "rust_id": "L357:editor_document",
+    "parameters": [
+      [
+        "e",
+        "EditorRes"
+      ]
+    ],
+    "return": "!Document"
+  },
+  "editor_selections": {
+    "rust_id": "L361:editor_selections",
+    "parameters": [
+      [
+        "e",
+        "EditorRes"
+      ]
+    ],
+    "return": "![]Range"
+  },
+  "editor_apply": {
+    "rust_id": "L365:editor_apply",
+    "parameters": [
+      [
+        "e",
+        "EditorRes"
+      ],
+      [
+        "version",
+        "u64"
+      ],
+      [
+        "edits",
+        "&[]TextEdit"
+      ]
+    ],
+    "return": "!u64"
+  },
+  "open_editors": {
+    "rust_id": "L371:open_editors",
+    "parameters": [],
+    "return": "![]OpenEditor"
+  },
+  "editor_open": {
+    "rust_id": "L380:editor_open",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "selection",
+        "?Range"
+      ]
+    ],
+    "return": "!"
+  },
+  "editor_set_selections": {
+    "rust_id": "L383:editor_set_selections",
+    "parameters": [
+      [
+        "e",
+        "EditorRes"
+      ],
+      [
+        "ranges",
+        "&[]Range"
+      ]
+    ],
+    "return": "!"
+  },
+  "editor_reveal": {
+    "rust_id": "L386:editor_reveal",
+    "parameters": [
+      [
+        "e",
+        "EditorRes"
+      ],
+      [
+        "range",
+        "Range"
+      ]
+    ],
+    "return": "!"
+  },
+  "project_search_text": {
+    "rust_id": "L389:project_search_text",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ],
+      [
+        "q",
+        "&TextQuery"
+      ],
+      [
+        "limit",
+        "u32"
+      ]
+    ],
+    "return": "!TextSearch"
+  },
+  "problems": {
+    "rust_id": "L436:problems",
+    "parameters": [
+      [
+        "path",
+        "&MaybeString"
+      ]
+    ],
+    "return": "![]WireFileProblems"
+  },
+  "set_decorations": {
+    "rust_id": "L449:set_decorations",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "set",
+        "&string"
+      ],
+      [
+        "items",
+        "&[]Decoration"
+      ]
+    ],
+    "return": "!"
+  },
+  "set_markdown_decorations": {
+    "rust_id": "L461:set_markdown_decorations",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "set",
+        "&string"
+      ],
+      [
+        "items",
+        "&[]MarkdownDecoration"
+      ]
+    ],
+    "return": "!"
+  },
+  "set_styled_decorations": {
+    "rust_id": "L474:set_styled_decorations",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "set",
+        "&string"
+      ],
+      [
+        "items",
+        "&[]StyledDecoration"
+      ]
+    ],
+    "return": "!"
+  },
+  "clear_decorations": {
+    "rust_id": "L491:clear_decorations",
+    "parameters": [
+      [
+        "set",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "set_file_decoration": {
+    "rust_id": "L494:set_file_decoration",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "set",
+        "&string"
+      ],
+      [
+        "item",
+        "&FileDecoration"
+      ]
+    ],
+    "return": "!"
+  },
+  "clear_file_decorations": {
+    "rust_id": "L506:clear_file_decorations",
+    "parameters": [
+      [
+        "set",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "set_file_note": {
+    "rust_id": "L509:set_file_note",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "set",
+        "&string"
+      ],
+      [
+        "note",
+        "&string"
+      ],
+      [
+        "tooltip",
+        "&MaybeString"
+      ]
+    ],
+    "return": "!"
+  },
+  "set_file_icon": {
+    "rust_id": "L512:set_file_icon",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "set",
+        "&string"
+      ],
+      [
+        "icon",
+        "&string"
+      ],
+      [
+        "tooltip",
+        "&MaybeString"
+      ]
+    ],
+    "return": "!"
+  },
+  "set_file_icons": {
+    "rust_id": "L515:set_file_icons",
+    "parameters": [
+      [
+        "set",
+        "&string"
+      ],
+      [
+        "items",
+        "&[]Pair"
+      ]
+    ],
+    "return": "!"
+  },
+  "vcs_log": {
+    "rust_id": "L518:vcs_log",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ],
+      [
+        "path",
+        "&MaybeString"
+      ],
+      [
+        "limit",
+        "u32"
+      ]
+    ],
+    "return": "![]CommitInfo"
+  },
+  "vcs_blame": {
+    "rust_id": "L536:vcs_blame",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ],
+      [
+        "path",
+        "&string"
+      ]
+    ],
+    "return": "![]BlameLine"
+  },
+  "vcs_diff": {
+    "rust_id": "L551:vcs_diff",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ],
+      [
+        "path",
+        "&MaybeString"
+      ],
+      [
+        "against",
+        "&MaybeString"
+      ]
+    ],
+    "return": "!MaybeString"
+  },
+  "vcs_status": {
+    "rust_id": "L554:vcs_status",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ]
+    ],
+    "return": "!MaybeRepositoryStatus"
+  },
+  "vcs_fetch": {
+    "rust_id": "L571:vcs_fetch",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ]
+    ],
+    "return": "!"
+  },
+  "vcs_remotes": {
+    "rust_id": "L575:vcs_remotes",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ]
+    ],
+    "return": "![]Pair"
+  },
+  "vcs_roots": {
+    "rust_id": "L579:vcs_roots",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ]
+    ],
+    "return": "![]string"
+  },
+  "vcs_repository_at": {
+    "rust_id": "L583:vcs_repository_at",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ],
+      [
+        "path",
+        "&string"
+      ]
+    ],
+    "return": "!MaybeRepositoryInfo"
+  },
+  "pending_commit": {
+    "rust_id": "L599:pending_commit",
+    "parameters": [],
+    "return": "!MaybeCommitDraft"
+  },
+  "set_commit_message": {
+    "rust_id": "L603:set_commit_message",
+    "parameters": [
+      [
+        "revision",
+        "u64"
+      ],
+      [
+        "message",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "subscribe_paths": {
+    "rust_id": "L628:subscribe_paths",
+    "parameters": [
+      [
+        "kind",
+        "&string"
+      ],
+      [
+        "globs",
+        "&[]string"
+      ]
+    ],
+    "return": "!"
+  },
+  "subscribe_paths_with_options": {
+    "rust_id": "L632:subscribe_paths_with_options",
+    "parameters": [
+      [
+        "kind",
+        "&string"
+      ],
+      [
+        "options",
+        "&SubscriptionOptions"
+      ]
+    ],
+    "return": "!"
+  },
+  "subscribe": {
+    "rust_id": "L637:subscribe",
+    "parameters": [
+      [
+        "k",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "watch_paths": {
+    "rust_id": "L641:watch_paths",
+    "parameters": [
+      [
+        "paths",
+        "&[]string"
+      ]
+    ],
+    "return": "!"
+  },
+  "unsubscribe": {
+    "rust_id": "L645:unsubscribe",
+    "parameters": [
+      [
+        "k",
+        "&string"
+      ]
+    ],
+    "return": ""
+  },
+  "begin_task": {
+    "rust_id": "L649:begin_task",
+    "parameters": [
+      [
+        "title",
+        "&string"
+      ],
+      [
+        "cancellable",
+        "bool"
+      ]
+    ],
+    "return": "TaskRes"
+  },
+  "task_report": {
+    "rust_id": "L653:task_report",
+    "parameters": [
+      [
+        "t",
+        "TaskRes"
+      ],
+      [
+        "done",
+        "u32"
+      ],
+      [
+        "total",
+        "?u32"
+      ],
+      [
+        "message",
+        "&MaybeString"
+      ]
+    ],
+    "return": ""
+  },
+  "task_cancelled": {
+    "rust_id": "L657:task_cancelled",
+    "parameters": [
+      [
+        "t",
+        "TaskRes"
+      ]
+    ],
+    "return": "bool"
+  },
+  "project_symbols": {
+    "rust_id": "L661:project_symbols",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ],
+      [
+        "query",
+        "&string"
+      ],
+      [
+        "limit",
+        "u32"
+      ]
+    ],
+    "return": "![]SymbolInfo"
+  },
+  "project_find": {
+    "rust_id": "L677:project_find",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ],
+      [
+        "glob",
+        "&string"
+      ],
+      [
+        "limit",
+        "u32"
+      ]
+    ],
+    "return": "![]string"
+  },
+  "project_exists": {
+    "rust_id": "L681:project_exists",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ],
+      [
+        "path",
+        "&string"
+      ]
+    ],
+    "return": "!bool"
+  },
+  "project_stat": {
+    "rust_id": "L685:project_stat",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ],
+      [
+        "path",
+        "&string"
+      ]
+    ],
+    "return": "!FileStat"
+  },
+  "project_generation": {
+    "rust_id": "L689:project_generation",
+    "parameters": [
+      [
+        "p",
+        "ProjectRes"
+      ]
+    ],
+    "return": "!u64"
+  },
+  "fs_read_file": {
+    "rust_id": "L707:fs_read_file",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ]
+    ],
+    "return": "!string"
+  },
+  "fs_read_bytes": {
+    "rust_id": "L711:fs_read_bytes",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ]
+    ],
+    "return": "![]u8"
+  },
+  "fs_stat": {
+    "rust_id": "L715:fs_stat",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ]
+    ],
+    "return": "!FileStat"
+  },
+  "fs_read_dir": {
+    "rust_id": "L719:fs_read_dir",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ]
+    ],
+    "return": "![]DirEntry"
+  },
+  "fs_plugin_dir": {
+    "rust_id": "L724:fs_plugin_dir",
+    "parameters": [],
+    "return": "!string"
+  },
+  "fs_write_file": {
+    "rust_id": "L728:fs_write_file",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "text",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "fs_write_bytes": {
+    "rust_id": "L732:fs_write_bytes",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "bytes",
+        "&[]u8"
+      ]
+    ],
+    "return": "!"
+  },
+  "publish_diagnostics": {
+    "rust_id": "L768:publish_diagnostics",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "items",
+        "&[]WireDiagnostic"
+      ]
+    ],
+    "return": "!"
+  },
+  "fetch_stream": {
+    "rust_id": "L785:fetch_stream",
+    "parameters": [
+      [
+        "req",
+        "&WireRequest"
+      ]
+    ],
+    "return": "!ResponseStreamRes"
+  },
+  "response_stream_status": {
+    "rust_id": "L788:response_stream_status",
+    "parameters": [
+      [
+        "r",
+        "ResponseStreamRes"
+      ]
+    ],
+    "return": "u16"
+  },
+  "response_stream_headers": {
+    "rust_id": "L791:response_stream_headers",
+    "parameters": [
+      [
+        "r",
+        "ResponseStreamRes"
+      ]
+    ],
+    "return": "[]WireHeader"
+  },
+  "response_stream_read": {
+    "rust_id": "L794:response_stream_read",
+    "parameters": [
+      [
+        "r",
+        "ResponseStreamRes"
+      ],
+      [
+        "max",
+        "u32"
+      ],
+      [
+        "timeout",
+        "u32"
+      ]
+    ],
+    "return": "!BodyChunk"
+  },
+  "response_stream_close": {
+    "rust_id": "L797:response_stream_close",
+    "parameters": [
+      [
+        "r",
+        "ResponseStreamRes"
+      ]
+    ],
+    "return": ""
+  },
+  "fetch": {
+    "rust_id": "L801:fetch",
+    "parameters": [
+      [
+        "req",
+        "&WireRequest"
+      ]
+    ],
+    "return": "!WireHttpResponse"
+  },
+  "websocket_connect": {
+    "rust_id": "L813:websocket_connect",
+    "parameters": [
+      [
+        "project",
+        "ProjectRes"
+      ],
+      [
+        "req",
+        "&WireWebSocketRequest"
+      ]
+    ],
+    "return": "!WebSocketRes"
+  },
+  "websocket_id": {
+    "rust_id": "L826:websocket_id",
+    "parameters": [
+      [
+        "connection",
+        "WebSocketRes"
+      ]
+    ],
+    "return": "u64"
+  },
+  "websocket_send": {
+    "rust_id": "L830:websocket_send",
+    "parameters": [
+      [
+        "connection",
+        "WebSocketRes"
+      ],
+      [
+        "bytes",
+        "&[]u8"
+      ]
+    ],
+    "return": "!"
+  },
+  "websocket_drain": {
+    "rust_id": "L834:websocket_drain",
+    "parameters": [
+      [
+        "connection",
+        "WebSocketRes"
+      ],
+      [
+        "limit",
+        "u32"
+      ]
+    ],
+    "return": "!WebSocketBatch"
+  },
+  "websocket_close": {
+    "rust_id": "L841:websocket_close",
+    "parameters": [
+      [
+        "connection",
+        "WebSocketRes"
+      ]
+    ],
+    "return": "!"
+  },
+  "secret_set": {
+    "rust_id": "L845:secret_set",
+    "parameters": [
+      [
+        "name",
+        "&string"
+      ],
+      [
+        "value",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "secret_delete": {
+    "rust_id": "L848:secret_delete",
+    "parameters": [
+      [
+        "name",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "begin_loopback": {
+    "rust_id": "L852:begin_loopback",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ]
+    ],
+    "return": "!LoopbackRes"
+  },
+  "loopback_uri": {
+    "rust_id": "L855:loopback_uri",
+    "parameters": [
+      [
+        "l",
+        "LoopbackRes"
+      ]
+    ],
+    "return": "string"
+  },
+  "loopback_wait": {
+    "rust_id": "L858:loopback_wait",
+    "parameters": [
+      [
+        "l",
+        "LoopbackRes"
+      ],
+      [
+        "timeout_ms",
+        "u32"
+      ]
+    ],
+    "return": "!MaybeString"
+  },
+  "output_append": {
+    "rust_id": "L861:output_append",
+    "parameters": [
+      [
+        "channel",
+        "&string"
+      ],
+      [
+        "text",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "output_clear": {
+    "rust_id": "L864:output_clear",
+    "parameters": [
+      [
+        "channel",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "output_reveal": {
+    "rust_id": "L867:output_reveal",
+    "parameters": [
+      [
+        "channel",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "secret_is_set": {
+    "rust_id": "L870:secret_is_set",
+    "parameters": [
+      [
+        "name",
+        "&string"
+      ]
+    ],
+    "return": "bool"
+  },
+  "refresh_view": {
+    "rust_id": "L874:refresh_view",
+    "parameters": [
+      [
+        "view",
+        "&string"
+      ]
+    ],
+    "return": ""
+  },
+  "post_view_message": {
+    "rust_id": "L878:post_view_message",
+    "parameters": [
+      [
+        "view",
+        "&string"
+      ],
+      [
+        "message",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "database_upsert": {
+    "rust_id": "L935:database_upsert",
+    "parameters": [
+      [
+        "project",
+        "ProjectRes"
+      ],
+      [
+        "source",
+        "&PluginDataSource"
+      ]
+    ],
+    "return": "!"
+  },
+  "database_remove": {
+    "rust_id": "L952:database_remove",
+    "parameters": [
+      [
+        "project",
+        "ProjectRes"
+      ],
+      [
+        "id",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "database_sources": {
+    "rust_id": "L955:database_sources",
+    "parameters": [
+      [
+        "project",
+        "ProjectRes"
+      ]
+    ],
+    "return": "![]string"
+  },
+  "database_credential": {
+    "rust_id": "L958:database_credential",
+    "parameters": [
+      [
+        "project",
+        "ProjectRes"
+      ],
+      [
+        "id",
+        "&string"
+      ],
+      [
+        "password",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "database_connect": {
+    "rust_id": "L961:database_connect",
+    "parameters": [
+      [
+        "project",
+        "ProjectRes"
+      ],
+      [
+        "id",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "lsp_request": {
+    "rust_id": "L964:lsp_request",
+    "parameters": [
+      [
+        "project",
+        "ProjectRes"
+      ],
+      [
+        "server",
+        "&string"
+      ],
+      [
+        "method",
+        "&string"
+      ],
+      [
+        "params",
+        "&MaybeString"
+      ]
+    ],
+    "return": "!string"
+  },
+  "lsp_notify": {
+    "rust_id": "L972:lsp_notify",
+    "parameters": [
+      [
+        "project",
+        "ProjectRes"
+      ],
+      [
+        "server",
+        "&string"
+      ],
+      [
+        "method",
+        "&string"
+      ],
+      [
+        "params",
+        "&MaybeString"
+      ]
+    ],
+    "return": "!"
+  },
+  "build_dependencies": {
+    "rust_id": "L975:build_dependencies",
+    "parameters": [
+      [
+        "project",
+        "ProjectRes"
+      ],
+      [
+        "module_name",
+        "&MaybeString"
+      ]
+    ],
+    "return": "![]DependencyNode"
+  },
+  "mcp_stdio_command": {
+    "rust_id": "L999:mcp_stdio_command",
+    "parameters": [],
+    "return": "?[]string"
+  },
+  "register_run_target": {
+    "rust_id": "L1003:register_run_target",
+    "parameters": [
+      [
+        "project",
+        "ProjectRes"
+      ],
+      [
+        "target",
+        "&PluginRunTarget"
+      ]
+    ],
+    "return": "!"
+  },
+  "register_run_target_with_overrides": {
+    "rust_id": "L1018:register_run_target_with_overrides",
+    "parameters": [
+      [
+        "project",
+        "ProjectRes"
+      ],
+      [
+        "target",
+        "&PluginRunTargetWithOverrides"
+      ]
+    ],
+    "return": "!"
+  },
+  "unregister_run_target": {
+    "rust_id": "L1044:unregister_run_target",
+    "parameters": [
+      [
+        "project",
+        "ProjectRes"
+      ],
+      [
+        "id",
+        "&string"
+      ]
+    ],
+    "return": ""
+  },
+  "start_run": {
+    "rust_id": "L1047:start_run",
+    "parameters": [
+      [
+        "config",
+        "&string"
+      ],
+      [
+        "args",
+        "&[]string"
+      ],
+      [
+        "debug",
+        "bool"
+      ]
+    ],
+    "return": "!string"
+  },
+  "start_run_with_options": {
+    "rust_id": "L1050:start_run_with_options",
+    "parameters": [
+      [
+        "config",
+        "&string"
+      ],
+      [
+        "args",
+        "&[]string"
+      ],
+      [
+        "options",
+        "&RunStartOptions"
+      ]
+    ],
+    "return": "!string"
+  },
+  "open_terminal_session": {
+    "rust_id": "L1062:open_terminal_session",
+    "parameters": [
+      [
+        "key",
+        "&string"
+      ],
+      [
+        "title",
+        "&string"
+      ],
+      [
+        "cmd",
+        "&Command"
+      ]
+    ],
+    "return": "!string"
+  },
+  "open_terminal_session_in": {
+    "rust_id": "L1070:open_terminal_session_in",
+    "parameters": [
+      [
+        "key",
+        "&string"
+      ],
+      [
+        "title",
+        "&string"
+      ],
+      [
+        "cmd",
+        "&Command"
+      ],
+      [
+        "cwd",
+        "&string"
+      ]
+    ],
+    "return": "!string"
+  },
+  "write_terminal": {
+    "rust_id": "L1079:write_terminal",
+    "parameters": [
+      [
+        "key",
+        "&string"
+      ],
+      [
+        "text",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "open_content_tab": {
+    "rust_id": "L1082:open_content_tab",
+    "parameters": [
+      [
+        "tab",
+        "&ContentTab"
+      ]
+    ],
+    "return": "!"
+  },
+  "reply_content_tab": {
+    "rust_id": "L1085:reply_content_tab",
+    "parameters": [
+      [
+        "request",
+        "&string"
+      ],
+      [
+        "reply",
+        "&ContentTabReply"
+      ]
+    ],
+    "return": "!"
+  },
+  "open_diff": {
+    "rust_id": "L1088:open_diff",
+    "parameters": [
+      [
+        "diff",
+        "&ContentDiff"
+      ],
+      [
+        "file_name",
+        "&MaybeString"
+      ]
+    ],
+    "return": "!"
+  },
+  "open_file_diff": {
+    "rust_id": "L1091:open_file_diff",
+    "parameters": [
+      [
+        "diff",
+        "&FileDiff"
+      ],
+      [
+        "file_name",
+        "&MaybeString"
+      ]
+    ],
+    "return": "!"
+  },
+  "open_terminal": {
+    "rust_id": "L1095:open_terminal",
+    "parameters": [
+      [
+        "title",
+        "&string"
+      ],
+      [
+        "program",
+        "&string"
+      ],
+      [
+        "args",
+        "&[]string"
+      ]
+    ],
+    "return": "!"
+  },
+  "open_log_tab": {
+    "rust_id": "L1099:open_log_tab",
+    "parameters": [
+      [
+        "key",
+        "&string"
+      ],
+      [
+        "title",
+        "&string"
+      ],
+      [
+        "log",
+        "&ProcessLog"
+      ]
+    ],
+    "return": "!"
+  },
+  "open_location": {
+    "rust_id": "L1107:open_location",
+    "parameters": [
+      [
+        "path",
+        "&string"
+      ],
+      [
+        "line",
+        "u32"
+      ],
+      [
+        "column",
+        "u32"
+      ]
+    ],
+    "return": "!"
+  },
+  "setting": {
+    "rust_id": "L1111:setting",
+    "parameters": [
+      [
+        "key",
+        "&string"
+      ]
+    ],
+    "return": "?string"
+  },
+  "open_settings": {
+    "rust_id": "L1115:open_settings",
+    "parameters": [
+      [
+        "page",
+        "&MaybeString"
+      ]
+    ],
+    "return": "!"
+  },
+  "open_permissions": {
+    "rust_id": "L1119:open_permissions",
+    "parameters": [],
+    "return": "!"
+  },
+  "extension_contributions": {
+    "rust_id": "L1123:extension_contributions",
+    "parameters": [
+      [
+        "point",
+        "&string"
+      ]
+    ],
+    "return": "![]Contribution"
+  },
+  "fork_agent_session": {
+    "rust_id": "L1128:fork_agent_session",
+    "parameters": [
+      [
+        "agent",
+        "&string"
+      ],
+      [
+        "session_id",
+        "&string"
+      ],
+      [
+        "cwd",
+        "&string"
+      ]
+    ],
+    "return": "!string"
+  },
+  "run_process": {
+    "rust_id": "L1132:run_process",
+    "parameters": [
+      [
+        "program",
+        "&string"
+      ],
+      [
+        "args",
+        "&[]string"
+      ],
+      [
+        "cwd",
+        "?ProjectRes"
+      ],
+      [
+        "stdin",
+        "&MaybeString"
+      ]
+    ],
+    "return": "!ProcessOutput"
+  },
+  "run_command": {
+    "rust_id": "L1145:run_command",
+    "parameters": [
+      [
+        "cmd",
+        "&Command"
+      ],
+      [
+        "cwd",
+        "?ProjectRes"
+      ],
+      [
+        "stdin",
+        "&MaybeString"
+      ]
+    ],
+    "return": "!ProcessOutput"
+  },
+  "start": {
+    "rust_id": "L1156:start",
+    "parameters": [
+      [
+        "cmd",
+        "&Command"
+      ],
+      [
+        "cwd",
+        "?ProjectRes"
+      ]
+    ],
+    "return": "!ChildRes"
+  },
+  "run_captured": {
+    "rust_id": "L1161:run_captured",
+    "parameters": [
+      [
+        "cmd",
+        "&Command"
+      ],
+      [
+        "cwd",
+        "?ProjectRes"
+      ],
+      [
+        "stdin",
+        "&MaybeString"
+      ],
+      [
+        "options",
+        "?ProcessOptions"
+      ]
+    ],
+    "return": "!ProcessOutput"
+  },
+  "start_stream": {
+    "rust_id": "L1177:start_stream",
+    "parameters": [
+      [
+        "cmd",
+        "&Command"
+      ],
+      [
+        "cwd",
+        "?ProjectRes"
+      ],
+      [
+        "options",
+        "?ProcessOptions"
+      ]
+    ],
+    "return": "!ChildRes"
+  },
+  "child_poll": {
+    "rust_id": "L1190:child_poll",
+    "parameters": [
+      [
+        "child",
+        "ChildRes"
+      ],
+      [
+        "max",
+        "u32"
+      ]
+    ],
+    "return": "!Chunk"
+  },
+  "child_write": {
+    "rust_id": "L1194:child_write",
+    "parameters": [
+      [
+        "child",
+        "ChildRes"
+      ],
+      [
+        "text",
+        "&string"
+      ]
+    ],
+    "return": "!"
+  },
+  "child_close_stdin": {
+    "rust_id": "L1198:child_close_stdin",
+    "parameters": [
+      [
+        "child",
+        "ChildRes"
+      ]
+    ],
+    "return": "!"
+  },
+  "child_kill": {
+    "rust_id": "L1202:child_kill",
+    "parameters": [
+      [
+        "child",
+        "ChildRes"
+      ]
+    ],
+    "return": "!"
+  },
+  "child_wait": {
+    "rust_id": "L1206:child_wait",
+    "parameters": [
+      [
+        "child",
+        "ChildRes"
+      ],
+      [
+        "timeout_ms",
+        "u32"
+      ]
+    ],
+    "return": "!Chunk"
+  }
+}

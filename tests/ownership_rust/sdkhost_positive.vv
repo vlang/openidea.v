@@ -1,0 +1,23 @@
+module main
+
+import sdkhost
+
+fn main() {
+	program := 'tool'.to_owned()
+	argument := 'next'.to_owned()
+	command := sdkhost.new_command(&program)
+	updated := command.clone().arg(&argument)
+	assert command.program == 'tool' && command.args.len == 0
+	assert updated.args == ['next'] && program == 'tool' && argument == 'next'
+	document := sdkhost.Document{text: 'a😀b'.to_owned()}
+	range := sdkhost.Range{start: sdkhost.Position{0,1}, end: sdkhost.Position{0,3}}
+	assert (document.text_in(range) or { panic('text range') }) == '😀'
+	assert document.text == 'a😀b'
+	mut client := sdkhost.new_client(sdkhost.HostApi{})
+	mut clone := client.clone()
+	client.drop()
+	key := 'missing'
+	clone.storage_get(&key) or { assert err.msg().contains('unavailable') }
+	clone.drop()
+	println('sdkhost ownership contracts passed')
+}
