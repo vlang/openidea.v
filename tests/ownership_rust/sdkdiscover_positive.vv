@@ -1,0 +1,16 @@
+module main
+
+import sdkdiscover
+
+fn main() {
+	path := '/Users/Me/Shop'.to_owned()
+	assert sdkdiscover.hatch_project_id(.unix,&path) == 'nrZdKLu1'
+	assert path == '/Users/Me/Shop'
+	original := sdkdiscover.Sdk{path:'owned'.to_owned(),name:'Python'.to_owned(),version:'3.12.1'.to_owned(),home:'home'.to_owned()}
+	mut copy := original.clone()
+	copy.path = 'copy'
+	copy.version = '3.13.0'
+	assert original.path == 'owned'
+	assert original.version or { '' } == '3.12.1'
+	assert copy.path == 'copy'
+}

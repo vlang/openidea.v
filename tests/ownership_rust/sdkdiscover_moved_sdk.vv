@@ -1,0 +1,10 @@
+module main
+
+import sdkdiscover
+
+fn consume(sdk sdkdiscover.Sdk) { println(sdk.name) }
+fn main() {
+	sdk := sdkdiscover.Sdk{path:'owned'.to_owned(),name:'Python'.to_owned()}
+	consume(sdk)
+	println(sdk.name)
+}

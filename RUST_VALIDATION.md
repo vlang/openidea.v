@@ -1,5 +1,61 @@
 # Validation of ranked Rust sources
 
+## Rank 25
+
+The SDK discovery port passed its complete registered gate on Linux with
+unmodified V 0.5.2 at `675daad7e308485b49b6dee6b499df8dc628dcc0`, GCC, and
+`-ownership -no-skip-unused -no-parallel`. Production checking, the full native
+build, smoke program, both runtime files and the positive ownership fixture
+passed. Both negative fixtures produced their intended moved-SDK and
+missing-ownership errors, with no unrelated compiler errors.
+
+The main suite contains 31 runtime test functions. The two additional SUBST-drive
+and junction tests retain their Windows conditions and do not execute their
+assertion bodies on Linux. Their Windows whole-surface cross check passed;
+Windows runtime behavior was not exercised.
+
+The same final 31-test main suite passed with `-gc none`, GCC AddressSanitizer
+and `ASAN_OPTIONS=detect_leaks=0:halt_on_error=1`, with an empty runtime log.
+Leak freedom is not established. Separate per-language probe functions avoid
+duplicate string cleanup generated for same-named owning locals in separate
+early-returning match arms. The fix retains normal ownership checking and
+destructor execution, and the threaded probe regression is included in the
+final ordinary and sanitizer runs.
+
+Tests cover project/Pipenv/Hatch/pixi/Conda/Poetry/uv discovery and naming,
+environment precedence, canonical interpreter versus virtualenv deduplication,
+platform path conventions, Zig layouts, stable version ordering, Unicode
+lowercase expansion, and ordered concurrent probes. Native subprocess cases
+verify exact argv handling, stdout preference and timeout cleanup.
+
+Mapping freshness, native formatting and the complete registered source audit
+passed. All 111 functions, nine non-module declarations and 186 comments are
+accounted for. Nine explicit imported boundaries document the unselected
+registries, language-specific discoverers and output decoder. Missing required
+registry callbacks fail explicitly instead of returning successful empty
+inventories. No selected-source body is replaced by an unavailable placeholder.
+
+The native query adapter preserves valid UTF-8 output. The separately imported
+decoder's invalid-UTF-8 replacement on Unix and per-line ANSI fallback on
+Windows remain unported; non-UTF-8 output parity is not claimed. The complete
+JDK registry, project pins, version-manager attribution and other named sibling
+services require their typed adapters. These boundaries are documented in
+[`sdkdiscover/README.md`](sdkdiscover/README.md). The exact pinned Rust snapshot
+and unchanged `top100.txt` are retained.
+
+Reproduce with writable `TMPDIR` and `VMODULES` directories:
+
+```sh
+python3 scripts/check_rust_ports.py --v /path/to/v \
+  --vflags='-cc gcc -no-parallel' --mode all --modules sdkdiscover
+python3 sdkdiscover/generate_mapping.py --check
+python3 scripts/audit_rust_ports.py
+```
+
+The registered report is written to ignored
+`bin/rust_ports/all_sdkdiscover_results.json`; the module README records the
+sanitizer command.
+
 ## Rank 26
 
 The database connection port passed its complete registered gate on Linux with

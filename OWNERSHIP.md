@@ -3,9 +3,9 @@
 The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
 `vcscommands`, `coresettings`, `dapmanager`, `tomcatrun`, `vcsrepo`, `dbmanager`,
-`vfswatch`, `vcswrite`, `sdkhost`, `dbconn`, `jdtls`, `dbsql`, `gradlemodel`,
-`childprocess`, `languageregistry`, `runimport`, `toolregistry`, `gitcli`,
-`pluginsandbox`, and `javacbuild` modules require
+`vfswatch`, `vcswrite`, `sdkhost`, `sdkdiscover`, `dbconn`, `jdtls`, `dbsql`,
+`gradlemodel`, `childprocess`, `languageregistry`, `runimport`, `toolregistry`,
+`gitcli`, `pluginsandbox`, and `javacbuild` modules require
 **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
@@ -411,6 +411,17 @@ retains the manager and server identity until it restores current settings
 and releases the host's shared build lock. Native regressions cover failed
 preparation, restoration and repeated explicit cleanup; fixtures verify a
 transferred project root cannot be reused and ownership mode is required.
+
+## SDK discovery
+
+`sdkdiscover` owns returned SDK records, paths and optional strings.
+Discovery borrows caller inputs; cloning a returned record creates independent
+owned fields. Parallel probes transfer owned jobs and results through bounded
+channels, while the native process owner closes its handles and reaps children
+on success, failure and timeout. Imported registry functions receive typed
+arguments and must return owned results. The positive fixture exercises
+borrowing and independent SDK clones; negative fixtures reject reuse of a
+transferred SDK and importing the module without ownership mode.
 
 ## Separate ui2 build
 

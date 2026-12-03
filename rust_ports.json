@@ -123449,6 +123449,3541 @@
       ]
     },
     {
+      "module": "sdkdiscover",
+      "rank": 25,
+      "source": "crates/ide-sdk/src/discover.rs",
+      "snapshot": "reference/ide_sdk_discover.rs",
+      "bytes": 93390,
+      "lines": 2103,
+      "sha256": "66d22a8fb9a06732321fc15c1a5ab6029ee8b89b0d3384f4ca296538bd34d4b9",
+      "summary": {
+        "functions": 111,
+        "function_bodies": 111,
+        "abstract_functions": 0,
+        "test_functions": 37,
+        "production_functions": 74,
+        "nested_functions": 1,
+        "comments": 186,
+        "declarations": {
+          "const": 7,
+          "enum": 1,
+          "mod": 9,
+          "struct": 1
+        }
+      },
+      "functions": [
+        {
+          "id": "L21:detect",
+          "name": "detect",
+          "line": 21,
+          "end_line": 41,
+          "has_body": true,
+          "signature": "pub fn detect(kind: SdkKind, root: Option<&Path>) -> Vec<Sdk>",
+          "body_sha256": "ace16b2899122f8156ee293538e865b1906d6a80a070e1b8eb057155655ec4f0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "detect",
+          "is_test": false
+        },
+        {
+          "id": "L43:tool_of",
+          "name": "tool_of",
+          "line": 43,
+          "end_line": 59,
+          "has_body": true,
+          "signature": "fn tool_of(kind: SdkKind) -> Option<Tool>",
+          "body_sha256": "86bcee54d5e6cd0899865ebec231d7c38c5ab3d45fb5ca4d16b99485f860ec51",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "tool_of",
+          "is_test": false
+        },
+        {
+          "id": "L63:pinned_first",
+          "name": "pinned_first",
+          "line": 63,
+          "end_line": 69,
+          "has_body": true,
+          "signature": "fn pinned_first(sdks: &mut Vec<Sdk>, kind: SdkKind, root: &Path)",
+          "body_sha256": "e64cbf5bb6df75687705d22cc0223897d1f0a219b9174ed6c64b3bde176eb8dd",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "pinned_first",
+          "is_test": false
+        },
+        {
+          "id": "L72:par_map",
+          "name": "par_map",
+          "line": 72,
+          "end_line": 77,
+          "has_body": true,
+          "signature": "pub(crate) fn par_map<T: Sync, R: Send>(items: &[T], f: impl Fn(&T) -> Option<R> + Sync) -> Vec<R>",
+          "body_sha256": "a2f523aba3b8e0c3777e5784a12f634973d3f4787677b2a63de0f51282ebd2d9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "par_map",
+          "is_test": false
+        },
+        {
+          "id": "L79:dedupe_by_real_path",
+          "name": "dedupe_by_real_path",
+          "line": 79,
+          "end_line": 85,
+          "has_body": true,
+          "signature": "fn dedupe_by_real_path(paths: Vec<(PathBuf, &'static str)>) -> Vec<(PathBuf, &'static str)>",
+          "body_sha256": "40ab9f62bb4688994f8d3a858b9f6574102416957e42d08039d0cbfbecee6d78",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "dedupe_by_real_path",
+          "is_test": false
+        },
+        {
+          "id": "L94:project_venv_python",
+          "name": "project_venv_python",
+          "line": 94,
+          "end_line": 108,
+          "has_body": true,
+          "signature": "pub(crate) fn project_venv_python(root: &Path) -> Option<PathBuf>",
+          "body_sha256": "382011b4ede4d18491b0de62abeadf6116063ab775147645e2c819dcb78903d6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "project_venv_python",
+          "is_test": false
+        },
+        {
+          "id": "L111:workon_homes",
+          "name": "workon_homes",
+          "line": 111,
+          "end_line": 119,
+          "has_body": true,
+          "signature": "fn workon_homes(home: &Path, env: impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf>",
+          "body_sha256": "da07af26252809cbaf81b24c6fb5f887575f61f95aa7bf327e6ea94551788325",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "workon_homes",
+          "is_test": false
+        },
+        {
+          "id": "L127:pipfile_dir",
+          "name": "pipfile_dir",
+          "line": 127,
+          "end_line": 129,
+          "has_body": true,
+          "signature": "pub(crate) fn pipfile_dir(root: &Path) -> Option<PathBuf>",
+          "body_sha256": "3c5014f186fa9d174a7c2e6d4bae3324e9e8668f89fe5c549fbe0aed58eb343f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "pipfile_dir",
+          "is_test": false
+        },
+        {
+          "id": "L135:pipenv_env_name",
+          "name": "pipenv_env_name",
+          "line": 135,
+          "end_line": 144,
+          "has_body": true,
+          "signature": "pub(crate) fn pipenv_env_name(dir: &Path) -> String",
+          "body_sha256": "bc69ff7064f77263a06aa78e5c5853cd01c65ff7547e509da8c917e36b9374ce",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "pipenv_env_name",
+          "is_test": false
+        },
+        {
+          "id": "L149:pipenv_project",
+          "name": "pipenv_project",
+          "line": 149,
+          "end_line": 154,
+          "has_body": true,
+          "signature": "fn pipenv_project(venv: &Path) -> Option<PathBuf>",
+          "body_sha256": "2e9f25689dae0edf126cfc706f08f4c352f575114204d40249c81e85bd89deb0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "pipenv_project",
+          "is_test": false
+        },
+        {
+          "id": "L158:pipenv_env_python",
+          "name": "pipenv_env_python",
+          "line": 158,
+          "end_line": 163,
+          "has_body": true,
+          "signature": "fn pipenv_env_python(root: &Path) -> Option<PathBuf>",
+          "body_sha256": "5f37cc4b9b2949fce86a02db57c0899c843b4da712ca550fc2834129f4757965",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "pipenv_env_python",
+          "is_test": false
+        },
+        {
+          "id": "L166:pipenv_env_in",
+          "name": "pipenv_env_in",
+          "line": 166,
+          "end_line": 202,
+          "has_body": true,
+          "signature": "fn pipenv_env_in(dir: &Path, homes: &[PathBuf], custom_name: Option<&OsStr>) -> Option<PathBuf>",
+          "body_sha256": "e2846540686382b52545d5fd0aed80b4e06328d167cb3e2d0e9838b0f8c57522",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "pipenv_env_in",
+          "is_test": false
+        },
+        {
+          "id": "L206:usable",
+          "name": "usable",
+          "line": 206,
+          "end_line": 212,
+          "has_body": true,
+          "signature": "fn usable(path: &Path) -> bool",
+          "body_sha256": "a1df1222f110cbaed7aea2011a25ac4b56c0b7195f5fe2cf9b84fc84d22665a5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "usable",
+          "is_test": false
+        },
+        {
+          "id": "L214:is_python_name",
+          "name": "is_python_name",
+          "line": 214,
+          "end_line": 220,
+          "has_body": true,
+          "signature": "fn is_python_name(name: &str) -> bool",
+          "body_sha256": "6c2a501a83e3127bdea059c9479b06053b2839e3bca4099f59639e910af47df2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_python_name",
+          "is_test": false
+        },
+        {
+          "id": "L224:conda_env_list_prefixes",
+          "name": "conda_env_list_prefixes",
+          "line": 224,
+          "end_line": 246,
+          "has_body": true,
+          "signature": "pub(crate) fn conda_env_list_prefixes(output: &str) -> Vec<PathBuf>",
+          "body_sha256": "7b3eefd2b6f502bbd5d60eb90c84facf7ae71efff6298f575e8408a8846016f8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "conda_env_list_prefixes",
+          "is_test": false
+        },
+        {
+          "id": "L250:conda_environments_txt_prefixes",
+          "name": "conda_environments_txt_prefixes",
+          "line": 250,
+          "end_line": 252,
+          "has_body": true,
+          "signature": "fn conda_environments_txt_prefixes(output: &str) -> Vec<PathBuf>",
+          "body_sha256": "1ce5b26e8e8f1e662f363c641b892508306f5b83f977fbe65513ccb32577aacf",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "conda_environments_txt_prefixes",
+          "is_test": false
+        },
+        {
+          "id": "L256:conda_install_guesses",
+          "name": "conda_install_guesses",
+          "line": 256,
+          "end_line": 266,
+          "has_body": true,
+          "signature": "fn conda_install_guesses(home: &Path, env: impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf>",
+          "body_sha256": "51c5cfda0ba1a62f7bb28422ce3b01fdef9e4be1e3fab99a2e11c461304ca345",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "conda_install_guesses",
+          "is_test": false
+        },
+        {
+          "id": "L270:conda_of_install",
+          "name": "conda_of_install",
+          "line": 270,
+          "end_line": 273,
+          "has_body": true,
+          "signature": "fn conda_of_install(root: &Path) -> Option<PathBuf>",
+          "body_sha256": "f7bebfea9ca15b6672b0dc6f9411be8b770d34c89da59d87f0a05336bb894f96",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "conda_of_install",
+          "is_test": false
+        },
+        {
+          "id": "L277:conda_install_of",
+          "name": "conda_install_of",
+          "line": 277,
+          "end_line": 283,
+          "has_body": true,
+          "signature": "fn conda_install_of(python: &Path) -> Option<PathBuf>",
+          "body_sha256": "6fc9af978ecb81d4a79496ba4e157d100528ee4beaf5e605776cc757cde81fef",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "conda_install_of",
+          "is_test": false
+        },
+        {
+          "id": "L287:conda_exe_for",
+          "name": "conda_exe_for",
+          "line": 287,
+          "end_line": 293,
+          "has_body": true,
+          "signature": "pub(crate) fn conda_exe_for(base: &Path) -> Option<PathBuf>",
+          "body_sha256": "51dafaae03f0301ebc6e1a7415b82e05ecf0197c2eec60c206376d3dfb01e7e1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "conda_exe_for",
+          "is_test": false
+        },
+        {
+          "id": "L298:conda_exe",
+          "name": "conda_exe",
+          "line": 298,
+          "end_line": 304,
+          "has_body": true,
+          "signature": "pub(crate) fn conda_exe() -> Option<PathBuf>",
+          "body_sha256": "650e8808943362d0966ae9de19b7b7f886171d0fdc1ecdc85c6e3d6b1a1cb717",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "conda_exe",
+          "is_test": false
+        },
+        {
+          "id": "L307:conda_exe_off_path",
+          "name": "conda_exe_off_path",
+          "line": 307,
+          "end_line": 320,
+          "has_body": true,
+          "signature": "fn conda_exe_off_path(home: &Path, env: impl Fn(&str) -> Option<OsString>, guesses: Vec<PathBuf>) -> Option<PathBuf>",
+          "body_sha256": "efa90a237c9301d29d542a6d498c4a15345828ec460ecc0086f70d5f396a1938",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "conda_exe_off_path",
+          "is_test": false
+        },
+        {
+          "id": "L324:conda_run_env",
+          "name": "conda_run_env",
+          "line": 324,
+          "end_line": 329,
+          "has_body": true,
+          "signature": "pub(crate) fn conda_run_env(conda: &Path) -> Vec<(String, String)>",
+          "body_sha256": "495e7cad1e51224f5e02dcb54262d661f8a9bae56fb612d750d601ecb27e6a0b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "conda_run_env",
+          "is_test": false
+        },
+        {
+          "id": "L333:conda_windows_path",
+          "name": "conda_windows_path",
+          "line": 333,
+          "end_line": 345,
+          "has_body": true,
+          "signature": "fn conda_windows_path(conda: &Path, current: Option<OsString>) -> Option<String>",
+          "body_sha256": "f67c079bc4c401237430d568018d74a7218478060d1313330bf306fc6d7037ef",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "conda_windows_path",
+          "is_test": false
+        },
+        {
+          "id": "L356:current",
+          "name": "current",
+          "line": 356,
+          "end_line": 364,
+          "has_body": true,
+          "signature": "fn current() -> Self",
+          "body_sha256": "5fc84858b1e673f38828fbc6fe4b71c83b55d38d6a2a93f6d090e2c33f8fd43d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Host",
+              "line": 355,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Host::current",
+          "is_test": false
+        },
+        {
+          "id": "L370:poetry_venv_dirs",
+          "name": "poetry_venv_dirs",
+          "line": 370,
+          "end_line": 381,
+          "has_body": true,
+          "signature": "fn poetry_venv_dirs(host: Host, home: &Path, env: impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf>",
+          "body_sha256": "27426e436c0c7540087a3fe38228deb6566c28a726aa123f51613a5fd2a0a618",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "poetry_venv_dirs",
+          "is_test": false
+        },
+        {
+          "id": "L389:hatch_env_dir",
+          "name": "hatch_env_dir",
+          "line": 389,
+          "end_line": 397,
+          "has_body": true,
+          "signature": "fn hatch_env_dir(host: Host, home: &Path, env: impl Fn(&str) -> Option<OsString>) -> PathBuf",
+          "body_sha256": "15480fe0cb888af90561ea36caf05910ac0719158e6d0764babb98a79bd0308c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "hatch_env_dir",
+          "is_test": false
+        },
+        {
+          "id": "L401:hatch_project_id",
+          "name": "hatch_project_id",
+          "line": 401,
+          "end_line": 409,
+          "has_body": true,
+          "signature": "fn hatch_project_id(host: Host, root: &Path) -> String",
+          "body_sha256": "5b845b4277f02324ffa531025c7bc6f1986d4136578d75289f9e8aebc84e7793",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "hatch_project_id",
+          "is_test": false
+        },
+        {
+          "id": "L415:casefold",
+          "name": "casefold",
+          "line": 415,
+          "end_line": 432,
+          "has_body": true,
+          "signature": "fn casefold(text: &str) -> String",
+          "body_sha256": "ff61e0cd20f49455cb2531149026dc4f66676bd20c5cb7f66a4d01a08c1a9475",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "casefold",
+          "is_test": false
+        },
+        {
+          "id": "L437:hatch_env",
+          "name": "hatch_env",
+          "line": 437,
+          "end_line": 447,
+          "has_body": true,
+          "signature": "fn hatch_env(venv: &Path) -> Option<(String, String)>",
+          "body_sha256": "6665812d63db402984e8750ea3809734791c7a71f82dc7756ca6bed3a8f016b4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "hatch_env",
+          "is_test": false
+        },
+        {
+          "id": "L451:hatch_project_root",
+          "name": "hatch_project_root",
+          "line": 451,
+          "end_line": 456,
+          "has_body": true,
+          "signature": "fn hatch_project_root(root: &Path) -> Option<PathBuf>",
+          "body_sha256": "d5d4c275443d696fbeec2eb2957649f9666b74d099845c64406d4047a328d3fc",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "hatch_project_root",
+          "is_test": false
+        },
+        {
+          "id": "L458:hatch_project_config",
+          "name": "hatch_project_config",
+          "line": 458,
+          "end_line": 474,
+          "has_body": true,
+          "signature": "pub(crate) fn hatch_project_config(root: &Path) -> Option<(PathBuf, toml::Value)>",
+          "body_sha256": "1e81d410166da0a66aaec8b193b4e46faf3c21529c2f58c8a4cda01972ecd57d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "hatch_project_config",
+          "is_test": false
+        },
+        {
+          "id": "L459:read",
+          "name": "read",
+          "line": 459,
+          "end_line": 464,
+          "has_body": true,
+          "signature": "fn read(path: &Path) -> Option<toml::Value>",
+          "body_sha256": "2b10680591f7c70040953345f1e3e86988cf68f2171ec7aaac9824f6fc2a5f39",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "function",
+              "name": "hatch_project_config",
+              "line": 458
+            }
+          ],
+          "qualified_name": "hatch_project_config::read",
+          "is_test": false
+        },
+        {
+          "id": "L477:hatch_default_python",
+          "name": "hatch_default_python",
+          "line": 477,
+          "end_line": 491,
+          "has_body": true,
+          "signature": "fn hatch_default_python(root: &Path) -> Option<PathBuf>",
+          "body_sha256": "ba264510b14cdeb52f11cac62284234bc411430613bae9192184b0c27ac79ee5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "hatch_default_python",
+          "is_test": false
+        },
+        {
+          "id": "L493:stored_hatch_env_pythons",
+          "name": "stored_hatch_env_pythons",
+          "line": 493,
+          "end_line": 496,
+          "has_body": true,
+          "signature": "fn stored_hatch_env_pythons(project: &Path) -> Vec<PathBuf>",
+          "body_sha256": "f8606bd5e999eab8d05aa35231d3c4265f29055a6db6c34ba379228fe9a049bb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "stored_hatch_env_pythons",
+          "is_test": false
+        },
+        {
+          "id": "L498:hatch_envs_in",
+          "name": "hatch_envs_in",
+          "line": 498,
+          "end_line": 513,
+          "has_body": true,
+          "signature": "fn hatch_envs_in(root: &Path, storage: &Path, host: Host) -> Vec<PathBuf>",
+          "body_sha256": "200286a39166291971278d7d21484a888f6481f902ec4d7cd1a1cd2d0c02b432",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "hatch_envs_in",
+          "is_test": false
+        },
+        {
+          "id": "L518:uv_python_dirs",
+          "name": "uv_python_dirs",
+          "line": 518,
+          "end_line": 532,
+          "has_body": true,
+          "signature": "fn uv_python_dirs(host: Host, home: &Path, env: impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf>",
+          "body_sha256": "4388fb4cddd3962181cfadc51a80de4193301e15b47a68882f1524d62a8579e9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "uv_python_dirs",
+          "is_test": false
+        },
+        {
+          "id": "L535:uv_python",
+          "name": "uv_python",
+          "line": 535,
+          "end_line": 537,
+          "has_body": true,
+          "signature": "fn uv_python(install: &Path) -> Option<PathBuf>",
+          "body_sha256": "c3b321756673fbccd0eebc963ec6d408c933de9e20289b15fcf59a384ef5225f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "uv_python",
+          "is_test": false
+        },
+        {
+          "id": "L539:python",
+          "name": "python",
+          "line": 539,
+          "end_line": 697,
+          "has_body": true,
+          "signature": "fn python(root: Option<&Path>, which_hatch: impl Fn(&str) -> Option<PathBuf>) -> Vec<Sdk>",
+          "body_sha256": "43456594dacf2c611ace5e52e24d219590dc38f31596cf54fd6966115ee49501",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "python",
+          "is_test": false
+        },
+        {
+          "id": "L700:python_interpreter_sdk",
+          "name": "python_interpreter_sdk",
+          "line": 700,
+          "end_line": 730,
+          "has_body": true,
+          "signature": "pub fn python_interpreter_sdk(path: &Path, root: Option<&Path>) -> Option<Sdk>",
+          "body_sha256": "00b38ae1dc1adac72d7bca78aa8311b04f6a60dc1b3cc92ca4ee5ac162385b7b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "python_interpreter_sdk",
+          "is_test": false
+        },
+        {
+          "id": "L732:python_sdk",
+          "name": "python_sdk",
+          "line": 732,
+          "end_line": 734,
+          "has_body": true,
+          "signature": "pub(crate) fn python_sdk(path: &Path, source: &str, root: Option<&Path>) -> Option<Sdk>",
+          "body_sha256": "7c37f2634605a62776c27daec735013fca86be4480c60ab092087ff6364e2967",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "python_sdk",
+          "is_test": false
+        },
+        {
+          "id": "L736:hatch_sdk",
+          "name": "hatch_sdk",
+          "line": 736,
+          "end_line": 742,
+          "has_body": true,
+          "signature": "pub(crate) fn hatch_sdk(path: &Path, project: &Path, name: &str) -> Option<Sdk>",
+          "body_sha256": "24b7a2f950264b84f5d7e844f1e35aa9ff20c2dfee871f30708b799b21b4d2ba",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "hatch_sdk",
+          "is_test": false
+        },
+        {
+          "id": "L744:python_version",
+          "name": "python_version",
+          "line": 744,
+          "end_line": 748,
+          "has_body": true,
+          "signature": "fn python_version(path: &Path) -> Option<String>",
+          "body_sha256": "5eb71ebd97c089ea4895b5a43c017cce1e6a0e449638f0c3df888fd02f2bae60",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "python_version",
+          "is_test": false
+        },
+        {
+          "id": "L750:python_sdk_with_version",
+          "name": "python_sdk_with_version",
+          "line": 750,
+          "end_line": 811,
+          "has_body": true,
+          "signature": "fn python_sdk_with_version(\n    path: &Path,\n    source: &str,\n    root: Option<&Path>,\n    version: String,\n    hatch: Option<(String, String)>,\n) -> Sdk",
+          "body_sha256": "d72dc5c54987a5ee3d8cbc8b937a6797502340b163fcf81f053e9bfbc37f9aa1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "python_sdk_with_version",
+          "is_test": false
+        },
+        {
+          "id": "L814:conda_env_home",
+          "name": "conda_env_home",
+          "line": 814,
+          "end_line": 818,
+          "has_body": true,
+          "signature": "pub(crate) fn conda_env_home(python: &Path) -> Option<PathBuf>",
+          "body_sha256": "684b72b4a94316b9006dffa5fbc90c1ec5e3c3e926f7e33194c6ac76e8f92dc2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "conda_env_home",
+          "is_test": false
+        },
+        {
+          "id": "L822:conda_env_name",
+          "name": "conda_env_name",
+          "line": 822,
+          "end_line": 828,
+          "has_body": true,
+          "signature": "fn conda_env_name(python: &Path) -> Option<String>",
+          "body_sha256": "97801162505dbcd1730b82b7e1050e5e8e456a231fc133b0489d27bc947436b4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "conda_env_name",
+          "is_test": false
+        },
+        {
+          "id": "L831:pixi_env_home",
+          "name": "pixi_env_home",
+          "line": 831,
+          "end_line": 835,
+          "has_body": true,
+          "signature": "fn pixi_env_home(python: &Path) -> Option<PathBuf>",
+          "body_sha256": "850305cdf1db75a3ed7382c9dacb1668dbd1fc608152a710135765c2a4ee3c03",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "pixi_env_home",
+          "is_test": false
+        },
+        {
+          "id": "L838:pixi_env_name",
+          "name": "pixi_env_name",
+          "line": 838,
+          "end_line": 840,
+          "has_body": true,
+          "signature": "fn pixi_env_name(python: &Path) -> Option<String>",
+          "body_sha256": "b824739b0cee9fddf261695db6d93da36027823a6bb9b6139c2d476bc33131c0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "pixi_env_name",
+          "is_test": false
+        },
+        {
+          "id": "L842:pyvenv_version",
+          "name": "pyvenv_version",
+          "line": 842,
+          "end_line": 848,
+          "has_body": true,
+          "signature": "pub(crate) fn pyvenv_version(python: &Path) -> Option<String>",
+          "body_sha256": "ff8913d2e8d57ba905a3cee2a3d5946a06a78c469bdbd8833d9551bad2883ab2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "pyvenv_version",
+          "is_test": false
+        },
+        {
+          "id": "L850:subdirs",
+          "name": "subdirs",
+          "line": 850,
+          "end_line": 855,
+          "has_body": true,
+          "signature": "pub(crate) fn subdirs(dir: &Path) -> Vec<PathBuf>",
+          "body_sha256": "a06a05229462d77fe68f1625cd376dd9c075eaea3d0fdc6d385b79bd21c3b116",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "subdirs",
+          "is_test": false
+        },
+        {
+          "id": "L865:node_source",
+          "name": "node_source",
+          "line": 865,
+          "end_line": 872,
+          "has_body": true,
+          "signature": "pub(crate) fn node_source(path: &Path, home: Option<&Path>) -> &'static str",
+          "body_sha256": "b5e19e6ffa30b5b33620b33661f651da06560acaee01cfb9e219b4c03054c242",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "node_source",
+          "is_test": false
+        },
+        {
+          "id": "L876:php_source",
+          "name": "php_source",
+          "line": 876,
+          "end_line": 893,
+          "has_body": true,
+          "signature": "pub(crate) fn php_source(path: &Path, home: Option<&Path>) -> &'static str",
+          "body_sha256": "abf36f44c83a5aa239e1c264d44e41e107aa855ce4b35b70b04f6148673b24ce",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "php_source",
+          "is_test": false
+        },
+        {
+          "id": "L897:is_versioned_php_name",
+          "name": "is_versioned_php_name",
+          "line": 897,
+          "end_line": 903,
+          "has_body": true,
+          "signature": "pub(crate) fn is_versioned_php_name(name: &str) -> bool",
+          "body_sha256": "86c0fab883fbfcdef2c1dd801a0d7aae3279bf6a492006af41b1f767e18cb498",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_versioned_php_name",
+          "is_test": false
+        },
+        {
+          "id": "L906:versioned_php_in",
+          "name": "versioned_php_in",
+          "line": 906,
+          "end_line": 923,
+          "has_body": true,
+          "signature": "pub(crate) fn versioned_php_in(dirs: impl IntoIterator<Item = PathBuf>) -> Vec<PathBuf>",
+          "body_sha256": "17d01c96d32fdaf3de48111995b49bd868817a03ed19265f6521e65f9113429d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "versioned_php_in",
+          "is_test": false
+        },
+        {
+          "id": "L927:php",
+          "name": "php",
+          "line": 927,
+          "end_line": 997,
+          "has_body": true,
+          "signature": "fn php() -> Vec<Sdk>",
+          "body_sha256": "e3fa9ae76da8d4d6ae1ac91aa56478df6bef95a484d6df33ed06ae23cba8a130",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "php",
+          "is_test": false
+        },
+        {
+          "id": "L1001:newest_first",
+          "name": "newest_first",
+          "line": 1001,
+          "end_line": 1004,
+          "has_body": true,
+          "signature": "pub(crate) fn newest_first(sdks: &mut [Sdk])",
+          "body_sha256": "856f4f3ff5ee30c4934f2f4242d2e7f4e7f4759d0a861d4d3d6753066c2726e4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "newest_first",
+          "is_test": false
+        },
+        {
+          "id": "L1006:node",
+          "name": "node",
+          "line": 1006,
+          "end_line": 1046,
+          "has_body": true,
+          "signature": "fn node() -> Vec<Sdk>",
+          "body_sha256": "58340d0bd856c9c0bbdf7edaff7c49a229c4481588440a0483e76302b8aed56d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "node",
+          "is_test": false
+        },
+        {
+          "id": "L1048:package_managers",
+          "name": "package_managers",
+          "line": 1048,
+          "end_line": 1062,
+          "has_body": true,
+          "signature": "fn package_managers() -> Vec<Sdk>",
+          "body_sha256": "7c4057b2c68ba124265818998daca7446d49fe8e1ca05d45d08327bb7525e943",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "package_managers",
+          "is_test": false
+        },
+        {
+          "id": "L1066:rust_sdk",
+          "name": "rust_sdk",
+          "line": 1066,
+          "end_line": 1089,
+          "has_body": true,
+          "signature": "fn rust_sdk(bin: &Path, name: String, source: &str, home: Option<PathBuf>) -> Option<Sdk>",
+          "body_sha256": "daabdb270e70860f68251ff93c083ea60f7c14c7039bd5de1960a07a411c7d89",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "rust_sdk",
+          "is_test": false
+        },
+        {
+          "id": "L1091:rust",
+          "name": "rust",
+          "line": 1091,
+          "end_line": 1108,
+          "has_body": true,
+          "signature": "fn rust() -> Vec<Sdk>",
+          "body_sha256": "f6bc9e6e82be8216b646c2920f3c9055a92d298ef7bec0238e8e21be5a141c17",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "rust",
+          "is_test": false
+        },
+        {
+          "id": "L1112:go_version",
+          "name": "go_version",
+          "line": 1112,
+          "end_line": 1123,
+          "has_body": true,
+          "signature": "fn go_version(goroot: &Path) -> Option<String>",
+          "body_sha256": "e1ffc65757133b4de045b66b3f4fe183c9df01b2a58a6aeb5b9480637ff29c86",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "go_version",
+          "is_test": false
+        },
+        {
+          "id": "L1125:go",
+          "name": "go",
+          "line": 1125,
+          "end_line": 1166,
+          "has_body": true,
+          "signature": "fn go() -> Vec<Sdk>",
+          "body_sha256": "a7ffa7fc89ea9c760f82cd9a6a06470810ba32eae56a5ce5a0c6169a3e51eaec",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "go",
+          "is_test": false
+        },
+        {
+          "id": "L1174:zig_dir",
+          "name": "zig_dir",
+          "line": 1174,
+          "end_line": 1183,
+          "has_body": true,
+          "signature": "fn zig_dir(base: &Path) -> Option<PathBuf>",
+          "body_sha256": "819d5d6f2fa6178c6725fb5145b364349f5a8725eb94d231a01b626c1cb71d2a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "zig_dir",
+          "is_test": false
+        },
+        {
+          "id": "L1187:zig",
+          "name": "zig",
+          "line": 1187,
+          "end_line": 1220,
+          "has_body": true,
+          "signature": "fn zig() -> Vec<Sdk>",
+          "body_sha256": "c527724258d42c3fc2e4b9fb6ae1e27f37724686704a6468c3384e69e053d40c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "zig",
+          "is_test": false
+        },
+        {
+          "id": "L1224:dotnet",
+          "name": "dotnet",
+          "line": 1224,
+          "end_line": 1227,
+          "has_body": true,
+          "signature": "fn dotnet() -> Vec<Sdk>",
+          "body_sha256": "f677d05faba35a36f5e35fdbb9d4a56c1a9086b4bd329702709692ed02c6bdf6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "dotnet",
+          "is_test": false
+        },
+        {
+          "id": "L1230:dotnet_sdks",
+          "name": "dotnet_sdks",
+          "line": 1230,
+          "end_line": 1247,
+          "has_body": true,
+          "signature": "fn dotnet_sdks(list: &str) -> Vec<Sdk>",
+          "body_sha256": "715b846539ee07624d6107aca5b247494ec29cf8ec406d547d1f4cb778dee776",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "dotnet_sdks",
+          "is_test": false
+        },
+        {
+          "id": "L1252:lists_sdks_newest_first",
+          "name": "lists_sdks_newest_first",
+          "line": 1252,
+          "end_line": 1260,
+          "has_body": true,
+          "signature": "#[test]\n    fn lists_sdks_newest_first()",
+          "body_sha256": "6322725e95bc37d46046d5743f42bfa32779349f38188f438db36d7088ca5cae",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "dotnet_tests",
+              "line": 1250
+            }
+          ],
+          "qualified_name": "dotnet_tests::lists_sdks_newest_first",
+          "is_test": true
+        },
+        {
+          "id": "L1268:finds_the_zig_directory_of_each_layout",
+          "name": "finds_the_zig_directory_of_each_layout",
+          "line": 1268,
+          "end_line": 1286,
+          "has_body": true,
+          "signature": "#[test]\n    fn finds_the_zig_directory_of_each_layout()",
+          "body_sha256": "a9a97e91d382481530fc2f8163cc79b3e530cd5440241b32cbbea3203c85fb79",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "zig_tests",
+              "line": 1264
+            }
+          ],
+          "qualified_name": "zig_tests::finds_the_zig_directory_of_each_layout",
+          "is_test": true
+        },
+        {
+          "id": "L1292:workspace_tsdk",
+          "name": "workspace_tsdk",
+          "line": 1292,
+          "end_line": 1295,
+          "has_body": true,
+          "signature": "pub(crate) fn workspace_tsdk(root: &Path) -> Option<PathBuf>",
+          "body_sha256": "d1987271c593dd481e1208b5f53b1ac7b2c50e1f13c5179d9359d0636f8ccfd5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "workspace_tsdk",
+          "is_test": false
+        },
+        {
+          "id": "L1297:typescript",
+          "name": "typescript",
+          "line": 1297,
+          "end_line": 1326,
+          "has_body": true,
+          "signature": "fn typescript(root: Option<&Path>) -> Vec<Sdk>",
+          "body_sha256": "6ad4651a3a9e865fcbba69fb87fdc8857a62b7f557ebd5d6105a0b2d182b5a09",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "typescript",
+          "is_test": false
+        },
+        {
+          "id": "L1331:release_value",
+          "name": "release_value",
+          "line": 1331,
+          "end_line": 1334,
+          "has_body": true,
+          "signature": "fn release_value(release: &str, key: &str) -> Option<String>",
+          "body_sha256": "576fbb7963c209c12ebb7b4ec52401d4b8b87709825068869a8cde5278f011c8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "release_value",
+          "is_test": false
+        },
+        {
+          "id": "L1336:jdk",
+          "name": "jdk",
+          "line": 1336,
+          "end_line": 1338,
+          "has_body": true,
+          "signature": "fn jdk() -> Vec<Sdk>",
+          "body_sha256": "b64e4bb457628c68dd636f23b83a44f3205cee85a75151c854a1a0b218cad60a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "jdk",
+          "is_test": false
+        },
+        {
+          "id": "L1341:jdk_sdk",
+          "name": "jdk_sdk",
+          "line": 1341,
+          "end_line": 1366,
+          "has_body": true,
+          "signature": "pub fn jdk_sdk(j: &crate::java::Jdk) -> Sdk",
+          "body_sha256": "d613b084fcdb7a9ea9e88d44ef4a6fe8b5d2d7206f8531990e1b5fbd4c8a7567",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "jdk_sdk",
+          "is_test": false
+        },
+        {
+          "id": "L1371:maven_version",
+          "name": "maven_version",
+          "line": 1371,
+          "end_line": 1376,
+          "has_body": true,
+          "signature": "fn maven_version(home: &Path) -> Option<String>",
+          "body_sha256": "aece2eafc11a1e13bdb28bee89e4591c23ae3cc3198f5738a11ed93ce88e80ee",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "maven_version",
+          "is_test": false
+        },
+        {
+          "id": "L1379:maven_home",
+          "name": "maven_home",
+          "line": 1379,
+          "end_line": 1384,
+          "has_body": true,
+          "signature": "fn maven_home(dir: &Path) -> Option<PathBuf>",
+          "body_sha256": "a885410e097471ab486d5fb895f472163f577da7897b649b5f31116c262b7662",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "maven_home",
+          "is_test": false
+        },
+        {
+          "id": "L1386:maven",
+          "name": "maven",
+          "line": 1386,
+          "end_line": 1443,
+          "has_body": true,
+          "signature": "fn maven() -> Vec<Sdk>",
+          "body_sha256": "d7b206cb65f38d85e72c6d1678d85e5874f66cfeebbaa3436aec6db9cc831e8c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "maven",
+          "is_test": false
+        },
+        {
+          "id": "L1458:new",
+          "name": "new",
+          "line": 1458,
+          "end_line": 1482,
+          "has_body": true,
+          "signature": "fn new(target: &Path) -> Self",
+          "body_sha256": "9b377f92cbe074e2115d159fa128ffe0bc87e53fd0e2b13f7851d939c6ad1923",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "maven_path_tests",
+              "line": 1446
+            },
+            {
+              "kind": "impl",
+              "name": "Subst",
+              "line": 1457,
+              "trait": null
+            }
+          ],
+          "qualified_name": "maven_path_tests::Subst::new",
+          "is_test": true
+        },
+        {
+          "id": "L1486:drop",
+          "name": "drop",
+          "line": 1486,
+          "end_line": 1488,
+          "has_body": true,
+          "signature": "fn drop(&mut self)",
+          "body_sha256": "46b6a58475736fb641b4ca3b300e6cb027c4c45318c04c0dea388332941af5de",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "maven_path_tests",
+              "line": 1446
+            },
+            {
+              "kind": "impl",
+              "name": "Subst",
+              "line": 1485,
+              "trait": "Drop"
+            }
+          ],
+          "qualified_name": "maven_path_tests::Subst::drop",
+          "is_test": true
+        },
+        {
+          "id": "L1491:install",
+          "name": "install",
+          "line": 1491,
+          "end_line": 1496,
+          "has_body": true,
+          "signature": "fn install(home: &Path)",
+          "body_sha256": "c848859e9791020f3040d5e11af98c86bd5322975f448480802802a3c3ec7ed4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "maven_path_tests",
+              "line": 1446
+            }
+          ],
+          "qualified_name": "maven_path_tests::install",
+          "is_test": true
+        },
+        {
+          "id": "L1499:mapped_maven_home_and_launcher_keep_their_drive",
+          "name": "mapped_maven_home_and_launcher_keep_their_drive",
+          "line": 1499,
+          "end_line": 1515,
+          "has_body": true,
+          "signature": "#[test]\n    fn mapped_maven_home_and_launcher_keep_their_drive()",
+          "body_sha256": "2b5ac9048a901168422fbfe90f9df818d5c9cb2e5f525387c152a33b88b9427f",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "maven_path_tests",
+              "line": 1446
+            }
+          ],
+          "qualified_name": "maven_path_tests::mapped_maven_home_and_launcher_keep_their_drive",
+          "is_test": true
+        },
+        {
+          "id": "L1518:a_launcher_link_outside_the_mapped_root_still_finds_its_install",
+          "name": "a_launcher_link_outside_the_mapped_root_still_finds_its_install",
+          "line": 1518,
+          "end_line": 1535,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_launcher_link_outside_the_mapped_root_still_finds_its_install()",
+          "body_sha256": "8e18435bf3acc9d3e04fdb6c75d8f2977bfcc50caedee0fd43b1bac331def8ba",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "maven_path_tests",
+              "line": 1446
+            }
+          ],
+          "qualified_name": "maven_path_tests::a_launcher_link_outside_the_mapped_root_still_finds_its_install",
+          "is_test": true
+        },
+        {
+          "id": "L1543:a_pixi_env_is_a_project_python_and_an_sdk_home",
+          "name": "a_pixi_env_is_a_project_python_and_an_sdk_home",
+          "line": 1543,
+          "end_line": 1559,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_pixi_env_is_a_project_python_and_an_sdk_home()",
+          "body_sha256": "c91571c1445893e2b6ef19075b637c9d44134eaeb8729adee905282e0130f7ab",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "pixi_tests",
+              "line": 1539
+            }
+          ],
+          "qualified_name": "pixi_tests::a_pixi_env_is_a_project_python_and_an_sdk_home",
+          "is_test": true
+        },
+        {
+          "id": "L1562:non_pixi_paths_have_no_pixi_home",
+          "name": "non_pixi_paths_have_no_pixi_home",
+          "line": 1562,
+          "end_line": 1566,
+          "has_body": true,
+          "signature": "#[test]\n    fn non_pixi_paths_have_no_pixi_home()",
+          "body_sha256": "a7b109a918aab3068160ba5896dfab4c7e67126b096e6db00d97916cf548f6ab",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "pixi_tests",
+              "line": 1539
+            }
+          ],
+          "qualified_name": "pixi_tests::non_pixi_paths_have_no_pixi_home",
+          "is_test": true
+        },
+        {
+          "id": "L1573:venv",
+          "name": "venv",
+          "line": 1573,
+          "end_line": 1579,
+          "has_body": true,
+          "signature": "fn venv(home: &Path) -> PathBuf",
+          "body_sha256": "b99e6b9e8eca189e9d663128fc91f41d8e95ebfb5492ff44c365a89f3b4c0a19",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "hatch_tests",
+              "line": 1570
+            }
+          ],
+          "qualified_name": "hatch_tests::venv",
+          "is_test": true
+        },
+        {
+          "id": "L1582:the_project_id_is_hatchs_hash_of_the_path",
+          "name": "the_project_id_is_hatchs_hash_of_the_path",
+          "line": 1582,
+          "end_line": 1591,
+          "has_body": true,
+          "signature": "#[test]\n    fn the_project_id_is_hatchs_hash_of_the_path()",
+          "body_sha256": "e1b6a3bc8f474e9f3b6c6a0eb2471e64e9c505793146317b380c23165a4d28c1",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "hatch_tests",
+              "line": 1570
+            }
+          ],
+          "qualified_name": "hatch_tests::the_project_id_is_hatchs_hash_of_the_path",
+          "is_test": true
+        },
+        {
+          "id": "L1594:a_default_hatch_environment_at_a_custom_path_is_used_after_pipenv",
+          "name": "a_default_hatch_environment_at_a_custom_path_is_used_after_pipenv",
+          "line": 1594,
+          "end_line": 1607,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_default_hatch_environment_at_a_custom_path_is_used_after_pipenv()",
+          "body_sha256": "b41c4b6f8f72b9ad1c058c67e5f9b60f164b6b878be207527abb42efd4d604cc",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "hatch_tests",
+              "line": 1570
+            }
+          ],
+          "qualified_name": "hatch_tests::a_default_hatch_environment_at_a_custom_path_is_used_after_pipenv",
+          "is_test": true
+        },
+        {
+          "id": "L1611:sdk_detection_uses_hatch_find_for_existing_custom_environments",
+          "name": "sdk_detection_uses_hatch_find_for_existing_custom_environments",
+          "line": 1611,
+          "end_line": 1638,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn sdk_detection_uses_hatch_find_for_existing_custom_environments()",
+          "body_sha256": "5367c77167f91ccd09f614552f77b000276d791b7f440427c88d6fc4749c6a53",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "hatch_tests",
+              "line": 1570
+            }
+          ],
+          "qualified_name": "hatch_tests::sdk_detection_uses_hatch_find_for_existing_custom_environments",
+          "is_test": true
+        },
+        {
+          "id": "L1641:the_project_is_the_nearest_folder_with_a_pyproject",
+          "name": "the_project_is_the_nearest_folder_with_a_pyproject",
+          "line": 1641,
+          "end_line": 1650,
+          "has_body": true,
+          "signature": "#[test]\n    fn the_project_is_the_nearest_folder_with_a_pyproject()",
+          "body_sha256": "28695ea057c39a8a77c1723250addf7b4c12ff77220a73aa3acde1fd66723227",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "hatch_tests",
+              "line": 1570
+            }
+          ],
+          "qualified_name": "hatch_tests::the_project_is_the_nearest_folder_with_a_pyproject",
+          "is_test": true
+        },
+        {
+          "id": "L1653:a_projects_environments_are_the_ones_under_its_id",
+          "name": "a_projects_environments_are_the_ones_under_its_id",
+          "line": 1653,
+          "end_line": 1683,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_projects_environments_are_the_ones_under_its_id()",
+          "body_sha256": "95ee0e5d472a71d17fa566acc90d7541c578ef7e9692ffff79a84b7aff25fdfc",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "hatch_tests",
+              "line": 1570
+            }
+          ],
+          "qualified_name": "hatch_tests::a_projects_environments_are_the_ones_under_its_id",
+          "is_test": true
+        },
+        {
+          "id": "L1690:venv",
+          "name": "venv",
+          "line": 1690,
+          "end_line": 1697,
+          "has_body": true,
+          "signature": "fn venv(home: &Path, project: &Path) -> PathBuf",
+          "body_sha256": "8bd1efed4a37cffc1bf62fda66f2eb612cb60dbb3c1186685f5dde5b44f6506f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "pipenv_tests",
+              "line": 1687
+            }
+          ],
+          "qualified_name": "pipenv_tests::venv",
+          "is_test": true
+        },
+        {
+          "id": "L1700:environments_are_named_as_pipenv_names_them",
+          "name": "environments_are_named_as_pipenv_names_them",
+          "line": 1700,
+          "end_line": 1706,
+          "has_body": true,
+          "signature": "#[test]\n    fn environments_are_named_as_pipenv_names_them()",
+          "body_sha256": "b867c8a02c06a2b27110689dfaf099ab4fab6c9eae352a65ee8de8398bef3749",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "pipenv_tests",
+              "line": 1687
+            }
+          ],
+          "qualified_name": "pipenv_tests::environments_are_named_as_pipenv_names_them",
+          "is_test": true
+        },
+        {
+          "id": "L1709:the_environment_named_for_the_pipfile_is_the_projects",
+          "name": "the_environment_named_for_the_pipfile_is_the_projects",
+          "line": 1709,
+          "end_line": 1738,
+          "has_body": true,
+          "signature": "#[test]\n    fn the_environment_named_for_the_pipfile_is_the_projects()",
+          "body_sha256": "d3bc403a2cce9a5230e8aba7013f70df5a527d373b5c73cbf5117173079a61ca",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "pipenv_tests",
+              "line": 1687
+            }
+          ],
+          "qualified_name": "pipenv_tests::the_environment_named_for_the_pipfile_is_the_projects",
+          "is_test": true
+        },
+        {
+          "id": "L1741:a_pipenv_environment_inside_the_project_is_named_as_pipenvs",
+          "name": "a_pipenv_environment_inside_the_project_is_named_as_pipenvs",
+          "line": 1741,
+          "end_line": 1750,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_pipenv_environment_inside_the_project_is_named_as_pipenvs()",
+          "body_sha256": "3af49caf17748cfaa27658ed311bc41eb80f4c29b09d58df2723bd5bced3b409",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "pipenv_tests",
+              "line": 1687
+            }
+          ],
+          "qualified_name": "pipenv_tests::a_pipenv_environment_inside_the_project_is_named_as_pipenvs",
+          "is_test": true
+        },
+        {
+          "id": "L1753:pipenv_uses_the_explicit_environment_without_a_project_marker",
+          "name": "pipenv_uses_the_explicit_environment_without_a_project_marker",
+          "line": 1753,
+          "end_line": 1786,
+          "has_body": true,
+          "signature": "#[test]\n    fn pipenv_uses_the_explicit_environment_without_a_project_marker()",
+          "body_sha256": "f1e832fdf2d231c602d85a4aabd5b24e4ee527327b4a44b631d378a488ab176d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "pipenv_tests",
+              "line": 1687
+            }
+          ],
+          "qualified_name": "pipenv_tests::pipenv_uses_the_explicit_environment_without_a_project_marker",
+          "is_test": true
+        },
+        {
+          "id": "L1794:conda_envs_are_named_after_their_prefix_on_every_layout",
+          "name": "conda_envs_are_named_after_their_prefix_on_every_layout",
+          "line": 1794,
+          "end_line": 1811,
+          "has_body": true,
+          "signature": "#[test]\n    fn conda_envs_are_named_after_their_prefix_on_every_layout()",
+          "body_sha256": "baa913733ecebbad9bb0cc8a20ecdb1aa90544048319b2d981486929b252b8d4",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "conda_tests",
+              "line": 1790
+            }
+          ],
+          "qualified_name": "conda_tests::conda_envs_are_named_after_their_prefix_on_every_layout",
+          "is_test": true
+        },
+        {
+          "id": "L1814:conda_env_list_names_named_prefix_and_bare_prefix_envs",
+          "name": "conda_env_list_names_named_prefix_and_bare_prefix_envs",
+          "line": 1814,
+          "end_line": 1834,
+          "has_body": true,
+          "signature": "#[test]\n    fn conda_env_list_names_named_prefix_and_bare_prefix_envs()",
+          "body_sha256": "530b106f5152937c52105c2379fffcef35b03af13e2ba892299bcf83d98f7141",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "conda_tests",
+              "line": 1790
+            }
+          ],
+          "qualified_name": "conda_tests::conda_env_list_names_named_prefix_and_bare_prefix_envs",
+          "is_test": true
+        },
+        {
+          "id": "L1837:conda_env_list_handles_unix_and_empty_output",
+          "name": "conda_env_list_handles_unix_and_empty_output",
+          "line": 1837,
+          "end_line": 1844,
+          "has_body": true,
+          "signature": "#[test]\n    fn conda_env_list_handles_unix_and_empty_output()",
+          "body_sha256": "474b4edf11b33071e7ceb5d8fd00f11f57d902c30a51bcce28158df593461b9d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "conda_tests",
+              "line": 1790
+            }
+          ],
+          "qualified_name": "conda_tests::conda_env_list_handles_unix_and_empty_output",
+          "is_test": true
+        },
+        {
+          "id": "L1847:conda_env_list_parses_the_26_x_legend_and_prefix_envs",
+          "name": "conda_env_list_parses_the_26_x_legend_and_prefix_envs",
+          "line": 1847,
+          "end_line": 1871,
+          "has_body": true,
+          "signature": "#[test]\n    fn conda_env_list_parses_the_26_x_legend_and_prefix_envs()",
+          "body_sha256": "42b19d40210321fe9ac5508f0f79d54c7855a2ab3cccb462a51af750a96c71ef",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "conda_tests",
+              "line": 1790
+            }
+          ],
+          "qualified_name": "conda_tests::conda_env_list_parses_the_26_x_legend_and_prefix_envs",
+          "is_test": true
+        },
+        {
+          "id": "L1874:conda_environments_txt_names_every_registered_prefix",
+          "name": "conda_environments_txt_names_every_registered_prefix",
+          "line": 1874,
+          "end_line": 1892,
+          "has_body": true,
+          "signature": "#[test]\n    fn conda_environments_txt_names_every_registered_prefix()",
+          "body_sha256": "1e5ab1ff49c8fcd5d676098ba86688f4b4e2af79d2e44e3f5e35931fa3ff2e0d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "conda_tests",
+              "line": 1790
+            }
+          ],
+          "qualified_name": "conda_tests::conda_environments_txt_names_every_registered_prefix",
+          "is_test": true
+        },
+        {
+          "id": "L1900:env",
+          "name": "env",
+          "line": 1900,
+          "end_line": 1903,
+          "has_body": true,
+          "signature": "fn env(vars: &[(&str, &str)]) -> impl Fn(&str) -> Option<OsString>",
+          "body_sha256": "23711fde3536207a2bd21217d1b301eaffaf6898f1e28b93ab0be931e203d690",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "env_manager_dir_tests",
+              "line": 1896
+            }
+          ],
+          "qualified_name": "env_manager_dir_tests::env",
+          "is_test": true
+        },
+        {
+          "id": "L1906:poetry_venvs_follow_each_platforms_cache_dir",
+          "name": "poetry_venvs_follow_each_platforms_cache_dir",
+          "line": 1906,
+          "end_line": 1929,
+          "has_body": true,
+          "signature": "#[test]\n    fn poetry_venvs_follow_each_platforms_cache_dir()",
+          "body_sha256": "eb96c119c1090c312c0b67ab0bcc636e285861829c60d41ad50d64d6de3e345b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "env_manager_dir_tests",
+              "line": 1896
+            }
+          ],
+          "qualified_name": "env_manager_dir_tests::poetry_venvs_follow_each_platforms_cache_dir",
+          "is_test": true
+        },
+        {
+          "id": "L1932:hatch_environments_follow_each_platforms_data_dir",
+          "name": "hatch_environments_follow_each_platforms_data_dir",
+          "line": 1932,
+          "end_line": 1952,
+          "has_body": true,
+          "signature": "#[test]\n    fn hatch_environments_follow_each_platforms_data_dir()",
+          "body_sha256": "930be2033ef14ff66f36bd742f8cb3d2c8615324d104cf6f55e532f8ea97ca48",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "env_manager_dir_tests",
+              "line": 1896
+            }
+          ],
+          "qualified_name": "env_manager_dir_tests::hatch_environments_follow_each_platforms_data_dir",
+          "is_test": true
+        },
+        {
+          "id": "L1955:workon_homes_follow_pipenv_and_virtualenvwrapper",
+          "name": "workon_homes_follow_pipenv_and_virtualenvwrapper",
+          "line": 1955,
+          "end_line": 1969,
+          "has_body": true,
+          "signature": "#[test]\n    fn workon_homes_follow_pipenv_and_virtualenvwrapper()",
+          "body_sha256": "4aedb19fcab79ee4f1531415b762af1c23264f5dd16ec96f9429102b6390b626",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "env_manager_dir_tests",
+              "line": 1896
+            }
+          ],
+          "qualified_name": "env_manager_dir_tests::workon_homes_follow_pipenv_and_virtualenvwrapper",
+          "is_test": true
+        },
+        {
+          "id": "L1972:poetry_overrides_come_first_and_empty_ones_are_ignored",
+          "name": "poetry_overrides_come_first_and_empty_ones_are_ignored",
+          "line": 1972,
+          "end_line": 1986,
+          "has_body": true,
+          "signature": "#[test]\n    fn poetry_overrides_come_first_and_empty_ones_are_ignored()",
+          "body_sha256": "2f8da2250135a3eab582e79e9b82be7fa5ba51b8105b225ee139d58757b50019",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "env_manager_dir_tests",
+              "line": 1896
+            }
+          ],
+          "qualified_name": "env_manager_dir_tests::poetry_overrides_come_first_and_empty_ones_are_ignored",
+          "is_test": true
+        },
+        {
+          "id": "L1989:uv_pythons_follow_each_platforms_data_dir",
+          "name": "uv_pythons_follow_each_platforms_data_dir",
+          "line": 1989,
+          "end_line": 2011,
+          "has_body": true,
+          "signature": "#[test]\n    fn uv_pythons_follow_each_platforms_data_dir()",
+          "body_sha256": "2cd42203c74a22bb90451de924668b989cc08a18f51184df1ca419e54f2dd016",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "env_manager_dir_tests",
+              "line": 1896
+            }
+          ],
+          "qualified_name": "env_manager_dir_tests::uv_pythons_follow_each_platforms_data_dir",
+          "is_test": true
+        },
+        {
+          "id": "L2014:a_uv_install_finds_its_interpreter_on_either_layout",
+          "name": "a_uv_install_finds_its_interpreter_on_either_layout",
+          "line": 2014,
+          "end_line": 2030,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_uv_install_finds_its_interpreter_on_either_layout()",
+          "body_sha256": "ded22acfe94e7b51c90732e2ad2a41c7e236637d5e63b49bf2fee43540728140",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "env_manager_dir_tests",
+              "line": 1896
+            }
+          ],
+          "qualified_name": "env_manager_dir_tests::a_uv_install_finds_its_interpreter_on_either_layout",
+          "is_test": true
+        },
+        {
+          "id": "L2038:install",
+          "name": "install",
+          "line": 2038,
+          "end_line": 2044,
+          "has_body": true,
+          "signature": "fn install(root: &Path) -> PathBuf",
+          "body_sha256": "755d63ad98b39b4d255d2c03387356bd3bf2328cebc02a86960806d5743801a7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "conda_exe_tests",
+              "line": 2034
+            }
+          ],
+          "qualified_name": "conda_exe_tests::install",
+          "is_test": true
+        },
+        {
+          "id": "L2047:conda_off_path_is_found_through_its_registered_environments",
+          "name": "conda_off_path_is_found_through_its_registered_environments",
+          "line": 2047,
+          "end_line": 2064,
+          "has_body": true,
+          "signature": "#[test]\n    fn conda_off_path_is_found_through_its_registered_environments()",
+          "body_sha256": "dc08323acf23331a9808f02d15f4581974bc03469b4b1c22b0afc54844182b4a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "conda_exe_tests",
+              "line": 2034
+            }
+          ],
+          "qualified_name": "conda_exe_tests::conda_off_path_is_found_through_its_registered_environments",
+          "is_test": true
+        },
+        {
+          "id": "L2067:all_users_installs_are_guessed_in_program_data",
+          "name": "all_users_installs_are_guessed_in_program_data",
+          "line": 2067,
+          "end_line": 2074,
+          "has_body": true,
+          "signature": "#[test]\n    fn all_users_installs_are_guessed_in_program_data()",
+          "body_sha256": "cbaa4337ba35076f52bca4639e59b056fecfdf788bd2a7935214faf2e6b6c18f",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "conda_exe_tests",
+              "line": 2034
+            }
+          ],
+          "qualified_name": "conda_exe_tests::all_users_installs_are_guessed_in_program_data",
+          "is_test": true
+        },
+        {
+          "id": "L2077:a_conda_interpreter_is_created_with_its_own_installations_conda",
+          "name": "a_conda_interpreter_is_created_with_its_own_installations_conda",
+          "line": 2077,
+          "end_line": 2089,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_conda_interpreter_is_created_with_its_own_installations_conda()",
+          "body_sha256": "a7fdfc5f27e490143776ea5cdab1063106ec643112f7031ae3fe02d63215801f",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "conda_exe_tests",
+              "line": 2034
+            }
+          ],
+          "qualified_name": "conda_exe_tests::a_conda_interpreter_is_created_with_its_own_installations_conda",
+          "is_test": true
+        },
+        {
+          "id": "L2092:conda_runs_with_its_installations_dlls_on_path",
+          "name": "conda_runs_with_its_installations_dlls_on_path",
+          "line": 2092,
+          "end_line": 2102,
+          "has_body": true,
+          "signature": "#[test]\n    fn conda_runs_with_its_installations_dlls_on_path()",
+          "body_sha256": "18ec772ee96ee10f40c3fc1b12c36b742396ff6c5660607e1ab06c3cb7f92fc4",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "conda_exe_tests",
+              "line": 2034
+            }
+          ],
+          "qualified_name": "conda_exe_tests::conda_runs_with_its_installations_dlls_on_path",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L13:VERSION_TIMEOUT",
+          "name": "VERSION_TIMEOUT",
+          "kind": "const",
+          "line": 13,
+          "end_line": 13,
+          "attributes": [],
+          "signature": "const VERSION_TIMEOUT: Duration = Duration::from_secs(4)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "VERSION_TIMEOUT",
+          "is_test": false
+        },
+        {
+          "id": "L17:CONDA_ENV_LIST_TIMEOUT",
+          "name": "CONDA_ENV_LIST_TIMEOUT",
+          "kind": "const",
+          "line": 17,
+          "end_line": 17,
+          "attributes": [],
+          "signature": "const CONDA_ENV_LIST_TIMEOUT: Duration = Duration::from_secs(12)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "CONDA_ENV_LIST_TIMEOUT",
+          "is_test": false
+        },
+        {
+          "id": "L90:PROJECT_VENVS",
+          "name": "PROJECT_VENVS",
+          "kind": "const",
+          "line": 90,
+          "end_line": 90,
+          "attributes": [],
+          "signature": "pub(crate) const PROJECT_VENVS: [&str; 4] = [\".venv\", \"venv\", \"env\", \".env\"]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "PROJECT_VENVS",
+          "is_test": false
+        },
+        {
+          "id": "L123:PIPFILE_MAX_DEPTH",
+          "name": "PIPFILE_MAX_DEPTH",
+          "kind": "const",
+          "line": 123,
+          "end_line": 123,
+          "attributes": [],
+          "signature": "const PIPFILE_MAX_DEPTH: usize = 10",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "PIPFILE_MAX_DEPTH",
+          "is_test": false
+        },
+        {
+          "id": "L257:NAMES",
+          "name": "NAMES",
+          "kind": "const",
+          "line": 257,
+          "end_line": 257,
+          "attributes": [],
+          "signature": "const NAMES: [&str; 5] = [\"miniconda3\", \"anaconda3\", \"miniforge3\", \"mambaforge\", \"micromamba\"]",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "conda_install_guesses",
+              "line": 256
+            }
+          ],
+          "qualified_name": "conda_install_guesses::NAMES",
+          "is_test": false
+        },
+        {
+          "id": "L349:Host",
+          "name": "Host",
+          "kind": "enum",
+          "line": 349,
+          "end_line": 353,
+          "attributes": [
+            "[derive(Clone,Copy)]"
+          ],
+          "signature": "#[derive(Clone, Copy)]\nenum Host",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Host",
+          "is_test": false
+        },
+        {
+          "id": "L384:DEFAULT_HATCH_ENV",
+          "name": "DEFAULT_HATCH_ENV",
+          "kind": "const",
+          "line": 384,
+          "end_line": 384,
+          "attributes": [],
+          "signature": "const DEFAULT_HATCH_ENV: &str = \"default\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "DEFAULT_HATCH_ENV",
+          "is_test": false
+        },
+        {
+          "id": "L860:NODE_MANAGERS",
+          "name": "NODE_MANAGERS",
+          "kind": "const",
+          "line": 860,
+          "end_line": 861,
+          "attributes": [],
+          "signature": "const NODE_MANAGERS: &[(&str, &str)] =\n    &[(\".nvm/versions/node\", \"nvm\"), (\".volta/tools/image/node\", \"volta\"), (\".local/share/fnm/node-versions\", \"fnm\")]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "NODE_MANAGERS",
+          "is_test": false
+        },
+        {
+          "id": "L1250:dotnet_tests",
+          "name": "dotnet_tests",
+          "kind": "mod",
+          "line": 1250,
+          "end_line": 1261,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod dotnet_tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "dotnet_tests",
+          "is_test": true
+        },
+        {
+          "id": "L1264:zig_tests",
+          "name": "zig_tests",
+          "kind": "mod",
+          "line": 1264,
+          "end_line": 1287,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod zig_tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "zig_tests",
+          "is_test": true
+        },
+        {
+          "id": "L1446:maven_path_tests",
+          "name": "maven_path_tests",
+          "kind": "mod",
+          "line": 1446,
+          "end_line": 1536,
+          "attributes": [
+            "[cfg(all(test,windows))]"
+          ],
+          "signature": "#[cfg(all(test, windows))]\nmod maven_path_tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "maven_path_tests",
+          "is_test": true
+        },
+        {
+          "id": "L1451:Subst",
+          "name": "Subst",
+          "kind": "struct",
+          "line": 1451,
+          "end_line": 1455,
+          "attributes": [],
+          "signature": "struct Subst",
+          "has_body": true,
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "maven_path_tests",
+              "line": 1446
+            }
+          ],
+          "qualified_name": "maven_path_tests::Subst",
+          "is_test": true
+        },
+        {
+          "id": "L1539:pixi_tests",
+          "name": "pixi_tests",
+          "kind": "mod",
+          "line": 1539,
+          "end_line": 1567,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod pixi_tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "pixi_tests",
+          "is_test": true
+        },
+        {
+          "id": "L1570:hatch_tests",
+          "name": "hatch_tests",
+          "kind": "mod",
+          "line": 1570,
+          "end_line": 1684,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod hatch_tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "hatch_tests",
+          "is_test": true
+        },
+        {
+          "id": "L1687:pipenv_tests",
+          "name": "pipenv_tests",
+          "kind": "mod",
+          "line": 1687,
+          "end_line": 1787,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod pipenv_tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "pipenv_tests",
+          "is_test": true
+        },
+        {
+          "id": "L1790:conda_tests",
+          "name": "conda_tests",
+          "kind": "mod",
+          "line": 1790,
+          "end_line": 1893,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod conda_tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "conda_tests",
+          "is_test": true
+        },
+        {
+          "id": "L1896:env_manager_dir_tests",
+          "name": "env_manager_dir_tests",
+          "kind": "mod",
+          "line": 1896,
+          "end_line": 2031,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod env_manager_dir_tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "env_manager_dir_tests",
+          "is_test": true
+        },
+        {
+          "id": "L2034:conda_exe_tests",
+          "name": "conda_exe_tests",
+          "kind": "mod",
+          "line": 2034,
+          "end_line": 2103,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod conda_exe_tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "conda_exe_tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Finding installed interpreters and toolchains.",
+          "sha256": "7858f65e0cdf15f9da00e712a272c439e522d5d8a1039827117cd6f2e621ed33"
+        },
+        {
+          "id": 2,
+          "line": 14,
+          "end_line": 14,
+          "kind": "line",
+          "text": "/// `conda env list` starts conda's own Python and reports the frozen state of every",
+          "sha256": "3579a53f7c33bcee8bfbb5f665a2e877fcd48055a84da373a060077ebba3228c"
+        },
+        {
+          "id": 3,
+          "line": 15,
+          "end_line": 15,
+          "kind": "line",
+          "text": "/// registered prefix — seconds even on a warm machine (26.x measured 2–3 s), which a",
+          "sha256": "171440fc061fb38dbca371907e8946f52f3564f0cb5dbeb6ddbdf664fa8cea5b"
+        },
+        {
+          "id": 4,
+          "line": 16,
+          "end_line": 16,
+          "kind": "line",
+          "text": "/// `--version` budget cannot spare (#3729).",
+          "sha256": "7a5d0cc6a8170083459d9bdbd01ca50a29196ba1852f33f1d94ee231e3e51f6c"
+        },
+        {
+          "id": 5,
+          "line": 19,
+          "end_line": 19,
+          "kind": "line",
+          "text": "/// Installed SDKs of `kind`, project-local ones (`root`) first. Blocking: runs",
+          "sha256": "48d50d7eb887ccadd3ff35c9d10a41a2a2922fd8298ba5213decefba12f09768"
+        },
+        {
+          "id": 6,
+          "line": 20,
+          "end_line": 20,
+          "kind": "line",
+          "text": "/// `--version` queries in parallel.",
+          "sha256": "ad899352dace5a9507a3c69b2fdc560f68d6c91e1026fb3b585540d0e22303b8"
+        },
+        {
+          "id": 7,
+          "line": 61,
+          "end_line": 61,
+          "kind": "line",
+          "text": "/// Moves the install the project pins for mise / asdf after the project's own SDKs",
+          "sha256": "638763e05f9d20d3c607d4af0ec214c23544b1aaebd82bcde2ca139e730b3e16"
+        },
+        {
+          "id": 8,
+          "line": 62,
+          "end_line": 62,
+          "kind": "line",
+          "text": "/// (virtualenvs), ahead of the rest.",
+          "sha256": "ab8d9f59c17ae201ff24bb4fa377302ea9bc095ce44e0fcaf0bc289e1dfc8260"
+        },
+        {
+          "id": 9,
+          "line": 71,
+          "end_line": 71,
+          "kind": "line",
+          "text": "/// Runs `f` over `items` on scoped threads (version queries spawn processes).",
+          "sha256": "575d5f98d74cd9ea01904b6a7d0683acac6270164fca1e18a3d02d9878dde035"
+        },
+        {
+          "id": 10,
+          "line": 87,
+          "end_line": 87,
+          "kind": "line",
+          "text": "// ------------------------------------------------------------------ python",
+          "sha256": "37e3cf1a7484b271b1325a3b8e0fc52becd1ce4a33cb7b049f5290c87291bdb9"
+        },
+        {
+          "id": 11,
+          "line": 89,
+          "end_line": 89,
+          "kind": "line",
+          "text": "/// Project-local virtualenv directories checked by auto-detection, in order.",
+          "sha256": "353642993cc7e543d16eb5be84d2dfcf52b29d31bf6e14e18458aa7b3b4e4d38"
+        },
+        {
+          "id": 12,
+          "line": 92,
+          "end_line": 92,
+          "kind": "line",
+          "text": "/// `<root>/<venv>/bin/python` of the first project virtualenv or pixi environment, else the",
+          "sha256": "09dcbb40e761062d9dc4f87b23c19aea8a24219f5d0fad9d10484b6feb50b2c1"
+        },
+        {
+          "id": 13,
+          "line": 93,
+          "end_line": 93,
+          "kind": "line",
+          "text": "/// interpreter of the project's Pipenv environment or its `default` Hatch environment, in that order.",
+          "sha256": "9a06532d9f5367db4a906f90232d5d752044cac1656eae2f7f44e6a9a77d9c1f"
+        },
+        {
+          "id": 14,
+          "line": 110,
+          "end_line": 110,
+          "kind": "line",
+          "text": "/// Pipenv's active workon home first, followed by the other conventional location.",
+          "sha256": "2b7f6ebd0d55269c4d51b52dc9d2c803513dbdbb606ed0536051640b31719e9c"
+        },
+        {
+          "id": 15,
+          "line": 121,
+          "end_line": 121,
+          "kind": "line",
+          "text": "/// How many folders pipenv searches for a `Pipfile`, the project's own and those above it",
+          "sha256": "f6d90e7062fa4f1130ae8115c6209e88d0623f481229ff1c55aa76aa7990ed11"
+        },
+        {
+          "id": 16,
+          "line": 122,
+          "end_line": 122,
+          "kind": "line",
+          "text": "/// (`PIPENV_MAX_DEPTH`, 10 by default).",
+          "sha256": "64448fe1e24cfec48f8c9b246c47a4c11827c7d355c198e302314f3598830976"
+        },
+        {
+          "id": 17,
+          "line": 125,
+          "end_line": 125,
+          "kind": "line",
+          "text": "/// The folder of the `Pipfile` pipenv uses for a project opened at `root`: the nearest one in",
+          "sha256": "1236db332b10c6e4d09348b6308150fbe8b4df99257850be004be99aa289163c"
+        },
+        {
+          "id": 18,
+          "line": 126,
+          "end_line": 126,
+          "kind": "line",
+          "text": "/// `root` or the folders above it, searched as pipenv does.",
+          "sha256": "b2682f21f9fabe9902e3491be80442090122a2cb0bd068caeb5e85383194d86c"
+        },
+        {
+          "id": 19,
+          "line": 131,
+          "end_line": 131,
+          "kind": "line",
+          "text": "/// The folder name pipenv gives the environment of the project whose `Pipfile` is in `dir`",
+          "sha256": "dd27c0144d7548390ebf1ea648afc376a53d8fa139e5e597d02c8a31ad8a05d2"
+        },
+        {
+          "id": 20,
+          "line": 132,
+          "end_line": 132,
+          "kind": "line",
+          "text": "/// (`venv_locator._get_virtualenv_hash`): the folder's name with shell-special characters",
+          "sha256": "503eddbd98fcdb097ae22f72179832c29d288745f7ac6af52fbb261ad3049dfb"
+        },
+        {
+          "id": 21,
+          "line": 133,
+          "end_line": 133,
+          "kind": "line",
+          "text": "/// replaced and cut to 42 characters, `-`, and the URL-safe base64 of the first 6 bytes of",
+          "sha256": "c5f6d163bb0b5807a5926a0fe335a5fa00bd48f6a57ff2213314e7670d92f71c"
+        },
+        {
+          "id": 22,
+          "line": 134,
+          "end_line": 134,
+          "kind": "line",
+          "text": "/// the SHA-256 of the `Pipfile` path.",
+          "sha256": "67b998ca1d4a05eb946ed2e2c65129bb45b9ca05508a4f1b390acda04b1e41c1"
+        },
+        {
+          "id": 23,
+          "line": 146,
+          "end_line": 146,
+          "kind": "line",
+          "text": "/// The project a Pipenv virtualenv belongs to. Pipenv records the project folder in",
+          "sha256": "34be137bbdab1788204c82a1da271c0c3915b9cf587674c4102dca3fb46cd372"
+        },
+        {
+          "id": 24,
+          "line": 147,
+          "end_line": 147,
+          "kind": "line",
+          "text": "/// `<venv>/.project`; virtualenvwrapper does too, so the environment must also carry the",
+          "sha256": "2b38b19314380e3cd166ef42b5c046a3de7e41434f0dc20352a12dd42cbc1d56"
+        },
+        {
+          "id": 25,
+          "line": 148,
+          "end_line": 148,
+          "kind": "line",
+          "text": "/// name pipenv derives from that project's `Pipfile`, or be the project's own `.venv`.",
+          "sha256": "b2c8738dd691b3e279c8c38a05371b3c3bb75339ded59bce8a6286aac5d44b15"
+        },
+        {
+          "id": 26,
+          "line": 156,
+          "end_line": 156,
+          "kind": "line",
+          "text": "/// The interpreter of the Pipenv environment `pipenv --venv` names for the project at `root`,",
+          "sha256": "8d4a33702f0eb624a0ba3b42171aed3a1a207deeea020ea341e432bbec0d9adc"
+        },
+        {
+          "id": 27,
+          "line": 157,
+          "end_line": 157,
+          "kind": "line",
+          "text": "/// found without starting pipenv, which takes about a second.",
+          "sha256": "0677a44131dffdf5c9aa1d9f6e8c65d1e88ab2e79bec60ae49eac88cc3f9e3e4"
+        },
+        {
+          "id": 28,
+          "line": 165,
+          "end_line": 165,
+          "kind": "line",
+          "text": "/// A project-local environment, an explicitly selected path or name, or Pipenv's hashed name.",
+          "sha256": "967aa2049ad56acc3cf5d034ea323607a2ce24e70759895efe208795be60d4ab"
+        },
+        {
+          "id": 29,
+          "line": 194,
+          "end_line": 194,
+          "kind": "line",
+          "text": "// Pipenv hashes the path it was started in, which may or may not have its symlinks resolved.",
+          "sha256": "a4361e222b4c1e890cbc0c655665cc6f32d70e7a4fb932eb9b6718fe4e236a54"
+        },
+        {
+          "id": 30,
+          "line": 204,
+          "end_line": 204,
+          "kind": "line",
+          "text": "/// `/usr/bin/python3` on macOS is a stub that opens an installer dialog when",
+          "sha256": "98d5384bbb00107256ec01f423397fe45984c583bb7f1a1be446b35c6891394b"
+        },
+        {
+          "id": 31,
+          "line": 205,
+          "end_line": 205,
+          "kind": "line",
+          "text": "/// the Command Line Tools are missing; never run it then.",
+          "sha256": "4564a18c5fba6f7fe287239e47dc407839ac6cd724ebf8adfa91f342f9a1b752"
+        },
+        {
+          "id": 32,
+          "line": 222,
+          "end_line": 222,
+          "kind": "line",
+          "text": "/// Prefixes named by `conda env list`: `base * /opt/conda`, `myenv  /opt/conda/envs/myenv`,",
+          "sha256": "52be5b9a88f8295df7967e62ebb8248e408c4da55710359c16610b3d018fa754"
+        },
+        {
+          "id": 33,
+          "line": 223,
+          "end_line": 223,
+          "kind": "line",
+          "text": "/// a `--prefix` env shown as a bare path, comment lines skipped (#2240).",
+          "sha256": "501b4d582b5b1755c6072080c7e6fa7f5d3192b1260d9059e68ebb7cb593db94"
+        },
+        {
+          "id": 34,
+          "line": 230,
+          "end_line": 230,
+          "kind": "line",
+          "text": "// `name   /path` or a bare `/path` (a --prefix env shows no name): the path",
+          "sha256": "6e901f338b56c854c8822aff2759d805317f0eb99a96f09682471a5d07bc4f65"
+        },
+        {
+          "id": 35,
+          "line": 231,
+          "end_line": 231,
+          "kind": "line",
+          "text": "// starts at the first rooted prefix — a drive letter, '/', '~' or '\\\\\\\\' —",
+          "sha256": "bb276390e589d1c38d3cd5bfa34dee594d57506ea1ae6942bee046ab9e5aab46"
+        },
+        {
+          "id": 36,
+          "line": 232,
+          "end_line": 232,
+          "kind": "line",
+          "text": "// so names and the stripped \"# conda environments:\" header never leak, and",
+          "sha256": "468a247c507473badcdde7be886db49f192226df007da109b9fcb49031285000"
+        },
+        {
+          "id": 37,
+          "line": 233,
+          "end_line": 233,
+          "kind": "line",
+          "text": "// paths with spaces (C:\\\\Program Files\\\\...) stay whole.",
+          "sha256": "6ff1a47344d9cff3bb5baf97cee98e716537fcb2f1dc858c9e612633c4923db4"
+        },
+        {
+          "id": 38,
+          "line": 248,
+          "end_line": 248,
+          "kind": "line",
+          "text": "/// Prefixes from conda's `~/.conda/environments.txt` registry: one absolute path per",
+          "sha256": "2cc442f93ae3350c23dda5053447ca1daef936686bb8ef89c61c636c80501f0b"
+        },
+        {
+          "id": 39,
+          "line": 249,
+          "end_line": 249,
+          "kind": "line",
+          "text": "/// line, blanks and `#` comments skipped (#3729).",
+          "sha256": "4cb4f840c11df74d4cd38551671c99a31ccaa971f5010b4b24a5e71f2af1caf4"
+        },
+        {
+          "id": 40,
+          "line": 254,
+          "end_line": 254,
+          "kind": "line",
+          "text": "/// Default conda installation folders: per-user ones in the home directory, Homebrew's and",
+          "sha256": "4c7e44031c074014ede72df45b9b626c4b9ca2e4c671af9b19e21e5e2296a3a4"
+        },
+        {
+          "id": 41,
+          "line": 255,
+          "end_line": 255,
+          "kind": "line",
+          "text": "/// `/opt`'s, and the all-users install in `%ProgramData%` on Windows.",
+          "sha256": "3b0483ba645f4f36933ac404e0bf044ca16bfafe8d55c48baa9421c0fbdebd57"
+        },
+        {
+          "id": 42,
+          "line": 268,
+          "end_line": 268,
+          "kind": "line",
+          "text": "/// The `conda` executable of the installation at `root`: `Scripts\\conda.exe` on Windows,",
+          "sha256": "462b2ed27a995a249206373cccffe8d295b906f1aaaec4cc8002bd31101d7731"
+        },
+        {
+          "id": 43,
+          "line": 269,
+          "end_line": 269,
+          "kind": "line",
+          "text": "/// `bin/conda` elsewhere.",
+          "sha256": "d0276134db56ec8b474a9a193cb205e78fbf6975d9ab71b4207ec73a6556250a"
+        },
+        {
+          "id": 44,
+          "line": 275,
+          "end_line": 275,
+          "kind": "line",
+          "text": "/// The conda installation a conda interpreter belongs to: its own prefix for `base`",
+          "sha256": "d268d8d55dfdfe07ab60081f9f6ed1b611dbe03109f92dfe619a31889de6d20b"
+        },
+        {
+          "id": 45,
+          "line": 276,
+          "end_line": 276,
+          "kind": "line",
+          "text": "/// (it holds `condabin/`), else the installation whose `envs/` holds it.",
+          "sha256": "4c181578a0f7efcc003bef45426eaa70a4fbbeafa2f2c9f2350bc03e7477bad9"
+        },
+        {
+          "id": 46,
+          "line": 285,
+          "end_line": 285,
+          "kind": "line",
+          "text": "/// The conda to create an environment with when `base` is the interpreter picked for its",
+          "sha256": "9bad56c7466d9464ef8b323914cbeb1c80567f40b438fc3e6d780d8713786851"
+        },
+        {
+          "id": 47,
+          "line": 286,
+          "end_line": 286,
+          "kind": "line",
+          "text": "/// Python version: the conda of `base`'s own installation, else [`conda_exe`].",
+          "sha256": "83908f9a2954312009c547ff4dce1c45ef19760aeea3cc76c5dece10f6218ced"
+        },
+        {
+          "id": 48,
+          "line": 288,
+          "end_line": 288,
+          "kind": "line",
+          "text": "// A bare version (`3.12`) names no installation.",
+          "sha256": "442ca8f0c3b6004a933962b23b8007e90c495056205b61ca9ec5be9a386c32cd"
+        },
+        {
+          "id": 49,
+          "line": 295,
+          "end_line": 295,
+          "kind": "line",
+          "text": "/// The conda to run: the one on PATH, else `CONDA_EXE`, else the conda of an installation",
+          "sha256": "137779458d9adbc669659f5cdd0a5a06c7e04b8ceb358a3bb3909c9da9158881"
+        },
+        {
+          "id": 50,
+          "line": 296,
+          "end_line": 296,
+          "kind": "line",
+          "text": "/// in a default folder or behind a prefix in `~/.conda/environments.txt`. The Windows",
+          "sha256": "449a015b48f394a8d338a8b195667fb35db564c4ea00696ac85bdcf4a935c81a"
+        },
+        {
+          "id": 51,
+          "line": 297,
+          "end_line": 297,
+          "kind": "line",
+          "text": "/// installers leave conda off PATH by default, while its environments are still listed.",
+          "sha256": "7aea80bc152668cfdf2cd2e6fc21d282f72fa7e6d119b4057479548fb29f8f56"
+        },
+        {
+          "id": 52,
+          "line": 306,
+          "end_line": 306,
+          "kind": "line",
+          "text": "/// [`conda_exe`] past PATH, with the default folders (`guesses`) passed in.",
+          "sha256": "418d20b23dcf5e6706bac3200e034d1d27362931a2bf8047731656af62c1737b"
+        },
+        {
+          "id": 53,
+          "line": 314,
+          "end_line": 314,
+          "kind": "line",
+          "text": "// A registered prefix is an installation itself (`base`) or `<installation>/envs/<name>`.",
+          "sha256": "d88a88c20c4ea463763b656f6f1fb6259469db16ada94096b1a2d93c28aa02e1"
+        },
+        {
+          "id": 54,
+          "line": 322,
+          "end_line": 322,
+          "kind": "line",
+          "text": "/// Environment for running an installation's conda without activating it: on Windows its",
+          "sha256": "80a92378b240d3b38abe386d8db59348e6ce97a22763c971a0dec60d168ab483"
+        },
+        {
+          "id": 55,
+          "line": 323,
+          "end_line": 323,
+          "kind": "line",
+          "text": "/// DLLs (`Library\\bin`, which holds OpenSSL) must be on PATH, as activation would put them.",
+          "sha256": "8831b41f0c1725ec3cf2c28784ec2b4b1f898e33be8fe8a0a277a92f99e08af2"
+        },
+        {
+          "id": 56,
+          "line": 331,
+          "end_line": 331,
+          "kind": "line",
+          "text": "/// The PATH conda's activation puts in front for the installation of `conda`",
+          "sha256": "50f79c1dfe9575dd887af74548b1d33f42a33a9cd4a2be5ce0faa5ee2d2d1740"
+        },
+        {
+          "id": 57,
+          "line": 332,
+          "end_line": 332,
+          "kind": "line",
+          "text": "/// (`<root>\\Scripts\\conda.exe` or `<root>\\condabin\\conda.bat`), then `current`.",
+          "sha256": "30ae4d395ff4e53def5cc1dec10aa534b648e0b495e19cd69ac2a6447087e5cd"
+        },
+        {
+          "id": 58,
+          "line": 347,
+          "end_line": 347,
+          "kind": "line",
+          "text": "/// The host's directory conventions; a parameter so tests cover every platform.",
+          "sha256": "a11c38332357d92b90fe85aade5ab998313def5a026791e3b5558718c2aa6619"
+        },
+        {
+          "id": 59,
+          "line": 367,
+          "end_line": 367,
+          "kind": "line",
+          "text": "/// Where Poetry creates virtualenvs: `POETRY_VIRTUALENVS_PATH`, else `virtualenvs` in its",
+          "sha256": "a9b36dc92aa05a99c5f8778dc18ee646b32d144dba22949e7889b29bbcd48462"
+        },
+        {
+          "id": 60,
+          "line": 368,
+          "end_line": 368,
+          "kind": "line",
+          "text": "/// cache dir — `POETRY_CACHE_DIR`, else `%LOCALAPPDATA%\\pypoetry\\Cache` (Windows),",
+          "sha256": "5fad6885c4e51083acbc4d2295150c6b98157dfcfd3c1da6163e54f0fffae692"
+        },
+        {
+          "id": 61,
+          "line": 369,
+          "end_line": 369,
+          "kind": "line",
+          "text": "/// `~/Library/Caches/pypoetry` (macOS) or `$XDG_CACHE_HOME/pypoetry` / `~/.cache/pypoetry`.",
+          "sha256": "49a614fd706d84f97e188b3ba8fab7d002410dfb3c2d1db6c7604cde34e4432c"
+        },
+        {
+          "id": 62,
+          "line": 383,
+          "end_line": 383,
+          "kind": "line",
+          "text": "/// Hatch's name for the environment every project has.",
+          "sha256": "771aed111638a494bbd9c4cfb6b725a1f0849fdbd6c9ebc061368819e164566c"
+        },
+        {
+          "id": 63,
+          "line": 386,
+          "end_line": 386,
+          "kind": "line",
+          "text": "/// Where Hatch keeps virtual environments: `env/virtual` in its data directory, which is",
+          "sha256": "28496fd89a4d8809b16555c17d4d1b05a09e143f27843c6294092de533f441bc"
+        },
+        {
+          "id": 64,
+          "line": 387,
+          "end_line": 387,
+          "kind": "line",
+          "text": "/// `HATCH_DATA_DIR`, else `%LOCALAPPDATA%\\hatch` (Windows), `~/Library/Application Support/hatch`",
+          "sha256": "a010b3806720c1f4e65bf87fa5a32dca378b590ea935c5647252267939f45119"
+        },
+        {
+          "id": 65,
+          "line": 388,
+          "end_line": 388,
+          "kind": "line",
+          "text": "/// (macOS) or `$XDG_DATA_HOME/hatch` / `~/.local/share/hatch`.",
+          "sha256": "7b7014334ea3406124c1b21c09fb3fa33de54cdba7fe21d5176614423fe59385"
+        },
+        {
+          "id": 66,
+          "line": 399,
+          "end_line": 399,
+          "kind": "line",
+          "text": "/// The folder name Hatch derives from a project's path: the first 8 characters of the URL-safe",
+          "sha256": "f3c8bded45bf604c108e528fc35504ceb0c830831277f6fc98f896d20e1caa4c"
+        },
+        {
+          "id": 67,
+          "line": 400,
+          "end_line": 400,
+          "kind": "line",
+          "text": "/// base64 SHA-256 of the path, which it case-folds on Windows and macOS.",
+          "sha256": "3f899d1a24bc416675667c629c2ee4e83e675087b8ca585ddc9c49aaa6f62824"
+        },
+        {
+          "id": 68,
+          "line": 411,
+          "end_line": 411,
+          "kind": "line",
+          "text": "/// Python's `str.casefold()` for the letters a path is likely to hold: lower case, with the",
+          "sha256": "f116ed59ee58764497aecf5421136ff13e04ad05d0a03e2cb7f8cb79e0b5d4b8"
+        },
+        {
+          "id": 69,
+          "line": 412,
+          "end_line": 412,
+          "kind": "line",
+          "text": "/// letters that case-fold to more than their lower case expanded (`ß` → `ss`). `ponytail:` the",
+          "sha256": "b80078832c2a414af0348355d45701e4f006ae72fe03f6c4a6036e3362d0b7b5"
+        },
+        {
+          "id": 70,
+          "line": 413,
+          "end_line": 413,
+          "kind": "line",
+          "text": "/// rest of Unicode's full case folding (Cherokee, Greek symbol variants, iota subscripts) is",
+          "sha256": "18c464117177cddf97bdefe573651c8ed0796d8a5c40ebf68146390d05209954"
+        },
+        {
+          "id": 71,
+          "line": 414,
+          "end_line": 414,
+          "kind": "line",
+          "text": "/// lower-cased only; a project path with them gets no default environment picked.",
+          "sha256": "cbcb4f9602e84d1cc1f1b0e08c6df7e9813f7ecd7ecdbe93566251371aa74047"
+        },
+        {
+          "id": 72,
+          "line": 434,
+          "end_line": 434,
+          "kind": "line",
+          "text": "/// The Hatch project and environment a virtualenv is, told by where it lives:",
+          "sha256": "37aaabf93b9c9e05da0b0d992167aee2b0d6430ae1362fae4845d57a9748171f"
+        },
+        {
+          "id": 73,
+          "line": 435,
+          "end_line": 435,
+          "kind": "line",
+          "text": "/// `…/env/virtual/<project name>/<project id>/<environment>`, the `default` environment being",
+          "sha256": "b0e1483eb436a97aff388f5a06b181a4932faebfc6467899130b13e61afb4d43"
+        },
+        {
+          "id": 74,
+          "line": 436,
+          "end_line": 436,
+          "kind": "line",
+          "text": "/// the one named after the project. `None` for Hatch's internal environments (`hatch-test.py3.12`, …).",
+          "sha256": "7577727cfe893af58732e5e25cfdf5a22b6c72bb184c0c7ec63fc25f8a611793"
+        },
+        {
+          "id": 75,
+          "line": 449,
+          "end_line": 449,
+          "kind": "line",
+          "text": "/// The folder Hatch takes as the project for `root`: the nearest one, `root` or above it, with a",
+          "sha256": "a3f5c7a769cd1b41390f5bd2bbd8356a43955b4bcaff6a2f6c262aca0e908ca6"
+        },
+        {
+          "id": 76,
+          "line": 450,
+          "end_line": 450,
+          "kind": "line",
+          "text": "/// `pyproject.toml` or `setup.py`, else `root` itself when it has a `hatch.toml`.",
+          "sha256": "f95ce925c85bb88259e28302ebdd5e05b966d3c5a47604df1dc0f6c603b7d330"
+        },
+        {
+          "id": 77,
+          "line": 476,
+          "end_line": 476,
+          "kind": "line",
+          "text": "/// Resolve the default when applying a runtime or language server without starting Hatch.",
+          "sha256": "c2e2886bc28ac2cd6106ac9d11c16a1c9db9909f2e1a647773c66c26804e00f3"
+        },
+        {
+          "id": 78,
+          "line": 499,
+          "end_line": 499,
+          "kind": "line",
+          "text": "// Hatch hashes the path it was started in, which may or may not have its symlinks resolved.",
+          "sha256": "8a61eb700e6c1bdd2ba4b249c5652e25e2e8ed5470d3b995745fe388e035bdf6"
+        },
+        {
+          "id": 79,
+          "line": 515,
+          "end_line": 515,
+          "kind": "line",
+          "text": "/// Where uv installs Pythons (`uv python dir`): `UV_PYTHON_INSTALL_DIR`, else `python` in its",
+          "sha256": "4b01794bfaeafb6ff48d3155ad163b4233c497638d12351eed1463f8c1d196bb"
+        },
+        {
+          "id": 80,
+          "line": 516,
+          "end_line": 516,
+          "kind": "line",
+          "text": "/// data dir — `%APPDATA%\\uv` on Windows (`%APPDATA%\\uv\\data` when an older uv made it), else",
+          "sha256": "e2dd05e33f76f1ffce25b5573dc723c111b5fcbbce4614deaa4b0e2b341be94e"
+        },
+        {
+          "id": 81,
+          "line": 517,
+          "end_line": 517,
+          "kind": "line",
+          "text": "/// `$XDG_DATA_HOME/uv` / `~/.local/share/uv` (older uv on macOS: `~/Library/Application Support/uv`).",
+          "sha256": "0c2b9bdc63b610c5b6318afc8c8c82977a2c628a93667466b1df7e9da5bb72ea"
+        },
+        {
+          "id": 82,
+          "line": 534,
+          "end_line": 534,
+          "kind": "line",
+          "text": "/// The interpreter of a uv-managed install: `python.exe` at its root on Windows, `bin/python3` elsewhere.",
+          "sha256": "977051d23979f017b0117cfe339ada8ec16fbf93c87b1247b830f826ac442664"
+        },
+        {
+          "id": 83,
+          "line": 560,
+          "end_line": 560,
+          "kind": "line",
+          "text": "// pixi environments (`.pixi/envs/<env>`), which are no virtualenvs.",
+          "sha256": "ede1b89d09cad288a85973ce604b50c7e56e289cbf6e558b48735ca2e8b4abca"
+        },
+        {
+          "id": 84,
+          "line": 569,
+          "end_line": 569,
+          "kind": "line",
+          "text": "// The selected Pipenv environment may already be a project-local virtualenv.",
+          "sha256": "225d982c7e171d5b05302f19fc40fc06b660fef6d240ecf728c0c04b913ee3a1"
+        },
+        {
+          "id": 85,
+          "line": 581,
+          "end_line": 581,
+          "kind": "line",
+          "text": "// Virtualenvs managed by virtualenvwrapper / pipenv / poetry.",
+          "sha256": "552d56f2124147f6a32c5591f56639dc2e58f29d260c640d969148b8954d0e2b"
+        },
+        {
+          "id": 86,
+          "line": 592,
+          "end_line": 592,
+          "kind": "line",
+          "text": "// Hatch environments of every project: `<project name>/<project id>/<environment>`.",
+          "sha256": "30be6b7e579fb843d267513875d78192d294a869c05a414afd30e09e78e077ca"
+        },
+        {
+          "id": 87,
+          "line": 608,
+          "end_line": 608,
+          "kind": "line",
+          "text": "// Conda's own registry of known prefixes (`~/.conda/environments.txt`, one path",
+          "sha256": "f7cbc52db6fcd4b0991226bfb68d1268e906893a89faed0ffb1fad6d17743ecd"
+        },
+        {
+          "id": 88,
+          "line": 609,
+          "end_line": 609,
+          "kind": "line",
+          "text": "// per line, kept current on create/remove/activation): names `--prefix` envs kept",
+          "sha256": "869755fcf12c61ecf61a114c659765b706301fe5a4c8bbea89900f8135c3da85"
+        },
+        {
+          "id": 89,
+          "line": 610,
+          "end_line": 610,
+          "kind": "line",
+          "text": "// outside `envs/` just like `conda env list`, and reads even when the query below",
+          "sha256": "134a95ffdcda70ed098e3e1a75df52f41814d71f3dd0e4900722e44b0462b95f"
+        },
+        {
+          "id": 90,
+          "line": 611,
+          "end_line": 611,
+          "kind": "line",
+          "text": "// comes up empty — conda 26.x starts slowly enough to miss a short timeout, and a",
+          "sha256": "033237741b8f21728314ac8b8dd739ae479941935c77ab9f683c2d3cb0c2890a"
+        },
+        {
+          "id": 91,
+          "line": 612,
+          "end_line": 612,
+          "kind": "line",
+          "text": "// missed query hid every such env (#3729).",
+          "sha256": "382a6533d67ef934d6233902a736fbafbd98c0f458e6b99c0a421c0086bb93e2"
+        },
+        {
+          "id": 92,
+          "line": 616,
+          "end_line": 616,
+          "kind": "line",
+          "text": "// A conda on PATH reveals a non-default install root (Anaconda on D:\\, Miniconda",
+          "sha256": "66466117e903ede457471735c000f61ac8fbd1967630e952ea44f7e53f6d35bb"
+        },
+        {
+          "id": 93,
+          "line": 617,
+          "end_line": 617,
+          "kind": "line",
+          "text": "// in ProgramData): the binary lives at <root>/Scripts/conda.exe (Windows) or",
+          "sha256": "ae8c79129820b5556366878c4a2dcc657c8f53f163e8d5f422aa786e9e020a3a"
+        },
+        {
+          "id": 94,
+          "line": 618,
+          "end_line": 618,
+          "kind": "line",
+          "text": "// <root>/bin/conda. Without this, an install outside the home-dir guesses keeps",
+          "sha256": "d606e3de91f7943d9d996e7fcdf6ac27f213218db0750b49747cb962f015acb9"
+        },
+        {
+          "id": 95,
+          "line": 619,
+          "end_line": 619,
+          "kind": "line",
+          "text": "// every `envs/` environment invisible (#2240).",
+          "sha256": "9b23ab13b8927f6c1ab4f0b8512a51c03cf47a9696e3483196059297b0a9b9f2"
+        },
+        {
+          "id": 96,
+          "line": 624,
+          "end_line": 624,
+          "kind": "line",
+          "text": "// `conda env list` also names `--prefix` envs kept outside `envs/` and envs_dirs",
+          "sha256": "09aaffea1906df3531bc2748dc8f4430b7e1d10aa4ef6fdf35180ce658a23900"
+        },
+        {
+          "id": 97,
+          "line": 625,
+          "end_line": 625,
+          "kind": "line",
+          "text": "// configured in .condarc — every env the user sees on the CLI shows up here.",
+          "sha256": "9f9ba9f953dcf557d807b09494359d132c9ce3a29f6e55bd1d6f927d04a6c242"
+        },
+        {
+          "id": 98,
+          "line": 634,
+          "end_line": 634,
+          "kind": "line",
+          "text": "// Conda prefixes keep `python.exe` at the env root on Windows (`envs/x/python.exe`),",
+          "sha256": "e33ad0ffb9107672523f26e7e57ad9a8937f2c6a150666ac0a56793c52c05b6c"
+        },
+        {
+          "id": 99,
+          "line": 635,
+          "end_line": 635,
+          "kind": "line",
+          "text": "// not under Scripts/ like a virtualenv — probe every conventional location (#2240).",
+          "sha256": "e2da61b1c4c831b13308c67dd1e7bdc3c16fb88e3301ba7a7ee607069cef3201"
+        },
+        {
+          "id": 100,
+          "line": 672,
+          "end_line": 672,
+          "kind": "line",
+          "text": "// A virtualenv's python is a symlink to its base interpreter: dedupe venvs by",
+          "sha256": "ff5442ccada5c73f60fa37ca20ca1576807a2ee03c3ac5fb12b5014619ad68f7"
+        },
+        {
+          "id": 101,
+          "line": 673,
+          "end_line": 673,
+          "kind": "line",
+          "text": "// their own path, the rest by the resolved binary.",
+          "sha256": "72ac4f2aa45b859bbfbca2ffef68bea3bd22cc148e1694a62cdf51d996ea65d2"
+        },
+        {
+          "id": 102,
+          "line": 699,
+          "end_line": 699,
+          "kind": "line",
+          "text": "/// A runnable Python executable or virtualenv folder, named like detected SDKs.",
+          "sha256": "2b447b10090fe65d8a968a95e11f175be09ffa607459c0cb1ef9acfcef2b3d8b"
+        },
+        {
+          "id": 103,
+          "line": 709,
+          "end_line": 709,
+          "kind": "line",
+          "text": "// Run Python code: --version and pyvenv.cfg can still work after the base",
+          "sha256": "a0bfce360a28ac09733190f314f0618e04bc7f951ae7ef13c447e658f0b781c6"
+        },
+        {
+          "id": 104,
+          "line": 710,
+          "end_line": 710,
+          "kind": "line",
+          "text": "// installation (including its standard library) has been removed.",
+          "sha256": "29e069166d204e61fc5766c53cff341550fd09b8c8541c7aff92088ee766f5bf"
+        },
+        {
+          "id": 105,
+          "line": 770,
+          "end_line": 770,
+          "kind": "line",
+          "text": "// Every project has a `default`: the project names it, as Pipenv's are named.",
+          "sha256": "461a42a752a76dec106df779af85d026209b398638e87c2f8e4cd1459ec7c1b9"
+        },
+        {
+          "id": 106,
+          "line": 782,
+          "end_line": 782,
+          "kind": "line",
+          "text": "// `.venv` inside a project reads better as the folder that holds it (the project,",
+          "sha256": "fcbe08322a14b0d2cc307b7286e9e49db47d4e4aee2f2c6ff943db0950aacad3"
+        },
+        {
+          "id": 107,
+          "line": 783,
+          "end_line": 783,
+          "kind": "line",
+          "text": "// or a member such as `backend`), like PyCharm.",
+          "sha256": "ee56a315809a038b1f246ef954b3ec2dc66b1023a994cc279fc728006f9cafea"
+        },
+        {
+          "id": 108,
+          "line": 813,
+          "end_line": 813,
+          "kind": "line",
+          "text": "/// The prefix of a conda interpreter: `<env>/bin/python` on Unix, `<env>/python.exe` on Windows.",
+          "sha256": "e7082211763ddbb2303a38a68d1d569257297ba14f592bce24cafec3640e3606"
+        },
+        {
+          "id": 109,
+          "line": 820,
+          "end_line": 820,
+          "kind": "line",
+          "text": "/// The name conda gives an environment: `base` for the installation itself (it holds",
+          "sha256": "bffb411a7e95164c85402da890fd29fe2c6661a19f93af1c2bc06244a1d3520c"
+        },
+        {
+          "id": 110,
+          "line": 821,
+          "end_line": 821,
+          "kind": "line",
+          "text": "/// `condabin/`), else the prefix's folder (`envs/<name>`, or a `--prefix` env's directory).",
+          "sha256": "4afa20ae6590b4a37bffbb6f530f8a23da06e6f25a78f32e8dc3f17d01945adb"
+        },
+        {
+          "id": 111,
+          "line": 830,
+          "end_line": 830,
+          "kind": "line",
+          "text": "/// `.pixi/envs/<env>` of a pixi interpreter (`<env>/python`, `<env>/bin/python`).",
+          "sha256": "1873116aebd35d1ae39423510c7ea5446bffc8a1a096e74dd477f24f5cbd4934"
+        },
+        {
+          "id": 112,
+          "line": 837,
+          "end_line": 837,
+          "kind": "line",
+          "text": "/// The name of a pixi interpreter's environment (`<env>` of `.pixi/envs/<env>`).",
+          "sha256": "0535772f26f3b1a13bdd530d03669895cd51f4b229f7796aec6943781ed20cd7"
+        },
+        {
+          "id": 113,
+          "line": 857,
+          "end_line": 857,
+          "kind": "line",
+          "text": "// ------------------------------------------------------------------ node",
+          "sha256": "01484f529698d007b2e62ae5674fd0f194d4188ead9f0f0048dbacf4da5c52e4"
+        },
+        {
+          "id": 114,
+          "line": 859,
+          "end_line": 859,
+          "kind": "line",
+          "text": "/// Node's own version managers, by where they keep installs below the home directory.",
+          "sha256": "0c6ab037fe88f0ca86b251b0df31b5fb160854b9149b7489e539b5c1929a07f9"
+        },
+        {
+          "id": 115,
+          "line": 863,
+          "end_line": 863,
+          "kind": "line",
+          "text": "/// Where a Node on the search path comes from: its version manager, \"system\" for one",
+          "sha256": "9f4be5ba3e04d5ba98f5e94ef65b93d9397a310c1acd5b665a11ecba8fca2fbf"
+        },
+        {
+          "id": 116,
+          "line": 864,
+          "end_line": 864,
+          "kind": "line",
+          "text": "/// of the system's own bin directories, \"path\" for anything else the user put on `PATH`.",
+          "sha256": "d722ac4d3004d53122aa7e92fe71ca3ebbedb1d60729132c9cde0b4c00039e59"
+        },
+        {
+          "id": 117,
+          "line": 874,
+          "end_line": 874,
+          "kind": "line",
+          "text": "/// Where a PHP on the search path comes from: its version manager or distribution,",
+          "sha256": "c211aa4dba27d8c61f3f5a414bf6f916d7b09371ec7156ed88e5ef237c7d8c2c"
+        },
+        {
+          "id": 118,
+          "line": 875,
+          "end_line": 875,
+          "kind": "line",
+          "text": "/// \"system\" for one of the system's own bin directories, \"path\" for anything else.",
+          "sha256": "fd30bc1221a9bf3e975f226eb837972f12693966faec3eef7b9bde21750f47cc"
+        },
+        {
+          "id": 119,
+          "line": 895,
+          "end_line": 895,
+          "kind": "line",
+          "text": "/// A PHP CLI named with its version, as Debian / Ubuntu (`ppa:ondrej/php`) install them:",
+          "sha256": "2240469e1e2b24b0e047d1cf73fb7c9cda80b49530406a701abcd5430886cc90"
+        },
+        {
+          "id": 120,
+          "line": 896,
+          "end_line": 896,
+          "kind": "line",
+          "text": "/// `php8.1`, `php81`. Not `php-cgi8.1`, `phpize8.1` or `phpdbg8.1`.",
+          "sha256": "872a0aec75fcd0bbc4415a2740ff91d11a5c381a8877019594fa2d4f9ac12e35"
+        },
+        {
+          "id": 121,
+          "line": 905,
+          "end_line": 905,
+          "kind": "line",
+          "text": "/// The versioned PHP CLIs in `dirs`, in `PATH` order (sorted by name within a directory).",
+          "sha256": "d543cd7548f68d3fc974508cc3b3e13aa5918f4c51cfee54618d0e2422eec9b7"
+        },
+        {
+          "id": 122,
+          "line": 925,
+          "end_line": 925,
+          "kind": "line",
+          "text": "/// `php` CLIs: every one on `PATH` (also versioned ones, `php8.1`), Homebrew's versioned",
+          "sha256": "b796635da9477bf3f5226e9552af3dbda7dd143a70e68aea15e1493432502db5"
+        },
+        {
+          "id": 123,
+          "line": 926,
+          "end_line": 926,
+          "kind": "line",
+          "text": "/// formulae, PHP version managers, Laravel Herd, and the usual Windows distributions (XAMPP, Laragon).",
+          "sha256": "2c1f660ea27190071e2c33774610b33b7e2f3b5d4672419f4ab98bd8b52b4cbf"
+        },
+        {
+          "id": 124,
+          "line": 937,
+          "end_line": 937,
+          "kind": "line",
+          "text": "// After the plain `php`: deduplication keeps `/usr/bin/php` over the `php8.3` it links to.",
+          "sha256": "cde39dc19f469037e899af6bb2224a183d3a1a26aee8b263c4302a04316a1c0c"
+        },
+        {
+          "id": 125,
+          "line": 999,
+          "end_line": 999,
+          "kind": "line",
+          "text": "/// Newest version first, number by number (8.3.12 before 8.3.9); stable, so on equal",
+          "sha256": "c8386cfaa7adb585f660e2a1b919af6a040f57901706f08e44a4a4722f52ca9a"
+        },
+        {
+          "id": 126,
+          "line": 1000,
+          "end_line": 1000,
+          "kind": "line",
+          "text": "/// versions the `PATH` install stays first.",
+          "sha256": "3ce5abf4e994c7115c5080c26d085a3de6aa7906adb6addedffcab4a6bb7c007"
+        },
+        {
+          "id": 127,
+          "line": 1008,
+          "end_line": 1008,
+          "kind": "line",
+          "text": "// Every Node on the search path, not only the first one `which` finds: an SSH",
+          "sha256": "9c4af70ed8deddc4e448e3b3799d01ab3b9a1ff63f65b95b1cc2d9143ba8378f"
+        },
+        {
+          "id": 128,
+          "line": 1009,
+          "end_line": 1009,
+          "kind": "line",
+          "text": "// session's minimal PATH puts /usr/bin ahead of the user's own ~/.local/bin, so",
+          "sha256": "84998fc1d98f81ff1b69d2c51662fdbfb332122cc1542ea95d89d25b1fb9cb45"
+        },
+        {
+          "id": 129,
+          "line": 1010,
+          "end_line": 1010,
+          "kind": "line",
+          "text": "// /usr/bin/node would be the only install listed (#440).",
+          "sha256": "ef95eebfd7b29e8ac00ca3ed42acc42058156fbad73aad24417242ccdd12b4d7"
+        },
+        {
+          "id": 130,
+          "line": 1012,
+          "end_line": 1012,
+          "kind": "line",
+          "text": "// A mise / asdf shim picks the version by directory: its installs are listed instead.",
+          "sha256": "4a734c122abd7eeeedc06f79603d7248a2accec2be0b2237b4fd06076fec9521"
+        },
+        {
+          "id": 131,
+          "line": 1064,
+          "end_line": 1064,
+          "kind": "line",
+          "text": "// ------------------------------------------------------------------ rust",
+          "sha256": "e5087a14e786a9d42d7b5bbed6cfbd66f80ce454c89f0b7136f864491a894f18"
+        },
+        {
+          "id": 132,
+          "line": 1099,
+          "end_line": 1099,
+          "kind": "line",
+          "text": "// A rustc not managed by rustup (Homebrew, distro packages).",
+          "sha256": "af948445228e596be0276622e60c9e09e9551e5b89b66d38a08865b6eaa9f9cf"
+        },
+        {
+          "id": 133,
+          "line": 1110,
+          "end_line": 1110,
+          "kind": "line",
+          "text": "// ------------------------------------------------------------------ go",
+          "sha256": "96a5bea31526e57a55419076e10bf4702f85212fc4ea358ebae4f0770f0677e7"
+        },
+        {
+          "id": 134,
+          "line": 1168,
+          "end_line": 1168,
+          "kind": "line",
+          "text": "// ------------------------------------------------------------------ zig",
+          "sha256": "b026ab84515916657a89de89c56bcf2892bbd7f4b190dd467755b013a24ad4a9"
+        },
+        {
+          "id": 135,
+          "line": 1170,
+          "end_line": 1170,
+          "kind": "line",
+          "text": "/// The directory holding the `zig` executable of the install rooted at `base`,",
+          "sha256": "63962fef9026180f21ebbd3fbcf3b98df645d90e4641ed6e8f8f81b3edc83074"
+        },
+        {
+          "id": 136,
+          "line": 1171,
+          "end_line": 1171,
+          "kind": "line",
+          "text": "/// the way the common distributions lay it out: `zig` at the root (official",
+          "sha256": "4e4969bb7ea43dc11f85335eba3f744c82793c17b97156f30959df9822115532"
+        },
+        {
+          "id": 137,
+          "line": 1172,
+          "end_line": 1172,
+          "kind": "line",
+          "text": "/// tarballs, mise / asdf installs), `<base>/bin/zig` (Homebrew) or one",
+          "sha256": "67235b42a4c6cd7469eeaa293a4462529c1bfa311e6114a2797c744612b24dae"
+        },
+        {
+          "id": 138,
+          "line": 1173,
+          "end_line": 1173,
+          "kind": "line",
+          "text": "/// directory down (zvm's nested version folders).",
+          "sha256": "ae062275f2497e3a3b10f599e3c0ce629ccbd37884802a2141c8a1153e4858ab"
+        },
+        {
+          "id": 139,
+          "line": 1185,
+          "end_line": 1185,
+          "kind": "line",
+          "text": "/// Zig toolchains: PATH, Homebrew, zvm and mise / asdf installs. `path` is the",
+          "sha256": "319f99709e5d36b848c15a8bed44e9caa14ba6dd4a4a74d75c5ce9ccbb0eda74"
+        },
+        {
+          "id": 140,
+          "line": 1186,
+          "end_line": 1186,
+          "kind": "line",
+          "text": "/// directory holding `zig`, which is what `languages.zig.zig` stores.",
+          "sha256": "a68956b590575583bdfce0f0dc595828614090485f4c6f0b142e084d319540eb"
+        },
+        {
+          "id": 141,
+          "line": 1222,
+          "end_line": 1222,
+          "kind": "line",
+          "text": "/// The SDKs `dotnet --list-sdks` reports, newest first: only the `dotnet` that runs",
+          "sha256": "1d47313fc02414be15f7dec78cc4c6f4f90f5d9742e536edd65877db2cbcbd56"
+        },
+        {
+          "id": 142,
+          "line": 1223,
+          "end_line": 1223,
+          "kind": "line",
+          "text": "/// `dotnet new` can use them.",
+          "sha256": "9851a1fba0cbe4893a3b39d37e23c6db626aed500ae6484d270596c6613a0804"
+        },
+        {
+          "id": 143,
+          "line": 1229,
+          "end_line": 1229,
+          "kind": "line",
+          "text": "/// `10.0.401 [/usr/local/share/dotnet/sdk]` lines, oldest first, as SDKs newest first.",
+          "sha256": "4afcdf27930a71fab9674af66fd15857e0f8142d0e89b25e88233b9a60ca3ccd"
+        },
+        {
+          "id": 144,
+          "line": 1276,
+          "end_line": 1276,
+          "kind": "line",
+          "text": "// Official tarballs and mise / asdf installs: `zig` at the root.",
+          "sha256": "265439322aa12adea759775c538957436aa277bb606acad5800b4a80cdc42672"
+        },
+        {
+          "id": 145,
+          "line": 1279,
+          "end_line": 1279,
+          "kind": "line",
+          "text": "// Homebrew: <opt>/bin/zig.",
+          "sha256": "8f8ad40dfa50e6b6fabce75d211c91c7eb575862ceb39c0c5ae1bd554006d117"
+        },
+        {
+          "id": 146,
+          "line": 1282,
+          "end_line": 1282,
+          "kind": "line",
+          "text": "// zvm: one directory down.",
+          "sha256": "19d2146d8da953a245701f0d8cf37c04e2dc4f6a50a14a38746cbdad6ad65797"
+        },
+        {
+          "id": 147,
+          "line": 1289,
+          "end_line": 1289,
+          "kind": "line",
+          "text": "// ------------------------------------------------------------------ typescript",
+          "sha256": "af911bae7da078fd52b886c86da353e0cfb64de50d0444e2f9fa0e749e25c087"
+        },
+        {
+          "id": 148,
+          "line": 1291,
+          "end_line": 1291,
+          "kind": "line",
+          "text": "/// `node_modules/typescript/lib` of the project (root or a direct workspace member).",
+          "sha256": "1f2285663968e7b83a96fd429735daf2bbae9457a378a7b1803d34940dfb4504"
+        },
+        {
+          "id": 149,
+          "line": 1299,
+          "end_line": 1299,
+          "kind": "line",
+          "text": "// TypeScript 7 has no `tsserver.js`; its package directory stands for it (`native_tsdk`).",
+          "sha256": "0774dbf51dc9dadb2b7375a2ee2e6dd1681601c561fd9134e5b6acd3e0ee68e5"
+        },
+        {
+          "id": 150,
+          "line": 1328,
+          "end_line": 1328,
+          "kind": "line",
+          "text": "// ------------------------------------------------------------------ jdk",
+          "sha256": "160af10fd82786dabad88a0a9527b73ce8a3ffa5354f57978710bc8deb94598b"
+        },
+        {
+          "id": 151,
+          "line": 1330,
+          "end_line": 1330,
+          "kind": "line",
+          "text": "/// `KEY=\"value\"` of a JDK `release` file.",
+          "sha256": "2b5f77cd6fa60f63a626b84cd45eedbc3e01d59f8e780d7dbf57694d5991d1ca"
+        },
+        {
+          "id": 152,
+          "line": 1340,
+          "end_line": 1340,
+          "kind": "line",
+          "text": "/// A JDK as the SDK pickers list it (`Eclipse Adoptium 25.0.1`).",
+          "sha256": "b9eb21876fa3394338a0d0e9eb5e7443e9912dc1b17f02e009dee92e7a267909"
+        },
+        {
+          "id": 153,
+          "line": 1368,
+          "end_line": 1368,
+          "kind": "line",
+          "text": "// ------------------------------------------------------------------ maven",
+          "sha256": "d0aaa48bd48471f597e7aa418a157984f2843feb772b2a71ee999b447d8a8561"
+        },
+        {
+          "id": 154,
+          "line": 1370,
+          "end_line": 1370,
+          "kind": "line",
+          "text": "/// Maven version from `lib/maven-core-<version>.jar`.",
+          "sha256": "ad882e945793559326dbf20915e6f83cd51095578f73a997f24aa93f39153e4a"
+        },
+        {
+          "id": 155,
+          "line": 1378,
+          "end_line": 1378,
+          "kind": "line",
+          "text": "/// A Maven home (`bin/mvn` and `lib/`); Homebrew's formula keeps it in `libexec`.",
+          "sha256": "53e3c483240942a93f40fa379e42dcdc3f79f2159735e92ef9cea9710426939f"
+        },
+        {
+          "id": 156,
+          "line": 1388,
+          "end_line": 1388,
+          "kind": "line",
+          "text": "// Windows' Maven ships `mvn.cmd` only (`which` looks for `mvn.exe`).",
+          "sha256": "e1655d06cd2317d87e31debe5eefccfec8ec7e148694c6d35449dc92d1b2c7fa"
+        },
+        {
+          "id": 157,
+          "line": 1415,
+          "end_line": 1415,
+          "kind": "line",
+          "text": "// Distributions the Maven wrapper downloaded: `dists/apache-maven-3.9.6-bin/<hash>/apache-maven-3.9.6`,",
+          "sha256": "74b100c7ef7f558ce8dcc9f68cc415fad68b30d3811f4c0eb50ee93cf6c17d62"
+        },
+        {
+          "id": 158,
+          "line": 1416,
+          "end_line": 1416,
+          "kind": "line",
+          "text": "// or since wrapper 3.3 the home itself, `dists/apache-maven-3.9.6/<hash>`.",
+          "sha256": "c86d12487bb03962482e023966fb9fa23739b713f9b7d36628cfc48f576a3c3a"
+        },
+        {
+          "id": 159,
+          "line": 1459,
+          "end_line": 1459,
+          "kind": "line",
+          "text": "// Drive letters are shared across nextest's test processes; hold the lock until unmapping.",
+          "sha256": "22b1ba7213e817f43297517fd1636eb777253674f2f3eb3ebc064079b4b4b1fe"
+        },
+        {
+          "id": 160,
+          "line": 1555,
+          "end_line": 1555,
+          "kind": "line",
+          "text": "// A second env sorts after; the first with a Python wins.",
+          "sha256": "fee8974d6dc6a9fe5beb4340f14d22058221ac5494b47b9a513af06336f19788"
+        },
+        {
+          "id": 161,
+          "line": 1583,
+          "end_line": 1583,
+          "kind": "line",
+          "text": "// `base64.urlsafe_b64encode(sha256(path)).decode()[:8]`, the path case-folded on Windows and macOS.",
+          "sha256": "5e6e9d1355371a48f9b19143e3d7515bd52b5485e4ffd6859bfe025fb46730ae"
+        },
+        {
+          "id": 162,
+          "line": 1588,
+          "end_line": 1588,
+          "kind": "line",
+          "text": "// `\"Straße\".casefold()` is `strasse`, where lower-casing keeps the `ß`.",
+          "sha256": "753bc662e25201091ef24cf7e7f8368572dc3e9adb5b12dc54450a631d0ad0f2"
+        },
+        {
+          "id": 163,
+          "line": 1660,
+          "end_line": 1660,
+          "kind": "line",
+          "text": "// Another project of the same name keeps its environments under its own id.",
+          "sha256": "f8e287e9b364aee1d1d0318cb4d44c07e3c6f827f19cc230f5e9691f05501167"
+        },
+        {
+          "id": 164,
+          "line": 1665,
+          "end_line": 1665,
+          "kind": "line",
+          "text": "// Hatch's own test environments live beside the project's.",
+          "sha256": "ce2a9febd314b111f11fb587bd5b75129ae5ba6d78d95ce77a147a3574b3a735"
+        },
+        {
+          "id": 165,
+          "line": 1673,
+          "end_line": 1673,
+          "kind": "line",
+          "text": "// Named by their project, as every project has a `default`.",
+          "sha256": "a2aca72c65b079eaac510fc772105df2568dea8c546297347ae6a8f40943eb8e"
+        },
+        {
+          "id": 166,
+          "line": 1677,
+          "end_line": 1677,
+          "kind": "line",
+          "text": "// A project whose name starts like Hatch's internal environments keeps its `default`.",
+          "sha256": "aeb27f2bcdd380c12867fb02892810ac62a545e57a79ce9f72208963d42529fe"
+        },
+        {
+          "id": 167,
+          "line": 1680,
+          "end_line": 1680,
+          "kind": "line",
+          "text": "// A virtualenv that merely sits three folders deep is no Hatch environment.",
+          "sha256": "4dfe44c273628f5d8a7a7058bfafc139b7e6acfc3bd5f63bcd5e57cc2eb2e1d8"
+        },
+        {
+          "id": 168,
+          "line": 1701,
+          "end_line": 1701,
+          "kind": "line",
+          "text": "// `sanitize(folder)[:42] + \"-\" + urlsafe_b64encode(sha256(Pipfile path).digest()[:6])`, from pipenv.",
+          "sha256": "631d0d028efa7fc4405259a43885ce3ed3509f75497cdca2899bd4fa68486c5f"
+        },
+        {
+          "id": 169,
+          "line": 1718,
+          "end_line": 1718,
+          "kind": "line",
+          "text": "// virtualenvwrapper's `mkproject` writes `.project` too: its environment is not pipenv's,",
+          "sha256": "e7f5136742037e04cac8d628a7bfd7685a39d5e762d8a20c6c0a3be7cd4fa5b9"
+        },
+        {
+          "id": 170,
+          "line": 1719,
+          "end_line": 1719,
+          "kind": "line",
+          "text": "// though it comes first and its project has a Pipfile.",
+          "sha256": "4368afc7453d818f1459a4378698da542ea6b8d0fc1c9b407ccad884e1dde303"
+        },
+        {
+          "id": 171,
+          "line": 1726,
+          "end_line": 1726,
+          "kind": "line",
+          "text": "// Opened in a sub-folder, the project is the one pipenv finds above it.",
+          "sha256": "95067cb55d40304962ae4076d79bdcdfee25a26fc5ad16bea5bb093d6bafa88c"
+        },
+        {
+          "id": 172,
+          "line": 1799,
+          "end_line": 1799,
+          "kind": "line",
+          "text": "// Windows: python.exe at the prefix root.",
+          "sha256": "fe73878a46141c2a585595e1125f99523b53c773960fe52b85818d7922c2223c"
+        },
+        {
+          "id": 173,
+          "line": 1802,
+          "end_line": 1802,
+          "kind": "line",
+          "text": "// Unix: <prefix>/bin/python.",
+          "sha256": "fe0c06b8d9c6d0f59d1424edda79f231d50846186a1ccc61ace4eee0ab88c254"
+        },
+        {
+          "id": 174,
+          "line": 1805,
+          "end_line": 1805,
+          "kind": "line",
+          "text": "// A `--prefix` env outside envs/.",
+          "sha256": "b809cd3ed9a26a6d1eb5b31aa01cd61634765ae06adc6ab7eaf385aa394b08ef"
+        },
+        {
+          "id": 175,
+          "line": 1815,
+          "end_line": 1815,
+          "kind": "line",
+          "text": "// `conda env list` on Windows with Anaconda on a second drive (#2240).",
+          "sha256": "b822d06339c30f95e27d646e7cc8e85984efb310640cd07a61c1ebb058bb1e5f"
+        },
+        {
+          "id": 176,
+          "line": 1848,
+          "end_line": 1848,
+          "kind": "line",
+          "text": "// conda 26.9.4 on Windows (`conda create -p D:\\condaenvs\\camera`) (#3729): the",
+          "sha256": "317fd06959e8d43b179b1091cd3b2e5540da23e7e5433e748553362e119b0da8"
+        },
+        {
+          "id": 177,
+          "line": 1849,
+          "end_line": 1849,
+          "kind": "line",
+          "text": "// header grew the active/frozen legend, `--prefix` envs list bare paths, the",
+          "sha256": "50892f9e67fe31f290addc6fc66679edd22219783f2d95bf42d8a60220417777"
+        },
+        {
+          "id": 178,
+          "line": 1850,
+          "end_line": 1850,
+          "kind": "line",
+          "text": "// install root repeats (registered twice), and nothing is active in that shell.",
+          "sha256": "05e0bf69626de62366fcac3b781d4473f234679e9177b7b4edc34867ba373b0c"
+        },
+        {
+          "id": 179,
+          "line": 1875,
+          "end_line": 1875,
+          "kind": "line",
+          "text": "// `~/.conda/environments.txt` written by the same conda 26.9.4 (#3729).",
+          "sha256": "18ab3330e885943c1503b199986d45a408b2de50cfafb7655bbc753c2a251bc6"
+        },
+        {
+          "id": 180,
+          "line": 2016,
+          "end_line": 2016,
+          "kind": "line",
+          "text": "// Windows: python.exe at the install root.",
+          "sha256": "ffbd118d3b61821811020a99ca6b67b54d17408792d3d3c8a03e293f44cf5549"
+        },
+        {
+          "id": 181,
+          "line": 2021,
+          "end_line": 2021,
+          "kind": "line",
+          "text": "// Unix: bin/python3.",
+          "sha256": "22107639dbb2d0c45460579b68419006dd978920c8aebd94fd83d97798688802"
+        },
+        {
+          "id": 182,
+          "line": 2026,
+          "end_line": 2026,
+          "kind": "line",
+          "text": "// uv's own bookkeeping folders (`.temp`, `.cache`) hold no interpreter.",
+          "sha256": "59f6db1e43d51f291dd37a745e5aa824beed38ee45943b5e7f00d76cb47a8180"
+        },
+        {
+          "id": 183,
+          "line": 2037,
+          "end_line": 2037,
+          "kind": "line",
+          "text": "/// A conda installation at `root`, its executable where conda puts it on this OS.",
+          "sha256": "e9bc69a7bc2a5a4bf9f1e424120b7195694b9d7115a8ba5e1bbcd5acff589121"
+        },
+        {
+          "id": 184,
+          "line": 2053,
+          "end_line": 2053,
+          "kind": "line",
+          "text": "// Anaconda on another drive, known only because one of its environments is registered.",
+          "sha256": "9fce35551b23970b7a2e7eaddc28fc3437ac6cf892072e7e422d8f878274dde2"
+        },
+        {
+          "id": 185,
+          "line": 2059,
+          "end_line": 2059,
+          "kind": "line",
+          "text": "// A default install wins over the registry; CONDA_EXE wins over both.",
+          "sha256": "5e1f2df4fbea2ac11216ddac6fbb004356e3162baf95385854961da94d5825b4"
+        },
+        {
+          "id": 186,
+          "line": 2093,
+          "end_line": 2093,
+          "kind": "line",
+          "text": "// Native paths: the PATH logic only runs on Windows, but is checked everywhere.",
+          "sha256": "57a4e3b07ea6c81edd308de5679ff6066e71d95d5e0ccfa703bed31aa262ed30"
+        }
+      ]
+    },
+    {
       "module": "dbconn",
       "rank": 26,
       "source": "crates/ide-db/src/conn.rs",

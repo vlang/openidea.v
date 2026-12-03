@@ -44,6 +44,7 @@ MODULES = (
     "vfswatch",
     "vcswrite",
     "sdkhost",
+    "sdkdiscover",
     "dbconn",
     "jdtls",
     "dbsql",
@@ -77,6 +78,7 @@ OWNERSHIP_PREFIXES = {
     "vfswatch": "vfswatch",
     "vcswrite": "vcswrite",
     "sdkhost": "sdkhost",
+    "sdkdiscover": "sdkdiscover",
     "dbconn": "dbconn",
     "jdtls": "jdtls",
     "dbsql": "dbsql",
@@ -90,6 +92,8 @@ OWNERSHIP_PREFIXES = {
     "javacbuild": "javacbuild",
 }
 NEGATIVE = {
+    "sdkdiscover_moved_sdk": ("use of moved value", "`sdk.name`"),
+    "sdkdiscover_without_ownership": ("sdkdiscover requires v -ownership",),
     "jdtls_moved_root": ("use of moved value", "`root`"),
     "jdtls_without_ownership": ("jdtls requires v -ownership",),
     "dbconn_moved_result": ("use of moved value", "`fetched`"),

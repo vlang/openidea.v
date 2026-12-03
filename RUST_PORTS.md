@@ -36,6 +36,7 @@ the source being translated.
 | 21 | `crates/ide-vfs/src/watch.rs` | 109,640 | 2,347 | `vfswatch` |
 | 22 | `crates/ide-vcs/src/write.rs` | 108,916 | 2,622 | `vcswrite` |
 | 24 | `sdk/rust/openidea-plugin/src/host.rs` | 98,150 | 2,424 | `sdkhost` |
+| 25 | `crates/ide-sdk/src/discover.rs` | 93,390 | 2,103 | `sdkdiscover` |
 | 26 | `crates/ide-db/src/conn.rs` | 92,295 | 2,202 | `dbconn` |
 | 27 | `crates/ide-lsp/src/jdtls.rs` | 91,685 | 1,941 | `jdtls` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
@@ -287,6 +288,24 @@ and reserved-name services. Default required operations return unavailable.
 Native tests use deterministic host adapters and real temporary filesystem
 layouts; they do not establish interoperability with a live JDTLS JVM. See
 [`jdtls/README.md`](jdtls/README.md) for host obligations and the source mapping.
+
+## SDK discovery
+
+`sdkdiscover` translates rank 25's installed interpreter and toolchain discovery.
+It preserves project virtualenv and pinned-install preference, Pipenv path hashes,
+Hatch project/environment naming, Conda registry and executable selection,
+Poetry and uv locations, native version probes, and stable version ordering.
+The native process adapter uses argv, drains both output pipes, applies the
+source probe budgets and kills/reaps timed-out children. Ordered workers retain
+source candidate order before sorting or deduplication.
+
+Version-manager and pin registries, Java installation registries, Ruby/Flutter
+discovery and native TypeScript identification remain explicit imported
+service contracts. Their defaults report an unavailable adapter instead of
+quietly presenting an incomplete discovery result as an empty installation
+list. Source-local filesystem, naming and version-query functions can be used
+independently. See [`sdkdiscover/README.md`](sdkdiscover/README.md) for the
+API, platform-specific behavior and exact mappings.
 
 ## Database SQL
 
@@ -703,11 +722,11 @@ not to the registered ownership-checked backend modules.
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 4,481 named functions: 4,354 bodies and 127 abstract trait
+`rust_ports.json` contains 4,592 named functions: 4,465 bodies and 127 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 7,356 comments. Every source function has
+hashes, embedded-test context, and all 7,542 comments. Every source function has
 one mapping in its module's `translation.json`, including the 12 explicitly
-excluded browser-only functions/tests. Thus 4,469 functions/signatures require
+excluded browser-only functions/tests. Thus 4,580 functions/signatures require
 native targets. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.

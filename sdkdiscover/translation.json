@@ -1,0 +1,1386 @@
+{
+  "schema": 1,
+  "source": "crates/ide-sdk/src/discover.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_sha256": "66d22a8fb9a06732321fc15c1a5ab6029ee8b89b0d3384f4ca296538bd34d4b9",
+  "module": "sdkdiscover",
+  "comment_ledger": "sdkdiscover/source_comments.v",
+  "ownership": "Public path/text inputs are explicit immutable references. Local copies and retained SDK fields own their storage; clones are deep. Parallel probes transfer owned jobs and optional SDKs through bounded channels. Native processes close their handles and are killed/reaped on timeouts. Borrowed data never escapes the call.",
+  "functions": [
+    {
+      "rust_id": "L21:detect",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "Discovery.detect"
+        },
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "detect"
+        }
+      ],
+      "notes": "The default convenience function delegates to the same injectable Discovery dispatch. Borrowed root text uses an empty string to denote no project; absent unported imported registries fail explicitly."
+    },
+    {
+      "rust_id": "L43:tool_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "tool_of"
+        }
+      ]
+    },
+    {
+      "rust_id": "L63:pinned_first",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "Discovery.pinned_first"
+        }
+      ]
+    },
+    {
+      "rust_id": "L72:par_map",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/process_d_ownership.v",
+          "symbol": "par_map"
+        },
+        {
+          "file": "sdkdiscover/process_d_ownership.v",
+          "symbol": "probe_worker"
+        },
+        {
+          "file": "sdkdiscover/process_d_ownership.v",
+          "symbol": "probe"
+        },
+        {
+          "file": "sdkdiscover/process_d_ownership.v",
+          "symbol": "probe_node"
+        },
+        {
+          "file": "sdkdiscover/process_d_ownership.v",
+          "symbol": "probe_php"
+        },
+        {
+          "file": "sdkdiscover/process_d_ownership.v",
+          "symbol": "probe_go"
+        },
+        {
+          "file": "sdkdiscover/process_d_ownership.v",
+          "symbol": "probe_zig"
+        }
+      ],
+      "notes": "Concrete specialization for the discovery probes: owned jobs and capacity-one result channels replace scoped generic threads, preserve input order, omit unsuccessful probes, and wait for each result before returning. Per-language helpers keep owning version temporaries in separate cleanup scopes in the pinned compiler."
+    },
+    {
+      "rust_id": "L79:dedupe_by_real_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/paths_d_ownership.v",
+          "symbol": "dedupe_by_real_path"
+        }
+      ]
+    },
+    {
+      "rust_id": "L94:project_venv_python",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "project_venv_python"
+        }
+      ]
+    },
+    {
+      "rust_id": "L111:workon_homes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "workon_homes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L127:pipfile_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "pipfile_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L135:pipenv_env_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "pipenv_env_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L149:pipenv_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "pipenv_project"
+        }
+      ]
+    },
+    {
+      "rust_id": "L158:pipenv_env_python",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "pipenv_env_python"
+        }
+      ]
+    },
+    {
+      "rust_id": "L166:pipenv_env_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "pipenv_env_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L206:usable",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "usable"
+        }
+      ]
+    },
+    {
+      "rust_id": "L214:is_python_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "is_python_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L224:conda_env_list_prefixes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/conda_d_ownership.v",
+          "symbol": "conda_env_list_prefixes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L250:conda_environments_txt_prefixes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/conda_d_ownership.v",
+          "symbol": "conda_environments_txt_prefixes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L256:conda_install_guesses",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/conda_d_ownership.v",
+          "symbol": "conda_install_guesses"
+        }
+      ]
+    },
+    {
+      "rust_id": "L270:conda_of_install",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/conda_d_ownership.v",
+          "symbol": "conda_of_install"
+        }
+      ]
+    },
+    {
+      "rust_id": "L277:conda_install_of",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/conda_d_ownership.v",
+          "symbol": "conda_install_of"
+        }
+      ]
+    },
+    {
+      "rust_id": "L287:conda_exe_for",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/conda_d_ownership.v",
+          "symbol": "conda_exe_for"
+        }
+      ]
+    },
+    {
+      "rust_id": "L298:conda_exe",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/conda_d_ownership.v",
+          "symbol": "conda_exe"
+        }
+      ]
+    },
+    {
+      "rust_id": "L307:conda_exe_off_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/conda_d_ownership.v",
+          "symbol": "conda_exe_off_path"
+        }
+      ]
+    },
+    {
+      "rust_id": "L324:conda_run_env",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/conda_d_ownership.v",
+          "symbol": "conda_run_env"
+        }
+      ]
+    },
+    {
+      "rust_id": "L333:conda_windows_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/conda_d_ownership.v",
+          "symbol": "conda_windows_path"
+        }
+      ]
+    },
+    {
+      "rust_id": "L356:current",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "current"
+        }
+      ]
+    },
+    {
+      "rust_id": "L370:poetry_venv_dirs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "poetry_venv_dirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L389:hatch_env_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "hatch_env_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L401:hatch_project_id",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "hatch_project_id"
+        }
+      ]
+    },
+    {
+      "rust_id": "L415:casefold",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "casefold"
+        }
+      ],
+      "notes": "Retains the source casefold expansions and the multi-rune Unicode lowercase mapping of U+0130; the source-documented limits for other full casefold variants remain unchanged."
+    },
+    {
+      "rust_id": "L437:hatch_env",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "hatch_env"
+        }
+      ]
+    },
+    {
+      "rust_id": "L451:hatch_project_root",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "hatch_project_root"
+        }
+      ]
+    },
+    {
+      "rust_id": "L458:hatch_project_config",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "hatch_project_config"
+        }
+      ],
+      "notes": "Native toml.Any retains the typed TOML table; the nested source file reader is read_toml."
+    },
+    {
+      "rust_id": "L459:read",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "read_toml"
+        }
+      ]
+    },
+    {
+      "rust_id": "L477:hatch_default_python",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "hatch_default_python"
+        }
+      ]
+    },
+    {
+      "rust_id": "L493:stored_hatch_env_pythons",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "stored_hatch_env_pythons"
+        }
+      ]
+    },
+    {
+      "rust_id": "L498:hatch_envs_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "hatch_envs_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L518:uv_python_dirs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "uv_python_dirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L535:uv_python",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_paths_d_ownership.v",
+          "symbol": "uv_python"
+        }
+      ]
+    },
+    {
+      "rust_id": "L539:python",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_discovery_d_ownership.v",
+          "symbol": "Discovery.python"
+        },
+        {
+          "file": "sdkdiscover/python_discovery_d_ownership.v",
+          "symbol": "hatch_env_paths"
+        },
+        {
+          "file": "sdkdiscover/python_discovery_d_ownership.v",
+          "symbol": "conda_python"
+        },
+        {
+          "file": "sdkdiscover/python_discovery_d_ownership.v",
+          "symbol": "python_in_install"
+        }
+      ],
+      "notes": "Native candidate gathering retains project, manager, registry, PATH and canonical/venv deduplication order. Imported Hatch process output is adapted natively; version-manager install enumeration is an explicit required service."
+    },
+    {
+      "rust_id": "L700:python_interpreter_sdk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_sdk_d_ownership.v",
+          "symbol": "python_interpreter_sdk"
+        }
+      ]
+    },
+    {
+      "rust_id": "L732:python_sdk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_sdk_d_ownership.v",
+          "symbol": "python_sdk"
+        }
+      ]
+    },
+    {
+      "rust_id": "L736:hatch_sdk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_sdk_d_ownership.v",
+          "symbol": "hatch_sdk"
+        }
+      ]
+    },
+    {
+      "rust_id": "L744:python_version",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_sdk_d_ownership.v",
+          "symbol": "python_version"
+        }
+      ]
+    },
+    {
+      "rust_id": "L750:python_sdk_with_version",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/python_sdk_d_ownership.v",
+          "symbol": "python_sdk_with_version"
+        }
+      ],
+      "notes": "Owned SDK snapshots retain optional version/home/extra fields. Source-local option extraction uses a presence flag plus an owned string to avoid consuming an optional owner more than once."
+    },
+    {
+      "rust_id": "L814:conda_env_home",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/conda_d_ownership.v",
+          "symbol": "conda_env_home"
+        }
+      ]
+    },
+    {
+      "rust_id": "L822:conda_env_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/conda_d_ownership.v",
+          "symbol": "conda_env_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L831:pixi_env_home",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/conda_d_ownership.v",
+          "symbol": "pixi_env_home"
+        }
+      ]
+    },
+    {
+      "rust_id": "L838:pixi_env_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/conda_d_ownership.v",
+          "symbol": "pixi_env_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L842:pyvenv_version",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/conda_d_ownership.v",
+          "symbol": "pyvenv_version"
+        }
+      ]
+    },
+    {
+      "rust_id": "L850:subdirs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/paths_d_ownership.v",
+          "symbol": "subdirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L865:node_source",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "Discovery.node_source"
+        }
+      ]
+    },
+    {
+      "rust_id": "L876:php_source",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "Discovery.php_source"
+        }
+      ]
+    },
+    {
+      "rust_id": "L897:is_versioned_php_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "is_versioned_php_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L906:versioned_php_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "Discovery.versioned_php_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L927:php",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "Discovery.php"
+        },
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "named_dirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1001:newest_first",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "newest_first"
+        },
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "newer"
+        },
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "version_key"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1006:node",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "Discovery.node"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1048:package_managers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "package_managers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1066:rust_sdk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "rust_sdk"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1091:rust",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "rust"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1112:go_version",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "go_version"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1125:go",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "Discovery.go"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1174:zig_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "zig_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1187:zig",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "Discovery.zig"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1224:dotnet",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "dotnet"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1230:dotnet_sdks",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "dotnet_sdks"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1252:lists_sdks_newest_first",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_lists_sdks_newest_first"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1268:finds_the_zig_directory_of_each_layout",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_finds_the_zig_directory_of_each_layout"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1292:workspace_tsdk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "workspace_tsdk"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1297:typescript",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "Discovery.typescript"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1331:release_value",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "release_value"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1336:jdk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "Discovery.jdk"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1341:jdk_sdk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "Discovery.jdk_sdk"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1371:maven_version",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "maven_version"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1379:maven_home",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "maven_home"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1386:maven",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/toolchains_d_ownership.v",
+          "symbol": "Discovery.maven"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1458:new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/windows_test.v",
+          "symbol": "new_subst"
+        }
+      ],
+      "notes": "The native Windows-only SUBST and junction fixture retains drive mapping, real OS file locking, launch-path assertions and deferred unmapping. Its JDK assertion checks the imported launch-path boundary directly; the separate Java registry is not claimed to be ported. This platform-gated test is not reported as executed on Linux."
+    },
+    {
+      "rust_id": "L1486:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/windows_test.v",
+          "symbol": "Subst.release_mapping"
+        }
+      ],
+      "notes": "The native Windows-only SUBST and junction fixture retains drive mapping, real OS file locking, launch-path assertions and deferred unmapping. Its JDK assertion checks the imported launch-path boundary directly; the separate Java registry is not claimed to be ported. This platform-gated test is not reported as executed on Linux."
+    },
+    {
+      "rust_id": "L1491:install",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/windows_test.v",
+          "symbol": "maven_install"
+        }
+      ],
+      "notes": "The native Windows-only SUBST and junction fixture retains drive mapping, real OS file locking, launch-path assertions and deferred unmapping. Its JDK assertion checks the imported launch-path boundary directly; the separate Java registry is not claimed to be ported. This platform-gated test is not reported as executed on Linux."
+    },
+    {
+      "rust_id": "L1499:mapped_maven_home_and_launcher_keep_their_drive",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/windows_test.v",
+          "symbol": "test_mapped_maven_home_and_launcher_keep_their_drive"
+        }
+      ],
+      "notes": "The native Windows-only SUBST and junction fixture retains drive mapping, real OS file locking, launch-path assertions and deferred unmapping. Its JDK assertion checks the imported launch-path boundary directly; the separate Java registry is not claimed to be ported. This platform-gated test is not reported as executed on Linux."
+    },
+    {
+      "rust_id": "L1518:a_launcher_link_outside_the_mapped_root_still_finds_its_install",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/windows_test.v",
+          "symbol": "test_a_launcher_link_outside_the_mapped_root_still_finds_its_install"
+        }
+      ],
+      "notes": "The native Windows-only SUBST and junction fixture retains drive mapping, real OS file locking, launch-path assertions and deferred unmapping. Its JDK assertion checks the imported launch-path boundary directly; the separate Java registry is not claimed to be ported. This platform-gated test is not reported as executed on Linux."
+    },
+    {
+      "rust_id": "L1543:a_pixi_env_is_a_project_python_and_an_sdk_home",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_a_pixi_env_is_a_project_python_and_an_sdk_home"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1562:non_pixi_paths_have_no_pixi_home",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_non_pixi_paths_have_no_pixi_home"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1573:venv",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "hatch_venv"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1582:the_project_id_is_hatchs_hash_of_the_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_the_project_id_is_hatchs_hash_of_the_path"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1594:a_default_hatch_environment_at_a_custom_path_is_used_after_pipenv",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_a_default_hatch_environment_at_a_custom_path_is_used_after_pipenv"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1611:sdk_detection_uses_hatch_find_for_existing_custom_environments",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_sdk_detection_uses_hatch_find_for_existing_custom_environments"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1641:the_project_is_the_nearest_folder_with_a_pyproject",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_the_project_is_the_nearest_folder_with_a_pyproject"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1653:a_projects_environments_are_the_ones_under_its_id",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_a_projects_environments_are_the_ones_under_its_id"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1690:venv",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "pipenv_venv"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1700:environments_are_named_as_pipenv_names_them",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_environments_are_named_as_pipenv_names_them"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1709:the_environment_named_for_the_pipfile_is_the_projects",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_the_environment_named_for_the_pipfile_is_the_projects"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1741:a_pipenv_environment_inside_the_project_is_named_as_pipenvs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_a_pipenv_environment_inside_the_project_is_named_as_pipenvs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1753:pipenv_uses_the_explicit_environment_without_a_project_marker",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_pipenv_uses_the_explicit_environment_without_a_project_marker"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1794:conda_envs_are_named_after_their_prefix_on_every_layout",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_conda_envs_are_named_after_their_prefix_on_every_layout"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1814:conda_env_list_names_named_prefix_and_bare_prefix_envs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_conda_env_list_names_named_prefix_and_bare_prefix_envs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1837:conda_env_list_handles_unix_and_empty_output",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_conda_env_list_handles_unix_and_empty_output"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1847:conda_env_list_parses_the_26_x_legend_and_prefix_envs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_conda_env_list_parses_the_26_x_legend_and_prefix_envs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1874:conda_environments_txt_names_every_registered_prefix",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_conda_environments_txt_names_every_registered_prefix"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1900:env",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "fixture_env"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1906:poetry_venvs_follow_each_platforms_cache_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_poetry_venvs_follow_each_platforms_cache_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1932:hatch_environments_follow_each_platforms_data_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_hatch_environments_follow_each_platforms_data_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1955:workon_homes_follow_pipenv_and_virtualenvwrapper",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_workon_homes_follow_pipenv_and_virtualenvwrapper"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1972:poetry_overrides_come_first_and_empty_ones_are_ignored",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_poetry_overrides_come_first_and_empty_ones_are_ignored"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1989:uv_pythons_follow_each_platforms_data_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_uv_pythons_follow_each_platforms_data_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2014:a_uv_install_finds_its_interpreter_on_either_layout",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_a_uv_install_finds_its_interpreter_on_either_layout"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2038:install",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "conda_install"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2047:conda_off_path_is_found_through_its_registered_environments",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_conda_off_path_is_found_through_its_registered_environments"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2067:all_users_installs_are_guessed_in_program_data",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_all_users_installs_are_guessed_in_program_data"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2077:a_conda_interpreter_is_created_with_its_own_installations_conda",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_a_conda_interpreter_is_created_with_its_own_installations_conda"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2092:conda_runs_with_its_installations_dlls_on_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/runtime_test.v",
+          "symbol": "test_conda_runs_with_its_installations_dlls_on_path"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L13:VERSION_TIMEOUT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "version_timeout"
+        }
+      ]
+    },
+    {
+      "rust_id": "L17:CONDA_ENV_LIST_TIMEOUT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "conda_env_list_timeout"
+        }
+      ]
+    },
+    {
+      "rust_id": "L90:PROJECT_VENVS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "project_venvs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L123:PIPFILE_MAX_DEPTH",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "pipfile_max_depth"
+        }
+      ]
+    },
+    {
+      "rust_id": "L257:NAMES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "conda_names"
+        }
+      ]
+    },
+    {
+      "rust_id": "L349:Host",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "Host"
+        }
+      ]
+    },
+    {
+      "rust_id": "L384:DEFAULT_HATCH_ENV",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "default_hatch_env"
+        }
+      ]
+    },
+    {
+      "rust_id": "L860:NODE_MANAGERS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "node_managers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1451:Subst",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "sdkdiscover/windows_test.v",
+          "symbol": "Subst"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "pinned::pinned_install",
+      "reason": "Project mise/asdf pin lookup is implemented in another Rust file.",
+      "behavior": "The default callback panics with an explicit adapter-is-not-installed error. Supply the typed Services callback to execute this dependency; missing integration is never reported as a successful empty discovery.",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "missing_pin"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "version_managers::installs",
+      "reason": "Version-manager installation enumeration is implemented in another Rust file.",
+      "behavior": "The default callback panics with an explicit adapter-is-not-installed error. Supply the typed Services callback to execute this dependency; missing integration is never reported as a successful empty discovery.",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "missing_installs"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "version_managers::manager_of",
+      "reason": "Version-manager attribution, including configured roots, belongs to another Rust file.",
+      "behavior": "The default callback panics with an explicit adapter-is-not-installed error. Supply the typed Services callback to execute this dependency; missing integration is never reported as a successful empty discovery.",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "missing_manager"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "java::rescan_jdks",
+      "reason": "Complete JDK registry and rescan logic belong to ide-sdk/src/java.rs.",
+      "behavior": "The default callback panics with an explicit adapter-is-not-installed error. Supply the typed Services callback to execute this dependency; missing integration is never reported as a successful empty discovery.",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "missing_jdks"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "java::is_downloaded / java::is_added",
+      "reason": "Downloaded and user-added JDK registry provenance belongs to ide-sdk/src/java.rs.",
+      "behavior": "The default callback panics with an explicit adapter-is-not-installed error. Supply the typed Services callback to execute this dependency; missing integration is never reported as a successful empty discovery.",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "missing_jdk_source"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ruby::detect",
+      "reason": "Ruby discovery is a separate upstream implementation file.",
+      "behavior": "The default callback panics with an explicit adapter-is-not-installed error. Supply the typed Services callback to execute this dependency; missing integration is never reported as a successful empty discovery.",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "missing_ruby"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "flutter::detect",
+      "reason": "Flutter discovery is a separate upstream implementation file.",
+      "behavior": "The default callback panics with an explicit adapter-is-not-installed error. Supply the typed Services callback to execute this dependency; missing integration is never reported as a successful empty discovery.",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "missing_flutter"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "npm::native_typescript",
+      "reason": "Native TypeScript distribution validation belongs to the separate npm implementation.",
+      "behavior": "The default callback panics with an explicit adapter-is-not-installed error. Supply the typed Services callback to execute this dependency; missing integration is never reported as a successful empty discovery.",
+      "targets": [
+        {
+          "file": "sdkdiscover/types_d_ownership.v",
+          "symbol": "missing_native_typescript"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_core::output_encoding::decode_tool_output (through exec::query)",
+      "reason": "The output-encoding decoder is implemented in another Rust file and is not part of this discovery translation.",
+      "behavior": "The native query adapter retains collected output bytes in a V string and trims it. Valid UTF-8 output is preserved. It does not implement the source decoder's replacement of invalid UTF-8 off Windows or its per-line Windows ANSI-code-page fallback; Windows legacy-encoded output parity is not claimed.",
+      "targets": [
+        {
+          "file": "sdkdiscover/process_d_ownership.v",
+          "symbol": "query_in"
+        }
+      ]
+    }
+  ],
+  "native_adapters": [
+    "childprocess host/project environments and executable-name resolution",
+    "exec query/query_in via native argv and nonblocking pipe reads with timeouts",
+    "SDK path, home, platform-executable and virtualenv helpers",
+    "Hatch show/find JSON and existing-environment paths",
+    "TOML/JSON/URL-safe SHA-256 parsing with native V libraries",
+    "Shared tool search path with login/user/system directories, nvm ordering and mise/asdf roots",
+    "Common version-manager shim-directory detection is injectable through Services.is_shims_dir"
+  ]
+}
