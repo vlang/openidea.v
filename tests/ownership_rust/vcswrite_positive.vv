@@ -1,0 +1,14 @@
+module main
+import vcsrepo
+import vcswrite
+fn main() {
+ mut repository := vcsrepo.new_repository('/repo'.to_owned(),'/repo/.git'.to_owned(),'/repo/.git'.to_owned(),vcsrepo.Dependencies{})
+ mut writer := vcswrite.new_writer(repository.clone(),vcswrite.Services{})
+ repository.drop()
+ assert writer.root() == '/repo'
+ writer.set_execution_allowed(true)
+ assert writer.root() == '/repo'
+ flags := vcswrite.commit_metadata_flags(true,false,?string(' A <a@b> '),none)
+ assert flags == ['--signoff','--no-verify','--author=A <a@b>']
+ writer.drop()
+}

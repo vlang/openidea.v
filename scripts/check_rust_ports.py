@@ -42,6 +42,7 @@ MODULES = (
     "vcsrepo",
     "dbmanager",
     "vfswatch",
+    "vcswrite",
     "sdkhost",
     "dbsql",
     "gradlemodel",
@@ -72,6 +73,7 @@ OWNERSHIP_PREFIXES = {
     "vcsrepo": "vcsrepo",
     "dbmanager": "dbmanager",
     "vfswatch": "vfswatch",
+    "vcswrite": "vcswrite",
     "sdkhost": "sdkhost",
     "dbsql": "dbsql",
     "gradlemodel": "gradlemodel",
@@ -84,6 +86,8 @@ OWNERSHIP_PREFIXES = {
     "javacbuild": "javacbuild",
 }
 NEGATIVE = {
+    "vcswrite_moved_repository": ("use of moved value", "`repository`"),
+    "vcswrite_without_ownership": ("vcswrite requires v -ownership",),
     "vfswatch_moved_path": ("use of moved value", "`path`"),
     "vfswatch_without_ownership": ("vfswatch requires v -ownership",),
     "sdkhost_moved_command": ("use of moved value", "`command`"),

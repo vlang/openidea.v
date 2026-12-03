@@ -2,7 +2,8 @@
 
 The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`, `sdkhost`,
-`vcscommands`, `coresettings`, `dapmanager`, `tomcatrun`, `vcsrepo`, `dbmanager`, `vfswatch`,
+`vcscommands`, `coresettings`, `dapmanager`, `tomcatrun`, `vcsrepo`, `dbmanager`,
+`vfswatch`, `vcswrite`,
 `dbsql`, `gradlemodel`, `childprocess`, `languageregistry`, `runimport`,
 `toolregistry`, `gitcli`, `pluginsandbox`, and `javacbuild` modules require
 **`v -ownership`**.
@@ -352,6 +353,22 @@ watcher whose worker is executing it, because that would try to join itself.
 Negative fixtures reject reading a consumed path and importing without ownership
 checking. Runtime regressions cover final callback-owner release, startup failure
 and shutdown during traversal.
+
+## Repository write ownership
+
+Rank 22's `vcswrite.Repo` owns the repository facade and an `Arc[Services]`.
+Native operations borrow that writer and their input records; returned branch
+receipts, reports and text own their storage. The facade factory retains its
+service context across temporary writer adapters until the final repository
+owner is released. Providers using `gitcli` retain the writer's execution scope
+through the complete CLI operation.
+
+Temporary-index and stash-lock guards have idempotent cleanup on both success
+and error. Cached fetch errors retain explicit string owners, allowing several
+branch results to reuse the same remote failure safely. Runtime checks exercise
+service lifetime, independent error/result storage and cleanup paths. The moved
+repository fixture rejects access after transfer into `new_writer`; the separate
+guard rejects importing without ownership checking.
 
 ## Plugin SDK host ownership
 

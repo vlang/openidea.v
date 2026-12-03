@@ -111178,6 +111178,2596 @@
       ]
     },
     {
+      "module": "vcswrite",
+      "rank": 22,
+      "source": "crates/ide-vcs/src/write.rs",
+      "snapshot": "reference/ide_vcs_write.rs",
+      "bytes": 108916,
+      "lines": 2622,
+      "sha256": "ddaac986be004ed5eb055bf86627b0b2d2b34c47da127cf21e57371484d84952",
+      "summary": {
+        "functions": 106,
+        "function_bodies": 106,
+        "abstract_functions": 0,
+        "test_functions": 2,
+        "production_functions": 104,
+        "nested_functions": 0,
+        "comments": 124,
+        "declarations": {
+          "const": 4,
+          "enum": 2,
+          "mod": 1,
+          "static": 1,
+          "struct": 2
+        }
+      },
+      "functions": [
+        {
+          "id": "L24:rel_paths",
+          "name": "rel_paths",
+          "line": 24,
+          "end_line": 33,
+          "has_body": true,
+          "signature": "pub(crate) fn rel_paths(&self, paths: &[PathBuf]) -> IdeResult<Vec<String>>",
+          "body_sha256": "7097c85f92874d22a732e3d50bd83cf189ecf341ba2a36a1afaf2726e0d5ab6a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Repo",
+              "line": 23,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Repo::rel_paths",
+          "is_test": false
+        },
+        {
+          "id": "L35:has_head",
+          "name": "has_head",
+          "line": 35,
+          "end_line": 39,
+          "has_body": true,
+          "signature": "pub(crate) fn has_head(&self) -> IdeResult<bool>",
+          "body_sha256": "f708733a37dde1a7f4f60216c4899a1f3d9e1b2effc7089679575f4555663faf",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Repo",
+              "line": 23,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Repo::has_head",
+          "is_test": false
+        },
+        {
+          "id": "L45:run_paths",
+          "name": "run_paths",
+          "line": 45,
+          "end_line": 50,
+          "has_body": true,
+          "signature": "fn run_paths(r: &Repo, args: &[&str], paths: &[String]) -> IdeResult<()>",
+          "body_sha256": "ceee9be11dd922e6dbb41a4794f2d6f7f2c758474dc460e23993e62a1b88014d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_paths",
+          "is_test": false
+        },
+        {
+          "id": "L58:configured_ignore_revs",
+          "name": "configured_ignore_revs",
+          "line": 58,
+          "end_line": 68,
+          "has_body": true,
+          "signature": "fn configured_ignore_revs(r: &Repo) -> Option<PathBuf>",
+          "body_sha256": "b67b757418c0f733c711a993e0ae4fae5e6dbdc83affb2c0e2b379a2d460d1f8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "configured_ignore_revs",
+          "is_test": false
+        },
+        {
+          "id": "L73:ignore_revs_args",
+          "name": "ignore_revs_args",
+          "line": 73,
+          "end_line": 79,
+          "has_body": true,
+          "signature": "fn ignore_revs_args(r: &Repo) -> Vec<String>",
+          "body_sha256": "8fcaef9bb32461db81ef3a65364ebaa71782c83a647fa195b5a50fe7fb807bf3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "ignore_revs_args",
+          "is_test": false
+        },
+        {
+          "id": "L83:append_revision",
+          "name": "append_revision",
+          "line": 83,
+          "end_line": 91,
+          "has_body": true,
+          "signature": "fn append_revision(existing: &str, commit: &str) -> String",
+          "body_sha256": "f434c74563afc95730bfb44dc7d351d189f165d800347222e90d2dd1704afd69",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "append_revision",
+          "is_test": false
+        },
+        {
+          "id": "L95:ignore_blame_revision",
+          "name": "ignore_blame_revision",
+          "line": 95,
+          "end_line": 114,
+          "has_body": true,
+          "signature": "pub(crate) fn ignore_blame_revision(r: &Repo, commit: &str) -> IdeResult<()>",
+          "body_sha256": "347510b2b665de342cb6802ccebb0def0369f0d26f37a1c8bb734784f498c12d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "ignore_blame_revision",
+          "is_test": false
+        },
+        {
+          "id": "L116:blame",
+          "name": "blame",
+          "line": 116,
+          "end_line": 222,
+          "has_body": true,
+          "signature": "pub(crate) fn blame(\n    r: &Repo,\n    path: &Path,\n    current_text: Option<&str>,\n    revision: Option<&str>,\n    encoding: TextEncoding,\n    options: GitAnnotateSettings,\n) -> IdeResult<Vec<BlameLine>>",
+          "body_sha256": "674e8969ea5f92dc1372d9b10e1ea898d6a49ff908dbcec9623dad5621a2f755",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "blame",
+          "is_test": false
+        },
+        {
+          "id": "L224:blame_hunks",
+          "name": "blame_hunks",
+          "line": 224,
+          "end_line": 237,
+          "has_body": true,
+          "signature": "fn blame_hunks(base: &str, text: &str, ignore_whitespace: bool) -> Vec<crate::LineHunk>",
+          "body_sha256": "097abf004b5d6b5814afbf52c1e8a067b900bf66106c1e19b1054e393e7163c2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "blame_hunks",
+          "is_test": false
+        },
+        {
+          "id": "L239:converted_blame",
+          "name": "converted_blame",
+          "line": 239,
+          "end_line": 278,
+          "has_body": true,
+          "signature": "fn converted_blame(\n    r: &Repo,\n    path: &Path,\n    (rel, revision): (&str, &str),\n    text: &str,\n    encoding: TextEncoding,\n    args: &[&str],\n    ignore_whitespace: bool,\n) -> IdeResult<Vec<BlameLine>>",
+          "body_sha256": "6d2d159e83047a3043f4b40deaedd36f11fb0298a1b5d43afd14ffb7cd1be50d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "converted_blame",
+          "is_test": false
+        },
+        {
+          "id": "L280:uncommitted_lines",
+          "name": "uncommitted_lines",
+          "line": 280,
+          "end_line": 292,
+          "has_body": true,
+          "signature": "fn uncommitted_lines(n: usize) -> Vec<BlameLine>",
+          "body_sha256": "46fecf8a8dfab6cd067eb9be6bb08bf1dd07a1122e6196a9f3d8d4dd72e9c21b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "uncommitted_lines",
+          "is_test": false
+        },
+        {
+          "id": "L294:diff_text",
+          "name": "diff_text",
+          "line": 294,
+          "end_line": 329,
+          "has_body": true,
+          "signature": "pub(crate) fn diff_text(r: &Repo, path: &Path, staged: bool, encoding: TextEncoding) -> IdeResult<String>",
+          "body_sha256": "2b28bf0f9cb86d50474a5fb66ecf43e78968ae709bb990df75c3d14adc1bb84c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "diff_text",
+          "is_test": false
+        },
+        {
+          "id": "L331:stage",
+          "name": "stage",
+          "line": 331,
+          "end_line": 334,
+          "has_body": true,
+          "signature": "pub(crate) fn stage(r: &Repo, paths: &[PathBuf]) -> IdeResult<()>",
+          "body_sha256": "5437fd8ee51efcb5eab70436b76c0ed7f0735938258f275957e55e6e6d38dc22",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "stage",
+          "is_test": false
+        },
+        {
+          "id": "L336:stage_without_content",
+          "name": "stage_without_content",
+          "line": 336,
+          "end_line": 338,
+          "has_body": true,
+          "signature": "pub(crate) fn stage_without_content(r: &Repo, paths: &[PathBuf]) -> IdeResult<()>",
+          "body_sha256": "220acce75d8aa55986993510dad987685d0694e12874c5a22f60760bd2bb21bc",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "stage_without_content",
+          "is_test": false
+        },
+        {
+          "id": "L340:restore_unstaged",
+          "name": "restore_unstaged",
+          "line": 340,
+          "end_line": 355,
+          "has_body": true,
+          "signature": "pub(crate) fn restore_unstaged(r: &Repo, paths: &[PathBuf]) -> IdeResult<()>",
+          "body_sha256": "d3c1255696ef45cc5fbce5f0580dbc24fbe84aeb0a6a3067c3fd93930c65c426",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "restore_unstaged",
+          "is_test": false
+        },
+        {
+          "id": "L357:unstage",
+          "name": "unstage",
+          "line": 357,
+          "end_line": 364,
+          "has_body": true,
+          "signature": "pub(crate) fn unstage(r: &Repo, paths: &[PathBuf]) -> IdeResult<()>",
+          "body_sha256": "14b005beea8e84d6d22dd3f6d5bab0851cbe72160fb1f4bb8765990d811d6fbe",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "unstage",
+          "is_test": false
+        },
+        {
+          "id": "L366:stage_patch",
+          "name": "stage_patch",
+          "line": 366,
+          "end_line": 383,
+          "has_body": true,
+          "signature": "pub(crate) fn stage_patch(r: &Repo, patch: &str, encoding: &dyn Fn(&Path) -> IdeResult<TextEncoding>) -> IdeResult<()>",
+          "body_sha256": "aeb22eb7a05e93d329fa290fe874a61f6b776222b69aaf1fc59fd96bce116477",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "stage_patch",
+          "is_test": false
+        },
+        {
+          "id": "L386:unmerged_paths",
+          "name": "unmerged_paths",
+          "line": 386,
+          "end_line": 393,
+          "has_body": true,
+          "signature": "pub(crate) fn unmerged_paths(r: &Repo) -> IdeResult<Vec<String>>",
+          "body_sha256": "47f0d266b39edf60cbebee8ca34d9e4aac91cb1ae1519f799da466122891ad36",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "unmerged_paths",
+          "is_test": false
+        },
+        {
+          "id": "L397:discard_unmerged",
+          "name": "discard_unmerged",
+          "line": 397,
+          "end_line": 428,
+          "has_body": true,
+          "signature": "fn discard_unmerged(r: &Repo, rel: &[String]) -> IdeResult<()>",
+          "body_sha256": "2307ac1689b75828945b2103e450b300b7acd038604508a6f4e5166fea72fcc7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "discard_unmerged",
+          "is_test": false
+        },
+        {
+          "id": "L430:discard",
+          "name": "discard",
+          "line": 430,
+          "end_line": 478,
+          "has_body": true,
+          "signature": "pub(crate) fn discard(r: &Repo, paths: &[PathBuf]) -> IdeResult<()>",
+          "body_sha256": "a7f01bf8a8fd2cbfe383d135f678bf358d471f94e0af54cb1084ba983edf3124",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "discard",
+          "is_test": false
+        },
+        {
+          "id": "L480:commit_metadata_flags",
+          "name": "commit_metadata_flags",
+          "line": 480,
+          "end_line": 496,
+          "has_body": true,
+          "signature": "pub(crate) fn commit_metadata_flags(\n    sign_off: bool,\n    run_hooks: bool,\n    author: Option<&str>,\n    author_date: Option<&str>,\n) -> Vec<String>",
+          "body_sha256": "7916dec648a3ddcf244152adefffbe629281da2b379ba5f846bc57ac7c62bd7f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "commit_metadata_flags",
+          "is_test": false
+        },
+        {
+          "id": "L498:commit",
+          "name": "commit",
+          "line": 498,
+          "end_line": 547,
+          "has_body": true,
+          "signature": "pub(crate) fn commit(\n    r: &Repo,\n    message: &str,\n    options: &CommitOptions,\n    encoding: &dyn Fn(&Path) -> IdeResult<TextEncoding>,\n) -> IdeResult<String>",
+          "body_sha256": "9c51ecb41ea371b54b5b2b739c95812ecf2fd88c6871517f33494431caadfb6b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "commit",
+          "is_test": false
+        },
+        {
+          "id": "L553:drop",
+          "name": "drop",
+          "line": 553,
+          "end_line": 556,
+          "has_body": true,
+          "signature": "fn drop(&mut self)",
+          "body_sha256": "3f648980660cc151163b30f31c984e5e707a7c61231be5d2684e29bf8ab1ded5",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "TempIndex",
+              "line": 552,
+              "trait": "Drop"
+            }
+          ],
+          "qualified_name": "TempIndex::drop",
+          "is_test": false
+        },
+        {
+          "id": "L560:selects",
+          "name": "selects",
+          "line": 560,
+          "end_line": 562,
+          "has_body": true,
+          "signature": "fn selects(options: &CommitOptions) -> bool",
+          "body_sha256": "1df8bf30489466cf35eef5a42eef860b99f4dce358b5c9910afe9fe99bd055b9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "selects",
+          "is_test": false
+        },
+        {
+          "id": "L568:commit_selected",
+          "name": "commit_selected",
+          "line": 568,
+          "end_line": 582,
+          "has_body": true,
+          "signature": "fn commit_selected(\n    r: &Repo,\n    commit_args: &[&str],\n    stdin: Option<&[u8]>,\n    options: &CommitOptions,\n    encoding: &dyn Fn(&Path) -> IdeResult<TextEncoding>,\n) -> IdeResult<()>",
+          "body_sha256": "c159855151c493103210b70c1f204b9ae68dfea197b55c298a9f495dc98f4cd7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "commit_selected",
+          "is_test": false
+        },
+        {
+          "id": "L587:select_into",
+          "name": "select_into",
+          "line": 587,
+          "end_line": 608,
+          "has_body": true,
+          "signature": "fn select_into(\n    r: &Repo,\n    tmp: &TempIndex,\n    options: &CommitOptions,\n    encoding: &dyn Fn(&Path) -> IdeResult<TextEncoding>,\n) -> IdeResult<Vec<String>>",
+          "body_sha256": "2f7e340f2c14b22ef8079c3031046f054671c6471982a7b30c69cce7d6e5d8a3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "select_into",
+          "is_test": false
+        },
+        {
+          "id": "L610:fill_commit_index",
+          "name": "fill_commit_index",
+          "line": 610,
+          "end_line": 641,
+          "has_body": true,
+          "signature": "pub(crate) fn fill_commit_index(\n    r: &Repo,\n    env: &[(&str, &std::ffi::OsStr)],\n    options: &CommitOptions,\n    encoding: &dyn Fn(&Path) -> IdeResult<TextEncoding>,\n) -> IdeResult<Vec<String>>",
+          "body_sha256": "47dc2ce1f47fd6b379700971d2a86bbdd55bae1f1069d2814265e5317dbfe4eb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "fill_commit_index",
+          "is_test": false
+        },
+        {
+          "id": "L643:partial_commit_text",
+          "name": "partial_commit_text",
+          "line": 643,
+          "end_line": 658,
+          "has_body": true,
+          "signature": "pub(crate) fn partial_commit_text(\n    r: &Repo,\n    rel: &str,\n    file: &PartialCommitFile,\n    encoding: TextEncoding,\n) -> IdeResult<(String, bool)>",
+          "body_sha256": "637a4246ee540a0c9bc97d56a63c8db7ecad1578bbee4f75de928aedda93c38b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "partial_commit_text",
+          "is_test": false
+        },
+        {
+          "id": "L660:select_partial_commit_text",
+          "name": "select_partial_commit_text",
+          "line": 660,
+          "end_line": 709,
+          "has_body": true,
+          "signature": "fn select_partial_commit_text(\n    r: &Repo,\n    rel: &str,\n    file: &PartialCommitFile,\n    encoding: TextEncoding,\n) -> IdeResult<(String, bool)>",
+          "body_sha256": "3006c81ae2f3e3cfa745bcb05ced8cf7351f4b028d8627c3298923b394bf3140",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "select_partial_commit_text",
+          "is_test": false
+        },
+        {
+          "id": "L717:commit_file_sources",
+          "name": "commit_file_sources",
+          "line": 717,
+          "end_line": 726,
+          "has_body": true,
+          "signature": "fn commit_file_sources<'a>(r: &Repo, options: &'a CommitOptions) -> IdeResult<BTreeMap<String, CommitFileSource<'a>>>",
+          "body_sha256": "0a861d6ca0d1accf67db2df1022a3426d07dc0fe085959c8fa454aca198fe97c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "commit_file_sources",
+          "is_test": false
+        },
+        {
+          "id": "L728:commit_crlf_paths",
+          "name": "commit_crlf_paths",
+          "line": 728,
+          "end_line": 779,
+          "has_body": true,
+          "signature": "pub(crate) fn commit_crlf_paths(\n    r: &Repo,\n    paths: &[PathBuf],\n    options: &CommitOptions,\n    encoding: &dyn Fn(&Path) -> IdeResult<TextEncoding>,\n    cancel: &CancellationToken,\n) -> IdeResult<Vec<IpcPath>>",
+          "body_sha256": "f870a514c250c8e3b972f921c90021d53fc24ef5fd2a14874aea6f158eb9ac8a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "commit_crlf_paths",
+          "is_test": false
+        },
+        {
+          "id": "L781:commit_large_files",
+          "name": "commit_large_files",
+          "line": 781,
+          "end_line": 825,
+          "has_body": true,
+          "signature": "pub(crate) fn commit_large_files(\n    r: &Repo,\n    paths: &[PathBuf],\n    options: &CommitOptions,\n    limit: u64,\n    encoding: &dyn Fn(&Path) -> IdeResult<TextEncoding>,\n    cancel: &CancellationToken,\n) -> IdeResult<Vec<LargeCommitFile>>",
+          "body_sha256": "78ec10ccd3998969d3bb9b8914093ed2e18995fd154637bb1e4ba7f5aedc0d18",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "commit_large_files",
+          "is_test": false
+        },
+        {
+          "id": "L831:pending_changes",
+          "name": "pending_changes",
+          "line": 831,
+          "end_line": 881,
+          "has_body": true,
+          "signature": "pub(crate) fn pending_changes(\n    r: &Repo,\n    options: &CommitOptions,\n    max_bytes: usize,\n    encoding: &dyn Fn(&Path) -> IdeResult<TextEncoding>,\n) -> IdeResult<Vec<PendingChange>>",
+          "body_sha256": "9814dc5e9347259a32443471324b4b906b9504f2fc2a2de0994911581b1d91f7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "pending_changes",
+          "is_test": false
+        },
+        {
+          "id": "L898:parse_name_status",
+          "name": "parse_name_status",
+          "line": 898,
+          "end_line": 918,
+          "has_body": true,
+          "signature": "fn parse_name_status(out: &[u8], root: &Path) -> Vec<PendingChange>",
+          "body_sha256": "3d0f70c002bd0575e668f07e1b35e8f5852aaecf38a0b62d8ee438463e0075b1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_name_status",
+          "is_test": false
+        },
+        {
+          "id": "L921:split_patch",
+          "name": "split_patch",
+          "line": 921,
+          "end_line": 931,
+          "has_body": true,
+          "signature": "fn split_patch(patch: &[u8]) -> Vec<&[u8]>",
+          "body_sha256": "c991b741301275ff32ecdf21e6ebcda58161b565bb4a5545aaaaa561d553c840",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "split_patch",
+          "is_test": false
+        },
+        {
+          "id": "L933:patch_is_binary",
+          "name": "patch_is_binary",
+          "line": 933,
+          "end_line": 938,
+          "has_body": true,
+          "signature": "fn patch_is_binary(section: &[u8]) -> bool",
+          "body_sha256": "d802329bd85c3d88fc781f2b9311692bf8be258480f35fad7544869a0ef87cc9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "patch_is_binary",
+          "is_test": false
+        },
+        {
+          "id": "L940:checkout",
+          "name": "checkout",
+          "line": 940,
+          "end_line": 966,
+          "has_body": true,
+          "signature": "pub(crate) fn checkout(r: &Repo, branch: &str, create: bool) -> IdeResult<()>",
+          "body_sha256": "ae8c7c1d22cce61331a7553596f5aaf05ebe188e37e8384ab600a5a798925f00",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "checkout",
+          "is_test": false
+        },
+        {
+          "id": "L985:switch_plan",
+          "name": "switch_plan",
+          "line": 985,
+          "end_line": 1038,
+          "has_body": true,
+          "signature": "fn switch_plan(r: &Repo, branch: &str, create: bool, diverged: Option<DivergedLocal>) -> IdeResult<SwitchPlan>",
+          "body_sha256": "deeff7ae768aa5b66e59af061ab079d1bda7024953eef6208fd8d3f7e991a7c6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "switch_plan",
+          "is_test": false
+        },
+        {
+          "id": "L1040:remote_branch_name",
+          "name": "remote_branch_name",
+          "line": 1040,
+          "end_line": 1046,
+          "has_body": true,
+          "signature": "fn remote_branch_name<'a>(repo: &gix::Repository, remote_ref: &'a str) -> Option<&'a str>",
+          "body_sha256": "fcdf9f0ed176fda828a891a0f8073e2e41bd6e5c8d372c6765f32937645a8d38",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "remote_branch_name",
+          "is_test": false
+        },
+        {
+          "id": "L1048:checkout_affected_files",
+          "name": "checkout_affected_files",
+          "line": 1048,
+          "end_line": 1060,
+          "has_body": true,
+          "signature": "pub(crate) fn checkout_affected_files(r: &Repo, branch: &str) -> IdeResult<Vec<String>>",
+          "body_sha256": "0659fac5cff7978f06de915f250302c8294ff7585dca2b65bff8767c809af03e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "checkout_affected_files",
+          "is_test": false
+        },
+        {
+          "id": "L1062:merge_affected_files",
+          "name": "merge_affected_files",
+          "line": 1062,
+          "end_line": 1075,
+          "has_body": true,
+          "signature": "pub(crate) fn merge_affected_files(r: &Repo, branch: &str) -> IdeResult<Vec<String>>",
+          "body_sha256": "fe17e26d23457db23e3809632703a5e2bd75633a3e51c27f74db1a518626d7f1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "merge_affected_files",
+          "is_test": false
+        },
+        {
+          "id": "L1077:affected_tree_files",
+          "name": "affected_tree_files",
+          "line": 1077,
+          "end_line": 1099,
+          "has_body": true,
+          "signature": "fn affected_tree_files(r: &Repo, base: &str, target: &str, include_staged: bool) -> IdeResult<Vec<String>>",
+          "body_sha256": "9a6e5588b43afee2a99cc4fa2bb875a446c549fb35ea760f97ecc4ebbbd25edd",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "affected_tree_files",
+          "is_test": false
+        },
+        {
+          "id": "L1102:overwritten_files",
+          "name": "overwritten_files",
+          "line": 1102,
+          "end_line": 1104,
+          "has_body": true,
+          "signature": "fn overwritten_files(stderr: &str) -> Option<Vec<String>>",
+          "body_sha256": "91f8cddef516411ec459bb162bb84931e22e82ada30b789c036bce077918782f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "overwritten_files",
+          "is_test": false
+        },
+        {
+          "id": "L1109:refused_untracked",
+          "name": "refused_untracked",
+          "line": 1109,
+          "end_line": 1114,
+          "has_body": true,
+          "signature": "fn refused_untracked(stderr: &str) -> Option<(Vec<String>, bool)>",
+          "body_sha256": "1daccbbf8ccd5fc318fa81a9f27f3722a6eb2a66c59e35e77bc686b90ef15814",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "refused_untracked",
+          "is_test": false
+        },
+        {
+          "id": "L1120:branch_of_other_worktree",
+          "name": "branch_of_other_worktree",
+          "line": 1120,
+          "end_line": 1126,
+          "has_body": true,
+          "signature": "fn branch_of_other_worktree(stderr: &str) -> Option<(String, String)>",
+          "body_sha256": "d4f5a85711054537e700c1be6f55ee84624c960db9251442538f8de431614b59",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "branch_of_other_worktree",
+          "is_test": false
+        },
+        {
+          "id": "L1128:listed_files",
+          "name": "listed_files",
+          "line": 1128,
+          "end_line": 1143,
+          "has_body": true,
+          "signature": "fn listed_files(stderr: &str, header: &str) -> Option<Vec<String>>",
+          "body_sha256": "a114074eee003abfa8091e3e00edf2b98c75943940f4927a519d4da11529f49a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "listed_files",
+          "is_test": false
+        },
+        {
+          "id": "L1145:checkout_with",
+          "name": "checkout_with",
+          "line": 1145,
+          "end_line": 1177,
+          "has_body": true,
+          "signature": "pub(crate) fn checkout_with(\n    r: &Repo,\n    branch: &str,\n    create: bool,\n    options: &CheckoutOptions,\n) -> IdeResult<CheckoutOutcome>",
+          "body_sha256": "275342af303be72e90b925f7c7e5d7368098c1ef86672ce2fdb53be9ee7806ca",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "checkout_with",
+          "is_test": false
+        },
+        {
+          "id": "L1179:switch_with",
+          "name": "switch_with",
+          "line": 1179,
+          "end_line": 1211,
+          "has_body": true,
+          "signature": "fn switch_with(r: &Repo, branch: &str, mut argv: Vec<&str>, options: &CheckoutOptions) -> IdeResult<CheckoutOutcome>",
+          "body_sha256": "2b96deeb12c1d718a1b9895ae9ef1ff2d3bfb1556d5ed5c2072a79122200e8e0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "switch_with",
+          "is_test": false
+        },
+        {
+          "id": "L1214:create_branch",
+          "name": "create_branch",
+          "line": 1214,
+          "end_line": 1269,
+          "has_body": true,
+          "signature": "pub(crate) fn create_branch(\n    r: &Repo,\n    name: &str,\n    start: Option<&str>,\n    checkout: Option<&CheckoutOptions>,\n    overwrite: bool,\n    expected_tip: Option<&str>,\n) -> IdeResult<BranchCreationOutcome>",
+          "body_sha256": "ad3f0406dd8f0fc8b7c512b57f23974e354771d106b5f69f3187f3f3680eb88c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "create_branch",
+          "is_test": false
+        },
+        {
+          "id": "L1271:branch_creation_changed",
+          "name": "branch_creation_changed",
+          "line": 1271,
+          "end_line": 1273,
+          "has_body": true,
+          "signature": "fn branch_creation_changed(name: &str) -> IdeError",
+          "body_sha256": "53d036364abc13a5c9f6a12de2b74fd510b4224d774645684b5ed63287cc1494",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "branch_creation_changed",
+          "is_test": false
+        },
+        {
+          "id": "L1275:undo_branch_creation",
+          "name": "undo_branch_creation",
+          "line": 1275,
+          "end_line": 1325,
+          "has_body": true,
+          "signature": "pub(crate) fn undo_branch_creation(\n    r: &Repo,\n    name: &str,\n    created: &BranchCreation,\n    previous_head: Option<&HistoryTip>,\n) -> IdeResult<()>",
+          "body_sha256": "15f21a27f102ec9f05d3704d8857d2dfdb5cde5e659811be5a0436f35580811b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "undo_branch_creation",
+          "is_test": false
+        },
+        {
+          "id": "L1332:renamed_remote_start",
+          "name": "renamed_remote_start",
+          "line": 1332,
+          "end_line": 1341,
+          "has_body": true,
+          "signature": "pub(crate) fn renamed_remote_start(r: &Repo, name: &str, start: &str) -> bool",
+          "body_sha256": "64f23fd9f9d2167fda641e5a0be9bf003a73e49e9bc8e8e41c45d82a3cd6186a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "renamed_remote_start",
+          "is_test": false
+        },
+        {
+          "id": "L1344:restore_head",
+          "name": "restore_head",
+          "line": 1344,
+          "end_line": 1369,
+          "has_body": true,
+          "signature": "pub(crate) fn restore_head(r: &Repo, before: &str, after: &str, branch: Option<&str>) -> IdeResult<()>",
+          "body_sha256": "ef8bf6ae52d326de49741f2866f2bbf50ea047c0c21b3350103c3902c60f794f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "restore_head",
+          "is_test": false
+        },
+        {
+          "id": "L1372:restore_rebase_checkout",
+          "name": "restore_rebase_checkout",
+          "line": 1372,
+          "end_line": 1420,
+          "has_body": true,
+          "signature": "pub(crate) fn restore_rebase_checkout(\n    r: &Repo,\n    before: &str,\n    after: &str,\n    branch: &str,\n    checkout: &HistoryTip,\n) -> IdeResult<()>",
+          "body_sha256": "ca094e220266d6b5c5c92214bef5ef65beff4d91c3db95b762f6220bde335947",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "restore_rebase_checkout",
+          "is_test": false
+        },
+        {
+          "id": "L1422:undo_commit",
+          "name": "undo_commit",
+          "line": 1422,
+          "end_line": 1453,
+          "has_body": true,
+          "signature": "pub(crate) fn undo_commit(r: &Repo, commit: &str) -> IdeResult<String>",
+          "body_sha256": "9b84eb898aff07960b450e41567a4d01428dcc6ab40da30e64a1ba1c6bea8a81",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "undo_commit",
+          "is_test": false
+        },
+        {
+          "id": "L1455:delete_branch",
+          "name": "delete_branch",
+          "line": 1455,
+          "end_line": 1457,
+          "has_body": true,
+          "signature": "pub(crate) fn delete_branch(r: &Repo, branch: &str, force: bool) -> IdeResult<()>",
+          "body_sha256": "05de085afbf9fdaf8b56b461c2d4da75081b4227e36eb0f42c5a635fce63d3cb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "delete_branch",
+          "is_test": false
+        },
+        {
+          "id": "L1459:branch_deletion_receipt",
+          "name": "branch_deletion_receipt",
+          "line": 1459,
+          "end_line": 1487,
+          "has_body": true,
+          "signature": "fn branch_deletion_receipt(r: &Repo, branch: &str) -> IdeResult<(DeletedBranch, Option<String>)>",
+          "body_sha256": "7f3197a65ffb669ebc66262e278d7cbb56be3e55e650ef99acd014702a0419dd",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "branch_deletion_receipt",
+          "is_test": false
+        },
+        {
+          "id": "L1489:delete_branch_restorable",
+          "name": "delete_branch_restorable",
+          "line": 1489,
+          "end_line": 1520,
+          "has_body": true,
+          "signature": "pub(crate) fn delete_branch_restorable(\n    r: &Repo,\n    branch: &str,\n    expected: Option<(&str, &str)>,\n) -> IdeResult<DeletedBranch>",
+          "body_sha256": "d3725feee3b5d7746faaf6fe11135f299c7eee14c58a400ea4efa162efe51869",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "delete_branch_restorable",
+          "is_test": false
+        },
+        {
+          "id": "L1522:delete_merged_branch",
+          "name": "delete_merged_branch",
+          "line": 1522,
+          "end_line": 1544,
+          "has_body": true,
+          "signature": "pub(crate) fn delete_merged_branch(r: &Repo, branch: &str, expected_tip: &str) -> IdeResult<DeletedBranch>",
+          "body_sha256": "49fe934d608f2710680e514b08bc3da73953eddec5a36cfd0554ce18b75e10a9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "delete_merged_branch",
+          "is_test": false
+        },
+        {
+          "id": "L1546:restore_branch",
+          "name": "restore_branch",
+          "line": 1546,
+          "end_line": 1561,
+          "has_body": true,
+          "signature": "pub(crate) fn restore_branch(r: &Repo, deleted: &DeletedBranch) -> IdeResult<()>",
+          "body_sha256": "c40d6e00260416cf7367228b69e87499f94f90c9aa448989b3ec2b7485f38394",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "restore_branch",
+          "is_test": false
+        },
+        {
+          "id": "L1564:rename_branch",
+          "name": "rename_branch",
+          "line": 1564,
+          "end_line": 1588,
+          "has_body": true,
+          "signature": "pub(crate) fn rename_branch(r: &Repo, from: &str, to: &str, unset_upstream: bool) -> IdeResult<()>",
+          "body_sha256": "f1d1e7b747890ffbed4a2781e106ade7a0caf5a5ebf0d8b6d458757e08cc42d8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "rename_branch",
+          "is_test": false
+        },
+        {
+          "id": "L1590:check_rev",
+          "name": "check_rev",
+          "line": 1590,
+          "end_line": 1596,
+          "has_body": true,
+          "signature": "fn check_rev(rev: &str) -> IdeResult<&str>",
+          "body_sha256": "7fd93bd05b758dcdb115f0e085e39a98e172ff21fc8f2fe2e48c262c5a2f1365",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "check_rev",
+          "is_test": false
+        },
+        {
+          "id": "L1601:unambiguous_branch_name",
+          "name": "unambiguous_branch_name",
+          "line": 1601,
+          "end_line": 1611,
+          "has_body": true,
+          "signature": "pub(crate) fn unambiguous_branch_name<'a>(r: &Repo, rev: &'a str) -> &'a str",
+          "body_sha256": "0f896e70dd413a9fa4653adcadc3a4ab716d274ef906514496a22d867606d6df",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "unambiguous_branch_name",
+          "is_test": false
+        },
+        {
+          "id": "L1614:merge",
+          "name": "merge",
+          "line": 1614,
+          "end_line": 1619,
+          "has_body": true,
+          "signature": "pub(crate) fn merge(r: &Repo, branch: &str) -> IdeResult<()>",
+          "body_sha256": "297a8f2d839bc401a0702bca15e091269dfbf8ea1f8ce2cb548dbd128da41d55",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "merge",
+          "is_test": false
+        },
+        {
+          "id": "L1621:merge_attempt",
+          "name": "merge_attempt",
+          "line": 1621,
+          "end_line": 1672,
+          "has_body": true,
+          "signature": "pub(crate) fn merge_attempt(r: &Repo, args: &[&str], options: &MergeOptions, smart: bool) -> IdeResult<MergeOutcome>",
+          "body_sha256": "a8f4de65b01c1da7d6f683d31876a70b8f189037e0decf1ea29f1bd24448b2e3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "merge_attempt",
+          "is_test": false
+        },
+        {
+          "id": "L1674:merge_overwritten_files",
+          "name": "merge_overwritten_files",
+          "line": 1674,
+          "end_line": 1689,
+          "has_body": true,
+          "signature": "fn merge_overwritten_files(r: &Repo, stderr: &str) -> IdeResult<Option<Vec<String>>>",
+          "body_sha256": "ae57cee7be21fad8c1f661a60a61354a25a3c0275534d3290a2d30a0de4a1cff",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "merge_overwritten_files",
+          "is_test": false
+        },
+        {
+          "id": "L1691:rebase",
+          "name": "rebase",
+          "line": 1691,
+          "end_line": 1696,
+          "has_body": true,
+          "signature": "pub(crate) fn rebase(r: &Repo, onto: &str) -> IdeResult<()>",
+          "body_sha256": "9e971e15205c268c97155599f4345d81ce4429fc275994ec9d43360a9c0eb5af",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "rebase",
+          "is_test": false
+        },
+        {
+          "id": "L1698:rebase_branch",
+          "name": "rebase_branch",
+          "line": 1698,
+          "end_line": 1727,
+          "has_body": true,
+          "signature": "pub(crate) fn rebase_branch(\n    r: &Repo,\n    plan: &BranchRebasePlan,\n    cancel: &CancellationToken,\n    out: &dyn Fn(String),\n) -> IdeResult<HistoryTip>",
+          "body_sha256": "ff2ae55576a636afd954864090539935529fb01c31ed829cf76258ada392b34f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "rebase_branch",
+          "is_test": false
+        },
+        {
+          "id": "L1729:completed_rebase",
+          "name": "completed_rebase",
+          "line": 1729,
+          "end_line": 1740,
+          "has_body": true,
+          "signature": "fn completed_rebase(r: &Repo, expected: Option<&str>) -> IdeResult<HistoryTip>",
+          "body_sha256": "a36f6a84cefe78d9a0d3d5b4802731534347e01e87d5fb47cd7dc9634ed0e829",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "completed_rebase",
+          "is_test": false
+        },
+        {
+          "id": "L1742:checkout_rebase",
+          "name": "checkout_rebase",
+          "line": 1742,
+          "end_line": 1779,
+          "has_body": true,
+          "signature": "pub(crate) fn checkout_rebase(\n    r: &Repo,\n    plan: &CheckoutRebasePlan,\n    cancel: &CancellationToken,\n    out: &dyn Fn(String),\n) -> IdeResult<HistoryTip>",
+          "body_sha256": "6fc0b0b2f03f14c708dac207a4ab10291ccfeee38df674944c53499c51a69b82",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "checkout_rebase",
+          "is_test": false
+        },
+        {
+          "id": "L1781:check_checkout_rebase_refs",
+          "name": "check_checkout_rebase_refs",
+          "line": 1781,
+          "end_line": 1808,
+          "has_body": true,
+          "signature": "fn check_checkout_rebase_refs(r: &Repo, plan: &CheckoutRebasePlan, branch: &str) -> IdeResult<()>",
+          "body_sha256": "6362a14bf1a924c837706de519f213d08cfaf5fec737458161fdcec8c14e104b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "check_checkout_rebase_refs",
+          "is_test": false
+        },
+        {
+          "id": "L1810:stash_push",
+          "name": "stash_push",
+          "line": 1810,
+          "end_line": 1836,
+          "has_body": true,
+          "signature": "pub(crate) fn stash_push(\n    r: &Repo,\n    message: Option<&str>,\n    include_untracked: bool,\n    keep_index: bool,\n    paths: &[PathBuf],\n) -> IdeResult<()>",
+          "body_sha256": "bbca114a97edfe73c005d3286244a1a7ac2da856acd4881f97e22b7cd5396c60",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "stash_push",
+          "is_test": false
+        },
+        {
+          "id": "L1838:stash_apply",
+          "name": "stash_apply",
+          "line": 1838,
+          "end_line": 1850,
+          "has_body": true,
+          "signature": "pub(crate) fn stash_apply(\n    r: &Repo,\n    spec: &str,\n    pop: bool,\n    reinstate_index: bool,\n) -> IdeResult<crate::StashApplyOutcome>",
+          "body_sha256": "b5306e60796d3f62b89b2360d77bea838433392a1bb1b60e7480dd6825869f93",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "stash_apply",
+          "is_test": false
+        },
+        {
+          "id": "L1852:stash_branch",
+          "name": "stash_branch",
+          "line": 1852,
+          "end_line": 1861,
+          "has_body": true,
+          "signature": "pub(crate) fn stash_branch(r: &Repo, spec: &str, branch: &str) -> IdeResult<crate::StashApplyOutcome>",
+          "body_sha256": "37119a9219d39bd33a48b57566eac18340b8fc56338824c840c4d8cb8816391b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "stash_branch",
+          "is_test": false
+        },
+        {
+          "id": "L1863:stash_drop",
+          "name": "stash_drop",
+          "line": 1863,
+          "end_line": 1866,
+          "has_body": true,
+          "signature": "pub(crate) fn stash_drop(r: &Repo, index: u32) -> IdeResult<()>",
+          "body_sha256": "c9c1edc005a5188fce941551823ce02d2ece0d7d2816a4431b9573a8ed80e625",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "stash_drop",
+          "is_test": false
+        },
+        {
+          "id": "L1869:lock_stashes",
+          "name": "lock_stashes",
+          "line": 1869,
+          "end_line": 1879,
+          "has_body": true,
+          "signature": "pub(crate) fn lock_stashes(r: &Repo) -> IdeResult<std::fs::File>",
+          "body_sha256": "74c45e00da306a6688ad0fcf0828c1347657769a03cc2bc605fd691833792aeb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "lock_stashes",
+          "is_test": false
+        },
+        {
+          "id": "L1881:selected_stash_index",
+          "name": "selected_stash_index",
+          "line": 1881,
+          "end_line": 1889,
+          "has_body": true,
+          "signature": "pub(crate) fn selected_stash_index(r: &Repo, selected: &crate::Stash) -> IdeResult<Option<u32>>",
+          "body_sha256": "117a5b8e90051c4ed566283b77b45ce3b25a1cb626d7166aaadb00f1b09a6922",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "selected_stash_index",
+          "is_test": false
+        },
+        {
+          "id": "L1891:require_stash_index",
+          "name": "require_stash_index",
+          "line": 1891,
+          "end_line": 1893,
+          "has_body": true,
+          "signature": "fn require_stash_index(r: &Repo, stash: &crate::Stash) -> IdeResult<u32>",
+          "body_sha256": "009853da025e38d4fcb5526c419dbb4a929fdd1fb0b36df2a6c3264cb13cd433",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "require_stash_index",
+          "is_test": false
+        },
+        {
+          "id": "L1895:drop_selected_stash",
+          "name": "drop_selected_stash",
+          "line": 1895,
+          "end_line": 1900,
+          "has_body": true,
+          "signature": "pub(crate) fn drop_selected_stash(r: &Repo, stash: &crate::Stash) -> IdeResult<u32>",
+          "body_sha256": "682b366a81256dd918d43db3a0db89f9a81fc8a539549bd13cc7d26b92c43544",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "drop_selected_stash",
+          "is_test": false
+        },
+        {
+          "id": "L1902:drop_restored_stash",
+          "name": "drop_restored_stash",
+          "line": 1902,
+          "end_line": 1912,
+          "has_body": true,
+          "signature": "pub(crate) fn drop_restored_stash(r: &Repo, stash: &crate::Stash) -> IdeResult<()>",
+          "body_sha256": "6192a98bb0bf8e9ac5e923cf2eb93929c68dd16aebee1c8fdae7444496b81bfb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "drop_restored_stash",
+          "is_test": false
+        },
+        {
+          "id": "L1914:unstash_selected",
+          "name": "unstash_selected",
+          "line": 1914,
+          "end_line": 1933,
+          "has_body": true,
+          "signature": "pub(crate) fn unstash_selected(\n    r: &Repo,\n    stash: &crate::Stash,\n    pop: bool,\n    reinstate_index: bool,\n    branch: Option<&str>,\n) -> IdeResult<crate::StashApplyResult>",
+          "body_sha256": "49fdc3e6545023a0eab08754c10f125bc2f3ab7af0b6a9d620d72cc7e4992d6e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "unstash_selected",
+          "is_test": false
+        },
+        {
+          "id": "L1935:delete_remote_branch",
+          "name": "delete_remote_branch",
+          "line": 1935,
+          "end_line": 1963,
+          "has_body": true,
+          "signature": "pub(crate) fn delete_remote_branch(\n    r: &Repo,\n    branch: &str,\n    cancel: &CancellationToken,\n    on_output: &dyn Fn(String),\n) -> IdeResult<()>",
+          "body_sha256": "08ce42f506f488de661178a000b28af4c2b13b05ad57f691a40d356cb484dbf0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "delete_remote_branch",
+          "is_test": false
+        },
+        {
+          "id": "L1965:push",
+          "name": "push",
+          "line": 1965,
+          "end_line": 2017,
+          "has_body": true,
+          "signature": "pub(crate) fn push(\n    r: &Repo,\n    o: crate::PushOptions,\n    cancel: &CancellationToken,\n    on_output: &dyn Fn(String),\n) -> IdeResult<PushReport>",
+          "body_sha256": "788694256395ea228eadfd06c2c2a676f81693dfdbd9605b569e2229ecfe0e5b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "push",
+          "is_test": false
+        },
+        {
+          "id": "L2019:tracked_push_rejection",
+          "name": "tracked_push_rejection",
+          "line": 2019,
+          "end_line": 2060,
+          "has_body": true,
+          "signature": "fn tracked_push_rejection(r: &Repo, remote: &str, error: &IdeError, cancel: &CancellationToken) -> Option<ErrorData>",
+          "body_sha256": "e1c9b0507faa20105fb075b2cf3e02582d87c8ab47aee7847f52005db6f90cf7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "tracked_push_rejection",
+          "is_test": false
+        },
+        {
+          "id": "L2062:push_selected",
+          "name": "push_selected",
+          "line": 2062,
+          "end_line": 2142,
+          "has_body": true,
+          "signature": "pub(crate) fn push_selected(\n    r: &Repo,\n    selection: &crate::PushSelection,\n    inspected: Option<&crate::PushInspection>,\n    options: crate::PushOptions,\n    cancel: &CancellationToken,\n    out: &dyn Fn(String),\n) -> IdeResult<PushReport>",
+          "body_sha256": "9bfd3046100b45ddf19906058259032a7e6683571504c0b88dd921f593a7afd9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "push_selected",
+          "is_test": false
+        },
+        {
+          "id": "L2144:push_divergence",
+          "name": "push_divergence",
+          "line": 2144,
+          "end_line": 2171,
+          "has_body": true,
+          "signature": "fn push_divergence(\n    r: &Repo,\n    repo: &gix::Repository,\n    source: &str,\n    remote: &str,\n    target: &str,\n    tip: gix::ObjectId,\n    cancel: &CancellationToken,\n) -> Option<PushDivergence>",
+          "body_sha256": "8387051c719c76e6f9d9de30e3410a21a4d6f32b92960679e3268a948ecfde7a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "push_divergence",
+          "is_test": false
+        },
+        {
+          "id": "L2173:force_push_rejected",
+          "name": "force_push_rejected",
+          "line": 2173,
+          "end_line": 2208,
+          "has_body": true,
+          "signature": "pub(crate) fn force_push_rejected(\n    r: &Repo,\n    divergence: &PushDivergence,\n    tags: Option<PushTags>,\n    no_verify: bool,\n    cancel: &CancellationToken,\n    on_output: &dyn Fn(String),\n) -> IdeResult<PushReport>",
+          "body_sha256": "38eb278bd8a31a787adb7e260188a167482cb36be276f25e2729981aa92696b4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "force_push_rejected",
+          "is_test": false
+        },
+        {
+          "id": "L2210:push_tags_arg",
+          "name": "push_tags_arg",
+          "line": 2210,
+          "end_line": 2215,
+          "has_body": true,
+          "signature": "fn push_tags_arg(tags: PushTags) -> &'static str",
+          "body_sha256": "c07520b67824c6c3c6c2de4eb73f5289ff0966fc65b8c45738ab1ffb7f87df57",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "push_tags_arg",
+          "is_test": false
+        },
+        {
+          "id": "L2217:push_all_tags",
+          "name": "push_all_tags",
+          "line": 2217,
+          "end_line": 2239,
+          "has_body": true,
+          "signature": "fn push_all_tags(\n    report: &mut PushReport,\n    r: &Repo,\n    tags: Option<PushTags>,\n    no_verify: bool,\n    cancel: &CancellationToken,\n    on_output: &dyn Fn(String),\n) -> IdeResult<()>",
+          "body_sha256": "3a7e1842c8c20f4eed48cda166c62100195bac80f2276597e9fec386a46ce6a9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "push_all_tags",
+          "is_test": false
+        },
+        {
+          "id": "L2242:force_args",
+          "name": "force_args",
+          "line": 2242,
+          "end_line": 2253,
+          "has_body": true,
+          "signature": "fn force_args(force: bool, force_with_lease: bool, no_verify: bool) -> Vec<String>",
+          "body_sha256": "213d0f83ae489ed21e1de60e50150eb617f7b6237e5d98d42f9d9b9b9d537905",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "force_args",
+          "is_test": false
+        },
+        {
+          "id": "L2255:has_hook",
+          "name": "has_hook",
+          "line": 2255,
+          "end_line": 2269,
+          "has_body": true,
+          "signature": "pub(crate) fn has_hook(r: &Repo, name: &str) -> IdeResult<bool>",
+          "body_sha256": "d99d8c643049696b3dc2940f32884088ced5c3b749279adc35cfa0082e7bd68d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "has_hook",
+          "is_test": false
+        },
+        {
+          "id": "L2272:branch_upstream",
+          "name": "branch_upstream",
+          "line": 2272,
+          "end_line": 2282,
+          "has_body": true,
+          "signature": "pub(crate) fn branch_upstream(r: &Repo, branch: &str) -> Option<(String, String)>",
+          "body_sha256": "16a1a435eb7c6bc8100a0f4dcaa85a7db6382b9574de1c9a1f178bf9dc0554b9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "branch_upstream",
+          "is_test": false
+        },
+        {
+          "id": "L2284:check_local_branch",
+          "name": "check_local_branch",
+          "line": 2284,
+          "end_line": 2289,
+          "has_body": true,
+          "signature": "fn check_local_branch(r: &Repo, branch: &str) -> IdeResult<()>",
+          "body_sha256": "d7fa549980d70a4ff476a9e443a5bc42118bc6fe22e00c22a6e60f94142abbca",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "check_local_branch",
+          "is_test": false
+        },
+        {
+          "id": "L2291:require_checked_out_branch",
+          "name": "require_checked_out_branch",
+          "line": 2291,
+          "end_line": 2297,
+          "has_body": true,
+          "signature": "pub(crate) fn require_checked_out_branch(root: &Path, branch: &str, cancel: &CancellationToken) -> IdeResult<()>",
+          "body_sha256": "0d6bcea019780e15518235bf699cf127f19569e1a5ea64f5def4f86d73d77dac",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "require_checked_out_branch",
+          "is_test": false
+        },
+        {
+          "id": "L2302:push_branch",
+          "name": "push_branch",
+          "line": 2302,
+          "end_line": 2350,
+          "has_body": true,
+          "signature": "pub(crate) fn push_branch(\n    r: &Repo,\n    branch: &str,\n    opts: PushBranchOptions<'_>,\n    cancel: &CancellationToken,\n    on_output: &dyn Fn(String),\n) -> IdeResult<PushReport>",
+          "body_sha256": "5537f693b2c2b13857b5c4f752b8265302a0af1e1354c715faf05adf17287ef7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "push_branch",
+          "is_test": false
+        },
+        {
+          "id": "L2353:update_branches",
+          "name": "update_branches",
+          "line": 2353,
+          "end_line": 2391,
+          "has_body": true,
+          "signature": "pub(crate) fn update_branches(\n    r: &Repo,\n    branches: &[String],\n    tags: FetchTagsMode,\n    cancel: &CancellationToken,\n    on_output: &dyn Fn(String),\n) -> IdeResult<Vec<BranchUpdate>>",
+          "body_sha256": "a1f04b511bc5e08ab1d092a95c82fb0de63be98ef35385f83cc3222c0bf9270d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "update_branches",
+          "is_test": false
+        },
+        {
+          "id": "L2393:fast_forward",
+          "name": "fast_forward",
+          "line": 2393,
+          "end_line": 2456,
+          "has_body": true,
+          "signature": "fn fast_forward(\n    r: &Repo,\n    branch: &str,\n    cancel: &CancellationToken,\n    on_output: &dyn Fn(String),\n) -> IdeResult<(BranchUpdateStatus, Option<String>, Option<IpcPath>)>",
+          "body_sha256": "dcbf8b8e61a6c9301b1d9e967ddbba7556af110eb5e11164c68f1893c57593cb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "fast_forward",
+          "is_test": false
+        },
+        {
+          "id": "L2461:reset_to_upstream",
+          "name": "reset_to_upstream",
+          "line": 2461,
+          "end_line": 2482,
+          "has_body": true,
+          "signature": "pub(crate) fn reset_to_upstream(\n    r: &Repo,\n    tags: FetchTagsMode,\n    cancel: &CancellationToken,\n    on_output: &dyn Fn(String),\n) -> IdeResult<()>",
+          "body_sha256": "2215fea620d08ec1a209feafe9246d5a368837f32183c517310864fa6ba96cc1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "reset_to_upstream",
+          "is_test": false
+        },
+        {
+          "id": "L2484:fetch_for_update",
+          "name": "fetch_for_update",
+          "line": 2484,
+          "end_line": 2495,
+          "has_body": true,
+          "signature": "fn fetch_for_update(\n    r: &Repo,\n    remote: &str,\n    tags: FetchTagsMode,\n    cancel: &CancellationToken,\n    on_output: &dyn Fn(String),\n) -> IdeResult<()>",
+          "body_sha256": "28e0840cdabb6a6f5d9af4fd82c74e8d1a3d2c5d2256350eb5de559c8a6aac5f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "fetch_for_update",
+          "is_test": false
+        },
+        {
+          "id": "L2500:renamed_upstream",
+          "name": "renamed_upstream",
+          "line": 2500,
+          "end_line": 2513,
+          "has_body": true,
+          "signature": "fn renamed_upstream(r: &Repo) -> IdeResult<Option<(String, String)>>",
+          "body_sha256": "8fbe329f7202a9e3bd2dbf0848ef528bbe25103a8a0a17f36cce0693c85ea95a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "renamed_upstream",
+          "is_test": false
+        },
+        {
+          "id": "L2515:push_remote",
+          "name": "push_remote",
+          "line": 2515,
+          "end_line": 2532,
+          "has_body": true,
+          "signature": "fn push_remote(r: &Repo) -> IdeResult<String>",
+          "body_sha256": "f4f86ae19223880ea5a528e932d2da60b738ce5018594d57ec907515c2a3eb96",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "push_remote",
+          "is_test": false
+        },
+        {
+          "id": "L2534:write_index_blob",
+          "name": "write_index_blob",
+          "line": 2534,
+          "end_line": 2546,
+          "has_body": true,
+          "signature": "pub(crate) fn write_index_blob(\n    r: &Repo,\n    rel: &str,\n    bytes: &[u8],\n    env: &[(&str, &std::ffi::OsStr)],\n) -> IdeResult<String>",
+          "body_sha256": "ff806a5f22f454b50039448e87e9ee78d8ab29515bac6cce418fa35b00fb6fca",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "write_index_blob",
+          "is_test": false
+        },
+        {
+          "id": "L2548:stage_hunks",
+          "name": "stage_hunks",
+          "line": 2548,
+          "end_line": 2571,
+          "has_body": true,
+          "signature": "pub(crate) fn stage_hunks(\n    r: &Repo,\n    path: &Path,\n    current: &str,\n    selected: &[usize],\n    encoding: TextEncoding,\n) -> IdeResult<()>",
+          "body_sha256": "c0863c9c175cef85fb1bf5bad84671bad38464ebe96f9d914f2451b094909de3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "stage_hunks",
+          "is_test": false
+        },
+        {
+          "id": "L2574:decode_diff",
+          "name": "decode_diff",
+          "line": 2574,
+          "end_line": 2591,
+          "has_body": true,
+          "signature": "fn decode_diff(bytes: &[u8], encoding: TextEncoding) -> String",
+          "body_sha256": "2940fbb32e47a3bdc8dbebf40f20293a2d8375493df0aa922d37b2a4d51291e2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "decode_diff",
+          "is_test": false
+        },
+        {
+          "id": "L2598:the_worktree_holding_a_branch_is_read_from_each_git_wording",
+          "name": "the_worktree_holding_a_branch_is_read_from_each_git_wording",
+          "line": 2598,
+          "end_line": 2610,
+          "has_body": true,
+          "signature": "#[test]\n    fn the_worktree_holding_a_branch_is_read_from_each_git_wording()",
+          "body_sha256": "560c1abd63b248b721c1bfaa122e7904d64ecc776a254fb87066d42b2a6895ed",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2594
+            }
+          ],
+          "qualified_name": "tests::the_worktree_holding_a_branch_is_read_from_each_git_wording",
+          "is_test": true
+        },
+        {
+          "id": "L2613:a_revision_is_appended_once_keeping_the_list",
+          "name": "a_revision_is_appended_once_keeping_the_list",
+          "line": 2613,
+          "end_line": 2621,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_revision_is_appended_once_keeping_the_list()",
+          "body_sha256": "35feccf1eb3b8d14df7997070020cc646019d9195cd4e32c13980b6ed52de60c",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 2594
+            }
+          ],
+          "qualified_name": "tests::a_revision_is_appended_once_keeping_the_list",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L21:UNCOMMITTED_AUTHOR",
+          "name": "UNCOMMITTED_AUTHOR",
+          "kind": "const",
+          "line": 21,
+          "end_line": 21,
+          "attributes": [],
+          "signature": "const UNCOMMITTED_AUTHOR: &str = \"Not Committed Yet\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "UNCOMMITTED_AUTHOR",
+          "is_test": false
+        },
+        {
+          "id": "L53:BLAME_IGNORE_REVS_FILE",
+          "name": "BLAME_IGNORE_REVS_FILE",
+          "kind": "const",
+          "line": 53,
+          "end_line": 53,
+          "attributes": [],
+          "signature": "pub const BLAME_IGNORE_REVS_FILE: &str = \".git-blame-ignore-revs\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "BLAME_IGNORE_REVS_FILE",
+          "is_test": false
+        },
+        {
+          "id": "L550:TempIndex",
+          "name": "TempIndex",
+          "kind": "struct",
+          "line": 550,
+          "end_line": 550,
+          "attributes": [],
+          "signature": "struct TempIndex(PathBuf)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "TempIndex",
+          "is_test": false
+        },
+        {
+          "id": "L711:CommitFileSource",
+          "name": "CommitFileSource",
+          "kind": "enum",
+          "line": 711,
+          "end_line": 714,
+          "attributes": [],
+          "signature": "enum CommitFileSource<'a>",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "CommitFileSource",
+          "is_test": false
+        },
+        {
+          "id": "L837:NEXT",
+          "name": "NEXT",
+          "kind": "static",
+          "line": 837,
+          "end_line": 837,
+          "attributes": [],
+          "signature": "static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0)",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "pending_changes",
+              "line": 831
+            }
+          ],
+          "qualified_name": "pending_changes::NEXT",
+          "is_test": false
+        },
+        {
+          "id": "L885:PendingChange",
+          "name": "PendingChange",
+          "kind": "struct",
+          "line": 885,
+          "end_line": 895,
+          "attributes": [
+            "[derive(Clone,Debug,PartialEq,Eq)]"
+          ],
+          "signature": "#[derive(Clone, Debug, PartialEq, Eq)]\npub struct PendingChange",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "PendingChange",
+          "is_test": false
+        },
+        {
+          "id": "L969:SwitchPlan",
+          "name": "SwitchPlan",
+          "kind": "enum",
+          "line": 969,
+          "end_line": 983,
+          "attributes": [],
+          "signature": "enum SwitchPlan",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "SwitchPlan",
+          "is_test": false
+        },
+        {
+          "id": "L1121:MARKERS",
+          "name": "MARKERS",
+          "kind": "const",
+          "line": 1121,
+          "end_line": 1122,
+          "attributes": [],
+          "signature": "const MARKERS: [&str; 3] =\n        [\"' is already used by worktree at '\", \"' used by worktree at '\", \"' is already checked out at '\"]",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "branch_of_other_worktree",
+              "line": 1120
+            }
+          ],
+          "qualified_name": "branch_of_other_worktree::MARKERS",
+          "is_test": false
+        },
+        {
+          "id": "L1675:HEADER",
+          "name": "HEADER",
+          "kind": "const",
+          "line": 1675,
+          "end_line": 1675,
+          "attributes": [],
+          "signature": "const HEADER: &str = \"local changes to the following files would be overwritten by merge\"",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "merge_overwritten_files",
+              "line": 1674
+            }
+          ],
+          "qualified_name": "merge_overwritten_files::HEADER",
+          "is_test": false
+        },
+        {
+          "id": "L2594:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 2594,
+          "end_line": 2622,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Operations delegated to the git CLI (all writes, plus blame and textual diffs).",
+          "sha256": "4886e4608a05a0db52b6994985b447c6eaf04f98e754257cc0fa759259b064d2"
+        },
+        {
+          "id": 2,
+          "line": 42,
+          "end_line": 42,
+          "kind": "line",
+          "text": "/// Runs a path-taking git command with literal pathspecs, in as many invocations as",
+          "sha256": "98cac5b65c60485ceb3c4d741290a66b0d875d21ae91d752ffae0ebcfc579bd0"
+        },
+        {
+          "id": 3,
+          "line": 43,
+          "end_line": 43,
+          "kind": "line",
+          "text": "/// the platform's command-line limit needs (a large rollback would otherwise fail with",
+          "sha256": "1dcd65cc7d4db62b0166758a4670e678388a3ed73b196617776845f8699da9de"
+        },
+        {
+          "id": 4,
+          "line": 44,
+          "end_line": 44,
+          "kind": "line",
+          "text": "/// `os error 206` on Windows).",
+          "sha256": "d2f345cc756359a2584c536644043b8266c3e3d26d325a57ebf8989eeb18be63"
+        },
+        {
+          "id": 5,
+          "line": 52,
+          "end_line": 52,
+          "kind": "line",
+          "text": "/// The annotate ignore list at the worktree root: git's conventional `blame.ignoreRevsFile`.",
+          "sha256": "4c0b6f224470ff17cf6fdf1d1003dff00479b0530f97194333820daaed515028"
+        },
+        {
+          "id": 6,
+          "line": 55,
+          "end_line": 55,
+          "kind": "line",
+          "text": "/// The file `blame.ignoreRevsFile` names, resolved from the worktree root as git does (it may not",
+          "sha256": "a961d67bdaa3c8b8c0d89fce1e81d3e254dfabf1058ae005e300defe129811f7"
+        },
+        {
+          "id": 7,
+          "line": 56,
+          "end_line": 56,
+          "kind": "line",
+          "text": "/// exist). The value comes from the gitoxide config snapshot, which Restricted Mode still parses,",
+          "sha256": "4d9801d6c425d5df0419b4f30008dc133c21b01c0b456581f257061389c50eca"
+        },
+        {
+          "id": 8,
+          "line": 57,
+          "end_line": 57,
+          "kind": "line",
+          "text": "/// so resolving it starts no program.",
+          "sha256": "d332829b625b037547a8e48459de5c7c0c97bb93f1089e9d6c3b818d33797bbc"
+        },
+        {
+          "id": 9,
+          "line": 70,
+          "end_line": 70,
+          "kind": "line",
+          "text": "/// Arguments for the file `blame.ignoreRevsFile` names, which git does not accept as an",
+          "sha256": "45de722e4d7f6478e57ce1da54a8b25d853c8e6e40c048b00c5ae706ee5d3567"
+        },
+        {
+          "id": 10,
+          "line": 71,
+          "end_line": 71,
+          "kind": "line",
+          "text": "/// absent file: with a value configured but missing from disk, `--no-ignore-revs-file`",
+          "sha256": "25a7a5a47f2f39f75a28683c58977b9d54dec9c47535834e6d89d7214501a497"
+        },
+        {
+          "id": 11,
+          "line": 72,
+          "end_line": 72,
+          "kind": "line",
+          "text": "/// clears it so annotate still works.",
+          "sha256": "6e823e3384423e446fe84fab0992b65d424bbd8c1c8cc9f6262e9a99f280609a"
+        },
+        {
+          "id": 12,
+          "line": 81,
+          "end_line": 81,
+          "kind": "line",
+          "text": "/// `existing` (an ignore list's text) with `commit` appended: lines keep their text and order, a",
+          "sha256": "9d4774a7f263fda4329de0c48144f7a84c2d41823082ce49725670d2f7ccd33f"
+        },
+        {
+          "id": 13,
+          "line": 82,
+          "end_line": 82,
+          "kind": "line",
+          "text": "/// listed commit isn't repeated, and the result ends with a newline in the list's line ending.",
+          "sha256": "635a9529c9ff20ed890de19561c6e2eda5bb4d17824e74daf7adcdc0424a91c8"
+        },
+        {
+          "id": 14,
+          "line": 93,
+          "end_line": 93,
+          "kind": "line",
+          "text": "/// Adds `commit` to the list `blame.ignoreRevsFile` names; with none configured, to",
+          "sha256": "74ffba02cebec419fe57bc273fadaede2bef957ee0219ab0900311ab18bea218"
+        },
+        {
+          "id": 15,
+          "line": 94,
+          "end_line": 94,
+          "kind": "line",
+          "text": "/// `.git-blame-ignore-revs` at the worktree root, which the local config then names.",
+          "sha256": "7dc6fde7e81e5b147f3f4c1ed463178b53c31548e2f2dad9e24c4af12368534f"
+        },
+        {
+          "id": 16,
+          "line": 177,
+          "end_line": 177,
+          "kind": "line",
+          "text": "// Restricted blame reads committed blobs only. Feeding working-tree bytes to",
+          "sha256": "7feaa3fdaa874193b49bbf1740febca84ce8b00e7506a5888f9609e8dcd5e5a3"
+        },
+        {
+          "id": 17,
+          "line": 178,
+          "end_line": 178,
+          "kind": "line",
+          "text": "// Git's --contents path would run configured clean filters, so it blames the",
+          "sha256": "21e6a78d017154fc530fdc41e9d587dd1ac134b524298f37c2f22bda683d67c8"
+        },
+        {
+          "id": 18,
+          "line": 179,
+          "end_line": 179,
+          "kind": "line",
+          "text": "// revision plain. Git learned to combine `--contents` with a revision in 2.41;",
+          "sha256": "42b9a890633074e5e4d2c5eac72875aed01dbb11adb29b4c8f5f47176ba7c01a"
+        },
+        {
+          "id": 19,
+          "line": 180,
+          "end_line": 180,
+          "kind": "line",
+          "text": "// older releases reject the pair (`fatal: cannot use --contents with final",
+          "sha256": "e2c4a44a5c61d51d168981039a0faa98b0761a8bddcabe9413a41f483d043155"
+        },
+        {
+          "id": 20,
+          "line": 181,
+          "end_line": 181,
+          "kind": "line",
+          "text": "// commit object name`) and take the same plain path — the edited lines are",
+          "sha256": "3907870e7ca93de013960a8552e8d0bf774413aca40f3978fe8089e8a7523c6c"
+        },
+        {
+          "id": 21,
+          "line": 182,
+          "end_line": 182,
+          "kind": "line",
+          "text": "// marked uncommitted below either way (issue #755).",
+          "sha256": "c60534cfc4da85a2c25a6654d760656a51bacac5e808d46fcbff17f2a5818e98"
+        },
+        {
+          "id": 22,
+          "line": 216,
+          "end_line": 216,
+          "kind": "line",
+          "text": "// Defensive: always exactly one entry per line.",
+          "sha256": "dfca15d3c6487dbf3dbf8dd696953344df6b5ad28e3945e4e616c7258cf8765d"
+        },
+        {
+          "id": 23,
+          "line": 315,
+          "end_line": 315,
+          "kind": "line",
+          "text": "// Untracked: show the whole file as added.",
+          "sha256": "cdb2e9323892e18f07f0346285fb63d7a402bb541b0c2fc7546423bb76d40f5b"
+        },
+        {
+          "id": 24,
+          "line": 346,
+          "end_line": 346,
+          "kind": "line",
+          "text": "// An intent-to-add entry stands in for an absent file, even though Git gives it an empty blob.",
+          "sha256": "e4b8b67357e64be88ebfe5c7436afe8a52ab2a793fd3add216678bfe03112b3a"
+        },
+        {
+          "id": 25,
+          "line": 385,
+          "end_line": 385,
+          "kind": "line",
+          "text": "/// Paths with unresolved conflicts (index stages 1–3).",
+          "sha256": "1a2a3a75fa16729325d0ec479c883a794f0c0d887b9e4d2b379fdca54b9b01da"
+        },
+        {
+          "id": 26,
+          "line": 395,
+          "end_line": 395,
+          "kind": "line",
+          "text": "/// Rolls conflicted files back to HEAD (index and working tree), which also resolves",
+          "sha256": "b79e1528e12fe8adc485f70684df181b584f8edd83f45aac37b55f9d6413fc80"
+        },
+        {
+          "id": 27,
+          "line": 396,
+          "end_line": 396,
+          "kind": "line",
+          "text": "/// them; files absent from HEAD (added by the other side) are removed.",
+          "sha256": "c2e4e432fcdbde450a2aefed183dea5c24eeb74397c1553f0edfcc22a5610cec"
+        },
+        {
+          "id": 28,
+          "line": 432,
+          "end_line": 432,
+          "kind": "line",
+          "text": "// `git restore --worktree` refuses unmerged paths: roll those back to HEAD first.",
+          "sha256": "3be8c00f0aeeadddc00beff45ed478daf95bb979c8d69c0466b4460685d0b1dd"
+        },
+        {
+          "id": 29,
+          "line": 461,
+          "end_line": 461,
+          "kind": "line",
+          "text": "// A plain restore leaves a submodule alone. This one checks out the commit the index",
+          "sha256": "7212b101699a2058ee3461f4b819e5e530e7d1e4f77554242bfa666fad3cb2cc"
+        },
+        {
+          "id": 30,
+          "line": 462,
+          "end_line": 462,
+          "kind": "line",
+          "text": "// records there and restores its tracked files, keeping its untracked ones.",
+          "sha256": "1af715dabdb5ca62d1af3ab3dee6f699360d46c750521c87458cb706e67daa19"
+        },
+        {
+          "id": 31,
+          "line": 467,
+          "end_line": 467,
+          "kind": "line",
+          "text": "// `git clean` keeps ignored files and refuses paths outside the worktree.",
+          "sha256": "d46846142f71305e5459ab165d0f1be7730d749fac83b2e6f286e0044aa65487"
+        },
+        {
+          "id": 32,
+          "line": 469,
+          "end_line": 469,
+          "kind": "line",
+          "text": "// An explicitly named untracked file that clean skipped (e.g. ignored) is still removed.",
+          "sha256": "8e3323ad9049f6badd3b943a41f0e97653b64893f8c3593ec526e3fed208d11b"
+        },
+        {
+          "id": 33,
+          "line": 543,
+          "end_line": 543,
+          "kind": "line",
+          "text": "// A commit concluding a merge brings back the local changes put aside for it.",
+          "sha256": "ba884e376aa9a2cca1a4bdeec1d22065b679ac8a83d96105b61ad587f0537052"
+        },
+        {
+          "id": 34,
+          "line": 549,
+          "end_line": 549,
+          "kind": "line",
+          "text": "/// Removes the temporary index however the partial commit ends.",
+          "sha256": "d90be6b4735a7611232305f78fe7533e40ef8bebc5e3a4c2cd3dfef9dfa4fd73"
+        },
+        {
+          "id": 35,
+          "line": 559,
+          "end_line": 559,
+          "kind": "line",
+          "text": "/// Whether `options` commit something else than the index as it is.",
+          "sha256": "627b75ac7c0c408bf8e2929d3d21da6ef16006e2c04cfcc01482ca19520994d0"
+        },
+        {
+          "id": 36,
+          "line": 564,
+          "end_line": 564,
+          "kind": "line",
+          "text": "/// Commits a selection of the changes through a copy of the index (`GIT_INDEX_FILE`):",
+          "sha256": "cef9d0d215c66e363ef8fa22d222f626f492f6fedc0e77630c84e14d1997d05f"
+        },
+        {
+          "id": 37,
+          "line": 565,
+          "end_line": 565,
+          "kind": "line",
+          "text": "/// see [`select_into`]. The working tree and the user's index are left alone",
+          "sha256": "d7a71a0db81bc669ef368da50127e2b64656facca53c1980ffa34b7d6d55a66a"
+        },
+        {
+          "id": 38,
+          "line": 566,
+          "end_line": 566,
+          "kind": "line",
+          "text": "/// except that the committed files' entries end up matching the new commit, so changes",
+          "sha256": "d90621197278d48589a835ca0bb4d2b935a74bfc56828d7af41e6b71abe99b4b"
+        },
+        {
+          "id": 39,
+          "line": 567,
+          "end_line": 567,
+          "kind": "line",
+          "text": "/// left out keep their staged state.",
+          "sha256": "628a0f8df01821ebb1785bd60fc7626d4ba74464c3aff9cd068cce6e98f0d84c"
+        },
+        {
+          "id": 40,
+          "line": 579,
+          "end_line": 579,
+          "kind": "line",
+          "text": "// The user's index still holds the partial files' previous entries: align them with",
+          "sha256": "5572d658a921c276147f5a5d3100b65f39b6ffd049beac0313b1e13692779117"
+        },
+        {
+          "id": 41,
+          "line": 580,
+          "end_line": 580,
+          "kind": "line",
+          "text": "// the commit so the remaining changes show as unstaged, nothing as staged.",
+          "sha256": "bca30c3bccf11fa46b9c8e741adb6de43292251e1bb8e4f32cc9c525da25c29b"
+        },
+        {
+          "id": 42,
+          "line": 584,
+          "end_line": 584,
+          "kind": "line",
+          "text": "/// Fills `tmp`, a copy of the index, with what a commit of `options` holds: `exclude`",
+          "sha256": "4d838e683d2ef96211250893418d60e8e147568e3c5899e2ecc74b4eef0df5b4"
+        },
+        {
+          "id": 43,
+          "line": 585,
+          "end_line": 585,
+          "kind": "line",
+          "text": "/// goes back to HEAD, `stage` takes its working-tree content and `partial` only the",
+          "sha256": "3b1d2b15e911ded6e144bdd16153f28d5f0d1aab44a9413ea5a2aa7a135f1493"
+        },
+        {
+          "id": 44,
+          "line": 586,
+          "end_line": 586,
+          "kind": "line",
+          "text": "/// chosen hunks. Returns the root-relative paths of `stage` and `partial`.",
+          "sha256": "86b01c268328515d98d5fb2b43cf7dad9ddf1575c4e783bea7617c692f388da8"
+        },
+        {
+          "id": 45,
+          "line": 600,
+          "end_line": 600,
+          "kind": "line",
+          "text": "// Git uses the index timestamp to decide which same-size files need a content check.",
+          "sha256": "be3df4f24a9b442ebc1554ae9ba0126e1353362680e2c7fd38bc1de2b7640ad6"
+        },
+        {
+          "id": 46,
+          "line": 716,
+          "end_line": 716,
+          "kind": "line",
+          "text": "/// Overrides for files whose selected content comes from outside the index.",
+          "sha256": "a94705dd4d2146757af7830e8bd922fe7bcd9ffe4f24af620646a5ccce6e68aa"
+        },
+        {
+          "id": 47,
+          "line": 735,
+          "end_line": 735,
+          "kind": "line",
+          "text": "// Git converts CRLF on commit for `input` and for every spelling of a true boolean.",
+          "sha256": "1b86507d1e2ca19ac1fe4201ca9fcc8f79c38801763f36d1b9394ae540446400"
+        },
+        {
+          "id": 48,
+          "line": 827,
+          "end_line": 827,
+          "kind": "line",
+          "text": "/// The changes a commit of `options` would make, as `git diff` reports them (renames",
+          "sha256": "d3c6cc6ea06847adc4b606a6c7eee49efc6eb997fa13969ca0810bde6ca6450f"
+        },
+        {
+          "id": 49,
+          "line": 828,
+          "end_line": 828,
+          "kind": "line",
+          "text": "/// detected), from HEAD (an empty tree without one). Nothing is committed and the",
+          "sha256": "af61f5f367139478604b31ef23aa46812ce1c80dffd6667e9518e909b6be4325"
+        },
+        {
+          "id": 50,
+          "line": 829,
+          "end_line": 829,
+          "kind": "line",
+          "text": "/// working tree and the index are left alone: a selection is made in a copy of the",
+          "sha256": "9a3355cf95c75a93b63026d463396677e4bb5d92fce28b717971fd7174f890cd"
+        },
+        {
+          "id": 51,
+          "line": 830,
+          "end_line": 830,
+          "kind": "line",
+          "text": "/// index. Patches stop growing at `max_bytes` in all.",
+          "sha256": "c10284b96f033e1064d1bc47cce0f8d3e368b3deed9a0969ae938e6609a7c83f"
+        },
+        {
+          "id": 52,
+          "line": 847,
+          "end_line": 847,
+          "kind": "line",
+          "text": "// `--cached` compares with HEAD, or with an empty tree on an unborn branch.",
+          "sha256": "f94860d8373ce57815a0fd8bfe67be5b3c2ba4678cbb58deaf443488d2a0cdff"
+        },
+        {
+          "id": 53,
+          "line": 870,
+          "end_line": 870,
+          "kind": "line",
+          "text": "// Whole lines only, at a character boundary.",
+          "sha256": "2c7bdac63a2abf172091cafb18b9fb45e7a96812d1ddd07359afe7ba334b80dc"
+        },
+        {
+          "id": 54,
+          "line": 883,
+          "end_line": 883,
+          "kind": "line",
+          "text": "/// A file a pending commit changes ([`Repo::pending_changes`]).",
+          "sha256": "08a90e8ddbda542fee6a4aef7ca18013ed1c8406c6d161e418de3aa3f9f33722"
+        },
+        {
+          "id": 55,
+          "line": 887,
+          "end_line": 887,
+          "kind": "line",
+          "text": "/// The path before a rename or copy.",
+          "sha256": "2d776a2a4d9ad80ae6b02cc24bbf5797432649bf0b9337b801796feab9b52616"
+        },
+        {
+          "id": 56,
+          "line": 889,
+          "end_line": 889,
+          "kind": "line",
+          "text": "/// `added`, `modified`, `deleted`, `renamed`, `copied` or `type-changed`.",
+          "sha256": "de53bd4105fdd1e1431c9343e4221306a66218445550f79b690064cb32162406"
+        },
+        {
+          "id": 57,
+          "line": 891,
+          "end_line": 891,
+          "kind": "line",
+          "text": "/// Its section of the unified diff; `None` for binary content.",
+          "sha256": "ae4b50f1bc8f33f7d2cce0b31024b7f06374a52c18dd05fc5b590b736042efa5"
+        },
+        {
+          "id": 58,
+          "line": 893,
+          "end_line": 893,
+          "kind": "line",
+          "text": "/// `diff` was cut at the size limit.",
+          "sha256": "040b94a6fbf1d7f4d3f31f7142744b5554701a38d0b63b9cea8d19841e209a88"
+        },
+        {
+          "id": 59,
+          "line": 897,
+          "end_line": 897,
+          "kind": "line",
+          "text": "/// `git diff --name-status -z`: `M\\0path\\0`, `R100\\0old\\0new\\0`.",
+          "sha256": "bad5858ffbf199015d01f4c50e7d800a45b45882fe2cbcebdfdcb11379cd5cec"
+        },
+        {
+          "id": 60,
+          "line": 920,
+          "end_line": 920,
+          "kind": "line",
+          "text": "/// The per-file sections of a patch, each starting at its `diff --git` line.",
+          "sha256": "e2773926566fe301b64d1c6da11dcade7f21fa0d131451105ee2819c054f94a1"
+        },
+        {
+          "id": 61,
+          "line": 963,
+          "end_line": 963,
+          "kind": "line",
+          "text": "// A tag or commit: detached HEAD.",
+          "sha256": "ff27e299ef49c5365472d64746edc5e42f86ba48b0a7b97a8f4a3811c8ecec23"
+        },
+        {
+          "id": 62,
+          "line": 968,
+          "end_line": 968,
+          "kind": "line",
+          "text": "/// What a checkout of `branch` runs.",
+          "sha256": "3a3f54f9f4703d9aaea725027b51e2efe14909c6db0cf025ba251a8951e5e874"
+        },
+        {
+          "id": 63,
+          "line": 974,
+          "end_line": 974,
+          "kind": "line",
+          "text": "/// `git rebase <remote> <local>`.",
+          "sha256": "8c63b950df4962a692383577371edb77b9c4f75cf6d3bd71fd85983f33a7e7ea"
+        },
+        {
+          "id": 64,
+          "line": 995,
+          "end_line": 995,
+          "kind": "line",
+          "text": "// Revision expressions such as `HEAD~1` are not branch names.",
+          "sha256": "04742aea92bcf2542c99b6bd024d68d0e8b729bc3f28747a42ad73dd70517d65"
+        },
+        {
+          "id": 65,
+          "line": 1021,
+          "end_line": 1021,
+          "kind": "line",
+          "text": "// A local namesake with its own commits needs the user's choice.",
+          "sha256": "0e5fa5047871b2e713f6d1153e187bdd8e943d7116a702a5a9e536d334748d42"
+        },
+        {
+          "id": 66,
+          "line": 1054,
+          "end_line": 1054,
+          "kind": "line",
+          "text": "// The dry run leaves the index and worktree alone, but reports only the first failure.",
+          "sha256": "8b129533765a702f804d625317b9cc60c0d4da2fab9e08189e17245e57d4785a"
+        },
+        {
+          "id": 67,
+          "line": 1073,
+          "end_line": 1073,
+          "kind": "line",
+          "text": "// A three-way merge can also refuse staged edits even on paths unchanged by the incoming branch.",
+          "sha256": "8c78941ba63132cf74511dc0953cd418bf43e2a25184eb6d51af97ab54cd553e"
+        },
+        {
+          "id": 68,
+          "line": 1101,
+          "end_line": 1101,
+          "kind": "line",
+          "text": "/// Files git refuses to overwrite with local changes, from its error message.",
+          "sha256": "89b92d8c7ebbb557ec83e5e45be9b3ff7faf73b5cecb404f1f5a7f7420cdaf8b"
+        },
+        {
+          "id": 69,
+          "line": 1106,
+          "end_line": 1106,
+          "kind": "line",
+          "text": "/// Untracked files git refuses to lose, from its error message: they would be *removed*",
+          "sha256": "5e869412b2837c404508e85dab689889891be666beaafc1064c59b54e99f1324"
+        },
+        {
+          "id": 70,
+          "line": 1107,
+          "end_line": 1107,
+          "kind": "line",
+          "text": "/// by the checkout (tracked here, absent from the target) or *overwritten* by it (present",
+          "sha256": "2f6671e3bae6a61aae129bbcd5ce8be87398ab91cea9abed75efbd20a628b30f"
+        },
+        {
+          "id": 71,
+          "line": 1108,
+          "end_line": 1108,
+          "kind": "line",
+          "text": "/// in the target). Returns the files and whether they would be removed.",
+          "sha256": "ab86f37ffb89b6889dba41bbae09d93f5adc9e94bfab349cb6f388251671b6c5"
+        },
+        {
+          "id": 72,
+          "line": 1116,
+          "end_line": 1116,
+          "kind": "line",
+          "text": "/// The branch git refused to check out or update because another worktree has it, from",
+          "sha256": "2bb3b2c1c2f3edbaee72d13309ada888aa67fd8496b22c0a537d2ebcca749930"
+        },
+        {
+          "id": 73,
+          "line": 1117,
+          "end_line": 1117,
+          "kind": "line",
+          "text": "/// its error message: a switch says `'<branch>' is already used by worktree at '<path>'`,",
+          "sha256": "ef44a642d30165d5533a7e04b928439c10d805870c1667720cb82d497d1e4a6a"
+        },
+        {
+          "id": 74,
+          "line": 1118,
+          "end_line": 1118,
+          "kind": "line",
+          "text": "/// a forced update says `cannot force update the branch '<branch>' used by worktree at",
+          "sha256": "b8e8cfc542902d0f49e3a9ae7f6940bf9dbf8eb77926184a0f144c016a2fd256"
+        },
+        {
+          "id": 75,
+          "line": 1119,
+          "end_line": 1119,
+          "kind": "line",
+          "text": "/// '<path>'`; git before 2.42 says `'<branch>' is already checked out at '<path>'`.",
+          "sha256": "0422b650f31992780889134b88569fde9efa14a24dced241c7daac4ebdf4a3a4"
+        },
+        {
+          "id": 76,
+          "line": 1213,
+          "end_line": 1213,
+          "kind": "line",
+          "text": "/// Creates `name` at `start` (default HEAD); a remote-tracking start point is tracked.",
+          "sha256": "da72972b43cbae575bffb2909e408e5c2c38bfb6462cf8932c392187fd3409e6"
+        },
+        {
+          "id": 77,
+          "line": 1319,
+          "end_line": 1319,
+          "kind": "line",
+          "text": "// Git checks all worktrees and clears the tracking config it may have added.",
+          "sha256": "31b8b364a7382c9e34d75edf25a0f7e8c9ec816708b2be9e93f1ebb01f88d296"
+        },
+        {
+          "id": 78,
+          "line": 1327,
+          "end_line": 1327,
+          "kind": "line",
+          "text": "/// Whether `start` is a remote-tracking branch with another name than the new branch",
+          "sha256": "c15848ffb2a6d15fd805627acef1ab43c570724412a590a9f1982d21230b9a6b"
+        },
+        {
+          "id": 79,
+          "line": 1328,
+          "end_line": 1328,
+          "kind": "line",
+          "text": "/// `name`. Git would make it the upstream, so pushing the new branch would go to the",
+          "sha256": "e45603f6ba018912265f01ba00ad045796cf6cd2628dd04677ccf788e9ae297b"
+        },
+        {
+          "id": 80,
+          "line": 1329,
+          "end_line": 1329,
+          "kind": "line",
+          "text": "/// start branch (`feature` from `origin/main` pushes to `main`); such a branch is left",
+          "sha256": "ccf6b7ead536de24d50e15baaefadcbc34ccba3037dde23e73990f37ec38aabf"
+        },
+        {
+          "id": 81,
+          "line": 1330,
+          "end_line": 1330,
+          "kind": "line",
+          "text": "/// without upstream and gets its own one on the first push. A remote branch under the",
+          "sha256": "07976577d518ad5d8bfc746b375fad601f9d873d9cbcdf6754cc89b6ca4427c4"
+        },
+        {
+          "id": 82,
+          "line": 1331,
+          "end_line": 1331,
+          "kind": "line",
+          "text": "/// same name stays tracked.",
+          "sha256": "15da603f987f5e2cf6b20826731986c6f3cafa271bc73b7a01a3cee83f33cc13"
+        },
+        {
+          "id": 83,
+          "line": 1343,
+          "end_line": 1343,
+          "kind": "line",
+          "text": "/// Undo of a history rewrite: moves HEAD from `after` back to `before`, preserving local changes.",
+          "sha256": "049d49cb06b2d92c35903aa8c260eefa1e1cafe68f9788128b758c84214afb26"
+        },
+        {
+          "id": 84,
+          "line": 1362,
+          "end_line": 1362,
+          "kind": "line",
+          "text": "// Reset --keep preserves the files on disk but unstages previously staged changes.",
+          "sha256": "92a3c9e09b1573aab94411fc66c15783626518980c5dc7d82894c2c1b71a8f14"
+        },
+        {
+          "id": 85,
+          "line": 1371,
+          "end_line": 1371,
+          "kind": "line",
+          "text": "/// Returns to the original checkout and restores the branch that was rebased.",
+          "sha256": "ff4e5d010d2a371bb371cbd73650401e4799cfba9207ed982de2411b6409d751"
+        },
+        {
+          "id": 86,
+          "line": 1409,
+          "end_line": 1409,
+          "kind": "line",
+          "text": "// A refused switch leaves both refs untouched. Update the rebased branch by its exact",
+          "sha256": "65f615a220c27c42ce84f73b5c03ee05cc8ea8839a27d5f7258009495cdde6e2"
+        },
+        {
+          "id": 87,
+          "line": 1410,
+          "end_line": 1410,
+          "kind": "line",
+          "text": "// name and expected tip after it is no longer checked out.",
+          "sha256": "ebbb5cbd0e67bdecbc47c4577db852f4e8f0e20f7321926736051cec4e6474f5"
+        },
+        {
+          "id": 88,
+          "line": 1439,
+          "end_line": 1439,
+          "kind": "line",
+          "text": "// The initial commit: back to an unborn branch; the index keeps every file (staged as added).",
+          "sha256": "4ec85e5bb4b9bb8ea867ae6bcb7a2c4dd1611cd2b52f087e322c0d8d4a26dee1"
+        },
+        {
+          "id": 89,
+          "line": 1527,
+          "end_line": 1527,
+          "kind": "line",
+          "text": "// ':' cannot name a remote. With no upstream, Git checks HEAD for reachability",
+          "sha256": "28d771d452a83130ca13931a33be54a5b2c32e464c1106973875ed014ba1436f"
+        },
+        {
+          "id": 90,
+          "line": 1528,
+          "end_line": 1528,
+          "kind": "line",
+          "text": "// and still refuses to delete branches in use by any worktree.",
+          "sha256": "f675db66f66701bac77ac8df03d319d8f29fd6ec3cede56eb3061227f4dfc5ef"
+        },
+        {
+          "id": 91,
+          "line": 1529,
+          "end_line": 1529,
+          "kind": "line",
+          "text": "// The environment form accepts '=' in a branch name, which '-c key=value' splits.",
+          "sha256": "a4ed9792a689f08879d21437e7172b046ad32cc1edff1e732c7f1793209269e2"
+        },
+        {
+          "id": 92,
+          "line": 1550,
+          "end_line": 1550,
+          "kind": "line",
+          "text": "// Keep the configured upstream even if its remote-tracking ref was pruned.",
+          "sha256": "7d8b8a08d8004fcf38450ae788a366a9433bfa3a3ddb4c75941b1eb222c399a1"
+        },
+        {
+          "id": 93,
+          "line": 1563,
+          "end_line": 1563,
+          "kind": "line",
+          "text": "/// `unset_upstream` drops the tracking that `git branch -m` moves to the new name.",
+          "sha256": "03c6a2f04495c31a29ce1b064521ebfd4b79ed346abcf0ba61bca1c2065931bc"
+        },
+        {
+          "id": 94,
+          "line": 1598,
+          "end_line": 1598,
+          "kind": "line",
+          "text": "/// The short name of a full branch ref (`refs/heads/x`, `refs/remotes/origin/x`) when it",
+          "sha256": "2298492f99949ea0d54058a24fbf39831155297c348a53ee3f39f54a63e35aab"
+        },
+        {
+          "id": 95,
+          "line": 1599,
+          "end_line": 1599,
+          "kind": "line",
+          "text": "/// names that same branch: git writes the name it is given into the merge message and the",
+          "sha256": "a655035879a304f71aba392f0a1555a7aa3fccd1be792a70341505540bdde64a"
+        },
+        {
+          "id": 96,
+          "line": 1600,
+          "end_line": 1600,
+          "kind": "line",
+          "text": "/// reflog. A name a tag shares stays a full ref, the case IDEA also passes in full.",
+          "sha256": "cbfb52c92d606650115c7d046f74ed55044ad91387fad5c35e9883d20b2e75e3"
+        },
+        {
+          "id": 97,
+          "line": 1605,
+          "end_line": 1605,
+          "kind": "line",
+          "text": "// An ambiguous name prints nothing (git reports it on stderr).",
+          "sha256": "6dd80264df538652e95c9eeeed0dcc3e88055cf7df9fe9e2e82d806f37a53914"
+        },
+        {
+          "id": 98,
+          "line": 1613,
+          "end_line": 1613,
+          "kind": "line",
+          "text": "/// Local changes are stashed and restored around the merge (IDEA's \"save local changes\").",
+          "sha256": "d4120e7e5ff6ab3b1573e9420c630c112647a2f822732d6766a4566ea878f52e"
+        },
+        {
+          "id": 99,
+          "line": 1677,
+          "end_line": 1677,
+          "kind": "line",
+          "text": "// The three-way strategy prints an undelimited list of staged paths, some of which may contain spaces.",
+          "sha256": "2ea899bdda5bdff86cfa57df890c947c4164f5b3a77ab5532e560eed3c2f648c"
+        },
+        {
+          "id": 100,
+          "line": 1818,
+          "end_line": 1818,
+          "kind": "line",
+          "text": "// Literal pathspecs only for the chosen files: git's whole-tree stash passes itself `:/`,",
+          "sha256": "af5a502f6049c61561930257153b3adaabb44aa4a6d72ff54a1f0da7596489ce"
+        },
+        {
+          "id": 101,
+          "line": 1819,
+          "end_line": 1819,
+          "kind": "line",
+          "text": "// which a literal pathspec turns into a file of that name.",
+          "sha256": "bb9747f94bcb9a16f9adaa7248550caf33e15dd105a80df9934610651fe0db7f"
+        },
+        {
+          "id": 102,
+          "line": 1868,
+          "end_line": 1868,
+          "kind": "line",
+          "text": "/// Linked worktrees have different indexes but share this stash reflog.",
+          "sha256": "9f25d9648f0f4b8d2d90c9a20fec5836ecf635f11a1f295bc32650e945163a31"
+        },
+        {
+          "id": 103,
+          "line": 1923,
+          "end_line": 1923,
+          "kind": "line",
+          "text": "// Git resolves an index again when a pop finishes. Use the saved commit for the",
+          "sha256": "ca4ffa67f6fb86e795821b1c26f0b5cd1550221ab42b8123df3c8e42b68a4433"
+        },
+        {
+          "id": 104,
+          "line": 1924,
+          "end_line": 1924,
+          "kind": "line",
+          "text": "// restore, then look up the entry again before removing it.",
+          "sha256": "609e353fb7d834a3b905a4bdd9055f0d64d9dd012fdf7149b68415020afc9ed6"
+        },
+        {
+          "id": 105,
+          "line": 1943,
+          "end_line": 1943,
+          "kind": "line",
+          "text": "// Longest matching remote name wins (remotes may contain '/').",
+          "sha256": "66750b7619106f000ae9866ca69932ed6d1ec5c0e4527946faf009645abadbfe"
+        },
+        {
+          "id": 106,
+          "line": 1958,
+          "end_line": 1958,
+          "kind": "line",
+          "text": "// Another repository may have just deleted the branch from the same remote.",
+          "sha256": "3c3572aefbb161e3a2d52fbeace8c7183411db2171f7e7ba5b167586753f77a8"
+        },
+        {
+          "id": 107,
+          "line": 2021,
+          "end_line": 2021,
+          "kind": "line",
+          "text": "// A previous push URL may have accepted the branch itself. In that case the",
+          "sha256": "6461ddfc7bf4b65475b349b0b6ad3b6544ceb21433a5105d53354405a00b40e4"
+        },
+        {
+          "id": 108,
+          "line": 2022,
+          "end_line": 2022,
+          "kind": "line",
+          "text": "// result needs review instead of an automatic update and retry.",
+          "sha256": "2121386cfde49ec554c5acb590667aecff788fd458590cb306e9828fe211b019"
+        },
+        {
+          "id": 109,
+          "line": 2102,
+          "end_line": 2102,
+          "kind": "line",
+          "text": "// This destination was shown as a new branch. Refuse a concurrent creation.",
+          "sha256": "c7622a6d2e30cc449f939d958b421365b34fb680b86aefbbea47e65f403b5136"
+        },
+        {
+          "id": 110,
+          "line": 2126,
+          "end_line": 2126,
+          "kind": "line",
+          "text": "// Force applies to the selected destination only, even when tags travel with it.",
+          "sha256": "2fb9591da534a3e1a49781e48c4afeba4243e17f55bc121ee6bb71f143bac502"
+        },
+        {
+          "id": 111,
+          "line": 2241,
+          "end_line": 2241,
+          "kind": "line",
+          "text": "/// `--force` / `--force-with-lease` and `--no-verify` of a push.",
+          "sha256": "c683bdd8a4776025bf7d51f19921dbed7249469edcc7108f7bae2b5bdfba36b0"
+        },
+        {
+          "id": 112,
+          "line": 2271,
+          "end_line": 2271,
+          "kind": "line",
+          "text": "/// Remote and branch name a local branch pulls from (`branch.<b>.remote` / `.merge`).",
+          "sha256": "5a7b8b0cdf4ee288aa4d38126b94dfcc20858e2c175d0e84de3da740885d29d6"
+        },
+        {
+          "id": 113,
+          "line": 2299,
+          "end_line": 2299,
+          "kind": "line",
+          "text": "/// Pushes local `branch` (or only up to `opts.revision`) to its upstream; a branch",
+          "sha256": "c9ebe8545e69481138eca893ff0b516d7a7db36934c77ee95a6a9a999d6fc7b4"
+        },
+        {
+          "id": 114,
+          "line": 2300,
+          "end_line": 2300,
+          "kind": "line",
+          "text": "/// without one goes to the default remote under the same name and, when pushed whole,",
+          "sha256": "80cc24f69945bd6d442ff6ccd6213fe63b7a0127defcf0dbeafed8328773ab82"
+        },
+        {
+          "id": 115,
+          "line": 2301,
+          "end_line": 2301,
+          "kind": "line",
+          "text": "/// gets it as upstream.",
+          "sha256": "b90d28b46361fb7a251c675dd46f58cc47f73189cf30dceb3d579ec34a7ccf4e"
+        },
+        {
+          "id": 116,
+          "line": 2321,
+          "end_line": 2321,
+          "kind": "line",
+          "text": "// An explicit remote keeps the upstream's branch name but pushes elsewhere.",
+          "sha256": "5695e1c64f415181c66fba316c3653202be2e5788ea4c2738c9d336dca935ea8"
+        },
+        {
+          "id": 117,
+          "line": 2352,
+          "end_line": 2352,
+          "kind": "line",
+          "text": "/// Fetches each remote once, then fast-forwards ref-only branches and checked-out worktrees.",
+          "sha256": "0b6005ffe7f32dc0d4c554bb59a487c40323a8d915c75107f480a92b72c4f0eb"
+        },
+        {
+          "id": 118,
+          "line": 2458,
+          "end_line": 2458,
+          "kind": "line",
+          "text": "/// Update Project › Reset to the Remote Branch: fetches the current branch's tracked",
+          "sha256": "cba5409c08fee7b1a89c140f9e075161c13a294bed17d2fdca98c21f8eb11efb"
+        },
+        {
+          "id": 119,
+          "line": 2459,
+          "end_line": 2459,
+          "kind": "line",
+          "text": "/// branch and moves the branch to it, dropping local commits. Local changes are put",
+          "sha256": "3333040ae78ff5d4b08a346d9481a1bd37382acfa499a18b5bf1eacf57a8f4c4"
+        },
+        {
+          "id": 120,
+          "line": 2460,
+          "end_line": 2460,
+          "kind": "line",
+          "text": "/// aside and brought back (an error with the conflicts left in place when they clash).",
+          "sha256": "48c12c17a533d4c2cfdde60caf9e3f46d5da24a8eb2a0a1ce7d4b66979bcdd2c"
+        },
+        {
+          "id": 121,
+          "line": 2497,
+          "end_line": 2497,
+          "kind": "line",
+          "text": "/// The remote the current branch pushes to (`origin`, or the only remote, by default).",
+          "sha256": "542ab19ba408878b2a295226a00265a5977b7435fc06ea985083d461eee36cb0"
+        },
+        {
+          "id": 122,
+          "line": 2498,
+          "end_line": 2498,
+          "kind": "line",
+          "text": "/// The remote and ref HEAD's branch tracks when the ref has another name: a plain",
+          "sha256": "a4aab186720ad73674dd1689ffff0011a351f7ede76405fe3dd53dd5922af491"
+        },
+        {
+          "id": 123,
+          "line": 2499,
+          "end_line": 2499,
+          "kind": "line",
+          "text": "/// `git push` refuses that under the default `push.default=simple`.",
+          "sha256": "4ec9d0d7adb398f6546b1d1504c789e73fd16c9491ed11a30f54606bebf925f4"
+        },
+        {
+          "id": 124,
+          "line": 2573,
+          "end_line": 2573,
+          "kind": "line",
+          "text": "// Git headers contain UTF-8 paths; only source lines use the file's encoding.",
+          "sha256": "fbb7d61a09895a2444be1347edd5ce06d31bc00cfe9a1367a90756cef315eb46"
+        }
+      ]
+    },
+    {
       "module": "sdkhost",
       "rank": 24,
       "source": "sdk/rust/openidea-plugin/src/host.rs",

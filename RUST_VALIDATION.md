@@ -45,6 +45,57 @@ The registered report is written to ignored
 `bin/rust_ports/all_vfswatch_results.json`; the module README records the
 sanitizer command and backend contracts.
 
+## Rank 22
+
+The repository writer passed its complete registered gate on Linux with
+unmodified V 0.5.2 at `675daad7e308485b49b6dee6b499df8dc628dcc0`, GCC, and
+`-ownership -no-skip-unused -no-parallel`. Production checking, the full native
+build, smoke program, all 37 runtime tests and the positive ownership fixture
+passed. Both negative fixtures produced only their intended moved-repository
+and missing-ownership diagnostics.
+
+The same final 37-test suite passed with `-gc none`, GCC AddressSanitizer and
+`ASAN_OPTIONS=detect_leaks=0:halt_on_error=1`, with no sanitizer or allocator
+diagnostics. Leak freedom is not established by that run. Explicit owners for
+branch-parser results, optional returns and cached fetch errors resolved the
+pinned compiler's duplicate cleanup paths without compiler changes.
+
+Tests use disposable local Git repositories for staging and literal pathspecs,
+unborn indexes, ignored-file discard, temporary-index commits, pending budgets,
+branch receipts and restore guards, blame/BOM handling, stash identities,
+execution restrictions and facade integration. Targeted regressions verify
+that expected-tracking deletion rejects missing tracking, CRLF preflights
+propagate configuration-read failures, ignore-revision lookup starts no Git
+process, and cached remote failures survive reuse across branch results.
+The service context is released exactly once after its final facade owner.
+
+Mapping freshness, native formatting and the complete registered source audit
+passed. All 106 functions, nine non-module declarations and 124 comments are
+accounted for. Nineteen genuine imported algorithms and coordinators remain
+typed service boundaries. The short checkout action is reviewed with its complete
+switch implementation and mapped source-local closure. Tests exercise native orchestration around deterministic
+providers; live network pushes and the imported preservation/diff engines were
+not exercised. Native platform validation here is Linux.
+
+The factory connects non-encoding write operations to `vcsrepo`. Encoding-sensitive
+calls use the public writer with its complete codec contract; the older facade's
+reduced codec is not silently treated as UTF-8. Exact adapter coverage and
+query/platform differences are documented in [`vcswrite/README.md`](vcswrite/README.md).
+The exact pinned Rust snapshot and unchanged `top100.txt` are retained.
+
+Reproduce with writable `TMPDIR` and `VMODULES` directories:
+
+```sh
+python3 scripts/check_rust_ports.py --v /path/to/v \
+  --vflags='-cc gcc -no-parallel' --mode all --modules vcswrite
+python3 vcswrite/generate_mapping.py --check
+python3 scripts/audit_rust_ports.py
+```
+
+The registered report is written to ignored
+`bin/rust_ports/all_vcswrite_results.json`; the module README records the
+sanitizer command.
+
 ## Rank 24
 
 The plugin SDK host passed its complete registered gate on Linux with unmodified

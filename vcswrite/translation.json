@@ -1,0 +1,1448 @@
+{
+  "schema": 1,
+  "source": "crates/ide-vcs/src/write.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "module": "vcswrite",
+  "comment_ledger": "vcswrite/source_comments.v",
+  "ownership": "Requires v -ownership. The writer owns a cloned/native repository handle and an Arc-owned Services context. Operations borrow all caller records and return owned snapshots. Temporary index and stash lock owners explicitly clean resources. Native callbacks receive borrowed service context and typed operation arguments.",
+  "functions": [
+    {
+      "rust_id": "L24:rel_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/runtime_d_ownership.v",
+          "symbol": "Repo.rel_paths"
+        }
+      ],
+      "notes": "Uses native source-equivalent given-relative path/canonical ancestor handling and optional ASCII index spelling; root itself becomes a literal dot pathspec."
+    },
+    {
+      "rust_id": "L35:has_head",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/runtime_d_ownership.v",
+          "symbol": "Repo.has_head"
+        }
+      ]
+    },
+    {
+      "rust_id": "L45:run_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/runtime_d_ownership.v",
+          "symbol": "run_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L58:configured_ignore_revs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/text_d_ownership.v",
+          "symbol": "configured_ignore_revs"
+        }
+      ],
+      "notes": "The explicit snapshot_config primitive reads in-process configuration and preserves the source no-subprocess contract; trimming and path resolution remain native."
+    },
+    {
+      "rust_id": "L73:ignore_revs_args",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/text_d_ownership.v",
+          "symbol": "ignore_revs_args"
+        }
+      ]
+    },
+    {
+      "rust_id": "L83:append_revision",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/text_d_ownership.v",
+          "symbol": "append_revision"
+        }
+      ]
+    },
+    {
+      "rust_id": "L95:ignore_blame_revision",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/text_d_ownership.v",
+          "symbol": "ignore_blame_revision"
+        }
+      ]
+    },
+    {
+      "rust_id": "L116:blame",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/text_d_ownership.v",
+          "symbol": "blame"
+        }
+      ],
+      "notes": "Retains read/encoding/BOM/EOL decisions, Restricted Mode omission of --contents/textconv, old-Git fallback, uncommitted metadata normalization and exact line-count repair. Imported porcelain and Histogram engines have explicit callbacks."
+    },
+    {
+      "rust_id": "L224:blame_hunks",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/text_d_ownership.v",
+          "symbol": "blame_hunks"
+        }
+      ]
+    },
+    {
+      "rust_id": "L239:converted_blame",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/text_d_ownership.v",
+          "symbol": "converted_blame"
+        }
+      ],
+      "notes": "Expands physical ASCII-encoded blame metadata into logical display lines, then projects unchanged spans using imported exact Histogram hunks."
+    },
+    {
+      "rust_id": "L280:uncommitted_lines",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/text_d_ownership.v",
+          "symbol": "uncommitted_lines"
+        }
+      ]
+    },
+    {
+      "rust_id": "L294:diff_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/text_d_ownership.v",
+          "symbol": "diff_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L331:stage",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "stage"
+        }
+      ]
+    },
+    {
+      "rust_id": "L336:stage_without_content",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "stage_without_content"
+        }
+      ]
+    },
+    {
+      "rust_id": "L340:restore_unstaged",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "restore_unstaged"
+        }
+      ]
+    },
+    {
+      "rust_id": "L357:unstage",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "unstage"
+        }
+      ]
+    },
+    {
+      "rust_id": "L366:stage_patch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "stage_patch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L386:unmerged_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "unmerged_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L397:discard_unmerged",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "discard_unmerged"
+        }
+      ]
+    },
+    {
+      "rust_id": "L430:discard",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "discard"
+        }
+      ]
+    },
+    {
+      "rust_id": "L480:commit_metadata_flags",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "commit_metadata_flags"
+        }
+      ]
+    },
+    {
+      "rust_id": "L498:commit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "commit"
+        }
+      ],
+      "notes": "Retains paused-operation guards, amend-target routing, metadata flags, empty-message policy, temporary index selection, best-effort restoration and resulting HEAD."
+    },
+    {
+      "rust_id": "L553:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "TempIndex.drop"
+        }
+      ]
+    },
+    {
+      "rust_id": "L560:selects",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "selects"
+        }
+      ]
+    },
+    {
+      "rust_id": "L568:commit_selected",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "commit_selected"
+        }
+      ]
+    },
+    {
+      "rust_id": "L587:select_into",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "select_into"
+        }
+      ],
+      "notes": "Native file copying retains index permissions and subsecond modification time using a narrow filesystem metadata bridge. Selection and command orchestration remain in V."
+    },
+    {
+      "rust_id": "L610:fill_commit_index",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "fill_commit_index"
+        }
+      ]
+    },
+    {
+      "rust_id": "L643:partial_commit_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "partial_commit_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L660:select_partial_commit_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "select_partial_commit_text"
+        }
+      ],
+      "notes": "Keeps source-local stale-range/text checks, duplicate/whole-line overlap validation, binary checks and BOM selection; exact imported Histogram/text-selection engines are separately typed callbacks."
+    },
+    {
+      "rust_id": "L717:commit_file_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "commit_file_sources"
+        }
+      ],
+      "notes": "Stores the partial-file index into borrowed CommitOptions, preserving the Rust borrowed enum without owning or moving caller payloads. Partial selection overrides the same path staged from the worktree."
+    },
+    {
+      "rust_id": "L728:commit_crlf_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "commit_crlf_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L781:commit_large_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "commit_large_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L831:pending_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "pending_changes"
+        }
+      ],
+      "notes": "The source-local temporary index, rename/status pairing, binary omission and shared whole-line UTF-8 byte budget are native. A mutex-protected monotonically increasing u64 supplies the source atomic sequence."
+    },
+    {
+      "rust_id": "L898:parse_name_status",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "parse_name_status"
+        }
+      ]
+    },
+    {
+      "rust_id": "L921:split_patch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "split_patch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L933:patch_is_binary",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "patch_is_binary"
+        }
+      ]
+    },
+    {
+      "rust_id": "L940:checkout",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "checkout"
+        }
+      ]
+    },
+    {
+      "rust_id": "L985:switch_plan",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "switch_plan"
+        },
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "detached_plan"
+        }
+      ],
+      "notes": "Uses structural full references, remote-name matching, revision-expression validation and branch-ahead choices. Native Git query primitives replace the imported gitoxide reader."
+    },
+    {
+      "rust_id": "L1040:remote_branch_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "remote_branch_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1048:checkout_affected_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "checkout_affected_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1062:merge_affected_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "merge_affected_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1077:affected_tree_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "affected_tree_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1102:overwritten_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "overwritten_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1109:refused_untracked",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "refused_untracked"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1120:branch_of_other_worktree",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "branch_of_other_worktree"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1128:listed_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "listed_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1145:checkout_with",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "checkout_with"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1179:switch_with",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "switch_with"
+        },
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "checkout_action"
+        }
+      ],
+      "notes": "Maps Git refusal text in source order. Smart-checkout passes a native CheckoutAction and exact switch arguments to the imported preservation coordinator, and distinguishes switch failure from restoration outcomes."
+    },
+    {
+      "rust_id": "L1214:create_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "create_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1271:branch_creation_changed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "branch_creation_changed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1275:undo_branch_creation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "undo_branch_creation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1332:renamed_remote_start",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "renamed_remote_start"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1344:restore_head",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "restore_head"
+        },
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "check_restore_head"
+        },
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "restore_head_action"
+        }
+      ],
+      "notes": "Expected-HEAD checks run before and inside the imported preservation action. Same-tree rewinds use expected-old update-ref; changed-tree rewinds preserve local changes around reset --keep."
+    },
+    {
+      "rust_id": "L1372:restore_rebase_checkout",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "restore_rebase_checkout"
+        },
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "check_restore_checkout"
+        },
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "restore_checkout_action"
+        }
+      ],
+      "notes": "The source-local revalidation, return checkout and expected-tip update execute in a typed action inside the imported preservation coordinator."
+    },
+    {
+      "rust_id": "L1422:undo_commit",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "undo_commit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1455:delete_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "delete_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1459:branch_deletion_receipt",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "branch_deletion_receipt"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1489:delete_branch_restorable",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "delete_branch_restorable"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1522:delete_merged_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "delete_merged_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1546:restore_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "restore_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1564:rename_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "rename_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1590:check_rev",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "check_rev"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1601:unambiguous_branch_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "unambiguous_branch_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1614:merge",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/operations_d_ownership.v",
+          "symbol": "merge"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1621:merge_attempt",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/operations_d_ownership.v",
+          "symbol": "merge_attempt"
+        },
+        {
+          "file": "vcswrite/operations_d_ownership.v",
+          "symbol": "merge_attempt_once"
+        }
+      ],
+      "notes": "Native attempt classification, conflict retention, preservation restoration and original-error precedence are separated into a helper for the source closure."
+    },
+    {
+      "rust_id": "L1674:merge_overwritten_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/operations_d_ownership.v",
+          "symbol": "merge_overwritten_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1691:rebase",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/operations_d_ownership.v",
+          "symbol": "rebase"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1698:rebase_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/operations_d_ownership.v",
+          "symbol": "rebase_branch"
+        },
+        {
+          "file": "vcswrite/operations_d_ownership.v",
+          "symbol": "check_branch_rebase"
+        },
+        {
+          "file": "vcswrite/operations_d_ownership.v",
+          "symbol": "rebase_branch_action"
+        }
+      ],
+      "notes": "The typed preservation action retains both preflight and in-action branch checks, cancellation, streaming command and completion validation."
+    },
+    {
+      "rust_id": "L1729:completed_rebase",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/operations_d_ownership.v",
+          "symbol": "completed_rebase"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1742:checkout_rebase",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/operations_d_ownership.v",
+          "symbol": "checkout_rebase"
+        },
+        {
+          "file": "vcswrite/operations_d_ownership.v",
+          "symbol": "checkout_rebase_action"
+        }
+      ],
+      "notes": "The typed preservation action retains original checkout/reference checks, optional remote branch replacement, streaming rebase and completion validation."
+    },
+    {
+      "rust_id": "L1781:check_checkout_rebase_refs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/operations_d_ownership.v",
+          "symbol": "check_checkout_rebase_refs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1810:stash_push",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/stashes_d_ownership.v",
+          "symbol": "stash_push"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1838:stash_apply",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/stashes_d_ownership.v",
+          "symbol": "stash_apply"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1852:stash_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/stashes_d_ownership.v",
+          "symbol": "stash_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1863:stash_drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/stashes_d_ownership.v",
+          "symbol": "stash_drop"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1869:lock_stashes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/stashes_d_ownership.v",
+          "symbol": "lock_stashes"
+        }
+      ],
+      "notes": "Acquires a persistent common-Git-directory stash lock. POSIX uses flock; Windows uses the existing native filelock abstraction. The owner releases without unlinking the shared lock file."
+    },
+    {
+      "rust_id": "L1881:selected_stash_index",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/stashes_d_ownership.v",
+          "symbol": "selected_stash_index"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1891:require_stash_index",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/stashes_d_ownership.v",
+          "symbol": "require_stash_index"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1895:drop_selected_stash",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/stashes_d_ownership.v",
+          "symbol": "drop_selected_stash"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1902:drop_restored_stash",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/stashes_d_ownership.v",
+          "symbol": "drop_restored_stash"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1914:unstash_selected",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/stashes_d_ownership.v",
+          "symbol": "unstash_selected"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1935:delete_remote_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/push_d_ownership.v",
+          "symbol": "delete_remote_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1965:push",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/push_d_ownership.v",
+          "symbol": "push"
+        }
+      ],
+      "notes": "Native force/tag/upstream/ref arguments and rejection classification surround the explicitly imported push-report engine; successful synthetic reports are never provided by the default implementation."
+    },
+    {
+      "rust_id": "L2019:tracked_push_rejection",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/push_d_ownership.v",
+          "symbol": "tracked_push_rejection"
+        }
+      ],
+      "notes": "Preserves partially applied report restrictions, exactly one recognized rejected branch, matching checked-out source/upstream and optional divergence data."
+    },
+    {
+      "rust_id": "L2062:push_selected",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/push_d_ownership.v",
+          "symbol": "push_selected"
+        }
+      ],
+      "notes": "Retains reviewed source/destination validation, explicit per-target leases, concurrent new-branch protection, scoped forced refspecs, upstream and tag policy."
+    },
+    {
+      "rust_id": "L2144:push_divergence",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/push_d_ownership.v",
+          "symbol": "push_divergence"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2173:force_push_rejected",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/push_d_ownership.v",
+          "symbol": "force_push_rejected"
+        }
+      ],
+      "notes": "Revalidates current branch, expected local tip, upstream, one push URL and hexadecimal remote tip before issuing an explicit target/tip lease."
+    },
+    {
+      "rust_id": "L2210:push_tags_arg",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/push_d_ownership.v",
+          "symbol": "push_tags_arg"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2217:push_all_tags",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/push_d_ownership.v",
+          "symbol": "push_all_tags"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2242:force_args",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/push_d_ownership.v",
+          "symbol": "force_args"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2255:has_hook",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/push_d_ownership.v",
+          "symbol": "has_hook"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2272:branch_upstream",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/push_d_ownership.v",
+          "symbol": "branch_upstream"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2284:check_local_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "check_local_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2291:require_checked_out_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/push_d_ownership.v",
+          "symbol": "require_checked_out_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2302:push_branch",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/push_d_ownership.v",
+          "symbol": "push_branch"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2353:update_branches",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/update_d_ownership.v",
+          "symbol": "update_branches"
+        }
+      ],
+      "notes": "Retains one fetch per remote and source error precedence. Cached failure text and per-branch results own independent strings; tagged cache fields preserve the optional message without shallow aliasing."
+    },
+    {
+      "rust_id": "L2393:fast_forward",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/update_d_ownership.v",
+          "symbol": "fast_forward"
+        }
+      ],
+      "notes": "Native holder uniqueness/prunability and common-repository checks precede checked-out worktree merges; unheld refs update via fetch from the same repository."
+    },
+    {
+      "rust_id": "L2461:reset_to_upstream",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/update_d_ownership.v",
+          "symbol": "reset_to_upstream"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2484:fetch_for_update",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/update_d_ownership.v",
+          "symbol": "fetch_for_update"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2500:renamed_upstream",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/push_d_ownership.v",
+          "symbol": "renamed_upstream"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2515:push_remote",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/push_d_ownership.v",
+          "symbol": "push_remote"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2534:write_index_blob",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "write_index_blob"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2548:stage_hunks",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "stage_hunks"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2574:decode_diff",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/text_d_ownership.v",
+          "symbol": "decode_diff"
+        }
+      ],
+      "notes": "Headers retain UTF-8 decoding while hunk lines use the supplied raw charset decoder; every diff --git header resets that distinction."
+    },
+    {
+      "rust_id": "L2598:the_worktree_holding_a_branch_is_read_from_each_git_wording",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/runtime_test.v",
+          "symbol": "test_the_worktree_holding_a_branch_is_read_from_each_git_wording"
+        }
+      ]
+    },
+    {
+      "rust_id": "L2613:a_revision_is_appended_once_keeping_the_list",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/runtime_test.v",
+          "symbol": "test_a_revision_is_appended_once_keeping_the_list"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L21:UNCOMMITTED_AUTHOR",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/text_d_ownership.v",
+          "symbol": "uncommitted_author"
+        }
+      ]
+    },
+    {
+      "rust_id": "L53:BLAME_IGNORE_REVS_FILE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/text_d_ownership.v",
+          "symbol": "blame_ignore_revs_file"
+        }
+      ]
+    },
+    {
+      "rust_id": "L550:TempIndex",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "TempIndex"
+        }
+      ]
+    },
+    {
+      "rust_id": "L711:CommitFileSource",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "CommitFileSource"
+        }
+      ],
+      "notes": "The borrowed Partial variant is an index into the options owner; Worktree is the false discriminator. No caller data is transferred."
+    },
+    {
+      "rust_id": "L837:NEXT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "pending_sequence"
+        },
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "PendingSequence"
+        }
+      ],
+      "notes": "A native mutex serializes the same process-local u64 fetch-and-increment operation."
+    },
+    {
+      "rust_id": "L885:PendingChange",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/index_d_ownership.v",
+          "symbol": "PendingChange"
+        }
+      ]
+    },
+    {
+      "rust_id": "L969:SwitchPlan",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "SwitchPlan"
+        },
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "SwitchKind"
+        }
+      ],
+      "notes": "A discriminated native record preserves Switch/Rebase/Ahead payloads."
+    },
+    {
+      "rust_id": "L1121:MARKERS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/branches_d_ownership.v",
+          "symbol": "markers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1675:HEADER",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "vcswrite/operations_d_ownership.v",
+          "symbol": "header"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "Repo::gix / gix::Repository::config_snapshot().string (in-process optional configuration lookup)",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_snapshot_config"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::diff::line_hunks (imara Histogram)",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_line_hunks"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::diff::selected_text",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_selected_text"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::diff::selected_lines_text",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_selected_lines_text"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::diff::replace_text",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_replace_text"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::diff::build_partial_patch",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_partial_patch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::patch::parse_patch",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_parse_patch_paths"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::patch::stage_converted_patch",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_stage_converted_patch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::patch::encode_text_patch",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_encode_text_patch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::blame::parse_porcelain",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_parse_blame"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::commit_rewrite::amend",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_amend"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::preserve::save",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_preserve_save"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::preserve::restore",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_preserve_restore"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::preserve::around",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_preserve_around"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::preserve::checkout",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_preserve_checkout"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::conflict_resolution::run_manual_unstash",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_manual_unstash"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "Repo::stashes / crate::refs::stashes",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_stashes"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "PushSelection::refs",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_selection_refs"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::push_report::run",
+      "reason": "This engine is imported from an unselected sibling implementation, not a body defined by selected write.rs.",
+      "behavior": "Explicit unavailable error for fallible imported operations, or explicit panic for infallible imported algorithms. The caller must supply the original engine contract; absence never yields a successful synthetic operation.",
+      "targets": [
+        {
+          "file": "vcswrite/services_d_ownership.v",
+          "symbol": "missing_push_report"
+        }
+      ]
+    }
+  ]
+}

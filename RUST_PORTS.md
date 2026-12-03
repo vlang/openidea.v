@@ -34,6 +34,7 @@ the source being translated.
 | 19 | `crates/ide-vcs/src/lib.rs` | 111,110 | 2,723 | `vcsrepo` |
 | 20 | `crates/ide-db/src/lib.rs` | 109,734 | 2,527 | `dbmanager` |
 | 21 | `crates/ide-vfs/src/watch.rs` | 109,640 | 2,347 | `vfswatch` |
+| 22 | `crates/ide-vcs/src/write.rs` | 108,916 | 2,622 | `vcswrite` |
 | 24 | `sdk/rust/openidea-plugin/src/host.rs` | 98,150 | 2,424 | `sdkhost` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
 | 57 | `crates/ide-lsp/src/convert.rs` | 72,606 | 1,746 | `lspmanager` |
@@ -202,6 +203,30 @@ The unique watcher joins its worker on destruction. A separate stop signal can
 interrupt tree registration while it owns the state gate; callback contexts
 remain alive until worker shutdown completes. See
 [`vfswatch/README.md`](vfswatch/README.md) for backend and callback contracts.
+
+## Repository writes
+
+`vcswrite` translates rank 22's index, commit, partial-selection, blame, branch,
+merge/rebase, stash, push and linked-worktree write coordination. Native logic
+retains literal pathspecs, temporary-index isolation, expected-tip receipts,
+reviewed push leases, original error precedence and cancellation behavior.
+All 106 functions, nine non-module declarations and 124 comments are mapped
+and preserved.
+
+The writer owns a `vcsrepo.Repo` and an `Arc` of typed services. Nineteen genuine
+imported boundaries cover Histogram and partial-patch algorithms, preservation,
+commit rewrite, blame parsing, stash identity, push reporting and the in-process
+configuration snapshot. Missing providers fail explicitly. The snapshot callback
+preserves ignore-revision lookup's no-subprocess contract; other repository
+queries can use the existing scoped Git CLI where Rust used Gitoxide.
+
+`vcswrite.dependencies(services)` connects native non-encoding write operations
+to the existing repository facade. Encoding-sensitive operations use
+`new_writer` and the full `vcswrite.TextEncoding` contract, which distinguishes
+raw decoding, display conversion and BOM handling. The older facade codec lacks
+those fields, so its encoding-sensitive callbacks retain their explicit
+unavailable defaults. See [`vcswrite/README.md`](vcswrite/README.md) for the exact
+factory coverage and integration contracts.
 
 ## Plugin SDK host API
 
@@ -638,11 +663,11 @@ not to the registered ownership-checked backend modules.
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 4,185 named functions: 4,058 bodies and 127 abstract trait
+`rust_ports.json` contains 4,291 named functions: 4,164 bodies and 127 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 6,971 comments. Every source function has
+hashes, embedded-test context, and all 7,095 comments. Every source function has
 one mapping in its module's `translation.json`, including the 12 explicitly
-excluded browser-only functions/tests. Thus 4,173 functions/signatures require
+excluded browser-only functions/tests. Thus 4,279 functions/signatures require
 native targets. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.
