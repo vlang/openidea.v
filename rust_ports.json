@@ -179244,6 +179244,3231 @@
       ]
     },
     {
+      "module": "pluginuipoints",
+      "rank": 40,
+      "source": "crates/ide-host/src/plugins/ui_points.rs",
+      "snapshot": "reference/ide_host_plugins_ui_points.rs",
+      "bytes": 81973,
+      "lines": 1878,
+      "sha256": "4f359fb822ba04b918ad7a9520c6810bfc541ded1372b774b1726c2d476fa7bf",
+      "summary": {
+        "functions": 61,
+        "function_bodies": 61,
+        "abstract_functions": 0,
+        "test_functions": 17,
+        "production_functions": 44,
+        "nested_functions": 2,
+        "comments": 171,
+        "declarations": {
+          "const": 35,
+          "mod": 1,
+          "struct": 23,
+          "type": 1
+        }
+      },
+      "functions": [
+        {
+          "id": "L138:commands",
+          "name": "commands",
+          "line": 138,
+          "end_line": 144,
+          "has_body": true,
+          "signature": "fn commands(pkg: &Package) -> BTreeSet<String>",
+          "body_sha256": "73a3dc0c985e92270edcb7a4dbf8e6bf8424f936d351f467cd486c895c368717",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "commands",
+          "is_test": false
+        },
+        {
+          "id": "L146:declared_view",
+          "name": "declared_view",
+          "line": 146,
+          "end_line": 148,
+          "has_body": true,
+          "signature": "fn declared_view(pkg: &Package, id: &str) -> Option<toml::Value>",
+          "body_sha256": "8c197453dfc4ad07131e95c21de0dfa5eddce5a627cf6b0a92e6ee9a89af3111",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "declared_view",
+          "is_test": false
+        },
+        {
+          "id": "L150:declared_command",
+          "name": "declared_command",
+          "line": 150,
+          "end_line": 156,
+          "has_body": true,
+          "signature": "fn declared_command(pkg: &Package, point: &str, command: &str) -> Result<(), String>",
+          "body_sha256": "3e3171dab4a76f31faf69c79ba83c081616caf3b9861706d8fe42e63d690457b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "declared_command",
+          "is_test": false
+        },
+        {
+          "id": "L158:title",
+          "name": "title",
+          "line": 158,
+          "end_line": 163,
+          "has_body": true,
+          "signature": "fn title(point: &str, t: &str) -> Result<(), String>",
+          "body_sha256": "188cfa337fe66bb23242d109e033b62e98b78ce556d0df74d1f75aa21b830710",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "title",
+          "is_test": false
+        },
+        {
+          "id": "L165:json",
+          "name": "json",
+          "line": 165,
+          "end_line": 167,
+          "has_body": true,
+          "signature": "fn json<T: Serialize>(v: &T) -> Result<Value, String>",
+          "body_sha256": "6ffe1a541eef9235a72ac1ec73491a9781d5301b259859a67dff9b1ce36b5d72",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "json",
+          "is_test": false
+        },
+        {
+          "id": "L184:menu",
+          "name": "menu",
+          "line": 184,
+          "end_line": 227,
+          "has_body": true,
+          "signature": "pub(super) fn menu(pkg: &Package, decl: toml::Value) -> Result<UiDecl, String>",
+          "body_sha256": "91fb09e02dafa8622be4ae794b755ea82d931a3da3c682ea88d50fda56b9dedc",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "menu",
+          "is_test": false
+        },
+        {
+          "id": "L274:validate_binding",
+          "name": "validate_binding",
+          "line": 274,
+          "end_line": 298,
+          "has_body": true,
+          "signature": "pub fn validate_binding(binding: &str) -> Result<(), String>",
+          "body_sha256": "624406325ac32d80a6d226d30683147ec00856d65e83a5326bbc90f45bdc4329",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "validate_binding",
+          "is_test": false
+        },
+        {
+          "id": "L300:keymap",
+          "name": "keymap",
+          "line": 300,
+          "end_line": 320,
+          "has_body": true,
+          "signature": "pub(super) fn keymap(pkg: &Package, decl: toml::Value) -> Result<UiDecl, String>",
+          "body_sha256": "aac6f0a5390286a803f3d0adbb215c1a0c3466f2ac3946f2431745adba1731aa",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "keymap",
+          "is_test": false
+        },
+        {
+          "id": "L337:right",
+          "name": "right",
+          "line": 337,
+          "end_line": 339,
+          "has_body": true,
+          "signature": "fn right() -> String",
+          "body_sha256": "3f08a65d49bd33624d604136f88c874308f80d9fda6a937125781dee1c4d0f14",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "right",
+          "is_test": false
+        },
+        {
+          "id": "L341:status_item",
+          "name": "status_item",
+          "line": 341,
+          "end_line": 357,
+          "has_body": true,
+          "signature": "pub(super) fn status_item(pkg: &Package, decl: toml::Value) -> Result<UiDecl, String>",
+          "body_sha256": "89cc811135814c9bf0948f4c4c299f5137878a0544488b9ce74e6ba13022d0b7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "status_item",
+          "is_test": false
+        },
+        {
+          "id": "L393:ordered_properties",
+          "name": "ordered_properties",
+          "line": 393,
+          "end_line": 418,
+          "has_body": true,
+          "signature": "fn ordered_properties<'de, D>(deserializer: D) -> Result<Vec<(String, Box<serde_json::value::RawValue>)>, D::Error>\nwhere\n    D: serde::Deserializer<'de>,",
+          "body_sha256": "fae59c9bef5577039f36e4f45b1e5fbf102450c0f480aa75494b5521a1f485e2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "ordered_properties",
+          "is_test": false
+        },
+        {
+          "id": "L401:expecting",
+          "name": "expecting",
+          "line": 401,
+          "end_line": 403,
+          "has_body": true,
+          "signature": "fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result",
+          "body_sha256": "badb853cf10b6db67123a474c6add367ac13a78d84e3b0afc43c0c91f58b0a60",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "function",
+              "name": "ordered_properties",
+              "line": 393
+            },
+            {
+              "kind": "impl",
+              "name": "Properties",
+              "line": 398,
+              "trait": "serde::de::Visitor<'de>"
+            }
+          ],
+          "qualified_name": "ordered_properties::Properties::expecting",
+          "is_test": false
+        },
+        {
+          "id": "L405:visit_map",
+          "name": "visit_map",
+          "line": 405,
+          "end_line": 415,
+          "has_body": true,
+          "signature": "fn visit_map<M: serde::de::MapAccess<'de>>(self, mut map: M) -> Result<Self::Value, M::Error>",
+          "body_sha256": "b8602dea2a79b8a81bf95cb1cd599dd3fdb4bfc65239ea8b0bc55b75fbe2262b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "function",
+              "name": "ordered_properties",
+              "line": 393
+            },
+            {
+              "kind": "impl",
+              "name": "Properties",
+              "line": 398,
+              "trait": "serde::de::Visitor<'de>"
+            }
+          ],
+          "qualified_name": "ordered_properties::Properties::visit_map",
+          "is_test": false
+        },
+        {
+          "id": "L457:accepts",
+          "name": "accepts",
+          "line": 457,
+          "end_line": 473,
+          "has_body": true,
+          "signature": "pub fn accepts(&self, v: &Value) -> bool",
+          "body_sha256": "e601db29277f20e983aca56a3d684614da6b2fe2ab8260f0274b3189ef728b33",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingSchema",
+              "line": 455,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingSchema::accepts",
+          "is_test": false
+        },
+        {
+          "id": "L476:setting",
+          "name": "setting",
+          "line": 476,
+          "end_line": 478,
+          "has_body": true,
+          "signature": "fn setting(key: &str, raw: &serde_json::value::RawValue) -> Result<SettingSchema, String>",
+          "body_sha256": "a1e0cc05ef0c37ad747dabc016a5648e02d69b77c454912a4649c7e59a28364a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "setting",
+          "is_test": false
+        },
+        {
+          "id": "L480:setting_at",
+          "name": "setting_at",
+          "line": 480,
+          "end_line": 565,
+          "has_body": true,
+          "signature": "fn setting_at(key: &str, raw: &serde_json::value::RawValue, depth: u8) -> Result<SettingSchema, String>",
+          "body_sha256": "7af3845efd7e1db862e42dd4b1ad3332419ac767a69429c9947816cb26ebc2a7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "setting_at",
+          "is_test": false
+        },
+        {
+          "id": "L568:parse_settings_schema",
+          "name": "parse_settings_schema",
+          "line": 568,
+          "end_line": 574,
+          "has_body": true,
+          "signature": "pub fn parse_settings_schema(text: &str) -> Result<Vec<SettingSchema>, String>",
+          "body_sha256": "31fbb7d7b09174d553fd975e2a642b4516220a23c34cb4abe64e12498d69742c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_settings_schema",
+          "is_test": false
+        },
+        {
+          "id": "L576:settings",
+          "name": "settings",
+          "line": 576,
+          "end_line": 641,
+          "has_body": true,
+          "signature": "pub(super) fn settings(pkg: &Package, decl: toml::Value) -> Result<UiDecl, String>",
+          "body_sha256": "045015f117ff0563b4d4710c8b9443488d8a46b3d520cbbf304a61d47a2c55bb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "settings",
+          "is_test": false
+        },
+        {
+          "id": "L643:title_ok",
+          "name": "title_ok",
+          "line": 643,
+          "end_line": 645,
+          "has_body": true,
+          "signature": "fn title_ok(t: &str) -> Result<(), String>",
+          "body_sha256": "38997f51f34e6e2e1dd1c42c13f71a2b7dfee5295de74a8d60a7ef8fb5853ea4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "title_ok",
+          "is_test": false
+        },
+        {
+          "id": "L685:frame_origins",
+          "name": "frame_origins",
+          "line": 685,
+          "end_line": 708,
+          "has_body": true,
+          "signature": "fn frame_origins(pkg: &Package, frames: &[String], web: bool, what: &str) -> Result<Vec<String>, String>",
+          "body_sha256": "531f3a5d189dd84691d7f5d24d7f972068f20ba1c944b073235a63763cc47f35",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "frame_origins",
+          "is_test": false
+        },
+        {
+          "id": "L711:frame_origin",
+          "name": "frame_origin",
+          "line": 711,
+          "end_line": 732,
+          "has_body": true,
+          "signature": "fn frame_origin(frame: &str) -> Result<String, String>",
+          "body_sha256": "977318e12f4fbaf4cdc35e8e11588c62c7144869444fdc8b587dec45f3ca05ea",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "frame_origin",
+          "is_test": false
+        },
+        {
+          "id": "L735:web_or_code",
+          "name": "web_or_code",
+          "line": 735,
+          "end_line": 743,
+          "has_body": true,
+          "signature": "fn web_or_code(pkg: &Package, web: Option<&str>, what: &str) -> Result<Vec<PathBuf>, String>",
+          "body_sha256": "4205982cdd7b4c997a1133b27a1fb2331329fbd4661f7814101e98bb56660576",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "web_or_code",
+          "is_test": false
+        },
+        {
+          "id": "L745:view",
+          "name": "view",
+          "line": 745,
+          "end_line": 805,
+          "has_body": true,
+          "signature": "pub(super) fn view(pkg: &Package, decl: toml::Value) -> Result<UiDecl, String>",
+          "body_sha256": "3dc770a69fda5b45fdc5118b63051efc57f45b283923ed88a8125dffed79b73b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "view",
+          "is_test": false
+        },
+        {
+          "id": "L807:view_icon_asset",
+          "name": "view_icon_asset",
+          "line": 807,
+          "end_line": 809,
+          "has_body": true,
+          "signature": "pub fn view_icon_asset(id: &str) -> String",
+          "body_sha256": "8f77b44066c684ec7e3070a86d3c3e42967540dc1332b0c3844a6eb8a2c1f7fe",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "view_icon_asset",
+          "is_test": false
+        },
+        {
+          "id": "L833:default_priority",
+          "name": "default_priority",
+          "line": 833,
+          "end_line": 835,
+          "has_body": true,
+          "signature": "fn default_priority() -> String",
+          "body_sha256": "6e47739f920aac5756b66eb01fb844bf0186e58c33a730c59fe21bebfc9260ac",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "default_priority",
+          "is_test": false
+        },
+        {
+          "id": "L837:default_layout",
+          "name": "default_layout",
+          "line": 837,
+          "end_line": 839,
+          "has_body": true,
+          "signature": "fn default_layout() -> String",
+          "body_sha256": "7ccd239cc07ca203732349f638e16fb807b2c10df4ae8173b1ace06da98fccf2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "default_layout",
+          "is_test": false
+        },
+        {
+          "id": "L842:file_patterns",
+          "name": "file_patterns",
+          "line": 842,
+          "end_line": 852,
+          "has_body": true,
+          "signature": "fn file_patterns(patterns: &[String], what: &str) -> Result<(), String>",
+          "body_sha256": "cf3c68fbebc37d15876e6eb0c9281a5b6db5f1d1920776db7463d9dd0f6532a5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "file_patterns",
+          "is_test": false
+        },
+        {
+          "id": "L854:custom_editor",
+          "name": "custom_editor",
+          "line": 854,
+          "end_line": 877,
+          "has_body": true,
+          "signature": "pub(super) fn custom_editor(pkg: &Package, decl: toml::Value) -> Result<UiDecl, String>",
+          "body_sha256": "853c61296d6855ebf32a27503764e2cb78cb08676e221375d930a32b84990571",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "custom_editor",
+          "is_test": false
+        },
+        {
+          "id": "L897:editor_panel",
+          "name": "editor_panel",
+          "line": 897,
+          "end_line": 916,
+          "has_body": true,
+          "signature": "pub(super) fn editor_panel(pkg: &Package, decl: toml::Value) -> Result<UiDecl, String>",
+          "body_sha256": "a3d4a4925fb194c07824a2752a30831d5074c5ae2e84289b3c84f462af3ea7a9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "editor_panel",
+          "is_test": false
+        },
+        {
+          "id": "L933:default_overlay_anchor",
+          "name": "default_overlay_anchor",
+          "line": 933,
+          "end_line": 935,
+          "has_body": true,
+          "signature": "fn default_overlay_anchor() -> String",
+          "body_sha256": "aca7bfb1ee5ba82cc3f56836ee7b7c62da125ed2484fa78416cf73ec5095d6f4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "default_overlay_anchor",
+          "is_test": false
+        },
+        {
+          "id": "L937:default_true",
+          "name": "default_true",
+          "line": 937,
+          "end_line": 939,
+          "has_body": true,
+          "signature": "fn default_true() -> bool",
+          "body_sha256": "756f839635d2a91aa770e48bbf6d8e6593dc0005cc0e35b7c625ecda02eba743",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "default_true",
+          "is_test": false
+        },
+        {
+          "id": "L959:overlay",
+          "name": "overlay",
+          "line": 959,
+          "end_line": 979,
+          "has_body": true,
+          "signature": "pub(super) fn overlay(pkg: &Package, decl: toml::Value) -> Result<UiDecl, String>",
+          "body_sha256": "ee56abb193b42f765b2f441850e37834356c77ad7388c4b1c1a6d4af30a77c03",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "overlay",
+          "is_test": false
+        },
+        {
+          "id": "L998:dialog",
+          "name": "dialog",
+          "line": 998,
+          "end_line": 1019,
+          "has_body": true,
+          "signature": "pub(super) fn dialog(pkg: &Package, decl: toml::Value) -> Result<UiDecl, String>",
+          "body_sha256": "a222dc0b364aab33c7475866f5f90e009db82f43a1d102d240d4f61e0191b4e3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "dialog",
+          "is_test": false
+        },
+        {
+          "id": "L1033:file_icon_asset",
+          "name": "file_icon_asset",
+          "line": 1033,
+          "end_line": 1035,
+          "has_body": true,
+          "signature": "pub fn file_icon_asset(id: &str, dark: bool) -> String",
+          "body_sha256": "f7af5726b264bb96e111ec7c7149b103447809ed1c93e42326447dbf07537170",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "file_icon_asset",
+          "is_test": false
+        },
+        {
+          "id": "L1041:file_icon",
+          "name": "file_icon",
+          "line": 1041,
+          "end_line": 1071,
+          "has_body": true,
+          "signature": "pub(super) fn file_icon(pkg: &Package, decl: toml::Value) -> Result<UiDecl, String>",
+          "body_sha256": "08d75e70010fcd97ab946eb8bf4eb0a3070201ea1acc783e7bf8eb74f0eb8870",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "file_icon",
+          "is_test": false
+        },
+        {
+          "id": "L1088:marker_icon",
+          "name": "marker_icon",
+          "line": 1088,
+          "end_line": 1124,
+          "has_body": true,
+          "signature": "pub(super) fn marker_icon(pkg: &Package, decl: toml::Value) -> Result<UiDecl, String>",
+          "body_sha256": "8de8c51fc1fe9ccc371162b666f6de23cd258fcde9dc408febcf0e32d155b8fc",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "marker_icon",
+          "is_test": false
+        },
+        {
+          "id": "L1150:file_template",
+          "name": "file_template",
+          "line": 1150,
+          "end_line": 1221,
+          "has_body": true,
+          "signature": "pub(super) fn file_template(pkg: &Package, decl: toml::Value) -> Result<UiDecl, String>",
+          "body_sha256": "4f203b7e3a5ecf4d0668364f3f79d26f6df9ad2d1eafaaa079272f0f3405576c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "file_template",
+          "is_test": false
+        },
+        {
+          "id": "L1232:commit_check",
+          "name": "commit_check",
+          "line": 1232,
+          "end_line": 1244,
+          "has_body": true,
+          "signature": "pub(super) fn commit_check(pkg: &Package, decl: toml::Value) -> Result<UiDecl, String>",
+          "body_sha256": "67a50ef6c2fb4433addff88fd573d0ceb3f92f5181b67e8f57421799e916fa1c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "commit_check",
+          "is_test": false
+        },
+        {
+          "id": "L1258:valid_run_anything_prefix",
+          "name": "valid_run_anything_prefix",
+          "line": 1258,
+          "end_line": 1262,
+          "has_body": true,
+          "signature": "pub(super) fn valid_run_anything_prefix(prefix: &str) -> bool",
+          "body_sha256": "a2cd7c245f7a6f00a1a2262778876323e2ec9782ce4f3dd4dea1973ae8ade822",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "valid_run_anything_prefix",
+          "is_test": false
+        },
+        {
+          "id": "L1266:run_anything",
+          "name": "run_anything",
+          "line": 1266,
+          "end_line": 1282,
+          "has_body": true,
+          "signature": "pub(super) fn run_anything(pkg: &Package, decl: toml::Value) -> Result<UiDecl, String>",
+          "body_sha256": "74d4513e2de32d25a422216029124de8f3ebd9980a9e6d7eff5d508d0ce391cb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "run_anything",
+          "is_test": false
+        },
+        {
+          "id": "L1298:server_command",
+          "name": "server_command",
+          "line": 1298,
+          "end_line": 1313,
+          "has_body": true,
+          "signature": "pub(super) fn server_command(pkg: &Package, decl: toml::Value) -> Result<UiDecl, String>",
+          "body_sha256": "90dd75fc4eac3c7ad740b7d53409e74912164b908ac50653d3bbe205ee748c3a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "server_command",
+          "is_test": false
+        },
+        {
+          "id": "L1317:locale_asset",
+          "name": "locale_asset",
+          "line": 1317,
+          "end_line": 1319,
+          "has_body": true,
+          "signature": "pub fn locale_asset(tag: &str) -> String",
+          "body_sha256": "4755b908cb3bc11a6ab7752d21d1213d2edad5d5fb5bf97f1dfeb756a3e1759f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "locale_asset",
+          "is_test": false
+        },
+        {
+          "id": "L1321:locale_tag_ok",
+          "name": "locale_tag_ok",
+          "line": 1321,
+          "end_line": 1327,
+          "has_body": true,
+          "signature": "fn locale_tag_ok(tag: &str) -> bool",
+          "body_sha256": "1d093bdd455a8fe57bd1c8cec0e952a29bb24750bf970e6b47c5c7ced848c70c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "locale_tag_ok",
+          "is_test": false
+        },
+        {
+          "id": "L1330:locales",
+          "name": "locales",
+          "line": 1330,
+          "end_line": 1364,
+          "has_body": true,
+          "signature": "pub(super) fn locales(pkg: &Package, _decl: toml::Value) -> Result<UiDecl, String>",
+          "body_sha256": "2377718a1aa4b01d2aecc8508814f71e4db0398525b00fb58066010c977dbf84",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "locales",
+          "is_test": false
+        },
+        {
+          "id": "L1371:api4_menu_locations_require_api4_and_declared_commands",
+          "name": "api4_menu_locations_require_api4_and_declared_commands",
+          "line": 1371,
+          "end_line": 1382,
+          "has_body": true,
+          "signature": "#[test]\n    fn api4_menu_locations_require_api4_and_declared_commands()",
+          "body_sha256": "bebf0d84a103c02bdac49253e95b37229eda649f29ac2d25076a3d39b91bf6e8",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1367
+            }
+          ],
+          "qualified_name": "tests::api4_menu_locations_require_api4_and_declared_commands",
+          "is_test": true
+        },
+        {
+          "id": "L1385:services_menus_require_api_1_18",
+          "name": "services_menus_require_api_1_18",
+          "line": 1385,
+          "end_line": 1403,
+          "has_body": true,
+          "signature": "#[test]\n    fn services_menus_require_api_1_18()",
+          "body_sha256": "4b167b91b908b18642520dfcd0c982547a0896a068fc7d95c58e6db28cc9d302",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1367
+            }
+          ],
+          "qualified_name": "tests::services_menus_require_api_1_18",
+          "is_test": true
+        },
+        {
+          "id": "L1406:escape_bindings_need_api_1_10_and_a_when_clause",
+          "name": "escape_bindings_need_api_1_10_and_a_when_clause",
+          "line": 1406,
+          "end_line": 1434,
+          "has_body": true,
+          "signature": "#[test]\n    fn escape_bindings_need_api_1_10_and_a_when_clause()",
+          "body_sha256": "82e15e25c765dbc63e3b586431379f046ee32a977e70d19ecab49be5321ad669",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1367
+            }
+          ],
+          "qualified_name": "tests::escape_bindings_need_api_1_10_and_a_when_clause",
+          "is_test": true
+        },
+        {
+          "id": "L1437:bindings_need_a_modifier",
+          "name": "bindings_need_a_modifier",
+          "line": 1437,
+          "end_line": 1444,
+          "has_body": true,
+          "signature": "#[test]\n    fn bindings_need_a_modifier()",
+          "body_sha256": "db690206fc909c1d7a05c179e84d708942aec56439ef96c53d4723de3e555e7e",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1367
+            }
+          ],
+          "qualified_name": "tests::bindings_need_a_modifier",
+          "is_test": true
+        },
+        {
+          "id": "L1447:settings_schemas_are_typed",
+          "name": "settings_schemas_are_typed",
+          "line": 1447,
+          "end_line": 1462,
+          "has_body": true,
+          "signature": "#[test]\n    fn settings_schemas_are_typed()",
+          "body_sha256": "9bd2f8d1d6ea62ee6025981370b3170037abcc4a35143d1284d7d9e0b0a6def0",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1367
+            }
+          ],
+          "qualified_name": "tests::settings_schemas_are_typed",
+          "is_test": true
+        },
+        {
+          "id": "L1465:collections_validate_every_cell_and_keep_schema_order",
+          "name": "collections_validate_every_cell_and_keep_schema_order",
+          "line": 1465,
+          "end_line": 1504,
+          "has_body": true,
+          "signature": "#[test]\n    fn collections_validate_every_cell_and_keep_schema_order()",
+          "body_sha256": "8e5aee3a9e46e0bf227c27542f59c83ccf4c0d9098e2769cbcf284165dbaabe4",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1367
+            }
+          ],
+          "qualified_name": "tests::collections_validate_every_cell_and_keep_schema_order",
+          "is_test": true
+        },
+        {
+          "id": "L1507:schema_order_is_local_and_duplicate_fields_are_rejected",
+          "name": "schema_order_is_local_and_duplicate_fields_are_rejected",
+          "line": 1507,
+          "end_line": 1519,
+          "has_body": true,
+          "signature": "#[test]\n    fn schema_order_is_local_and_duplicate_fields_are_rejected()",
+          "body_sha256": "1c6e73726a73bf30c08eb865b5a754e20cec79e14352d112a3888f6544b12f9c",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1367
+            }
+          ],
+          "qualified_name": "tests::schema_order_is_local_and_duplicate_fields_are_rejected",
+          "is_test": true
+        },
+        {
+          "id": "L1522:settings_pages_validate_manifest_files_commands_and_api",
+          "name": "settings_pages_validate_manifest_files_commands_and_api",
+          "line": 1522,
+          "end_line": 1564,
+          "has_body": true,
+          "signature": "#[test]\n    fn settings_pages_validate_manifest_files_commands_and_api()",
+          "body_sha256": "f7e9a6dca26b78ab97d0ab276a3f0c78f70a4778ad60fcf045b38a7b3cba89a9",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1367
+            }
+          ],
+          "qualified_name": "tests::settings_pages_validate_manifest_files_commands_and_api",
+          "is_test": true
+        },
+        {
+          "id": "L1567:editor_panels_validate_api_width_when_capability_and_page",
+          "name": "editor_panels_validate_api_width_when_capability_and_page",
+          "line": 1567,
+          "end_line": 1605,
+          "has_body": true,
+          "signature": "#[test]\n    fn editor_panels_validate_api_width_when_capability_and_page()",
+          "body_sha256": "285641a1d77dc08d86e8895d6d8b07b49be8e9667ace6278914ab96a681e0e8b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1367
+            }
+          ],
+          "qualified_name": "tests::editor_panels_validate_api_width_when_capability_and_page",
+          "is_test": true
+        },
+        {
+          "id": "L1608:binary_custom_editor_requires_api_1_16",
+          "name": "binary_custom_editor_requires_api_1_16",
+          "line": 1608,
+          "end_line": 1639,
+          "has_body": true,
+          "signature": "#[test]\n    fn binary_custom_editor_requires_api_1_16()",
+          "body_sha256": "82bd5b1725a1c6b3a9445bc2aa97dc9afe41958f6db31637e467b005b97e91e4",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1367
+            }
+          ],
+          "qualified_name": "tests::binary_custom_editor_requires_api_1_16",
+          "is_test": true
+        },
+        {
+          "id": "L1642:web_pages_declare_frames_their_net_capabilities_cover",
+          "name": "web_pages_declare_frames_their_net_capabilities_cover",
+          "line": 1642,
+          "end_line": 1713,
+          "has_body": true,
+          "signature": "#[test]\n    fn web_pages_declare_frames_their_net_capabilities_cover()",
+          "body_sha256": "9cbad8a2603219c4650316477093203704bdeb6fb8f4b8f3d506db4f9b954020",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1367
+            }
+          ],
+          "qualified_name": "tests::web_pages_declare_frames_their_net_capabilities_cover",
+          "is_test": true
+        },
+        {
+          "id": "L1716:overlays_validate_api_size_anchor_when_and_page",
+          "name": "overlays_validate_api_size_anchor_when_and_page",
+          "line": 1716,
+          "end_line": 1760,
+          "has_body": true,
+          "signature": "#[test]\n    fn overlays_validate_api_size_anchor_when_and_page()",
+          "body_sha256": "9370aa23a7c1ea45cbc0b617cf6d056e874160bd4aa209ce94a5dfc890dcd366",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1367
+            }
+          ],
+          "qualified_name": "tests::overlays_validate_api_size_anchor_when_and_page",
+          "is_test": true
+        },
+        {
+          "id": "L1763:dialogs_validate_api_title_size_id_and_page",
+          "name": "dialogs_validate_api_title_size_id_and_page",
+          "line": 1763,
+          "end_line": 1811,
+          "has_body": true,
+          "signature": "#[test]\n    fn dialogs_validate_api_title_size_id_and_page()",
+          "body_sha256": "246eb9144a6f8e8bd65a26356b59ce600a53d71e97acb85549372144bdc9ee16",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1367
+            }
+          ],
+          "qualified_name": "tests::dialogs_validate_api_title_size_id_and_page",
+          "is_test": true
+        },
+        {
+          "id": "L1814:run_anything_validates_api_prefix_title_and_code",
+          "name": "run_anything_validates_api_prefix_title_and_code",
+          "line": 1814,
+          "end_line": 1840,
+          "has_body": true,
+          "signature": "#[test]\n    fn run_anything_validates_api_prefix_title_and_code()",
+          "body_sha256": "42f708fb53b22218092e074346f6260ec19c94714f3271ea591fde9392b0ced6",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1367
+            }
+          ],
+          "qualified_name": "tests::run_anything_validates_api_prefix_title_and_code",
+          "is_test": true
+        },
+        {
+          "id": "L1842:package_with_catalogs",
+          "name": "package_with_catalogs",
+          "line": 1842,
+          "end_line": 1851,
+          "has_body": true,
+          "signature": "fn package_with_catalogs(files: &[(&str, &str)]) -> (tempfile::TempDir, Package)",
+          "body_sha256": "bc1914a01dbeaf093d6e7d57e07423c117283dabd866efd4aab88a81f6d39246",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1367
+            }
+          ],
+          "qualified_name": "tests::package_with_catalogs",
+          "is_test": true
+        },
+        {
+          "id": "L1854:catalogs_become_assets_by_language_tag",
+          "name": "catalogs_become_assets_by_language_tag",
+          "line": 1854,
+          "end_line": 1863,
+          "has_body": true,
+          "signature": "#[test]\n    fn catalogs_become_assets_by_language_tag()",
+          "body_sha256": "03f65a7b914055e3dc80cb79e6766caa596bc08569dae09ce640b8b21cafc2c0",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1367
+            }
+          ],
+          "qualified_name": "tests::catalogs_become_assets_by_language_tag",
+          "is_test": true
+        },
+        {
+          "id": "L1866:invalid_catalogs_are_refused",
+          "name": "invalid_catalogs_are_refused",
+          "line": 1866,
+          "end_line": 1877,
+          "has_body": true,
+          "signature": "#[test]\n    fn invalid_catalogs_are_refused()",
+          "body_sha256": "6da37167e7e563e4a790539831cbe931236f82cdef8eb07b65c9044961b7127d",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1367
+            }
+          ],
+          "qualified_name": "tests::invalid_catalogs_are_refused",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L94:SERVICES_LOCATION",
+          "name": "SERVICES_LOCATION",
+          "kind": "const",
+          "line": 94,
+          "end_line": 94,
+          "attributes": [],
+          "signature": "pub const SERVICES_LOCATION: &str = \"services\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "SERVICES_LOCATION",
+          "is_test": false
+        },
+        {
+          "id": "L95:MENUS",
+          "name": "MENUS",
+          "kind": "const",
+          "line": 95,
+          "end_line": 95,
+          "attributes": [],
+          "signature": "pub const MENUS: &str = \"menus\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MENUS",
+          "is_test": false
+        },
+        {
+          "id": "L96:KEYMAPS",
+          "name": "KEYMAPS",
+          "kind": "const",
+          "line": 96,
+          "end_line": 96,
+          "attributes": [],
+          "signature": "pub const KEYMAPS: &str = \"keymaps\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "KEYMAPS",
+          "is_test": false
+        },
+        {
+          "id": "L97:STATUS_BAR",
+          "name": "STATUS_BAR",
+          "kind": "const",
+          "line": 97,
+          "end_line": 97,
+          "attributes": [],
+          "signature": "pub const STATUS_BAR: &str = \"statusBar\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "STATUS_BAR",
+          "is_test": false
+        },
+        {
+          "id": "L98:SETTINGS",
+          "name": "SETTINGS",
+          "kind": "const",
+          "line": 98,
+          "end_line": 98,
+          "attributes": [],
+          "signature": "pub const SETTINGS: &str = \"settings\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "SETTINGS",
+          "is_test": false
+        },
+        {
+          "id": "L99:VIEWS",
+          "name": "VIEWS",
+          "kind": "const",
+          "line": 99,
+          "end_line": 99,
+          "attributes": [],
+          "signature": "pub const VIEWS: &str = \"views\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "VIEWS",
+          "is_test": false
+        },
+        {
+          "id": "L100:CUSTOM_EDITORS",
+          "name": "CUSTOM_EDITORS",
+          "kind": "const",
+          "line": 100,
+          "end_line": 100,
+          "attributes": [],
+          "signature": "pub const CUSTOM_EDITORS: &str = \"customEditors\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "CUSTOM_EDITORS",
+          "is_test": false
+        },
+        {
+          "id": "L101:EDITOR_PANELS",
+          "name": "EDITOR_PANELS",
+          "kind": "const",
+          "line": 101,
+          "end_line": 101,
+          "attributes": [],
+          "signature": "pub const EDITOR_PANELS: &str = \"editorPanels\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "EDITOR_PANELS",
+          "is_test": false
+        },
+        {
+          "id": "L102:OVERLAYS",
+          "name": "OVERLAYS",
+          "kind": "const",
+          "line": 102,
+          "end_line": 102,
+          "attributes": [],
+          "signature": "pub const OVERLAYS: &str = \"overlays\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "OVERLAYS",
+          "is_test": false
+        },
+        {
+          "id": "L103:DIALOGS",
+          "name": "DIALOGS",
+          "kind": "const",
+          "line": 103,
+          "end_line": 103,
+          "attributes": [],
+          "signature": "pub const DIALOGS: &str = \"dialogs\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "DIALOGS",
+          "is_test": false
+        },
+        {
+          "id": "L104:RUN_ANYTHING",
+          "name": "RUN_ANYTHING",
+          "kind": "const",
+          "line": 104,
+          "end_line": 104,
+          "attributes": [],
+          "signature": "pub const RUN_ANYTHING: &str = \"runAnything\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "RUN_ANYTHING",
+          "is_test": false
+        },
+        {
+          "id": "L106:WEB_POINTS",
+          "name": "WEB_POINTS",
+          "kind": "const",
+          "line": 106,
+          "end_line": 106,
+          "attributes": [],
+          "signature": "pub const WEB_POINTS: [&str; 5] = [VIEWS, CUSTOM_EDITORS, EDITOR_PANELS, OVERLAYS, DIALOGS]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "WEB_POINTS",
+          "is_test": false
+        },
+        {
+          "id": "L107:FILE_ICONS",
+          "name": "FILE_ICONS",
+          "kind": "const",
+          "line": 107,
+          "end_line": 107,
+          "attributes": [],
+          "signature": "pub const FILE_ICONS: &str = \"fileIcons\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "FILE_ICONS",
+          "is_test": false
+        },
+        {
+          "id": "L108:MARKER_ICONS",
+          "name": "MARKER_ICONS",
+          "kind": "const",
+          "line": 108,
+          "end_line": 108,
+          "attributes": [],
+          "signature": "pub const MARKER_ICONS: &str = \"markerIcons\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MARKER_ICONS",
+          "is_test": false
+        },
+        {
+          "id": "L109:FILE_TEMPLATES",
+          "name": "FILE_TEMPLATES",
+          "kind": "const",
+          "line": 109,
+          "end_line": 109,
+          "attributes": [],
+          "signature": "pub const FILE_TEMPLATES: &str = \"fileTemplates\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "FILE_TEMPLATES",
+          "is_test": false
+        },
+        {
+          "id": "L110:COMMIT_CHECKS",
+          "name": "COMMIT_CHECKS",
+          "kind": "const",
+          "line": 110,
+          "end_line": 110,
+          "attributes": [],
+          "signature": "pub const COMMIT_CHECKS: &str = \"commitChecks\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "COMMIT_CHECKS",
+          "is_test": false
+        },
+        {
+          "id": "L111:SERVER_COMMANDS",
+          "name": "SERVER_COMMANDS",
+          "kind": "const",
+          "line": 111,
+          "end_line": 111,
+          "attributes": [],
+          "signature": "pub const SERVER_COMMANDS: &str = \"serverCommands\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "SERVER_COMMANDS",
+          "is_test": false
+        },
+        {
+          "id": "L113:VIEW_ITEM_MENU",
+          "name": "VIEW_ITEM_MENU",
+          "kind": "const",
+          "line": 113,
+          "end_line": 113,
+          "attributes": [],
+          "signature": "const VIEW_ITEM_MENU: &str = \"viewItem.context\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "VIEW_ITEM_MENU",
+          "is_test": false
+        },
+        {
+          "id": "L115:COMMIT_MESSAGE_MENU",
+          "name": "COMMIT_MESSAGE_MENU",
+          "kind": "const",
+          "line": 115,
+          "end_line": 115,
+          "attributes": [],
+          "signature": "const COMMIT_MESSAGE_MENU: &str = \"commit.message\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "COMMIT_MESSAGE_MENU",
+          "is_test": false
+        },
+        {
+          "id": "L118:SERVICES_MENUS",
+          "name": "SERVICES_MENUS",
+          "kind": "const",
+          "line": 118,
+          "end_line": 118,
+          "attributes": [],
+          "signature": "const SERVICES_MENUS: [&str; 2] = [\"services.context\", \"services.toolbar\"]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "SERVICES_MENUS",
+          "is_test": false
+        },
+        {
+          "id": "L119:MENU_IDS",
+          "name": "MENU_IDS",
+          "kind": "const",
+          "line": 119,
+          "end_line": 132,
+          "attributes": [],
+          "signature": "const MENU_IDS: [&str; 12] = [\n    \"editor.context\",\n    \"projectView.context\",\n    \"editorTab.context\",\n    \"tools\",\n    VIEW_ITEM_MENU,\n    COMMIT_MESSAGE_MENU,\n    \"editor.title\",\n    \"mainToolbar\",\n    \"problems.context\",\n    \"searchResults.context\",\n    SERVICES_MENUS[0],\n    SERVICES_MENUS[1],\n]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MENU_IDS",
+          "is_test": false
+        },
+        {
+          "id": "L133:MAX_TITLE",
+          "name": "MAX_TITLE",
+          "kind": "const",
+          "line": 133,
+          "end_line": 133,
+          "attributes": [],
+          "signature": "const MAX_TITLE: usize = 256",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_TITLE",
+          "is_test": false
+        },
+        {
+          "id": "L134:MAX_SETTINGS",
+          "name": "MAX_SETTINGS",
+          "kind": "const",
+          "line": 134,
+          "end_line": 134,
+          "attributes": [],
+          "signature": "const MAX_SETTINGS: usize = 200",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_SETTINGS",
+          "is_test": false
+        },
+        {
+          "id": "L135:MAX_PATTERNS",
+          "name": "MAX_PATTERNS",
+          "kind": "const",
+          "line": 135,
+          "end_line": 135,
+          "attributes": [],
+          "signature": "const MAX_PATTERNS: usize = 16",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_PATTERNS",
+          "is_test": false
+        },
+        {
+          "id": "L171:MenuDecl",
+          "name": "MenuDecl",
+          "kind": "struct",
+          "line": 171,
+          "end_line": 182,
+          "attributes": [
+            "[derive(Debug,Deserialize,Serialize)]",
+            "[serde(deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize, Serialize)]\n#[serde(deny_unknown_fields)]\nstruct MenuDecl",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "MenuDecl",
+          "is_test": false
+        },
+        {
+          "id": "L231:KeymapDecl",
+          "name": "KeymapDecl",
+          "kind": "struct",
+          "line": 231,
+          "end_line": 239,
+          "attributes": [
+            "[derive(Debug,Deserialize,Serialize)]",
+            "[serde(deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize, Serialize)]\n#[serde(deny_unknown_fields)]\nstruct KeymapDecl",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "KeymapDecl",
+          "is_test": false
+        },
+        {
+          "id": "L244:ESCAPE",
+          "name": "ESCAPE",
+          "kind": "const",
+          "line": 244,
+          "end_line": 244,
+          "attributes": [],
+          "signature": "const ESCAPE: &str = \"Escape\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "ESCAPE",
+          "is_test": false
+        },
+        {
+          "id": "L246:MODIFIERS",
+          "name": "MODIFIERS",
+          "kind": "const",
+          "line": 246,
+          "end_line": 246,
+          "attributes": [],
+          "signature": "const MODIFIERS: [&str; 4] = [\"Meta\", \"Ctrl\", \"Alt\", \"Shift\"]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MODIFIERS",
+          "is_test": false
+        },
+        {
+          "id": "L247:NAMED_KEYS",
+          "name": "NAMED_KEYS",
+          "kind": "const",
+          "line": 247,
+          "end_line": 270,
+          "attributes": [],
+          "signature": "const NAMED_KEYS: [&str; 22] = [\n    \"Enter\",\n    \"Escape\",\n    \"Tab\",\n    \"Space\",\n    \"Backspace\",\n    \"Delete\",\n    \"Insert\",\n    \"Home\",\n    \"End\",\n    \"PageUp\",\n    \"PageDown\",\n    \"Up\",\n    \"Down\",\n    \"Left\",\n    \"Right\",\n    \"Minus\",\n    \"Equal\",\n    \"Comma\",\n    \"Period\",\n    \"Slash\",\n    \"Semicolon\",\n    \"Quote\",\n]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "NAMED_KEYS",
+          "is_test": false
+        },
+        {
+          "id": "L324:StatusDecl",
+          "name": "StatusDecl",
+          "kind": "struct",
+          "line": 324,
+          "end_line": 335,
+          "attributes": [
+            "[derive(Debug,Deserialize,Serialize)]",
+            "[serde(deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize, Serialize)]\n#[serde(deny_unknown_fields)]\nstruct StatusDecl",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "StatusDecl",
+          "is_test": false
+        },
+        {
+          "id": "L361:SettingsDecl",
+          "name": "SettingsDecl",
+          "kind": "struct",
+          "line": 361,
+          "end_line": 367,
+          "attributes": [
+            "[derive(Debug,Deserialize)]",
+            "[serde(deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize)]\n#[serde(deny_unknown_fields)]\nstruct SettingsDecl",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "SettingsDecl",
+          "is_test": false
+        },
+        {
+          "id": "L371:SettingsPage",
+          "name": "SettingsPage",
+          "kind": "struct",
+          "line": 371,
+          "end_line": 377,
+          "attributes": [
+            "[derive(Debug,Deserialize)]",
+            "[serde(deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize)]\n#[serde(deny_unknown_fields)]\nstruct SettingsPage",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "SettingsPage",
+          "is_test": false
+        },
+        {
+          "id": "L381:SettingsAction",
+          "name": "SettingsAction",
+          "kind": "struct",
+          "line": 381,
+          "end_line": 384,
+          "attributes": [
+            "[derive(Debug,Deserialize,Serialize)]",
+            "[serde(deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize, Serialize)]\n#[serde(deny_unknown_fields)]\nstruct SettingsAction",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "SettingsAction",
+          "is_test": false
+        },
+        {
+          "id": "L387:SchemaFile",
+          "name": "SchemaFile",
+          "kind": "struct",
+          "line": 387,
+          "end_line": 390,
+          "attributes": [
+            "[derive(Debug,Deserialize)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize)]\nstruct SchemaFile",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "SchemaFile",
+          "is_test": false
+        },
+        {
+          "id": "L397:Properties",
+          "name": "Properties",
+          "kind": "struct",
+          "line": 397,
+          "end_line": 397,
+          "attributes": [],
+          "signature": "struct Properties",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "ordered_properties",
+              "line": 393
+            }
+          ],
+          "qualified_name": "ordered_properties::Properties",
+          "is_test": false
+        },
+        {
+          "id": "L399:Value",
+          "name": "Value",
+          "kind": "type",
+          "line": 399,
+          "end_line": 399,
+          "attributes": [],
+          "signature": "type Value = Vec<(String, Box<serde_json::value::RawValue>)>",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "ordered_properties",
+              "line": 393
+            },
+            {
+              "kind": "impl",
+              "name": "Properties",
+              "line": 398,
+              "trait": "serde::de::Visitor<'de>"
+            }
+          ],
+          "qualified_name": "ordered_properties::Properties::Value",
+          "is_test": false
+        },
+        {
+          "id": "L423:SettingExample",
+          "name": "SettingExample",
+          "kind": "struct",
+          "line": 423,
+          "end_line": 427,
+          "attributes": [
+            "[derive(Clone,Debug,PartialEq,Deserialize,Serialize)]"
+          ],
+          "signature": "#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]\npub struct SettingExample",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "SettingExample",
+          "is_test": false
+        },
+        {
+          "id": "L432:SettingSchema",
+          "name": "SettingSchema",
+          "kind": "struct",
+          "line": 432,
+          "end_line": 453,
+          "attributes": [
+            "[derive(Clone,Debug,PartialEq,Deserialize,Serialize)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]\n#[serde(rename_all = \"camelCase\")]\npub struct SettingSchema",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "SettingSchema",
+          "is_test": false
+        },
+        {
+          "id": "L495:ArraySchema",
+          "name": "ArraySchema",
+          "kind": "struct",
+          "line": 495,
+          "end_line": 497,
+          "attributes": [
+            "[derive(Deserialize)]"
+          ],
+          "signature": "#[derive(Deserialize)]\n            struct ArraySchema",
+          "has_body": true,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "setting_at",
+              "line": 480
+            }
+          ],
+          "qualified_name": "setting_at::ArraySchema",
+          "is_test": false
+        },
+        {
+          "id": "L649:ViewDecl",
+          "name": "ViewDecl",
+          "kind": "struct",
+          "line": 649,
+          "end_line": 676,
+          "attributes": [
+            "[derive(Debug,Deserialize,Serialize)]",
+            "[serde(deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize, Serialize)]\n#[serde(deny_unknown_fields)]\nstruct ViewDecl",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "ViewDecl",
+          "is_test": false
+        },
+        {
+          "id": "L679:MAX_FRAMES",
+          "name": "MAX_FRAMES",
+          "kind": "const",
+          "line": 679,
+          "end_line": 679,
+          "attributes": [],
+          "signature": "const MAX_FRAMES: usize = 16",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_FRAMES",
+          "is_test": false
+        },
+        {
+          "id": "L813:CustomEditorDecl",
+          "name": "CustomEditorDecl",
+          "kind": "struct",
+          "line": 813,
+          "end_line": 831,
+          "attributes": [
+            "[derive(Debug,Deserialize,Serialize)]",
+            "[serde(deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize, Serialize)]\n#[serde(deny_unknown_fields)]\nstruct CustomEditorDecl",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "CustomEditorDecl",
+          "is_test": false
+        },
+        {
+          "id": "L881:EditorPanelDecl",
+          "name": "EditorPanelDecl",
+          "kind": "struct",
+          "line": 881,
+          "end_line": 890,
+          "attributes": [
+            "[derive(Debug,Deserialize,Serialize)]",
+            "[serde(deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize, Serialize)]\n#[serde(deny_unknown_fields)]\nstruct EditorPanelDecl",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "EditorPanelDecl",
+          "is_test": false
+        },
+        {
+          "id": "L892:EDITOR_PANEL_WIDTH",
+          "name": "EDITOR_PANEL_WIDTH",
+          "kind": "const",
+          "line": 892,
+          "end_line": 892,
+          "attributes": [],
+          "signature": "const EDITOR_PANEL_WIDTH: std::ops::RangeInclusive<u32> = 40..=400",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "EDITOR_PANEL_WIDTH",
+          "is_test": false
+        },
+        {
+          "id": "L920:OverlayDecl",
+          "name": "OverlayDecl",
+          "kind": "struct",
+          "line": 920,
+          "end_line": 931,
+          "attributes": [
+            "[derive(Debug,Deserialize,Serialize)]",
+            "[serde(deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize, Serialize)]\n#[serde(deny_unknown_fields)]\nstruct OverlayDecl",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "OverlayDecl",
+          "is_test": false
+        },
+        {
+          "id": "L942:OVERLAY_ANCHORS",
+          "name": "OVERLAY_ANCHORS",
+          "kind": "const",
+          "line": 942,
+          "end_line": 952,
+          "attributes": [],
+          "signature": "pub const OVERLAY_ANCHORS: [&str; 9] = [\n    \"top-left\",\n    \"top-center\",\n    \"top-right\",\n    \"middle-left\",\n    \"center\",\n    \"middle-right\",\n    \"bottom-left\",\n    \"bottom-center\",\n    \"bottom-right\",\n]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "OVERLAY_ANCHORS",
+          "is_test": false
+        },
+        {
+          "id": "L953:OVERLAY_SIZE",
+          "name": "OVERLAY_SIZE",
+          "kind": "const",
+          "line": 953,
+          "end_line": 953,
+          "attributes": [],
+          "signature": "const OVERLAY_SIZE: std::ops::RangeInclusive<u32> = 40..=800",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "OVERLAY_SIZE",
+          "is_test": false
+        },
+        {
+          "id": "L983:DialogDecl",
+          "name": "DialogDecl",
+          "kind": "struct",
+          "line": 983,
+          "end_line": 989,
+          "attributes": [
+            "[derive(Debug,Deserialize,Serialize)]",
+            "[serde(deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize, Serialize)]\n#[serde(deny_unknown_fields)]\nstruct DialogDecl",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "DialogDecl",
+          "is_test": false
+        },
+        {
+          "id": "L991:DIALOG_WIDTH",
+          "name": "DIALOG_WIDTH",
+          "kind": "const",
+          "line": 991,
+          "end_line": 991,
+          "attributes": [],
+          "signature": "const DIALOG_WIDTH: std::ops::RangeInclusive<u32> = 320..=1600",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "DIALOG_WIDTH",
+          "is_test": false
+        },
+        {
+          "id": "L992:DIALOG_HEIGHT",
+          "name": "DIALOG_HEIGHT",
+          "kind": "const",
+          "line": 992,
+          "end_line": 992,
+          "attributes": [],
+          "signature": "const DIALOG_HEIGHT: std::ops::RangeInclusive<u32> = 200..=1200",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "DIALOG_HEIGHT",
+          "is_test": false
+        },
+        {
+          "id": "L1023:FileIconDecl",
+          "name": "FileIconDecl",
+          "kind": "struct",
+          "line": 1023,
+          "end_line": 1030,
+          "attributes": [
+            "[derive(Debug,Deserialize)]",
+            "[serde(rename_all=\"camelCase\",deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize)]\n#[serde(rename_all = \"camelCase\", deny_unknown_fields)]\nstruct FileIconDecl",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "FileIconDecl",
+          "is_test": false
+        },
+        {
+          "id": "L1075:MarkerIconDecl",
+          "name": "MarkerIconDecl",
+          "kind": "struct",
+          "line": 1075,
+          "end_line": 1086,
+          "attributes": [
+            "[derive(Debug,Deserialize)]",
+            "[serde(rename_all=\"camelCase\",deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize)]\n#[serde(rename_all = \"camelCase\", deny_unknown_fields)]\nstruct MarkerIconDecl",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "MarkerIconDecl",
+          "is_test": false
+        },
+        {
+          "id": "L1128:FileTemplateDecl",
+          "name": "FileTemplateDecl",
+          "kind": "struct",
+          "line": 1128,
+          "end_line": 1138,
+          "attributes": [
+            "[derive(Debug,Deserialize)]",
+            "[serde(rename_all=\"camelCase\",deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize)]\n#[serde(rename_all = \"camelCase\", deny_unknown_fields)]\nstruct FileTemplateDecl",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "FileTemplateDecl",
+          "is_test": false
+        },
+        {
+          "id": "L1142:FileTemplateVariable",
+          "name": "FileTemplateVariable",
+          "kind": "struct",
+          "line": 1142,
+          "end_line": 1145,
+          "attributes": [
+            "[derive(Debug,Deserialize,Serialize)]",
+            "[serde(deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize, Serialize)]\n#[serde(deny_unknown_fields)]\nstruct FileTemplateVariable",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "FileTemplateVariable",
+          "is_test": false
+        },
+        {
+          "id": "L1147:MAX_TEMPLATE",
+          "name": "MAX_TEMPLATE",
+          "kind": "const",
+          "line": 1147,
+          "end_line": 1147,
+          "attributes": [],
+          "signature": "const MAX_TEMPLATE: usize = 256 << 10",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_TEMPLATE",
+          "is_test": false
+        },
+        {
+          "id": "L1225:CommitCheckDecl",
+          "name": "CommitCheckDecl",
+          "kind": "struct",
+          "line": 1225,
+          "end_line": 1228,
+          "attributes": [
+            "[derive(Debug,Deserialize,Serialize)]",
+            "[serde(deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize, Serialize)]\n#[serde(deny_unknown_fields)]\nstruct CommitCheckDecl",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "CommitCheckDecl",
+          "is_test": false
+        },
+        {
+          "id": "L1248:RunAnythingDecl",
+          "name": "RunAnythingDecl",
+          "kind": "struct",
+          "line": 1248,
+          "end_line": 1254,
+          "attributes": [
+            "[derive(Debug,Deserialize,Serialize)]",
+            "[serde(deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize, Serialize)]\n#[serde(deny_unknown_fields)]\nstruct RunAnythingDecl",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "RunAnythingDecl",
+          "is_test": false
+        },
+        {
+          "id": "L1288:ServerCommandDecl",
+          "name": "ServerCommandDecl",
+          "kind": "struct",
+          "line": 1288,
+          "end_line": 1294,
+          "attributes": [
+            "[derive(Debug,Deserialize,Serialize)]",
+            "[serde(deny_unknown_fields)]"
+          ],
+          "signature": "#[derive(Debug, Deserialize, Serialize)]\n#[serde(deny_unknown_fields)]\npub(super) struct ServerCommandDecl",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "ServerCommandDecl",
+          "is_test": false
+        },
+        {
+          "id": "L1315:MAX_CATALOG_ENTRIES",
+          "name": "MAX_CATALOG_ENTRIES",
+          "kind": "const",
+          "line": 1315,
+          "end_line": 1315,
+          "attributes": [],
+          "signature": "const MAX_CATALOG_ENTRIES: usize = 20_000",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_CATALOG_ENTRIES",
+          "is_test": false
+        },
+        {
+          "id": "L1367:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 1367,
+          "end_line": 1878,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Declarative UI contributions: menus, key",
+          "sha256": "825474e28e3a02bff90ba8bd1fb05431a8bbe008fe9216983bb6ef89f91896bd"
+        },
+        {
+          "id": 2,
+          "line": 2,
+          "end_line": 2,
+          "kind": "line",
+          "text": "//! bindings, status bar items and settings (L0, shown before any code runs),",
+          "sha256": "434f2f6deb4257af2964b41bb1ecf9f5e352f56aa03df38988038310b1c3b73b"
+        },
+        {
+          "id": 3,
+          "line": 3,
+          "end_line": 3,
+          "kind": "line",
+          "text": "//! and the views and custom editors whose content plugin code renders (L2).",
+          "sha256": "2e2c6b13471e7ba373545d4d3929f9a7bed382ec90fd01aea94f68db7502d605"
+        },
+        {
+          "id": 4,
+          "line": 4,
+          "end_line": 4,
+          "kind": "line",
+          "text": "//! Everything is validated here; the client only projects the JSON.",
+          "sha256": "1bd8ec7bd45128d546f75afdd1d6e60bbac7fd8c91c4c8d70ef98c2eb443e100"
+        },
+        {
+          "id": 5,
+          "line": 5,
+          "end_line": 5,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 6,
+          "line": 6,
+          "end_line": 6,
+          "kind": "line",
+          "text": "//! ```toml",
+          "sha256": "0abf89397434511abedd690cdc8e1ede17ae1f118ca4d61381e692a7ad3eac89"
+        },
+        {
+          "id": 7,
+          "line": 7,
+          "end_line": 7,
+          "kind": "line",
+          "text": "//! [[contributes.menus]]",
+          "sha256": "94bb1bbd0280a123af05e326dbc7d5873af59c8d71514c511b5fcf85699f91a2"
+        },
+        {
+          "id": 8,
+          "line": 8,
+          "end_line": 8,
+          "kind": "line",
+          "text": "//! menu = \"editor.context\"          # projectView.context, editorTab.context, tools, viewItem.context, commit.message,",
+          "sha256": "b4728903643d4979d0860f1736ca70b4f2e8af58de23ec09834e0d2f607d4688"
+        },
+        {
+          "id": 9,
+          "line": 9,
+          "end_line": 9,
+          "kind": "line",
+          "text": "//!                                  # services.context / services.toolbar (API 1.18: the Services tree's own nodes)",
+          "sha256": "4885e1332274852e3d56a980299fa42743fbc3ce9fa7c1d4ba0a1cb3f5987a81"
+        },
+        {
+          "id": 10,
+          "line": 10,
+          "end_line": 10,
+          "kind": "line",
+          "text": "//! command = \"check\"",
+          "sha256": "1ebd5a42ece972e812b92c512cc9b77c1f8c340b768108840f18e339b2eadc0d"
+        },
+        {
+          "id": 11,
+          "line": 11,
+          "end_line": 11,
+          "kind": "line",
+          "text": "//! when = \"editorLang == java\"",
+          "sha256": "eda2c0f56b35c4cb636a54e61f4d8fc5ef9c454c947742914fabfe9b06dbe7f7"
+        },
+        {
+          "id": 12,
+          "line": 12,
+          "end_line": 12,
+          "kind": "line",
+          "text": "//! # view = \"<view id>\"             # required for (only allowed on) viewItem.context",
+          "sha256": "3d732c74ef91fcceaf052db670fe8c35229e31347c75bdf4b68241962605dc17"
+        },
+        {
+          "id": 13,
+          "line": 13,
+          "end_line": 13,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 14,
+          "line": 14,
+          "end_line": 14,
+          "kind": "line",
+          "text": "//! [[contributes.keymaps]]",
+          "sha256": "85034c1b84b0e674a7648d2c148a30f36fdcef8c0bdb78a7f316f96884e1bd35"
+        },
+        {
+          "id": 15,
+          "line": 15,
+          "end_line": 15,
+          "kind": "line",
+          "text": "//! command = \"check\"",
+          "sha256": "1ebd5a42ece972e812b92c512cc9b77c1f8c340b768108840f18e339b2eadc0d"
+        },
+        {
+          "id": 16,
+          "line": 16,
+          "end_line": 16,
+          "kind": "line",
+          "text": "//! key = \"Ctrl+Alt+C\"               # `mac` for a different binding on macOS (`Meta+Alt+C`)",
+          "sha256": "fa42c5e32726a6142643606124b6ba72b50e758d5107085f9d53a3dcf109f685"
+        },
+        {
+          "id": 17,
+          "line": 17,
+          "end_line": 17,
+          "kind": "line",
+          "text": "//! # key = \"Escape\" + when = \"…\"     # API 1.10: Escape in an editor that the IDE had no use for",
+          "sha256": "9a3f31b7c436e2fd606072c88df9897a491098aed272d745a39b32f8ef30bd55"
+        },
+        {
+          "id": 18,
+          "line": 18,
+          "end_line": 18,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 19,
+          "line": 19,
+          "end_line": 19,
+          "kind": "line",
+          "text": "//! [[contributes.statusBar]]",
+          "sha256": "c58791f83ba0b54da0d5944028f3c03dc8c1a5903594305aaf7b70ff262c4695"
+        },
+        {
+          "id": 20,
+          "line": 20,
+          "end_line": 20,
+          "kind": "line",
+          "text": "//! id = \"branch\"",
+          "sha256": "c45ecf482c7188155f694667d24e5013ee84b7d7bc6811d585055a705f3e99b5"
+        },
+        {
+          "id": 21,
+          "line": 21,
+          "end_line": 21,
+          "kind": "line",
+          "text": "//! text = \"…\"                       # code replaces it with `set-status-item(\"branch\", …)`",
+          "sha256": "513a72efeab69d450c0d0527060d16d2e558f32353d23b285f2b59bc0ea42d27"
+        },
+        {
+          "id": 22,
+          "line": 22,
+          "end_line": 22,
+          "kind": "line",
+          "text": "//! command = \"show\"",
+          "sha256": "c3b8be5fb5f071beeb4286fe2aa241704da64f8e893aeb7f50376950ca1150e9"
+        },
+        {
+          "id": 23,
+          "line": 23,
+          "end_line": 23,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 24,
+          "line": 24,
+          "end_line": 24,
+          "kind": "line",
+          "text": "//! [contributes.settings]",
+          "sha256": "0c3deb79bccf3a79021c12f69417a4b4fae44100fd86dc78ebed056f90062944"
+        },
+        {
+          "id": 25,
+          "line": 25,
+          "end_line": 25,
+          "kind": "line",
+          "text": "//! schema = \"settings.schema.json\"  # {\"properties\": {\"key\": {\"type\": \"boolean\", \"default\": true, …}}}",
+          "sha256": "3a43ffb48ab05ded3588e9c443e1b00a47ffec2da7fadafbc66292b4148e97f0"
+        },
+        {
+          "id": 26,
+          "line": 26,
+          "end_line": 26,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 27,
+          "line": 27,
+          "end_line": 27,
+          "kind": "line",
+          "text": "//! [[contributes.views]]",
+          "sha256": "84ceb37417fcb4f8c09ee189f73769a2a06474d096a4071faff6f958b7dd41c2"
+        },
+        {
+          "id": 28,
+          "line": 28,
+          "end_line": 28,
+          "kind": "line",
+          "text": "//! id = \"jobs\"",
+          "sha256": "8f757b09812532834d78ff01e1691a0243ac63061a1808bf6c3db2776089c1da"
+        },
+        {
+          "id": 29,
+          "line": 29,
+          "end_line": 29,
+          "kind": "line",
+          "text": "//! title = \"Jobs\"",
+          "sha256": "372f64ecb5692ad5033e07a714f6b0b69244ac4a390db31119a0cbb94b9f1a27"
+        },
+        {
+          "id": 30,
+          "line": 30,
+          "end_line": 30,
+          "kind": "line",
+          "text": "//! icon = \"server\"",
+          "sha256": "6398c1e2f114631fa23ba8f5825134197317f7ab1b46c90716ace4b327122fa5"
+        },
+        {
+          "id": 31,
+          "line": 31,
+          "end_line": 31,
+          "kind": "line",
+          "text": "//! location = \"right\"               # left, right, bottom, services (nodes of the Services tool window)",
+          "sha256": "07c98c461e045c78254a570e9b0c2ab04c8ae785267231e580ff8455bf4dd159"
+        },
+        {
+          "id": 32,
+          "line": 32,
+          "end_line": 32,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 33,
+          "line": 33,
+          "end_line": 33,
+          "kind": "line",
+          "text": "//! [[contributes.customEditors]]",
+          "sha256": "4d81f74c15c5cc023f199ceba063f2b7ff988fc21f9b1d6d4cd17c22fa97323f"
+        },
+        {
+          "id": 34,
+          "line": 34,
+          "end_line": 34,
+          "kind": "line",
+          "text": "//! id = \"table\"",
+          "sha256": "5c09d7d5da040cd0eb18a1b67c8afd896e525308cce364caec1a6886a599b5d6"
+        },
+        {
+          "id": 35,
+          "line": 35,
+          "end_line": 35,
+          "kind": "line",
+          "text": "//! title = \"Table\"",
+          "sha256": "c146d3a50a3a7d08b087fda3a1938be062307b269330d3500e7139ad1c3f4e80"
+        },
+        {
+          "id": 36,
+          "line": 36,
+          "end_line": 36,
+          "kind": "line",
+          "text": "//! patterns = [\"*.csv\", \"*.tsv\"]",
+          "sha256": "9d0cf392b218e89a98c95686224aba61fd5e3e263643a252f09547fc9aa1a7ca"
+        },
+        {
+          "id": 37,
+          "line": 37,
+          "end_line": 37,
+          "kind": "line",
+          "text": "//! priority = \"default\"             # or \"option\": only through Open With",
+          "sha256": "5bb6e7717795c4401ef4856674a39898bec6df52657815aeb1f43b0c463e928e"
+        },
+        {
+          "id": 38,
+          "line": 38,
+          "end_line": 38,
+          "kind": "line",
+          "text": "//! layout = \"tab\"                   # or \"split\" / \"preview\": beside the text editor",
+          "sha256": "50041d4f9b4d9862903ac7ceb996d09e01a4ad463edeae3ffc3a737b504bbd2d"
+        },
+        {
+          "id": 39,
+          "line": 39,
+          "end_line": 39,
+          "kind": "line",
+          "text": "//! web = \"web/index.html\"           # a web page from the package instead of rendered content",
+          "sha256": "9ff86f88df0f112fdeeb3bb77383a122d07e7a56820759399a45b6f6675c4fe6"
+        },
+        {
+          "id": 40,
+          "line": 40,
+          "end_line": 40,
+          "kind": "line",
+          "text": "//! frames = [\"https://example.com\"] # API 1.16: origins the page may embed; each needs `net:<host>`",
+          "sha256": "bc91a9bbf10fd2a13a5ade1ad0ef2657a96b3573ebcbfa332b68074ba1cc771f"
+        },
+        {
+          "id": 41,
+          "line": 41,
+          "end_line": 41,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 42,
+          "line": 42,
+          "end_line": 42,
+          "kind": "line",
+          "text": "//! [[contributes.editorPanels]]",
+          "sha256": "d0cacd8ce35b1da2d784a834b67473835f10afecaaf94f29694f27ab0ebf5f76"
+        },
+        {
+          "id": 43,
+          "line": 43,
+          "end_line": 43,
+          "kind": "line",
+          "text": "//! id = \"minimap\"",
+          "sha256": "cf4d3423b5d39b3e72d5833b16eb24a2b85cbb106d45fb232416e2861a529b2a"
+        },
+        {
+          "id": 44,
+          "line": 44,
+          "end_line": 44,
+          "kind": "line",
+          "text": "//! web = \"web/index.html\"           # beside each editor group's text editor; needs `editor.read`",
+          "sha256": "71403c181eac9d306affdf6373a1fb03e28a1cd5615c9973ba7757088134f91e"
+        },
+        {
+          "id": 45,
+          "line": 45,
+          "end_line": 45,
+          "kind": "line",
+          "text": "//! width = 110                      # pixels, 40–400",
+          "sha256": "cc9225ffb97b439cca07d8b146b50b3589329b22e1b1781587abb052a050240e"
+        },
+        {
+          "id": 46,
+          "line": 46,
+          "end_line": 46,
+          "kind": "line",
+          "text": "//! when = \"plugin.<id>.enabled\"     # optional",
+          "sha256": "eb7cbf0110ec9f6c7623ec8070858a924dccee786144ba1259db871420d0d14a"
+        },
+        {
+          "id": 47,
+          "line": 47,
+          "end_line": 47,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 48,
+          "line": 48,
+          "end_line": 48,
+          "kind": "line",
+          "text": "//! [[contributes.overlays]]",
+          "sha256": "0ce3f21bb15442aa74b0c25eb700bcff8d82471313aa992f3da06480843ec8c1"
+        },
+        {
+          "id": 49,
+          "line": 49,
+          "end_line": 49,
+          "kind": "line",
+          "text": "//! id = \"stage\"",
+          "sha256": "b7545903a7fcbeb522f41b44e2c7335736aa42cd6df759ea90ad417424b6644c"
+        },
+        {
+          "id": 50,
+          "line": 50,
+          "end_line": 50,
+          "kind": "line",
+          "text": "//! web = \"web/stage.html\"           # floats over the workbench, never takes the focus (API 1.18)",
+          "sha256": "c088774ee050e4d6a78f5c52b674d8b121cbd7b8a9ac6ee6413e31826461b429"
+        },
+        {
+          "id": 51,
+          "line": 51,
+          "end_line": 51,
+          "kind": "line",
+          "text": "//! width = 320                      # pixels, 40–800; the page can resize it within those bounds",
+          "sha256": "5ff31868e64aa4913549e391a6836e29420d09a7781d621400f5f80c297fd420"
+        },
+        {
+          "id": 52,
+          "line": 52,
+          "end_line": 52,
+          "kind": "line",
+          "text": "//! height = 240",
+          "sha256": "d1f21b38f83714aae0922f086233ba1e3ac26c2cf6855a383a8c07ef31b197a6"
+        },
+        {
+          "id": 53,
+          "line": 53,
+          "end_line": 53,
+          "kind": "line",
+          "text": "//! anchor = \"bottom-right\"          # top-left … bottom-right (nine); the page can move it",
+          "sha256": "8b2416beba0979d55955e898ec434acd1d95fcc6de028b16995c8bf30415ca1b"
+        },
+        {
+          "id": 54,
+          "line": 54,
+          "end_line": 54,
+          "kind": "line",
+          "text": "//! when = \"plugin.<id>.showing\"     # optional",
+          "sha256": "9f66d6ba1d7c83b7373e0bdfdaf0c6cb93c0233d1f0810dc857f0ee07f4d6ebb"
+        },
+        {
+          "id": 55,
+          "line": 55,
+          "end_line": 55,
+          "kind": "line",
+          "text": "//! interactive = true               # optional; false lets every click through to the IDE",
+          "sha256": "f92686c81e122f519d3b17ea9eb8e61d3423b9fe23d902ee08491259f7fb511f"
+        },
+        {
+          "id": 56,
+          "line": 56,
+          "end_line": 56,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 57,
+          "line": 57,
+          "end_line": 57,
+          "kind": "line",
+          "text": "//! [[contributes.dialogs]]",
+          "sha256": "55475117dff958cecad39a1114c9eb3e885b45edb0e0c06005c8478dd79f3c0e"
+        },
+        {
+          "id": 58,
+          "line": 58,
+          "end_line": 58,
+          "kind": "line",
+          "text": "//! id = \"preview\"",
+          "sha256": "51b3b08c9f80e0f14d7700056059608d6c47e27c8575b0c5c2bfcedf0b23b424"
+        },
+        {
+          "id": 59,
+          "line": 59,
+          "end_line": 59,
+          "kind": "line",
+          "text": "//! title = \"SQL Preview\"            # the dialog's title bar",
+          "sha256": "ed099a7ab67a70c577bb5d7a776bddbdac1f067adb9e62b9715ecf8d30c95f99"
+        },
+        {
+          "id": 60,
+          "line": 60,
+          "end_line": 60,
+          "kind": "line",
+          "text": "//! web = \"web/preview.html\"         # modal, resizable; opened by `views.reveal(\"preview\")` (API 1.18)",
+          "sha256": "57e90085808a74cc65231e2b2773969bebdfa094f62ae3b518800e445517fe11"
+        },
+        {
+          "id": 61,
+          "line": 61,
+          "end_line": 61,
+          "kind": "line",
+          "text": "//! width = 900                      # pixels, 320–1600",
+          "sha256": "5045c23ecd07c4c6086adf5562581238c2df207d6c263ece8cf2756127ee2b5a"
+        },
+        {
+          "id": 62,
+          "line": 62,
+          "end_line": 62,
+          "kind": "line",
+          "text": "//! height = 600                     # pixels, 200–1200",
+          "sha256": "e5750b333e8b71f762e0bb146cac8724709f6769d5d485dc586dddb23b0e1881"
+        },
+        {
+          "id": 63,
+          "line": 63,
+          "end_line": 63,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 64,
+          "line": 64,
+          "end_line": 64,
+          "kind": "line",
+          "text": "//! [[contributes.fileIcons]]",
+          "sha256": "fdd19a62d174b721bda79268cb732fc502acb6aadf89c9bc49aca0d61a0047f9"
+        },
+        {
+          "id": 65,
+          "line": 65,
+          "end_line": 65,
+          "kind": "line",
+          "text": "//! id = \"drawing\"",
+          "sha256": "663fd03db68088696ffbdab751049097dff2f10717bce093b56bd387d58d105b"
+        },
+        {
+          "id": 66,
+          "line": 66,
+          "end_line": 66,
+          "kind": "line",
+          "text": "//! patterns = [\"*.excalidraw\"]",
+          "sha256": "9247c6ed4d5c9c2ab585068b5b94afc4fa08cb0ab358421d4f511de532bc4cfe"
+        },
+        {
+          "id": 67,
+          "line": 67,
+          "end_line": 67,
+          "kind": "line",
+          "text": "//! icon = \"icons/drawing.svg\"",
+          "sha256": "ed5a78bbb334c62e1eaeb2f24bb0983bd9555f3524691b7f0310385e1a33c126"
+        },
+        {
+          "id": 68,
+          "line": 68,
+          "end_line": 68,
+          "kind": "line",
+          "text": "//! iconDark = \"icons/drawing_dark.svg\"",
+          "sha256": "0a77fc4cb435c0e2ad1bd0606638e1bb50f26474c63f43e99cf340481663d09d"
+        },
+        {
+          "id": 69,
+          "line": 69,
+          "end_line": 69,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 70,
+          "line": 70,
+          "end_line": 70,
+          "kind": "line",
+          "text": "//! [[contributes.commitChecks]]",
+          "sha256": "7d92176a705e610202d02aa3bea602915e8dca027f48c8697acbd750880274a2"
+        },
+        {
+          "id": 71,
+          "line": 71,
+          "end_line": 71,
+          "kind": "line",
+          "text": "//! id = \"conventional\"",
+          "sha256": "2aca6e1a52805d94b5e0036668b2d32189ae22eea7d4d41b31f8ba5213935cee"
+        },
+        {
+          "id": 72,
+          "line": 72,
+          "end_line": 72,
+          "kind": "line",
+          "text": "//! title = \"Conventional Commits\"   # Commit Options › Before Commit; `commit-checker.check` runs it",
+          "sha256": "cc2e1e117909c9a2a67a224d923ce8fb42a41af5fd65d1fc2de8b1f31d9e202f"
+        },
+        {
+          "id": 73,
+          "line": 73,
+          "end_line": 73,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 74,
+          "line": 74,
+          "end_line": 74,
+          "kind": "line",
+          "text": "//! [[contributes.serverCommands]]",
+          "sha256": "7a589b61ec5c1a86c59252a67e40d3397b876760f5b855f540c56477d9c84021"
+        },
+        {
+          "id": 75,
+          "line": 75,
+          "end_line": 75,
+          "kind": "line",
+          "text": "//! server = \"phoxite\"               # the language server whose results carry the command",
+          "sha256": "490344b0fd0ae59cef17b36fada44051c70ee843c324025b49c262e9d82bd7c5"
+        },
+        {
+          "id": 76,
+          "line": 76,
+          "end_line": 76,
+          "kind": "line",
+          "text": "//! command = \"laravel.modelView\"    # a command the server leaves to the client",
+          "sha256": "93a88283990568c107400317a2ca03a78058cabb0d1bcd79e53fa5c4fe203c93"
+        },
+        {
+          "id": 77,
+          "line": 77,
+          "end_line": 77,
+          "kind": "line",
+          "text": "//! run = \"model-view\"               # this plugin's command; needs `lsp:phoxite`",
+          "sha256": "e8a6dc865cc032bfcef4e76f3dd946998b72b884a387930403f75cad24f10aef"
+        },
+        {
+          "id": 78,
+          "line": 78,
+          "end_line": 78,
+          "kind": "line",
+          "text": "//!",
+          "sha256": "82ab855e8d968d3b536fb88eb57fa0323af7e5b30adbdfa8fe6c89ac9173ade8"
+        },
+        {
+          "id": 79,
+          "line": 79,
+          "end_line": 79,
+          "kind": "line",
+          "text": "//! [[contributes.fileTemplates]]",
+          "sha256": "4f101d0ba4f403f0998ef58d2f602556d34d4936197c9a23a4ae9d0a2d5fc13d"
+        },
+        {
+          "id": 80,
+          "line": 80,
+          "end_line": 80,
+          "kind": "line",
+          "text": "//! id = \"drawing\"",
+          "sha256": "663fd03db68088696ffbdab751049097dff2f10717bce093b56bd387d58d105b"
+        },
+        {
+          "id": 81,
+          "line": 81,
+          "end_line": 81,
+          "kind": "line",
+          "text": "//! name = \"Excalidraw Drawing\"",
+          "sha256": "aaf7b61940c47f1d0248cee042d404d7b2df4e0b00707ef33ccd21747391ff30"
+        },
+        {
+          "id": 82,
+          "line": 82,
+          "end_line": 82,
+          "kind": "line",
+          "text": "//! extension = \"excalidraw\"",
+          "sha256": "6d4914275014f222234ceefca8413b2b5029d047f46f0b9e0c9a3cfd23ab489a"
+        },
+        {
+          "id": 83,
+          "line": 83,
+          "end_line": 83,
+          "kind": "line",
+          "text": "//! path = \"templates/drawing.excalidraw\"",
+          "sha256": "894f38aacbee163810697b1fc951a352ce071ab33210cd063c772cde4546daa0"
+        },
+        {
+          "id": 84,
+          "line": 84,
+          "end_line": 84,
+          "kind": "line",
+          "text": "//! ```",
+          "sha256": "5569ea43e94ed149166d351b83ba1891ec014a89466c6eb899c3d8ef45627a22"
+        },
+        {
+          "id": 85,
+          "line": 92,
+          "end_line": 92,
+          "kind": "line",
+          "text": "/// A view whose tree shows in the Services tool window; the plugin's",
+          "sha256": "04fad48fc968abd83d33f347121c7f6d841d6dea27ddc3778986b84890f1e080"
+        },
+        {
+          "id": 86,
+          "line": 93,
+          "end_line": 93,
+          "kind": "line",
+          "text": "/// `detail-provider` renders the selected node's pane.",
+          "sha256": "7755a703fec97985f64024a87cb410f3251f44f2b10428f960e4cefc57045e4d"
+        },
+        {
+          "id": 87,
+          "line": 105,
+          "end_line": 105,
+          "kind": "line",
+          "text": "/// The points whose declarations can name a `web` page (served, messaged, sent view events).",
+          "sha256": "642a08d289642991d987e2399db3a25475aa1bd6726d0a8ef659c89f89c5426a"
+        },
+        {
+          "id": 88,
+          "line": 114,
+          "end_line": 114,
+          "kind": "line",
+          "text": "/// The toolbar above the commit message (Commit tool window and dialog).",
+          "sha256": "119e29dc77708e4cd7a5ef8ffedd8a1851a3708e85e8d63daab6a50713560fed"
+        },
+        {
+          "id": 89,
+          "line": 116,
+          "end_line": 116,
+          "kind": "line",
+          "text": "/// The Services tool window's context menu and toolbar for the IDE's own nodes (run",
+          "sha256": "61a450b7ad2bccb021670036156bc7e7ec56eea395a15024a06f9b3ef7676e01"
+        },
+        {
+          "id": 90,
+          "line": 117,
+          "end_line": 117,
+          "kind": "line",
+          "text": "/// configurations, Docker containers…): the command gets the selected services.",
+          "sha256": "3ee37dcf914d50d64e00d77bf5e7c50465df3741b0673939a6dfbda135fd0ed5"
+        },
+        {
+          "id": 91,
+          "line": 137,
+          "end_line": 137,
+          "kind": "line",
+          "text": "/// Command ids the package declares.",
+          "sha256": "9515a649b368fc491a14da4edf844494d73b0053899cb2d94a54088516ddd85a"
+        },
+        {
+          "id": 92,
+          "line": 178,
+          "end_line": 178,
+          "kind": "line",
+          "text": "/// Groups the plugin's entries of one context menu that name the same",
+          "sha256": "23efe21fe599268d9abf6a3e5723d540b012adcf930b4543c85010250ea0eebf"
+        },
+        {
+          "id": 93,
+          "line": 179,
+          "end_line": 179,
+          "kind": "line",
+          "text": "/// submenu under it.",
+          "sha256": "70d22852e9e17ea720242d8c69715de07d2520c9c749fc33ff5edf2daaa9c13b"
+        },
+        {
+          "id": 94,
+          "line": 236,
+          "end_line": 236,
+          "kind": "line",
+          "text": "/// Only with an `Escape` binding (API 1.10): when the command clears something.",
+          "sha256": "f2ea6afe6a65d4195b9e1f4f278b380d2a894c7b292357c5fca868d69faf9389"
+        },
+        {
+          "id": 95,
+          "line": 241,
+          "end_line": 241,
+          "kind": "line",
+          "text": "/// The one plain key a plugin may bind (API 1.10): in a focused editor, after the IDE's own uses of",
+          "sha256": "73f5f11616b607c6cc417bc32355415fbceff46ade767acf74927f9f4f50f6f3"
+        },
+        {
+          "id": 96,
+          "line": 242,
+          "end_line": 242,
+          "kind": "line",
+          "text": "/// Escape (popups, completion, rename, selection, extra carets, Vim) found nothing to do, like a",
+          "sha256": "d4102585ddafbc4e7f61ec5d2107de68ad7e096b0a952889e0c380b2be6a1993"
+        },
+        {
+          "id": 97,
+          "line": 243,
+          "end_line": 243,
+          "kind": "line",
+          "text": "/// handler at the end of IDEA's EditorEscape chain.",
+          "sha256": "56b5efbd292c53bbaf9b9383e89e51b22a6850f4fe4cad952d2c91ef61c807ed"
+        },
+        {
+          "id": 98,
+          "line": 272,
+          "end_line": 272,
+          "kind": "line",
+          "text": "/// `Ctrl+Alt+C`, `Meta+K Meta+C` (a chord): at least one modifier per",
+          "sha256": "4bc74df8e768ca4f29e976192dadb30712b88902e5c48db5da367cb2c083c55b"
+        },
+        {
+          "id": 99,
+          "line": 273,
+          "end_line": 273,
+          "kind": "line",
+          "text": "/// stroke but for function keys, so plugins can't take plain typing.",
+          "sha256": "e31ba7d7c9b3a2a875ea1f9672abb1985b8651d4ee6bb943ec04fcc0cb6a7f32"
+        },
+        {
+          "id": 100,
+          "line": 392,
+          "end_line": 392,
+          "kind": "line",
+          "text": "// Preserve schema field order locally, without changing serde_json maps throughout the host.",
+          "sha256": "4662c226c179d218542557c76a3f7445aea6e072b230eca9be7f51b881157ce6"
+        },
+        {
+          "id": 101,
+          "line": 420,
+          "end_line": 420,
+          "kind": "line",
+          "text": "/// A sample shown in a setting's own style (the Colour Scheme colours), e.g. the",
+          "sha256": "fd2bec4e21d8d5632a51d96ba1e329d7e8bd110e3ec10c40df8fbadbd9e28f88"
+        },
+        {
+          "id": 102,
+          "line": 421,
+          "end_line": 421,
+          "kind": "line",
+          "text": "/// message an Inspection Lens severity produces.",
+          "sha256": "91d091ae8c8b6f126caaf4016c93eec37d33f015cdacc170ec2ca8d8a4d283e9"
+        },
+        {
+          "id": 103,
+          "line": 425,
+          "end_line": 425,
+          "kind": "line",
+          "text": "/// `error`, `warning`, `weak`, `typo`, `info` or `muted`: which sample style to draw.",
+          "sha256": "95f3e3c278d2319a48fe51f79f6604af24fca96c1786ea8928ae7ee2f5ba6de7"
+        },
+        {
+          "id": 104,
+          "line": 429,
+          "end_line": 429,
+          "kind": "line",
+          "text": "/// One setting of a plugin.",
+          "sha256": "f921f97cf57fafb7847bdd572198f9fefb963ce93d953050edda337d794d2708"
+        },
+        {
+          "id": 105,
+          "line": 434,
+          "end_line": 434,
+          "kind": "line",
+          "text": "/// A scalar, top-level `array`, or `object` table row.",
+          "sha256": "7c9a48da66e9cf53a98e242cc4531c564a57d785d8dd1fb52f529fdc329fc77c"
+        },
+        {
+          "id": 106,
+          "line": 456,
+          "end_line": 456,
+          "kind": "line",
+          "text": "/// Whether `v` is a valid value of this setting.",
+          "sha256": "2a0a77ef5b965560a3a1853bc2cb23345b87171f1eb6e8501ab99e14a8bc91f8"
+        },
+        {
+          "id": 107,
+          "line": 567,
+          "end_line": 567,
+          "kind": "line",
+          "text": "/// The validated settings of a `[contributes.settings]` schema file.",
+          "sha256": "4d7931be55d11770ca4638bdaaf2127b4bfb0b1d7d4f52e100ff3d8897e1be12"
+        },
+        {
+          "id": 108,
+          "line": 656,
+          "end_line": 656,
+          "kind": "line",
+          "text": "/// Place the tool window in the secondary split of its dock (`left` → Left Bottom,",
+          "sha256": "619528451d056d84b75c6006ced479164ac8404fc581be7650bf87968ce740ab"
+        },
+        {
+          "id": 109,
+          "line": 657,
+          "end_line": 657,
+          "kind": "line",
+          "text": "/// `right` → Right Bottom, `bottom` → Bottom Right).",
+          "sha256": "b64d9d8615db2de576196b53aa426691e8f2c0000f3799664115a7352560b6cf"
+        },
+        {
+          "id": 110,
+          "line": 664,
+          "end_line": 664,
+          "kind": "line",
+          "text": "/// Show the selected tree/list item's detail-provider tabs beside it.",
+          "sha256": "dcd28e887d03fafcc04d072448c59fefaa4cb5b31b11d0784fb3b55f7fce4443"
+        },
+        {
+          "id": 111,
+          "line": 667,
+          "end_line": 667,
+          "kind": "line",
+          "text": "/// `default` or `none` (tool-window web views that render their own header row).",
+          "sha256": "e77bf88b99e3d481c8988d929a6ea6aece5c43552b9b9c4a6547635677d9ba71"
+        },
+        {
+          "id": 112,
+          "line": 670,
+          "end_line": 670,
+          "kind": "line",
+          "text": "/// A web page of the package (`web/index.html`) instead of content the code renders.",
+          "sha256": "7c341c4faa36a98f0d180e779b0d2e433908f1ce974152d2b74161ee36ca3a82"
+        },
+        {
+          "id": 113,
+          "line": 673,
+          "end_line": 673,
+          "kind": "line",
+          "text": "/// Origins the web page may embed in `<iframe>`s (API 1.16).",
+          "sha256": "d5387867683b2e77ca83d91686f55b8c35c40397b642f4c94fdc217d622d81de"
+        },
+        {
+          "id": 114,
+          "line": 678,
+          "end_line": 678,
+          "kind": "line",
+          "text": "/// Most origins one web page may declare in `frames`.",
+          "sha256": "e7e9424af11f6db104c92541f1c47667414f9cf6f10469398f481bb9945ea4fa"
+        },
+        {
+          "id": 115,
+          "line": 681,
+          "end_line": 681,
+          "kind": "line",
+          "text": "/// Checks a web page's `frames` and returns them as origins (`https://host[:port]`).",
+          "sha256": "7f4d4d5c4fb1aa734abb9ff3c2b3a0400e4863b01804c1b95d83358c06459e3f"
+        },
+        {
+          "id": 116,
+          "line": 682,
+          "end_line": 682,
+          "kind": "line",
+          "text": "/// Each is HTTPS, or HTTP to a loopback host, and must be covered by a `net:` or",
+          "sha256": "ae2755fd673895fff88da9c665b559233e70ceaf28535593f323b2e62bbfd3b6"
+        },
+        {
+          "id": 117,
+          "line": 683,
+          "end_line": 683,
+          "kind": "line",
+          "text": "/// `net.http:` capability of the manifest, so the install page lists it; the page",
+          "sha256": "899ed8fc3a391748d5efb88daf34be673b049ed1c804617ebe735f0afefff161"
+        },
+        {
+          "id": 118,
+          "line": 684,
+          "end_line": 684,
+          "kind": "line",
+          "text": "/// gets only the ones the user granted.",
+          "sha256": "1059e3502b4547354b37049dc1e89570f65aa7498f377f722a88b33454652725"
+        },
+        {
+          "id": 119,
+          "line": 710,
+          "end_line": 710,
+          "kind": "line",
+          "text": "/// `https://host[:port]` (or `http://` to a loopback host) with nothing after it.",
+          "sha256": "4a81c793f18b512d77e943fb5c740521d09f61941ec37bdd0308194d5532f7e2"
+        },
+        {
+          "id": 120,
+          "line": 734,
+          "end_line": 734,
+          "kind": "line",
+          "text": "/// The files of a `web` entry, or a check that the code renders the view.",
+          "sha256": "51dc39fee3a6419a7e8d12a1ba612f75e542dad0c6f8c07d369bd15bbd0d6b5d"
+        },
+        {
+          "id": 121,
+          "line": 819,
+          "end_line": 819,
+          "kind": "line",
+          "text": "/// `tab`: the file opens in this editor's own tab. `split` / `preview`:",
+          "sha256": "a53040c2c1ba79fe7f75a90c65baea738f43a4bc8bffe64b607f8ce9d0d50e96"
+        },
+        {
+          "id": 122,
+          "line": 820,
+          "end_line": 820,
+          "kind": "line",
+          "text": "/// the file opens in the text editor with this editor beside it (Editor /",
+          "sha256": "53cfe31c2e42d0334782e04115d61160d35b2756c50e7546c5979b9ca3d9c4d2"
+        },
+        {
+          "id": 123,
+          "line": 821,
+          "end_line": 821,
+          "kind": "line",
+          "text": "/// Editor and Preview / Preview); the value is the layout files start in.",
+          "sha256": "8560d70b8ca50cd344c3248b175b537be6a95a095d876d1fd77eb4e490d6e338"
+        },
+        {
+          "id": 124,
+          "line": 826,
+          "end_line": 826,
+          "kind": "line",
+          "text": "/// Origins the web page may embed (API 1.16).",
+          "sha256": "0ee183ad7064a8e0e12785ce7d0a4e7953598cca7b2a6c1b7a4ddf62070d9763"
+        },
+        {
+          "id": 125,
+          "line": 841,
+          "end_line": 841,
+          "kind": "line",
+          "text": "/// File name globs (`*.csv`, `{a,b}.json`): no directories.",
+          "sha256": "54fc256e1078ce9829e4b83ede818ed7820785da879bbd394da779e16790c940"
+        },
+        {
+          "id": 126,
+          "line": 887,
+          "end_line": 887,
+          "kind": "line",
+          "text": "/// Origins the page may embed (API 1.16).",
+          "sha256": "298841c30ef65fb8e9d42adf9c587f7578db21d9a1a0a57e0bc1da7d8f7543c0"
+        },
+        {
+          "id": 127,
+          "line": 894,
+          "end_line": 894,
+          "kind": "line",
+          "text": "/// `[[contributes.editorPanels]]` (API 1.9): a web page at the right edge of every",
+          "sha256": "fd6e1067496d0f2b40ebb3bc5e861fe786cc6e1395a4baf0ffff638e3ee4df08"
+        },
+        {
+          "id": 128,
+          "line": 895,
+          "end_line": 895,
+          "kind": "line",
+          "text": "/// editor group, beside its text editor. It sees each file the group shows, so it",
+          "sha256": "f46483ea992a6c7dbe541327ab1f9a750dd3680f0d21b423282395948fd383c4"
+        },
+        {
+          "id": 129,
+          "line": 896,
+          "end_line": 896,
+          "kind": "line",
+          "text": "/// needs `editor.read`.",
+          "sha256": "5230a6e53a9cbeae56d6b88984cb605226bbbf6e1545be19b1159e193c564b01"
+        },
+        {
+          "id": 130,
+          "line": 941,
+          "end_line": 941,
+          "kind": "line",
+          "text": "/// Where an overlay can sit in the window (the page may move it to another).",
+          "sha256": "9aba623cc6c1c9d75774229e017ee2999f1ae515bbd26b50a87ebce7b192f479"
+        },
+        {
+          "id": 131,
+          "line": 955,
+          "end_line": 955,
+          "kind": "line",
+          "text": "/// `[[contributes.overlays]]` (API 1.18): a web page floating over the workbench at",
+          "sha256": "36d08a326256d0ba9ee33011099ef4eca9df86b9d3d81acc1e0c85cde7ca1390"
+        },
+        {
+          "id": 132,
+          "line": 956,
+          "end_line": 956,
+          "kind": "line",
+          "text": "/// one of nine anchors, shown while `when` holds. It never takes the keyboard focus,",
+          "sha256": "c7e5896066cc967e6e96c14de109c73ca530b0e2d4bc8cd02eec9964267961ae"
+        },
+        {
+          "id": 133,
+          "line": 957,
+          "end_line": 957,
+          "kind": "line",
+          "text": "/// sits under dialogs and popups, and sees nothing of the IDE, so it needs no",
+          "sha256": "00a9121f1682aa2c118b622c4fb3cf211139b31e73926b71c8cde05065a43eee"
+        },
+        {
+          "id": 134,
+          "line": 958,
+          "end_line": 958,
+          "kind": "line",
+          "text": "/// capability.",
+          "sha256": "dba2b9b63b540a8092bad9ac494d9ca2d0fcf2231c74b6fecbba5b762f35fae0"
+        },
+        {
+          "id": 135,
+          "line": 994,
+          "end_line": 994,
+          "kind": "line",
+          "text": "/// `[[contributes.dialogs]]` (API 1.18): a package web page in a modal, resizable IDE",
+          "sha256": "ad91fffaa3eb5927a1555949ceb01b11d364d3e811a2d3d1719908b44e04bc9d"
+        },
+        {
+          "id": 136,
+          "line": 995,
+          "end_line": 995,
+          "kind": "line",
+          "text": "/// dialog with a title bar, opened by the plugin's code with `views.reveal(id)` in the",
+          "sha256": "517e1f150c25361fe2af888c4b3d0af5c538661bf739cda3d5c3a70b82a1be15"
+        },
+        {
+          "id": 137,
+          "line": 996,
+          "end_line": 996,
+          "kind": "line",
+          "text": "/// invoking window. Like a web view it sees nothing of the IDE beyond its messages, so",
+          "sha256": "01152740a3ca49391c8e8684d46179282053d2606548b9d0d340e94f8973064c"
+        },
+        {
+          "id": 138,
+          "line": 997,
+          "end_line": 997,
+          "kind": "line",
+          "text": "/// it needs no capability.",
+          "sha256": "118114b2650efcb45582b163b65e75e45bb55cca3b2f1b94c909124beb7bb03a"
+        },
+        {
+          "id": 139,
+          "line": 1003,
+          "end_line": 1003,
+          "kind": "line",
+          "text": "// `views.reveal(id)` opens it, so it can't share an id with a tool window.",
+          "sha256": "dba35e5a9f5a515850ce739a5c139f11ef6dc1647269eec3e84dcaa524a66caf"
+        },
+        {
+          "id": 140,
+          "line": 1032,
+          "end_line": 1032,
+          "kind": "line",
+          "text": "/// Asset id of a file icon's SVG (`dark`: its dark-theme variant).",
+          "sha256": "ee00d9a195dc3d11e5f2be5a8ee5f20fcad886e1630300d493bd16d267c56e3a"
+        },
+        {
+          "id": 141,
+          "line": 1037,
+          "end_line": 1037,
+          "kind": "line",
+          "text": "/// `[[contributes.fileIcons]]`: an icon for the files matching `patterns` (or",
+          "sha256": "b8e4d38f5228000a7cd2766621234b77b58a1a2d058647528277d1496a7d5412"
+        },
+        {
+          "id": 142,
+          "line": 1038,
+          "end_line": 1038,
+          "kind": "line",
+          "text": "/// assigned dynamically through `decorations.set-file-icon` when `patterns` is",
+          "sha256": "d57e68e4ed8e1a3ed2eaacaeea316ec40a9a2d9206a60009eed595939604dec1"
+        },
+        {
+          "id": 143,
+          "line": 1039,
+          "end_line": 1039,
+          "kind": "line",
+          "text": "/// omitted in API 1.8), whatever icon theme is in use (the user's own file type",
+          "sha256": "a64f2deee4a72d3a1ee2f2411ad5c2dc9345976dc121a8e9454afcc097afe2bb"
+        },
+        {
+          "id": 144,
+          "line": 1040,
+          "end_line": 1040,
+          "kind": "line",
+          "text": "/// icons still win).",
+          "sha256": "f2688bfd7f165665023581d28650b7cda2e653cdecf61ec3306ca353d3db9843"
+        },
+        {
+          "id": 145,
+          "line": 1080,
+          "end_line": 1080,
+          "kind": "line",
+          "text": "/// Key prefixes of document-indexer markers drawn with this icon.",
+          "sha256": "dfd9e0a41d3a6ed8b3c2fb14eafa1dcb23fbf483f1dab5ae849fe55bd22e0d48"
+        },
+        {
+          "id": 146,
+          "line": 1083,
+          "end_line": 1083,
+          "kind": "line",
+          "text": "/// Shown above the targets of those markers.",
+          "sha256": "c2b5aea13cc698c5c09e51c370497d8c063761ab1b96c16efd977a5b62a7391b"
+        },
+        {
+          "id": 147,
+          "line": 1120,
+          "end_line": 1120,
+          "kind": "line",
+          "text": "// A changed SVG must reproject even when its declared path stays the same.",
+          "sha256": "51f08620d8984b304958829b7a9408075a54ae75c70c08d3a3f9930289ecef93"
+        },
+        {
+          "id": 148,
+          "line": 1131,
+          "end_line": 1131,
+          "kind": "line",
+          "text": "/// Without the dot.",
+          "sha256": "e5c7092bc804080ee81791167721d128fd89bd10fac81d05cbf0958a3ca929dc"
+        },
+        {
+          "id": 149,
+          "line": 1136,
+          "end_line": 1136,
+          "kind": "line",
+          "text": "/// The new file's content (`$NAME$`, `$END$` and the other template variables work).",
+          "sha256": "685cc0ac3c27a2f924501358b8e23720f33625cef5e7cecf0a81006ced13b47a"
+        },
+        {
+          "id": 150,
+          "line": 1149,
+          "end_line": 1149,
+          "kind": "line",
+          "text": "/// `[[contributes.fileTemplates]]`: an entry of the New menu.",
+          "sha256": "b00bead99e0babc5cde852a7295e9f3e8cf2dc4baf04381ae8773b4460f3cc22"
+        },
+        {
+          "id": 151,
+          "line": 1230,
+          "end_line": 1230,
+          "kind": "line",
+          "text": "/// `[[contributes.commitChecks]]`: a before-commit check run by the plugin's",
+          "sha256": "d78fd4283e3d1f3044a43f360642bcf7a29caba6b37d2770920dd30fc01fbf7e"
+        },
+        {
+          "id": 152,
+          "line": 1231,
+          "end_line": 1231,
+          "kind": "line",
+          "text": "/// `commit-checker` export, listed in Commit Options.",
+          "sha256": "a4c91b55863b3c276c72b6f43d8683d624bc60b4359fb5135ef32f5aedd3ac23"
+        },
+        {
+          "id": 153,
+          "line": 1249,
+          "end_line": 1249,
+          "kind": "line",
+          "text": "/// The first word of the Run Anything lines the plugin answers (`task`).",
+          "sha256": "ec7198d6db76b4020aa81688bdbde76b92002f7f9cbc4e9bc0b920b6e70e404b"
+        },
+        {
+          "id": 154,
+          "line": 1251,
+          "end_line": 1251,
+          "kind": "line",
+          "text": "/// The heading of its entries (default: the plugin's name).",
+          "sha256": "dd48307d86d0cc9ea15f8199ff8233f2a4fbef6501dcb5cf2976b90c018e8475"
+        },
+        {
+          "id": 155,
+          "line": 1256,
+          "end_line": 1256,
+          "kind": "line",
+          "text": "/// Whether `prefix` can start a Run Anything line: a lowercase word of letters, digits,",
+          "sha256": "b64cbc29cb9f6cbd3c6d060da745aa85d2764e00624fa3f7c82d652c41066d7a"
+        },
+        {
+          "id": 156,
+          "line": 1257,
+          "end_line": 1257,
+          "kind": "line",
+          "text": "/// `.`, `_` or `-` that commands begin with (`task`, `just`, `make`).",
+          "sha256": "f356e637bf62476cb50e30798022c7b4de0cf08f364f80f3793e7591710d9a1f"
+        },
+        {
+          "id": 157,
+          "line": 1264,
+          "end_line": 1264,
+          "kind": "line",
+          "text": "/// `[[contributes.runAnything]]` (API 1.18): Run Anything lines starting with `prefix`",
+          "sha256": "1c27916ca18bb2c800863f184e5745d687bc162cba1f68a878b6eea85cfa0296"
+        },
+        {
+          "id": 158,
+          "line": 1265,
+          "end_line": 1265,
+          "kind": "line",
+          "text": "/// are suggested and run by the plugin's `run-anything-provider` export.",
+          "sha256": "c267e344ddd27801e09ce9842508c807e5abcdf15db0f71cb84b3e836c021a92"
+        },
+        {
+          "id": 159,
+          "line": 1284,
+          "end_line": 1284,
+          "kind": "line",
+          "text": "/// A command a language server's code lens, code action or inlay hint carries and",
+          "sha256": "389c18d8f526a0aff11ec8949dd328f14a5d65fa049e531a2b4d7939b0a7e0cd"
+        },
+        {
+          "id": 160,
+          "line": 1285,
+          "end_line": 1285,
+          "kind": "line",
+          "text": "/// leaves to the client, and the plugin command that runs it.",
+          "sha256": "facb130a0f8be4932f3a4d0af8fe6d79e88f4d0a684827cc8a6b4618e7c1969d"
+        },
+        {
+          "id": 161,
+          "line": 1289,
+          "end_line": 1289,
+          "kind": "line",
+          "text": "/// The server's name in its language definition.",
+          "sha256": "681bff372dd86066ca1ca6d321d769269c121cb4a7b27cbc1113c5f3497f1716"
+        },
+        {
+          "id": 162,
+          "line": 1292,
+          "end_line": 1292,
+          "kind": "line",
+          "text": "/// The plugin's command (`[[contributes.commands]]`); it gets the arguments as JSON.",
+          "sha256": "3c42ef053344cf4a48beb499869bf8c9baea5d28381048fda1e60507f35b6f22"
+        },
+        {
+          "id": 163,
+          "line": 1296,
+          "end_line": 1296,
+          "kind": "line",
+          "text": "/// `[[contributes.serverCommands]]` (API 1.9): routes a command no server executes",
+          "sha256": "3bb42ac0763d244530eb09507e85d764878c0dcae420b1d757065384f0d7f7f0"
+        },
+        {
+          "id": 164,
+          "line": 1297,
+          "end_line": 1297,
+          "kind": "line",
+          "text": "/// itself to the plugin's own command.",
+          "sha256": "e37902ca7be3d9685b6bc5e0ae0c154945672c99cb6bb8b502d5125503c7d2f5"
+        },
+        {
+          "id": 165,
+          "line": 1329,
+          "end_line": 1329,
+          "kind": "line",
+          "text": "/// `locales/<tag>.json`: English source text → translation, for the plugin's own strings.",
+          "sha256": "15cbc23b25b4ade98b110d7bfbb4a4576178ae83cdd0918c881bb0195157631d"
+        },
+        {
+          "id": 166,
+          "line": 1432,
+          "end_line": 1432,
+          "kind": "line",
+          "text": "// Other bindings are unchanged.",
+          "sha256": "266e5c764789f2a6cb7f3c5cbffd9df37b6f27031f827e61b5370342491997ed"
+        },
+        {
+          "id": 167,
+          "line": 1531,
+          "end_line": 1531,
+          "kind": "line",
+          "text": "// Pages need API 1.3: without the fixture's 1.19 `[capabilities]`, that is the gate.",
+          "sha256": "1129cb6e71d89c1f935785c3afef3feb02144f19a1658a7d03482e9f7aa291a1"
+        },
+        {
+          "id": 168,
+          "line": 1569,
+          "end_line": 1569,
+          "kind": "line",
+          "text": "// A Windows checkout may have CRLF line ends; the edits below match on `\\n`.",
+          "sha256": "35d5a1b23b8e9b6594ecf8786791210f3cc8b0b5363e9be6fd84fc1bdb4db748"
+        },
+        {
+          "id": 169,
+          "line": 1602,
+          "end_line": 1602,
+          "kind": "line",
+          "text": "// Declared as optional, the capability is still shown at install.",
+          "sha256": "ef92dbee1d096df1dbf13b1f853a0455f62bc0d9322fbf2904662b377a046c27"
+        },
+        {
+          "id": 170,
+          "line": 1710,
+          "end_line": 1710,
+          "kind": "line",
+          "text": "// `net:ask` is not a listed host: the install page would not show the origin.",
+          "sha256": "70cdf197b111d216403f0c18c160c5c1274b9dc6974f180d0d71161e32e555c8"
+        },
+        {
+          "id": 171,
+          "line": 1718,
+          "end_line": 1718,
+          "kind": "line",
+          "text": "// A Windows checkout may have CRLF line ends; the edits below match on `\\n`.",
+          "sha256": "35d5a1b23b8e9b6594ecf8786791210f3cc8b0b5363e9be6fd84fc1bdb4db748"
+        }
+      ]
+    },
+    {
       "module": "agentmemory",
       "rank": 41,
       "source": "crates/ide-agent/src/memory.rs",

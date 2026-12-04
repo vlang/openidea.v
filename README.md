@@ -1,17 +1,17 @@
 # OpenIDEA in V
 
-This repository translates 43 selected files in the size-ranked Rust/TypeScript sources of
+This repository translates 44 selected files in the size-ranked Rust/TypeScript sources of
 [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) at commit
 [`37e2e250e935cbf0f8db9d00535bae027d5045f3`](https://github.com/l0ng-ai/openidea/commit/37e2e250e935cbf0f8db9d00535bae027d5045f3)
 to native V. The exact selected sources and ranks are listed below.
 
-Together they contain 124,025 source lines. Their native modules are
+Together they contain 125,903 source lines. Their native modules are
 `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
 `vcscommands`, `coresettings`, `dapmanager`, `tomcatrun`, `vcsrepo`, `dbmanager`,
 `vfswatch`, `vcswrite`, `sdkhost`, `sdkdiscover`, `dbconn`, `jdtls`, `dbsql`,
 `gradlemodel`, `childprocess`, `languageregistry`, `runimport`, `toolregistry`,
-`gitcli`, `pluginsandbox`, `javacbuild`, `toolsmanager`, `javacompile`, `agentworktree`, `pluginsdk`, `javasdk`, `workspacesettings`, `agentmemory`.
+`gitcli`, `pluginsandbox`, `javacbuild`, `toolsmanager`, `javacompile`, `agentworktree`, `pluginsdk`, `javasdk`, `workspacesettings`, `pluginuipoints`, `agentmemory`.
 All require `v -ownership`. Browser-only WebKit/WebView2 setup from rank 7
 is explicitly excluded under the native `ui2` requirement; its original comments
 remain in the audit. Imported modules that have not been ported have explicit
@@ -66,6 +66,7 @@ harnesses. The pinned checkout has **2,886 eligible files** after excluding
 | 35 | 85,061 | 1,789 | `crates/ide-workspace/src/settings.rs` |
 | 36 | 84,912 | 1,568 | `crates/ide-db/src/sql.rs` |
 | 39 | 83,459 | 1,836 | `sdk/rust/openidea-plugin/src/lib.rs` |
+| 40 | 81,973 | 1,878 | `crates/ide-host/src/plugins/ui_points.rs` |
 | 41 | 81,948 | 2,039 | `crates/ide-agent/src/memory.rs` |
 | 57 | 72,606 | 1,746 | `crates/ide-lsp/src/convert.rs` |
 | 60 | 71,467 | 1,751 | `crates/ide-build/src/gradle.rs` |
@@ -144,6 +145,7 @@ for repeatable generation and independent audits.
 | `pluginsdk/` | Native plugin traits, retained registration, typed export dispatch and plugin API boundary conversions from rank 39 |
 | `javasdk/` | Installed JDK discovery and probe caches, JDTLS runtime configuration, plugin bundles and JUnit selection from rank 34 |
 | `workspacesettings/` | Layered defaults, user and project settings; comment-preserving TOML edits; locale initialization; settings bundles and JetBrains imports from rank 35 |
+| `pluginuipoints/` | Plugin contribution validation, ordered typed settings schemas, API and capability gates, and view, editor, asset and locale metadata from rank 40 |
 | `agentmemory/` | Instruction, rule and auto-memory discovery; workspace trust and policy resolution; provider delivery staging; memory creation, promotion, deletion and reset from rank 41 |
 | `rust_ports.json` | Exact Rust function/declaration/comment inventory and source provenance |
 | `translation.json` in each Rust module and `agentmanager/agentskills_translation.json` | Source-to-V function mappings, reviewed browser-only exclusions and external placeholders |
@@ -178,9 +180,10 @@ Rank 33 adds 89 function bodies and 175 comments.
 Rank 39 adds 108 named functions/signatures and 77 comments.
 Rank 34 adds 87 named functions/signatures and 159 comments.
 Rank 35 adds 68 function bodies and 108 comments.
+Rank 40 adds 61 function bodies and 171 comments.
 Rank 41 adds 64 function bodies and 79 comments.
 The Rust inventory contains
-**5,175 named functions/signatures and 8,442 comments**.
+**5,236 named functions/signatures and 8,613 comments**.
 Twelve browser-only functions/tests
 from rank 7 are documented UI exclusions; they are not counted as translated
 bodies. Four WebKit-only helper declarations are excluded on the same basis.

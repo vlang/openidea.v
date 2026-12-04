@@ -6,7 +6,7 @@ The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`
 `vfswatch`, `vcswrite`, `sdkhost`, `sdkdiscover`, `dbconn`, `jdtls`, `dbsql`,
 `gradlemodel`, `childprocess`, `languageregistry`, `runimport`, `toolregistry`,
 `gitcli`, `pluginsandbox`, `javacbuild`, `javacompile`, `toolsmanager`,
-`agentworktree`, `pluginsdk`, `javasdk`, `workspacesettings`, `agentmemory` modules require
+`agentworktree`, `pluginsdk`, `javasdk`, `workspacesettings`, `pluginuipoints`, `agentmemory` modules require
 **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
@@ -557,6 +557,12 @@ remain in effect. These do not disable ownership checking in any of the translat
 `workspacesettings` requires `-ownership` and exposes explicitly owned results and borrowed inputs. Its native production and test builds retain all definitions with `-no-skip-unused`. The module's positive fixture exercises the public API, while negative fixtures check moved-value diagnostics and rejection when the ownership flag is absent.
 
 The specific data and resource lifetimes are documented in [workspacesettings/README.md](workspacesettings/README.md). The validation driver accepts only the expected ownership diagnostics, not unrelated compilation errors.
+
+## Plugin UI declarations ownership (rank 40)
+
+`pluginuipoints` requires `-ownership` and exposes explicitly owned results and borrowed inputs. Its native production and test builds retain all definitions with `-no-skip-unused`. The module's positive fixture exercises the public API, while negative fixtures check moved-value diagnostics and rejection when the ownership flag is absent.
+
+The specific data and resource lifetimes are documented in [pluginuipoints/README.md](pluginuipoints/README.md). The validation driver accepts only the expected ownership diagnostics, not unrelated compilation errors.
 
 ## Agent memory ownership (rank 41)
 

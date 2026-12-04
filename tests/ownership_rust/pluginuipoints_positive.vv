@@ -1,0 +1,17 @@
+module main
+import pluginuipoints
+fn main() {
+	pkg := pluginuipoints.Package{command_ids: ['check'.to_owned()]}
+	decl := pluginuipoints.validate_json(&pkg, 'menus', '{"menu":"editor.context","command":"check"}') or { panic(err) }
+	mut copy := decl.clone()
+	copy.key = 'changed'.to_owned()
+	assert decl.key == 'editor.context/check'
+	assert copy.key == 'changed'
+	source := '{"properties":{"a":{"type":"array","items":{"type":"string"}}}}'.to_owned()
+	schema := pluginuipoints.parse_settings_schema(&source) or { panic(err) }
+	cloned := schema.clone()
+	assert source.len > 0 && schema[0].items[0].kind == 'string'
+	value := '["retained"]'.to_owned()
+	assert cloned[0].accepts(&value)
+	println('pluginuipoints ownership passed')
+}

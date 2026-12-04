@@ -46,6 +46,7 @@ the source being translated.
 | 35 | `crates/ide-workspace/src/settings.rs` | 85,061 | 1,789 | `workspacesettings` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
 | 39 | `sdk/rust/openidea-plugin/src/lib.rs` | 83,459 | 1,836 | `pluginsdk` |
+| 40 | `crates/ide-host/src/plugins/ui_points.rs` | 81,973 | 1,878 | `pluginuipoints` |
 | 41 | `crates/ide-agent/src/memory.rs` | 81,948 | 2,039 | `agentmemory` |
 | 57 | `crates/ide-lsp/src/convert.rs` | 72,606 | 1,746 | `lspmanager` |
 | 60 | `crates/ide-build/src/gradle.rs` | 71,467 | 1,751 | `gradlemodel` |
@@ -938,6 +939,12 @@ Linux; external production adapters still need their own integration testing.
 `workspacesettings` implements layered defaults, user and project settings; comment-preserving TOML edits; locale initialization; settings bundles and JetBrains imports. The pinned source's 68 functions and 108 comments are mapped and preserved. Imported engine boundaries are explicit in the module README and source map.
 
 See [workspacesettings/README.md](workspacesettings/README.md) for the native API, ownership rules, compatibility details and tests, and [workspacesettings/translation.json](workspacesettings/translation.json) for each source mapping.
+
+## Plugin UI declarations (rank 40)
+
+`pluginuipoints` implements plugin contribution validation, ordered typed settings schemas, API and capability gates, and view, editor, asset and locale metadata. The pinned source's 61 functions and 171 comments are mapped and preserved. Imported engine boundaries are explicit in the module README and source map.
+
+See [pluginuipoints/README.md](pluginuipoints/README.md) for the native API, ownership rules, compatibility details and tests, and [pluginuipoints/translation.json](pluginuipoints/translation.json) for each source mapping.
 
 ## Agent memory (rank 41)
 

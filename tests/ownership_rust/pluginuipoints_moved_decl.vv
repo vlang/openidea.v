@@ -1,0 +1,9 @@
+module main
+import pluginuipoints
+
+fn consume(decl pluginuipoints.UiDecl) { println(decl.key) }
+fn main() {
+	decl := pluginuipoints.UiDecl{key: 'owned'.to_owned(), json: '{}'.to_owned()}
+	consume(decl)
+	println(decl.key)
+}
