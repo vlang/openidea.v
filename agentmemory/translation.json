@@ -1,0 +1,808 @@
+{
+  "source": "crates/ide-agent/src/memory.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_sha256": "b6e78dbb79b77411d8634a00a67a72f4d4696f4d4822b6311d271830cc508383",
+  "source_counts": {
+    "functions": 64,
+    "function_bodies": 64,
+    "abstract_functions": 0,
+    "test_functions": 6,
+    "production_functions": 58,
+    "nested_functions": 0,
+    "comments": 79,
+    "declarations": {
+      "const": 8,
+      "mod": 1,
+      "struct": 3
+    }
+  },
+  "ownership": "Requires v -ownership. Policy/discovery inputs are borrowed; consuming resolution APIs transfer entry vectors. Entries, policies, frontmatter, delivery and returned paths own their storage and implement explicit independent clones. No raw owner pointers, disabled move checking, retained callbacks, or unavailable selected-source bodies are used.",
+  "functions": [
+    {
+      "rust_id": "L39:default",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "default_memory_policy"
+        }
+      ]
+    },
+    {
+      "rust_id": "L81:is_false",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "is_false"
+        }
+      ]
+    },
+    {
+      "rust_id": "L85:normalize_provider_id",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "normalize_provider_id"
+        }
+      ],
+      "notes": "Returns an independently owned native snapshot instead of retaining a borrowed view; content, source ordering, matching and caller lifetime remain unchanged."
+    },
+    {
+      "rust_id": "L90:matches_agent_filter",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "matches_agent_filter"
+        }
+      ]
+    },
+    {
+      "rust_id": "L101:source_key",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "source_key"
+        }
+      ]
+    },
+    {
+      "rust_id": "L119:entry_id",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "entry_id"
+        }
+      ]
+    },
+    {
+      "rust_id": "L127:hermes_root",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/files_d_ownership.v",
+          "symbol": "hermes_root"
+        }
+      ]
+    },
+    {
+      "rust_id": "L145:discover_memories",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/discovery_d_ownership.v",
+          "symbol": "discover_memories"
+        },
+        {
+          "file": "agentmemory/discovery_d_ownership.v",
+          "symbol": "Collector.push"
+        },
+        {
+          "file": "agentmemory/discovery_d_ownership.v",
+          "symbol": "Collector.add_file"
+        },
+        {
+          "file": "agentmemory/discovery_d_ownership.v",
+          "symbol": "Collector.add_tree"
+        }
+      ],
+      "notes": "The original push/qualify closures are explicit collector methods. Canonical dedup preserves first discovery and secondary-source order; the same file/scan sequence, base-root qualification and two-level non-symlink monorepo policy remain native."
+    },
+    {
+      "rust_id": "L458:resolve_catalog",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/policy_d_ownership.v",
+          "symbol": "resolve_catalog"
+        }
+      ]
+    },
+    {
+      "rust_id": "L472:resolve_entries",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/policy_d_ownership.v",
+          "symbol": "resolve_entries"
+        }
+      ]
+    },
+    {
+      "rust_id": "L512:resolve_global_auto_memory",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/policy_d_ownership.v",
+          "symbol": "resolve_global_auto_memory"
+        }
+      ]
+    },
+    {
+      "rust_id": "L530:resolve_provider_auto_memory",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/policy_d_ownership.v",
+          "symbol": "resolve_provider_auto_memory"
+        }
+      ]
+    },
+    {
+      "rust_id": "L561:build_provider_statuses",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/policy_d_ownership.v",
+          "symbol": "build_provider_statuses"
+        }
+      ]
+    },
+    {
+      "rust_id": "L681:farm_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/staging_d_ownership.v",
+          "symbol": "farm_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L686:remove_farm",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/staging_d_ownership.v",
+          "symbol": "remove_farm"
+        }
+      ],
+      "notes": "The source directory removal is expressed by a native helper that removes a root symlink itself and never traverses its target. Provider-specific staging and delivery remain native V."
+    },
+    {
+      "rust_id": "L692:stage",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/staging_d_ownership.v",
+          "symbol": "stage"
+        }
+      ],
+      "notes": "The source directory removal is expressed by a native helper that removes a root symlink itself and never traverses its target. Provider-specific staging and delivery remain native V."
+    },
+    {
+      "rust_id": "L856:stage_claude_rule",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/staging_d_ownership.v",
+          "symbol": "stage_claude_rule"
+        }
+      ]
+    },
+    {
+      "rust_id": "L882:collect_staged_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/staging_d_ownership.v",
+          "symbol": "collect_staged_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L924:create_memory",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/operations_d_ownership.v",
+          "symbol": "create_memory"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1002:promote_memory",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/operations_d_ownership.v",
+          "symbol": "promote_memory"
+        }
+      ],
+      "notes": "File deletion uses the operating-system unlink/DeleteFile primitive, never C remove; only file-not-found is treated as successful absence. Selected source eligibility and error propagation remain in V."
+    },
+    {
+      "rust_id": "L1044:delete_memory",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/operations_d_ownership.v",
+          "symbol": "delete_memory"
+        }
+      ],
+      "notes": "File deletion uses the operating-system unlink/DeleteFile primitive, never C remove; only file-not-found is treated as successful absence. Selected source eligibility and error propagation remain in V."
+    },
+    {
+      "rust_id": "L1059:reset_provider_memory",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/operations_d_ownership.v",
+          "symbol": "reset_provider_memory"
+        }
+      ],
+      "notes": "File deletion uses the operating-system unlink/DeleteFile primitive, never C remove; only file-not-found is treated as successful absence. Selected source eligibility and error propagation remain in V."
+    },
+    {
+      "rust_id": "L1103:validate_slug",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/operations_d_ownership.v",
+          "symbol": "validate_slug"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1117:sanitize_slug",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/operations_d_ownership.v",
+          "symbol": "sanitize_slug"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1130:format_markdown_with_frontmatter",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/operations_d_ownership.v",
+          "symbol": "format_markdown_with_frontmatter"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1159:format_copilot_instruction",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/operations_d_ownership.v",
+          "symbol": "format_copilot_instruction"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1172:format_cursor_mdc",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/operations_d_ownership.v",
+          "symbol": "format_cursor_mdc"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1184:lookup_entry_policy",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/policy_d_ownership.v",
+          "symbol": "lookup_entry_policy"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1191:lookup_session_entry",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/policy_d_ownership.v",
+          "symbol": "lookup_session_entry"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1195:claude_auto_memory_dirs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/files_d_ownership.v",
+          "symbol": "claude_auto_memory_dirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1231:active_codex_memory_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/files_d_ownership.v",
+          "symbol": "active_codex_memory_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1240:read_hermes_config_memory_mode",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/staging_d_ownership.v",
+          "symbol": "read_hermes_config_memory_mode"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1270:write_hermes_config_memory_mode",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/staging_d_ownership.v",
+          "symbol": "write_hermes_config_memory_mode"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1283:upsert_hermes_memory_block",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/staging_d_ownership.v",
+          "symbol": "upsert_hermes_memory_block"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1344:parse_yaml_bool",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/staging_d_ownership.v",
+          "symbol": "parse_yaml_bool"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1355:parse_claude_auto_note",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/files_d_ownership.v",
+          "symbol": "parse_claude_auto_note"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1375:parse_cursor_mdc",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/files_d_ownership.v",
+          "symbol": "parse_cursor_mdc"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1418:parse_entry",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/files_d_ownership.v",
+          "symbol": "parse_entry"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1491:sole_import_target",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/files_d_ownership.v",
+          "symbol": "sole_import_target"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1508:broken_imports",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/files_d_ownership.v",
+          "symbol": "broken_imports"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1547:outside_inline_code_tokens",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/files_d_ownership.v",
+          "symbol": "outside_inline_code_tokens"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1557:estimate_tokens",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "estimate_tokens"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1562:count_lines",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "count_lines"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1566:modified_millis",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/metadata_d_ownership.c.v",
+          "symbol": "modified_millis"
+        }
+      ],
+      "notes": "A narrow platform metadata accessor retains millisecond precision and rejects pre-epoch timestamps; all parsing/discovery and policy remain native V."
+    },
+    {
+      "rust_id": "L1572:monorepo_subdirs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/files_d_ownership.v",
+          "symbol": "monorepo_subdirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1601:markdown_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/files_d_ownership.v",
+          "symbol": "markdown_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1605:files_matching_suffix",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/files_d_ownership.v",
+          "symbol": "files_matching_suffix"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1622:sorted_entries",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/files_d_ownership.v",
+          "symbol": "sorted_entries"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1634:file_name",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/files_d_ownership.v",
+          "symbol": "file_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1638:rel_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/files_d_ownership.v",
+          "symbol": "rel_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1642:truncate",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "truncate"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1649:unquote",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "unquote"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1665:parse",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "parse_frontmatter"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1719:get",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "Frontmatter.get"
+        }
+      ],
+      "notes": "Returns an independently owned native snapshot instead of retaining a borrowed view; content, source ordering, matching and caller lifetime remain unchanged."
+    },
+    {
+      "rust_id": "L1723:list",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "Frontmatter.list"
+        }
+      ],
+      "notes": "Returns an independently owned native snapshot instead of retaining a borrowed view; content, source ordering, matching and caller lifetime remain unchanged."
+    },
+    {
+      "rust_id": "L1727:body_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "Frontmatter.body_text"
+        }
+      ],
+      "notes": "Returns an independently owned native snapshot instead of retaining a borrowed view; content, source ordering, matching and caller lifetime remain unchanged."
+    },
+    {
+      "rust_id": "L1731:description",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "Frontmatter.description"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1747:parse_globs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "parse_globs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1773:write",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/runtime_test.v",
+          "symbol": "write"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1781:discovers_multi_agent_memories_normalizes_globs_and_deduplicates_imports_and_symlinks",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/runtime_test.v",
+          "symbol": "test_discovers_multi_agent_memories_normalizes_globs_and_deduplicates_imports_and_symlinks"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1864:broken_imports_ignore_markdown_code_fences_and_inline_spans",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/runtime_test.v",
+          "symbol": "test_broken_imports_ignore_markdown_code_fences_and_inline_spans"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1878:policy_resolution_enforces_workspace_trust_and_precedence",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/runtime_test.v",
+          "symbol": "test_policy_resolution_enforces_workspace_trust_and_precedence"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1922:stages_per_driver_delivery_for_claude_codex_copilot_and_hermes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/runtime_test.v",
+          "symbol": "test_stages_per_driver_delivery_for_claude_codex_copilot_and_hermes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1986:create_promote_delete_and_reset_roundtrip",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/runtime_test.v",
+          "symbol": "test_create_promote_delete_and_reset_roundtrip"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L18:MAX_DESCRIPTION_CHARS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "max_description_chars"
+        }
+      ]
+    },
+    {
+      "rust_id": "L19:CLAUDE_MEMORY_INDEX_LINE_CAP",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "claude_memory_index_line_cap"
+        }
+      ]
+    },
+    {
+      "rust_id": "L20:CLAUDE_MEMORY_INDEX_WARN_LINES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "claude_memory_index_warn_lines"
+        }
+      ]
+    },
+    {
+      "rust_id": "L21:CLAUDE_MEMORY_INDEX_BYTE_CAP",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "claude_memory_index_byte_cap"
+        }
+      ]
+    },
+    {
+      "rust_id": "L22:CLAUDE_MEMORY_INDEX_WARN_BYTES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "claude_memory_index_warn_bytes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L23:INSTRUCTION_WARN_LINES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "instruction_warn_lines"
+        }
+      ]
+    },
+    {
+      "rust_id": "L24:MAX_STAGED_SYSTEM_BYTES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "max_staged_system_bytes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L26:SKIP_MONOREPO_DIRS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "skip_monorepo_dirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L31:MemoryPolicy",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/types_d_ownership.v",
+          "symbol": "MemoryPolicy"
+        }
+      ]
+    },
+    {
+      "rust_id": "L53:Delivery",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/types_d_ownership.v",
+          "symbol": "Delivery"
+        },
+        {
+          "file": "agentmemory/wire_d_ownership.v",
+          "symbol": "Delivery.to_json"
+        },
+        {
+          "file": "agentmemory/wire_d_ownership.v",
+          "symbol": "delivery_from_json"
+        }
+      ],
+      "notes": "The exact camelCase, default-on-missing, skip-empty and optional-false wire contracts are explicit native codecs; unknown fields are ignored and known duplicate keys are rejected."
+    },
+    {
+      "rust_id": "L1658:Frontmatter",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agentmemory/text_d_ownership.v",
+          "symbol": "Frontmatter"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [],
+  "comment_ledger": "agentmemory/source_comments.v"
+}

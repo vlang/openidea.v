@@ -1256,3 +1256,18 @@ and `bin/rust_ports/all_sdkdiscover_results.json` with per-check logs. Windows
 path algorithms are exercised on Linux; Windows/macOS process and filesystem
 execution is not claimed. Genuine launcher, proxy and version-manager imports
 remain the typed contracts documented in [`javasdk/README.md`](javasdk/README.md).
+
+## Agent memory validation (rank 41)
+
+Validated on Linux with unmodified V `675daad7e308485b49b6dee6b499df8dc628dcc0`, using `-ownership -no-skip-unused -cc gcc -no-parallel`. All **11 driver checks passed**: whole-module checking, native compilation and smoke execution, behavioral tests, the positive ownership fixture, and the specified negative ownership diagnostics. Windows and macOS execution was not performed in this environment.
+
+The source audit preserves the exact rank-41 snapshot (81,948 bytes, 2,039 lines), 64 function bodies and 79 comments. The module README records the behavioral coverage and imported-engine boundaries.
+
+```sh
+python3 scripts/check_rust_ports.py --v /path/to/v \
+  --vflags='-cc gcc -no-parallel' --mode all --modules agentmemory
+python3 scripts/generate_agentmemory_mapping.py --check
+python3 scripts/audit_rust_ports.py
+```
+
+Use writable `TMPDIR` and `VMODULES` directories. Results are recorded in `bin/rust_ports/all_agentmemory_results.json`; the source inventory and `top100.txt` remain pinned to the original upstream commit.

@@ -176846,6 +176846,1750 @@
           "sha256": "7f511caddb93410bec6bf9fd4e81c95efc5e0f7ddaf4355a1ffe2035a4f1d0fa"
         }
       ]
+    },
+    {
+      "module": "agentmemory",
+      "rank": 41,
+      "source": "crates/ide-agent/src/memory.rs",
+      "snapshot": "reference/ide_agent_memory.rs",
+      "bytes": 81948,
+      "lines": 2039,
+      "sha256": "b6e78dbb79b77411d8634a00a67a72f4d4696f4d4822b6311d271830cc508383",
+      "summary": {
+        "functions": 64,
+        "function_bodies": 64,
+        "abstract_functions": 0,
+        "test_functions": 6,
+        "production_functions": 58,
+        "nested_functions": 0,
+        "comments": 79,
+        "declarations": {
+          "const": 8,
+          "mod": 1,
+          "struct": 3
+        }
+      },
+      "functions": [
+        {
+          "id": "L39:default",
+          "name": "default",
+          "line": 39,
+          "end_line": 46,
+          "has_body": true,
+          "signature": "fn default() -> Self",
+          "body_sha256": "54ecd48a4fe3169803ab5ae06ce9f748f0008864d9fff1b3fdebd73dc1f79a10",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "MemoryPolicy",
+              "line": 38,
+              "trait": "Default"
+            }
+          ],
+          "qualified_name": "MemoryPolicy::default",
+          "is_test": false
+        },
+        {
+          "id": "L81:is_false",
+          "name": "is_false",
+          "line": 81,
+          "end_line": 83,
+          "has_body": true,
+          "signature": "fn is_false(b: &bool) -> bool",
+          "body_sha256": "30b2e8866d8047622b2288d2a83aaaa91778d9c14ae47d85360d1fdb684ecf72",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_false",
+          "is_test": false
+        },
+        {
+          "id": "L85:normalize_provider_id",
+          "name": "normalize_provider_id",
+          "line": 85,
+          "end_line": 88,
+          "has_body": true,
+          "signature": "pub fn normalize_provider_id(provider: &str) -> &str",
+          "body_sha256": "2de71dff4c4f161f44d639153b21bc15d26215090604a55ae99fc913059665ba",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "normalize_provider_id",
+          "is_test": false
+        },
+        {
+          "id": "L90:matches_agent_filter",
+          "name": "matches_agent_filter",
+          "line": 90,
+          "end_line": 99,
+          "has_body": true,
+          "signature": "pub fn matches_agent_filter(agents: &[String], provider: &str) -> bool",
+          "body_sha256": "acf8599b545658b4906ae3069c8fcd5817e9d6f513cbc68b29dd435e5bd404a3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "matches_agent_filter",
+          "is_test": false
+        },
+        {
+          "id": "L101:source_key",
+          "name": "source_key",
+          "line": 101,
+          "end_line": 116,
+          "has_body": true,
+          "signature": "fn source_key(source: AgentMemorySource) -> &'static str",
+          "body_sha256": "0a91d42f54448893802e2b65ec39082bc2b3123b03f2487c153e87f511450ad1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "source_key",
+          "is_test": false
+        },
+        {
+          "id": "L119:entry_id",
+          "name": "entry_id",
+          "line": 119,
+          "end_line": 123,
+          "has_body": true,
+          "signature": "pub fn entry_id(source: AgentMemorySource, rel: &str) -> String",
+          "body_sha256": "f3c7340f9404d3965e0e2234364e76b6641bc98633f015797543ef670744db16",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "entry_id",
+          "is_test": false
+        },
+        {
+          "id": "L127:hermes_root",
+          "name": "hermes_root",
+          "line": 127,
+          "end_line": 139,
+          "has_body": true,
+          "signature": "fn hermes_root(home: Option<&Path>) -> Option<PathBuf>",
+          "body_sha256": "f4262ccbae38726fa9314b921d37bd55309063f33e31260e67e04bac9ebe470a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "hermes_root",
+          "is_test": false
+        },
+        {
+          "id": "L145:discover_memories",
+          "name": "discover_memories",
+          "line": 145,
+          "end_line": 454,
+          "has_body": true,
+          "signature": "pub fn discover_memories(workspaces: &[PathBuf], home: Option<&Path>) -> Vec<AgentMemoryEntry>",
+          "body_sha256": "2bb549106516117b5abf30aafbfa28b16ba29022b1f82de9fa267b5f20c31bbb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "discover_memories",
+          "is_test": false
+        },
+        {
+          "id": "L458:resolve_catalog",
+          "name": "resolve_catalog",
+          "line": 458,
+          "end_line": 468,
+          "has_body": true,
+          "signature": "pub fn resolve_catalog(\n    entries: Vec<AgentMemoryEntry>,\n    session_overrides: Option<&AgentMemoryOverrides>,\n    policy: &MemoryPolicy,\n    home: Option<&Path>,\n) -> AgentMemoryCatalog",
+          "body_sha256": "43bb2cb491179ed607970c61ec86ec4276e23362fa939adc33e1d53cbc6126a4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_catalog",
+          "is_test": false
+        },
+        {
+          "id": "L472:resolve_entries",
+          "name": "resolve_entries",
+          "line": 472,
+          "end_line": 510,
+          "has_body": true,
+          "signature": "pub fn resolve_entries(\n    entries: Vec<AgentMemoryEntry>,\n    session_overrides: Option<&AgentMemoryOverrides>,\n    policy: &MemoryPolicy,\n) -> Vec<AgentMemoryState>",
+          "body_sha256": "41437cda8ca8c3a7bd2ccc392bc54680b564b97722fd59b2a32e2282bedbf8ac",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_entries",
+          "is_test": false
+        },
+        {
+          "id": "L512:resolve_global_auto_memory",
+          "name": "resolve_global_auto_memory",
+          "line": 512,
+          "end_line": 527,
+          "has_body": true,
+          "signature": "pub fn resolve_global_auto_memory(\n    session_overrides: Option<&AgentMemoryOverrides>,\n    policy: &MemoryPolicy,\n) -> (AutoMemoryMode, AgentMemoryOrigin)",
+          "body_sha256": "a15e12c7b07484fc70d35c1700d8b8cdfa66dab6e694e62160ad2a779be28a65",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_global_auto_memory",
+          "is_test": false
+        },
+        {
+          "id": "L530:resolve_provider_auto_memory",
+          "name": "resolve_provider_auto_memory",
+          "line": 530,
+          "end_line": 559,
+          "has_body": true,
+          "signature": "pub fn resolve_provider_auto_memory(\n    provider: &str,\n    session_overrides: Option<&AgentMemoryOverrides>,\n    policy: &MemoryPolicy,\n) -> (AutoMemoryMode, AgentMemoryOrigin)",
+          "body_sha256": "5d19b7e2d3a5345dd9f4d9dc0a1394d8b9922319bba21c0849eb4354f880c736",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "resolve_provider_auto_memory",
+          "is_test": false
+        },
+        {
+          "id": "L561:build_provider_statuses",
+          "name": "build_provider_statuses",
+          "line": 561,
+          "end_line": 678,
+          "has_body": true,
+          "signature": "fn build_provider_statuses(\n    states: &[AgentMemoryState],\n    session_overrides: Option<&AgentMemoryOverrides>,\n    policy: &MemoryPolicy,\n    home: Option<&Path>,\n) -> Vec<AgentAutoMemoryStatus>",
+          "body_sha256": "b88c0fc38bfe04ccaeb4f66ebf1bf3f9a955dd8ddac5e53ab862a53d46fb659d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "build_provider_statuses",
+          "is_test": false
+        },
+        {
+          "id": "L681:farm_dir",
+          "name": "farm_dir",
+          "line": 681,
+          "end_line": 683,
+          "has_body": true,
+          "signature": "pub fn farm_dir(store_dir: &Path, task_id: &str) -> PathBuf",
+          "body_sha256": "b7c6912686173f3b0fa8b6de3d132bb8083eff95e1537cb96d183b0a5b5cb252",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "farm_dir",
+          "is_test": false
+        },
+        {
+          "id": "L686:remove_farm",
+          "name": "remove_farm",
+          "line": 686,
+          "end_line": 688,
+          "has_body": true,
+          "signature": "pub fn remove_farm(store_dir: &Path, task_id: &str)",
+          "body_sha256": "eb6d8952f5573edd093361a90ef5c1953c62b322ad03ca9906c1679e068864ba",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "remove_farm",
+          "is_test": false
+        },
+        {
+          "id": "L692:stage",
+          "name": "stage",
+          "line": 692,
+          "end_line": 854,
+          "has_body": true,
+          "signature": "pub fn stage(\n    farm: &Path,\n    provider: &str,\n    states: &[AgentMemoryState],\n    auto_memory: AutoMemoryMode,\n    cwd: &Path,\n    home: Option<&Path>,\n) -> std::io::Result<Delivery>",
+          "body_sha256": "d52382878fad22023d94e98fbb875b9a86bfa5bec2a0977690a9bdd59aad45f1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "stage",
+          "is_test": false
+        },
+        {
+          "id": "L856:stage_claude_rule",
+          "name": "stage_claude_rule",
+          "line": 856,
+          "end_line": 880,
+          "has_body": true,
+          "signature": "fn stage_claude_rule(rules_dir: &Path, state: &AgentMemoryState) -> std::io::Result<()>",
+          "body_sha256": "d1a725220f4aeba7ea43ee0e142f4d7fe9012952ede788d042f3ada6249c1bef",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "stage_claude_rule",
+          "is_test": false
+        },
+        {
+          "id": "L882:collect_staged_text",
+          "name": "collect_staged_text",
+          "line": 882,
+          "end_line": 919,
+          "has_body": true,
+          "signature": "fn collect_staged_text<F>(\n    states: &[AgentMemoryState],\n    provider: &str,\n    _cwd: &Path,\n    _home: Option<&Path>,\n    include: F,\n) -> String\nwhere\n    F: Fn(&AgentMemoryState) -> bool,",
+          "body_sha256": "e860a18e40a9e9af6050bf56eca64d46c43618e27045489158d80de43b231cd7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "collect_staged_text",
+          "is_test": false
+        },
+        {
+          "id": "L924:create_memory",
+          "name": "create_memory",
+          "line": 924,
+          "end_line": 998,
+          "has_body": true,
+          "signature": "pub fn create_memory(\n    input: &CreateAgentMemoryInput,\n    workspace_root: Option<&Path>,\n    home: Option<&Path>,\n) -> Result<PathBuf, String>",
+          "body_sha256": "d2565e71ea797dac5b40984a44af9133e413378d2b1dcdf30ef1ea953243e798",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "create_memory",
+          "is_test": false
+        },
+        {
+          "id": "L1002:promote_memory",
+          "name": "promote_memory",
+          "line": 1002,
+          "end_line": 1041,
+          "has_body": true,
+          "signature": "pub fn promote_memory(\n    input: &PromoteAgentMemoryInput,\n    entries: &[AgentMemoryEntry],\n    workspace_root: &Path,\n) -> Result<PathBuf, String>",
+          "body_sha256": "242f8f5680df37ab76324c1c6d8c2f69558790634121bdc7f1144bb3ae40d041",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "promote_memory",
+          "is_test": false
+        },
+        {
+          "id": "L1044:delete_memory",
+          "name": "delete_memory",
+          "line": 1044,
+          "end_line": 1056,
+          "has_body": true,
+          "signature": "pub fn delete_memory(id: &str, entries: &[AgentMemoryEntry]) -> Result<(), String>",
+          "body_sha256": "36d553e74de1cfd2b2a19bb7e5486fa635c5f9c98f072ef984e0b61bbde93723",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "delete_memory",
+          "is_test": false
+        },
+        {
+          "id": "L1059:reset_provider_memory",
+          "name": "reset_provider_memory",
+          "line": 1059,
+          "end_line": 1099,
+          "has_body": true,
+          "signature": "pub fn reset_provider_memory(provider: &str, workspaces: &[PathBuf], home: Option<&Path>) -> Result<u32, String>",
+          "body_sha256": "2379965cd1da31a95b4f7ea0c19466e5daf0fa9193b25920c14c75336d195b8a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "reset_provider_memory",
+          "is_test": false
+        },
+        {
+          "id": "L1103:validate_slug",
+          "name": "validate_slug",
+          "line": 1103,
+          "end_line": 1115,
+          "has_body": true,
+          "signature": "fn validate_slug(raw: &str) -> Result<String, String>",
+          "body_sha256": "6af74f5c3a513ed6b9d37f9f5bcc2062e02195dc81754e3df5b2b74d4f7198c7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "validate_slug",
+          "is_test": false
+        },
+        {
+          "id": "L1117:sanitize_slug",
+          "name": "sanitize_slug",
+          "line": 1117,
+          "end_line": 1128,
+          "has_body": true,
+          "signature": "fn sanitize_slug(raw: &str) -> String",
+          "body_sha256": "8c9f064869df14dd9a186af76bcff8f521b306985969b952206560d199dbe96b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "sanitize_slug",
+          "is_test": false
+        },
+        {
+          "id": "L1130:format_markdown_with_frontmatter",
+          "name": "format_markdown_with_frontmatter",
+          "line": 1130,
+          "end_line": 1157,
+          "has_body": true,
+          "signature": "fn format_markdown_with_frontmatter(\n    description: Option<&str>,\n    paths_key: &str,\n    paths: &[String],\n    category: Option<&str>,\n    body: &str,\n) -> String",
+          "body_sha256": "198b478238631938598a0be411e112b2db2d074e2d09bcf1915dc6fdae5975af",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "format_markdown_with_frontmatter",
+          "is_test": false
+        },
+        {
+          "id": "L1159:format_copilot_instruction",
+          "name": "format_copilot_instruction",
+          "line": 1159,
+          "end_line": 1170,
+          "has_body": true,
+          "signature": "fn format_copilot_instruction(description: Option<&str>, globs: &[String], body: &str) -> String",
+          "body_sha256": "522c028965a5c5b0d629c60caff1c5a97b7c2248ced0d369e6ddf575db2695c7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "format_copilot_instruction",
+          "is_test": false
+        },
+        {
+          "id": "L1172:format_cursor_mdc",
+          "name": "format_cursor_mdc",
+          "line": 1172,
+          "end_line": 1182,
+          "has_body": true,
+          "signature": "fn format_cursor_mdc(description: Option<&str>, globs: &[String], always_apply: bool, body: &str) -> String",
+          "body_sha256": "29b50ae2ede85f3e47036fe5c5258ed33c3296eeb406763509c854f73ed07aa3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "format_cursor_mdc",
+          "is_test": false
+        },
+        {
+          "id": "L1184:lookup_entry_policy",
+          "name": "lookup_entry_policy",
+          "line": 1184,
+          "end_line": 1189,
+          "has_body": true,
+          "signature": "fn lookup_entry_policy<'a>(\n    map: &'a BTreeMap<String, AgentMemoryEntryPolicy>,\n    id: &str,\n) -> Option<&'a AgentMemoryEntryPolicy>",
+          "body_sha256": "8c0591479ded983ba7b001b0dcfcd188ba8d0a2c875ce67d29d8f59258242d6f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "lookup_entry_policy",
+          "is_test": false
+        },
+        {
+          "id": "L1191:lookup_session_entry",
+          "name": "lookup_session_entry",
+          "line": 1191,
+          "end_line": 1193,
+          "has_body": true,
+          "signature": "fn lookup_session_entry(map: &BTreeMap<String, AgentMemoryMode>, id: &str) -> Option<AgentMemoryMode>",
+          "body_sha256": "6eeb41a169ce5a6d8511a334afebcb24e3eba81c4ff9c545ae5f0008c3fbadd9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "lookup_session_entry",
+          "is_test": false
+        },
+        {
+          "id": "L1195:claude_auto_memory_dirs",
+          "name": "claude_auto_memory_dirs",
+          "line": 1195,
+          "end_line": 1229,
+          "has_body": true,
+          "signature": "fn claude_auto_memory_dirs(claude_home: &Path, home: &Path, workspaces: &[PathBuf]) -> Vec<PathBuf>",
+          "body_sha256": "5ab8ece18914e68b8d7d1fde63e868038be61ef19d068aaf4db18c7e2a2bda8a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "claude_auto_memory_dirs",
+          "is_test": false
+        },
+        {
+          "id": "L1231:active_codex_memory_dir",
+          "name": "active_codex_memory_dir",
+          "line": 1231,
+          "end_line": 1238,
+          "has_body": true,
+          "signature": "fn active_codex_memory_dir(codex_home: &Path) -> Option<PathBuf>",
+          "body_sha256": "e5ff7b2ca027d9c10d83fe199baf74fcd7ea3b85c73f1a2d42e90a25854ff552",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "active_codex_memory_dir",
+          "is_test": false
+        },
+        {
+          "id": "L1240:read_hermes_config_memory_mode",
+          "name": "read_hermes_config_memory_mode",
+          "line": 1240,
+          "end_line": 1268,
+          "has_body": true,
+          "signature": "fn read_hermes_config_memory_mode(profile_home: &Path) -> Option<AutoMemoryMode>",
+          "body_sha256": "2dd3b0224054f3c6fb837772bfa05ebc1d03af26219717ba09b73a4ba8f6026e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "read_hermes_config_memory_mode",
+          "is_test": false
+        },
+        {
+          "id": "L1270:write_hermes_config_memory_mode",
+          "name": "write_hermes_config_memory_mode",
+          "line": 1270,
+          "end_line": 1281,
+          "has_body": true,
+          "signature": "fn write_hermes_config_memory_mode(profile_home: &Path, mode: AutoMemoryMode) -> std::io::Result<()>",
+          "body_sha256": "3228fa6cf02a2e72bc0abff1d241c2d826baa68a43a42c689dc829306a5d56c9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "write_hermes_config_memory_mode",
+          "is_test": false
+        },
+        {
+          "id": "L1283:upsert_hermes_memory_block",
+          "name": "upsert_hermes_memory_block",
+          "line": 1283,
+          "end_line": 1342,
+          "has_body": true,
+          "signature": "fn upsert_hermes_memory_block(existing: &str, enabled: bool) -> String",
+          "body_sha256": "4f75fc15d7a6c95298107b6a21b49ff01c598e2fb3be88869fe7a1e7c075c28e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "upsert_hermes_memory_block",
+          "is_test": false
+        },
+        {
+          "id": "L1344:parse_yaml_bool",
+          "name": "parse_yaml_bool",
+          "line": 1344,
+          "end_line": 1353,
+          "has_body": true,
+          "signature": "fn parse_yaml_bool(raw: &str) -> Option<bool>",
+          "body_sha256": "8e2f9d03ce3a9292280a5369dd84a84788037fc557f80a01a2110abdead864f4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_yaml_bool",
+          "is_test": false
+        },
+        {
+          "id": "L1355:parse_claude_auto_note",
+          "name": "parse_claude_auto_note",
+          "line": 1355,
+          "end_line": 1373,
+          "has_body": true,
+          "signature": "fn parse_claude_auto_note(path: &Path, rel: &str) -> Option<AgentMemoryEntry>",
+          "body_sha256": "32e6cb1cd78cea68698f4189125134ff35f7616f65fa190b0464344f2824679b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_claude_auto_note",
+          "is_test": false
+        },
+        {
+          "id": "L1375:parse_cursor_mdc",
+          "name": "parse_cursor_mdc",
+          "line": 1375,
+          "end_line": 1416,
+          "has_body": true,
+          "signature": "fn parse_cursor_mdc(path: &Path, rel: &str) -> Option<AgentMemoryEntry>",
+          "body_sha256": "713a9cdd69fa09fcfafeac52e8f810cfee40e0b4d9e888d88059dfe77efcd7ec",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_cursor_mdc",
+          "is_test": false
+        },
+        {
+          "id": "L1418:parse_entry",
+          "name": "parse_entry",
+          "line": 1418,
+          "end_line": 1486,
+          "has_body": true,
+          "signature": "fn parse_entry(\n    path: &Path,\n    rel: &str,\n    source: AgentMemorySource,\n    forced_kind: Option<AgentMemoryKind>,\n    writable: bool,\n    import_boundary: Option<&Path>,\n) -> Option<AgentMemoryEntry>",
+          "body_sha256": "c342945f763ed4fa6052694ea18972032f50e4db04811b3f699ab0c3ed12319b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_entry",
+          "is_test": false
+        },
+        {
+          "id": "L1491:sole_import_target",
+          "name": "sole_import_target",
+          "line": 1491,
+          "end_line": 1503,
+          "has_body": true,
+          "signature": "fn sole_import_target(path: &Path) -> Option<PathBuf>",
+          "body_sha256": "c6247cf628be13bdbd76f16192f739566052a24212d63d61934f2c861267d178",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "sole_import_target",
+          "is_test": false
+        },
+        {
+          "id": "L1508:broken_imports",
+          "name": "broken_imports",
+          "line": 1508,
+          "end_line": 1545,
+          "has_body": true,
+          "signature": "fn broken_imports(file_path: &Path, body: &str, _boundary: &Path) -> Vec<String>",
+          "body_sha256": "a88b238d94e16bf62a07034a8be493a96a0401b9a41238cd5a9989c66fe1f719",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "broken_imports",
+          "is_test": false
+        },
+        {
+          "id": "L1547:outside_inline_code_tokens",
+          "name": "outside_inline_code_tokens",
+          "line": 1547,
+          "end_line": 1555,
+          "has_body": true,
+          "signature": "fn outside_inline_code_tokens(line: &str) -> Vec<&str>",
+          "body_sha256": "ad7d30bee8116cfae56300dac4132408e78137fdc72f9e9b7680c9aab298f533",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "outside_inline_code_tokens",
+          "is_test": false
+        },
+        {
+          "id": "L1557:estimate_tokens",
+          "name": "estimate_tokens",
+          "line": 1557,
+          "end_line": 1560,
+          "has_body": true,
+          "signature": "fn estimate_tokens(text: &str) -> u32",
+          "body_sha256": "b9b65057b1346572c99d29e8a3e1030356158c33f410944c4e55ad50afd05a97",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "estimate_tokens",
+          "is_test": false
+        },
+        {
+          "id": "L1562:count_lines",
+          "name": "count_lines",
+          "line": 1562,
+          "end_line": 1564,
+          "has_body": true,
+          "signature": "fn count_lines(text: &str) -> u32",
+          "body_sha256": "3eac301d13b1e908cde5017d3af76bad42be4a23d256978cf72828df24ddcc84",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "count_lines",
+          "is_test": false
+        },
+        {
+          "id": "L1566:modified_millis",
+          "name": "modified_millis",
+          "line": 1566,
+          "end_line": 1570,
+          "has_body": true,
+          "signature": "fn modified_millis(meta: &std::fs::Metadata) -> Option<f64>",
+          "body_sha256": "464529f2009919891f7dc0aa75f2b66b5c2390fcc26a11d3a6c3ef0c2c6a7331",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "modified_millis",
+          "is_test": false
+        },
+        {
+          "id": "L1572:monorepo_subdirs",
+          "name": "monorepo_subdirs",
+          "line": 1572,
+          "end_line": 1599,
+          "has_body": true,
+          "signature": "fn monorepo_subdirs(root: &Path, max_depth: usize) -> Vec<PathBuf>",
+          "body_sha256": "d373a1c1178d94fd9767fdf322a1114bb934945e863c3a2d71ef7a6542854b3b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "monorepo_subdirs",
+          "is_test": false
+        },
+        {
+          "id": "L1601:markdown_files",
+          "name": "markdown_files",
+          "line": 1601,
+          "end_line": 1603,
+          "has_body": true,
+          "signature": "fn markdown_files(root: &Path, max_depth: usize) -> Vec<PathBuf>",
+          "body_sha256": "5ea10137811268976408de7df349e139fe69cd08a8f62c19bd032f28b92a1c30",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "markdown_files",
+          "is_test": false
+        },
+        {
+          "id": "L1605:files_matching_suffix",
+          "name": "files_matching_suffix",
+          "line": 1605,
+          "end_line": 1620,
+          "has_body": true,
+          "signature": "fn files_matching_suffix(root: &Path, suffix: &str, max_depth: usize) -> Vec<PathBuf>",
+          "body_sha256": "79b61b2d1d286edb330a1de2b26799e412a8b832d97138add239878caca04c9d",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "files_matching_suffix",
+          "is_test": false
+        },
+        {
+          "id": "L1622:sorted_entries",
+          "name": "sorted_entries",
+          "line": 1622,
+          "end_line": 1632,
+          "has_body": true,
+          "signature": "fn sorted_entries(dir: &Path) -> Vec<PathBuf>",
+          "body_sha256": "41bc8cf01824b3de1fb9e4c5293b60da1a5580adc31411110dd541b5c24b09ad",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "sorted_entries",
+          "is_test": false
+        },
+        {
+          "id": "L1634:file_name",
+          "name": "file_name",
+          "line": 1634,
+          "end_line": 1636,
+          "has_body": true,
+          "signature": "fn file_name(path: &Path) -> Option<String>",
+          "body_sha256": "f15ac7c9146c1cc7720eeb069a7dc66f21538cdc5ba8de7a7dc411794fce746e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "file_name",
+          "is_test": false
+        },
+        {
+          "id": "L1638:rel_from",
+          "name": "rel_from",
+          "line": 1638,
+          "end_line": 1640,
+          "has_body": true,
+          "signature": "fn rel_from(base: &Path, path: &Path) -> String",
+          "body_sha256": "60aed4ace00cc6d36c211de6ad1cce0232c18980adddf4e62345c83752991b32",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "rel_from",
+          "is_test": false
+        },
+        {
+          "id": "L1642:truncate",
+          "name": "truncate",
+          "line": 1642,
+          "end_line": 1647,
+          "has_body": true,
+          "signature": "fn truncate(s: &str) -> String",
+          "body_sha256": "321508c74e2df182b4778c39d6329054e329133a0b746e08e8277be1676aad88",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "truncate",
+          "is_test": false
+        },
+        {
+          "id": "L1649:unquote",
+          "name": "unquote",
+          "line": 1649,
+          "end_line": 1656,
+          "has_body": true,
+          "signature": "fn unquote(value: &str) -> &str",
+          "body_sha256": "d97194d7ae2b0f50e776e64c0d462bb8aa404e009cd914ca1a7e3fafba4d9f68",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "unquote",
+          "is_test": false
+        },
+        {
+          "id": "L1665:parse",
+          "name": "parse",
+          "line": 1665,
+          "end_line": 1717,
+          "has_body": true,
+          "signature": "fn parse(text: &str) -> Self",
+          "body_sha256": "8bc7ac7666df6d95183b76d2a8ca77953cfb5b1163cec0c6682e558e0ee639e7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Frontmatter",
+              "line": 1664,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Frontmatter::parse",
+          "is_test": false
+        },
+        {
+          "id": "L1719:get",
+          "name": "get",
+          "line": 1719,
+          "end_line": 1721,
+          "has_body": true,
+          "signature": "fn get(&self, key: &str) -> Option<&str>",
+          "body_sha256": "ed4b4d29137a98b273dd566eabb38d8ebd83127b95577eb7f0fe2a736b4d17c6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Frontmatter",
+              "line": 1664,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Frontmatter::get",
+          "is_test": false
+        },
+        {
+          "id": "L1723:list",
+          "name": "list",
+          "line": 1723,
+          "end_line": 1725,
+          "has_body": true,
+          "signature": "fn list(&self, key: &str) -> Option<&[String]>",
+          "body_sha256": "98e4ef4ed55875743399ab69e51a6a1ab7801ade89419e13dd8e3202f40d59cc",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Frontmatter",
+              "line": 1664,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Frontmatter::list",
+          "is_test": false
+        },
+        {
+          "id": "L1727:body_text",
+          "name": "body_text",
+          "line": 1727,
+          "end_line": 1729,
+          "has_body": true,
+          "signature": "fn body_text<'a>(&self, text: &'a str) -> &'a str",
+          "body_sha256": "5329a9b4a88469503ecb003b51e22f3fef1b64cf5c11cc6ad73c49d0e8e49841",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Frontmatter",
+              "line": 1664,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Frontmatter::body_text",
+          "is_test": false
+        },
+        {
+          "id": "L1731:description",
+          "name": "description",
+          "line": 1731,
+          "end_line": 1744,
+          "has_body": true,
+          "signature": "fn description(&self, text: &str) -> String",
+          "body_sha256": "cffcfd2e944ac392f6ab5b3a06e714bc37a70b5118998a83d88ec21d8e8040c4",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Frontmatter",
+              "line": 1664,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Frontmatter::description",
+          "is_test": false
+        },
+        {
+          "id": "L1747:parse_globs",
+          "name": "parse_globs",
+          "line": 1747,
+          "end_line": 1767,
+          "has_body": true,
+          "signature": "fn parse_globs(meta: &Frontmatter) -> Vec<String>",
+          "body_sha256": "5d54e2cd188d1cf14c7c5e3836b52eb9bbf9160533cdb876a3a53784010a65d7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_globs",
+          "is_test": false
+        },
+        {
+          "id": "L1773:write",
+          "name": "write",
+          "line": 1773,
+          "end_line": 1778,
+          "has_body": true,
+          "signature": "fn write(path: &Path, content: &str)",
+          "body_sha256": "3d436b11adf0e2b7a2bfc6177500d2d9e02aa2d56c21e72dbd554ebf1ac16a0f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1770
+            }
+          ],
+          "qualified_name": "tests::write",
+          "is_test": true
+        },
+        {
+          "id": "L1781:discovers_multi_agent_memories_normalizes_globs_and_deduplicates_imports_and_symlinks",
+          "name": "discovers_multi_agent_memories_normalizes_globs_and_deduplicates_imports_and_symlinks",
+          "line": 1781,
+          "end_line": 1861,
+          "has_body": true,
+          "signature": "#[test]\n    fn discovers_multi_agent_memories_normalizes_globs_and_deduplicates_imports_and_symlinks()",
+          "body_sha256": "34d8a022bd22dc3ab566d18764ac7108fe4d1843f1fa7ef7ce564051fdb97a74",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1770
+            }
+          ],
+          "qualified_name": "tests::discovers_multi_agent_memories_normalizes_globs_and_deduplicates_imports_and_symlinks",
+          "is_test": true
+        },
+        {
+          "id": "L1864:broken_imports_ignore_markdown_code_fences_and_inline_spans",
+          "name": "broken_imports_ignore_markdown_code_fences_and_inline_spans",
+          "line": 1864,
+          "end_line": 1875,
+          "has_body": true,
+          "signature": "#[test]\n    fn broken_imports_ignore_markdown_code_fences_and_inline_spans()",
+          "body_sha256": "fff5c59434095d1b68cf95591071afa3bf93b52d672c0aabf7f8558bf89d6bdd",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1770
+            }
+          ],
+          "qualified_name": "tests::broken_imports_ignore_markdown_code_fences_and_inline_spans",
+          "is_test": true
+        },
+        {
+          "id": "L1878:policy_resolution_enforces_workspace_trust_and_precedence",
+          "name": "policy_resolution_enforces_workspace_trust_and_precedence",
+          "line": 1878,
+          "end_line": 1919,
+          "has_body": true,
+          "signature": "#[test]\n    fn policy_resolution_enforces_workspace_trust_and_precedence()",
+          "body_sha256": "545df5622171a74833be4a8fafe7e7c7dd979d19b9dda25a10f957c594270abe",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1770
+            }
+          ],
+          "qualified_name": "tests::policy_resolution_enforces_workspace_trust_and_precedence",
+          "is_test": true
+        },
+        {
+          "id": "L1922:stages_per_driver_delivery_for_claude_codex_copilot_and_hermes",
+          "name": "stages_per_driver_delivery_for_claude_codex_copilot_and_hermes",
+          "line": 1922,
+          "end_line": 1983,
+          "has_body": true,
+          "signature": "#[test]\n    fn stages_per_driver_delivery_for_claude_codex_copilot_and_hermes()",
+          "body_sha256": "7130b2c33e464bbab26b0cd4d5c7d8a368d892624baa56e20187092cf9dbed2a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1770
+            }
+          ],
+          "qualified_name": "tests::stages_per_driver_delivery_for_claude_codex_copilot_and_hermes",
+          "is_test": true
+        },
+        {
+          "id": "L1986:create_promote_delete_and_reset_roundtrip",
+          "name": "create_promote_delete_and_reset_roundtrip",
+          "line": 1986,
+          "end_line": 2038,
+          "has_body": true,
+          "signature": "#[test]\n    fn create_promote_delete_and_reset_roundtrip()",
+          "body_sha256": "fa575eb717f5c04787b43c2991e71f83ce27c06a635b77fbfda9108df6840436",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1770
+            }
+          ],
+          "qualified_name": "tests::create_promote_delete_and_reset_roundtrip",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L18:MAX_DESCRIPTION_CHARS",
+          "name": "MAX_DESCRIPTION_CHARS",
+          "kind": "const",
+          "line": 18,
+          "end_line": 18,
+          "attributes": [],
+          "signature": "const MAX_DESCRIPTION_CHARS: usize = 200",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_DESCRIPTION_CHARS",
+          "is_test": false
+        },
+        {
+          "id": "L19:CLAUDE_MEMORY_INDEX_LINE_CAP",
+          "name": "CLAUDE_MEMORY_INDEX_LINE_CAP",
+          "kind": "const",
+          "line": 19,
+          "end_line": 19,
+          "attributes": [],
+          "signature": "const CLAUDE_MEMORY_INDEX_LINE_CAP: u32 = 200",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "CLAUDE_MEMORY_INDEX_LINE_CAP",
+          "is_test": false
+        },
+        {
+          "id": "L20:CLAUDE_MEMORY_INDEX_WARN_LINES",
+          "name": "CLAUDE_MEMORY_INDEX_WARN_LINES",
+          "kind": "const",
+          "line": 20,
+          "end_line": 20,
+          "attributes": [],
+          "signature": "const CLAUDE_MEMORY_INDEX_WARN_LINES: u32 = 180",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "CLAUDE_MEMORY_INDEX_WARN_LINES",
+          "is_test": false
+        },
+        {
+          "id": "L21:CLAUDE_MEMORY_INDEX_BYTE_CAP",
+          "name": "CLAUDE_MEMORY_INDEX_BYTE_CAP",
+          "kind": "const",
+          "line": 21,
+          "end_line": 21,
+          "attributes": [],
+          "signature": "const CLAUDE_MEMORY_INDEX_BYTE_CAP: u64 = 25 * 1024",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "CLAUDE_MEMORY_INDEX_BYTE_CAP",
+          "is_test": false
+        },
+        {
+          "id": "L22:CLAUDE_MEMORY_INDEX_WARN_BYTES",
+          "name": "CLAUDE_MEMORY_INDEX_WARN_BYTES",
+          "kind": "const",
+          "line": 22,
+          "end_line": 22,
+          "attributes": [],
+          "signature": "const CLAUDE_MEMORY_INDEX_WARN_BYTES: u64 = 22 * 1024",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "CLAUDE_MEMORY_INDEX_WARN_BYTES",
+          "is_test": false
+        },
+        {
+          "id": "L23:INSTRUCTION_WARN_LINES",
+          "name": "INSTRUCTION_WARN_LINES",
+          "kind": "const",
+          "line": 23,
+          "end_line": 23,
+          "attributes": [],
+          "signature": "const INSTRUCTION_WARN_LINES: u32 = 200",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "INSTRUCTION_WARN_LINES",
+          "is_test": false
+        },
+        {
+          "id": "L24:MAX_STAGED_SYSTEM_BYTES",
+          "name": "MAX_STAGED_SYSTEM_BYTES",
+          "kind": "const",
+          "line": 24,
+          "end_line": 24,
+          "attributes": [],
+          "signature": "const MAX_STAGED_SYSTEM_BYTES: usize = 32 * 1024",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "MAX_STAGED_SYSTEM_BYTES",
+          "is_test": false
+        },
+        {
+          "id": "L26:SKIP_MONOREPO_DIRS",
+          "name": "SKIP_MONOREPO_DIRS",
+          "kind": "const",
+          "line": 26,
+          "end_line": 27,
+          "attributes": [],
+          "signature": "const SKIP_MONOREPO_DIRS: &[&str] =\n    &[\"node_modules\", \"target\", \"dist\", \"build\", \"out\", \"vendor\", \"coverage\", \".git\", \".openidea\", \".idea\"]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "SKIP_MONOREPO_DIRS",
+          "is_test": false
+        },
+        {
+          "id": "L31:MemoryPolicy",
+          "name": "MemoryPolicy",
+          "kind": "struct",
+          "line": 31,
+          "end_line": 36,
+          "attributes": [
+            "[derive(Clone,Debug)]"
+          ],
+          "signature": "#[derive(Clone, Debug)]\npub struct MemoryPolicy",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "MemoryPolicy",
+          "is_test": false
+        },
+        {
+          "id": "L53:Delivery",
+          "name": "Delivery",
+          "kind": "struct",
+          "line": 53,
+          "end_line": 79,
+          "attributes": [
+            "[derive(Clone,Debug,Default,PartialEq,Eq,Serialize,Deserialize)]",
+            "[serde(rename_all=\"camelCase\",default)]"
+          ],
+          "signature": "#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]\n#[serde(rename_all = \"camelCase\", default)]\npub struct Delivery",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Delivery",
+          "is_test": false
+        },
+        {
+          "id": "L1658:Frontmatter",
+          "name": "Frontmatter",
+          "kind": "struct",
+          "line": 1658,
+          "end_line": 1662,
+          "attributes": [],
+          "signature": "struct Frontmatter",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Frontmatter",
+          "is_test": false
+        },
+        {
+          "id": "L1770:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 1770,
+          "end_line": 2039,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Unified Agent Memory hub (#6810): discovers curated instruction files, path-scoped",
+          "sha256": "ead8369fdd90a54eba7ba171d3f08c2dc25a3de55e75c7bc300ad501ddc95d48"
+        },
+        {
+          "id": 2,
+          "line": 2,
+          "end_line": 2,
+          "kind": "line",
+          "text": "//! rules, and cross-session learned auto-memories across every coding agent (`claude`,",
+          "sha256": "2f3892da428ca552a068bcd89a58d031aca264c4c94404c8bce18ec6a5ac1692"
+        },
+        {
+          "id": 3,
+          "line": 3,
+          "end_line": 3,
+          "kind": "line",
+          "text": "//! `codex`, `copilot`, `cursor`, `gemini`, `hermes`, `opencode`, and custom ACP agents),",
+          "sha256": "380541cbdfe8a8fa9e01c8fe90a3aa82da251bf7fd24b8243cc545fd6d54f631"
+        },
+        {
+          "id": 4,
+          "line": 4,
+          "end_line": 4,
+          "kind": "line",
+          "text": "//! deduplicates symlinks and `@AGENTS.md` imports, resolves `[agents.memory]` policies",
+          "sha256": "811697a313502d73035d5e0e3b72af6b5d8af2c0d49c14471c5ca8541c274034"
+        },
+        {
+          "id": 5,
+          "line": 5,
+          "end_line": 5,
+          "kind": "line",
+          "text": "//! under Workspace Trust without mutating tracked repository files, stages per-session",
+          "sha256": "a306272eec2eeb0fb8ef4c52cde4fbc98f4b978e83749ad906d9d3927ee0c19d"
+        },
+        {
+          "id": 6,
+          "line": 6,
+          "end_line": 6,
+          "kind": "line",
+          "text": "//! `_meta.openidea.memory` delivery for each driver.",
+          "sha256": "f9f3594123c36335eaf9afe328bfe3b36feacaf32c5fce43df001b8558d2d2c3"
+        },
+        {
+          "id": 7,
+          "line": 29,
+          "end_line": 29,
+          "kind": "line",
+          "text": "/// Both global and workspace `[agents.memory]` settings plus workspace roots and trust.",
+          "sha256": "e6363a4daef74058b569562bd5ad3fe4f2e4cb989e3e72aee557205ea35c406d"
+        },
+        {
+          "id": 8,
+          "line": 49,
+          "end_line": 49,
+          "kind": "line",
+          "text": "/// Per-session memory payload attached to `session/new`, `session/load`, and `session/fork`",
+          "sha256": "e7df913b3c3ba33e8ec6b9cdc2da8ae796ba43ddc76b3ec98da0dff347e703cb"
+        },
+        {
+          "id": 9,
+          "line": 50,
+          "end_line": 50,
+          "kind": "line",
+          "text": "/// at `_meta.openidea.memory`.",
+          "sha256": "6e1fdf68fde564c50b6b96a01777b03d6827bbb40654b94a15a1a9fcbb77d9f4"
+        },
+        {
+          "id": 10,
+          "line": 118,
+          "end_line": 118,
+          "kind": "line",
+          "text": "/// Builds a deterministic entry ID (`\"<source>::<rel_key>\"` with forward slashes).",
+          "sha256": "b7959ee44bc95f1451edbbb4911f3e354405f12d7b89d24ea6ee11cf91b796a7"
+        },
+        {
+          "id": 11,
+          "line": 125,
+          "end_line": 125,
+          "kind": "line",
+          "text": "/// Resolves Hermes' root directory, honoring an isolated `home` override (such as tests or",
+          "sha256": "df59a09ea39b00bae6f7f91d0f0b194715830c94ee91dcdfca12da351612dc98"
+        },
+        {
+          "id": 12,
+          "line": 126,
+          "end_line": 126,
+          "kind": "line",
+          "text": "/// custom sandboxes) before falling back to `%LOCALAPPDATA%\\hermes` on Windows.",
+          "sha256": "a417d4031ac36242578f9325333f21a83474ecda705579a780fa1f1546f2e0f2"
+        },
+        {
+          "id": 13,
+          "line": 141,
+          "end_line": 141,
+          "kind": "line",
+          "text": "/// Discovers all instruction files, path-scoped rules, and local auto-memory notes across",
+          "sha256": "47043498eef1f9977445460c7cae2592facf7769a60da383040b9b4824b7f6f7"
+        },
+        {
+          "id": 14,
+          "line": 142,
+          "end_line": 142,
+          "kind": "line",
+          "text": "/// `workspaces` (including 2-level nested monorepo packages) and `home`.",
+          "sha256": "211d30b66b85e49c5c4515909de80e565f071382f5b4154e3a024dd1d5efffcd"
+        },
+        {
+          "id": 15,
+          "line": 143,
+          "end_line": 143,
+          "kind": "line",
+          "text": "/// Symlinked copies and thin `@AGENTS.md` wrapper files collapse onto the canonical entry,",
+          "sha256": "d9e5cc80f0ea0a19c9ef670d52fa5ab6a2e427d30cdeac24b70713d3e396ae87"
+        },
+        {
+          "id": 16,
+          "line": 144,
+          "end_line": 144,
+          "kind": "line",
+          "text": "/// recording secondary locations in [`AgentMemoryEntry::also_in`].",
+          "sha256": "18b1589df64066fd89b5e66127074d2f3dfcc40ae62eca52875b198dd2eb8916"
+        },
+        {
+          "id": 17,
+          "line": 180,
+          "end_line": 180,
+          "kind": "line",
+          "text": "// Collapse a thin `CLAUDE.md` wrapper whose sole body is `@AGENTS.md` onto the sibling `AGENTS.md`.",
+          "sha256": "582da0d709eb8a19ea0fb2d1b80c1b915a85ba419665e61d8952c06d0bb7f0e0"
+        },
+        {
+          "id": 18,
+          "line": 203,
+          "end_line": 203,
+          "kind": "line",
+          "text": "// 1. Portable Workspace instructions",
+          "sha256": "00dfa90d8745992a63b4af752b4684e59acf2d3f8cb4058fc2ad66b44bc59c36"
+        },
+        {
+          "id": 19,
+          "line": 220,
+          "end_line": 220,
+          "kind": "line",
+          "text": "// 2. Claude Code workspace instructions & rules",
+          "sha256": "3109728f4f559c9ec93582c71c725a4a239753063392adff3a09fc77693f11da"
+        },
+        {
+          "id": 20,
+          "line": 244,
+          "end_line": 244,
+          "kind": "line",
+          "text": "// 3. GitHub Copilot repository instructions",
+          "sha256": "1a6329cbe34bd9cbd207f3863a40dd20a0dcf5f6a41bc7e1445e693eb388a657"
+        },
+        {
+          "id": 21,
+          "line": 272,
+          "end_line": 272,
+          "kind": "line",
+          "text": "// 4. Cursor rules",
+          "sha256": "338e8796060fcad97606b9875a9bef940e247980f223da3e27349e20604258bf"
+        },
+        {
+          "id": 22,
+          "line": 293,
+          "end_line": 293,
+          "kind": "line",
+          "text": "// 5. Gemini CLI workspace instruction",
+          "sha256": "03ff08d7e99ec0f99878a26e890be5ad548f900a9383fa06bf92238a4eb67410"
+        },
+        {
+          "id": 23,
+          "line": 310,
+          "end_line": 310,
+          "kind": "line",
+          "text": "// Claude User (`~/.claude/CLAUDE.md`, `~/.claude/rules/**`)",
+          "sha256": "780fc97ddfc9839628ad2bc8dec733a6a3a46e32c4604077aeede53cf79cecc6"
+        },
+        {
+          "id": 24,
+          "line": 332,
+          "end_line": 332,
+          "kind": "line",
+          "text": "// Claude Auto Memory (`~/.claude/projects/<escaped>/memory/**` or user `autoMemoryDirectory`)",
+          "sha256": "9d06f94db018b40eaf54fc04a518b1803fa5c33df8ba09b9e99ee26be6a98c17"
+        },
+        {
+          "id": 25,
+          "line": 342,
+          "end_line": 342,
+          "kind": "line",
+          "text": "// Copilot User (`~/.copilot/copilot-instructions.md`, `~/.copilot/instructions/**/*.instructions.md`)",
+          "sha256": "6a0da494e490ce7f2c70c1e14ab5c61fde7d0b9d3747e59a78656218e0f05534"
+        },
+        {
+          "id": 26,
+          "line": 371,
+          "end_line": 371,
+          "kind": "line",
+          "text": "// Codex User (`~/.codex/AGENTS.md`, `AGENTS.override.md`) & Auto (`~/.codex/memories*`)",
+          "sha256": "94b06f5c66db4d4cf6cb8e0b84d6db0eb314bacdadf8485969297cfd8938e9a1"
+        },
+        {
+          "id": 27,
+          "line": 408,
+          "end_line": 408,
+          "kind": "line",
+          "text": "// Gemini User (`~/.gemini/GEMINI.md`)",
+          "sha256": "ddd09abd7a6ab7914729d53e0d307fc9d67bce8c970312ec998dcca1a73d02f5"
+        },
+        {
+          "id": 28,
+          "line": 423,
+          "end_line": 423,
+          "kind": "line",
+          "text": "// Hermes profiles (`<hermes_root>/memories/{MEMORY.md,USER.md}` and `<hermes_root>/profiles/*/memories/*`)",
+          "sha256": "448ab23ba1ef8a8690dd73898d8fac07a562e9a5bca651c8ee5d59a0b32ad7ed"
+        },
+        {
+          "id": 29,
+          "line": 456,
+          "end_line": 456,
+          "kind": "line",
+          "text": "/// Resolves the full [`AgentMemoryCatalog`] (entries + per-provider auto-memory statuses)",
+          "sha256": "fbf3caf4cf6db40033996962e9a091c412ca2db6d42d52e715642c3dbea91270"
+        },
+        {
+          "id": 30,
+          "line": 457,
+          "end_line": 457,
+          "kind": "line",
+          "text": "/// against `policy` and optional per-session `session_overrides`.",
+          "sha256": "0b3a6e3cc66d7fff53147a7c42fb2224bbc77944305d641a430496f925a73a13"
+        },
+        {
+          "id": 31,
+          "line": 470,
+          "end_line": 470,
+          "kind": "line",
+          "text": "/// Resolves every discovered memory entry's effective [`AgentMemoryMode`] with precedence:",
+          "sha256": "a4df59f06b828841f1cfe9c2c20aa75de15a6689a4f8352eaf9e117a8b0096af"
+        },
+        {
+          "id": 32,
+          "line": 471,
+          "end_line": 471,
+          "kind": "line",
+          "text": "/// `Workspace Trust > Session Override > Workspace Settings > User Settings > Default (Auto)`.",
+          "sha256": "79ffff9d664492bcfefb8ed76d00a9ad94ca670e5063acf98a49300b96bc681c"
+        },
+        {
+          "id": 33,
+          "line": 529,
+          "end_line": 529,
+          "kind": "line",
+          "text": "/// Resolves the effective [`AutoMemoryMode`] for one `provider` (`claude`, `codex`, `copilot`, `hermes`, etc.).",
+          "sha256": "5501b86eb0dea05d02350e1a6e1c6b9eb323d8e364468a3376908b14ae2d3ed0"
+        },
+        {
+          "id": 34,
+          "line": 680,
+          "end_line": 680,
+          "kind": "line",
+          "text": "/// Directory under `<store_dir>/session-memory/<task_id>` holding per-session staged rules.",
+          "sha256": "1ac7fa9f1fe9d518c8ba99a6eb1b0fa29b5d78223e02b5de48109bd14b682261"
+        },
+        {
+          "id": 35,
+          "line": 685,
+          "end_line": 685,
+          "kind": "line",
+          "text": "/// Removes a deleted task's staged memory folder, if any.",
+          "sha256": "95dd70c63064c54c53f4c8402ae5917d498a769b5ca4ff30be1d3a080961376c"
+        },
+        {
+          "id": 36,
+          "line": 690,
+          "end_line": 690,
+          "kind": "line",
+          "text": "/// Computes the per-session [`Delivery`] payload (`_meta.openidea.memory`) for `provider`,",
+          "sha256": "fc92f5c8704b738c0a72273ad4a452641a99637a8f6fdee105d6ac67ced3fe7a"
+        },
+        {
+          "id": 37,
+          "line": 691,
+          "end_line": 691,
+          "kind": "line",
+          "text": "/// staging non-native rules into `farm` where needed (e.g. Claude `.claude/rules/`).",
+          "sha256": "65938ad763528c1bca90e212b8b9b99cb7ad7477299b2391d6249a10254880e3"
+        },
+        {
+          "id": 38,
+          "line": 714,
+          "end_line": 714,
+          "kind": "line",
+          "text": "// Claude Code has one boolean (`autoMemoryEnabled`): ReadOnly and Off both stop background writes;",
+          "sha256": "bfa22c40cc5bc1b913452101cdbf943f4f53ae8c521689349aa6d9b90b524c52"
+        },
+        {
+          "id": 39,
+          "line": 715,
+          "end_line": 715,
+          "kind": "line",
+          "text": "// existing `MEMORY.md` entries that remain `Auto`/`Always` can still be staged as read-only rules.",
+          "sha256": "edb761fb75645500c332a5960cb9e5dcb7773201ff32691aceec7ac434ced64a"
+        },
+        {
+          "id": 40,
+          "line": 749,
+          "end_line": 749,
+          "kind": "line",
+          "text": "// Stage `Always` rules from other agents, or a `ReadOnly` `ClaudeAuto` `MEMORY.md`,",
+          "sha256": "7649e6e588b7165018127d4a22269235c7707a4c44e65b22350781e543ea7fba"
+        },
+        {
+          "id": 41,
+          "line": 750,
+          "end_line": 750,
+          "kind": "line",
+          "text": "// into `<farm>/.claude/rules/`.",
+          "sha256": "1d20ca4af95b2df1653a11f578132132eff9265e9e0204ea0cf96e96ffcae0b3"
+        },
+        {
+          "id": 42,
+          "line": 900,
+          "end_line": 900,
+          "kind": "line",
+          "text": "// Path-scoped rules only enter un-scoped system prompts when explicitly set to `Always`.",
+          "sha256": "89243c838d97efa02db7093b54a6493d7acfcd437daeed34d568c484334c9cb7"
+        },
+        {
+          "id": 43,
+          "line": 921,
+          "end_line": 921,
+          "kind": "line",
+          "text": "// ─── File Operations: Create, Promote, Delete & Reset ───────────────────────────────",
+          "sha256": "8cf8b6596da15ca37ead8acb6a5e727e96feaf680e99db7089a16351e7679351"
+        },
+        {
+          "id": 44,
+          "line": 923,
+          "end_line": 923,
+          "kind": "line",
+          "text": "/// Creates a new instruction or rule file on disk and returns its path.",
+          "sha256": "0d0537ba2efcc00a89df4a2e4cfc816b8fe0db64a5c2db786a08235816165b8f"
+        },
+        {
+          "id": 45,
+          "line": 1000,
+          "end_line": 1000,
+          "kind": "line",
+          "text": "/// Promotes a learned auto-memory note into `<workspace>/AGENTS.md`, optionally removing the",
+          "sha256": "f13f22a96ce47e4de9ad12784468b99575c15d6ab4ea1930c7ea2d630569c5a3"
+        },
+        {
+          "id": 46,
+          "line": 1001,
+          "end_line": 1001,
+          "kind": "line",
+          "text": "/// source note afterwards.",
+          "sha256": "33f97d3cba0b8d079588de29c26112971e52e41ea5221eb84eecde007bd52885"
+        },
+        {
+          "id": 47,
+          "line": 1043,
+          "end_line": 1043,
+          "kind": "line",
+          "text": "/// Deletes a writable memory entry (learned auto-memory notes).",
+          "sha256": "557a72935ef10325b295232b7a482507828992f86bba756ce9aae1a8950c46cd"
+        },
+        {
+          "id": 48,
+          "line": 1058,
+          "end_line": 1058,
+          "kind": "line",
+          "text": "/// Clears local auto-memory files for `provider` (`claude`, `codex`, or `hermes`).",
+          "sha256": "2aac6f6ecb1513d36cf14710e7420672ce14a4d4372a5d2866db26c5ca83cf04"
+        },
+        {
+          "id": 49,
+          "line": 1101,
+          "end_line": 1101,
+          "kind": "line",
+          "text": "// ─── Internal Helpers: Parsing, Validation & Discovery ───────────────────────────────",
+          "sha256": "e83ada32e65702c2e1829a1dfeae7920f771f20dad28d25e20e1712fba90df02"
+        },
+        {
+          "id": 50,
+          "line": 1207,
+          "end_line": 1207,
+          "kind": "line",
+          "text": "// Custom `autoMemoryDirectory` in `~/.claude/settings.json`",
+          "sha256": "b9e05600c66b914242b9b7a2460dec9b2939b1336e5fdc6cf797d6f8b8e3f46c"
+        },
+        {
+          "id": 51,
+          "line": 1488,
+          "end_line": 1488,
+          "kind": "line",
+          "text": "/// Detects when a `CLAUDE.md` file contains only a single `@AGENTS.md` (or `@./AGENTS.md`)",
+          "sha256": "026b67b33f941a0d18d4dce3ad494d849b798adc1af72cbf130703fbff6bccec"
+        },
+        {
+          "id": 52,
+          "line": 1489,
+          "end_line": 1489,
+          "kind": "line",
+          "text": "/// import and no additional instructions, returning the canonical target path so the two",
+          "sha256": "e044dad7b4435520bff4d218d916e09706d2f41e3ac27a1e5df73a3dd6655b45"
+        },
+        {
+          "id": 53,
+          "line": 1490,
+          "end_line": 1490,
+          "kind": "line",
+          "text": "/// collapse into one unified row.",
+          "sha256": "5d7efe29fe1def03db37a81ca05f42ec9bf353213ee20b88d71d0e6cbc84e86b"
+        },
+        {
+          "id": 54,
+          "line": 1505,
+          "end_line": 1505,
+          "kind": "line",
+          "text": "/// Checks `@path` imports outside Markdown fenced code blocks and inline code spans,",
+          "sha256": "3138b612d57768e272db1e683b2800ae3a469d189024be2a31b88b7efa50dc34"
+        },
+        {
+          "id": 55,
+          "line": 1506,
+          "end_line": 1506,
+          "kind": "line",
+          "text": "/// returning relative targets with a `.md` / `.mdc` / `.txt` / `.json` extension (or explicit `./` / `../`)",
+          "sha256": "8eb1a9e337155720939b7022f3a56dfa02a424e6073cc6f9670f5f6fca803bfc"
+        },
+        {
+          "id": 56,
+          "line": 1507,
+          "end_line": 1507,
+          "kind": "line",
+          "text": "/// that do not exist on disk.",
+          "sha256": "eb5e4c9db8b8ffcc54a3582729db99be22131a67a9cf3f4925c636e330c92b39"
+        },
+        {
+          "id": 57,
+          "line": 1787,
+          "end_line": 1787,
+          "kind": "line",
+          "text": "// Thin `@AGENTS.md` wrapper in `CLAUDE.md` collapses onto `AGENTS.md`.",
+          "sha256": "f0339348684d6b471ce0ef28401e8b5cb3c353b2c89ffcd4ba0b46f34ce3c560"
+        },
+        {
+          "id": 58,
+          "line": 1804,
+          "end_line": 1804,
+          "kind": "line",
+          "text": "// Claude auto-memory + near-cap `MEMORY.md`",
+          "sha256": "45aed6e8a12eff93153a642f3b0f177e6f3c8dc11392f9b3e92d2a98758605a8"
+        },
+        {
+          "id": 59,
+          "line": 1814,
+          "end_line": 1814,
+          "kind": "line",
+          "text": "// Codex auto-memory + Hermes profile memory + Gemini user instructions",
+          "sha256": "7872b478463b0370a82d7a2a6ad76bfea85041b4434224212d3579c7f96e9869"
+        },
+        {
+          "id": 60,
+          "line": 1824,
+          "end_line": 1824,
+          "kind": "line",
+          "text": "// `CLAUDE.md` collapsed onto `AGENTS.md`",
+          "sha256": "cc7a2c30fe0e4a08f5d492a35441654d3a3e8bf527bac10d312489194b1f1fa2"
+        },
+        {
+          "id": 61,
+          "line": 1829,
+          "end_line": 1829,
+          "kind": "line",
+          "text": "// Glob normalization across Claude (`paths`), Copilot (`applyTo`), and Cursor (`globs`)",
+          "sha256": "6a1f684c1d600e55717d14de6c653b1dcdec8c3299887aa4056357d0875d144b"
+        },
+        {
+          "id": 62,
+          "line": 1843,
+          "end_line": 1843,
+          "kind": "line",
+          "text": "// Monorepo subpackage discovered",
+          "sha256": "e484bffeb11dc922e1b47387f1769b27945beed236ae1bded494db19615242e2"
+        },
+        {
+          "id": 63,
+          "line": 1846,
+          "end_line": 1846,
+          "kind": "line",
+          "text": "// Claude `MEMORY.md` cap warning & feedback category",
+          "sha256": "d6fea4c02ae207c12e10307afbbaa96ce03851749f2b9469e2ccb1465bfadc05"
+        },
+        {
+          "id": 64,
+          "line": 1854,
+          "end_line": 1854,
+          "kind": "line",
+          "text": "// ANSI stripped on the user's Gemini instructions",
+          "sha256": "121aa03a64213cddacf4cbf6ea2b410928f1f47d8926a8e28c4ea6dfbc5c328f"
+        },
+        {
+          "id": 65,
+          "line": 1858,
+          "end_line": 1858,
+          "kind": "line",
+          "text": "// Codex & Hermes discovered",
+          "sha256": "4abda6236d66b0d8f5fc47def772fef22cf1579f34ca594079dd25cdcb8b77c7"
+        },
+        {
+          "id": 66,
+          "line": 1888,
+          "end_line": 1888,
+          "kind": "line",
+          "text": "// Untrusted workspace tries to turn user memory `Always` on (ignored!) and another `Off` (honored).",
+          "sha256": "2baef6b7ebbd1eb6fd47cb3b62171828ffd402bd8f025c0b8f072f97ac1d78c1"
+        },
+        {
+          "id": 67,
+          "line": 1901,
+          "end_line": 1901,
+          "kind": "line",
+          "text": "// Workspace entry locked `Off` by Trust",
+          "sha256": "19477e936413790c2b42076660226ba6036df21309ea6adb3188f646e218330b"
+        },
+        {
+          "id": 68,
+          "line": 1904,
+          "end_line": 1904,
+          "kind": "line",
+          "text": "// Untrusted workspace could NOT escalate `claudeUser::CLAUDE.md` or `autoMemory`",
+          "sha256": "9ce096757bcb35d7340672ae32818d6f818a61bd1bd1964a86b9fbb43e5dfa48"
+        },
+        {
+          "id": 69,
+          "line": 1909,
+          "end_line": 1909,
+          "kind": "line",
+          "text": "// Session override wins in a trusted workspace",
+          "sha256": "b8c12e8c7e957cb7aac77fbc40dac28ce601b353160d3bb908d5ba82aaafdbba"
+        },
+        {
+          "id": 70,
+          "line": 1943,
+          "end_line": 1943,
+          "kind": "line",
+          "text": "// `Always` delivers another agent's files to every agent, path scope dropped.",
+          "sha256": "676f7bb50c4590c90f5d77aa11a9713e71440a01c957535db5681666f7482264"
+        },
+        {
+          "id": 71,
+          "line": 1951,
+          "end_line": 1951,
+          "kind": "line",
+          "text": "// 1. Claude delivery",
+          "sha256": "1ba0c8ef6b039300c0c5a629baea36e08a0285898fdb202d076d3fa0b84b0fae"
+        },
+        {
+          "id": 72,
+          "line": 1965,
+          "end_line": 1965,
+          "kind": "line",
+          "text": "// 2. Codex delivery",
+          "sha256": "f4db723087d2c219264b66e44abac18828aac5279b0d65fccb506f67a1b0e06e"
+        },
+        {
+          "id": 73,
+          "line": 1971,
+          "end_line": 1971,
+          "kind": "line",
+          "text": "// 3. Copilot delivery",
+          "sha256": "5c8d317e4e01a2201995457d8785d5fa9550607ad848e08ecb1295b74f5c00bb"
+        },
+        {
+          "id": 74,
+          "line": 1977,
+          "end_line": 1977,
+          "kind": "line",
+          "text": "// Copilot reads `.github/instructions` natively: not repeated in the system message.",
+          "sha256": "a03133bc0da9d4da96365b708f99e52c24303b0984a8432e142ee71d24cffa7a"
+        },
+        {
+          "id": 75,
+          "line": 1980,
+          "end_line": 1980,
+          "kind": "line",
+          "text": "// 4. Hermes delivery updates config.yaml",
+          "sha256": "b376d130547e8f4ebd13497cd565a15e5ee534bf36e730978ce6d1432dbea03c"
+        },
+        {
+          "id": 76,
+          "line": 1992,
+          "end_line": 1992,
+          "kind": "line",
+          "text": "// Reject path traversal in a new rule's name",
+          "sha256": "e9a5edafbf9ab2745fe3077f403c4dd48d1de27a5c5579898fa1a184a9d94b60"
+        },
+        {
+          "id": 77,
+          "line": 2009,
+          "end_line": 2009,
+          "kind": "line",
+          "text": "// Simulate Claude auto-memory note and promote it into `AGENTS.md` with source cleanup",
+          "sha256": "fdd3340be99ef6b3196b33c0c8b70acb308364f82ecf6b9dc655eff811c8d13b"
+        },
+        {
+          "id": 78,
+          "line": 2030,
+          "end_line": 2030,
+          "kind": "line",
+          "text": "// Curated `AGENTS.md` refuses `delete_memory`",
+          "sha256": "eb41df59ee916973f249231d8b1fb0ab7fa1d5070640c5ed61c6bc8cec2b6597"
+        },
+        {
+          "id": 79,
+          "line": 2034,
+          "end_line": 2034,
+          "kind": "line",
+          "text": "// Provider reset clears Codex memories",
+          "sha256": "16fbcf9fbea2ed6c4764c75a208429a430ec4d97438654b95d5c7c3fc5be50f6"
+        }
+      ]
     }
   ]
 }

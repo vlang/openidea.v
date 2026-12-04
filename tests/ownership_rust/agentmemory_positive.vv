@@ -1,0 +1,20 @@
+module main
+
+import agentmemory
+
+fn consume(entries []agentmemory.AgentMemoryEntry) {
+	assert entries[0].id == 'workspace::AGENTS.md'
+}
+
+fn main() {
+	entries := [agentmemory.AgentMemoryEntry{id: 'workspace::AGENTS.md'.to_owned(), title: 'Rules'.to_owned(), paths: ['src/**'.to_owned()]}]
+	consume(entries.clone())
+	policy := agentmemory.MemoryPolicy{}
+	states := agentmemory.resolve_entries(entries.clone(), none, &policy)
+	assert entries[0].paths == ['src/**']
+	assert states[0].entry.title == 'Rules'
+	delivery := agentmemory.Delivery{codex_developer_instructions: 'retained instructions'.to_owned()}
+	encoded := delivery.to_json()
+	decoded := agentmemory.delivery_from_json(&encoded) or { panic(err) }
+	assert decoded.codex_developer_instructions == delivery.codex_developer_instructions
+}

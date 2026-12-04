@@ -1,0 +1,10 @@
+module main
+
+import agentmemory
+
+fn main() {
+	entries := [agentmemory.AgentMemoryEntry{id: 'workspace::AGENTS.md'.to_owned()}]
+	policy := agentmemory.MemoryPolicy{}
+	_ := agentmemory.resolve_entries(entries, none, &policy)
+	println(entries.len)
+}

@@ -45,6 +45,7 @@ the source being translated.
 | 34 | `crates/ide-sdk/src/java.rs` | 87,182 | 1,870 | `javasdk` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
 | 39 | `sdk/rust/openidea-plugin/src/lib.rs` | 83,459 | 1,836 | `pluginsdk` |
+| 41 | `crates/ide-agent/src/memory.rs` | 81,948 | 2,039 | `agentmemory` |
 | 57 | `crates/ide-lsp/src/convert.rs` | 72,606 | 1,746 | `lspmanager` |
 | 60 | `crates/ide-build/src/gradle.rs` | 71,467 | 1,751 | `gradlemodel` |
 | 65 | `crates/ide-core/src/process.rs` | 69,109 | 1,561 | `childprocess` |
@@ -930,3 +931,9 @@ The validated compiler is V 0.5.2 at
 Fallible owned values use explicit `or` handling to retain the move tracking
 described in [OWNERSHIP.md](OWNERSHIP.md). Native validation is performed on
 Linux; external production adapters still need their own integration testing.
+
+## Agent memory (rank 41)
+
+`agentmemory` implements instruction, rule and auto-memory discovery; workspace trust and policy resolution; provider delivery staging; memory creation, promotion, deletion and reset. The pinned source's 64 functions and 79 comments are mapped and preserved. No unavailable imported-engine placeholders are registered.
+
+See [agentmemory/README.md](agentmemory/README.md) for the native API, ownership rules, compatibility details and tests, and [agentmemory/translation.json](agentmemory/translation.json) for each source mapping.
