@@ -1,0 +1,1294 @@
+{
+  "source": "crates/ide-sdk/src/java.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_sha256": "02592da46ef64c6addd0b21e2e21948b0b50aedbce53d6db8cea0ed5a4ee9b5f",
+  "source_counts": {
+    "functions": 87,
+    "function_bodies": 87,
+    "abstract_functions": 0,
+    "test_functions": 33,
+    "production_functions": 54,
+    "nested_functions": 0,
+    "comments": 159,
+    "declarations": {
+      "const": 8,
+      "enum": 1,
+      "mod": 4,
+      "static": 6,
+      "struct": 3
+    }
+  },
+  "ownership": "Requires v -ownership. Java explicitly shares an Arc-owned application registry with five independently locked cells; native process probes release the probe lock while waiting. JDK arrays, error strings, JSON trees, optional selections and archive payloads have explicit owned snapshots. A tiny C timestamp accessor only preserves filesystem nanosecond precision; policy and all source-local algorithms are native V.",
+  "functions": [
+    {
+      "rust_id": "L19:server_jdk_incomplete_message",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/core_d_ownership.v",
+          "symbol": "server_jdk_incomplete_message"
+        }
+      ]
+    },
+    {
+      "rust_id": "L27:parse_release",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/core_d_ownership.v",
+          "symbol": "parse_release"
+        }
+      ]
+    },
+    {
+      "rust_id": "L36:jdk_at",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/core_d_ownership.v",
+          "symbol": "jdk_at"
+        },
+        {
+          "file": "javasdk/paths_d_ownership.v",
+          "symbol": "launch_path"
+        },
+        {
+          "file": "javasdk/canonical_d_ownership.v",
+          "symbol": "canonical_path"
+        },
+        {
+          "file": "javasdk/canonical_d_ownership.v",
+          "symbol": "simplify_windows_canonical"
+        }
+      ]
+    },
+    {
+      "rust_id": "L64:java_runs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "Java.java_runs"
+        },
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "Java.java_runs_timeout"
+        },
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "metadata_nsec"
+        }
+      ]
+    },
+    {
+      "rust_id": "L90:java_runtime",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "Java.java_runtime"
+        }
+      ]
+    },
+    {
+      "rust_id": "L94:project_jdk_is_usable",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "Java.project_jdk_is_usable"
+        }
+      ]
+    },
+    {
+      "rust_id": "L100:server_jdk_error",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "Java.server_jdk_error"
+        }
+      ]
+    },
+    {
+      "rust_id": "L104:server_jdk_metadata_error",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/core_d_ownership.v",
+          "symbol": "server_jdk_metadata_error"
+        }
+      ]
+    },
+    {
+      "rust_id": "L114:java_execution_error",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "Java.java_execution_error"
+        }
+      ]
+    },
+    {
+      "rust_id": "L123:children",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/paths_d_ownership.v",
+          "symbol": "children"
+        }
+      ]
+    },
+    {
+      "rust_id": "L130:jdk_homes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/paths_d_ownership.v",
+          "symbol": "jdk_homes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L145:add_jdk_root",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "Java.add_jdk_root"
+        }
+      ]
+    },
+    {
+      "rust_id": "L156:set_added_jdks",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "Java.set_added_jdks"
+        }
+      ]
+    },
+    {
+      "rust_id": "L167:is_added",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "Java.is_added"
+        }
+      ]
+    },
+    {
+      "rust_id": "L173:is_downloaded",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "Java.is_downloaded"
+        },
+        {
+          "file": "javasdk/paths_d_ownership.v",
+          "symbol": "starts_path"
+        },
+        {
+          "file": "javasdk/paths_d_ownership.v",
+          "symbol": "path_components"
+        },
+        {
+          "file": "javasdk/paths_d_ownership.v",
+          "symbol": "parsed_components"
+        }
+      ]
+    },
+    {
+      "rust_id": "L181:scan",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "Java.scan"
+        }
+      ]
+    },
+    {
+      "rust_id": "L247:rescan",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "Java.rescan"
+        }
+      ],
+      "notes": "The shared application context preserves cache identity and synchronization. Returned lists independently own the same immutable JDK snapshot content as Rust Arc<[Jdk]>."
+    },
+    {
+      "rust_id": "L252:rescan_jdks",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "Java.rescan_jdks"
+        }
+      ],
+      "notes": "The shared application context preserves cache identity and synchronization. Returned lists independently own the same immutable JDK snapshot content as Rust Arc<[Jdk]>."
+    },
+    {
+      "rust_id": "L257:installed_jdks",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "Java.installed_jdks"
+        }
+      ],
+      "notes": "The shared application context preserves cache identity and synchronization. Returned lists independently own the same immutable JDK snapshot content as Rust Arc<[Jdk]>."
+    },
+    {
+      "rust_id": "L268:jdtls_jdks",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "Java.jdtls_jdks"
+        }
+      ],
+      "notes": "The shared application context preserves cache identity and synchronization. Returned lists independently own the same immutable JDK snapshot content as Rust Arc<[Jdk]>."
+    },
+    {
+      "rust_id": "L281:language_server_runtimes_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "language_server_runtimes_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L285:runtime_candidates",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "runtime_candidates"
+        }
+      ]
+    },
+    {
+      "rust_id": "L293:cap_java_home",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "cap_java_home"
+        }
+      ]
+    },
+    {
+      "rust_id": "L308:jdtls_runtime",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/discovery_d_ownership.v",
+          "symbol": "Java.jdtls_runtime"
+        }
+      ]
+    },
+    {
+      "rust_id": "L316:jdtls_min_java",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "Java.jdtls_min_java"
+        }
+      ]
+    },
+    {
+      "rust_id": "L322:jdtls_required_java",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "Java.jdtls_required_java"
+        }
+      ]
+    },
+    {
+      "rust_id": "L334:bundles_min_java",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "Java.bundles_min_java"
+        }
+      ]
+    },
+    {
+      "rust_id": "L355:jar_manifest",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "jar_manifest"
+        },
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "jar_entry"
+        },
+        {
+          "file": "javasdk/archive_d_ownership.c.v",
+          "symbol": "open_zip"
+        },
+        {
+          "file": "javasdk/archive_d_ownership.c.v",
+          "symbol": "NativeZip.load_names"
+        },
+        {
+          "file": "javasdk/archive_d_ownership.c.v",
+          "symbol": "NativeZip.open_entry"
+        },
+        {
+          "file": "javasdk/archive_d_ownership.c.v",
+          "symbol": "NativeZip.read_entry_bytes"
+        },
+        {
+          "file": "javasdk/zip_names_d_ownership.v",
+          "symbol": "zip_effective_name"
+        },
+        {
+          "file": "javasdk/zip_names_d_ownership.v",
+          "symbol": "zip_decode_name"
+        }
+      ]
+    },
+    {
+      "rust_id": "L366:manifest_min_java",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "manifest_min_java"
+        }
+      ]
+    },
+    {
+      "rust_id": "L397:runtimes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/configuration_d_ownership.v",
+          "symbol": "Java.runtimes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L413:path_key",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/core_d_ownership.v",
+          "symbol": "path_key"
+        }
+      ]
+    },
+    {
+      "rust_id": "L417:text_key",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/core_d_ownership.v",
+          "symbol": "text_key"
+        }
+      ]
+    },
+    {
+      "rust_id": "L428:set_jvm_property",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/configuration_d_ownership.v",
+          "symbol": "set_jvm_property"
+        }
+      ]
+    },
+    {
+      "rust_id": "L440:add_jdtls_proxy_args",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/configuration_d_ownership.v",
+          "symbol": "add_jdtls_proxy_args"
+        }
+      ]
+    },
+    {
+      "rust_id": "L464:configure_jdtls",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/configuration_d_ownership.v",
+          "symbol": "Java.configure_jdtls"
+        },
+        {
+          "file": "javasdk/configuration_d_ownership.v",
+          "symbol": "serde_json"
+        },
+        {
+          "file": "javasdk/configuration_d_ownership.v",
+          "symbol": "serde_float"
+        },
+        {
+          "file": "javasdk/configuration_d_ownership.v",
+          "symbol": "add_default_vm_args"
+        },
+        {
+          "file": "javasdk/configuration_d_ownership.v",
+          "symbol": "lombok_agent_in_args"
+        }
+      ],
+      "notes": "The complete launch/workspace/runtime policy is native. Optional JDK arguments are consumed owned snapshots, while caller models retain explicit clones; typed adapters supply only the unselected global proxy snapshot."
+    },
+    {
+      "rust_id": "L604:found_jdks",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/core_d_ownership.v",
+          "symbol": "found_jdks"
+        }
+      ]
+    },
+    {
+      "rust_id": "L617:missing_runtime_message",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/core_d_ownership.v",
+          "symbol": "missing_runtime_message"
+        }
+      ]
+    },
+    {
+      "rust_id": "L625:server_jdk_too_old_message",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/core_d_ownership.v",
+          "symbol": "server_jdk_too_old_message"
+        }
+      ]
+    },
+    {
+      "rust_id": "L636:missing_jdk_message",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/core_d_ownership.v",
+          "symbol": "missing_jdk_message"
+        }
+      ]
+    },
+    {
+      "rust_id": "L649:java_executable",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/core_d_ownership.v",
+          "symbol": "java_executable"
+        }
+      ]
+    },
+    {
+      "rust_id": "L655:pick_jdk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/core_d_ownership.v",
+          "symbol": "pick_jdk"
+        }
+      ]
+    },
+    {
+      "rust_id": "L667:project_java_version",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/core_d_ownership.v",
+          "symbol": "project_java_version"
+        }
+      ]
+    },
+    {
+      "rust_id": "L706:xml_value",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/core_d_ownership.v",
+          "symbol": "xml_value"
+        }
+      ]
+    },
+    {
+      "rust_id": "L714:parse_java_version",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/core_d_ownership.v",
+          "symbol": "parse_java_version"
+        }
+      ]
+    },
+    {
+      "rust_id": "L722:write_test_java",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "write_test_java"
+        }
+      ],
+      "notes": "Unix uses the exact executable shell fixture; Windows builds a native V fixture executable in the temporary JDK instead of requiring an unrelated Rust compiler."
+    },
+    {
+      "rust_id": "L757:java_runtime_accepts_a_jre_without_a_compiler",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_java_runtime_accepts_a_jre_without_a_compiler"
+        }
+      ]
+    },
+    {
+      "rust_id": "L766:test_jdk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "fixture_jdk"
+        }
+      ]
+    },
+    {
+      "rust_id": "L784:unmanaged_source_models_have_separate_jdtls_workspaces",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_unmanaged_source_models_have_separate_jdtls_workspaces"
+        }
+      ]
+    },
+    {
+      "rust_id": "L804:provisioning_runtime_preserves_implicit_project_jdk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_provisioning_runtime_preserves_implicit_project_jdk"
+        }
+      ]
+    },
+    {
+      "rust_id": "L849:jdtls_rejects_jre_for_auto_explicit_and_managed_runtimes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_jdtls_rejects_jre_for_auto_explicit_and_managed_runtimes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L885:implicit_compiler_default_matches_project_pick_with_duplicate_versions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_implicit_compiler_default_matches_project_pick_with_duplicate_versions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L902:release_versions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_release_versions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L911:issue_1668_unrunnable_jdk_does_not_hide_valid_runtimes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_issue_1668_unrunnable_jdk_does_not_hide_valid_runtimes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L938:unusable_server_jdks_are_skipped_or_reported_without_losing_the_selected_path",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_unusable_server_jdks_are_skipped_or_reported_without_losing_the_selected_path"
+        }
+      ]
+    },
+    {
+      "rust_id": "L979:a_java_that_ran_is_not_probed_again_while_unchanged",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_a_java_that_ran_is_not_probed_again_while_unchanged"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1006:a_jdk_8_slow_on_its_first_run_stays_the_java_8_runtime",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_a_jdk_8_slow_on_its_first_run_stays_the_java_8_runtime"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1026:slow_java_probe_does_not_hold_the_cache_lock",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_slow_java_probe_does_not_hold_the_cache_lock"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1052:only_excluded_jdks_change_the_generated_workspace",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_only_excluded_jdks_change_the_generated_workspace"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1082:jdtls_workspace_and_runtimes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_jdtls_workspace_and_runtimes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1176:jdtls_proxy_properties_respect_exact_user_overrides",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_jdtls_proxy_properties_respect_exact_user_overrides"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1205:a_jar_jdk_25_rejects_loads_and_the_users_value_wins",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_a_jar_jdk_25_rejects_loads_and_the_users_value_wins"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1224:jdtls_lombok_agent",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_jdtls_lombok_agent"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1281:jdtls_needs_a_new_enough_jdk_to_run",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_jdtls_needs_a_new_enough_jdk_to_run"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1315:issue_49_jdtls_needs_25_with_8_17_21_installed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_issue_49_jdtls_needs_25_with_8_17_21_installed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1339:issue_2227_a_project_java_home_too_old_for_the_server_is_replaced",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_issue_2227_a_project_java_home_too_old_for_the_server_is_replaced"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1398:missing_jdk_for_the_project_release",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_missing_jdk_for_the_project_release"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1409:downloaded_jdks_are_found",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_downloaded_jdks_are_found"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1430:jdks_added_by_hand_are_listed_until_removed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_jdks_added_by_hand_are_listed_until_removed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1450:jdtls_runs_on_the_chosen_server_jdk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_jdtls_runs_on_the_chosen_server_jdk"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1507:bundle_manifests_give_the_java_jdtls_needs",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_bundle_manifests_give_the_java_jdtls_needs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1539:picks_the_jdk_matching_the_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_picks_the_jdk_matching_the_project"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1554:project_java_versions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_project_java_versions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1585:kotlin_bridge_bundle",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "kotlin_bridge_bundle"
+        },
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "publish_bundle"
+        },
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "write_then_rename"
+        },
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "exact_bytes"
+        }
+      ],
+      "notes": "Shared native publication helpers preserve write-then-rename, exact-byte reuse and concurrent-winner recovery; the explicit cleanup flag retains Kotlin no-cleanup/warn-on-failure behavior versus the generic source cleanup/warn-only-when-unavailable behavior."
+    },
+    {
+      "rust_id": "L1610:embeds_both_runtime_targets_and_repairs_a_damaged_installation",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_embeds_both_runtime_targets_and_repairs_a_damaged_installation"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1628:usages_bundle",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "usages_bundle"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1638:jdbc_bridge_jar",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "jdbc_bridge_jar"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1648:junit_runner_jar",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "junit_runner_jar"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1662:java_build_jar",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "java_build_jar"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1668:java_build_version",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "java_build_version"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1693:junit_launcher",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "junit_launcher"
+        },
+        {
+          "file": "javasdk/paths_d_ownership.v",
+          "symbol": "file_name"
+        },
+        {
+          "file": "javasdk/paths_d_ownership.v",
+          "symbol": "parent_path"
+        },
+        {
+          "file": "javasdk/paths_d_ownership.v",
+          "symbol": "parent_for"
+        },
+        {
+          "file": "javasdk/paths_d_ownership.v",
+          "symbol": "path_join_for"
+        }
+      ],
+      "notes": "Native platform-explicit Path component/parent/filename helpers support source ancestor traversal and exact sibling repository layout; file_name and parent_path only select the host platform."
+    },
+    {
+      "rust_id": "L1729:finds_the_launcher_of_the_engine_version_in_maven_and_gradle_repositories",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_finds_the_launcher_of_the_engine_version_in_maven_and_gradle_repositories"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1756:jvm_inspect_bundle",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "jvm_inspect_bundle"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1766:install_bundle",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "install_bundle"
+        },
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "publish_bundle"
+        },
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "write_then_rename"
+        },
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "exact_bytes"
+        }
+      ],
+      "notes": "Shared native publication helpers preserve write-then-rename, exact-byte reuse and concurrent-winner recovery; the explicit cleanup flag retains Kotlin no-cleanup/warn-on-failure behavior versus the generic source cleanup/warn-only-when-unavailable behavior."
+    },
+    {
+      "rust_id": "L1795:clean_bundles",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "clean_bundles"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1828:cleans_old_bundles_and_abandoned_temporary_files_on_install_and_reuse",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_cleans_old_bundles_and_abandoned_temporary_files_on_install_and_reuse"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1850:jvm_inspect_bundle_installs_and_cleans_old_versions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_jvm_inspect_bundle_installs_and_cleans_old_versions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1863:installs_the_exact_bundle_and_reuses_it",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "test_installs_the_exact_bundle_and_reuses_it"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L14:Jdk",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "Jdk"
+        }
+      ]
+    },
+    {
+      "rust_id": "L46:JavaProbe",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "JavaProbe"
+        }
+      ]
+    },
+    {
+      "rust_id": "L54:JAVA_PROBES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "JavaProbes"
+        },
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "new_java"
+        }
+      ],
+      "notes": "Static scope is represented by an explicitly shared Arc application context with a dedicated capacity-one channel as the mutex; cache/root payload ownership transfers only while locked."
+    },
+    {
+      "rust_id": "L60:JAVA_PROBE_TIMEOUT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "java_probe_timeout"
+        }
+      ]
+    },
+    {
+      "rust_id": "L138:WINDOWS_VENDORS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "windows_vendors"
+        }
+      ]
+    },
+    {
+      "rust_id": "L142:EXTRA_ROOTS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "ExtraRoots"
+        },
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "new_java"
+        }
+      ],
+      "notes": "Static scope is represented by an explicitly shared Arc application context with a dedicated capacity-one channel as the mutex; cache/root payload ownership transfers only while locked."
+    },
+    {
+      "rust_id": "L153:ADDED",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "Added"
+        },
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "new_java"
+        }
+      ],
+      "notes": "Static scope is represented by an explicitly shared Arc application context with a dedicated capacity-one channel as the mutex; cache/root payload ownership transfers only while locked."
+    },
+    {
+      "rust_id": "L238:RESCAN_AFTER",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "rescan_after"
+        }
+      ]
+    },
+    {
+      "rust_id": "L240:Scan",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "Scan"
+        }
+      ]
+    },
+    {
+      "rust_id": "L245:JDKS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "State"
+        },
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "new_java"
+        }
+      ],
+      "notes": "Static scope is represented by an explicitly shared Arc application context with a dedicated capacity-one channel as the mutex; cache/root payload ownership transfers only while locked."
+    },
+    {
+      "rust_id": "L305:JDTLS_MIN_JAVA",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "jdtls_minimum_java"
+        }
+      ]
+    },
+    {
+      "rust_id": "L330:BUNDLE_JAVA",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "BundleJava"
+        },
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "new_java"
+        }
+      ],
+      "notes": "Static scope is represented by an explicitly shared Arc application context with a dedicated capacity-one channel as the mutex; cache/root payload ownership transfers only while locked."
+    },
+    {
+      "rust_id": "L446:METADATA_PROPERTY",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "metadata_property"
+        }
+      ]
+    },
+    {
+      "rust_id": "L454:ZIP64_LENIENCY",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "zip64_leniency"
+        }
+      ]
+    },
+    {
+      "rust_id": "L601:SERVER_JDK_SETTING",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "server_jdk_setting"
+        }
+      ]
+    },
+    {
+      "rust_id": "L732:BINARY",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/java_test.v",
+          "symbol": "write_test_java"
+        }
+      ],
+      "notes": "Windows test fixture lifetime is bounded to the temporary JDK directory; a native V fixture replaces the Rust-only process-wide compilation cache."
+    },
+    {
+      "rust_id": "L1659:JAVA_BUILD",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/bundles_d_ownership.v",
+          "symbol": "java_build"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1676:JunitLauncher",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "JunitLauncher"
+        },
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "JunitLauncherKind"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "zip::ZipArchive",
+      "reason": "The Rust zip 9.2.3 archive/deflate implementation is an external dependency, enabled with only the deflate feature.",
+      "behavior": "The pinned V distribution miniz codec provides stored/deflate/ZIP64 resources and full EOF/CRC-validated extraction. Effective-name decoding, Unicode Path override validation, raw-before-decoded lookup, duplicate replacement and UTF-8 manifest validation remain native V; reads have no arbitrary prefix bound.",
+      "targets": [
+        {
+          "file": "javasdk/archive_d_ownership.c.v",
+          "symbol": "NativeZip"
+        },
+        {
+          "file": "javasdk/archive_d_ownership.c.v",
+          "symbol": "NativeZip.drop"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_core::version_managers::installs(Java)",
+      "reason": "Version-manager registry traversal is in the unselected version_managers.rs module.",
+      "behavior": "Services.version_installs returns its ordered Java install directories; a missing adapter panics explicitly instead of representing no installed versions.",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "Services"
+        },
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "missing_version_installs"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::jdtls::script_for",
+      "reason": "Launcher executable and Scoop shim resolution belong to the unselected ide-sdk jdtls.rs sibling, distinct from the already ported LSP jdtls module.",
+      "behavior": "Services.script_for returns the resolved release launcher or none when it is not a supported launcher; a missing adapter fails explicitly. Parent-directory and bundle-version selection remain native here.",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "Services"
+        },
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "missing_script_for"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_core::proxy_settings::proxy().jvm_args()",
+      "reason": "The current application-wide proxy settings registry belongs to the unselected proxy_settings.rs sibling.",
+      "behavior": "Services.proxy_jvm_args returns the exact current JVM-property list; a missing adapter fails explicitly. Exact user-override recognition, ordering and idempotence remain native.",
+      "targets": [
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "Services"
+        },
+        {
+          "file": "javasdk/types_d_ownership.v",
+          "symbol": "missing_proxy"
+        }
+      ]
+    }
+  ],
+  "comment_ledger": "javasdk/source_comments.v"
+}

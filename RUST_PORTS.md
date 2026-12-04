@@ -42,6 +42,7 @@ the source being translated.
 | 28 | `crates/ide-build/src/compile/mod.rs` | 91,422 | 2,165 | `javacompile` |
 | 31 | `crates/ide-tools/src/lib.rs` | 87,914 | 1,981 | `toolsmanager` |
 | 33 | `crates/ide-agent/src/worktree.rs` | 87,285 | 1,947 | `agentworktree` |
+| 34 | `crates/ide-sdk/src/java.rs` | 87,182 | 1,870 | `javasdk` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
 | 39 | `sdk/rust/openidea-plugin/src/lib.rs` | 83,459 | 1,836 | `pluginsdk` |
 | 57 | `crates/ide-lsp/src/convert.rs` | 72,606 | 1,746 | `lspmanager` |
@@ -785,6 +786,35 @@ Imported services and supporting data are documented separately in
 translated ranked files. Native regression tests and ownership fixtures exercise
 the selected implementation and its dependency boundaries.
 
+## Java SDK discovery and configuration (rank 34)
+
+`javasdk` translates installed-JDK discovery, metadata-sensitive executable
+probes, cached scans, manually added and downloaded homes, server/project JDK
+selection, JDTLS configuration and manifest-derived Java requirements. Native
+selection preserves discovery order, duplicate-version choices, explicit user
+settings and isolation of runtimes downloaded only for language servers. JSON
+workspace hashes use sorted object keys and the pinned serde_json/zmij float
+spelling so source, output, library and Lombok changes retain their cache keys.
+
+All six bundled JARs are exact assets from the pinned upstream commit, with Git
+and SHA-256 identities recorded in `javasdk/assets/provenance.json`. Installation
+repairs damaged files, accepts concurrent publication only after exact-byte
+verification, and preserves unrelated bundles during cleanup. ZIP lookup keeps
+case-sensitive names, Unicode overrides, last-duplicate precedence and CRC
+validation; the pinned native miniz codec supplies stored/deflate and ZIP64.
+
+The inventory covers 87 source functions (54 production functions, 31 tests and
+two test helpers), 18 non-module declarations and 159 exact comments. Three
+genuine sibling imports remain explicit typed adapters: version-manager
+installations, JDTLS launcher resolution and proxy JVM arguments. Missing
+adapters fail with their dependency name. Native helpers supply the imported
+JDK-module check, Lombok recognition and JVM-option precedence without marking
+those sibling source files as completed. See [`javasdk/README.md`](javasdk/README.md).
+
+The shared `sdkdiscover` process adapter also distinguishes temporarily empty
+pipes from EOF. This lets completed probes return promptly while preserving
+buffered tails and output from descendants that inherited a pipe.
+
 ## Plugin SDK registration and exports (rank 39)
 
 `pluginsdk` translates the SDK entry point's lifecycle, registration, dispatch
@@ -837,11 +867,11 @@ not to the registered ownership-checked backend modules.
 The observed build, runtime and ownership results are recorded in
 [RUST_VALIDATION.md](RUST_VALIDATION.md).
 
-`rust_ports.json` contains 4,956 named functions: 4,827 bodies and 129 abstract trait
+`rust_ports.json` contains 5,043 named functions: 4,914 bodies and 129 abstract trait
 methods. It also records declarations, signatures, source locations, body
-hashes, embedded-test context, and all 8,096 comments. Every source function has
+hashes, embedded-test context, and all 8,255 comments. Every source function has
 one mapping in its module's `translation.json`, including the 12 explicitly
-excluded browser-only functions/tests. Thus 4,944 functions/signatures require
+excluded browser-only functions/tests. Thus 5,031 functions/signatures require
 native targets. Where V combines source helpers
 or changes a method name, the mapping identifies its actual native definitions
 and explains shared targets.

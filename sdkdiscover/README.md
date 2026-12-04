@@ -35,6 +35,9 @@ for host/project environments and process ownership. They collect stdout and
 stderr separately, prefer nonempty stdout, reject nonzero exit status, and kill
 and reap timed-out children. Ordinary version queries use four seconds; Conda's
 environment query uses twelve. No Rust subprocess or browser runtime is used.
+The pipe adapter distinguishes an empty live pipe from EOF, so completed probes
+return promptly while buffered output and writes from inherited child pipes are
+still collected. It uses `poll`/`FIONREAD` on Unix and `PeekNamedPipe` on Windows.
 The shared search path retains host/project, login, Windows user, conventional
 user, nvm, pyenv, mise/asdf and system entries in source order, removes duplicate
 and relative entries, and uses the source's numeric component version ordering.
@@ -88,6 +91,8 @@ python3 scripts/audit_rust_ports.py
 The native regressions retain the source's project/Pipenv/Hatch/pixi/Conda/Poetry/
 uv/Zig/.NET cases, plus subprocess timeout, stdout selection, exact argv, stable
 PHP sorting, ordered concurrent probes and Unicode lowercase expansion checks.
+Three pipe regressions cover prompt success and empty output, stderr selection,
+buffered tails, independent stdout/stderr closure, and inherited pipe writers.
 `windows_test.v` preserves the Windows SUBST-drive/junction cases and serializes
 mapping with a real OS file lock. Windows-only branches are not reported as
 executed on Linux. The external Java registry's mapped-drive contract is checked

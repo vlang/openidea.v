@@ -63,6 +63,7 @@ pub fn query_in(program_borrow &string, args []string, cwd_borrow &string, env m
 				stdout_closed = true
 			}
 		}
+		if !stdout_closed { stdout_closed = query_pipe_closed(child, .stdout) }
 		if !stderr_closed && child.is_pending(.stderr) {
 			if chunk := child.pipe_read(.stderr) {
 				errout.write_string(chunk)
@@ -70,6 +71,7 @@ pub fn query_in(program_borrow &string, args []string, cwd_borrow &string, env m
 				stderr_closed = true
 			}
 		}
+		if !stderr_closed { stderr_closed = query_pipe_closed(child, .stderr) }
 		if !exited && !child.is_alive() {
 			child.wait()
 			exited = true

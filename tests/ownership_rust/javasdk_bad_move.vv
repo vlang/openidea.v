@@ -1,0 +1,11 @@
+module main
+
+import javasdk
+
+fn consume(jdk javasdk.Jdk) { println(jdk.home) }
+
+fn main() {
+	jdk := javasdk.Jdk{major: 21, home: '/jdk21'.to_owned()}
+	consume(jdk)
+	println(jdk.home)
+}

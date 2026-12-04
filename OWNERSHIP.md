@@ -6,7 +6,7 @@ The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`
 `vfswatch`, `vcswrite`, `sdkhost`, `sdkdiscover`, `dbconn`, `jdtls`, `dbsql`,
 `gradlemodel`, `childprocess`, `languageregistry`, `runimport`, `toolregistry`,
 `gitcli`, `pluginsandbox`, `javacbuild`, `javacompile`, `toolsmanager`,
-`agentworktree`, and `pluginsdk` modules require
+`agentworktree`, `pluginsdk`, and `javasdk` modules require
 **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
@@ -501,6 +501,27 @@ on success, failure and timeout. Imported registry functions receive typed
 arguments and must return owned results. The positive fixture exercises
 borrowing and independent SDK clones; negative fixtures reject reuse of a
 transferred SDK and importing the module without ownership mode.
+
+## Java SDK registry ownership
+
+`javasdk.Java` retains an application-scoped `Arc` owner. Five capacity-one
+channels hold the source's independently locked probe, discovery, added-root,
+download-root and bundle caches. Cloning a handle retains shared state; returned
+JDK arrays and strings are independent owned snapshots. The process probe releases
+the cache lock before execution and reacquires it only to publish metadata and
+the result. Final destruction drains the owners before closing their channels.
+
+The JDTLS configuration method consumes optional project/server JDK snapshots
+and the optional Lombok path. Callers retaining those values pass clones;
+ordinary path and configuration inputs use immutable borrows. Native ZIP owners
+close their archive and file exactly once, including failed name decoding and
+manifest reads. The embedded JAR assets are immutable and copied only when
+published to the application data directory.
+
+The positive fixture exercises retained registry handles and explicit JDK
+cloning. The negatives require a moved `jdk.home` diagnostic and rejection of a
+build without ownership. Production builds also retain private generic payload
+destructors with `-no-skip-unused`. See [`javasdk/README.md`](javasdk/README.md).
 
 ## Plugin SDK component ownership
 

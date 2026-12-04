@@ -1,0 +1,18 @@
+module main
+
+import javasdk
+
+fn consume(jdk javasdk.Jdk) { assert jdk.major == 21 }
+
+fn main() {
+	jdk := javasdk.Jdk{major: 21, home: '/jdk21'.to_owned()}
+	consume(jdk.clone())
+	assert jdk.home == '/jdk21'
+	mut owner := javasdk.new_java(javasdk.Services{})
+	defer { owner.drop() }
+	mut peer := owner.clone()
+	defer { peer.drop() }
+	path := '/managed/jdks'
+	owner.add_jdk_root(&path)
+	assert peer.is_downloaded('/managed/jdks/jdk21'.to_owned())
+}

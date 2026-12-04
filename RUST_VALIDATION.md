@@ -1201,3 +1201,58 @@ The registered evidence is `bin/rust_ports/all_pluginsdk_results.json` and its
 per-check logs. Native dispatch is validated; actual WebAssembly component
 emission and production host/language adapters remain external integration
 work, as described in [`pluginsdk/README.md`](pluginsdk/README.md).
+
+## Rank 34 — Java SDK discovery and JDTLS configuration
+
+All nine `javasdk` registered checks passed on Linux with the same unmodified
+V compiler at `675daad7e308485b49b6dee6b499df8dc628dcc0`. The complete native
+build, smoke executable, 41-test executable, positive ownership build/run and
+both intended negative diagnostics passed with
+`-ownership -no-skip-unused -nocache -cc gcc -no-parallel`. The negative fixtures
+reject a moved `jdk.home` and a build without ownership; no unrelated compiler
+error is accepted as evidence.
+
+The 41 tests include all 31 embedded source tests and ten native regressions.
+They exercise discovery and scan invalidation, JRE/full-JDK selection, slow and
+concurrent executable probes, metadata nanoseconds and permission changes,
+JDTLS runtime isolation and configuration, bundle installation/repair/cleanup,
+all six embedded assets, JUnit lookup, ZIP64/name/CRC behavior, component-aware
+Windows path helpers, UTF-8 and the pinned serde_json/zmij workspace hashes.
+Repeated serialization also verifies that borrowed JSON inputs stay intact.
+
+The final AddressSanitizer build ran all 41 tests with `-gc none`,
+`-cflags '-fsanitize=address -fno-omit-frame-pointer -g'`,
+`-ldflags '-fsanitize=address'`, `-d javasdk_trace` and `-keepc`.
+Execution used `ASAN_OPTIONS=detect_leaks=0:halt_on_error=1` with `LD_PRELOAD`
+unset and exited zero without sanitizer or allocator diagnostics. Its only
+application warning is intentional: a failure-path fixture supplies a regular
+file where a bundle installation directory is required. A compiler warning on
+the canonical serializer's sum-type map access remains: every accessed key is
+collected from that same map, and direct borrowing preserves ownership.
+
+The shared SDK process adapter was corrected because completed children could
+otherwise wait until their query deadline after empty pipes reached EOF. Its
+full `sdkdiscover` gate passed all 13 checks. Three additional pipe tests verify
+prompt empty/successful output, stderr selection, buffered tails, independently
+closed streams and descendants holding inherited pipe writers. Those three
+tests also passed a separate AddressSanitizer run without diagnostics.
+
+Source accounting verifies 87 functions (54 production, 31 tests and two test
+helpers), 18 non-module declarations and all 159 exact comments. The source
+audit reports zero errors. Asset verification independently checks all six JAR
+Git blob/SHA-256 identities, ZIP CRCs and Java-build fingerprint
+`92cc5db683b0c231`. Formatting and mapping freshness pass.
+
+```sh
+python3 scripts/generate_javasdk_mapping.py --check
+python3 javasdk/assets/verify_assets.py
+python3 scripts/audit_rust_ports.py
+python3 scripts/check_rust_ports.py --v /path/to/v \
+  --vflags='-cc gcc -no-parallel' --mode all --modules javasdk sdkdiscover
+```
+
+Registered evidence is retained in `bin/rust_ports/all_javasdk_results.json`
+and `bin/rust_ports/all_sdkdiscover_results.json` with per-check logs. Windows
+path algorithms are exercised on Linux; Windows/macOS process and filesystem
+execution is not claimed. Genuine launcher, proxy and version-manager imports
+remain the typed contracts documented in [`javasdk/README.md`](javasdk/README.md).

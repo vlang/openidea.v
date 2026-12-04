@@ -51,6 +51,7 @@ SOURCES = (
     ("javacompile", 28, "crates/ide-build/src/compile/mod.rs", "reference/ide_build_compile_mod.rs"),
     ("toolsmanager", 31, "crates/ide-tools/src/lib.rs", "reference/ide_tools_lib.rs"),
     ("agentworktree", 33, "crates/ide-agent/src/worktree.rs", "reference/ide_agent_worktree.rs"),
+    ("javasdk", 34, "crates/ide-sdk/src/java.rs", "reference/ide_sdk_java.rs"),
     ("dbsql", 36, "crates/ide-db/src/sql.rs", "reference/ide_db_sql.rs"),
     ("pluginsdk", 39, "sdk/rust/openidea-plugin/src/lib.rs", "reference/openidea_plugin_lib.rs"),
     ("lspconvert", 57, "crates/ide-lsp/src/convert.rs", "reference/ide_lsp_convert.rs"),
