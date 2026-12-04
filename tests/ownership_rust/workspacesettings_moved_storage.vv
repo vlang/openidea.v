@@ -1,0 +1,14 @@
+module main
+
+import workspacesettings
+import os
+
+fn main() {
+	directory := os.temp_dir()
+	mut owner := workspacesettings.load(&directory, none)
+	defer { owner.drop() }
+	path := os.join_path(directory, 'must-not-run-workspacesettings.json')
+	storage := {'templates': '[]'.to_owned()}
+	owner.export_bundle(&path, storage) or { panic(err) }
+	println(storage)
+}

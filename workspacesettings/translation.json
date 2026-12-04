@@ -1,0 +1,1068 @@
+{
+  "source": "crates/ide-workspace/src/settings.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_sha256": "60bc7f8dd3e658b229e9c897b21326ba138e8d9a9c4059083296f65380403119",
+  "source_counts": {
+    "functions": 68,
+    "function_bodies": 68,
+    "abstract_functions": 0,
+    "test_functions": 31,
+    "production_functions": 37,
+    "nested_functions": 0,
+    "comments": 108,
+    "declarations": {
+      "const": 13,
+      "enum": 1,
+      "mod": 1,
+      "struct": 3
+    }
+  },
+  "ownership": "Requires v -ownership. A shared Arc and capacity-one ownership channel protect effective typed settings. Settings/JSON snapshots clone explicitly; writes consume their JSON/storage inputs; native file/archive resources have bounded lifetime. coresettings supplies the already translated default and strict serde contracts.",
+  "functions": [
+    {
+      "rust_id": "L14:ui_locale_for",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "ui_locale_for"
+        },
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "rust_trim"
+        }
+      ],
+      "notes": "rust_trim is the same Unicode White_Space primitive used for the source plugin-id trim; locale policy stays in ui_locale_for."
+    },
+    {
+      "rust_id": "L25:initialize_global_locale",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "initialize_global_locale"
+        },
+        {
+          "file": "workspacesettings/io_d_ownership.c.v",
+          "symbol": "path_exists"
+        },
+        {
+          "file": "workspacesettings/io_d_ownership.c.v",
+          "symbol": "write_atomic"
+        }
+      ],
+      "notes": "write_atomic shares only native filesystem resource mechanics. Its no_clobber branch preserves NamedTempFile publication and skips the regular VFS replacement policy."
+    },
+    {
+      "rust_id": "L84:user_only_setting",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "user_only_setting"
+        }
+      ]
+    },
+    {
+      "rust_id": "L97:restrict_project_layer",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "restrict_project_layer"
+        },
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "changed_json"
+        },
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "json_at"
+        }
+      ]
+    },
+    {
+      "rust_id": "L132:defaults_json",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "defaults_json"
+        }
+      ]
+    },
+    {
+      "rust_id": "L136:deep_merge",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "deep_merge"
+        }
+      ]
+    },
+    {
+      "rust_id": "L152:parse_layer",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/document_d_ownership.v",
+          "symbol": "parse_layer"
+        },
+        {
+          "file": "workspacesettings/document_d_ownership.v",
+          "symbol": "toml_json"
+        }
+      ]
+    },
+    {
+      "rust_id": "L160:normalize_navigation_bar",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "normalize_navigation_bar"
+        }
+      ]
+    },
+    {
+      "rust_id": "L180:read_layer",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "read_layer"
+        }
+      ]
+    },
+    {
+      "rust_id": "L200:removed_theme_in",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "removed_theme_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L212:try_merge",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "try_merge"
+        }
+      ]
+    },
+    {
+      "rust_id": "L232:json_to_toml",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/document_d_ownership.v",
+          "symbol": "json_to_toml"
+        }
+      ]
+    },
+    {
+      "rust_id": "L262:set_in_document",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/document_d_ownership.v",
+          "symbol": "set_in_document"
+        },
+        {
+          "file": "workspacesettings/document_d_ownership.v",
+          "symbol": "document_nodes"
+        },
+        {
+          "file": "workspacesettings/document_d_ownership.v",
+          "symbol": "value_end"
+        },
+        {
+          "file": "workspacesettings/document_d_ownership.v",
+          "symbol": "key_parts"
+        },
+        {
+          "file": "workspacesettings/document_d_ownership.v",
+          "symbol": "inline_nodes"
+        },
+        {
+          "file": "workspacesettings/document_d_ownership.v",
+          "symbol": "edit_inline"
+        },
+        {
+          "file": "workspacesettings/document_d_ownership.v",
+          "symbol": "replace_span"
+        },
+        {
+          "file": "workspacesettings/document_d_ownership.v",
+          "symbol": "table_body"
+        }
+      ],
+      "notes": "Native TOML span editor preserves untouched bytes and replaces scalar/inline values in place, including quoted/dotted keys and multiline values. Native V TOML parsing validates complete layers."
+    },
+    {
+      "rust_id": "L304:load",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "load"
+        },
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "load_with_services"
+        },
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "StoreState"
+        },
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.clone"
+        },
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.drop"
+        }
+      ]
+    },
+    {
+      "rust_id": "L315:for_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.for_project"
+        }
+      ]
+    },
+    {
+      "rust_id": "L319:file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.file"
+        }
+      ],
+      "notes": "Returns an explicitly owned path snapshot so a borrow cannot outlive its shared store owner."
+    },
+    {
+      "rust_id": "L326:layers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.layers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L336:named_removed_theme",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.named_removed_theme"
+        }
+      ]
+    },
+    {
+      "rust_id": "L340:compute",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.compute"
+        }
+      ],
+      "notes": "Selected merge/restriction algorithm is native; genuine sibling Workspace::load/is_container conversion is the typed Services.workspace import."
+    },
+    {
+      "rust_id": "L364:effective",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.effective"
+        }
+      ]
+    },
+    {
+      "rust_id": "L369:read_effective",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.read_effective"
+        }
+      ],
+      "notes": "Callback borrows settings under the shared synchronization cell. It must return an owned value rather than exporting a borrow past the callback/lock."
+    },
+    {
+      "rust_id": "L374:layer",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.layer"
+        }
+      ]
+    },
+    {
+      "rust_id": "L392:set",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.set"
+        }
+      ]
+    },
+    {
+      "rust_id": "L403:set_map_entry",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.set_map_entry"
+        }
+      ]
+    },
+    {
+      "rust_id": "L419:set_segments",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.set_segments"
+        },
+        {
+          "file": "workspacesettings/io_d_ownership.c.v",
+          "symbol": "write_atomic"
+        }
+      ],
+      "notes": "write_atomic is the supporting native ide_vfs::write_atomic import; this selected function retains key validation, full-stack validation, document edits and reload."
+    },
+    {
+      "rust_id": "L481:global_layer",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.global_layer"
+        }
+      ]
+    },
+    {
+      "rust_id": "L494:apply_global_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.apply_global_changes"
+        },
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "GlobalChange"
+        },
+        {
+          "file": "workspacesettings/io_d_ownership.c.v",
+          "symbol": "write_atomic"
+        }
+      ],
+      "notes": "write_atomic is shared with ordinary settings persistence; this selected function retains ordered batch edits, validation-only mode and one publication."
+    },
+    {
+      "rust_id": "L526:reload",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.reload"
+        }
+      ]
+    },
+    {
+      "rust_id": "L535:export_bundle",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.export_bundle"
+        },
+        {
+          "file": "workspacesettings/document_d_ownership.v",
+          "symbol": "pretty_json"
+        },
+        {
+          "file": "workspacesettings/io_d_ownership.c.v",
+          "symbol": "write_atomic"
+        }
+      ],
+      "notes": "write_atomic is shared native filesystem publication; export retains source TOML verbatim and serializes the complete typed bundle locally."
+    },
+    {
+      "rust_id": "L549:import_bundle",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore.import_bundle"
+        },
+        {
+          "file": "workspacesettings/document_d_ownership.v",
+          "symbol": "decode_bundle"
+        },
+        {
+          "file": "workspacesettings/io_d_ownership.c.v",
+          "symbol": "write_atomic"
+        }
+      ],
+      "notes": "write_atomic is shared native filesystem publication; import retains independent strict bundle decoding, source-version/type checks and prewrite validation."
+    },
+    {
+      "rust_id": "L603:read_jetbrains_settings",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "read_jetbrains_settings"
+        }
+      ]
+    },
+    {
+      "rust_id": "L612:is_mapped_jetbrains_file",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "is_mapped_jetbrains_file"
+        }
+      ]
+    },
+    {
+      "rust_id": "L633:read_jetbrains_folder",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "read_jetbrains_folder"
+        },
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "real_dir"
+        },
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "real_file"
+        },
+        {
+          "file": "workspacesettings/io_d_ownership.c.v",
+          "symbol": "bounded_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L687:jetbrains_plugins_dir",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "jetbrains_plugins_dir"
+        }
+      ]
+    },
+    {
+      "rust_id": "L709:installed_plugin_ids",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "installed_plugin_ids"
+        },
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "jar_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L746:plugin_id",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "plugin_id"
+        },
+        {
+          "file": "workspacesettings/archive_d_ownership.c.v",
+          "symbol": "NativeZip.open_entry"
+        },
+        {
+          "file": "workspacesettings/io_d_ownership.c.v",
+          "symbol": "NativeZip.read_prefix"
+        },
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "rust_trim"
+        }
+      ],
+      "notes": "NativeZip.read_prefix shares the source Take(4 MiB) stream contract with settings archives. rust_trim shares Rust Unicode whitespace with ui_locale_for; comment stripping and id/name fallback stay here."
+    },
+    {
+      "rust_id": "L763:read_jetbrains_archive",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "read_jetbrains_archive"
+        },
+        {
+          "file": "workspacesettings/archive_d_ownership.c.v",
+          "symbol": "open_zip"
+        },
+        {
+          "file": "workspacesettings/io_d_ownership.c.v",
+          "symbol": "NativeZip.read_prefix"
+        },
+        {
+          "file": "workspacesettings/zip_names_d_ownership.v",
+          "symbol": "zip_effective_name"
+        },
+        {
+          "file": "workspacesettings/zip_names_d_ownership.v",
+          "symbol": "zip_decode_name"
+        }
+      ],
+      "notes": "NativeZip.read_prefix is shared with plugin_id because both source sites apply the same Take(4 MiB) UTF-8 stream contract; archive marker/selection policy stays here."
+    },
+    {
+      "rust_id": "L807:initializes_global_locale_once",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_initializes_global_locale_once"
+        }
+      ]
+    },
+    {
+      "rust_id": "L820:applies_several_global_changes_keeping_comments",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_applies_several_global_changes_keeping_comments"
+        }
+      ]
+    },
+    {
+      "rust_id": "L845:maps_os_languages_to_ui_locales",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_maps_os_languages_to_ui_locales"
+        }
+      ]
+    },
+    {
+      "rust_id": "L863:removed_theme_named_in_a_settings_file_is_reported_for_the_notice",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_removed_theme_named_in_a_settings_file_is_reported_for_the_notice"
+        }
+      ]
+    },
+    {
+      "rust_id": "L887:compose_file_choices_are_project_settings_and_survive_reload",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_compose_file_choices_are_project_settings_and_survive_reload"
+        }
+      ]
+    },
+    {
+      "rust_id": "L903:custom_color_schemes_are_user_settings_and_survive_reload",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_custom_color_schemes_are_user_settings_and_survive_reload"
+        }
+      ]
+    },
+    {
+      "rust_id": "L935:the_interpreter_list_and_its_view_options_are_user_settings",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_the_interpreter_list_and_its_view_options_are_user_settings"
+        }
+      ]
+    },
+    {
+      "rust_id": "L967:layering_and_fallback",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_layering_and_fallback"
+        }
+      ]
+    },
+    {
+      "rust_id": "L999:map_entry_named_by_a_path_is_written_under_its_table",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_map_entry_named_by_a_path_is_written_under_its_table"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1030:an_encoding_mapping_that_is_not_a_label_does_not_drop_the_project_settings",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_an_encoding_mapping_that_is_not_a_label_does_not_drop_the_project_settings"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1045:set_console_log_colors",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_set_console_log_colors"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1061:set_preserves_comments_and_validates",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_set_preserves_comments_and_validates"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1163:unset_settings_keep_their_defaults_json_shape",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_unset_settings_keep_their_defaults_json_shape"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1200:tri_state_commit_setting_writes_and_clears",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_tri_state_commit_setting_writes_and_clears"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1243:commit_inclusion_options_persist",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_commit_inclusion_options_persist"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1257:inspection_profiles_live_in_their_layers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_inspection_profiles_live_in_their_layers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1275:settings_bundle_round_trips_and_rejects_invalid_files",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_settings_bundle_round_trips_and_rejects_invalid_files"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1303:reads_jetbrains_settings_archives",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_reads_jetbrains_settings_archives"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1359:reads_a_jetbrains_ides_own_settings_folder_like_an_exported_archive",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_reads_a_jetbrains_ides_own_settings_folder_like_an_exported_archive"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1438:jetbrains_folder_does_not_follow_symlinks",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_jetbrains_folder_does_not_follow_symlinks"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1473:finds_the_plugins_of_a_jetbrains_settings_folder",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_finds_the_plugins_of_a_jetbrains_settings_folder"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1498:jetbrains_folder_and_archive_bound_mapped_template_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_jetbrains_folder_and_archive_bound_mapped_template_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1523:main_toolbar_can_be_set_and_reset",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_main_toolbar_can_be_set_and_reset"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1541:toolbar_and_status_bar_are_shown_until_hidden",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_toolbar_and_status_bar_are_shown_until_hidden"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1556:legacy_navigation_bar_boolean_migrates_to_the_three_state_key",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_legacy_navigation_bar_boolean_migrates_to_the_three_state_key"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1589:navigation_bar_layers_migrate_without_rewriting_other_settings",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_navigation_bar_layers_migrate_without_rewriting_other_settings"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1632:mcp_server_is_default_off_and_cannot_be_enabled_by_a_project",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_mcp_server_is_default_off_and_cannot_be_enabled_by_a_project"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1665:a_project_file_can_only_add_to_the_agent_policy",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_a_project_file_can_only_add_to_the_agent_policy"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1724:new_task_approvals_are_a_user_setting",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_new_task_approvals_are_a_user_setting"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1742:system_notifications_are_a_user_setting",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_system_notifications_are_a_user_setting"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1760:session_recovery_policies_are_user_settings",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/runtime_test.v",
+          "symbol": "test_session_recovery_policies_are_user_settings"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L11:UI_LOCALES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "ui_locales"
+        }
+      ]
+    },
+    {
+      "rust_id": "L51:PROJECT_FILE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "project_file"
+        }
+      ]
+    },
+    {
+      "rust_id": "L53:SettingsStore",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsStore"
+        }
+      ]
+    },
+    {
+      "rust_id": "L61:SettingsScope",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsScope"
+        }
+      ]
+    },
+    {
+      "rust_id": "L69:USER_ONLY",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "user_only"
+        }
+      ]
+    },
+    {
+      "rust_id": "L201:KEYS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "removed_theme_in"
+        }
+      ]
+    },
+    {
+      "rust_id": "L570:JetBrainsSettings",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "JetBrainsSettings"
+        }
+      ]
+    },
+    {
+      "rust_id": "L578:JETBRAINS_MARKER",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "jetbrains_marker"
+        }
+      ]
+    },
+    {
+      "rust_id": "L579:JETBRAINS_OPTIONS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "jetbrains_options"
+        }
+      ]
+    },
+    {
+      "rust_id": "L592:JETBRAINS_READ_DIRS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "jetbrains_read_dirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L599:JETBRAINS_MAX_TEXT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "jetbrains_max_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L608:JETBRAINS_PLUGIN_LISTS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "jetbrains_plugin_lists"
+        }
+      ]
+    },
+    {
+      "rust_id": "L610:JETBRAINS_MAX_PLUGINS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "jetbrains_max_plugins"
+        }
+      ]
+    },
+    {
+      "rust_id": "L621:JETBRAINS_LISTED_DIRS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/jetbrains_d_ownership.v",
+          "symbol": "jetbrains_listed_dirs"
+        }
+      ]
+    },
+    {
+      "rust_id": "L788:BUNDLE_FORMAT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "bundle_format"
+        }
+      ]
+    },
+    {
+      "rust_id": "L789:BUNDLE_VERSION",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "bundle_version"
+        }
+      ]
+    },
+    {
+      "rust_id": "L792:SettingsBundle",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "SettingsBundle"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "crate::workspace::Workspace::{load,is_container}",
+      "reason": "Container discovery and workspace document resolution live in the unselected workspace.rs sibling.",
+      "behavior": "Services.workspace returns an optional resolved WorkspaceContainer with name and IPC project paths; errors are ignored exactly as the source if-let Ok pattern. Missing integration returns an explicit dependency error, not a fabricated workspace.",
+      "targets": [
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "Services"
+        },
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "WorkspaceLookup"
+        },
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "WorkspaceContainer"
+        },
+        {
+          "file": "workspacesettings/settings_d_ownership.v",
+          "symbol": "missing_workspace"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "zip::ZipArchive",
+      "reason": "ZIP container and deflate decoding are an external Rust crate.",
+      "behavior": "Reuses the existing javasdk/miniz native resource boundary and matching ZIP effective-name decoding. Only archive bytes/OS I/O cross C; native V selects files, bounds text to 4 MiB, validates UTF-8 and implements plugin discovery.",
+      "targets": [
+        {
+          "file": "workspacesettings/archive_d_ownership.c.v",
+          "symbol": "NativeZip"
+        },
+        {
+          "file": "workspacesettings/archive_d_ownership.c.v",
+          "symbol": "NativeZip.drop"
+        }
+      ]
+    }
+  ],
+  "comment_ledger": "workspacesettings/source_comments.v"
+}

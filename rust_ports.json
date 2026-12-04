@@ -176848,6 +176848,2402 @@
       ]
     },
     {
+      "module": "workspacesettings",
+      "rank": 35,
+      "source": "crates/ide-workspace/src/settings.rs",
+      "snapshot": "reference/ide_workspace_settings.rs",
+      "bytes": 85061,
+      "lines": 1789,
+      "sha256": "60bc7f8dd3e658b229e9c897b21326ba138e8d9a9c4059083296f65380403119",
+      "summary": {
+        "functions": 68,
+        "function_bodies": 68,
+        "abstract_functions": 0,
+        "test_functions": 31,
+        "production_functions": 37,
+        "nested_functions": 0,
+        "comments": 108,
+        "declarations": {
+          "const": 13,
+          "enum": 1,
+          "mod": 1,
+          "struct": 3
+        }
+      },
+      "functions": [
+        {
+          "id": "L14:ui_locale_for",
+          "name": "ui_locale_for",
+          "line": 14,
+          "end_line": 22,
+          "has_body": true,
+          "signature": "pub fn ui_locale_for(language: &str) -> &'static str",
+          "body_sha256": "992a7c2ea9dea9d50449889bdfc1d8fe031956fbb948387458598961ad55f443",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "ui_locale_for",
+          "is_test": false
+        },
+        {
+          "id": "L25:initialize_global_locale",
+          "name": "initialize_global_locale",
+          "line": 25,
+          "end_line": 43,
+          "has_body": true,
+          "signature": "pub fn initialize_global_locale(config_dir: &Path, system_language: impl FnOnce() -> Option<String>) -> io::Result<()>",
+          "body_sha256": "c8156bb7649a1bb27bc64d665fbd80168119b29e3620c714e558577a27545182",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "initialize_global_locale",
+          "is_test": false
+        },
+        {
+          "id": "L84:user_only_setting",
+          "name": "user_only_setting",
+          "line": 84,
+          "end_line": 93,
+          "has_body": true,
+          "signature": "fn user_only_setting(key: &str, value: &Json) -> Option<String>",
+          "body_sha256": "fb054987b51283103ddd5aa352503faa47d7ccbcd206621d6f5732cccd9369d0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "user_only_setting",
+          "is_test": false
+        },
+        {
+          "id": "L97:restrict_project_layer",
+          "name": "restrict_project_layer",
+          "line": 97,
+          "end_line": 130,
+          "has_body": true,
+          "signature": "fn restrict_project_layer(below: &Json, layer: &mut Json)",
+          "body_sha256": "9f2f30d152dc001056f4c903a9c7c951c597f2a94dfb94b3e3087d70cef97e82",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "restrict_project_layer",
+          "is_test": false
+        },
+        {
+          "id": "L132:defaults_json",
+          "name": "defaults_json",
+          "line": 132,
+          "end_line": 134,
+          "has_body": true,
+          "signature": "fn defaults_json() -> Json",
+          "body_sha256": "7a9056639d6e8ddb83697f3e343f4a190fafb41f0957978e131dca3a05621c36",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "defaults_json",
+          "is_test": false
+        },
+        {
+          "id": "L136:deep_merge",
+          "name": "deep_merge",
+          "line": 136,
+          "end_line": 150,
+          "has_body": true,
+          "signature": "fn deep_merge(base: &mut Json, layer: Json)",
+          "body_sha256": "ff73752fa0fb1e8665725f4c2108bb4d11920a574be54533cca899839b691fa8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "deep_merge",
+          "is_test": false
+        },
+        {
+          "id": "L152:parse_layer",
+          "name": "parse_layer",
+          "line": 152,
+          "end_line": 155,
+          "has_body": true,
+          "signature": "fn parse_layer(text: &str) -> Result<Json, String>",
+          "body_sha256": "b36299b4031ef10689d3aaebb3ec20815d1445b8705094083e2af7e9abf6ac08",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_layer",
+          "is_test": false
+        },
+        {
+          "id": "L160:normalize_navigation_bar",
+          "name": "normalize_navigation_bar",
+          "line": 160,
+          "end_line": 177,
+          "has_body": true,
+          "signature": "fn normalize_navigation_bar(mut layer: Json) -> Json",
+          "body_sha256": "b8cefd40c9af1d7799dda6248c7976faf48b28cfa960a384fb3e7362a24d70a2",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "normalize_navigation_bar",
+          "is_test": false
+        },
+        {
+          "id": "L180:read_layer",
+          "name": "read_layer",
+          "line": 180,
+          "end_line": 196,
+          "has_body": true,
+          "signature": "fn read_layer(file: &Path) -> Option<Json>",
+          "body_sha256": "e75269986224be5e8c130d899f94418d5ce5b9c7ba5b0a6fdf7d770a863ca9ab",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "read_layer",
+          "is_test": false
+        },
+        {
+          "id": "L200:removed_theme_in",
+          "name": "removed_theme_in",
+          "line": 200,
+          "end_line": 209,
+          "has_body": true,
+          "signature": "fn removed_theme_in(file: &Path) -> Option<String>",
+          "body_sha256": "4d88ea143710688783c20d817411072e4c3e2ef8528eaecd5c950ca009a23925",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "removed_theme_in",
+          "is_test": false
+        },
+        {
+          "id": "L212:try_merge",
+          "name": "try_merge",
+          "line": 212,
+          "end_line": 230,
+          "has_body": true,
+          "signature": "fn try_merge(merged: &mut Json, layer: Json) -> Result<(), String>",
+          "body_sha256": "ca11786e3a637eeab3d555a4249b43e922cf1afe4af7a668c2357947a83ad831",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "try_merge",
+          "is_test": false
+        },
+        {
+          "id": "L232:json_to_toml",
+          "name": "json_to_toml",
+          "line": 232,
+          "end_line": 257,
+          "has_body": true,
+          "signature": "fn json_to_toml(value: &Json) -> IdeResult<toml_edit::Value>",
+          "body_sha256": "2bdb44e1accf7e11e4d144b28fbbacb08ad4ee2bea4c3801c3133d2b45b94af7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "json_to_toml",
+          "is_test": false
+        },
+        {
+          "id": "L262:set_in_document",
+          "name": "set_in_document",
+          "line": 262,
+          "end_line": 301,
+          "has_body": true,
+          "signature": "fn set_in_document(doc: &mut DocumentMut, segments: &[&str], value: Option<toml_edit::Value>, map_entry: bool)",
+          "body_sha256": "2a4130e021020f60f0936bb8fb63eb83aa866cb8b7e09ae553822bd52c39feee",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "set_in_document",
+          "is_test": false
+        },
+        {
+          "id": "L304:load",
+          "name": "load",
+          "line": 304,
+          "end_line": 312,
+          "has_body": true,
+          "signature": "pub fn load(config_dir: &Path, project_root: Option<&Path>) -> Self",
+          "body_sha256": "edcb2f799edf35c17d5750de410f98f95a00fd9877348ad3b31811df34f6e7e7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingsStore",
+              "line": 303,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingsStore::load",
+          "is_test": false
+        },
+        {
+          "id": "L315:for_project",
+          "name": "for_project",
+          "line": 315,
+          "end_line": 317,
+          "has_body": true,
+          "signature": "pub fn for_project(&self, root: &Path) -> Self",
+          "body_sha256": "57153c2600b1164f9ab4abff355b32f1fc9cb8f9bfb9315a4943936bad7b12fc",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingsStore",
+              "line": 303,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingsStore::for_project",
+          "is_test": false
+        },
+        {
+          "id": "L319:file",
+          "name": "file",
+          "line": 319,
+          "end_line": 324,
+          "has_body": true,
+          "signature": "pub fn file(&self, scope: SettingsScope) -> Option<&Path>",
+          "body_sha256": "a15426237332b4e56ae62effbff25c190a87c9929a445cb1cfea8499826c13ce",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingsStore",
+              "line": 303,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingsStore::file",
+          "is_test": false
+        },
+        {
+          "id": "L326:layers",
+          "name": "layers",
+          "line": 326,
+          "end_line": 331,
+          "has_body": true,
+          "signature": "fn layers(&self) -> Vec<(SettingsScope, PathBuf)>",
+          "body_sha256": "ce21d44009ce3c04db8557ed91e7717c5f5fb3af937dd7a59aee8f32501d8844",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingsStore",
+              "line": 303,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingsStore::layers",
+          "is_test": false
+        },
+        {
+          "id": "L336:named_removed_theme",
+          "name": "named_removed_theme",
+          "line": 336,
+          "end_line": 338,
+          "has_body": true,
+          "signature": "pub fn named_removed_theme(&self) -> Option<String>",
+          "body_sha256": "d87b7dc63e903c08ae4b2cbeca01b03af5811a02a8df06abd83dd91c890237bc",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingsStore",
+              "line": 303,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingsStore::named_removed_theme",
+          "is_test": false
+        },
+        {
+          "id": "L340:compute",
+          "name": "compute",
+          "line": 340,
+          "end_line": 361,
+          "has_body": true,
+          "signature": "fn compute(&self) -> Settings",
+          "body_sha256": "47a90ddea0f8b99fe775a46bee866acc5deefeb9b23018c31cabae144d6cd31a",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingsStore",
+              "line": 303,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingsStore::compute",
+          "is_test": false
+        },
+        {
+          "id": "L364:effective",
+          "name": "effective",
+          "line": 364,
+          "end_line": 366,
+          "has_body": true,
+          "signature": "pub fn effective(&self) -> Settings",
+          "body_sha256": "1e9b3942fc649a5f242648905b4b4ed798f6ff1899467d346481cdbdb27fce6c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingsStore",
+              "line": 303,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingsStore::effective",
+          "is_test": false
+        },
+        {
+          "id": "L369:read_effective",
+          "name": "read_effective",
+          "line": 369,
+          "end_line": 371,
+          "has_body": true,
+          "signature": "pub fn read_effective<T>(&self, read: impl FnOnce(&Settings) -> T) -> T",
+          "body_sha256": "8fc50ca3162a2e010da5ff49d9f77e3eecc3cefa1b72ccd804ac4d19a3ded1b1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingsStore",
+              "line": 303,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingsStore::read_effective",
+          "is_test": false
+        },
+        {
+          "id": "L374:layer",
+          "name": "layer",
+          "line": 374,
+          "end_line": 387,
+          "has_body": true,
+          "signature": "pub fn layer(&self, scope: SettingsScope) -> Settings",
+          "body_sha256": "ca01091bf99049e1f564a436d9492d0c7810b60e1e168988b96905e53d557126",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingsStore",
+              "line": 303,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingsStore::layer",
+          "is_test": false
+        },
+        {
+          "id": "L392:set",
+          "name": "set",
+          "line": 392,
+          "end_line": 399,
+          "has_body": true,
+          "signature": "pub fn set(&self, scope: SettingsScope, key: &str, value: serde_json::Value) -> IdeResult<Settings>",
+          "body_sha256": "e2f073615de6db424713c10b0c2574846c83f51c6940896b612d2177fba7a821",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingsStore",
+              "line": 303,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingsStore::set",
+          "is_test": false
+        },
+        {
+          "id": "L403:set_map_entry",
+          "name": "set_map_entry",
+          "line": 403,
+          "end_line": 417,
+          "has_body": true,
+          "signature": "pub fn set_map_entry(\n        &self,\n        scope: SettingsScope,\n        map: &str,\n        entry: &str,\n        value: serde_json::Value,\n    ) -> IdeResult<Settings>",
+          "body_sha256": "f21c88a289570548d1dda72039e0546b101e04173138a2fd4b2e878f2769be58",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingsStore",
+              "line": 303,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingsStore::set_map_entry",
+          "is_test": false
+        },
+        {
+          "id": "L419:set_segments",
+          "name": "set_segments",
+          "line": 419,
+          "end_line": 478,
+          "has_body": true,
+          "signature": "fn set_segments(\n        &self,\n        scope: SettingsScope,\n        key: &str,\n        segments: &[&str],\n        value: serde_json::Value,\n    ) -> IdeResult<Settings>",
+          "body_sha256": "6255e4ba33311f4a867e5715d61b0fadabec9544d1bcf1cf79933f24b00dc8df",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingsStore",
+              "line": 303,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingsStore::set_segments",
+          "is_test": false
+        },
+        {
+          "id": "L481:global_layer",
+          "name": "global_layer",
+          "line": 481,
+          "end_line": 489,
+          "has_body": true,
+          "signature": "pub fn global_layer(&self) -> IdeResult<Json>",
+          "body_sha256": "38e31bab95d367eedfdffb0b74b7dc3587217f754e32cd708b0faa14df131990",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingsStore",
+              "line": 303,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingsStore::global_layer",
+          "is_test": false
+        },
+        {
+          "id": "L494:apply_global_changes",
+          "name": "apply_global_changes",
+          "line": 494,
+          "end_line": 523,
+          "has_body": true,
+          "signature": "pub fn apply_global_changes(&self, changes: &[(Vec<String>, Option<Json>)], write: bool) -> IdeResult<()>",
+          "body_sha256": "cdd07f28f428eb5f16209f2f6010f7f7e2177988af27a15d1a00b2fc685581b6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingsStore",
+              "line": 303,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingsStore::apply_global_changes",
+          "is_test": false
+        },
+        {
+          "id": "L526:reload",
+          "name": "reload",
+          "line": 526,
+          "end_line": 530,
+          "has_body": true,
+          "signature": "pub fn reload(&self) -> Settings",
+          "body_sha256": "80b7c2b0404212b5394f3657b7388f62dccbbc5dd6d3922e3178848983d351f2",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingsStore",
+              "line": 303,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingsStore::reload",
+          "is_test": false
+        },
+        {
+          "id": "L535:export_bundle",
+          "name": "export_bundle",
+          "line": 535,
+          "end_line": 545,
+          "has_body": true,
+          "signature": "pub fn export_bundle(&self, path: &Path, storage: BTreeMap<String, String>) -> IdeResult<()>",
+          "body_sha256": "1f7cef79b80cfe61e152e9e96300fcb6e6d9417d474f2731cda13899c37340a9",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingsStore",
+              "line": 303,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingsStore::export_bundle",
+          "is_test": false
+        },
+        {
+          "id": "L549:import_bundle",
+          "name": "import_bundle",
+          "line": 549,
+          "end_line": 563,
+          "has_body": true,
+          "signature": "pub fn import_bundle(&self, path: &Path) -> IdeResult<(Settings, BTreeMap<String, String>)>",
+          "body_sha256": "2b47dcd36e974fe735d4bd046ea2c8e82633ea9b5821e52ae447e413939b342d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "SettingsStore",
+              "line": 303,
+              "trait": null
+            }
+          ],
+          "qualified_name": "SettingsStore::import_bundle",
+          "is_test": false
+        },
+        {
+          "id": "L603:read_jetbrains_settings",
+          "name": "read_jetbrains_settings",
+          "line": 603,
+          "end_line": 605,
+          "has_body": true,
+          "signature": "pub fn read_jetbrains_settings(path: &Path) -> IdeResult<JetBrainsSettings>",
+          "body_sha256": "f9c07b0d20abbd6243bad181805790826cd47175ca291a97ff553eaa7d2d592f",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "read_jetbrains_settings",
+          "is_test": false
+        },
+        {
+          "id": "L612:is_mapped_jetbrains_file",
+          "name": "is_mapped_jetbrains_file",
+          "line": 612,
+          "end_line": 618,
+          "has_body": true,
+          "signature": "fn is_mapped_jetbrains_file(name: &str) -> bool",
+          "body_sha256": "df7d393cc2062ee1a5cfbbda33cabe630c30f5dd232e286886cdd2cbfa4d636c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_mapped_jetbrains_file",
+          "is_test": false
+        },
+        {
+          "id": "L633:read_jetbrains_folder",
+          "name": "read_jetbrains_folder",
+          "line": 633,
+          "end_line": 683,
+          "has_body": true,
+          "signature": "fn read_jetbrains_folder(dir: &Path) -> IdeResult<JetBrainsSettings>",
+          "body_sha256": "06a0023c0002f59be3a63f3513dd4c2c40bf81345c6097fc10094066ab9d50dd",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "read_jetbrains_folder",
+          "is_test": false
+        },
+        {
+          "id": "L687:jetbrains_plugins_dir",
+          "name": "jetbrains_plugins_dir",
+          "line": 687,
+          "end_line": 705,
+          "has_body": true,
+          "signature": "fn jetbrains_plugins_dir(config: &Path, xdg: bool, env: impl Fn(&str) -> Option<std::ffi::OsString>) -> PathBuf",
+          "body_sha256": "aa2344cc539fbc57a7108c3b8026c56007fec15ff24cdf7e28ada55343102c46",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "jetbrains_plugins_dir",
+          "is_test": false
+        },
+        {
+          "id": "L709:installed_plugin_ids",
+          "name": "installed_plugin_ids",
+          "line": 709,
+          "end_line": 743,
+          "has_body": true,
+          "signature": "fn installed_plugin_ids(plugins: &Path) -> Vec<String>",
+          "body_sha256": "e0287ba6e4e4c370688a46fb6e5ba8b1c433dff3f2ce82040960661e9b4b6d88",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "installed_plugin_ids",
+          "is_test": false
+        },
+        {
+          "id": "L746:plugin_id",
+          "name": "plugin_id",
+          "line": 746,
+          "end_line": 761,
+          "has_body": true,
+          "signature": "fn plugin_id(jar: &Path) -> Option<String>",
+          "body_sha256": "a902851b1f2eed86e5aca7fed499c9166e5522ffcef30fa3b4db957ca732c5e4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "plugin_id",
+          "is_test": false
+        },
+        {
+          "id": "L763:read_jetbrains_archive",
+          "name": "read_jetbrains_archive",
+          "line": 763,
+          "end_line": 786,
+          "has_body": true,
+          "signature": "fn read_jetbrains_archive(path: &Path) -> IdeResult<JetBrainsSettings>",
+          "body_sha256": "2e1181e9bb606ee258ae8189798cbb58f19552f851c89f51489ba9db591ec1e5",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "read_jetbrains_archive",
+          "is_test": false
+        },
+        {
+          "id": "L807:initializes_global_locale_once",
+          "name": "initializes_global_locale_once",
+          "line": 807,
+          "end_line": 817,
+          "has_body": true,
+          "signature": "#[test]\n    fn initializes_global_locale_once()",
+          "body_sha256": "6796003e00fedb8dc15d18df454e4f1c00ade6af2a27510522651ce83212bf32",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::initializes_global_locale_once",
+          "is_test": true
+        },
+        {
+          "id": "L820:applies_several_global_changes_keeping_comments",
+          "name": "applies_several_global_changes_keeping_comments",
+          "line": 820,
+          "end_line": 842,
+          "has_body": true,
+          "signature": "#[test]\n    fn applies_several_global_changes_keeping_comments()",
+          "body_sha256": "c29e2b5a1442ee6e861a5a4e8ccfb4e5fc054ee9181871b87b39c047906674c3",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::applies_several_global_changes_keeping_comments",
+          "is_test": true
+        },
+        {
+          "id": "L845:maps_os_languages_to_ui_locales",
+          "name": "maps_os_languages_to_ui_locales",
+          "line": 845,
+          "end_line": 860,
+          "has_body": true,
+          "signature": "#[test]\n    fn maps_os_languages_to_ui_locales()",
+          "body_sha256": "8e858a3c5195b47627f64aec707c9315abb60b6793b3abb4d939a4a1211c0570",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::maps_os_languages_to_ui_locales",
+          "is_test": true
+        },
+        {
+          "id": "L863:removed_theme_named_in_a_settings_file_is_reported_for_the_notice",
+          "name": "removed_theme_named_in_a_settings_file_is_reported_for_the_notice",
+          "line": 863,
+          "end_line": 884,
+          "has_body": true,
+          "signature": "#[test]\n    fn removed_theme_named_in_a_settings_file_is_reported_for_the_notice()",
+          "body_sha256": "73a4c4dcd1235d93cbb05057b317a682114fa15b36dfd46eddc7ea797637ee4a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::removed_theme_named_in_a_settings_file_is_reported_for_the_notice",
+          "is_test": true
+        },
+        {
+          "id": "L887:compose_file_choices_are_project_settings_and_survive_reload",
+          "name": "compose_file_choices_are_project_settings_and_survive_reload",
+          "line": 887,
+          "end_line": 900,
+          "has_body": true,
+          "signature": "#[test]\n    fn compose_file_choices_are_project_settings_and_survive_reload()",
+          "body_sha256": "abe792396190875b8ddc971449c89729d18b9bf522233260eb7b640a8a23e931",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::compose_file_choices_are_project_settings_and_survive_reload",
+          "is_test": true
+        },
+        {
+          "id": "L903:custom_color_schemes_are_user_settings_and_survive_reload",
+          "name": "custom_color_schemes_are_user_settings_and_survive_reload",
+          "line": 903,
+          "end_line": 932,
+          "has_body": true,
+          "signature": "#[test]\n    fn custom_color_schemes_are_user_settings_and_survive_reload()",
+          "body_sha256": "535f6dcc4279e804660651df12486d3d9996ffc489d324ed86f9378ebf779a2a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::custom_color_schemes_are_user_settings_and_survive_reload",
+          "is_test": true
+        },
+        {
+          "id": "L935:the_interpreter_list_and_its_view_options_are_user_settings",
+          "name": "the_interpreter_list_and_its_view_options_are_user_settings",
+          "line": 935,
+          "end_line": 964,
+          "has_body": true,
+          "signature": "#[test]\n    fn the_interpreter_list_and_its_view_options_are_user_settings()",
+          "body_sha256": "30567c271029346057fd644ff8f4bde6166f9d5e74a625d717d4e2db281a3c61",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::the_interpreter_list_and_its_view_options_are_user_settings",
+          "is_test": true
+        },
+        {
+          "id": "L967:layering_and_fallback",
+          "name": "layering_and_fallback",
+          "line": 967,
+          "end_line": 996,
+          "has_body": true,
+          "signature": "#[test]\n    fn layering_and_fallback()",
+          "body_sha256": "4a3ecaa4c34242610f1ebe12cd32068ae7630a0a55bde30cf87aa6494b3d2713",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::layering_and_fallback",
+          "is_test": true
+        },
+        {
+          "id": "L999:map_entry_named_by_a_path_is_written_under_its_table",
+          "name": "map_entry_named_by_a_path_is_written_under_its_table",
+          "line": 999,
+          "end_line": 1027,
+          "has_body": true,
+          "signature": "#[test]\n    fn map_entry_named_by_a_path_is_written_under_its_table()",
+          "body_sha256": "101ffb3577bdf5a7124b8b677c791be2711153c5751699b1b5249368fecbd76f",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::map_entry_named_by_a_path_is_written_under_its_table",
+          "is_test": true
+        },
+        {
+          "id": "L1030:an_encoding_mapping_that_is_not_a_label_does_not_drop_the_project_settings",
+          "name": "an_encoding_mapping_that_is_not_a_label_does_not_drop_the_project_settings",
+          "line": 1030,
+          "end_line": 1042,
+          "has_body": true,
+          "signature": "#[test]\n    fn an_encoding_mapping_that_is_not_a_label_does_not_drop_the_project_settings()",
+          "body_sha256": "70aaa345032781e00181289f40114a2c7f66c05187f92cd34f41f6b35d68ee0a",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::an_encoding_mapping_that_is_not_a_label_does_not_drop_the_project_settings",
+          "is_test": true
+        },
+        {
+          "id": "L1045:set_console_log_colors",
+          "name": "set_console_log_colors",
+          "line": 1045,
+          "end_line": 1058,
+          "has_body": true,
+          "signature": "#[test]\n    fn set_console_log_colors()",
+          "body_sha256": "59d92dfc65d925e1c569e62cbd1db4b9281b5d183fa9408bb549d671ef2f2fa5",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::set_console_log_colors",
+          "is_test": true
+        },
+        {
+          "id": "L1061:set_preserves_comments_and_validates",
+          "name": "set_preserves_comments_and_validates",
+          "line": 1061,
+          "end_line": 1160,
+          "has_body": true,
+          "signature": "#[test]\n    fn set_preserves_comments_and_validates()",
+          "body_sha256": "9d3b6d2acef7e85f20de8406092e716c4abf7ad57fc7fc253cca0a5d55033fd7",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::set_preserves_comments_and_validates",
+          "is_test": true
+        },
+        {
+          "id": "L1163:unset_settings_keep_their_defaults_json_shape",
+          "name": "unset_settings_keep_their_defaults_json_shape",
+          "line": 1163,
+          "end_line": 1197,
+          "has_body": true,
+          "signature": "#[test]\n    fn unset_settings_keep_their_defaults_json_shape()",
+          "body_sha256": "2b112e33ee0ea364b89e9d7f6acf23896d9f562232a048cc75ba91546201f955",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::unset_settings_keep_their_defaults_json_shape",
+          "is_test": true
+        },
+        {
+          "id": "L1200:tri_state_commit_setting_writes_and_clears",
+          "name": "tri_state_commit_setting_writes_and_clears",
+          "line": 1200,
+          "end_line": 1240,
+          "has_body": true,
+          "signature": "#[test]\n    fn tri_state_commit_setting_writes_and_clears()",
+          "body_sha256": "8912228323d4116ba717131db4883162d0b9a7f116f8418d9845aa06d5ef0e66",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::tri_state_commit_setting_writes_and_clears",
+          "is_test": true
+        },
+        {
+          "id": "L1243:commit_inclusion_options_persist",
+          "name": "commit_inclusion_options_persist",
+          "line": 1243,
+          "end_line": 1254,
+          "has_body": true,
+          "signature": "#[test]\n    fn commit_inclusion_options_persist()",
+          "body_sha256": "829f7f6416bac23a20a0061f04417d98a96a6ff80e0e184cab5d281fa9839196",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::commit_inclusion_options_persist",
+          "is_test": true
+        },
+        {
+          "id": "L1257:inspection_profiles_live_in_their_layers",
+          "name": "inspection_profiles_live_in_their_layers",
+          "line": 1257,
+          "end_line": 1272,
+          "has_body": true,
+          "signature": "#[test]\n    fn inspection_profiles_live_in_their_layers()",
+          "body_sha256": "919de31c0f513d30ada59cb9938d11476fa1e7f3c73a82ead850f4e0b95112fe",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::inspection_profiles_live_in_their_layers",
+          "is_test": true
+        },
+        {
+          "id": "L1275:settings_bundle_round_trips_and_rejects_invalid_files",
+          "name": "settings_bundle_round_trips_and_rejects_invalid_files",
+          "line": 1275,
+          "end_line": 1300,
+          "has_body": true,
+          "signature": "#[test]\n    fn settings_bundle_round_trips_and_rejects_invalid_files()",
+          "body_sha256": "d28656751829bec584571779d68b040a76d239562af4fc5744607172007b6821",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::settings_bundle_round_trips_and_rejects_invalid_files",
+          "is_test": true
+        },
+        {
+          "id": "L1303:reads_jetbrains_settings_archives",
+          "name": "reads_jetbrains_settings_archives",
+          "line": 1303,
+          "end_line": 1356,
+          "has_body": true,
+          "signature": "#[test]\n    fn reads_jetbrains_settings_archives()",
+          "body_sha256": "30af4a0795ff0da24fa389a4d2b00644db65fdafbf2ce6e4cec8d4a5dae8942e",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::reads_jetbrains_settings_archives",
+          "is_test": true
+        },
+        {
+          "id": "L1359:reads_a_jetbrains_ides_own_settings_folder_like_an_exported_archive",
+          "name": "reads_a_jetbrains_ides_own_settings_folder_like_an_exported_archive",
+          "line": 1359,
+          "end_line": 1434,
+          "has_body": true,
+          "signature": "#[test]\n    fn reads_a_jetbrains_ides_own_settings_folder_like_an_exported_archive()",
+          "body_sha256": "c5243c6a80015babe17d7c0088c7a0eca31fc9c9a50b361eccad4c1a7103ee31",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::reads_a_jetbrains_ides_own_settings_folder_like_an_exported_archive",
+          "is_test": true
+        },
+        {
+          "id": "L1438:jetbrains_folder_does_not_follow_symlinks",
+          "name": "jetbrains_folder_does_not_follow_symlinks",
+          "line": 1438,
+          "end_line": 1470,
+          "has_body": true,
+          "signature": "#[cfg(unix)]\n    #[test]\n    fn jetbrains_folder_does_not_follow_symlinks()",
+          "body_sha256": "e22839f2f2d149fa5d64e610a4bd10f751d4ad917a63ae92a1e0f6bfb5a748ef",
+          "attributes": [
+            "[cfg(unix)]",
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::jetbrains_folder_does_not_follow_symlinks",
+          "is_test": true
+        },
+        {
+          "id": "L1473:finds_the_plugins_of_a_jetbrains_settings_folder",
+          "name": "finds_the_plugins_of_a_jetbrains_settings_folder",
+          "line": 1473,
+          "end_line": 1495,
+          "has_body": true,
+          "signature": "#[test]\n    fn finds_the_plugins_of_a_jetbrains_settings_folder()",
+          "body_sha256": "01a9573dc58294b712b9d20ab9d22e20a8471946690a21e03282827aaf3a7905",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::finds_the_plugins_of_a_jetbrains_settings_folder",
+          "is_test": true
+        },
+        {
+          "id": "L1498:jetbrains_folder_and_archive_bound_mapped_template_text",
+          "name": "jetbrains_folder_and_archive_bound_mapped_template_text",
+          "line": 1498,
+          "end_line": 1520,
+          "has_body": true,
+          "signature": "#[test]\n    fn jetbrains_folder_and_archive_bound_mapped_template_text()",
+          "body_sha256": "3a82f69c26e6cc3360369ee49d696ec5ad4c1f0bea2d7142bfc912235f0a7584",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::jetbrains_folder_and_archive_bound_mapped_template_text",
+          "is_test": true
+        },
+        {
+          "id": "L1523:main_toolbar_can_be_set_and_reset",
+          "name": "main_toolbar_can_be_set_and_reset",
+          "line": 1523,
+          "end_line": 1538,
+          "has_body": true,
+          "signature": "#[test]\n    fn main_toolbar_can_be_set_and_reset()",
+          "body_sha256": "ca8fe58cd2e1709304ea37eeaf18614cfa7a303e6314ee8b059ebce6684e147f",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::main_toolbar_can_be_set_and_reset",
+          "is_test": true
+        },
+        {
+          "id": "L1541:toolbar_and_status_bar_are_shown_until_hidden",
+          "name": "toolbar_and_status_bar_are_shown_until_hidden",
+          "line": 1541,
+          "end_line": 1553,
+          "has_body": true,
+          "signature": "#[test]\n    fn toolbar_and_status_bar_are_shown_until_hidden()",
+          "body_sha256": "50d40859cd71e01ba97b8ddfd0742dd83b9c3c3fcd0d0fae3e0623b837d4be03",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::toolbar_and_status_bar_are_shown_until_hidden",
+          "is_test": true
+        },
+        {
+          "id": "L1556:legacy_navigation_bar_boolean_migrates_to_the_three_state_key",
+          "name": "legacy_navigation_bar_boolean_migrates_to_the_three_state_key",
+          "line": 1556,
+          "end_line": 1586,
+          "has_body": true,
+          "signature": "#[test]\n    fn legacy_navigation_bar_boolean_migrates_to_the_three_state_key()",
+          "body_sha256": "f03cd0bafc1269a128e6d4221ae31619f4cf81a24b23165897d242d7417c932b",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::legacy_navigation_bar_boolean_migrates_to_the_three_state_key",
+          "is_test": true
+        },
+        {
+          "id": "L1589:navigation_bar_layers_migrate_without_rewriting_other_settings",
+          "name": "navigation_bar_layers_migrate_without_rewriting_other_settings",
+          "line": 1589,
+          "end_line": 1629,
+          "has_body": true,
+          "signature": "#[test]\n    fn navigation_bar_layers_migrate_without_rewriting_other_settings()",
+          "body_sha256": "c29208dd36f6fff0cd4958a6161a7b8f5ae69639d23e35b7d4e9b94b899581ae",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::navigation_bar_layers_migrate_without_rewriting_other_settings",
+          "is_test": true
+        },
+        {
+          "id": "L1632:mcp_server_is_default_off_and_cannot_be_enabled_by_a_project",
+          "name": "mcp_server_is_default_off_and_cannot_be_enabled_by_a_project",
+          "line": 1632,
+          "end_line": 1662,
+          "has_body": true,
+          "signature": "#[test]\n    fn mcp_server_is_default_off_and_cannot_be_enabled_by_a_project()",
+          "body_sha256": "303d2d0d70a110b4efdf5c3b46b508f22430df4a35f88e568e73f9d56cb03091",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::mcp_server_is_default_off_and_cannot_be_enabled_by_a_project",
+          "is_test": true
+        },
+        {
+          "id": "L1665:a_project_file_can_only_add_to_the_agent_policy",
+          "name": "a_project_file_can_only_add_to_the_agent_policy",
+          "line": 1665,
+          "end_line": 1721,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_project_file_can_only_add_to_the_agent_policy()",
+          "body_sha256": "5f0375dda4e7a851b433a638be9a14336ee31704b932ac762530b22c5f498af4",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::a_project_file_can_only_add_to_the_agent_policy",
+          "is_test": true
+        },
+        {
+          "id": "L1724:new_task_approvals_are_a_user_setting",
+          "name": "new_task_approvals_are_a_user_setting",
+          "line": 1724,
+          "end_line": 1739,
+          "has_body": true,
+          "signature": "#[test]\n    fn new_task_approvals_are_a_user_setting()",
+          "body_sha256": "c25626175a1ac0494b07eaa825bd62001dd48be7e8e967becdf294babc3ccb64",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::new_task_approvals_are_a_user_setting",
+          "is_test": true
+        },
+        {
+          "id": "L1742:system_notifications_are_a_user_setting",
+          "name": "system_notifications_are_a_user_setting",
+          "line": 1742,
+          "end_line": 1757,
+          "has_body": true,
+          "signature": "#[test]\n    fn system_notifications_are_a_user_setting()",
+          "body_sha256": "72f0e6300f5be1eb3d3c7af3ca8318be253fb76e5751beef48cb63cbafbd943c",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::system_notifications_are_a_user_setting",
+          "is_test": true
+        },
+        {
+          "id": "L1760:session_recovery_policies_are_user_settings",
+          "name": "session_recovery_policies_are_user_settings",
+          "line": 1760,
+          "end_line": 1788,
+          "has_body": true,
+          "signature": "#[test]\n    fn session_recovery_policies_are_user_settings()",
+          "body_sha256": "f8205d6f6ac4d470ec09131e86615c437ecb959f29e09657b608b1a255af9861",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 802
+            }
+          ],
+          "qualified_name": "tests::session_recovery_policies_are_user_settings",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L11:UI_LOCALES",
+          "name": "UI_LOCALES",
+          "kind": "const",
+          "line": 11,
+          "end_line": 11,
+          "attributes": [],
+          "signature": "pub const UI_LOCALES: &[&str] = &[\"en\", \"zh\", \"zh-TW\", \"ko\", \"fr\", \"pl\", \"pt\", \"es\", \"tr\", \"ru\"]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "UI_LOCALES",
+          "is_test": false
+        },
+        {
+          "id": "L51:PROJECT_FILE",
+          "name": "PROJECT_FILE",
+          "kind": "const",
+          "line": 51,
+          "end_line": 51,
+          "attributes": [],
+          "signature": "const PROJECT_FILE: &str = \"settings.toml\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "PROJECT_FILE",
+          "is_test": false
+        },
+        {
+          "id": "L53:SettingsStore",
+          "name": "SettingsStore",
+          "kind": "struct",
+          "line": 53,
+          "end_line": 57,
+          "attributes": [],
+          "signature": "pub struct SettingsStore",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "SettingsStore",
+          "is_test": false
+        },
+        {
+          "id": "L61:SettingsScope",
+          "name": "SettingsScope",
+          "kind": "enum",
+          "line": 61,
+          "end_line": 64,
+          "attributes": [
+            "[derive(Clone,Copy,Debug,PartialEq,Eq,serde::Serialize,serde::Deserialize,specta::Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize, specta::Type)]\n#[serde(rename_all = \"camelCase\")]\npub enum SettingsScope",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "SettingsScope",
+          "is_test": false
+        },
+        {
+          "id": "L69:USER_ONLY",
+          "name": "USER_ONLY",
+          "kind": "const",
+          "line": 69,
+          "end_line": 81,
+          "attributes": [],
+          "signature": "const USER_ONLY: &[&[&str]] = &[\n    &[\"mcpServer\"],\n    &[\"remoteDevelopment\"],\n    &[\"settingsSync\"],\n    &[\"editor\", \"customSchemes\"],\n    &[\"agentSecurity\", \"allowedCommands\"],\n    &[\"agents\", \"defaults\"],\n    &[\"agents\", \"newTaskApprovals\"],\n    &[\"agents\", \"resumeInterrupted\"],\n    &[\"agents\", \"confirmTerminateOnClose\"],\n    // OS notification centre: machine-local; projects must not enable/disable.\n    &[\"notifications\", \"systemNotifications\"],\n]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "USER_ONLY",
+          "is_test": false
+        },
+        {
+          "id": "L201:KEYS",
+          "name": "KEYS",
+          "kind": "const",
+          "line": 201,
+          "end_line": 201,
+          "attributes": [],
+          "signature": "const KEYS: [&str; 3] = [\"theme\", \"preferredLightTheme\", \"preferredDarkTheme\"]",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "removed_theme_in",
+              "line": 200
+            }
+          ],
+          "qualified_name": "removed_theme_in::KEYS",
+          "is_test": false
+        },
+        {
+          "id": "L570:JetBrainsSettings",
+          "name": "JetBrainsSettings",
+          "kind": "struct",
+          "line": 570,
+          "end_line": 576,
+          "attributes": [
+            "[derive(serde::Serialize,specta::Type)]",
+            "[serde(rename_all=\"camelCase\")]"
+          ],
+          "signature": "#[derive(serde::Serialize, specta::Type)]\n#[serde(rename_all = \"camelCase\")]\npub struct JetBrainsSettings",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "JetBrainsSettings",
+          "is_test": false
+        },
+        {
+          "id": "L578:JETBRAINS_MARKER",
+          "name": "JETBRAINS_MARKER",
+          "kind": "const",
+          "line": 578,
+          "end_line": 578,
+          "attributes": [],
+          "signature": "const JETBRAINS_MARKER: &str = \"IntelliJ IDEA Global Settings\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "JETBRAINS_MARKER",
+          "is_test": false
+        },
+        {
+          "id": "L579:JETBRAINS_OPTIONS",
+          "name": "JETBRAINS_OPTIONS",
+          "kind": "const",
+          "line": 579,
+          "end_line": 590,
+          "attributes": [],
+          "signature": "const JETBRAINS_OPTIONS: [&str; 9] = [\n    \"options/editor-font.xml\",\n    \"options/terminal-font.xml\",\n    \"options/colors.scheme.xml\",\n    \"options/code.style.schemes.xml\",\n    \"options/editor.xml\",\n    \"options/ide.general.xml\",\n    // The active keymap is stored per operating system.\n    \"options/mac/keymap.xml\",\n    \"options/windows/keymap.xml\",\n    \"options/linux/keymap.xml\",\n]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "JETBRAINS_OPTIONS",
+          "is_test": false
+        },
+        {
+          "id": "L592:JETBRAINS_READ_DIRS",
+          "name": "JETBRAINS_READ_DIRS",
+          "kind": "const",
+          "line": 592,
+          "end_line": 598,
+          "attributes": [],
+          "signature": "const JETBRAINS_READ_DIRS: [(&str, &str); 5] = [\n    (\"colors/\", \".icls\"),\n    (\"keymaps/\", \".xml\"),\n    (\"codestyles/\", \".xml\"),\n    (\"templates/\", \".xml\"),\n    (\"inspection/\", \".xml\"),\n]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "JETBRAINS_READ_DIRS",
+          "is_test": false
+        },
+        {
+          "id": "L599:JETBRAINS_MAX_TEXT",
+          "name": "JETBRAINS_MAX_TEXT",
+          "kind": "const",
+          "line": 599,
+          "end_line": 599,
+          "attributes": [],
+          "signature": "const JETBRAINS_MAX_TEXT: u64 = 4 << 20",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "JETBRAINS_MAX_TEXT",
+          "is_test": false
+        },
+        {
+          "id": "L608:JETBRAINS_PLUGIN_LISTS",
+          "name": "JETBRAINS_PLUGIN_LISTS",
+          "kind": "const",
+          "line": 608,
+          "end_line": 608,
+          "attributes": [],
+          "signature": "const JETBRAINS_PLUGIN_LISTS: [&str; 2] = [\"installed.txt\", \"disabled_plugins.txt\"]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "JETBRAINS_PLUGIN_LISTS",
+          "is_test": false
+        },
+        {
+          "id": "L610:JETBRAINS_MAX_PLUGINS",
+          "name": "JETBRAINS_MAX_PLUGINS",
+          "kind": "const",
+          "line": 610,
+          "end_line": 610,
+          "attributes": [],
+          "signature": "const JETBRAINS_MAX_PLUGINS: usize = 500",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "JETBRAINS_MAX_PLUGINS",
+          "is_test": false
+        },
+        {
+          "id": "L621:JETBRAINS_LISTED_DIRS",
+          "name": "JETBRAINS_LISTED_DIRS",
+          "kind": "const",
+          "line": 621,
+          "end_line": 631,
+          "attributes": [],
+          "signature": "const JETBRAINS_LISTED_DIRS: [&str; 9] = [\n    \"options\",\n    \"options/mac\",\n    \"options/windows\",\n    \"options/linux\",\n    \"colors\",\n    \"keymaps\",\n    \"codestyles\",\n    \"templates\",\n    \"inspection\",\n]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "JETBRAINS_LISTED_DIRS",
+          "is_test": false
+        },
+        {
+          "id": "L788:BUNDLE_FORMAT",
+          "name": "BUNDLE_FORMAT",
+          "kind": "const",
+          "line": 788,
+          "end_line": 788,
+          "attributes": [],
+          "signature": "const BUNDLE_FORMAT: &str = \"openidea-settings\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "BUNDLE_FORMAT",
+          "is_test": false
+        },
+        {
+          "id": "L789:BUNDLE_VERSION",
+          "name": "BUNDLE_VERSION",
+          "kind": "const",
+          "line": 789,
+          "end_line": 789,
+          "attributes": [],
+          "signature": "const BUNDLE_VERSION: u32 = 1",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "BUNDLE_VERSION",
+          "is_test": false
+        },
+        {
+          "id": "L792:SettingsBundle",
+          "name": "SettingsBundle",
+          "kind": "struct",
+          "line": 792,
+          "end_line": 799,
+          "attributes": [
+            "[derive(serde::Serialize,serde::Deserialize)]"
+          ],
+          "signature": "#[derive(serde::Serialize, serde::Deserialize)]\nstruct SettingsBundle",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "SettingsBundle",
+          "is_test": false
+        },
+        {
+          "id": "L802:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 802,
+          "end_line": 1789,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 10,
+          "end_line": 10,
+          "kind": "line",
+          "text": "/// The UI languages the frontend ships (`LOCALES` in `src/platform/i18n.ts`).",
+          "sha256": "17d81ef4f9ed7e0c76d5fe534e4d6060dd3126d8fffd821a4348fd93f460359b"
+        },
+        {
+          "id": 2,
+          "line": 13,
+          "end_line": 13,
+          "kind": "line",
+          "text": "/// Maps an OS language tag (`tr-TR`, `fr_CA.UTF-8`, `zh-Hant-HK`) to one of [`UI_LOCALES`], English otherwise.",
+          "sha256": "8fb1886cf6cfba4f6ff7029766756c01af26f202bad41499e1ebac34fbebf80b"
+        },
+        {
+          "id": 3,
+          "line": 24,
+          "end_line": 24,
+          "kind": "line",
+          "text": "/// Seeds `appearance.locale` from the OS language when the profile has no global settings yet.",
+          "sha256": "2da1b71fdb4cd53d08a21a868d577fef290ade766ae9b667cfec2cab409e7998"
+        },
+        {
+          "id": 4,
+          "line": 45,
+          "end_line": 45,
+          "kind": "line",
+          "text": "/// Layered settings: defaults → `<app-config>/settings.toml` → `<project>/.openidea/settings.toml`.",
+          "sha256": "2d071d77d01658cf12cfc3db2bd6f0e0930007c7e96dcfd2876f2bc4441d4184"
+        },
+        {
+          "id": 5,
+          "line": 46,
+          "end_line": 46,
+          "kind": "line",
+          "text": "/// Writes go through `toml_edit` so user comments survive.",
+          "sha256": "4849a8a84f4c603bc6c3ca724e8a99aa99876ec394eb5083fc141aacb2d645c1"
+        },
+        {
+          "id": 6,
+          "line": 47,
+          "end_line": 47,
+          "kind": "line",
+          "text": "///",
+          "sha256": "732c4e9711639ed1436dd90d3951ca347d737084fc0cea250eed823bef07d0f1"
+        },
+        {
+          "id": 7,
+          "line": 48,
+          "end_line": 48,
+          "kind": "line",
+          "text": "/// TOML keys use the camelCase names of the serde [`Settings`] struct, e.g.",
+          "sha256": "e9554ff54a97209aced5bb77f01dddbed027b83548805a513ead9433733e6132"
+        },
+        {
+          "id": 8,
+          "line": 49,
+          "end_line": 49,
+          "kind": "line",
+          "text": "/// `[editor]` / `fontSize = 14`. A layer that fails to parse or holds values of",
+          "sha256": "d2b8249f1f3b848ba6eb78502e85e40f5e452efa14a7f99fcba97f28c154fbee"
+        },
+        {
+          "id": 9,
+          "line": 50,
+          "end_line": 50,
+          "kind": "line",
+          "text": "/// the wrong type is logged and ignored as a whole.",
+          "sha256": "c66b5f82f75e5e8133994dbb752843a01bc80522bbb101663c48a3629a223886"
+        },
+        {
+          "id": 10,
+          "line": 66,
+          "end_line": 66,
+          "kind": "line",
+          "text": "/// Settings a project's own file can't hold: the IDE's MCP server, imported color schemes, and",
+          "sha256": "4029b14c45704428ad07827756fade4f739ccff2238eec6022ba2e5d8223b8a1"
+        },
+        {
+          "id": 11,
+          "line": 67,
+          "end_line": 67,
+          "kind": "line",
+          "text": "/// what agents may do without asking (commands run without asking, the modes new tasks start in,",
+          "sha256": "a4c7ff59cd1b25dbd07685ea81437d76b311e90ba21139d2ad3a065fc39e2234"
+        },
+        {
+          "id": 12,
+          "line": 68,
+          "end_line": 68,
+          "kind": "line",
+          "text": "/// whether new tasks ask for approvals).",
+          "sha256": "34016d0313ee657461fe754b982a4bfbc3d9dbbcff55180a7c5bd1289fe67eb4"
+        },
+        {
+          "id": 13,
+          "line": 79,
+          "end_line": 79,
+          "kind": "line",
+          "text": "// OS notification centre: machine-local; projects must not enable/disable.",
+          "sha256": "c3787da31f9dd5586366f609a6200aa465069a021415d0b9cd9ab94288d52446"
+        },
+        {
+          "id": 14,
+          "line": 83,
+          "end_line": 83,
+          "kind": "line",
+          "text": "/// The [`USER_ONLY`] setting that writing `value` at `key` would set, as a dotted key.",
+          "sha256": "bd1de732880214471bbb288c6d940f08e11d7bd90e7650145dc49f9afa559a70"
+        },
+        {
+          "id": 15,
+          "line": 95,
+          "end_line": 95,
+          "kind": "line",
+          "text": "/// Applies a project layer's limits before it merges onto `below`: [`USER_ONLY`] settings are",
+          "sha256": "f6a59827c35562d40f30ed45bc9607501611b77fc59155487ea728c90c378ddf"
+        },
+        {
+          "id": 16,
+          "line": 96,
+          "end_line": 96,
+          "kind": "line",
+          "text": "/// dropped, and its blocked agent commands add to the ones below instead of replacing them.",
+          "sha256": "a5793b0ef7a84d0ab781c88410cca5c42873ab33f38809ed9e88053da6e43836"
+        },
+        {
+          "id": 17,
+          "line": 117,
+          "end_line": 117,
+          "kind": "line",
+          "text": "// The IDE-wide interpreter list, its view options and the project interpreters of",
+          "sha256": "00d952ac4ba9576650fa18103a707a39ec3c1e8bd571bbac7e62d83304af2987"
+        },
+        {
+          "id": 18,
+          "line": 118,
+          "end_line": 118,
+          "kind": "line",
+          "text": "// other projects belong to the user's settings, not to one project.",
+          "sha256": "99dda23bf87c2b19b1e452f248243c46813e64eefeb2005837a23f3e8dcf4d92"
+        },
+        {
+          "id": 19,
+          "line": 157,
+          "end_line": 157,
+          "kind": "line",
+          "text": "/// Older settings stored the navigation bar choice as a boolean (`showNavigationBar`,",
+          "sha256": "9a686c2944d627f19ab535045f339692494f0c01c3941d25da0c659a9fa8bc1e"
+        },
+        {
+          "id": 20,
+          "line": 158,
+          "end_line": 158,
+          "kind": "line",
+          "text": "/// `true` = enabled). Remap it into the three-state `navigationBar` before",
+          "sha256": "f0b4280d4bb8bd0bbaf475d3968a2f53fca2317a7ed475036aef7421f3bc63b7"
+        },
+        {
+          "id": 21,
+          "line": 159,
+          "end_line": 159,
+          "kind": "line",
+          "text": "/// deserialization, so a plain `navigationBar` field is all specta has to export.",
+          "sha256": "cc863ca9dbeaf348ad219a242d6bf035aac6b95b847792a7a87db5d418d09b01"
+        },
+        {
+          "id": 22,
+          "line": 165,
+          "end_line": 165,
+          "kind": "line",
+          "text": "// Already migrated; leave invalid values alone so the layer is rejected as a whole.",
+          "sha256": "eaf15903c6b6e0b6b94bd9d31b69d9c6e1939a3c110404d59c7707654aefbb15"
+        },
+        {
+          "id": 23,
+          "line": 174,
+          "end_line": 174,
+          "kind": "line",
+          "text": "// Not a boolean: leave it out and let the default apply, rather than silently",
+          "sha256": "4c3032c7638b3f2aba12c1a82a0690084070d898a0f3225d0b1844344d6a6685"
+        },
+        {
+          "id": 24,
+          "line": 175,
+          "end_line": 175,
+          "kind": "line",
+          "text": "// turning the navigation bar back on.",
+          "sha256": "38a1b2874ac565e5b58529248fb6e34f0f6c3f7b7a47e084335e67afc88b5583"
+        },
+        {
+          "id": 25,
+          "line": 179,
+          "end_line": 179,
+          "kind": "line",
+          "text": "/// Reads one layer; `None` when missing or invalid (logged).",
+          "sha256": "f21c7c0eec1d7a030972553eb7fe1f4cfc5569ce13c42468b77b6e3b58d92fce"
+        },
+        {
+          "id": 26,
+          "line": 198,
+          "end_line": 198,
+          "kind": "line",
+          "text": "/// The first appearance theme key of `file` naming a removed theme, if any. Plugin themes",
+          "sha256": "0880c4e3f31ee03b68d5425b18a080c6bcaecceaec46fd6f0b7b89b684f75231"
+        },
+        {
+          "id": 27,
+          "line": 199,
+          "end_line": 199,
+          "kind": "line",
+          "text": "/// (`plugin:<id>/<theme>`) carry their plugin's id, so a plain id can only be a built-in's.",
+          "sha256": "e86b23892abb87bf8410a4fb58b240c5cdfe07f2f965291045e3d5c6e3a4b9d3"
+        },
+        {
+          "id": 28,
+          "line": 211,
+          "end_line": 211,
+          "kind": "line",
+          "text": "/// Merges `layer` onto `merged` if the result still deserializes.",
+          "sha256": "e644833bb76444eb4bf2d6cd5ccf53a9a81303f310784652e97004c1adc6217c"
+        },
+        {
+          "id": 29,
+          "line": 213,
+          "end_line": 213,
+          "kind": "line",
+          "text": "// Migrate the legacy boolean every layer carries it, before it can clobber",
+          "sha256": "e3a63a4a5acf1b4f70a7f8fe941e93f5212de0b12482069c1e3fa59cc71f35ab"
+        },
+        {
+          "id": 30,
+          "line": 214,
+          "end_line": 214,
+          "kind": "line",
+          "text": "// the three-state key coming from a lower-priority layer.",
+          "sha256": "c4cc77be89b85457c04a69f1cb89d1933fd35998d670017aa52d477f582cdf56"
+        },
+        {
+          "id": 31,
+          "line": 217,
+          "end_line": 217,
+          "kind": "line",
+          "text": "// Each named MCP server in a higher layer replaces a server of the same name in a lower layer as a whole.",
+          "sha256": "2066f50e66db36aac2bb584f565fc0cf0ab5ae37965fb3d842071b064aa39b7d"
+        },
+        {
+          "id": 32,
+          "line": 250,
+          "end_line": 250,
+          "kind": "line",
+          "text": "// TOML has no null: an unset optional field is left out.",
+          "sha256": "2b931d4162a93aab635640b4b08b48f876767c0854815bc58bc73953757f3c2f"
+        },
+        {
+          "id": 33,
+          "line": 259,
+          "end_line": 259,
+          "kind": "line",
+          "text": "/// Sets (or removes, for `None`) a dotted key in a TOML document. A new",
+          "sha256": "8aacc4e932fb5b542baca2934fc26c1cefec3f2dc1ed4b34803835ad831271a4"
+        },
+        {
+          "id": 34,
+          "line": 260,
+          "end_line": 260,
+          "kind": "line",
+          "text": "/// `map_entry` object becomes a `[languageServers.ruff]` table rather than an",
+          "sha256": "c5074b2ff9289a6b8c72a5bd1bfcc862cbe52bdf0f1a99ca0e875497f9717ba3"
+        },
+        {
+          "id": 35,
+          "line": 261,
+          "end_line": 261,
+          "kind": "line",
+          "text": "/// inline table under an explicit `[languageServers]` header.",
+          "sha256": "955639bca9acdd60bc729c2fbabba1d2e5baea1e2e82e8e5e7cb593c4ce4752f"
+        },
+        {
+          "id": 36,
+          "line": 271,
+          "end_line": 271,
+          "kind": "line",
+          "text": "// Implicit: no `[languageServers]` header above `[languageServers.ruff]`.",
+          "sha256": "18c548a2cebaded4900edfa20fd1ea7fc8ca5935a81efcfae83ca86a66fbcd96"
+        },
+        {
+          "id": 37,
+          "line": 287,
+          "end_line": 287,
+          "kind": "line",
+          "text": "// Keep the key's decor (comments, spacing) when replacing a value.",
+          "sha256": "4ac1482ee1153d187110adb81d2036e383a325b1117d03ad2b59a4192d5db374"
+        },
+        {
+          "id": 38,
+          "line": 314,
+          "end_line": 314,
+          "kind": "line",
+          "text": "/// The settings of the project at `root` under the same user settings.",
+          "sha256": "70489b44050546d5d1382fe98fd2abd42ba6a8563ff34075f64b2d54825982b5"
+        },
+        {
+          "id": 39,
+          "line": 333,
+          "end_line": 333,
+          "kind": "line",
+          "text": "/// The removed built-in theme id (`REMOVED_THEMES`) a settings file still names, if any.",
+          "sha256": "2d858dc788f3ab6ca2ad696b4a505c12221ad31a6e33addf94993c0970ac3da2"
+        },
+        {
+          "id": 40,
+          "line": 334,
+          "end_line": 334,
+          "kind": "line",
+          "text": "/// `Settings` reports its stand-in, so this reads the files again: it is what a settings",
+          "sha256": "ed859ae1c9ab416cbdb8a265eaa2c20e77a55d0283039a23ed3036c31c7ee27e"
+        },
+        {
+          "id": 41,
+          "line": 335,
+          "end_line": 335,
+          "kind": "line",
+          "text": "/// file named, not what the theme rows show now.",
+          "sha256": "7c86cbdf7b5d3f73156c7978d88d64d7c9b1352ac582ea01f5071f1deb32e9f3"
+        },
+        {
+          "id": 42,
+          "line": 363,
+          "end_line": 363,
+          "kind": "line",
+          "text": "/// Effective (merged) settings.",
+          "sha256": "ff0f55d189b56b85b62541307bd955c9118c363fececed784c4bf22ca2c7ed3b"
+        },
+        {
+          "id": 43,
+          "line": 368,
+          "end_line": 368,
+          "kind": "line",
+          "text": "/// Reads part of the effective settings without copying all of them.",
+          "sha256": "878fa0ab7783f163cf290b9be91b30847c5dbc827520f12bc47134b045156487"
+        },
+        {
+          "id": 44,
+          "line": 373,
+          "end_line": 373,
+          "kind": "line",
+          "text": "/// Settings defined in `scope`'s file alone (without merging the other layer).",
+          "sha256": "a04d2f5765e0193421df48a5c3283a4841466ffd8edb674092fe97b03327ee6a"
+        },
+        {
+          "id": 45,
+          "line": 389,
+          "end_line": 389,
+          "kind": "line",
+          "text": "/// Sets one dotted key, e.g. `editor.fontSize`, to a JSON value in `scope`.",
+          "sha256": "3ad1f590584dd0a0e845744ad563f9f241db96892a914919386694e37261c78a"
+        },
+        {
+          "id": 46,
+          "line": 390,
+          "end_line": 390,
+          "kind": "line",
+          "text": "/// `null` removes the key from that layer. Unknown keys and values of the",
+          "sha256": "234c92ee0959bbb69e0d764139f1d84a3945dc684248c234973ffcba9fd98cd9"
+        },
+        {
+          "id": 47,
+          "line": 391,
+          "end_line": 391,
+          "kind": "line",
+          "text": "/// wrong type are rejected with `InvalidInput`; the file is left untouched.",
+          "sha256": "6f4879172763e1291afe66d06ba15b2abebfc6520be9573ae4bd4e3a94a90be5"
+        },
+        {
+          "id": 48,
+          "line": 401,
+          "end_line": 401,
+          "kind": "line",
+          "text": "/// Sets (`null`: removes) the `entry` of the map setting `map`, e.g. `editor.encodings.mappings`.",
+          "sha256": "169bb3e185524754f7807504293d924a0a6d00a5a421b69df4eedc0745439f06"
+        },
+        {
+          "id": 49,
+          "line": 402,
+          "end_line": 402,
+          "kind": "line",
+          "text": "/// Unlike a dotted key of [`set`](Self::set), `entry` may hold dots: a file path.",
+          "sha256": "1b3ebbec954c12c6edf8ba925ae3b3c7df770c00392087343ab0c782272ce9b0"
+        },
+        {
+          "id": 50,
+          "line": 436,
+          "end_line": 436,
+          "kind": "line",
+          "text": "// An entry of a map setting (`languageServers.rust-analyzer`): the merge below validates it.",
+          "sha256": "ee774b6cca38f3de6332a47b85336100a37a4859be8144a2f74be7033b6f6bc9"
+        },
+        {
+          "id": 51,
+          "line": 457,
+          "end_line": 457,
+          "kind": "line",
+          "text": "// Validate the resulting stack before touching the disk.",
+          "sha256": "813e4e0f5f7f11c15e3d30bff95d7bd7a117fdd098f5c2fb0d5c8310b341ebed"
+        },
+        {
+          "id": 52,
+          "line": 480,
+          "end_line": 480,
+          "kind": "line",
+          "text": "/// The global settings file as JSON, as written (no defaults); empty when there is none.",
+          "sha256": "9606f7c532b1db6d6384a6e5557b31924743ccfc1bf7e925abc997e1c01c66aa"
+        },
+        {
+          "id": 53,
+          "line": 491,
+          "end_line": 491,
+          "kind": "line",
+          "text": "/// Sets (`Some`) or removes (`None`) several global settings, by key segments, in one write",
+          "sha256": "fa35b31c6c94c4cf310416fb64307ce3d51ba7f7a2532dc73762541c91f66117"
+        },
+        {
+          "id": 54,
+          "line": 492,
+          "end_line": 492,
+          "kind": "line",
+          "text": "/// that keeps the file's comments; rejected as a whole if the result does not deserialize.",
+          "sha256": "186709103f0dcd9fd271b6ef1bb2d237505751637a52ef6d71866883a381ffc2"
+        },
+        {
+          "id": 55,
+          "line": 493,
+          "end_line": 493,
+          "kind": "line",
+          "text": "/// `write: false` only checks that.",
+          "sha256": "ecf6093b776bd6b2a3a9d5472781f059e64db3a53a5a845be718ada16e2e3818"
+        },
+        {
+          "id": 56,
+          "line": 525,
+          "end_line": 525,
+          "kind": "line",
+          "text": "/// Re-reads all layers from disk.",
+          "sha256": "6af16172850c6058b3e1b6a178146fb41eb6d8f369783a2b232ea9e09a9a5b86"
+        },
+        {
+          "id": 57,
+          "line": 532,
+          "end_line": 532,
+          "kind": "line",
+          "text": "/// File › Manage IDE Settings › Export Settings…: the global layer plus",
+          "sha256": "5e9487936df4fc68c6c2c79aa69e6b7ee243198e6a337a3ce8859e969ad9efc7"
+        },
+        {
+          "id": 58,
+          "line": 533,
+          "end_line": 533,
+          "kind": "line",
+          "text": "/// frontend-held IDE state (`storage`: keymaps' companions such as live",
+          "sha256": "25d23686d80f258258e4b18785dcfedbb1d5d613384bf3b894534a39f522393f"
+        },
+        {
+          "id": 59,
+          "line": 534,
+          "end_line": 534,
+          "kind": "line",
+          "text": "/// templates, macros) as one JSON file.",
+          "sha256": "72667535822c1dfac9a405450bcadea74f5c9f9502682f2d8d726442d44e44fc"
+        },
+        {
+          "id": 60,
+          "line": 547,
+          "end_line": 547,
+          "kind": "line",
+          "text": "/// Import Settings…: replaces the global layer with the bundle's (validated",
+          "sha256": "bedfa30d324f076b6d56818545641ec0868c6d22280d8f90e8d7ae35466b5736"
+        },
+        {
+          "id": 61,
+          "line": 548,
+          "end_line": 548,
+          "kind": "line",
+          "text": "/// first) and returns the new effective settings and the bundle's `storage`.",
+          "sha256": "c5bfd454b4e400f14040327ba5a6880b1a9182e70df7e5dbd112f5026868e252"
+        },
+        {
+          "id": 62,
+          "line": 566,
+          "end_line": 566,
+          "kind": "line",
+          "text": "/// A JetBrains IDE's settings folder or exported archive: every",
+          "sha256": "41f5e949be45c2fe1e5d86da6e47cfb8d9776efd436b1aa11126cb488a367b5f"
+        },
+        {
+          "id": 63,
+          "line": 567,
+          "end_line": 567,
+          "kind": "line",
+          "text": "/// entry name, and the text of the entries OpenIDEA maps (the frontend does the mapping).",
+          "sha256": "65d8f274e4c658d6106307b9cca0b4c938d944e8036b23029ccefa5bb6ba7bb8"
+        },
+        {
+          "id": 64,
+          "line": 572,
+          "end_line": 572,
+          "kind": "line",
+          "text": "/// Entry name → text, for the files OpenIDEA reads: `colors/*.icls`, `keymaps/*.xml`,",
+          "sha256": "6d5c67fde0696b0326693a552fc02425bba2f075c3a6158541fdeed1a932702b"
+        },
+        {
+          "id": 65,
+          "line": 573,
+          "end_line": 573,
+          "kind": "line",
+          "text": "/// `codestyles/*.xml`, `templates/*.xml`, `inspection/*.xml`, some of `options/`, and the plugin lists",
+          "sha256": "f7981b7e0bc680c2060f9a3c247f0ad0776eb454e546cf6c6a516ffeb7c2e975"
+        },
+        {
+          "id": 66,
+          "line": 574,
+          "end_line": 574,
+          "kind": "line",
+          "text": "/// `installed.txt` and `disabled_plugins.txt` (plugin ids, one per line).",
+          "sha256": "77f7c301f8810fa1617269cb4cda14bc0b8dd9c7467ff6f7e3ceb84da5bb2552"
+        },
+        {
+          "id": 67,
+          "line": 586,
+          "end_line": 586,
+          "kind": "line",
+          "text": "// The active keymap is stored per operating system.",
+          "sha256": "cd1d91fdf3357463a12cd242dc671c2957bbf263d9c6bc5d879ace9f2fea4435"
+        },
+        {
+          "id": 68,
+          "line": 591,
+          "end_line": 591,
+          "kind": "line",
+          "text": "/// Folders whose files are all read: (folder, extension).",
+          "sha256": "c9440c42b971dbe50fa14f7f6696e2074eda1e19732581ad7a2f13030e5e18ee"
+        },
+        {
+          "id": 69,
+          "line": 601,
+          "end_line": 601,
+          "kind": "line",
+          "text": "/// The settings of a JetBrains IDE: an exported `settings.zip`, or the IDE's own settings folder",
+          "sha256": "e5dea43d8bd54e7471b8e38e2702568a2ee121a5e12be387e7e37384f2a0303e"
+        },
+        {
+          "id": 70,
+          "line": 602,
+          "end_line": 602,
+          "kind": "line",
+          "text": "/// (`options/`, `colors/`, … as an installed IDE keeps them).",
+          "sha256": "e84c3b6a77d09654e9593bed6c2e6b6c94b182bd07c8a3c5e0001a8e8d7fe7d8"
+        },
+        {
+          "id": 71,
+          "line": 607,
+          "end_line": 607,
+          "kind": "line",
+          "text": "/// Plugin ids, one per line: installed from the marketplace (an export writes it), and disabled.",
+          "sha256": "c48d23ab438aff99eda5a762d9ea2e83a2801da2520297d6c6d1c16874c77b6f"
+        },
+        {
+          "id": 72,
+          "line": 609,
+          "end_line": 609,
+          "kind": "line",
+          "text": "/// Plugin folders scanned for ids in a settings folder.",
+          "sha256": "6ae8f9cfc248f30be26635dc2ffbfa7e8c33053615023e77797af0af17be3526"
+        },
+        {
+          "id": 73,
+          "line": 620,
+          "end_line": 620,
+          "kind": "line",
+          "text": "/// Folders of the settings folder whose files are listed (their names say what the user customised).",
+          "sha256": "7180dd6dd92026ee7866c6f2fb265ea00c89fb747de3c9cdd074be81235cd445"
+        },
+        {
+          "id": 74,
+          "line": 673,
+          "end_line": 673,
+          "kind": "line",
+          "text": "// An exported archive lists the plugins in `installed.txt`; here they sit in a folder.",
+          "sha256": "8b0e85068f2d1455a74550c0a0c8f800cd80dade84dd18b3a2feaf1b215afb92"
+        },
+        {
+          "id": 75,
+          "line": 685,
+          "end_line": 685,
+          "kind": "line",
+          "text": "/// Where the IDE of settings folder `config` keeps its plugins: its `plugins/`, except under the XDG",
+          "sha256": "fbd38db8bf8d1b3aca34918ca896c65e9b99e3629b777c4c93fb0caf95ab05b5"
+        },
+        {
+          "id": 76,
+          "line": 686,
+          "end_line": 686,
+          "kind": "line",
+          "text": "/// layout (Linux), where `$XDG_CONFIG_HOME/<vendor>/<IDE>` keeps them in `$XDG_DATA_HOME/<vendor>/<IDE>`.",
+          "sha256": "22e41b790544fcf6a421da1227e1aa9f72c31940758e7ec94472576f1af5e6f0"
+        },
+        {
+          "id": 77,
+          "line": 707,
+          "end_line": 707,
+          "kind": "line",
+          "text": "/// Ids of the plugins in a plugins folder: each is a jar there, or a folder whose `lib/*.jar`",
+          "sha256": "4d1e1a0437c4a7af48505cad7e9ebb2e861cb10b99ee1cff64a438839dbaf2f2"
+        },
+        {
+          "id": 78,
+          "line": 708,
+          "end_line": 708,
+          "kind": "line",
+          "text": "/// holds `META-INF/plugin.xml`. Links are not followed.",
+          "sha256": "8b6e50654d19d6f6f8fa38364e39105fca49028a112957edee9135cd4d29a191"
+        },
+        {
+          "id": 79,
+          "line": 745,
+          "end_line": 745,
+          "kind": "line",
+          "text": "/// `<id>` of the jar's `META-INF/plugin.xml` (`<name>` when it has none, as IDEA does).",
+          "sha256": "f5a7141c4c59fe13d638d1bd4495596d1a287acbc0bd19b9f2ea6a6ca795ad1a"
+        },
+        {
+          "id": 80,
+          "line": 795,
+          "end_line": 795,
+          "kind": "line",
+          "text": "/// The global `settings.toml`, verbatim (comments included).",
+          "sha256": "e768fbb67e2989e46584a17761806145ba4726f9a92990f02478dbabd0a90013"
+        },
+        {
+          "id": 81,
+          "line": 869,
+          "end_line": 869,
+          "kind": "line",
+          "text": "// Nothing to report without a removed id.",
+          "sha256": "ecf5ed0a352114b78e413892716b5eaf8278051526858bdfb02f53425a0cf082"
+        },
+        {
+          "id": 82,
+          "line": 872,
+          "end_line": 872,
+          "kind": "line",
+          "text": "// The theme the notice is about, and the light one for good measure.",
+          "sha256": "34dc21e674af02665d41d9701b062c2a2f52f0a1bac6402098ed415f0063dffe"
+        },
+        {
+          "id": 83,
+          "line": 881,
+          "end_line": 881,
+          "kind": "line",
+          "text": "// A project layer naming it wins over the global one.",
+          "sha256": "aaacb3f27fe4ab25bb0916ed50c6d14d7192683460231a8ed63053916fbf0309"
+        },
+        {
+          "id": 84,
+          "line": 949,
+          "end_line": 949,
+          "kind": "line",
+          "text": "// A project's own settings.toml cannot change the IDE-wide list or its view options.",
+          "sha256": "365fd2962af64fde02782e16d9f6ee41441dee4a9435329c7cd36a82af1e620d"
+        },
+        {
+          "id": 85,
+          "line": 983,
+          "end_line": 983,
+          "kind": "line",
+          "text": "// Invalid project layer: ignored, global still applies.",
+          "sha256": "43907f3619731b087f4e6cdfe7602c664c2a7a93a4bc7d4d9521c782df0dd133"
+        },
+        {
+          "id": 86,
+          "line": 987,
+          "end_line": 987,
+          "kind": "line",
+          "text": "// Broken TOML in the global layer: defaults.",
+          "sha256": "b79faf4a101b78cf2e843238bcb110c5ed9c14df7189438a6266980853fbc7ed"
+        },
+        {
+          "id": 87,
+          "line": 1016,
+          "end_line": 1016,
+          "kind": "line",
+          "text": "// Setting it again changes nothing; another entry joins the table; `null` removes one.",
+          "sha256": "4ff51ff549a4c19560d04a8e5afc30942d9476b37c79372a432d7dbe851dc1bc"
+        },
+        {
+          "id": 88,
+          "line": 1082,
+          "end_line": 1082,
+          "kind": "line",
+          "text": "// An unset optional field (null) inside an object is left out.",
+          "sha256": "f3200f218c82fabab9f462bdb5d7190d092d7dcb408da6d98d874df9b45bf5c4"
+        },
+        {
+          "id": 89,
+          "line": 1087,
+          "end_line": 1087,
+          "kind": "line",
+          "text": "// Map-valued setting whose keys contain dots, replaced as a whole.",
+          "sha256": "4892bbe875f10ebd64d288dfba0341581387f4f2dadc9b171cc8da2e638962fe"
+        },
+        {
+          "id": 90,
+          "line": 1099,
+          "end_line": 1099,
+          "kind": "line",
+          "text": "// One entry of a map setting, set and removed on its own.",
+          "sha256": "cf9860e528c0328a1cbe138965de73724572663ec98b2d7f9abd8c6e33e92eb4"
+        },
+        {
+          "id": 91,
+          "line": 1120,
+          "end_line": 1120,
+          "kind": "line",
+          "text": "// New parent tables stay implicit: no empty `[languageServers]` header.",
+          "sha256": "4bb192b1140e93a7c302151201d9486e8ad03c97c0d81180ede9053131c12b2e"
+        },
+        {
+          "id": 92,
+          "line": 1128,
+          "end_line": 1128,
+          "kind": "line",
+          "text": "// A whole new entry: a table of its own, still under an implicit parent.",
+          "sha256": "48b6344c699af28256100909748013ea3e34d78420529162cb9c117442dd17e2"
+        },
+        {
+          "id": 93,
+          "line": 1145,
+          "end_line": 1145,
+          "kind": "line",
+          "text": "// Project layer is created on demand and wins.",
+          "sha256": "6d82f46fffab0becc40b9aac0b909d5a6c1fd08748e1a23990252a46986ea54d"
+        },
+        {
+          "id": 94,
+          "line": 1164,
+          "end_line": 1164,
+          "kind": "line",
+          "text": "// `SettingsStore::set` validates a key path against this JSON: a new field that",
+          "sha256": "d6ea0da7d2fe7b8d7253adc12117fc7552a5f65dec5a5e91b3720299606b1446"
+        },
+        {
+          "id": 95,
+          "line": 1165,
+          "end_line": 1165,
+          "kind": "line",
+          "text": "// serializes away when unset (`skip_serializing_if`) cannot be written.",
+          "sha256": "cb938f4ad4dec313a8d97ce928335314b6f1d261a3c0cfb944aabc1ed2e29f98"
+        },
+        {
+          "id": 96,
+          "line": 1205,
+          "end_line": 1205,
+          "kind": "line",
+          "text": "// A layer without the key: the unset state.",
+          "sha256": "f61eb5ee5e73f28b6d146560044eedb638caa71c972c51049b6d04ae517e912f"
+        },
+        {
+          "id": 97,
+          "line": 1221,
+          "end_line": 1221,
+          "kind": "line",
+          "text": "// `null` removes the key from the layer: back to following the interface.",
+          "sha256": "667f7bb05151b4246c782c6c5d9da225d73e32cd7b079fc95c0277c622bad979"
+        },
+        {
+          "id": 98,
+          "line": 1225,
+          "end_line": 1225,
+          "kind": "line",
+          "text": "// A layer already lacking the table keeps its other keys when the key is set.",
+          "sha256": "9f28745afaa3fe314a6e9c9820d8fd6794dedb45966f0778d9fc071d67cb6785"
+        },
+        {
+          "id": 99,
+          "line": 1235,
+          "end_line": 1235,
+          "kind": "line",
+          "text": "// Wrong types are still rejected.",
+          "sha256": "5dabf95abd082dde5c1ab51f01c7b2ac67f329498c5aa76d85fdba2212fcd03d"
+        },
+        {
+          "id": 100,
+          "line": 1461,
+          "end_line": 1461,
+          "kind": "line",
+          "text": "// A plugin folder whose lib/ is a link.",
+          "sha256": "bce8143f766abd4b69b494f4a3e92e49cfb90832b82d7d009d9e6eb25c69bdf1"
+        },
+        {
+          "id": 101,
+          "line": 1491,
+          "end_line": 1491,
+          "kind": "line",
+          "text": "// Elsewhere (an unpacked export, macOS, Windows) the plugins sit in the folder.",
+          "sha256": "b32134d5efb02923a20faa1ec92e2ecb732cf469344be069ed30294b8ec017e3"
+        },
+        {
+          "id": 102,
+          "line": 1558,
+          "end_line": 1558,
+          "kind": "line",
+          "text": "// `true` → `statusBar`, where the bar lived before the three-state choice.",
+          "sha256": "69b6e20e772e97a7fd8535faf592ee83cda9abc6eaa2944202cb9ad3346ba475"
+        },
+        {
+          "id": 103,
+          "line": 1564,
+          "end_line": 1564,
+          "kind": "line",
+          "text": "// `false` → `hidden`.",
+          "sha256": "4488acb10dc63f15f26aaa8af3a9b3446fdbda367dbd9350a04e6e672c22a91a"
+        },
+        {
+          "id": 104,
+          "line": 1570,
+          "end_line": 1570,
+          "kind": "line",
+          "text": "// An explicit three-state value wins over the migrated legacy key.",
+          "sha256": "193caa5645cef1740f21c7700be6c254651f8cd04bda769a18f471c9bcfd9e21"
+        },
+        {
+          "id": 105,
+          "line": 1580,
+          "end_line": 1580,
+          "kind": "line",
+          "text": "// A non-boolean legacy value is dropped and the default (status bar) is used.",
+          "sha256": "573ed1d5fe8fbd33c8420b2ab5861f317dd1c5d6b7778ab903709d382e703620"
+        },
+        {
+          "id": 106,
+          "line": 1697,
+          "end_line": 1697,
+          "kind": "line",
+          "text": "// An empty project list doesn't clear the user's, nor the built-in one.",
+          "sha256": "a221a4294f349b2313c77af8dcdb3c049499a7b195f8adbaae468ab812efeef9"
+        },
+        {
+          "id": 107,
+          "line": 1777,
+          "end_line": 1777,
+          "kind": "line",
+          "text": "// Project scope cannot force auto-resume or disable close warnings.",
+          "sha256": "4ec646c856a1dc72972c8718cc6fdb34d33c2a44e973a069400d5ebf6058b0c6"
+        },
+        {
+          "id": 108,
+          "line": 1781,
+          "end_line": 1781,
+          "kind": "line",
+          "text": "// Global user scope updates USER_ONLY settings; project layer still overrides networkRetryWindow until cleared.",
+          "sha256": "7ec50111ae8353c54d7ba0433af0368fd76d29f9d14992b9e76eac5579f9a81e"
+        }
+      ]
+    },
+    {
       "module": "agentmemory",
       "rank": 41,
       "source": "crates/ide-agent/src/memory.rs",

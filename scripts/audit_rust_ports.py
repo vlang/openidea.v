@@ -52,6 +52,7 @@ SOURCES = (
     ("toolsmanager", 31, "crates/ide-tools/src/lib.rs", "reference/ide_tools_lib.rs"),
     ("agentworktree", 33, "crates/ide-agent/src/worktree.rs", "reference/ide_agent_worktree.rs"),
     ("javasdk", 34, "crates/ide-sdk/src/java.rs", "reference/ide_sdk_java.rs"),
+    ("workspacesettings", 35, "crates/ide-workspace/src/settings.rs", "reference/ide_workspace_settings.rs"),
     ("dbsql", 36, "crates/ide-db/src/sql.rs", "reference/ide_db_sql.rs"),
     ("pluginsdk", 39, "sdk/rust/openidea-plugin/src/lib.rs", "reference/openidea_plugin_lib.rs"),
     ("agentmemory", 41, "crates/ide-agent/src/memory.rs", "reference/ide_agent_memory.rs"),

@@ -43,6 +43,7 @@ the source being translated.
 | 31 | `crates/ide-tools/src/lib.rs` | 87,914 | 1,981 | `toolsmanager` |
 | 33 | `crates/ide-agent/src/worktree.rs` | 87,285 | 1,947 | `agentworktree` |
 | 34 | `crates/ide-sdk/src/java.rs` | 87,182 | 1,870 | `javasdk` |
+| 35 | `crates/ide-workspace/src/settings.rs` | 85,061 | 1,789 | `workspacesettings` |
 | 36 | `crates/ide-db/src/sql.rs` | 84,912 | 1,568 | `dbsql` |
 | 39 | `sdk/rust/openidea-plugin/src/lib.rs` | 83,459 | 1,836 | `pluginsdk` |
 | 41 | `crates/ide-agent/src/memory.rs` | 81,948 | 2,039 | `agentmemory` |
@@ -931,6 +932,12 @@ The validated compiler is V 0.5.2 at
 Fallible owned values use explicit `or` handling to retain the move tracking
 described in [OWNERSHIP.md](OWNERSHIP.md). Native validation is performed on
 Linux; external production adapters still need their own integration testing.
+
+## Workspace settings (rank 35)
+
+`workspacesettings` implements layered defaults, user and project settings; comment-preserving TOML edits; locale initialization; settings bundles and JetBrains imports. The pinned source's 68 functions and 108 comments are mapped and preserved. Imported engine boundaries are explicit in the module README and source map.
+
+See [workspacesettings/README.md](workspacesettings/README.md) for the native API, ownership rules, compatibility details and tests, and [workspacesettings/translation.json](workspacesettings/translation.json) for each source mapping.
 
 ## Agent memory (rank 41)
 

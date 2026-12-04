@@ -61,6 +61,7 @@ MODULES = (
     "agentworktree",
     "pluginsdk",
     "javasdk",
+    "workspacesettings",
     "agentmemory",
 )
 OWNERSHIP_PREFIXES = {
@@ -101,10 +102,13 @@ OWNERSHIP_PREFIXES = {
     "agentworktree": "agentworktree",
     "pluginsdk": "pluginsdk",
     "javasdk": "javasdk",
+    "workspacesettings": "workspacesettings",
     "agentmemory": "agentmemory",
 }
 NEGATIVE = {
+    "workspacesettings_moved_storage": ('use of moved value', '`storage`'),
     "agentmemory_moved_entries": ('use of moved value', '`entries`'),
+    "workspacesettings_without_ownership": ('workspacesettings requires v -ownership',),
     "agentmemory_without_ownership": ('agentmemory requires v -ownership',),
     "javasdk_without_ownership": ('javasdk requires v -ownership',),
     "javasdk_bad_move": ('use of moved value', '`jdk.home`'),
