@@ -1316,3 +1316,18 @@ python3 scripts/audit_rust_ports.py
 ```
 
 Use writable `TMPDIR` and `VMODULES` directories. Results are recorded in `bin/rust_ports/all_dbclickhouse_results.json`; the source inventory and `top100.txt` remain pinned to the original upstream commit.
+
+## Agent host operations validation (rank 43)
+
+Validated on Linux with unmodified V `675daad7e308485b49b6dee6b499df8dc628dcc0`, using `-ownership -no-skip-unused -cc gcc -no-parallel`. All **9 driver checks passed**: whole-module checking, native compilation and smoke execution, behavioral tests, the positive ownership fixture, and the specified negative ownership diagnostics. Windows and macOS execution was not performed in this environment.
+
+The source audit preserves the exact rank-43 snapshot (80,737 bytes, 2,070 lines), 114 function bodies and 141 comments. The module README records the behavioral coverage and imported-engine boundaries.
+
+```sh
+python3 scripts/check_rust_ports.py --v /path/to/v \
+  --vflags='-cc gcc -no-parallel' --mode all --modules agenthost
+python3 scripts/generate_agenthost_mapping.py --check
+python3 scripts/audit_rust_ports.py
+```
+
+Use writable `TMPDIR` and `VMODULES` directories. Results are recorded in `bin/rust_ports/all_agenthost_results.json`; the source inventory and `top100.txt` remain pinned to the original upstream commit.

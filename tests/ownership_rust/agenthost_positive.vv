@@ -1,0 +1,16 @@
+module main
+import agenthost
+fn main() {
+ source := '{"result":{"large":18446744073709551615}}'.to_owned()
+ parsed := agenthost.parse_mcp_http_response(&source) or { panic(err) }
+ assert source.contains('large'.to_owned())
+ assert parsed.str().contains('large'.to_owned())
+ mut env := map[string]string{}
+ agenthost.prepare_login_launch_env(true, true, mut env, &map[string]string{})
+ assert env['REMOTE_CONTAINERS'] == '1'
+ assert env['GH_BROWSER'] == 'true'
+ mut guard := agenthost.begin_installing('owned-positive'.to_owned()) or { panic(err) }
+ assert 'owned-positive' in agenthost.installing()
+ guard.drop()
+ assert 'owned-positive' !in agenthost.installing()
+}

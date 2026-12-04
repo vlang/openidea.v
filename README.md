@@ -1,17 +1,17 @@
 # OpenIDEA in V
 
-This repository translates 45 selected files in the size-ranked Rust/TypeScript sources of
+This repository translates 46 selected files in the size-ranked Rust/TypeScript sources of
 [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) at commit
 [`37e2e250e935cbf0f8db9d00535bae027d5045f3`](https://github.com/l0ng-ai/openidea/commit/37e2e250e935cbf0f8db9d00535bae027d5045f3)
 to native V. The exact selected sources and ranks are listed below.
 
-Together they contain 127,644 source lines. Their native modules are
+Together they contain 129,714 source lines. Their native modules are
 `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`,
 `windowmanager`, `sdkapply`, `projecthost`, `withost`, `lsphost`, `pluginruntime`,
 `vcscommands`, `coresettings`, `dapmanager`, `tomcatrun`, `vcsrepo`, `dbmanager`,
 `vfswatch`, `vcswrite`, `sdkhost`, `sdkdiscover`, `dbconn`, `jdtls`, `dbsql`,
 `gradlemodel`, `childprocess`, `languageregistry`, `runimport`, `toolregistry`,
-`gitcli`, `pluginsandbox`, `javacbuild`, `toolsmanager`, `javacompile`, `agentworktree`, `pluginsdk`, `javasdk`, `workspacesettings`, `pluginuipoints`, `agentmemory`, `dbclickhouse`.
+`gitcli`, `pluginsandbox`, `javacbuild`, `toolsmanager`, `javacompile`, `agentworktree`, `pluginsdk`, `javasdk`, `workspacesettings`, `pluginuipoints`, `agentmemory`, `dbclickhouse`, `agenthost`.
 All require `v -ownership`. Browser-only WebKit/WebView2 setup from rank 7
 is explicitly excluded under the native `ui2` requirement; its original comments
 remain in the audit. Imported modules that have not been ported have explicit
@@ -24,10 +24,10 @@ Coverage against the pinned `top100.txt` ranking:
 
 | Measure | Represented by the completed ports | Share |
 | --- | ---: | ---: |
-| All ranked files | 45 / 100 | 45.0% |
-| Rust files in the ranking | 44 / 72 | 61.1% |
-| All ranked source lines | 127,644 / 224,607 | 56.8% |
-| Rust source lines in the ranking | 111,168 / 157,086 | 70.8% |
+| All ranked files | 46 / 100 | 46.0% |
+| Rust files in the ranking | 45 / 72 | 62.5% |
+| All ranked source lines | 129,714 / 224,607 | 57.8% |
+| Rust source lines in the ranking | 113,238 / 157,086 | 72.1% |
 
 These figures measure source translation coverage. They do not measure end-to-end IDE readiness: the documented imported-service integrations, native UI work and remaining files are separate work. Reviewed browser-only exclusions remain recorded in the source maps.
 
@@ -82,6 +82,7 @@ harnesses. The pinned checkout has **2,886 eligible files** after excluding
 | 40 | 81,973 | 1,878 | `crates/ide-host/src/plugins/ui_points.rs` |
 | 41 | 81,948 | 2,039 | `crates/ide-agent/src/memory.rs` |
 | 42 | 81,004 | 1,741 | `crates/ide-db/src/clickhouse.rs` |
+| 43 | 80,737 | 2,070 | `crates/ide-host/src/ops/agent.rs` |
 | 57 | 72,606 | 1,746 | `crates/ide-lsp/src/convert.rs` |
 | 60 | 71,467 | 1,751 | `crates/ide-build/src/gradle.rs` |
 | 65 | 69,109 | 1,561 | `crates/ide-core/src/process.rs` |
@@ -162,6 +163,7 @@ for repeatable generation and independent audits.
 | `pluginuipoints/` | Plugin contribution validation, ordered typed settings schemas, API and capability gates, and view, editor, asset and locale metadata from rank 40 |
 | `agentmemory/` | Instruction, rule and auto-memory discovery; workspace trust and policy resolution; provider delivery staging; memory creation, promotion, deletion and reset from rank 41 |
 | `dbclickhouse/` | ClickHouse session setup, request construction, bounded streaming row decoding, cancellation, error handling and workspace reads from rank 42 |
+| `agenthost/` | Agent command routing, trust checks, login sessions, provider operations, task coordination, memory and skill host APIs from rank 43 |
 | `rust_ports.json` | Exact Rust function/declaration/comment inventory and source provenance |
 | `translation.json` in each Rust module and `agentmanager/agentskills_translation.json` | Source-to-V function mappings, reviewed browser-only exclusions and external placeholders |
 | Each Rust module’s `cmd/check_<module>` | Native ownership build entry points |
@@ -198,8 +200,9 @@ Rank 35 adds 68 function bodies and 108 comments.
 Rank 40 adds 61 function bodies and 171 comments.
 Rank 41 adds 64 function bodies and 79 comments.
 Rank 42 adds 67 function bodies and 22 comments.
+Rank 43 adds 114 function bodies and 141 comments.
 The Rust inventory contains
-**5,303 named functions/signatures and 8,635 comments**.
+**5,417 named functions/signatures and 8,776 comments**.
 Twelve browser-only functions/tests
 from rank 7 are documented UI exclusions; they are not counted as translated
 bodies. Four WebKit-only helper declarations are excluded on the same basis.

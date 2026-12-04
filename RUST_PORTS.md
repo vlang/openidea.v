@@ -49,6 +49,7 @@ the source being translated.
 | 40 | `crates/ide-host/src/plugins/ui_points.rs` | 81,973 | 1,878 | `pluginuipoints` |
 | 41 | `crates/ide-agent/src/memory.rs` | 81,948 | 2,039 | `agentmemory` |
 | 42 | `crates/ide-db/src/clickhouse.rs` | 81,004 | 1,741 | `dbclickhouse` |
+| 43 | `crates/ide-host/src/ops/agent.rs` | 80,737 | 2,070 | `agenthost` |
 | 57 | `crates/ide-lsp/src/convert.rs` | 72,606 | 1,746 | `lspmanager` |
 | 60 | `crates/ide-build/src/gradle.rs` | 71,467 | 1,751 | `gradlemodel` |
 | 65 | `crates/ide-core/src/process.rs` | 69,109 | 1,561 | `childprocess` |
@@ -958,3 +959,11 @@ See [agentmemory/README.md](agentmemory/README.md) for the native API, ownership
 `dbclickhouse` implements ClickHouse session setup, request construction, bounded streaming row decoding, cancellation, error handling and workspace reads. The pinned source's 67 functions and 22 comments are mapped and preserved. Imported engine boundaries are explicit in the module README and source map.
 
 See [dbclickhouse/README.md](dbclickhouse/README.md) for the native API, ownership rules, compatibility details and tests, and [dbclickhouse/translation.json](dbclickhouse/translation.json) for each source mapping.
+
+## Agent host operations (rank 43)
+
+`agenthost` implements agent command routing, trust checks, login sessions, provider operations, task coordination, memory and skill host APIs. The pinned source's 114 functions and 141 comments are mapped and preserved. Imported engine boundaries are explicit in the module README and source map.
+
+See [agenthost/README.md](agenthost/README.md) for the native API, ownership rules, compatibility details and tests, and [agenthost/translation.json](agenthost/translation.json) for each source mapping.
+
+The integration also corrects the borrow order in `agentmanager.AgentManager.create`: memory overrides are normalized before optional request fields are consumed. This keeps the existing behavior while allowing the new host entry point to compile under the pinned ownership checker.

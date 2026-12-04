@@ -185879,6 +185879,2927 @@
           "sha256": "89ec677b15881bb6f0e934e494f53faad45a3a7e13a75357e5c077cec4d358ae"
         }
       ]
+    },
+    {
+      "module": "agenthost",
+      "rank": 43,
+      "source": "crates/ide-host/src/ops/agent.rs",
+      "snapshot": "reference/ide_host_ops_agent.rs",
+      "bytes": 80737,
+      "lines": 2070,
+      "sha256": "1f3fd0d6041cfce089d4f80d71b039cf8f55c41181417d381bb1a2fd01cbb47e",
+      "summary": {
+        "functions": 114,
+        "function_bodies": 114,
+        "abstract_functions": 0,
+        "test_functions": 4,
+        "production_functions": 110,
+        "nested_functions": 0,
+        "comments": 141,
+        "declarations": {
+          "const": 2,
+          "mod": 1,
+          "static": 1,
+          "struct": 1,
+          "type": 1
+        }
+      },
+      "functions": [
+        {
+          "id": "L27:agent_subscribe",
+          "name": "agent_subscribe",
+          "line": 27,
+          "end_line": 39,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn agent_subscribe(\n    host: &Host,\n    window: &str,\n    on_event: Channel<AgentEvent>,\n    subscriber: String,\n) -> IdeResult<Vec<AgentTask>>",
+          "body_sha256": "659c972da790a8efdd040f2d61d97cb0bff603f4277f9779d5f2c822617842d6",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_subscribe",
+          "is_test": false
+        },
+        {
+          "id": "L43:agent_unsubscribe",
+          "name": "agent_unsubscribe",
+          "line": 43,
+          "end_line": 46,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn agent_unsubscribe(host: &Host, window: &str, subscriber: String) -> IdeResult<()>",
+          "body_sha256": "9672662d9f45459c1299f3f55817e9ec8cfd7f20f4abf564291587cbb0f27413",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_unsubscribe",
+          "is_test": false
+        },
+        {
+          "id": "L51:agent_providers",
+          "name": "agent_providers",
+          "line": 51,
+          "end_line": 61,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_providers(host: &Host, window: &str) -> IdeResult<Vec<AgentProvider>>",
+          "body_sha256": "583cc9b55a07a5becd07e6de9b631a61edc73dd451148e8544ea03e56cb61445",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_providers",
+          "is_test": false
+        },
+        {
+          "id": "L65:agent_hermes_profiles",
+          "name": "agent_hermes_profiles",
+          "line": 65,
+          "end_line": 69,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_hermes_profiles(host: &Host, window: &str) -> IdeResult<Vec<ide_agent::hermes::HermesProfile>>",
+          "body_sha256": "8aa84ae23a397c6254d682276de99bc8ed381e29ee6fc94a0280f5d234be86d5",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_hermes_profiles",
+          "is_test": false
+        },
+        {
+          "id": "L73:agent_refresh_models",
+          "name": "agent_refresh_models",
+          "line": 73,
+          "end_line": 83,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub fn agent_refresh_models(\n    host: &Host,\n    window: &str,\n    provider: String,\n    force: bool,\n    model: Option<String>,\n) -> IdeResult<AgentModelCatalog>",
+          "body_sha256": "139531e8c77fee4804bdfc234f5722cfe663a60280a1a37b07ad9ddeeda5530f",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_refresh_models",
+          "is_test": false
+        },
+        {
+          "id": "L87:agent_preview_copilot_models",
+          "name": "agent_preview_copilot_models",
+          "line": 87,
+          "end_line": 96,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_preview_copilot_models(\n    host: &Host,\n    window: &str,\n    account: String,\n    model: Option<String>,\n) -> IdeResult<AgentModelCatalog>",
+          "body_sha256": "4d404e6230b0da868cda63bbdf5fd52f1d60bba0e7673097fe055a398fcbd8d2",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_preview_copilot_models",
+          "is_test": false
+        },
+        {
+          "id": "L101:agent_set_command",
+          "name": "agent_set_command",
+          "line": 101,
+          "end_line": 104,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub fn agent_set_command(host: &Host, window: &str, id: String, command: Option<String>) -> IdeResult<()>",
+          "body_sha256": "2be49cd0428683693e2c386f17e7a12ae379c6dc7a08ee3a3e5f7448d648511a",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_set_command",
+          "is_test": false
+        },
+        {
+          "id": "L108:agent_set_additional_args",
+          "name": "agent_set_additional_args",
+          "line": 108,
+          "end_line": 111,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub fn agent_set_additional_args(host: &Host, window: &str, id: String, args: Vec<String>) -> IdeResult<()>",
+          "body_sha256": "dfceb924ecd29c6ec52b7b54dc87d9ed3895b85aa98687b1ccf445118cdae95f",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_set_additional_args",
+          "is_test": false
+        },
+        {
+          "id": "L116:agent_set_env",
+          "name": "agent_set_env",
+          "line": 116,
+          "end_line": 124,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub fn agent_set_env(\n    host: &Host,\n    window: &str,\n    id: String,\n    env: std::collections::BTreeMap<String, String>,\n) -> IdeResult<()>",
+          "body_sha256": "5bc5a407a1c4fd54a3fd3076187772918d3c97906ee6233a1a3d2f1c719da5b1",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_set_env",
+          "is_test": false
+        },
+        {
+          "id": "L128:agent_copilot_auth_status",
+          "name": "agent_copilot_auth_status",
+          "line": 128,
+          "end_line": 138,
+          "has_body": true,
+          "signature": "#[command(trust = outside_restricted)]\npub async fn agent_copilot_auth_status(host: &Host, window: &str) -> IdeResult<CopilotAuthStatus>",
+          "body_sha256": "3920cadde3219dc26aa01b9da9b424cfb61a6c681b3ef54098842a0334614a58",
+          "attributes": [
+            "[command(trust=outside_restricted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_copilot_auth_status",
+          "is_test": false
+        },
+        {
+          "id": "L143:prepare_login_launch_env",
+          "name": "prepare_login_launch_env",
+          "line": 143,
+          "end_line": 170,
+          "has_body": true,
+          "signature": "fn prepare_login_launch_env(\n    is_remote: bool,\n    target_is_gh: bool,\n    env: &mut std::collections::BTreeMap<String, String>,\n    host_has: impl Fn(&str) -> bool,\n)",
+          "body_sha256": "3f93b82ae476b52505fe5748873163f951e2c23813bc82e9d4ac91e70266d02b",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "prepare_login_launch_env",
+          "is_test": false
+        },
+        {
+          "id": "L172:apply_remote_login_env",
+          "name": "apply_remote_login_env",
+          "line": 172,
+          "end_line": 177,
+          "has_body": true,
+          "signature": "fn apply_remote_login_env(host: &Host, cwd: &std::path::Path, target_is_gh: bool, launch: &mut LoginLaunch)",
+          "body_sha256": "fd229096316e677186f0733b0ddcceb2706e2ddb38b4f30ffe448efc7fc423b1",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "apply_remote_login_env",
+          "is_test": false
+        },
+        {
+          "id": "L179:spawn_login_pty",
+          "name": "spawn_login_pty",
+          "line": 179,
+          "end_line": 211,
+          "has_body": true,
+          "signature": "fn spawn_login_pty(\n    host: &Host,\n    window: &str,\n    cwd: std::path::PathBuf,\n    launch: LoginLaunch,\n    cols: u16,\n    rows: u16,\n    on_event: Channel<AgentLoginEvent>,\n) -> IdeResult<ide_terminal::TerminalInfo>",
+          "body_sha256": "18cb05238958005ccf8260b757faa7f8ddd7e19cd7858b1354d9499d313326bc",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "spawn_login_pty",
+          "is_test": false
+        },
+        {
+          "id": "L215:agent_login_spawn",
+          "name": "agent_login_spawn",
+          "line": 215,
+          "end_line": 245,
+          "has_body": true,
+          "signature": "#[command(trust = outside_restricted)]\npub async fn agent_login_spawn(\n    host: &Host,\n    window: &str,\n    id: String,\n    cols: u16,\n    rows: u16,\n    on_event: Channel<AgentLoginEvent>,\n) -> IdeResult<ide_terminal::TerminalInfo>",
+          "body_sha256": "a6fd741879a030a14365834e8ca2d54fcc156e9e77fd4eccf445f13ab0f0be4e",
+          "attributes": [
+            "[command(trust=outside_restricted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_login_spawn",
+          "is_test": false
+        },
+        {
+          "id": "L250:agent_gh_login_spawn",
+          "name": "agent_gh_login_spawn",
+          "line": 250,
+          "end_line": 265,
+          "has_body": true,
+          "signature": "#[command(trust = outside_restricted)]\npub async fn agent_gh_login_spawn(\n    host: &Host,\n    window: &str,\n    cols: u16,\n    rows: u16,\n    on_event: Channel<AgentLoginEvent>,\n) -> IdeResult<ide_terminal::TerminalInfo>",
+          "body_sha256": "4cfcd574af12a751c8f07ba72e801d3ba5059869eeea8c323636fcb9fe105d02",
+          "attributes": [
+            "[command(trust=outside_restricted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_gh_login_spawn",
+          "is_test": false
+        },
+        {
+          "id": "L268:save_custom_agent",
+          "name": "save_custom_agent",
+          "line": 268,
+          "end_line": 271,
+          "has_body": true,
+          "signature": "pub fn save_custom_agent(host: &Host, window: &str, input: CustomAgentInput) -> IdeResult<()>",
+          "body_sha256": "afb9ee967769bd93b1074dd9dcb7c41a27668db8ad7cc64411eac9f12f2543b8",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "save_custom_agent",
+          "is_test": false
+        },
+        {
+          "id": "L274:remove_custom_agent",
+          "name": "remove_custom_agent",
+          "line": 274,
+          "end_line": 277,
+          "has_body": true,
+          "signature": "pub fn remove_custom_agent(host: &Host, window: &str, id: String) -> IdeResult<()>",
+          "body_sha256": "92af0b42229bd44324c00bbaa42b3f87dc967bedfbb2e79b0358baedfeaa652a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "remove_custom_agent",
+          "is_test": false
+        },
+        {
+          "id": "L280:import_acp_agents",
+          "name": "import_acp_agents",
+          "line": 280,
+          "end_line": 283,
+          "has_body": true,
+          "signature": "pub fn import_acp_agents(host: &Host, window: &str, text: String) -> IdeResult<Vec<AcpImportOutcome>>",
+          "body_sha256": "f03390f9e6fb098b41849ecd0e2fbe4d4285be9f4196a8bd2b6246ff35d674b4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "import_acp_agents",
+          "is_test": false
+        },
+        {
+          "id": "L286:registry_paths",
+          "name": "registry_paths",
+          "line": 286,
+          "end_line": 288,
+          "has_body": true,
+          "signature": "pub(crate) fn registry_paths(host: &Host) -> RegistryPaths",
+          "body_sha256": "066f9b5dec83bb9bc5514a6196e3b4472ba3eeec4803fcd81da5ce13c0c4b1f9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "registry_paths",
+          "is_test": false
+        },
+        {
+          "id": "L293:agent_registry_list",
+          "name": "agent_registry_list",
+          "line": 293,
+          "end_line": 304,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_registry_list(host: &Host, request: RequestId) -> IdeResult<AgentRegistry>",
+          "body_sha256": "dfe4a98db50baed70a1d5fbce2605314020890a34c82134af4af932f020dd7c1",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_registry_list",
+          "is_test": false
+        },
+        {
+          "id": "L311:installing",
+          "name": "installing",
+          "line": 311,
+          "end_line": 313,
+          "has_body": true,
+          "signature": "fn installing() -> std::sync::MutexGuard<'static, HashSet<String>>",
+          "body_sha256": "fdbf741e913114957bd430ce9727a79fcef4e0e4719c496ffb7393a3ee7e8d23",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "installing",
+          "is_test": false
+        },
+        {
+          "id": "L319:begin",
+          "name": "begin",
+          "line": 319,
+          "end_line": 324,
+          "has_body": true,
+          "signature": "fn begin(id: &str) -> IdeResult<Self>",
+          "body_sha256": "b7fa6123b0e900dc81caec9047b3bddfb65cc71b395171ce751a3e7c6a5d5071",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Installing",
+              "line": 318,
+              "trait": null
+            }
+          ],
+          "qualified_name": "Installing::begin",
+          "is_test": false
+        },
+        {
+          "id": "L328:drop",
+          "name": "drop",
+          "line": 328,
+          "end_line": 330,
+          "has_body": true,
+          "signature": "fn drop(&mut self)",
+          "body_sha256": "e8d1551a6a84697910d7ab52cb70f3dfaaa4652237733b8fe2aa0adff6665f6d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "Installing",
+              "line": 327,
+              "trait": "Drop"
+            }
+          ],
+          "qualified_name": "Installing::drop",
+          "is_test": false
+        },
+        {
+          "id": "L336:agent_registry_install",
+          "name": "agent_registry_install",
+          "line": 336,
+          "end_line": 390,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_registry_install(\n    host: &Host,\n    id: String,\n    request: RequestId,\n    on_event: Channel<InstallEvent>,\n) -> IdeResult<()>",
+          "body_sha256": "5becef416b587662f32703b826e23f3972672357e9dc31962998ddaf0db00ca4",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_registry_install",
+          "is_test": false
+        },
+        {
+          "id": "L394:agent_registry_remove",
+          "name": "agent_registry_remove",
+          "line": 394,
+          "end_line": 401,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_registry_remove(host: &Host, id: String) -> IdeResult<()>",
+          "body_sha256": "4bd48ff119dacdd2b1c7a277978144e52a915539d04e608d56ad5ecda53ed471",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_registry_remove",
+          "is_test": false
+        },
+        {
+          "id": "L406:agent_commands",
+          "name": "agent_commands",
+          "line": 406,
+          "end_line": 413,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_commands(\n    host: &Host,\n    window: &str,\n    provider: String,\n    task: Option<String>,\n) -> IdeResult<Vec<AgentCommand>>",
+          "body_sha256": "df622f7257bfd95f8a37e2a9573aad82ca11b1c26e6288e79a4404527603f2c4",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_commands",
+          "is_test": false
+        },
+        {
+          "id": "L419:agent_entries",
+          "name": "agent_entries",
+          "line": 419,
+          "end_line": 427,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_entries(\n    host: &Host,\n    window: &str,\n    task: String,\n    subagent: Option<String>,\n) -> IdeResult<Vec<AgentEntry>>",
+          "body_sha256": "ee632c25ccfb0c85a3939882820d7f8adcb8dabf76b12ee467c93181e6206e27",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_entries",
+          "is_test": false
+        },
+        {
+          "id": "L431:agent_external_sessions",
+          "name": "agent_external_sessions",
+          "line": 431,
+          "end_line": 435,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_external_sessions(host: &Host, window: &str) -> IdeResult<Vec<ExternalSession>>",
+          "body_sha256": "1040cc43b250fd748c6f245772bbdc6ecad0b10415a931cabf6d6082d5580ab3",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_external_sessions",
+          "is_test": false
+        },
+        {
+          "id": "L439:agent_import_session",
+          "name": "agent_import_session",
+          "line": 439,
+          "end_line": 448,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_import_session(\n    host: &Host,\n    window: &str,\n    provider: String,\n    session_id: String,\n) -> IdeResult<AgentTask>",
+          "body_sha256": "84a3938e0e921ae6305faabcbf171d12a8ff5b974c2b709546632ce6b061e5db",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_import_session",
+          "is_test": false
+        },
+        {
+          "id": "L453:agent_fork_session",
+          "name": "agent_fork_session",
+          "line": 453,
+          "end_line": 463,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_fork_session(\n    host: &Host,\n    window: &str,\n    provider: String,\n    session_id: String,\n    cwd: String,\n) -> IdeResult<AgentTask>",
+          "body_sha256": "01d5521d258170d509248b0b49cd26c8f721c4bfad3a88821f5b9d580eac4d18",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_fork_session",
+          "is_test": false
+        },
+        {
+          "id": "L466:agent_create",
+          "name": "agent_create",
+          "line": 466,
+          "end_line": 476,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_create(host: &Host, window: &str, request: NewAgentTask) -> IdeResult<AgentTask>",
+          "body_sha256": "5f150765d78a0013df9de96a834452a4c96c09fa2ea841614c32f272ba64a7e4",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_create",
+          "is_test": false
+        },
+        {
+          "id": "L480:agent_prompt",
+          "name": "agent_prompt",
+          "line": 480,
+          "end_line": 483,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_prompt(host: &Host, window: &str, task: String, prompt: AgentPrompt, now: bool) -> IdeResult<()>",
+          "body_sha256": "8a2d8460ea2f18e8605275a8d31558f2c903ebeaf504fdb91110f9e713b9069d",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_prompt",
+          "is_test": false
+        },
+        {
+          "id": "L488:agent_shell",
+          "name": "agent_shell",
+          "line": 488,
+          "end_line": 501,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_shell(\n    host: &Host,\n    window: &str,\n    task: String,\n    command: String,\n    request: RequestId,\n) -> IdeResult<()>",
+          "body_sha256": "016a63401cfb9b92294cd130f60d3a18a24adc6f1f9568fca794eb5420ce61bb",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_shell",
+          "is_test": false
+        },
+        {
+          "id": "L505:agent_answer_question",
+          "name": "agent_answer_question",
+          "line": 505,
+          "end_line": 514,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_answer_question(\n    host: &Host,\n    window: &str,\n    task: String,\n    question: String,\n    answer: Option<String>,\n) -> IdeResult<()>",
+          "body_sha256": "991e6c839620b00d9322e4eed65afd2ae67f4455bf070db914da2c75d6a6fb94",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_answer_question",
+          "is_test": false
+        },
+        {
+          "id": "L518:agent_unqueue",
+          "name": "agent_unqueue",
+          "line": 518,
+          "end_line": 520,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn agent_unqueue(host: &Host, window: &str, task: String, queued: String) -> IdeResult<AgentQueued>",
+          "body_sha256": "e577b5b050e283d058f850685b0dc0bc7c6a4ae22dc28d92ddde2ccb228a0cfe",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_unqueue",
+          "is_test": false
+        },
+        {
+          "id": "L524:agent_send_queued_now",
+          "name": "agent_send_queued_now",
+          "line": 524,
+          "end_line": 527,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_send_queued_now(host: &Host, window: &str, task: String, queued: String) -> IdeResult<()>",
+          "body_sha256": "eb99f09a8e50e9928b6e0f246456f8bf879f2ab9b67ec358682360a8b67e41c5",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_send_queued_now",
+          "is_test": false
+        },
+        {
+          "id": "L531:agent_set_config",
+          "name": "agent_set_config",
+          "line": 531,
+          "end_line": 534,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_set_config(host: &Host, window: &str, task: String, option: String, value: String) -> IdeResult<()>",
+          "body_sha256": "1660ae186c3ba3d87f992939f9cdfdf7f5c05199eb209b674f212618f30632bb",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_set_config",
+          "is_test": false
+        },
+        {
+          "id": "L538:agent_fork",
+          "name": "agent_fork",
+          "line": 538,
+          "end_line": 541,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_fork(host: &Host, window: &str, task: String, turns: Option<u32>) -> IdeResult<AgentTask>",
+          "body_sha256": "acc6c57a2b8fcd766020b2a2ba6687a0297c51ea6cfa5cda205d39ff86d511f2",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_fork",
+          "is_test": false
+        },
+        {
+          "id": "L546:agent_rollback",
+          "name": "agent_rollback",
+          "line": 546,
+          "end_line": 555,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_rollback(\n    host: &Host,\n    window: &str,\n    task: String,\n    turns: u32,\n    files: bool,\n) -> IdeResult<Option<AgentPrompt>>",
+          "body_sha256": "d2fc7d44c03c4ba6aed66d319315f4ad86c1771b6daa38c9010c5ddf2fc2203f",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_rollback",
+          "is_test": false
+        },
+        {
+          "id": "L559:agent_cli_update_check",
+          "name": "agent_cli_update_check",
+          "line": 559,
+          "end_line": 566,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_cli_update_check(\n    host: &Host,\n    window: &str,\n    provider: String,\n    request: RequestId,\n) -> IdeResult<AgentCliUpdateResult>",
+          "body_sha256": "05ebbbb0b31210b025547093c22772066d7c9988ac31a4390669310cd2454ae3",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_cli_update_check",
+          "is_test": false
+        },
+        {
+          "id": "L570:agent_cli_update",
+          "name": "agent_cli_update",
+          "line": 570,
+          "end_line": 578,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_cli_update(\n    host: &Host,\n    window: &str,\n    provider: String,\n    offer: AgentCliOffer,\n    request: RequestId,\n) -> IdeResult<AgentCliUpdateResult>",
+          "body_sha256": "133d12f8981cd5fcd52f4c57e62a7d77f40571861f2aa35be12a51770fed3127",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_cli_update",
+          "is_test": false
+        },
+        {
+          "id": "L580:cli_update",
+          "name": "cli_update",
+          "line": 580,
+          "end_line": 598,
+          "has_body": true,
+          "signature": "async fn cli_update(\n    host: &Host,\n    window: &str,\n    provider: String,\n    offer: Option<AgentCliOffer>,\n    request: RequestId,\n) -> IdeResult<AgentCliUpdateResult>",
+          "body_sha256": "7be84ae80996965be41b9f4a6b34507f0f558eecf9fda30b140ee69b94bbb3d9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "cli_update",
+          "is_test": false
+        },
+        {
+          "id": "L603:agent_probe",
+          "name": "agent_probe",
+          "line": 603,
+          "end_line": 606,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_probe(host: &Host, window: &str, provider: String, refresh: bool) -> IdeResult<AgentProbe>",
+          "body_sha256": "aefe7aa4bfecc7d419b8170938744fb3a201b608cec3a77e6ffc7e3563c485a1",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_probe",
+          "is_test": false
+        },
+        {
+          "id": "L610:agent_context_usage",
+          "name": "agent_context_usage",
+          "line": 610,
+          "end_line": 613,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_context_usage(host: &Host, window: &str, task: String) -> IdeResult<AgentContextUsage>",
+          "body_sha256": "95b8c7cde02e2dfde75e5ccfb6ebc6954854611919b9a8442e03ad3f22193ce7",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_context_usage",
+          "is_test": false
+        },
+        {
+          "id": "L617:agent_cancel",
+          "name": "agent_cancel",
+          "line": 617,
+          "end_line": 619,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn agent_cancel(host: &Host, window: &str, task: String, subagent: Option<String>) -> IdeResult<()>",
+          "body_sha256": "e9a85502c65eff7a8fa0156685eb04a269a6b85f8039967f6bcc0271ff8e30f0",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_cancel",
+          "is_test": false
+        },
+        {
+          "id": "L624:agent_resume_task",
+          "name": "agent_resume_task",
+          "line": 624,
+          "end_line": 628,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_resume_task(host: &Host, window: &str, task: String) -> IdeResult<()>",
+          "body_sha256": "310ae8eb719089e6270cadef3c3a8fde197edeb5e93953394ec45e51c4b5dca5",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_resume_task",
+          "is_test": false
+        },
+        {
+          "id": "L632:agent_resume_all_interrupted",
+          "name": "agent_resume_all_interrupted",
+          "line": 632,
+          "end_line": 636,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_resume_all_interrupted(host: &Host, window: &str) -> IdeResult<Vec<String>>",
+          "body_sha256": "6cddc0db97c1cc653181540e7fc77245b8fd5c9231788385fd297bd8906d0bf0",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_resume_all_interrupted",
+          "is_test": false
+        },
+        {
+          "id": "L640:agent_dismiss_interrupted",
+          "name": "agent_dismiss_interrupted",
+          "line": 640,
+          "end_line": 643,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_dismiss_interrupted(host: &Host, window: &str, task: String) -> IdeResult<()>",
+          "body_sha256": "d3a374da5942eed3384f91ec9eae09b90595f5a908d6ded187331be7d2035d7d",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_dismiss_interrupted",
+          "is_test": false
+        },
+        {
+          "id": "L647:agent_mark_read",
+          "name": "agent_mark_read",
+          "line": 647,
+          "end_line": 650,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_mark_read(host: &Host, window: &str, task: String) -> IdeResult<()>",
+          "body_sha256": "89250abc051d189216bd6b9ab9a48ca4a6a1ef687d5842285dee90be953b68a7",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_mark_read",
+          "is_test": false
+        },
+        {
+          "id": "L655:agent_set_recovery_window",
+          "name": "agent_set_recovery_window",
+          "line": 655,
+          "end_line": 659,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_set_recovery_window(host: &Host, window: &str, task: String, minutes: Option<u32>) -> IdeResult<()>",
+          "body_sha256": "f7a6942e32f52b1127ced38e69b8ad9b586c0887e1a08d5d0e09873d56db8905",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_set_recovery_window",
+          "is_test": false
+        },
+        {
+          "id": "L663:agent_set_auto_resume_once",
+          "name": "agent_set_auto_resume_once",
+          "line": 663,
+          "end_line": 671,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_set_auto_resume_once(host: &Host, window: &str, tasks: Vec<String>, enabled: bool) -> IdeResult<()>",
+          "body_sha256": "40925e2792e763971f8d1bcbded9cbc5555c5180541115031b5f5dea27eb4400",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_set_auto_resume_once",
+          "is_test": false
+        },
+        {
+          "id": "L675:agent_poke_network",
+          "name": "agent_poke_network",
+          "line": 675,
+          "end_line": 678,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn agent_poke_network(host: &Host, window: &str) -> IdeResult<()>",
+          "body_sha256": "ce0f55c42391b01286e7113d7a7319068449b63a608fdb530e4926b3dccd4d05",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_poke_network",
+          "is_test": false
+        },
+        {
+          "id": "L683:agent_reconcile_interrupted",
+          "name": "agent_reconcile_interrupted",
+          "line": 683,
+          "end_line": 687,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_reconcile_interrupted(host: &Host, window: &str) -> IdeResult<AgentRecoveryReport>",
+          "body_sha256": "02ed9c1d93ab4e41fcb9d76aa9b94f9971e2b09d22948cf5b2b384e25b9baef2",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_reconcile_interrupted",
+          "is_test": false
+        },
+        {
+          "id": "L691:agent_stop_background",
+          "name": "agent_stop_background",
+          "line": 691,
+          "end_line": 693,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_stop_background(host: &Host, window: &str, task: String, background: String) -> IdeResult<()>",
+          "body_sha256": "e8482787fad47235c9d492e98c38221160ffee1be09b75ff3908c537301e669e",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_stop_background",
+          "is_test": false
+        },
+        {
+          "id": "L697:agent_respond",
+          "name": "agent_respond",
+          "line": 697,
+          "end_line": 706,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub fn agent_respond(\n    host: &Host,\n    window: &str,\n    task: String,\n    permission: u32,\n    option: Option<String>,\n) -> IdeResult<()>",
+          "body_sha256": "aafdfa75581304cadcbd48bd0d526eaeee334db7ace7d21e00ffeb3e4a230270",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_respond",
+          "is_test": false
+        },
+        {
+          "id": "L709:agent_archive",
+          "name": "agent_archive",
+          "line": 709,
+          "end_line": 711,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn agent_archive(host: &Host, window: &str, task: String) -> IdeResult<()>",
+          "body_sha256": "d2560a338581de854dc8827ad2839ddc17eea2c94a67016cc8a46323d7ec2afd",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_archive",
+          "is_test": false
+        },
+        {
+          "id": "L714:agent_unarchive",
+          "name": "agent_unarchive",
+          "line": 714,
+          "end_line": 716,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn agent_unarchive(host: &Host, window: &str, task: String) -> IdeResult<()>",
+          "body_sha256": "7c7a368ef451bc81729fb153abc97aa72195aeba550aad744364e53368f2ad8c",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_unarchive",
+          "is_test": false
+        },
+        {
+          "id": "L719:agent_rename",
+          "name": "agent_rename",
+          "line": 719,
+          "end_line": 721,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub fn agent_rename(host: &Host, window: &str, task: String, title: String) -> IdeResult<()>",
+          "body_sha256": "4cafc24d33c9e35d6e9e82deaf1fc64b0c236f16b4ef2473a45ecbd96790d216",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_rename",
+          "is_test": false
+        },
+        {
+          "id": "L724:agent_delete",
+          "name": "agent_delete",
+          "line": 724,
+          "end_line": 727,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_delete(host: &Host, window: &str, task: String, remove_worktree: bool) -> IdeResult<()>",
+          "body_sha256": "7588c0e204c55f241f468e73cfae5e4892749d9effc3a8609f8f905a498f4dd1",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_delete",
+          "is_test": false
+        },
+        {
+          "id": "L731:agent_changes",
+          "name": "agent_changes",
+          "line": 731,
+          "end_line": 744,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_changes(\n    host: &Host,\n    window: &str,\n    task: String,\n    view: Option<AgentChangesView>,\n) -> IdeResult<Vec<AgentChange>>",
+          "body_sha256": "0873807a7acaf004f0170b4f625e2e89520eaf706b5486fc0d711e70acdd56fb",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_changes",
+          "is_test": false
+        },
+        {
+          "id": "L748:agent_grouped_changes",
+          "name": "agent_grouped_changes",
+          "line": 748,
+          "end_line": 751,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_grouped_changes(host: &Host, window: &str, task: String) -> IdeResult<AgentChanges>",
+          "body_sha256": "fb304079a4b2a801b1ef320cb90d508ae85a2c4b6e259627189ab2e4a7ec8863",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_grouped_changes",
+          "is_test": false
+        },
+        {
+          "id": "L755:agent_base_text",
+          "name": "agent_base_text",
+          "line": 755,
+          "end_line": 764,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_base_text(\n    host: &Host,\n    window: &str,\n    task: String,\n    path: IpcPath,\n    view: Option<AgentChangesView>,\n) -> IdeResult<Option<String>>",
+          "body_sha256": "4959de114bd8e13dc775dc3aef13ffb8d72630c7d0c842c9ce3631d65c6e8b25",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_base_text",
+          "is_test": false
+        },
+        {
+          "id": "L768:agent_rollback_changes",
+          "name": "agent_rollback_changes",
+          "line": 768,
+          "end_line": 777,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_rollback_changes(\n    host: &Host,\n    window: &str,\n    task: String,\n    paths: Option<Vec<String>>,\n    view: Option<AgentChangesView>,\n) -> IdeResult<()>",
+          "body_sha256": "9c4afadfe496b0794e96fc4ce1eb83c9cd600583f9bec6fb77c68ef32506593b",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_rollback_changes",
+          "is_test": false
+        },
+        {
+          "id": "L782:agent_accept_changes",
+          "name": "agent_accept_changes",
+          "line": 782,
+          "end_line": 790,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_accept_changes(\n    host: &Host,\n    window: &str,\n    task: String,\n    paths: Option<Vec<String>>,\n) -> IdeResult<AgentAcceptOutcome>",
+          "body_sha256": "22b47b402e51daa108a3d1dfeb2312e71379957710549e09ecca992624ccc3aa",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_accept_changes",
+          "is_test": false
+        },
+        {
+          "id": "L799:mcp_values",
+          "name": "mcp_values",
+          "line": 799,
+          "end_line": 810,
+          "has_body": true,
+          "signature": "fn mcp_values(map: &mut McpServerMap) -> Vec<(String, &mut String)>",
+          "body_sha256": "c041162197c88155ee39f5e73ee6f48a0d537300fda41b801aa7748e08e6806c",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "mcp_values",
+          "is_test": false
+        },
+        {
+          "id": "L812:has_mcp_values",
+          "name": "has_mcp_values",
+          "line": 812,
+          "end_line": 814,
+          "has_body": true,
+          "signature": "fn has_mcp_values(map: &McpServerMap) -> bool",
+          "body_sha256": "adfd11eed57374d92359cca95a5abda11414f03e2a08fb52b7dceb0b2260f457",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "has_mcp_values",
+          "is_test": false
+        },
+        {
+          "id": "L817:fill_mcp_values",
+          "name": "fill_mcp_values",
+          "line": 817,
+          "end_line": 825,
+          "has_body": true,
+          "signature": "fn fill_mcp_values(secrets: &AgentSecrets, map: &mut McpServerMap)",
+          "body_sha256": "cc3e4dd24651703eec66683abdc9483fba1732d071137329b9d853cfe36b928a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "fill_mcp_values",
+          "is_test": false
+        },
+        {
+          "id": "L829:take_mcp_values",
+          "name": "take_mcp_values",
+          "line": 829,
+          "end_line": 847,
+          "has_body": true,
+          "signature": "fn take_mcp_values(secrets: &AgentSecrets, map: &mut McpServerMap) -> IdeResult<Kept>",
+          "body_sha256": "66b479ad8aed3af73cf970e86eb19d8baa936d259d15ecb86af148a9d6535848",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "take_mcp_values",
+          "is_test": false
+        },
+        {
+          "id": "L850:move_user_mcp_values",
+          "name": "move_user_mcp_values",
+          "line": 850,
+          "end_line": 859,
+          "has_body": true,
+          "signature": "pub fn move_user_mcp_values(host: &Host)",
+          "body_sha256": "a7e7e0f258fe342e26bdb1af29dd1a8ba1991b9227d8dfa7e45ad2536b11fa6a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "move_user_mcp_values",
+          "is_test": false
+        },
+        {
+          "id": "L861:mcp_maps",
+          "name": "mcp_maps",
+          "line": 861,
+          "end_line": 871,
+          "has_body": true,
+          "signature": "fn mcp_maps(host: &Host, window: &str) -> (McpServerMap, McpServerMap, Option<std::sync::Arc<crate::Project>>)",
+          "body_sha256": "d41547bc96974071e8b5b6354ac090057908a418f75a29c6157fd86e192efb6a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "mcp_maps",
+          "is_test": false
+        },
+        {
+          "id": "L873:persist_mcp_map",
+          "name": "persist_mcp_map",
+          "line": 873,
+          "end_line": 910,
+          "has_body": true,
+          "signature": "fn persist_mcp_map(\n    host: &Host,\n    project: Option<&std::sync::Arc<crate::Project>>,\n    scope: McpScope,\n    map: &McpServerMap,\n) -> IdeResult<()>",
+          "body_sha256": "2ca994bf9d1ca1db57fdd834cd1f9464c48ba3f35c9255c5e39457c5834b2421",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "persist_mcp_map",
+          "is_test": false
+        },
+        {
+          "id": "L912:update_mcp_maps",
+          "name": "update_mcp_maps",
+          "line": 912,
+          "end_line": 935,
+          "has_body": true,
+          "signature": "fn update_mcp_maps<F>(host: &Host, window: &str, approve: &[String], f: F) -> IdeResult<Vec<McpServer>>\nwhere\n    F: FnOnce(&mut McpServerMap, &mut McpServerMap, Option<&std::path::Path>) -> Result<Vec<String>, String>,",
+          "body_sha256": "10fde7427ebe375356cf22724ae449b96d490937e6ab63c1dd0d7ba237c8cdda",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "update_mcp_maps",
+          "is_test": false
+        },
+        {
+          "id": "L938:listed",
+          "name": "listed",
+          "line": 938,
+          "end_line": 960,
+          "has_body": true,
+          "signature": "fn listed(\n    host: &Host,\n    project: Option<&std::sync::Arc<crate::Project>>,\n    user: &McpServerMap,\n    workspace: McpServerMap,\n) -> Vec<McpServer>",
+          "body_sha256": "575a91409cd09a3fc4690411c872d7acfc0b66280ee073ad75c18d9216440fd6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "listed",
+          "is_test": false
+        },
+        {
+          "id": "L964:session_mcp_servers",
+          "name": "session_mcp_servers",
+          "line": 964,
+          "end_line": 984,
+          "has_body": true,
+          "signature": "pub(crate) fn session_mcp_servers(\n    settings: &ide_workspace::SettingsStore,\n    approvals: &crate::trust::McpServerApprovals,\n    secrets: &AgentSecrets,\n    root: &std::path::Path,\n) -> Vec<McpServer>",
+          "body_sha256": "19e5f6632d1d1efea04718b51b95ec66a3eba5b2e68daffeb25b40ff099430e4",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "session_mcp_servers",
+          "is_test": false
+        },
+        {
+          "id": "L988:agent_mcp_list",
+          "name": "agent_mcp_list",
+          "line": 988,
+          "end_line": 992,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn agent_mcp_list(host: &Host, window: &str) -> IdeResult<Vec<McpServer>>",
+          "body_sha256": "20dd448f4f19c42a6116b67ebf8e8368c966d96ce410f8d5b1bb8d3a8e96a897",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_mcp_list",
+          "is_test": false
+        },
+        {
+          "id": "L996:agent_mcp_save",
+          "name": "agent_mcp_save",
+          "line": 996,
+          "end_line": 1003,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn agent_mcp_save(host: &Host, window: &str, input: McpServerInput) -> IdeResult<Vec<McpServer>>",
+          "body_sha256": "4450a76b43cdfab7f487707858bec3a7aa2970163285d0afb84636bc20c812ac",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_mcp_save",
+          "is_test": false
+        },
+        {
+          "id": "L1008:agent_mcp_save_json",
+          "name": "agent_mcp_save_json",
+          "line": 1008,
+          "end_line": 1029,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn agent_mcp_save_json(\n    host: &Host,\n    window: &str,\n    scope: McpScope,\n    raw_json: String,\n    fallback_name: Option<String>,\n    agents: Vec<String>,\n) -> IdeResult<Vec<McpServer>>",
+          "body_sha256": "6a386f29ffdb95d5b6cfe991ef1092cfaead2ef5ca0f8734cc2f918f0626a42f",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_mcp_save_json",
+          "is_test": false
+        },
+        {
+          "id": "L1033:agent_mcp_set_enabled",
+          "name": "agent_mcp_set_enabled",
+          "line": 1033,
+          "end_line": 1042,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn agent_mcp_set_enabled(host: &Host, window: &str, id: String, enabled: bool) -> IdeResult<Vec<McpServer>>",
+          "body_sha256": "3135479021fa8cc457fb65afc5c667c575e3ff24e464df3676705ab8335e1b75",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_mcp_set_enabled",
+          "is_test": false
+        },
+        {
+          "id": "L1046:agent_mcp_remove",
+          "name": "agent_mcp_remove",
+          "line": 1046,
+          "end_line": 1050,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn agent_mcp_remove(host: &Host, window: &str, id: String) -> IdeResult<Vec<McpServer>>",
+          "body_sha256": "c8894ed632373074835a629361c77b4a83c9cee2da210456286a3bb1b7f3c50a",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_mcp_remove",
+          "is_test": false
+        },
+        {
+          "id": "L1054:agent_mcp_import",
+          "name": "agent_mcp_import",
+          "line": 1054,
+          "end_line": 1061,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn agent_mcp_import(host: &Host, window: &str) -> IdeResult<Vec<McpServer>>",
+          "body_sha256": "645f6246affaf9d76a395aabb40b9a7d1b1bf42e843dedc8af744c783df76e87",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_mcp_import",
+          "is_test": false
+        },
+        {
+          "id": "L1065:agent_mcp_discover_sources",
+          "name": "agent_mcp_discover_sources",
+          "line": 1065,
+          "end_line": 1069,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_mcp_discover_sources(host: &Host, window: &str) -> IdeResult<Vec<McpExternalSource>>",
+          "body_sha256": "19966845b85ed7aac48f9f4a03f2f535c55d729f2b2e6be26183e03c2e5bdaa0",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_mcp_discover_sources",
+          "is_test": false
+        },
+        {
+          "id": "L1073:agent_mcp_import_selected",
+          "name": "agent_mcp_import_selected",
+          "line": 1073,
+          "end_line": 1094,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_mcp_import_selected(\n    host: &Host,\n    window: &str,\n    scope: McpScope,\n    selections: Vec<McpImportSelection>,\n    overwrite: bool,\n) -> IdeResult<Vec<McpServer>>",
+          "body_sha256": "0a1b1ab7356f011b88f994a0f4b33d17d6ddb93cb7ad58d00ffd82fac4f1b536",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_mcp_import_selected",
+          "is_test": false
+        },
+        {
+          "id": "L1098:agent_mcp_test",
+          "name": "agent_mcp_test",
+          "line": 1098,
+          "end_line": 1120,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_mcp_test(host: &Host, window: &str, id: String) -> IdeResult<McpProbeResult>",
+          "body_sha256": "8d5067dc53211d8c23f1f83b72f71659fec613e4fe2cb06258de01f4d94dbd6d",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_mcp_test",
+          "is_test": false
+        },
+        {
+          "id": "L1122:probe_http_mcp_server",
+          "name": "probe_http_mcp_server",
+          "line": 1122,
+          "end_line": 1248,
+          "has_body": true,
+          "signature": "async fn probe_http_mcp_server(server: &ide_core::settings::AgentMcpServer) -> McpProbeResult",
+          "body_sha256": "163ec94c88e0b8ff41595f15706a3ad796c432cf05308a6b45a7271d1cdd3fa6",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "probe_http_mcp_server",
+          "is_test": false
+        },
+        {
+          "id": "L1250:parse_mcp_http_response",
+          "name": "parse_mcp_http_response",
+          "line": 1250,
+          "end_line": 1276,
+          "has_body": true,
+          "signature": "fn parse_mcp_http_response(body: &str) -> Result<serde_json::Value, String>",
+          "body_sha256": "88c5e533a7f0aceee98754ecc23d34e92c279655607e330170fab60aca7a0df9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "parse_mcp_http_response",
+          "is_test": false
+        },
+        {
+          "id": "L1280:agent_set_mcp_overrides",
+          "name": "agent_set_mcp_overrides",
+          "line": 1280,
+          "end_line": 1287,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn agent_set_mcp_overrides(\n    host: &Host,\n    window: &str,\n    task: String,\n    overrides: std::collections::BTreeMap<String, bool>,\n) -> IdeResult<AgentTask>",
+          "body_sha256": "40b1562e41791f5b706fd43d6a99f3341828c03e3cae7cd582aa0313f7495dba",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_set_mcp_overrides",
+          "is_test": false
+        },
+        {
+          "id": "L1291:agent_set_skill_overrides",
+          "name": "agent_set_skill_overrides",
+          "line": 1291,
+          "end_line": 1298,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn agent_set_skill_overrides(\n    host: &Host,\n    window: &str,\n    task: String,\n    overrides: std::collections::BTreeMap<String, AgentSkillMode>,\n) -> IdeResult<AgentTask>",
+          "body_sha256": "dd3fd59f311c62e4d324aaa7911a0a9cf22be3c59c1801596e1649455245aee3",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_set_skill_overrides",
+          "is_test": false
+        },
+        {
+          "id": "L1302:agent_set_memory_overrides",
+          "name": "agent_set_memory_overrides",
+          "line": 1302,
+          "end_line": 1309,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn agent_set_memory_overrides(\n    host: &Host,\n    window: &str,\n    task: String,\n    overrides: AgentMemoryOverrides,\n) -> IdeResult<AgentTask>",
+          "body_sha256": "7f0d5673dd97555c218ba3255bb96a604c53efd57e56bb49fc77ee8adf5e4fdc",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_set_memory_overrides",
+          "is_test": false
+        },
+        {
+          "id": "L1314:agent_skills_list",
+          "name": "agent_skills_list",
+          "line": 1314,
+          "end_line": 1332,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_skills_list(host: &Host, window: &str) -> IdeResult<Vec<AgentSkillState>>",
+          "body_sha256": "0267fb75d08132630c8b862fcf25661df0b3ba9c2653371be210bb5b357d4ec3",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_skills_list",
+          "is_test": false
+        },
+        {
+          "id": "L1337:agent_skills_set_mode",
+          "name": "agent_skills_set_mode",
+          "line": 1337,
+          "end_line": 1384,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub fn agent_skills_set_mode(\n    host: &Host,\n    window: &str,\n    name: String,\n    scope: McpScope,\n    mode: AgentSkillMode,\n) -> IdeResult<Vec<AgentSkillState>>",
+          "body_sha256": "c013b1390906d8d8324c6dd212897454eace486d219c306e63833e2490b45e97",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_skills_set_mode",
+          "is_test": false
+        },
+        {
+          "id": "L1388:agent_skills_browse",
+          "name": "agent_skills_browse",
+          "line": 1388,
+          "end_line": 1402,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_skills_browse(\n    host: &Host,\n    source: String,\n    request: RequestId,\n) -> IdeResult<RemoteSkillBrowseResult>",
+          "body_sha256": "bb6e749a29e09313479bec3dc08635e01ab7e52513b9faaf7360468350f4a609",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_skills_browse",
+          "is_test": false
+        },
+        {
+          "id": "L1406:agent_skills_preview",
+          "name": "agent_skills_preview",
+          "line": 1406,
+          "end_line": 1433,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_skills_preview(\n    host: &Host,\n    window: &str,\n    owner: String,\n    repo: String,\n    git_ref: String,\n    subpath: String,\n    request: RequestId,\n) -> IdeResult<RemoteSkillPreview>",
+          "body_sha256": "e99b706c3c14167e5ca34174e20c1873d0bc9cf270b42785b4f46509e792bca6",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_skills_preview",
+          "is_test": false
+        },
+        {
+          "id": "L1437:agent_skills_install",
+          "name": "agent_skills_install",
+          "line": 1437,
+          "end_line": 1488,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_skills_install(\n    host: &Host,\n    window: &str,\n    input: InstallRemoteSkillRequest,\n    request: RequestId,\n) -> IdeResult<Vec<AgentSkillState>>",
+          "body_sha256": "54ab15fb2e773fd30966a81edc3d20794f125804495b233ba098f0d763cba875",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_skills_install",
+          "is_test": false
+        },
+        {
+          "id": "L1491:skills_maps",
+          "name": "skills_maps",
+          "line": 1491,
+          "end_line": 1500,
+          "has_body": true,
+          "signature": "fn skills_maps(\n    host: &Host,\n    project: Option<&std::sync::Arc<crate::Project>>,\n) -> (std::collections::BTreeMap<String, AgentSkillPolicy>, Option<std::collections::BTreeMap<String, AgentSkillPolicy>>)",
+          "body_sha256": "aa3ed671bb18f7c6999deeb50060d97e8fb7c774ec555e583adc650c79730ec0",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "skills_maps",
+          "is_test": false
+        },
+        {
+          "id": "L1503:persist_skills_map",
+          "name": "persist_skills_map",
+          "line": 1503,
+          "end_line": 1532,
+          "has_body": true,
+          "signature": "fn persist_skills_map(\n    host: &Host,\n    project: Option<&std::sync::Arc<crate::Project>>,\n    scope: McpScope,\n    map: &std::collections::BTreeMap<String, AgentSkillPolicy>,\n) -> IdeResult<()>",
+          "body_sha256": "1d550c71e0c8570bc604c1004d809434ed7c023b797e227cff61857ae5eb6f01",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "persist_skills_map",
+          "is_test": false
+        },
+        {
+          "id": "L1535:workspace_skill_roots",
+          "name": "workspace_skill_roots",
+          "line": 1535,
+          "end_line": 1545,
+          "has_body": true,
+          "signature": "pub(crate) fn workspace_skill_roots(root: &std::path::Path) -> Vec<std::path::PathBuf>",
+          "body_sha256": "89a8dea158f2b195b2dd2a5fbc2ae6a4bcffa72cea61c06599f9ea80a3776e03",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "workspace_skill_roots",
+          "is_test": false
+        },
+        {
+          "id": "L1548:host_skills_policy",
+          "name": "host_skills_policy",
+          "line": 1548,
+          "end_line": 1580,
+          "has_body": true,
+          "signature": "fn host_skills_policy(host: &Host, project: Option<&crate::Project>) -> SkillsPolicy",
+          "body_sha256": "971561237327542ee1fe2fac0dc65a00524332bc77c223ec20552cc618288f59",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "host_skills_policy",
+          "is_test": false
+        },
+        {
+          "id": "L1582:host_memory_policy",
+          "name": "host_memory_policy",
+          "line": 1582,
+          "end_line": 1597,
+          "has_body": true,
+          "signature": "fn host_memory_policy(host: &Host, project: Option<&crate::Project>) -> ide_agent::memory::MemoryPolicy",
+          "body_sha256": "cd511d0ffb1fcfd8d5b327e3795576956be173d60fcee1c4273f0325f33df0c9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "host_memory_policy",
+          "is_test": false
+        },
+        {
+          "id": "L1599:memory_settings_layers",
+          "name": "memory_settings_layers",
+          "line": 1599,
+          "end_line": 1607,
+          "has_body": true,
+          "signature": "fn memory_settings_layers(\n    host: &Host,\n    project: Option<&std::sync::Arc<crate::Project>>,\n) -> (AgentMemorySettings, Option<AgentMemorySettings>)",
+          "body_sha256": "858c1d3c1cbda4a5394b73f00c261f96f6efc23af71548a4cb4526248a11e0e7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "memory_settings_layers",
+          "is_test": false
+        },
+        {
+          "id": "L1609:is_default_memory_settings",
+          "name": "is_default_memory_settings",
+          "line": 1609,
+          "end_line": 1611,
+          "has_body": true,
+          "signature": "fn is_default_memory_settings(s: &AgentMemorySettings) -> bool",
+          "body_sha256": "bdfa926b11db65005ceccd12cd1f33c7b4b5eacb5464d4772922ed5cd55796a3",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "is_default_memory_settings",
+          "is_test": false
+        },
+        {
+          "id": "L1613:persist_memory_settings",
+          "name": "persist_memory_settings",
+          "line": 1613,
+          "end_line": 1642,
+          "has_body": true,
+          "signature": "fn persist_memory_settings(\n    host: &Host,\n    project: Option<&std::sync::Arc<crate::Project>>,\n    scope: McpScope,\n    settings: &AgentMemorySettings,\n) -> IdeResult<()>",
+          "body_sha256": "0a79d105b2ad428b195d33a4237d6e6b876a66a2024d7e29d7d3cf6e86001b49",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "persist_memory_settings",
+          "is_test": false
+        },
+        {
+          "id": "L1644:current_memory_catalog",
+          "name": "current_memory_catalog",
+          "line": 1644,
+          "end_line": 1652,
+          "has_body": true,
+          "signature": "async fn current_memory_catalog(host: &Host, project: Option<&crate::Project>) -> IdeResult<AgentMemoryCatalog>",
+          "body_sha256": "d3cd8dfcf910f0d650a59d5319847eef1320479595c290f713c96f79bad90c86",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "current_memory_catalog",
+          "is_test": false
+        },
+        {
+          "id": "L1657:agent_memory_list",
+          "name": "agent_memory_list",
+          "line": 1657,
+          "end_line": 1660,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_memory_list(host: &Host, window: &str) -> IdeResult<AgentMemoryCatalog>",
+          "body_sha256": "433ec8ee5de9e23efcb46a0e2492e658de1357e3e555d8938c015ea6ec401957",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_memory_list",
+          "is_test": false
+        },
+        {
+          "id": "L1665:agent_memory_set_mode",
+          "name": "agent_memory_set_mode",
+          "line": 1665,
+          "end_line": 1704,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_memory_set_mode(\n    host: &Host,\n    window: &str,\n    id: String,\n    scope: McpScope,\n    mode: AgentMemoryMode,\n    agents: Vec<String>,\n) -> IdeResult<AgentMemoryCatalog>",
+          "body_sha256": "4e93cac061842f51551567373ae9448c5d7f902adf6ee657c705be25d003f647",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_memory_set_mode",
+          "is_test": false
+        },
+        {
+          "id": "L1709:agent_memory_set_auto",
+          "name": "agent_memory_set_auto",
+          "line": 1709,
+          "end_line": 1756,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_memory_set_auto(\n    host: &Host,\n    window: &str,\n    scope: McpScope,\n    provider: Option<String>,\n    mode: AutoMemoryMode,\n) -> IdeResult<AgentMemoryCatalog>",
+          "body_sha256": "97599ee12dde0efb11128016ceaaa62fbc230daaadf694122533422ba07599c1",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_memory_set_auto",
+          "is_test": false
+        },
+        {
+          "id": "L1760:agent_memory_create",
+          "name": "agent_memory_create",
+          "line": 1760,
+          "end_line": 1781,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_memory_create(\n    host: &Host,\n    window: &str,\n    input: CreateAgentMemoryInput,\n) -> IdeResult<AgentMemoryCatalog>",
+          "body_sha256": "bd8d8a200ea3158a0ff313706fc00d2ef9d234b907be04c7e78a6581c327f32e",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_memory_create",
+          "is_test": false
+        },
+        {
+          "id": "L1785:agent_memory_promote",
+          "name": "agent_memory_promote",
+          "line": 1785,
+          "end_line": 1806,
+          "has_body": true,
+          "signature": "#[command(trust = trusted)]\npub async fn agent_memory_promote(\n    host: &Host,\n    window: &str,\n    input: PromoteAgentMemoryInput,\n) -> IdeResult<AgentMemoryCatalog>",
+          "body_sha256": "f323e37693968d42c86481b70c2c6b51f09dd40a9bf37bd83c008b354b16ada5",
+          "attributes": [
+            "[command(trust=trusted)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_memory_promote",
+          "is_test": false
+        },
+        {
+          "id": "L1810:agent_memory_delete",
+          "name": "agent_memory_delete",
+          "line": 1810,
+          "end_line": 1828,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_memory_delete(host: &Host, window: &str, id: String) -> IdeResult<AgentMemoryCatalog>",
+          "body_sha256": "51444e04ed6d163e5d3676a0f49a5d59c4acb9dc8c7ff4174c4873e0e23ace10",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_memory_delete",
+          "is_test": false
+        },
+        {
+          "id": "L1832:agent_memory_reset_provider",
+          "name": "agent_memory_reset_provider",
+          "line": 1832,
+          "end_line": 1846,
+          "has_body": true,
+          "signature": "#[command(trust = always)]\npub async fn agent_memory_reset_provider(host: &Host, window: &str, provider: String) -> IdeResult<AgentMemoryCatalog>",
+          "body_sha256": "f5436d7b6d821a71f453a5d1b509f12cfa358d026f9cdde0c9be10ede268b550",
+          "attributes": [
+            "[command(trust=always)]"
+          ],
+          "scope": [],
+          "qualified_name": "agent_memory_reset_provider",
+          "is_test": false
+        },
+        {
+          "id": "L1848:validate_project_root",
+          "name": "validate_project_root",
+          "line": 1848,
+          "end_line": 1863,
+          "has_body": true,
+          "signature": "fn validate_project_root(root: &std::path::Path, requested: Option<&std::path::Path>) -> IdeResult<std::path::PathBuf>",
+          "body_sha256": "d8dd6c944eab53c1bded3aae59a39ea69aa370fb94bb64877493f6b120442049",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "validate_project_root",
+          "is_test": false
+        },
+        {
+          "id": "L1870:an_agent_installs_once_at_a_time",
+          "name": "an_agent_installs_once_at_a_time",
+          "line": 1870,
+          "end_line": 1880,
+          "has_body": true,
+          "signature": "#[test]\n    fn an_agent_installs_once_at_a_time()",
+          "body_sha256": "f6d62ad3283c7c46408fcdf6f6af0ac48b9569608accab03a9bf620619a4f741",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1866
+            }
+          ],
+          "qualified_name": "tests::an_agent_installs_once_at_a_time",
+          "is_test": true
+        },
+        {
+          "id": "L1883:agent_roots_are_exact_window_or_workspace_members",
+          "name": "agent_roots_are_exact_window_or_workspace_members",
+          "line": 1883,
+          "end_line": 1899,
+          "has_body": true,
+          "signature": "#[test]\n    fn agent_roots_are_exact_window_or_workspace_members()",
+          "body_sha256": "388ef15df7dadfe46ad30b53748cf25adb5c23843b600e664cbb4e2e76271e75",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1866
+            }
+          ],
+          "qualified_name": "tests::agent_roots_are_exact_window_or_workspace_members",
+          "is_test": true
+        },
+        {
+          "id": "L1902:sessions_get_the_users_servers_and_the_projects_turned_on_ones",
+          "name": "sessions_get_the_users_servers_and_the_projects_turned_on_ones",
+          "line": 1902,
+          "end_line": 1954,
+          "has_body": true,
+          "signature": "#[test]\n    fn sessions_get_the_users_servers_and_the_projects_turned_on_ones()",
+          "body_sha256": "b403211e26c842f8c2fcf009816f52c2c47eca20f3ccf6c14f3926e415a3d8d0",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1866
+            }
+          ],
+          "qualified_name": "tests::sessions_get_the_users_servers_and_the_projects_turned_on_ones",
+          "is_test": true
+        },
+        {
+          "id": "L1957:prepare_login_launch_env_marks_remote_sessions_for_device_code_auth",
+          "name": "prepare_login_launch_env_marks_remote_sessions_for_device_code_auth",
+          "line": 1957,
+          "end_line": 1988,
+          "has_body": true,
+          "signature": "#[test]\n    fn prepare_login_launch_env_marks_remote_sessions_for_device_code_auth()",
+          "body_sha256": "89ed1ff9dfc8dad1ebf01832c1e14d97a08612aa5e1c1537da011820c10ad02c",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 1866
+            }
+          ],
+          "qualified_name": "tests::prepare_login_launch_env_marks_remote_sessions_for_device_code_auth",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L140:REMOTE_SESSION_ENV_VARS",
+          "name": "REMOTE_SESSION_ENV_VARS",
+          "kind": "const",
+          "line": 140,
+          "end_line": 141,
+          "attributes": [],
+          "signature": "const REMOTE_SESSION_ENV_VARS: [&str; 5] =\n    [\"SSH_CONNECTION\", \"SSH_CLIENT\", \"SSH_TTY\", \"CODESPACES\", \"REMOTE_CONTAINERS\"]",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "REMOTE_SESSION_ENV_VARS",
+          "is_test": false
+        },
+        {
+          "id": "L309:INSTALLING",
+          "name": "INSTALLING",
+          "kind": "static",
+          "line": 309,
+          "end_line": 309,
+          "attributes": [],
+          "signature": "static INSTALLING: LazyLock<Mutex<HashSet<String>>> = LazyLock::new(Mutex::default)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "INSTALLING",
+          "is_test": false
+        },
+        {
+          "id": "L316:Installing",
+          "name": "Installing",
+          "kind": "struct",
+          "line": 316,
+          "end_line": 316,
+          "attributes": [],
+          "signature": "struct Installing(String)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "Installing",
+          "is_test": false
+        },
+        {
+          "id": "L792:McpServerMap",
+          "name": "McpServerMap",
+          "kind": "type",
+          "line": 792,
+          "end_line": 792,
+          "attributes": [],
+          "signature": "type McpServerMap = std::collections::BTreeMap<String, ide_core::settings::AgentMcpServer>",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "McpServerMap",
+          "is_test": false
+        },
+        {
+          "id": "L796:USER_MCP_VALUES",
+          "name": "USER_MCP_VALUES",
+          "kind": "const",
+          "line": 796,
+          "end_line": 796,
+          "attributes": [],
+          "signature": "const USER_MCP_VALUES: &str = \"mcp/user/\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "USER_MCP_VALUES",
+          "is_test": false
+        },
+        {
+          "id": "L1866:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 1866,
+          "end_line": 1989,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 1,
+          "end_line": 1,
+          "kind": "line",
+          "text": "//! Agents tool window: coding agent tasks of the project (over ACP). In a remote",
+          "sha256": "567e7c3af1df2f5af55e9d78938fc80c62c58c41b15aa2174618d156a4e4fb1a"
+        },
+        {
+          "id": 2,
+          "line": 2,
+          "end_line": 2,
+          "kind": "line",
+          "text": "//! window they run on the host, next to the project they work on.",
+          "sha256": "b3975a961c5a09360ed1bf6ed7723a2ce23bfbfaeaf10dcb516a4e1327ed817b"
+        },
+        {
+          "id": 3,
+          "line": 24,
+          "end_line": 24,
+          "kind": "line",
+          "text": "/// Streams the project's agent events to `subscriber`, one of the project's windows (a remote",
+          "sha256": "4846eafcb67605714519a9582704e3fd964e63542c514bd551089614c68b4a87"
+        },
+        {
+          "id": 4,
+          "line": 25,
+          "end_line": 25,
+          "kind": "line",
+          "text": "/// host sees them all as one `window`); returns every task.",
+          "sha256": "70b2eb25fc1fa19b4bac81aca50acd58488ca4545cafe36ee62e8757eeae9a5a"
+        },
+        {
+          "id": 5,
+          "line": 41,
+          "end_line": 41,
+          "kind": "line",
+          "text": "/// Stops the events of a window that closed.",
+          "sha256": "0b3438a6de093212cc946fc3a1fb9f3d9da164274f483f4f8dfba93ad4b534b9"
+        },
+        {
+          "id": 6,
+          "line": 48,
+          "end_line": 48,
+          "kind": "line",
+          "text": "/// Reads the ACP registry's install state for every provider from disk, so it runs on the",
+          "sha256": "1610da1847e5dcd2c0800f3e51dc1a658b2627867ebc77691be7c96c523fc76e"
+        },
+        {
+          "id": 7,
+          "line": 49,
+          "end_line": 49,
+          "kind": "line",
+          "text": "/// blocking pool.",
+          "sha256": "5aa6b28032fada109db900e5e544c18c40bde8a26220755528f55facee40e403"
+        },
+        {
+          "id": 8,
+          "line": 63,
+          "end_line": 63,
+          "kind": "line",
+          "text": "/// Hermes Agent profiles on this machine (`default` first); empty without Hermes.",
+          "sha256": "8e9f7accd6f59608a26b75e366bad1c56aa0bb0945cc870f6e892a53c75d7b06"
+        },
+        {
+          "id": 9,
+          "line": 71,
+          "end_line": 71,
+          "kind": "line",
+          "text": "/// Refreshes the model catalog; force bypasses freshness, not the cooldown.",
+          "sha256": "894e76f8df2aa4e4194031bdc33d61b9f82d2559af4c563baec9f1bddc714283"
+        },
+        {
+          "id": 10,
+          "line": 80,
+          "end_line": 80,
+          "kind": "line",
+          "text": "// Refreshes the selected agent's model catalog without sending a prompt.",
+          "sha256": "45215937f859f647a8c69d9dab91af9e40530a5fe142349ac038361502d78594"
+        },
+        {
+          "id": 11,
+          "line": 85,
+          "end_line": 85,
+          "kind": "line",
+          "text": "/// Probes Copilot's model catalog for a staged GitHub account without persisting until Apply.",
+          "sha256": "a16ef324e5398c2733cfeaf310e322afcac0aeddced08a1f9ba12cc76055b177"
+        },
+        {
+          "id": 12,
+          "line": 98,
+          "end_line": 98,
+          "kind": "line",
+          "text": "/// Overrides built-in agent `id`'s command with `command` (its agent file keeps the",
+          "sha256": "c1d697bb6218c30a395b58db87a23fc96bc3882d63e23b99c6f23d03e78aa5e7"
+        },
+        {
+          "id": 13,
+          "line": 99,
+          "end_line": 99,
+          "kind": "line",
+          "text": "/// built-in's driver and arguments), or returns it to auto-detection with `None`.",
+          "sha256": "afa7cc078f7f7dd041f071fa5d5f8e8342788d481ec40c69a95e03aec1953654"
+        },
+        {
+          "id": 14,
+          "line": 106,
+          "end_line": 106,
+          "kind": "line",
+          "text": "/// Sets additional launch arguments for a built-in ACP agent; an empty list resets them.",
+          "sha256": "de74c317616d986ccce96497b3d42ca00edf9b3a410f36c0e17a8e7e844495b9"
+        },
+        {
+          "id": 15,
+          "line": 113,
+          "end_line": 113,
+          "kind": "line",
+          "text": "/// Environment variables built-in agent `id` starts with (saved in its agent file);",
+          "sha256": "442f9eeeb4f7d876348fbbd811b6a279ddbfbfa9c4c38229c2ac6a8d7f238b2b"
+        },
+        {
+          "id": 16,
+          "line": 114,
+          "end_line": 114,
+          "kind": "line",
+          "text": "/// an empty map clears them.",
+          "sha256": "f42b809ebd2311171e40a55655a4cc7a9055867b74274a1883953915ed849791"
+        },
+        {
+          "id": 17,
+          "line": 126,
+          "end_line": 126,
+          "kind": "line",
+          "text": "/// Default Copilot CLI sign-in status alongside authenticated `github.com` accounts in `gh`.",
+          "sha256": "88d5361b776ccffa042d348ed79379c198d38bf3a2acbfa534fe4747342103f9"
+        },
+        {
+          "id": 18,
+          "line": 152,
+          "end_line": 152,
+          "kind": "line",
+          "text": "// Skip `gh`'s `termenv` OSC 11 background-color probe during interactive login (`gh auth login`",
+          "sha256": "a8b80e445f7dc192e794db1f6cefa3ac553a4339647148737c065c7c55de7f5b"
+        },
+        {
+          "id": 19,
+          "line": 153,
+          "end_line": 153,
+          "kind": "line",
+          "text": "// renders no markdown); if an OSC 11 reply arrives late over a PTY or SSH link, `survey` aborts",
+          "sha256": "8341e8ea49118e021aab54d086a7f7f71043d130a3b6986cf2142864441938a3"
+        },
+        {
+          "id": 20,
+          "line": 154,
+          "end_line": 154,
+          "kind": "line",
+          "text": "// with `unexpected escape sequence from terminal: ['\\x1b' ']']`.",
+          "sha256": "7e55f7432aaf465b93f701906e3148b8ab10abb6e86ac915adc2af8d93c631bd"
+        },
+        {
+          "id": 21,
+          "line": 161,
+          "end_line": 161,
+          "kind": "line",
+          "text": "// `openidea-server` spawns sign-in commands in a real PTY even inside WSL, dev containers,",
+          "sha256": "6baa69bd9ed1365675c5454dff59a571d65b2c60bf6a27374b510808a4ba5035"
+        },
+        {
+          "id": 22,
+          "line": 162,
+          "end_line": 162,
+          "kind": "line",
+          "text": "// and `--web`, where `SSH_*` variables are absent; mark the session remote so CLIs such as",
+          "sha256": "7bd3c8466bbd84fb80cd2205e2ced1de0ec03ed30248ddcdac2f409c378dc51c"
+        },
+        {
+          "id": 23,
+          "line": 163,
+          "end_line": 163,
+          "kind": "line",
+          "text": "// `copilot login` choose OAuth device-code sign-in over a remote-only loopback server.",
+          "sha256": "e5bf172778b1b0d8ae4829e19a2d144a678200f8a1b22de9eacf7df5f05bf645"
+        },
+        {
+          "id": 24,
+          "line": 213,
+          "end_line": 213,
+          "kind": "line",
+          "text": "/// Starts agent `id`'s interactive sign-in flow in an IDE-managed PTY and streams its output and exit code.",
+          "sha256": "5d17b5568ac6236cb07fa91e51c930ba9feb5c4c4618c2a2c49aca07ba5b29ef"
+        },
+        {
+          "id": 25,
+          "line": 247,
+          "end_line": 247,
+          "kind": "line",
+          "text": "/// Starts `gh auth login --hostname github.com` in an IDE-managed PTY (with ambient token",
+          "sha256": "c111d5f5270ad7d472f943b97e9caec0d223b60bed52fbc09633721559207eff"
+        },
+        {
+          "id": 26,
+          "line": 248,
+          "end_line": 248,
+          "kind": "line",
+          "text": "/// variables cleared) and streams its output and exit code.",
+          "sha256": "e89bb5694fcc5a0b8b40647d36ef9429df5fc66b8ccea6f8fe969b74b0d19924"
+        },
+        {
+          "id": 27,
+          "line": 267,
+          "end_line": 267,
+          "kind": "line",
+          "text": "/// Saves a new custom ACP agent through its agent file.",
+          "sha256": "d2888d0f8264589ba9c167a79b1ebf186546b5548a98f7fe28cd40cdf22632cf"
+        },
+        {
+          "id": 28,
+          "line": 273,
+          "end_line": 273,
+          "kind": "line",
+          "text": "/// Removes a custom agent's file (registry installs go through `registry_remove`).",
+          "sha256": "3f9783ad66b029e949e9d0f0143e2e8521ccfcda57c7239cff387261af8da6dd"
+        },
+        {
+          "id": 29,
+          "line": 279,
+          "end_line": 279,
+          "kind": "line",
+          "text": "/// Imports a JetBrains `acp.json` file's `agent_servers` entries as custom agents.",
+          "sha256": "fa64c71cbe2119b0e6d9529365c8010afa4799189c5af0a7df3d8db5dbfad6e9"
+        },
+        {
+          "id": 30,
+          "line": 285,
+          "end_line": 285,
+          "kind": "line",
+          "text": "/// Where ACP Registry agents are saved (`<config>/agents`, like the user's own) and installed.",
+          "sha256": "a7f754ec4799edb607cffba7cd680844155e8c7fa16f498c1a9f7f29f145019d"
+        },
+        {
+          "id": 31,
+          "line": 290,
+          "end_line": 290,
+          "kind": "line",
+          "text": "/// Agents of the ACP Registry this machine can run, with what is installed; the list",
+          "sha256": "d1e6e00f9ca858756384cfcbad40d0a1d163a538a7f3fe311aa4365a006e600c"
+        },
+        {
+          "id": 32,
+          "line": 291,
+          "end_line": 291,
+          "kind": "line",
+          "text": "/// saved earlier when the registry is unreachable. Cancel with `cancel_request(request)`.",
+          "sha256": "4fe5f0bb4fc68f45545f550f9e1b0daada938628da2d2b9335664a8670d9e664"
+        },
+        {
+          "id": 33,
+          "line": 306,
+          "end_line": 306,
+          "kind": "line",
+          "text": "/// Registry installs in progress, by agent id. An install outlives the Settings page",
+          "sha256": "c8fdee7966cfa2e9b2ac37651999770f275123c1f55e0f4e6f3a087c2fe98da4"
+        },
+        {
+          "id": 34,
+          "line": 307,
+          "end_line": 307,
+          "kind": "line",
+          "text": "/// that started it, so a second one of the same agent is refused rather than racing it",
+          "sha256": "f7e47835b873f15e6995cb833ff7777d4b01863297defbc25017d6c4d441d260"
+        },
+        {
+          "id": 35,
+          "line": 308,
+          "end_line": 308,
+          "kind": "line",
+          "text": "/// for the same folder.",
+          "sha256": "a5768bcd1d205ed8f88491a4c876e77ddc5f16fa8c3fe378363ffdd8d4216241"
+        },
+        {
+          "id": 36,
+          "line": 315,
+          "end_line": 315,
+          "kind": "line",
+          "text": "/// Marks agent `id` as installing until dropped.",
+          "sha256": "a1d6a9ac9fd8e5f73efb40f6793ac93ee73d753b034bd3a9ec5ce5b3e9fe8d98"
+        },
+        {
+          "id": 37,
+          "line": 333,
+          "end_line": 333,
+          "kind": "line",
+          "text": "/// Installs the registry's current version of agent `id` (also to update it), streaming",
+          "sha256": "97719305f4f16a71b8d3ac2f56434f60bc0451ce4f94ee2756c17cb5f6cc96f7"
+        },
+        {
+          "id": 38,
+          "line": 334,
+          "end_line": 334,
+          "kind": "line",
+          "text": "/// progress through `on_event`. Cancel with `cancel_request(request)`.",
+          "sha256": "eca74cd68a6b3419bedd6bffe246cec0f32290ee513740a7606f4efd41cb02ac"
+        },
+        {
+          "id": 39,
+          "line": 342,
+          "end_line": 342,
+          "kind": "line",
+          "text": "// The agent then shows in `agent_providers`.",
+          "sha256": "167adde7b5b21e31853d0b77f94423c49827364ad85eed100237b3ba9ec9a1f0"
+        },
+        {
+          "id": 40,
+          "line": 347,
+          "end_line": 347,
+          "kind": "line",
+          "text": "// Also a background task of every project window, so it stays visible and can be",
+          "sha256": "dd41de340f974d9a7dac1ac28518cb2a04e39adaef508bd594f4f16c347d735b"
+        },
+        {
+          "id": 41,
+          "line": 348,
+          "end_line": 348,
+          "kind": "line",
+          "text": "// stopped there once the Settings page is closed.",
+          "sha256": "45ae9520c7bf1d68d565eb817abb6bfdeadb797518c6ce49252942b1aa39325d"
+        },
+        {
+          "id": 42,
+          "line": 392,
+          "end_line": 392,
+          "kind": "line",
+          "text": "/// Removes a registry agent: its agent file and installed files.",
+          "sha256": "3a43ca8dc942195c36fc8e63175fae351745a137eb473b64b15e73fdb9ccffdb"
+        },
+        {
+          "id": 43,
+          "line": 403,
+          "end_line": 403,
+          "kind": "line",
+          "text": "/// Slash commands to complete for `provider` in `task`'s directory, or in the project",
+          "sha256": "c13883b49e59c3d2425674aa2b97bddb0946c189f93558f9c7e5b6b32cfe5d72"
+        },
+        {
+          "id": 44,
+          "line": 404,
+          "end_line": 404,
+          "kind": "line",
+          "text": "/// before a task exists (skills and custom commands on disk included).",
+          "sha256": "c94b803121f9a022944626dc30d580172a67d10ec42cba9159bbf4bc96c44eed"
+        },
+        {
+          "id": 45,
+          "line": 415,
+          "end_line": 415,
+          "kind": "line",
+          "text": "/// Entries of `task`'s conversation, or of its subagent `subagent`'s. On the blocking pool:",
+          "sha256": "d21343c0d5342a35631ba96c003e184b33d20f055201357180186c8802921f39"
+        },
+        {
+          "id": 46,
+          "line": 416,
+          "end_line": 416,
+          "kind": "line",
+          "text": "/// the first read of a saved conversation parses its task file, and a long one is cloned",
+          "sha256": "b5c4e46faefda07262d0863a5704b3409be398f32fd476633d574e7a2ff39830"
+        },
+        {
+          "id": 47,
+          "line": 417,
+          "end_line": 417,
+          "kind": "line",
+          "text": "/// and serialised.",
+          "sha256": "1d58f721df2269936a15620fc17a51b645a9560c4b553d615e8498a81d707787"
+        },
+        {
+          "id": 48,
+          "line": 429,
+          "end_line": 429,
+          "kind": "line",
+          "text": "/// Sessions of the project on this machine that no task holds yet, newest first.",
+          "sha256": "6ada99858f184a287b7bab3ebee77c34ae4bd0bb7970356d691f7cc388181f95"
+        },
+        {
+          "id": 49,
+          "line": 432,
+          "end_line": 432,
+          "kind": "line",
+          "text": "// Reads transcripts from disk on the blocking pool.",
+          "sha256": "8e48edda57907d401062827d98c41aa74d2a53d12b30ee452f746866821f6ab2"
+        },
+        {
+          "id": 50,
+          "line": 437,
+          "end_line": 437,
+          "kind": "line",
+          "text": "/// Imports an external session as a task: its first turn loads and replays it.",
+          "sha256": "2384e09da2b1c49dac1457e31e807ef0dac9bb7c9ccb8005b19a9d8645258ce4"
+        },
+        {
+          "id": 51,
+          "line": 450,
+          "end_line": 450,
+          "kind": "line",
+          "text": "/// Forks a recorded external session into a new task: its first turn continues the recording",
+          "sha256": "835aa0a3329b9e37eca7d5e00346bd22f1ff9a4a51a9871755beed724d06ec8f"
+        },
+        {
+          "id": 52,
+          "line": 451,
+          "end_line": 451,
+          "kind": "line",
+          "text": "/// as the agent's own fork, under an id the host chooses. `cwd` must be where it was recorded.",
+          "sha256": "44d6bda5f60ff28e5b9044ae46fe77ca63053a4f4002af894ce834e46b12a469"
+        },
+        {
+          "id": 53,
+          "line": 478,
+          "end_line": 478,
+          "kind": "line",
+          "text": "/// Sends a message; while the agent works it is queued, or with `now` it interrupts the turn.",
+          "sha256": "79f58b3fae7a78e3784d516863a8657a2d3905d64c1462c5e2fc20f36c9d9005"
+        },
+        {
+          "id": 54,
+          "line": 485,
+          "end_line": 485,
+          "kind": "line",
+          "text": "/// Runs a `!` line of the composer in the task's folder with the user's shell, without",
+          "sha256": "d0aec269ccc95b7ceaac687242867ab53169aac96084eb711d4016365a005021"
+        },
+        {
+          "id": 55,
+          "line": 486,
+          "end_line": 486,
+          "kind": "line",
+          "text": "/// starting a turn; its output goes to the agent with the next message.",
+          "sha256": "0fe3de017e0f1225446bb21f2f433519d41c51803cf4d87436b225527f28ccd2"
+        },
+        {
+          "id": 56,
+          "line": 503,
+          "end_line": 503,
+          "kind": "line",
+          "text": "/// Answers a non-blocking question, without cancelling the current turn.",
+          "sha256": "def8b210b9899be95a319d4b067a06ce2fc03b081b0d3160fe5775665a6fc532"
+        },
+        {
+          "id": 57,
+          "line": 516,
+          "end_line": 516,
+          "kind": "line",
+          "text": "/// Drops a queued message and returns it (to edit it).",
+          "sha256": "c60a7261c52e7a3bff811e1d8e62d205a9ade4ea97b5a06406e4e55805e8b872"
+        },
+        {
+          "id": 58,
+          "line": 522,
+          "end_line": 522,
+          "kind": "line",
+          "text": "/// Sends a queued message now, interrupting the current turn.",
+          "sha256": "8cda112fd7b7e51dba080a64f9f008ccf7f93d934bd0fd27696d900a038e1225"
+        },
+        {
+          "id": 59,
+          "line": 529,
+          "end_line": 529,
+          "kind": "line",
+          "text": "/// Changes a session setting (model, mode, thinking effort…).",
+          "sha256": "b350f83ba483a3eb7a446dba0a6244fd7a54bf729d8ddc0543064e50cc299120"
+        },
+        {
+          "id": 60,
+          "line": 536,
+          "end_line": 536,
+          "kind": "line",
+          "text": "/// Copies the task's conversation into a new task, up to its first `turns` turns (all when `None`).",
+          "sha256": "b8498848cc71768d9bf7fb5f9dacb41781453edba05f43d356542cea1e6be1fa"
+        },
+        {
+          "id": 61,
+          "line": 543,
+          "end_line": 543,
+          "kind": "line",
+          "text": "/// Drops the task's turns after its first `turns`; returns the message of the first dropped one.",
+          "sha256": "b87daf6d3f2a96a2b9a5f08005b003ba4e51bfb2a3c6942251b71146ea9eebf5"
+        },
+        {
+          "id": 62,
+          "line": 544,
+          "end_line": 544,
+          "kind": "line",
+          "text": "/// With `files`, the files those turns changed go back as they were before them.",
+          "sha256": "f37249f5b1860d02e8f5aac248aff8b4f99654da44b689ccc05b8bb8cdfd5704"
+        },
+        {
+          "id": 63,
+          "line": 557,
+          "end_line": 557,
+          "kind": "line",
+          "text": "/// Checks the selected installation without modifying it.",
+          "sha256": "078c793a933f7da0b60d9e3e0ea57cd2b44c6bb841224f5709dc1f207b448a40"
+        },
+        {
+          "id": 64,
+          "line": 568,
+          "end_line": 568,
+          "kind": "line",
+          "text": "/// Installs the exact version offered if the selected installation still matches.",
+          "sha256": "f9004983305e421ca9730d651012fdbef7aefe79718616a41eb6ccc1f09fabc4"
+        },
+        {
+          "id": 65,
+          "line": 600,
+          "end_line": 600,
+          "kind": "line",
+          "text": "/// What the agent reports about itself when it starts (no session: no MCP servers, hooks",
+          "sha256": "7848cf6797401752b75d0162bf06cb6bb67099879cf9ae899e019fad5093f850"
+        },
+        {
+          "id": 66,
+          "line": 601,
+          "end_line": 601,
+          "kind": "line",
+          "text": "/// or sign-in run). Remembered until `refresh`.",
+          "sha256": "faac6d445c9c8ac85014fad3e8e9511e1189a54066def91f7059c7c721feda0e"
+        },
+        {
+          "id": 67,
+          "line": 608,
+          "end_line": 608,
+          "kind": "line",
+          "text": "/// Reads the running session's context categories without sending a prompt.",
+          "sha256": "fa005076ea221cc2c77902b2bf286858f38d399dcffcc41ab8d00b86290cfada"
+        },
+        {
+          "id": 68,
+          "line": 615,
+          "end_line": 615,
+          "kind": "line",
+          "text": "/// Stops the task's current turn, or with `subagent` only that subagent's work.",
+          "sha256": "efd69dad746207163b08733a6510cf5b867b25e29a5739fbdd71f0f5bcefad42"
+        },
+        {
+          "id": 69,
+          "line": 621,
+          "end_line": 621,
+          "kind": "line",
+          "text": "/// Resumes an interrupted task with a continuation turn (or immediately wakes a task waiting",
+          "sha256": "42e824357193bd5b808c5d12175fa49126a64d6e79b50680f7a0576cf3af26cf"
+        },
+        {
+          "id": 70,
+          "line": 622,
+          "end_line": 622,
+          "kind": "line",
+          "text": "/// in the transient network outage retry loop).",
+          "sha256": "990aa9b2f4a6a81324ac3aa944e9343a63857e33dbce009056bfd85254d05278"
+        },
+        {
+          "id": 71,
+          "line": 630,
+          "end_line": 630,
+          "kind": "line",
+          "text": "/// Resumes all interrupted tasks in the project and returns their IDs.",
+          "sha256": "6703dbe035548968f3799e4d3972aa5c1606ba1c4c20b2e05863464db54bffe8"
+        },
+        {
+          "id": 72,
+          "line": 638,
+          "end_line": 638,
+          "kind": "line",
+          "text": "/// Clears a task's interrupted state without sending a continuation prompt.",
+          "sha256": "b67b14079767a61b8d43ff7ab16c899c2bc7724fbaecf1cb61b85ed2ff000b11"
+        },
+        {
+          "id": 73,
+          "line": 645,
+          "end_line": 645,
+          "kind": "line",
+          "text": "/// Marks a task as read (`unread = false`) when viewed by the user.",
+          "sha256": "9805d260adb49646c62c04ed74bdeb70a6d6342af751897e22e8fc2d43e23ce7"
+        },
+        {
+          "id": 74,
+          "line": 652,
+          "end_line": 652,
+          "kind": "line",
+          "text": "/// Overrides the recovery / network auto-retry window (`None` = global default,",
+          "sha256": "321eeea4a841ada6cfc555bc98b3085e4c3bc0b7301ac95fd947ca4c217d2324"
+        },
+        {
+          "id": 75,
+          "line": 653,
+          "end_line": 653,
+          "kind": "line",
+          "text": "/// `Some(0)` = Off / Ask, `Some(minutes)` = override) for `task`.",
+          "sha256": "65821bdf7a085e21580b087406641105ec1d2e0176be88b7ca8115fd758fc6d4"
+        },
+        {
+          "id": 76,
+          "line": 661,
+          "end_line": 661,
+          "kind": "line",
+          "text": "/// Arms or clears the one-shot auto-resume flag on active/interrupted tasks before window close.",
+          "sha256": "9371a5320475d6cce82a3ee1c428ad14a463c27750748c1a1b7dcbb3039bd49b"
+        },
+        {
+          "id": 77,
+          "line": 673,
+          "end_line": 673,
+          "kind": "line",
+          "text": "/// Wakes any task waiting in the transient network outage loop so reachability is probed now.",
+          "sha256": "196e7021997e12249eac25547022409b11c6dd53bb3d56372d66959118fe38c5"
+        },
+        {
+          "id": 78,
+          "line": 680,
+          "end_line": 680,
+          "kind": "line",
+          "text": "/// Reconciles interrupted tasks once per `AgentManager` incarnation according to the user's",
+          "sha256": "d0ca12c30004553515dcd00a02a59653a8fa943180a8ae9c2f7502acd4b18952"
+        },
+        {
+          "id": 79,
+          "line": 681,
+          "end_line": 681,
+          "kind": "line",
+          "text": "/// recovery policy and safety guardrails.",
+          "sha256": "4439e66bac89b9f8ddc15ca723fd76aaa9fe25426e1b0986c2ad0973f72266cf"
+        },
+        {
+          "id": 80,
+          "line": 689,
+          "end_line": 689,
+          "kind": "line",
+          "text": "/// Stops one of the task's background tasks.",
+          "sha256": "f85be565023d1dea4528b2c65a9d0396653559efdb25831656a7a0a3ae3db21b"
+        },
+        {
+          "id": 81,
+          "line": 695,
+          "end_line": 695,
+          "kind": "line",
+          "text": "/// Answers a permission request; `option: null` cancels it.",
+          "sha256": "5aa331f29e25a0846c9860576b72af07bca4602b4ea6375676f1e4b9da1d975a"
+        },
+        {
+          "id": 82,
+          "line": 729,
+          "end_line": 729,
+          "kind": "line",
+          "text": "/// The task's changed files as `view` compares them (without: since it started).",
+          "sha256": "0e57be70351dd19b81e53263d1862e6ecbf6998a685ba63a0aa0ac5e8c8624a8"
+        },
+        {
+          "id": 83,
+          "line": 746,
+          "end_line": 746,
+          "kind": "line",
+          "text": "/// The task's uncommitted changes and the commits made since it started.",
+          "sha256": "5fcad9746bd5175329b17d22bc45a5a433a58249c363a6a08171439403112671"
+        },
+        {
+          "id": 84,
+          "line": 753,
+          "end_line": 753,
+          "kind": "line",
+          "text": "/// Content of `path` as `view` compares it (without: when the task started), the left side of its diff.",
+          "sha256": "ef6eab841f25d4fd7e4dbf9e58f4442aeee11d5f66b2f07316652774029f7ac3"
+        },
+        {
+          "id": 85,
+          "line": 766,
+          "end_line": 766,
+          "kind": "line",
+          "text": "/// Rollback: the task's changed files among `paths` (all without) back as `view` compares them.",
+          "sha256": "9890d07faeb31fc2e01c72e7b842bd69c450e55cbd717ab57c76906acdacbb47"
+        },
+        {
+          "id": 86,
+          "line": 779,
+          "end_line": 779,
+          "kind": "line",
+          "text": "/// Accept: copies a worktree task's changed files among `paths` (all without) into the",
+          "sha256": "e8e32b464e730fe26e82f5aa904650f60cc796ee5d78ef227a53da8e858cda36"
+        },
+        {
+          "id": 87,
+          "line": 780,
+          "end_line": 780,
+          "kind": "line",
+          "text": "/// local checkout, uncommitted; files the checkout changed itself are left alone and reported.",
+          "sha256": "a875529e49bc1de13be76f85a0397e054f16258f0476dc8c4b8804ddb1d46f10"
+        },
+        {
+          "id": 88,
+          "line": 794,
+          "end_line": 794,
+          "kind": "line",
+          "text": "/// Where the values of the user's MCP servers are kept in [`AgentSecrets`]. A project's own",
+          "sha256": "30ed4d25bf03f24c2b8e14e079bdb38423883576070e9be26fb804b181cd90fc"
+        },
+        {
+          "id": 89,
+          "line": 795,
+          "end_line": 795,
+          "kind": "line",
+          "text": "/// servers keep their values in the project's file, where the project shares them.",
+          "sha256": "26649afbed9be4366cf2fb18b5ea6f10266b4e326edb972d6acaef8834ebabb9"
+        },
+        {
+          "id": 90,
+          "line": 798,
+          "end_line": 798,
+          "kind": "line",
+          "text": "/// Every environment variable and header value of `map`, by its key in [`AgentSecrets`].",
+          "sha256": "b15f0fa5fd16f28e46c3a77ee4f9925b6a213f139a96a3a11da6b86353c00230"
+        },
+        {
+          "id": 91,
+          "line": 816,
+          "end_line": 816,
+          "kind": "line",
+          "text": "/// Fills in the saved values. A value written in the settings file wins: an empty one stands for the saved one.",
+          "sha256": "9ccb71092a2ea2cef5de225de7d1cba2e0134fe66f68edeafa3c1a4af7c1e7d1"
+        },
+        {
+          "id": 92,
+          "line": 827,
+          "end_line": 827,
+          "kind": "line",
+          "text": "/// Saves the values of `map` and empties them in it; values of servers and names no",
+          "sha256": "b241c41750d126d780cea88e07bb1bbb9ce93e3be10dc782687213be28e52159"
+        },
+        {
+          "id": 93,
+          "line": 828,
+          "end_line": 828,
+          "kind": "line",
+          "text": "/// longer in it are forgotten.",
+          "sha256": "fd4706f171fd19052a7b041e7d1752ec226e390273033ac3bdc5d6e027a70e49"
+        },
+        {
+          "id": 94,
+          "line": 849,
+          "end_line": 849,
+          "kind": "line",
+          "text": "/// Values written into the user settings (by hand, by an older version, by an import) move to [`AgentSecrets`].",
+          "sha256": "309cda0a6706a4b0ae54765c5113b6b478d5efd9808cb199380ddf221f7cba3e"
+        },
+        {
+          "id": 95,
+          "line": 937,
+          "end_line": 937,
+          "kind": "line",
+          "text": "/// Workspace servers the user hasn't turned on in Settings are listed as off: agents don't start them.",
+          "sha256": "b72db98e642151e196acd1734cac699095c6a9ece1f09ffdb8259f937c59b465"
+        },
+        {
+          "id": 96,
+          "line": 962,
+          "end_line": 962,
+          "kind": "line",
+          "text": "/// The MCP servers agent sessions of the project at `root` get: the user's, values filled in, and",
+          "sha256": "74e9a35acd00d95957c2c6259001f505dfc6aa8d707d6d3234ff530ce41b07ae"
+        },
+        {
+          "id": 97,
+          "line": 963,
+          "end_line": 963,
+          "kind": "line",
+          "text": "/// the project's the user turned on.",
+          "sha256": "7fe76623da16e4a302a18a5bdac6e5cd1cc047091257246b611a0507d5541450"
+        },
+        {
+          "id": 98,
+          "line": 986,
+          "end_line": 986,
+          "kind": "line",
+          "text": "/// Lists configured and discovered MCP servers across User, Workspace, Plugin, and Built-In scopes.",
+          "sha256": "c4a50fe76772919f1f53ef2c9e76f771f330235ac927f449558f710d86d8fc57"
+        },
+        {
+          "id": 99,
+          "line": 989,
+          "end_line": 989,
+          "kind": "line",
+          "text": "// Configured servers of the User (`settings.toml`) and Workspace (`.openidea/settings.toml`) scopes.",
+          "sha256": "2e041b616ea23cc11a01a0f34cb22976ed501084c4ba20ab6bb5cbc6bd1f5201"
+        },
+        {
+          "id": 100,
+          "line": 994,
+          "end_line": 994,
+          "kind": "line",
+          "text": "/// Creates or updates a User or Workspace MCP server and returns the updated list.",
+          "sha256": "0db3eb66e0ea9580acefe8a0b5fe7b34f2270330f4479a04fe918e0b371c0e70"
+        },
+        {
+          "id": 101,
+          "line": 997,
+          "end_line": 997,
+          "kind": "line",
+          "text": "// A Workspace server saved here is one the user turned on.",
+          "sha256": "6b0c4a02b8b85b9de33b6c8b5b78229c47d3972a2f33e2108ace05275c287ddc"
+        },
+        {
+          "id": 102,
+          "line": 1005,
+          "end_line": 1005,
+          "kind": "line",
+          "text": "/// Parses and saves one or more MCP servers from a pasted JSON snippet (`{\"mcpServers\": {...}}` or",
+          "sha256": "4f907326cd90a12166c51cc41266c79c5b8c958e33ca048eb0bc6076c09a9ee1"
+        },
+        {
+          "id": 103,
+          "line": 1006,
+          "end_line": 1006,
+          "kind": "line",
+          "text": "/// single server object).",
+          "sha256": "7a708b779cea43a3a6116be472aa284083db6214b371bd495b966c303abf21be"
+        },
+        {
+          "id": 104,
+          "line": 1016,
+          "end_line": 1016,
+          "kind": "line",
+          "text": "// Workspace servers explicitly saved here by the user are approved.",
+          "sha256": "341efabd4421773df1ef76af2ab117b8c0ad7633e4e34d1890d31da7c19bb6a9"
+        },
+        {
+          "id": 105,
+          "line": 1031,
+          "end_line": 1031,
+          "kind": "line",
+          "text": "/// Enables or disables an MCP server and returns the updated list.",
+          "sha256": "eb2fcc9e5e08efc38009e17bb76dcb4f14b82cc9248a78cfcfc42fb598dc3616"
+        },
+        {
+          "id": 106,
+          "line": 1044,
+          "end_line": 1044,
+          "kind": "line",
+          "text": "/// Removes a User or Workspace MCP server and returns the updated list.",
+          "sha256": "56e829fdb2a7e38468ada3dae59eca47c687c8955d0daf5b1dc99671073502a2"
+        },
+        {
+          "id": 107,
+          "line": 1052,
+          "end_line": 1052,
+          "kind": "line",
+          "text": "/// Copies MCP servers from `.mcp.json` and `.vscode/mcp.json` into the workspace settings once.",
+          "sha256": "fdc4e48cb95ef9fd08110455d329805bd30608d1edee99f32b814e1a846ff41f"
+        },
+        {
+          "id": 108,
+          "line": 1055,
+          "end_line": 1055,
+          "kind": "line",
+          "text": "// They stay off until the user turns them on.",
+          "sha256": "c6a6e1ab8478e67aca5738e6c94c6cd1cc3329d1e56ae5f0a94829f4e1fb0e73"
+        },
+        {
+          "id": 109,
+          "line": 1063,
+          "end_line": 1063,
+          "kind": "line",
+          "text": "/// Discovers external MCP configuration files on disk (CLI user configs + workspace `.mcp.json`).",
+          "sha256": "92a0e53f33255dc7a7af10e35b40b9e5d31ff04c650de4fd1a0ede25abd5acec"
+        },
+        {
+          "id": 110,
+          "line": 1071,
+          "end_line": 1071,
+          "kind": "line",
+          "text": "/// Imports selected servers from discovered external MCP configuration files into User or Workspace scope.",
+          "sha256": "9c53349702888cfc3fa6c38db54536a8b19bb83547a0ea97bc2fb509dfd43418"
+        },
+        {
+          "id": 111,
+          "line": 1080,
+          "end_line": 1080,
+          "kind": "line",
+          "text": "// Imported Workspace entries remain unapproved (disabled) until the user explicitly enables them.",
+          "sha256": "f73fdbbcce69cec24004e55e641af4e9376549250aa363093fe0d517e6f103a6"
+        },
+        {
+          "id": 112,
+          "line": 1096,
+          "end_line": 1096,
+          "kind": "line",
+          "text": "/// Tests an MCP server by connecting (`initialize`) and listing its tools (`tools/list`).",
+          "sha256": "3e1f6bec8d4594457cce764aaa194dfd11a53598ea8f7d758eff552010c8245d"
+        },
+        {
+          "id": 113,
+          "line": 1220,
+          "end_line": 1220,
+          "kind": "line",
+          "text": "// Best-effort `notifications/initialized` + `tools/list`.",
+          "sha256": "35f4f657c1b6aab3b669b2a4e310001ac9e1177474641eb8912ee377595ec057"
+        },
+        {
+          "id": 114,
+          "line": 1262,
+          "end_line": 1262,
+          "kind": "line",
+          "text": "// Streamable HTTP SSE frames (`data: {...}`).",
+          "sha256": "b17b507fb1195ca3a4f9252257abf03574fce78746a98f6caddc1d43bf345e70"
+        },
+        {
+          "id": 115,
+          "line": 1278,
+          "end_line": 1278,
+          "kind": "line",
+          "text": "/// Updates per-session MCP server enable/disable overrides on `task`.",
+          "sha256": "8b4558b36df18aadf6e23ef64fa8e7939dfb232ea61c6cbd6432a3d44e4c5c8f"
+        },
+        {
+          "id": 116,
+          "line": 1289,
+          "end_line": 1289,
+          "kind": "line",
+          "text": "/// Updates per-session skill modes on `task`.",
+          "sha256": "881e4d1f58e2add547e187b232b66f82895a01c205a897804279e10e330f8f74"
+        },
+        {
+          "id": 117,
+          "line": 1300,
+          "end_line": 1300,
+          "kind": "line",
+          "text": "/// Updates per-session memory overrides (auto-memory mode and per-entry modes) on `task`.",
+          "sha256": "588d76aebeec0e39c405b1f33380054e3da7aed4dc887b918b07e01a381c302c"
+        },
+        {
+          "id": 118,
+          "line": 1311,
+          "end_line": 1311,
+          "kind": "line",
+          "text": "/// Every skill discovered in the project, the user's folders and enabled plugins, with",
+          "sha256": "e2b89c18598a4085a73d2de9bdaec7a0f5c12533cde18fe7539d699dbbc605ef"
+        },
+        {
+          "id": 119,
+          "line": 1312,
+          "end_line": 1312,
+          "kind": "line",
+          "text": "/// the mode a session runs it with (without any session's own overrides).",
+          "sha256": "d5594767b7f19209afb623ea8728cf3f6ce1b667a70dac3608fe8725f524e2ae"
+        },
+        {
+          "id": 120,
+          "line": 1334,
+          "end_line": 1334,
+          "kind": "line",
+          "text": "/// Sets how `name` may run in `scope`, in the settings file of that scope, and returns the",
+          "sha256": "d561e4ab2b88c2a2623c15223951d252b10493f39fefb5ea122c684e14f5bf57"
+        },
+        {
+          "id": 121,
+          "line": 1335,
+          "end_line": 1335,
+          "kind": "line",
+          "text": "/// updated list. `SKILL.md` files are never touched; the default `auto` removes the entry.",
+          "sha256": "4a3681288657b225c9731311c06d29676cd57f082a2cf4efd1d8f16958f61b2b"
+        },
+        {
+          "id": 122,
+          "line": 1386,
+          "end_line": 1386,
+          "kind": "line",
+          "text": "/// Resolves a GitHub `owner/repo[/path][@ref]` source and lists the `SKILL.md` skills in it.",
+          "sha256": "7dba3202b09373f87a9e534f017ea761a0a42374d83e2661161e8de2d6020ced"
+        },
+        {
+          "id": 123,
+          "line": 1404,
+          "end_line": 1404,
+          "kind": "line",
+          "text": "/// Fetches one skill's `SKILL.md`, file list, and static security scan warnings before installation.",
+          "sha256": "737426202a3f929c612c905dcaf4a7f81057a82c26daba1590251a9c9c5b2fc2"
+        },
+        {
+          "id": 124,
+          "line": 1435,
+          "end_line": 1435,
+          "kind": "line",
+          "text": "/// Installs the selected skill subtree into `~/.agents/skills` (User) or `<workspace>/.agents/skills` (Workspace).",
+          "sha256": "56fc234fab9d6d46186454cf581d5d90518a58f00b1eed585b25dd6fcc78558e"
+        },
+        {
+          "id": 125,
+          "line": 1490,
+          "end_line": 1490,
+          "kind": "line",
+          "text": "/// The user's and the workspace's skill policies (`[agents.skills.<name>]`).",
+          "sha256": "c29e6c359fc576023d73bc272da3dc981cc98c597010c3af7f23f1b0ab492b41"
+        },
+        {
+          "id": 126,
+          "line": 1502,
+          "end_line": 1502,
+          "kind": "line",
+          "text": "/// Saves `map` into its scope's settings and tells the windows.",
+          "sha256": "a4be058fb9667363e1223ae0477486094bb808d10c8c49970d8203ad4c96c02c"
+        },
+        {
+          "id": 127,
+          "line": 1534,
+          "end_line": 1534,
+          "kind": "line",
+          "text": "/// Workspace folders to scan for skills: the project root plus any multi-repo workspace members.",
+          "sha256": "c16cbaf6d4e64b61490acf02027bfc5cf9e8530afcb7a086612aa1701f8f42f7"
+        },
+        {
+          "id": 128,
+          "line": 1547,
+          "end_line": 1547,
+          "kind": "line",
+          "text": "/// The skill policies a session of `project` (or global Settings without a project) resolves against.",
+          "sha256": "451d3b59ec3e63d0dffce5ab4965e2c21a0b67dbd57d8249e2c1616a6206cbbb"
+        },
+        {
+          "id": 129,
+          "line": 1654,
+          "end_line": 1654,
+          "kind": "line",
+          "text": "/// Discovers every agent instruction file, path-scoped rule, and learned auto-memory note",
+          "sha256": "7792c92056047e300627e42ae7b2b369c39b0115375f18f008998142b5a3947e"
+        },
+        {
+          "id": 130,
+          "line": 1655,
+          "end_line": 1655,
+          "kind": "line",
+          "text": "/// with resolved modes and per-provider auto-memory statuses.",
+          "sha256": "885605fd915af8ddc43a3cf347f40c2351bdd09744133f264217e25ef827e61b"
+        },
+        {
+          "id": 131,
+          "line": 1662,
+          "end_line": 1662,
+          "kind": "line",
+          "text": "/// Sets how memory entry `id` runs in `scope` (`settings.toml` vs `.openidea/settings.toml`),",
+          "sha256": "0a681209eee39506f01cfc0e3f2b350a52a5515ce55a97b323afd826cecc5aaa"
+        },
+        {
+          "id": 132,
+          "line": 1663,
+          "end_line": 1663,
+          "kind": "line",
+          "text": "/// never modifying the file on disk.",
+          "sha256": "19692a7da6e96978314f692436fd164b612d1c572436e66f73d2b778e94945f1"
+        },
+        {
+          "id": 133,
+          "line": 1706,
+          "end_line": 1706,
+          "kind": "line",
+          "text": "/// Sets the cross-session auto-memory policy (`Inherit`, `ReadWrite`, `ReadOnly`, `Off`)",
+          "sha256": "4e2441b9a61b915e455abf6a90077a66ed567b27de058579829678ef16e50d47"
+        },
+        {
+          "id": 134,
+          "line": 1707,
+          "end_line": 1707,
+          "kind": "line",
+          "text": "/// globally or for one `provider` in `scope`.",
+          "sha256": "4dc133e99f39720bd29b78afa1d6263aca635d227a8e638083066bca462a42f3"
+        },
+        {
+          "id": 135,
+          "line": 1758,
+          "end_line": 1758,
+          "kind": "line",
+          "text": "/// Creates a new instruction or path-scoped rule file on disk.",
+          "sha256": "efb16d826e7bf17a2ed45bd9e60612a336b8ac57ee02467ef1473e65a7ae5d7d"
+        },
+        {
+          "id": 136,
+          "line": 1783,
+          "end_line": 1783,
+          "kind": "line",
+          "text": "/// Promotes a learned auto-memory note into `<workspace>/AGENTS.md`.",
+          "sha256": "cd40e04353c50c2a8710741262fd117e45281dfc005f52b0d872a0e8b0cf6fde"
+        },
+        {
+          "id": 137,
+          "line": 1808,
+          "end_line": 1808,
+          "kind": "line",
+          "text": "/// Deletes a writable memory entry (learned auto-memory note or OpenIDEA shared memory file).",
+          "sha256": "95406b1b6abef7b5761792a1cf9624fd7b9b2e23c6d7b3816ee51be17a8fc5fc"
+        },
+        {
+          "id": 138,
+          "line": 1830,
+          "end_line": 1830,
+          "kind": "line",
+          "text": "/// Clears local auto-memory files for `provider` (`claude`, `codex`, or `hermes`).",
+          "sha256": "2aac6f6ecb1513d36cf14710e7420672ce14a4d4372a5d2866db26c5ca83cf04"
+        },
+        {
+          "id": 139,
+          "line": 1929,
+          "end_line": 1929,
+          "kind": "line",
+          "text": "// A user server's saved values reach the session; the file keeps only the names.",
+          "sha256": "035673c7cc5dcd65df95af36a3e2505071a26c3986de42d3321d558ff1741057"
+        },
+        {
+          "id": 140,
+          "line": 1950,
+          "end_line": 1950,
+          "kind": "line",
+          "text": "// Remembered across restarts, and only for this project.",
+          "sha256": "c93f39e9ef2cb90ec62f818d1dcd6169f1211f1945ab9a89eec6dfa91e825524"
+        },
+        {
+          "id": 141,
+          "line": 1980,
+          "end_line": 1980,
+          "kind": "line",
+          "text": "// Preserves existing SSH/remote indicators, browser settings, and GLAMOUR_STYLE.",
+          "sha256": "a602c9dd8403067577cabc9ec6ef7ec93f3f5cb0df88a3a3b732356d1f6db779"
+        }
+      ]
     }
   ]
 }

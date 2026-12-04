@@ -370,6 +370,7 @@ pub fn (manager &AgentManager) create(req NewAgentTask) !AgentTask {
 	spec := common.spec(req.provider.clone()) or { return error('unknown agent ${req.provider}') }
 	prompt := clean(req.prompt.clone()) or { return error('describe the task first') }
 	title := title_of(&prompt)
+	memory := normalized_task_memory(&req)
 	root := req.project_root or { common.paths.project_root.clone() }
 	mut cwd := root.clone()
 	mut branch := ?string(none)
@@ -455,7 +456,6 @@ pub fn (manager &AgentManager) create(req NewAgentTask) !AgentTask {
 	rlock common.state {
 		if probe := common.state.probes[spec.id] { capabilities = probe.capabilities }
 	}
-	memory := normalized_task_memory(&req)
 	task := AgentTask{
 		project_root:     root
 		id:               id

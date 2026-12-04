@@ -1,0 +1,1658 @@
+{
+  "source": "crates/ide-host/src/ops/agent.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_sha256": "1f3fd0d6041cfce089d4f80d71b039cf8f55c41181417d381bb1a2fd01cbb47e",
+  "source_counts": {
+    "functions": 114,
+    "function_bodies": 114,
+    "abstract_functions": 0,
+    "test_functions": 4,
+    "production_functions": 110,
+    "nested_functions": 0,
+    "comments": 141,
+    "declarations": {
+      "const": 2,
+      "mod": 1,
+      "static": 1,
+      "struct": 1,
+      "type": 1
+    }
+  },
+  "ownership": "Requires -ownership. Host, Project and imported service contexts use explicit Arc owners; request and background-task cancellation retain the original token. Consuming commands own request DTOs, strings and arrays; settings/policy/HTTP helpers borrow their inputs and return independent owned snapshots. Guards release installation slots on success and every error path. No compiler changes, raw owner pointers, disabled move checks or selected-body stubs are used.",
+  "functions": [
+    {
+      "rust_id": "L27:agent_subscribe",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_subscribe"
+        }
+      ],
+      "notes": "Typed event channels transfer owning payloads; adapter failures are ignored at the same source boundaries. PTY lifetime is the imported terminal service contract."
+    },
+    {
+      "rust_id": "L43:agent_unsubscribe",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_unsubscribe"
+        }
+      ]
+    },
+    {
+      "rust_id": "L51:agent_providers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/providers_d_ownership.v",
+          "symbol": "agent_providers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L65:agent_hermes_profiles",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/providers_d_ownership.v",
+          "symbol": "agent_hermes_profiles"
+        }
+      ]
+    },
+    {
+      "rust_id": "L73:agent_refresh_models",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/providers_d_ownership.v",
+          "symbol": "agent_refresh_models"
+        }
+      ]
+    },
+    {
+      "rust_id": "L87:agent_preview_copilot_models",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/providers_d_ownership.v",
+          "symbol": "agent_preview_copilot_models"
+        }
+      ]
+    },
+    {
+      "rust_id": "L101:agent_set_command",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_set_command"
+        }
+      ]
+    },
+    {
+      "rust_id": "L108:agent_set_additional_args",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_set_additional_args"
+        }
+      ]
+    },
+    {
+      "rust_id": "L116:agent_set_env",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_set_env"
+        }
+      ]
+    },
+    {
+      "rust_id": "L128:agent_copilot_auth_status",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/providers_d_ownership.v",
+          "symbol": "agent_copilot_auth_status"
+        }
+      ]
+    },
+    {
+      "rust_id": "L143:prepare_login_launch_env",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/providers_d_ownership.v",
+          "symbol": "prepare_login_launch_env"
+        }
+      ]
+    },
+    {
+      "rust_id": "L172:apply_remote_login_env",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/providers_d_ownership.v",
+          "symbol": "apply_remote_login_env"
+        }
+      ]
+    },
+    {
+      "rust_id": "L179:spawn_login_pty",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/providers_d_ownership.v",
+          "symbol": "spawn_login_pty"
+        }
+      ],
+      "notes": "Typed event channels transfer owning payloads; adapter failures are ignored at the same source boundaries. PTY lifetime is the imported terminal service contract."
+    },
+    {
+      "rust_id": "L215:agent_login_spawn",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/providers_d_ownership.v",
+          "symbol": "agent_login_spawn"
+        }
+      ]
+    },
+    {
+      "rust_id": "L250:agent_gh_login_spawn",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/providers_d_ownership.v",
+          "symbol": "agent_gh_login_spawn"
+        }
+      ]
+    },
+    {
+      "rust_id": "L268:save_custom_agent",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "save_custom_agent"
+        }
+      ]
+    },
+    {
+      "rust_id": "L274:remove_custom_agent",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "remove_custom_agent"
+        }
+      ]
+    },
+    {
+      "rust_id": "L280:import_acp_agents",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "import_acp_agents"
+        }
+      ]
+    },
+    {
+      "rust_id": "L286:registry_paths",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/providers_d_ownership.v",
+          "symbol": "registry_paths"
+        }
+      ]
+    },
+    {
+      "rust_id": "L293:agent_registry_list",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/registry_d_ownership.v",
+          "symbol": "agent_registry_list"
+        }
+      ]
+    },
+    {
+      "rust_id": "L311:installing",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/registry_d_ownership.v",
+          "symbol": "installing"
+        }
+      ]
+    },
+    {
+      "rust_id": "L319:begin",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/registry_d_ownership.v",
+          "symbol": "begin_installing"
+        }
+      ]
+    },
+    {
+      "rust_id": "L328:drop",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/registry_d_ownership.v",
+          "symbol": "Installing.drop"
+        }
+      ]
+    },
+    {
+      "rust_id": "L336:agent_registry_install",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/registry_d_ownership.v",
+          "symbol": "agent_registry_install"
+        }
+      ],
+      "notes": "Native shared installation guard, request registration, cancellation-token capture, start/progress/final task events and error cleanup. Calls into registry/CLI implementations are genuine sibling-module imports."
+    },
+    {
+      "rust_id": "L394:agent_registry_remove",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/registry_d_ownership.v",
+          "symbol": "agent_registry_remove"
+        }
+      ]
+    },
+    {
+      "rust_id": "L406:agent_commands",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_commands"
+        }
+      ]
+    },
+    {
+      "rust_id": "L419:agent_entries",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_entries"
+        }
+      ]
+    },
+    {
+      "rust_id": "L431:agent_external_sessions",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_external_sessions"
+        }
+      ]
+    },
+    {
+      "rust_id": "L439:agent_import_session",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_import_session"
+        }
+      ]
+    },
+    {
+      "rust_id": "L453:agent_fork_session",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_fork_session"
+        }
+      ]
+    },
+    {
+      "rust_id": "L466:agent_create",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_create"
+        }
+      ]
+    },
+    {
+      "rust_id": "L480:agent_prompt",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_prompt"
+        }
+      ]
+    },
+    {
+      "rust_id": "L488:agent_shell",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_shell"
+        }
+      ]
+    },
+    {
+      "rust_id": "L505:agent_answer_question",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_answer_question"
+        }
+      ]
+    },
+    {
+      "rust_id": "L518:agent_unqueue",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_unqueue"
+        }
+      ]
+    },
+    {
+      "rust_id": "L524:agent_send_queued_now",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_send_queued_now"
+        }
+      ]
+    },
+    {
+      "rust_id": "L531:agent_set_config",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_set_config"
+        }
+      ]
+    },
+    {
+      "rust_id": "L538:agent_fork",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_fork"
+        }
+      ]
+    },
+    {
+      "rust_id": "L546:agent_rollback",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_rollback"
+        }
+      ]
+    },
+    {
+      "rust_id": "L559:agent_cli_update_check",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/registry_d_ownership.v",
+          "symbol": "agent_cli_update_check"
+        }
+      ]
+    },
+    {
+      "rust_id": "L570:agent_cli_update",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/registry_d_ownership.v",
+          "symbol": "agent_cli_update"
+        }
+      ]
+    },
+    {
+      "rust_id": "L580:cli_update",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/registry_d_ownership.v",
+          "symbol": "cli_update"
+        }
+      ],
+      "notes": "Native shared installation guard, request registration, cancellation-token capture, start/progress/final task events and error cleanup. Calls into registry/CLI implementations are genuine sibling-module imports."
+    },
+    {
+      "rust_id": "L603:agent_probe",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_probe"
+        }
+      ]
+    },
+    {
+      "rust_id": "L610:agent_context_usage",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_context_usage"
+        }
+      ]
+    },
+    {
+      "rust_id": "L617:agent_cancel",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_cancel"
+        }
+      ]
+    },
+    {
+      "rust_id": "L624:agent_resume_task",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_resume_task"
+        }
+      ]
+    },
+    {
+      "rust_id": "L632:agent_resume_all_interrupted",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_resume_all_interrupted"
+        }
+      ]
+    },
+    {
+      "rust_id": "L640:agent_dismiss_interrupted",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_dismiss_interrupted"
+        }
+      ]
+    },
+    {
+      "rust_id": "L647:agent_mark_read",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_mark_read"
+        }
+      ]
+    },
+    {
+      "rust_id": "L655:agent_set_recovery_window",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_set_recovery_window"
+        }
+      ]
+    },
+    {
+      "rust_id": "L663:agent_set_auto_resume_once",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_set_auto_resume_once"
+        }
+      ]
+    },
+    {
+      "rust_id": "L675:agent_poke_network",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_poke_network"
+        }
+      ]
+    },
+    {
+      "rust_id": "L683:agent_reconcile_interrupted",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_reconcile_interrupted"
+        }
+      ]
+    },
+    {
+      "rust_id": "L691:agent_stop_background",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_stop_background"
+        }
+      ]
+    },
+    {
+      "rust_id": "L697:agent_respond",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_respond"
+        }
+      ]
+    },
+    {
+      "rust_id": "L709:agent_archive",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_archive"
+        }
+      ]
+    },
+    {
+      "rust_id": "L714:agent_unarchive",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_unarchive"
+        }
+      ]
+    },
+    {
+      "rust_id": "L719:agent_rename",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_rename"
+        }
+      ]
+    },
+    {
+      "rust_id": "L724:agent_delete",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_delete"
+        }
+      ]
+    },
+    {
+      "rust_id": "L731:agent_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L748:agent_grouped_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_grouped_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L755:agent_base_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_base_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L768:agent_rollback_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_rollback_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L782:agent_accept_changes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_accept_changes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L799:mcp_values",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "mcp_values"
+        }
+      ],
+      "notes": "A deterministic vector of typed map locations replaces retained mutable string references; escaped server/key identities and server/env/header/key traversal order are unchanged."
+    },
+    {
+      "rust_id": "L812:has_mcp_values",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "has_mcp_values"
+        }
+      ]
+    },
+    {
+      "rust_id": "L817:fill_mcp_values",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "fill_mcp_values"
+        }
+      ]
+    },
+    {
+      "rust_id": "L829:take_mcp_values",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "take_mcp_values"
+        }
+      ]
+    },
+    {
+      "rust_id": "L850:move_user_mcp_values",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "move_user_mcp_values"
+        }
+      ]
+    },
+    {
+      "rust_id": "L861:mcp_maps",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "mcp_maps"
+        }
+      ]
+    },
+    {
+      "rust_id": "L873:persist_mcp_map",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "persist_mcp_map"
+        }
+      ],
+      "notes": "Uses native coresettings codecs and workspacesettings SettingsStore. Global set must succeed before each project reload, agent notification and event emission; workspace updates preserve source scope."
+    },
+    {
+      "rust_id": "L912:update_mcp_maps",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "update_mcp_maps"
+        }
+      ],
+      "notes": "A typed edit enum replaces the owning FnOnce closure. Selected approval selection, change detection and workspace-before-user persistence remain native; edits call the unselected mcp.rs implementation through its typed import contract."
+    },
+    {
+      "rust_id": "L938:listed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "listed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L964:session_mcp_servers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "session_mcp_servers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L988:agent_mcp_list",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "agent_mcp_list"
+        }
+      ]
+    },
+    {
+      "rust_id": "L996:agent_mcp_save",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "agent_mcp_save"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1008:agent_mcp_save_json",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "agent_mcp_save_json"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1033:agent_mcp_set_enabled",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "agent_mcp_set_enabled"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1046:agent_mcp_remove",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "agent_mcp_remove"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1054:agent_mcp_import",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "agent_mcp_import"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1065:agent_mcp_discover_sources",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "agent_mcp_discover_sources"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1073:agent_mcp_import_selected",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "agent_mcp_import_selected"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1098:agent_mcp_test",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "agent_mcp_test"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1122:probe_http_mcp_server",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/http_d_ownership.v",
+          "symbol": "probe_http_mcp_server"
+        },
+        {
+          "file": "agenthost/http_d_ownership.v",
+          "symbol": "post_rpc"
+        },
+        {
+          "file": "agenthost/http_d_ownership.v",
+          "symbol": "probe_payloads"
+        }
+      ],
+      "notes": "Native MCP initialize/notification/tools handshake, header validation, session retention, status/error text and Unicode scalar truncation. Only HTTP client construction and sending are imported primitives."
+    },
+    {
+      "rust_id": "L1250:parse_mcp_http_response",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/http_d_ownership.v",
+          "symbol": "parse_mcp_http_response"
+        },
+        {
+          "file": "agenthost/http_d_ownership.v",
+          "symbol": "decode_json_value"
+        },
+        {
+          "file": "agenthost/http_d_ownership.v",
+          "symbol": "validate_json_unicode"
+        }
+      ],
+      "notes": "Uses the native lossless JSON Value reader with full materialized-string UTF-16 validation; exact data: SSE prefix, first result/error frame, null-presence and integer/floating-point kinds are retained."
+    },
+    {
+      "rust_id": "L1280:agent_set_mcp_overrides",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_set_mcp_overrides"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1291:agent_set_skill_overrides",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_set_skill_overrides"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1302:agent_set_memory_overrides",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/operations_d_ownership.v",
+          "symbol": "agent_set_memory_overrides"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1314:agent_skills_list",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/policies_d_ownership.v",
+          "symbol": "agent_skills_list"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1337:agent_skills_set_mode",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/policies_d_ownership.v",
+          "symbol": "agent_skills_set_mode"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1388:agent_skills_browse",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/policies_d_ownership.v",
+          "symbol": "agent_skills_browse"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1406:agent_skills_preview",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/policies_d_ownership.v",
+          "symbol": "agent_skills_preview"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1437:agent_skills_install",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/policies_d_ownership.v",
+          "symbol": "agent_skills_install"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1491:skills_maps",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/policies_d_ownership.v",
+          "symbol": "skills_maps"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1503:persist_skills_map",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/policies_d_ownership.v",
+          "symbol": "persist_skills_map"
+        }
+      ],
+      "notes": "Uses native coresettings codecs and workspacesettings SettingsStore. Global set must succeed before each project reload, agent notification and event emission; workspace updates preserve source scope."
+    },
+    {
+      "rust_id": "L1535:workspace_skill_roots",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/policies_d_ownership.v",
+          "symbol": "workspace_skill_roots"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1548:host_skills_policy",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/policies_d_ownership.v",
+          "symbol": "host_skills_policy"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1582:host_memory_policy",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/policies_d_ownership.v",
+          "symbol": "host_memory_policy"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1599:memory_settings_layers",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/policies_d_ownership.v",
+          "symbol": "memory_settings_layers"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1609:is_default_memory_settings",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/policies_d_ownership.v",
+          "symbol": "is_default_memory_settings"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1613:persist_memory_settings",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/policies_d_ownership.v",
+          "symbol": "persist_memory_settings"
+        }
+      ],
+      "notes": "Uses native coresettings codecs and workspacesettings SettingsStore. Global set must succeed before each project reload, agent notification and event emission; workspace updates preserve source scope."
+    },
+    {
+      "rust_id": "L1644:current_memory_catalog",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/policies_d_ownership.v",
+          "symbol": "current_memory_catalog"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1657:agent_memory_list",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/memory_d_ownership.v",
+          "symbol": "agent_memory_list"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1665:agent_memory_set_mode",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/memory_d_ownership.v",
+          "symbol": "agent_memory_set_mode"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1709:agent_memory_set_auto",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/memory_d_ownership.v",
+          "symbol": "agent_memory_set_auto"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1760:agent_memory_create",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/memory_d_ownership.v",
+          "symbol": "agent_memory_create"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1785:agent_memory_promote",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/memory_d_ownership.v",
+          "symbol": "agent_memory_promote"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1810:agent_memory_delete",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/memory_d_ownership.v",
+          "symbol": "agent_memory_delete"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1832:agent_memory_reset_provider",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/memory_d_ownership.v",
+          "symbol": "agent_memory_reset_provider"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1848:validate_project_root",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/paths_d_ownership.c.v",
+          "symbol": "validate_project_root"
+        }
+      ],
+      "notes": "Native exact-window/member policy with OS canonicalization and dunce-compatible Windows path simplification. Workspace::load remains an explicit unselected-module import."
+    },
+    {
+      "rust_id": "L1870:an_agent_installs_once_at_a_time",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/runtime_test.v",
+          "symbol": "test_an_agent_installs_once_at_a_time"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1883:agent_roots_are_exact_window_or_workspace_members",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/runtime_test.v",
+          "symbol": "test_agent_roots_are_exact_window_or_workspace_members"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1902:sessions_get_the_users_servers_and_the_projects_turned_on_ones",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/runtime_test.v",
+          "symbol": "test_sessions_get_the_users_servers_and_the_projects_turned_on_ones"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1957:prepare_login_launch_env_marks_remote_sessions_for_device_code_auth",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/runtime_test.v",
+          "symbol": "test_prepare_login_launch_env_marks_remote_sessions_for_device_code_auth"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L140:REMOTE_SESSION_ENV_VARS",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/providers_d_ownership.v",
+          "symbol": "remote_session_env_vars"
+        }
+      ]
+    },
+    {
+      "rust_id": "L309:INSTALLING",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/registry_d_ownership.v",
+          "symbol": "installing_state"
+        }
+      ]
+    },
+    {
+      "rust_id": "L316:Installing",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/registry_d_ownership.v",
+          "symbol": "Installing"
+        }
+      ]
+    },
+    {
+      "rust_id": "L792:McpServerMap",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "McpServerMap"
+        }
+      ]
+    },
+    {
+      "rust_id": "L796:USER_MCP_VALUES",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "agenthost/mcp_d_ownership.v",
+          "symbol": "user_mcp_values"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "ide_agent::registry::{list,install,remove,mark_updates}",
+      "reason": "Registry discovery, downloads, installation and provider update inspection are implemented in the imported registry module.",
+      "behavior": "Imports retains the real registry service through Services ownership. Native selected code computes paths, excludes concurrent installs, captures cancellation, reports progress, ends requests and reloads providers. Unconnected list/install/remove fail explicitly; disconnected update marking preserves the supplied provider list.",
+      "targets": [
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Services"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.registry_list"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.registry_install"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.registry_remove"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.mark_updates"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.registry_list"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.registry_install"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.registry_remove"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.mark_updates"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_agent::hermes::{root,labeled_profiles}; AgentManager::{refresh_models,preview_copilot_models,cli_update}; ide_agent::gh_login_launch",
+      "reason": "Hermes discovery, provider model catalogs, CLI updating and GitHub launch discovery are imported sibling implementations.",
+      "behavior": "Typed calls receive owned or borrowed source DTOs and the actual manager. Host trust, optional-root handling, request cleanup and selected launch policy remain native. Disconnected Hermes discovery returns no installation/profiles; fallible catalog, update and launch operations report unavailable.",
+      "targets": [
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Services"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.hermes_root"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.hermes_labeled_profiles"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.refresh_models"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.preview_copilot_models"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.cli_update"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.gh_login_launch"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.hermes_root"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.hermes_labeled_profiles"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.refresh_models"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.preview_copilot_models"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.cli_update"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.gh_login_launch"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::ops::term::apply_output_rate; host.terminals.spawn_program; ide_core::process::host_var_os_in",
+      "reason": "Terminal process creation, output throttling and host environment lookup belong to imported terminal/process services.",
+      "behavior": "The terminal adapter consumes an owning LoginReporter and must retain it for PTY output/exit delivery. Selected native code supplies dimensions, cwd, shell arguments, environment and event variants. The disconnected terminal fails explicitly, output throttling has no sink, and environment lookup reads the current process environment.",
+      "targets": [
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Services"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.apply_output_rate"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.terminal_spawn"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.host_var"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.apply_output_rate"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.terminal_spawn"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.host_var"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_workspace::workspace::Workspace::load; plugin host skill_dirs",
+      "reason": "Workspace membership loading and plugin-provided skill paths are outside the selected agent operations source.",
+      "behavior": "The adapter returns owned exact workspace members and plugin skill paths for the requested root/trust state. Native host policy, root canonicalization, discovery and resolution consume those results. Disconnected workspace loading fails explicitly and disconnected plugin discovery returns no plugin paths.",
+      "targets": [
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Services"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.workspace"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.plugin_skill_dirs"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.workspace"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.plugin_skill_dirs"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::agent_secrets::AgentSecrets; crate::trust::McpServerApprovals",
+      "reason": "Secret persistence and workspace MCP approval storage are imported host services.",
+      "behavior": "Native code owns key escaping, deterministic value traversal, file-value precedence, stale secret cleanup, approval selection and persistence ordering. Disconnected reads return no stored secrets, approval reads deny trust, writes and approval mutations fail explicitly, and deletion has no backing store to modify.",
+      "targets": [
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Services"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.secret_get"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.secret_set"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.secret_delete"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.secret_keys"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.approved"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.approve"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.secret_get"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.secret_set"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.secret_delete"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.secret_keys"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.approved"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.approve"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_agent::mcp::{apply_save,apply_save_json,apply_set_enabled,apply_remove,apply_import,apply_import_selected,discover_external_sources,probe_stdio_server}",
+      "reason": "MCP configuration editing/import and stdio probing are implemented in unselected mcp.rs.",
+      "behavior": "McpEdit dispatches typed imported edits against native owned setting maps. Selected approval, change detection, workspace-before-user writes and notifications remain native. Disconnected editing fails explicitly, external discovery returns no sources, and stdio probing returns an explicit disconnected-service probe error.",
+      "targets": [
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Services"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.mcp_edit"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.mcp_discover"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.mcp_stdio"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.mcp_edit"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.mcp_discover"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.mcp_stdio"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "reqwest::{Client,RequestBuilder,Response}; ide_http::client::describe",
+      "reason": "HTTP client construction, transport and response-body reading are imported network operations.",
+      "behavior": "HttpClient.post returns typed status, headers and either a body or read error; read_body=false returns after headers without draining the initialized notification. Transport errors follow describe(without_url). Native selected code supplies the 12-second timeout, headers, handshake, status messages, JSON/SSE parsing and tool extraction. No production network adapter is installed by UnconnectedImports.",
+      "targets": [
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Services"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.http_client"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.http_client"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "HttpClient"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "HttpClient.post"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "HttpRequest"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "HttpResponse"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_agent::skill_installer::{GitHubHttpFetcher,browse_skills,preview_skill,install_skill}",
+      "reason": "Remote repository fetching and skill installation are implemented in the imported skill installer.",
+      "behavior": "RemoteSkillRequest carries the source repository, reference, path, scope and search path through a typed operation. Native selected code owns trust, request cancellation/cleanup, policy updates, notifications and the returned catalog. Disconnected remote operations fail explicitly.",
+      "targets": [
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Services"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.remote_skill"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.remote_skill"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_core::{SharedSink,IdeEvent}; host event and warning sinks",
+      "reason": "Window event delivery and host logging are external application sinks.",
+      "behavior": "Native selected code constructs source event payloads in their original order. The connected context publishes them to windows; the disconnected context has no event sink and writes warnings to stderr. Tests provide an owning typed sink and observe progress, completion and settings events.",
+      "targets": [
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Services"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.emit"
+        },
+        {
+          "file": "agenthost/types_d_ownership.v",
+          "symbol": "Imports.warning"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.emit"
+        },
+        {
+          "file": "agenthost/imports_d_ownership.v",
+          "symbol": "UnconnectedImports.warning"
+        }
+      ]
+    }
+  ],
+  "comment_ledger": "agenthost/source_comments.v"
+}

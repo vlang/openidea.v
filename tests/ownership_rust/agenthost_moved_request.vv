@@ -1,0 +1,8 @@
+module main
+import agenthost
+import agentmanager
+fn submit(host &agenthost.Host, request agentmanager.NewAgentTask) {
+ agenthost.agent_create(host, 'window'.to_owned(), request) or {}
+ println(request.provider)
+}
+fn main() {}
