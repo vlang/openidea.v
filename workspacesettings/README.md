@@ -37,7 +37,9 @@ case conversion.
 Global batches can validate without writing. Bundle export preserves global
 TOML verbatim and frontend storage strings; import checks the format, version,
 required types, duplicate known fields and complete settings validity before
-replacing the global layer. Unknown bundle fields are ignored as in serde.
+replacing the global layer. Materialized keys and strings require valid Unicode
+surrogate pairs. Unknown bundle values retain Serde's ignored-string behavior,
+including uninterpreted surrogate escapes, while still checking JSON syntax.
 
 ## TOML representation
 
@@ -108,7 +110,7 @@ python3 scripts/check_rust_ports.py --v /path/to/v \
 
 `runtime_test.v` includes all 31 source tests and additional regressions for
 inline/dotted/multiline edits, whole-layer rejection after project filtering,
-MCP replacement, Unicode locales, datetime and duplicate-bundle behavior,
+MCP replacement, Unicode locales, datetime, duplicate-bundle and Unicode-wire behavior,
 no-clobber symlink initialization and shared borrowing. ZIP/JAR fixtures are
 deterministic and generated with Python's standard library. Production code
 does not run Python, Rust, shell commands or an external TOML editor.

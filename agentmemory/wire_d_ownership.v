@@ -81,8 +81,8 @@ fn optional_text(object &map[string]json2.Any, key &string) !OptionalText {
 }
 
 pub fn delivery_from_json(text &string) !Delivery {
-	validate_delivery_keys(text) or { return err }
-	value := json2.decode[json2.Any](text.clone()) or { return err }
+	decoder_text := delivery_decoder_text(text) or { return err }
+	value := json2.decode[json2.Any](decoder_text) or { return err }
 	if value !is map[string]json2.Any { return error('expected Delivery object') }
 	mut out := Delivery{}
 	if raw := value['autoMemory'] {

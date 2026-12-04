@@ -56,8 +56,12 @@ handling of unrelated configuration.
 `Delivery.to_json` and `delivery_from_json` preserve the source's camelCase wire
 names, default values, optional false/empty values, and omission of empty arrays
 and false flags. Decoding rejects incorrect known-field types and duplicate
-known keys, including escaped-equivalent JSON key spellings. Unknown fields and
-their duplicate nested keys remain ignored, matching Serde.
+known keys, including escaped-equivalent JSON key spellings, and invalid UTF-8.
+Materialized keys and known string values require valid UTF-16 escape pairs. Unknown fields and
+their duplicate nested keys remain ignored; their Unicode escapes are checked
+for four hex digits without interpreting surrogate code units, matching
+`serde_json` 1.0.154's `IgnoredAny` path. A private decoder copy normalizes those
+ignored escapes and leaves the input unchanged.
 
 ## Dependencies and integration
 
@@ -97,8 +101,9 @@ is used.
 The runtime suite includes all five embedded Rust scenarios and eight additional
 regressions for source identity, Unicode/frontmatter boundaries, policy ordering,
 clone independence, staging limits, native file-operation errors, exact wire
-shapes and Windows canonical-name policy. Three additional wire tests cover
-known/unknown duplicates, escaped keys and malformed input. The native smoke
+shapes and Windows canonical-name policy. Eight additional wire tests cover
+known/unknown duplicates, escaped keys, supplementary Unicode, ignored-field
+surrogates and malformed input. The native smoke
 program exercises the public policy and provider API. Ownership fixtures require
 both independent cloned-entry reuse and rejection after a consuming resolution;
 importing the module without ownership must fail with the module guard.

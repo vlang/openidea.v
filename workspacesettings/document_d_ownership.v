@@ -557,9 +557,9 @@ fn set_in_document(text &string, segments &[]string, value &json2.Any, map_entry
 }
 
 fn decode_bundle(text &string) !SettingsBundle {
-	value := coresettings.j_decode(text.clone())!
+	prepared := bundle_decoder_text(text)!
+	value := coresettings.j_decode(prepared)!
 	if value !is map[string]json2.Any { return error('expected bundle object') }
-	validate_bundle_fields(text)!
 	for key in ['format', 'version', 'settings'] {
 		if key !in value { return error('missing field ${key}') }
 	}
@@ -580,52 +580,6 @@ fn decode_bundle(text &string) !SettingsBundle {
 		for key, item in items { storage[key.clone()] = coresettings.decode_string(&item)! }
 	}
 	return SettingsBundle{ format: format, version: version, settings: settings, storage: storage }
-}
-
-fn validate_bundle_fields(text &string) ! {
-	mut depth := 0
-	mut quoted := false
-	mut escaped := false
-	mut key_expected := false
-	mut key_start := -1
-	mut seen := []string{}
-	for i, c in text.bytes() {
-		if escaped {
-			escaped = false
-			continue
-		}
-		if quoted {
-			if c == `\\` {
-				escaped = true
-			} else if c == `"` {
-				quoted = false
-				if key_start >= 0 {
-					encoded := (*text)[key_start..i + 1].clone()
-					decoded := coresettings.j_decode(encoded) or { return err }
-					if decoded is string {
-						if decoded in ['format', 'version', 'settings', 'storage'] {
-							if decoded in seen { return error('duplicate field ${decoded}') }
-							seen << decoded.clone()
-						}
-					}
-					key_start = -1
-					key_expected = false
-				}
-			}
-			continue
-		}
-		if c == `"` {
-			quoted = true
-			if depth == 1 && key_expected { key_start = i }
-		} else if c in [`{`, `[`] {
-			depth++
-			if depth == 1 { key_expected = true }
-		} else if c in [`}`, `]`] {
-			depth--
-		} else if c == `,` && depth == 1 {
-			key_expected = true
-		}
-	}
 }
 
 fn pretty_json(value &json2.Any, depth int) string {

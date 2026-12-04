@@ -846,3 +846,47 @@ fn test_zip_checksum_observed_only_before_take_bound() {
 		assert read.files['templates/Python.xml'].len == jetbrains_max_text
 	}
 }
+
+fn test_bundle_unicode_pairs_are_checked_in_materialized_fields() {
+	for escape in ['\\uD800', '\\uDC00', '\\uD800\\uE000', '\\uDBFF\\uFFFF',
+		'\\uD800\\uDBFF', '\\uD800x', '\\uD800\\\\uDC00'] {
+		for text in [
+			'{"format":"${escape}","version":1,"settings":""}',
+			'{"format":"openidea-settings","version":1,"settings":"${escape}"}',
+			'{"format":"openidea-settings","version":1,"settings":"","storage":{"${escape}":"v"}}',
+			'{"format":"openidea-settings","version":1,"settings":"","storage":{"k":"${escape}"}}',
+			'{"format":"openidea-settings","version":1,"settings":"","${escape}":null}',
+		] {
+			if _ := decode_bundle(&text) {
+				assert false, 'invalid materialized Unicode was accepted'
+			} else {
+				assert err.msg().contains('surrogate')
+			}
+		}
+	}
+	text := '{"format":"openidea-settings","version":1,"sett\\u0069ngs":"# \\uD83D\\uDE00","storage":{"\\uD800\\uDC00":"\\uDBFF\\uDFFF"}}'
+	bundle := decode_bundle(&text) or { panic(err) }
+	assert bundle.settings == '# 😀'
+	assert bundle.storage[rune(0x10000).str()] == rune(0x10ffff).str()
+}
+
+fn test_bundle_ignored_unicode_preserves_serde_string_skipping() {
+	for escape in ['\\uD800', '\\uDC00', '\\uD800\\uE000', '\\uD800\\uD800', '\\uDBFF\\uDFFF'] {
+		text := '{"format":"openidea-settings","ignored":"${escape}","version":1,"nested":{"${escape}":["${escape}"]},"settings":"# kept","storage":{"k":"value"}}'
+		original := text.clone()
+		bundle := decode_bundle(&text) or { panic(err) }
+		assert bundle.settings == '# kept'
+		assert bundle.storage['k'] == 'value'
+		assert text == original
+	}
+	for escape in ['\\u12', '\\uZZZZ', '\\uD800\\u12', '\\x41', '\\a', '\n'] {
+		text := '{"format":"openidea-settings","version":1,"settings":"","ignored":"${escape}"}'
+		if _ := decode_bundle(&text) {
+			assert false, 'invalid ignored JSON syntax was accepted'
+		}
+	}
+	invalid_utf8 := '{"format":"openidea-settings","version":1,"settings":"","ignored":"' + [u8(0xff)].bytestr() + '"}'
+	if _ := decode_bundle(&invalid_utf8) {
+		assert false, 'invalid UTF-8 settings bundle was accepted'
+	}
+}
