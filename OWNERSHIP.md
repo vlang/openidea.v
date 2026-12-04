@@ -6,7 +6,7 @@ The `bindings`, `agentmanager`, `pluginapi`, `lspmanager`, `maven`, `pluginhost`
 `vfswatch`, `vcswrite`, `sdkhost`, `sdkdiscover`, `dbconn`, `jdtls`, `dbsql`,
 `gradlemodel`, `childprocess`, `languageregistry`, `runimport`, `toolregistry`,
 `gitcli`, `pluginsandbox`, `javacbuild`, `javacompile`, `toolsmanager`,
-`agentworktree`, `pluginsdk`, `javasdk`, `workspacesettings`, `pluginuipoints`, `agentmemory` modules require
+`agentworktree`, `pluginsdk`, `javasdk`, `workspacesettings`, `pluginuipoints`, `agentmemory`, `dbclickhouse` modules require
 **`v -ownership`**.
 Each has a module guard that rejects a build without the flag. The bindings contain
 [`ownership_notd_ownership.v`](bindings/ownership_notd_ownership.v), which produces
@@ -569,3 +569,9 @@ The specific data and resource lifetimes are documented in [pluginuipoints/READM
 `agentmemory` requires `-ownership` and exposes explicitly owned results and borrowed inputs. Its native production and test builds retain all definitions with `-no-skip-unused`. The module's positive fixture exercises the public API, while negative fixtures check moved-value diagnostics and rejection when the ownership flag is absent.
 
 The specific data and resource lifetimes are documented in [agentmemory/README.md](agentmemory/README.md). The validation driver accepts only the expected ownership diagnostics, not unrelated compilation errors.
+
+## ClickHouse database transport ownership (rank 42)
+
+`dbclickhouse` requires `-ownership` and exposes explicitly owned results and borrowed inputs. Its native production and test builds retain all definitions with `-no-skip-unused`. The module's positive fixture exercises the public API, while negative fixtures check moved-value diagnostics and rejection when the ownership flag is absent.
+
+The specific data and resource lifetimes are documented in [dbclickhouse/README.md](dbclickhouse/README.md). The validation driver accepts only the expected ownership diagnostics, not unrelated compilation errors.

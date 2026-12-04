@@ -48,6 +48,7 @@ the source being translated.
 | 39 | `sdk/rust/openidea-plugin/src/lib.rs` | 83,459 | 1,836 | `pluginsdk` |
 | 40 | `crates/ide-host/src/plugins/ui_points.rs` | 81,973 | 1,878 | `pluginuipoints` |
 | 41 | `crates/ide-agent/src/memory.rs` | 81,948 | 2,039 | `agentmemory` |
+| 42 | `crates/ide-db/src/clickhouse.rs` | 81,004 | 1,741 | `dbclickhouse` |
 | 57 | `crates/ide-lsp/src/convert.rs` | 72,606 | 1,746 | `lspmanager` |
 | 60 | `crates/ide-build/src/gradle.rs` | 71,467 | 1,751 | `gradlemodel` |
 | 65 | `crates/ide-core/src/process.rs` | 69,109 | 1,561 | `childprocess` |
@@ -951,3 +952,9 @@ See [pluginuipoints/README.md](pluginuipoints/README.md) for the native API, own
 `agentmemory` implements instruction, rule and auto-memory discovery; workspace trust and policy resolution; provider delivery staging; memory creation, promotion, deletion and reset. The pinned source's 64 functions and 79 comments are mapped and preserved. No unavailable imported-engine placeholders are registered.
 
 See [agentmemory/README.md](agentmemory/README.md) for the native API, ownership rules, compatibility details and tests, and [agentmemory/translation.json](agentmemory/translation.json) for each source mapping.
+
+## ClickHouse database transport (rank 42)
+
+`dbclickhouse` implements ClickHouse session setup, request construction, bounded streaming row decoding, cancellation, error handling and workspace reads. The pinned source's 67 functions and 22 comments are mapped and preserved. Imported engine boundaries are explicit in the module README and source map.
+
+See [dbclickhouse/README.md](dbclickhouse/README.md) for the native API, ownership rules, compatibility details and tests, and [dbclickhouse/translation.json](dbclickhouse/translation.json) for each source mapping.

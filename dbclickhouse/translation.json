@@ -1,0 +1,985 @@
+{
+  "source": "crates/ide-db/src/clickhouse.rs",
+  "upstream_commit": "37e2e250e935cbf0f8db9d00535bae027d5045f3",
+  "source_sha256": "07faa9b76232f6ec0c910c4b4261a9c940ad76553a7087ca962a8f0a04c3dedd",
+  "source_counts": {
+    "functions": 67,
+    "function_bodies": 67,
+    "abstract_functions": 0,
+    "test_functions": 36,
+    "production_functions": 31,
+    "nested_functions": 0,
+    "comments": 22,
+    "declarations": {
+      "const": 5,
+      "mod": 1,
+      "struct": 4,
+      "type": 2
+    }
+  },
+  "ownership": "Requires v -ownership and -no-skip-unused. Pool/client/slot/transport contexts have explicit Arc owners, owning guards return session snapshots, request resources close exactly once, and no raw owner pointer is retained. dbconn supplies owned source/setup/result/cancellation records; dbsql supplies ClickHouse identifier quoting.",
+  "functions": [
+    {
+      "rust_id": "L46:transaction_error",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/types_d_ownership.v",
+          "symbol": "transaction_error"
+        }
+      ]
+    },
+    {
+      "rust_id": "L51:connect",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/pool_d_ownership.v",
+          "symbol": "connect"
+        },
+        {
+          "file": "dbclickhouse/pool_d_ownership.v",
+          "symbol": "connect_with_services"
+        }
+      ],
+      "notes": "connect installs explicit unavailable imported services; connect_with_services retains all native option/TLS/config/startup/session policy. dbconn.Setup has already normalized source properties and split startup statements, matching the selected-source input boundary."
+    },
+    {
+      "rust_id": "L173:session",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/pool_d_ownership.v",
+          "symbol": "ClickhousePool.session"
+        },
+        {
+          "file": "dbclickhouse/pool_d_ownership.v",
+          "symbol": "SessionLease"
+        },
+        {
+          "file": "dbclickhouse/pool_d_ownership.v",
+          "symbol": "SessionLease.drop"
+        },
+        {
+          "file": "dbclickhouse/types_d_ownership.v",
+          "symbol": "new_session_slot"
+        }
+      ],
+      "notes": "The owned lease replaces MutexGuard. Capacity-one channels serialize sessions; Arc retains slots and owner state. Initialization deadlines and cancellation are checked natively."
+    },
+    {
+      "rust_id": "L205:initialize",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/pool_d_ownership.v",
+          "symbol": "ClickhousePool.initialize"
+        }
+      ]
+    },
+    {
+      "rust_id": "L251:ping",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/pool_d_ownership.v",
+          "symbol": "ClickhousePool.ping"
+        }
+      ]
+    },
+    {
+      "rust_id": "L271:release_console",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/pool_d_ownership.v",
+          "symbol": "ClickhousePool.release_console"
+        }
+      ]
+    },
+    {
+      "rust_id": "L275:close",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/pool_d_ownership.v",
+          "symbol": "ClickhousePool.close"
+        }
+      ]
+    },
+    {
+      "rust_id": "L281:is_closed",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/pool_d_ownership.v",
+          "symbol": "ClickhousePool.is_closed"
+        }
+      ]
+    },
+    {
+      "rust_id": "L285:client",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/pool_d_ownership.v",
+          "symbol": "ClickhousePool.client"
+        }
+      ]
+    },
+    {
+      "rust_id": "L290:request",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/requests_d_ownership.v",
+          "symbol": "ClickhousePool.request"
+        },
+        {
+          "file": "dbclickhouse/helpers_d_ownership.v",
+          "symbol": "saturated_add"
+        }
+      ]
+    },
+    {
+      "rust_id": "L356:execute",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/pool_d_ownership.v",
+          "symbol": "ClickhousePool.execute"
+        }
+      ]
+    },
+    {
+      "rust_id": "L361:execute_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/pool_d_ownership.v",
+          "symbol": "ClickhousePool.execute_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L371:execute_in_console",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/pool_d_ownership.v",
+          "symbol": "ClickhousePool.execute_in_console"
+        }
+      ]
+    },
+    {
+      "rust_id": "L398:execute_request",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/requests_d_ownership.v",
+          "symbol": "ClickhousePool.execute_request"
+        },
+        {
+          "file": "dbclickhouse/requests_d_ownership.v",
+          "symbol": "ClickhousePool.execute_request_control"
+        },
+        {
+          "file": "dbclickhouse/requests_d_ownership.v",
+          "symbol": "ClickhousePool.fetch"
+        },
+        {
+          "file": "dbclickhouse/helpers_d_ownership.v",
+          "symbol": "request_error"
+        }
+      ],
+      "notes": "Native polling preserves biased cancellation, response inactivity deadlines, headers, streaming, result timing and independent KILL. Transport callbacks only create/poll/release HTTP resources and return typed events."
+    },
+    {
+      "rust_id": "L500:workspace_rows",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/requests_d_ownership.v",
+          "symbol": "ClickhousePool.workspace_rows"
+        },
+        {
+          "file": "dbclickhouse/requests_d_ownership.v",
+          "symbol": "ClickhousePool.workspace_request"
+        },
+        {
+          "file": "dbclickhouse/requests_d_ownership.v",
+          "symbol": "ClickhousePool.workspace_fetch"
+        },
+        {
+          "file": "dbclickhouse/requests_d_ownership.v",
+          "symbol": "next_workspace_event"
+        }
+      ],
+      "notes": "Consumer is an exclusively borrowed native interface. The selected source keeps its independent 25-second budget, byte bound, format checks, KILL on every fetch/consumer failure, and original-error redaction."
+    },
+    {
+      "rust_id": "L559:kill",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/requests_d_ownership.v",
+          "symbol": "ClickhousePool.kill"
+        }
+      ]
+    },
+    {
+      "rust_id": "L583:redact_error",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/requests_d_ownership.v",
+          "symbol": "ClickhousePool.redact_error"
+        }
+      ]
+    },
+    {
+      "rust_id": "L590:server_error",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/requests_d_ownership.v",
+          "symbol": "ClickhousePool.server_error"
+        },
+        {
+          "file": "dbclickhouse/helpers_d_ownership.v",
+          "symbol": "status_reason"
+        }
+      ]
+    },
+    {
+      "rust_id": "L604:response_prefix",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/requests_d_ownership.v",
+          "symbol": "response_prefix"
+        }
+      ]
+    },
+    {
+      "rust_id": "L634:new",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/rows_d_ownership.v",
+          "symbol": "new_row_reader"
+        }
+      ]
+    },
+    {
+      "rust_id": "L647:push",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/rows_d_ownership.v",
+          "symbol": "RowReader.push"
+        }
+      ]
+    },
+    {
+      "rust_id": "L659:line",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/rows_d_ownership.v",
+          "symbol": "RowReader.line"
+        },
+        {
+          "file": "dbclickhouse/json_d_ownership.v",
+          "symbol": "raw_array"
+        },
+        {
+          "file": "dbclickhouse/json_d_ownership.v",
+          "symbol": "JsonWireParser.skip_raw_value"
+        },
+        {
+          "file": "dbclickhouse/json_d_ownership.v",
+          "symbol": "decoded_string"
+        },
+        {
+          "file": "dbclickhouse/rows_d_ownership.v",
+          "symbol": "header_strings"
+        }
+      ],
+      "notes": "RawValue parsing preserves exact non-string lexemes and uses an iterative unlimited-depth syntax stack. Header/string-cell decoding separately validates Unicode surrogate pairs; skipped and excess array rows stay unparsed."
+    },
+    {
+      "rust_id": "L725:finish",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/rows_d_ownership.v",
+          "symbol": "RowReader.finish"
+        }
+      ]
+    },
+    {
+      "rust_id": "L746:session_not_found",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/helpers_d_ownership.v",
+          "symbol": "session_not_found"
+        }
+      ]
+    },
+    {
+      "rust_id": "L754:exception_text",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/helpers_d_ownership.v",
+          "symbol": "exception_text"
+        }
+      ]
+    },
+    {
+      "rust_id": "L764:http_error",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/helpers_d_ownership.v",
+          "symbol": "http_error"
+        },
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "HttpFailure"
+        }
+      ]
+    },
+    {
+      "rust_id": "L781:read_pem",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/helpers_d_ownership.v",
+          "symbol": "read_pem"
+        }
+      ]
+    },
+    {
+      "rust_id": "L786:rejected_driver_setting",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/helpers_d_ownership.v",
+          "symbol": "rejected_driver_setting"
+        }
+      ]
+    },
+    {
+      "rust_id": "L801:reserved_setting",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/helpers_d_ownership.v",
+          "symbol": "reserved_setting"
+        }
+      ]
+    },
+    {
+      "rust_id": "L821:session_set_statement",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/helpers_d_ownership.v",
+          "symbol": "session_set_statement"
+        }
+      ]
+    },
+    {
+      "rust_id": "L828:transaction_statement",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/helpers_d_ownership.v",
+          "symbol": "transaction_statement"
+        }
+      ]
+    },
+    {
+      "rust_id": "L854:read_request",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "read_request"
+        }
+      ],
+      "notes": "The source loopback wire-server helper is adapted at the typed reqwest transport primitive boundary. It captures actual selected-source Request construction and provides ordered streamed HTTP events; it does not claim TCP/TLS interoperability."
+    },
+    {
+      "rust_id": "L876:reply",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "reply"
+        }
+      ],
+      "notes": "The source loopback wire-server helper is adapted at the typed reqwest transport primitive boundary. It captures actual selected-source Request construction and provides ordered streamed HTTP events; it does not claim TCP/TLS interoperability."
+    },
+    {
+      "rust_id": "L882:server",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "server"
+        }
+      ],
+      "notes": "The source loopback wire-server helper is adapted at the typed reqwest transport primitive boundary. It captures actual selected-source Request construction and provides ordered streamed HTTP events; it does not claim TCP/TLS interoperability."
+    },
+    {
+      "rust_id": "L900:source",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "source"
+        }
+      ]
+    },
+    {
+      "rust_id": "L904:property",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "property"
+        }
+      ]
+    },
+    {
+      "rust_id": "L908:request_url",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "request_url"
+        }
+      ],
+      "notes": "The source loopback wire-server helper is adapted at the typed reqwest transport primitive boundary. It captures actual selected-source Request construction and provides ordered streamed HTTP events; it does not claim TCP/TLS interoperability."
+    },
+    {
+      "rust_id": "L913:query_value",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "query_value"
+        }
+      ],
+      "notes": "The source loopback wire-server helper is adapted at the typed reqwest transport primitive boundary. It captures actual selected-source Request construction and provides ordered streamed HTTP events; it does not claim TCP/TLS interoperability."
+    },
+    {
+      "rust_id": "L917:decode",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "decode"
+        }
+      ]
+    },
+    {
+      "rust_id": "L921:decode_from",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "decode_from"
+        }
+      ]
+    },
+    {
+      "rust_id": "L930:rows_preserve_precision_nulls_and_strings_across_chunks",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_rows_preserve_precision_nulls_and_strings_across_chunks"
+        }
+      ]
+    },
+    {
+      "rust_id": "L962:a_later_page_skips_rows_without_keeping_them",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_a_later_page_skips_rows_without_keeping_them"
+        }
+      ]
+    },
+    {
+      "rust_id": "L974:rows_past_the_limit_are_skipped_but_a_later_exception_still_fails",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_rows_past_the_limit_are_skipped_but_a_later_exception_still_fails"
+        }
+      ]
+    },
+    {
+      "rust_id": "L991:http_requests_use_auth_settings_limits_and_a_shared_session",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_http_requests_use_auth_settings_limits_and_a_shared_session"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1052:an_unset_database_uses_the_accounts_default_in_both_modes",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_an_unset_database_uses_the_accounts_default_in_both_modes"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1065:stateless_session_settings_are_refused_before_sending",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_stateless_session_settings_are_refused_before_sending"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1103:clickhouse_live_http_session_settings",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_clickhouse_live_http_session_settings"
+        }
+      ],
+      "notes": "The source opt-in external-server test is translated as a deterministic transport-adapter scenario retaining its SQL/session/result contracts. It is not reported as a live ClickHouse Cloud or disposable-server validation."
+    },
+    {
+      "rust_id": "L1130:stateless_requests_keep_database_settings_readonly_and_limits",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_stateless_requests_keep_database_settings_readonly_and_limits"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1164:default_session_expiry_never_recreates_the_session_or_replays_sql",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_default_session_expiry_never_recreates_the_session_or_replays_sql"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1196:stalled_http_response_reports_unknown_outcome_with_query_id",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_stalled_http_response_reports_unknown_outcome_with_query_id"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1238:read_timeout_resets_while_response_keeps_arriving",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_read_timeout_resets_while_response_keeps_arriving"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1265:http_read_timeout_rejects_invalid_or_duplicate_values",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_http_read_timeout_rejects_invalid_or_duplicate_values"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1280:sequential_queries_reuse_the_http_connection",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_sequential_queries_reuse_the_http_connection"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1300:connects_when_server_forbids_settings_in_readonly_mode",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_connects_when_server_forbids_settings_in_readonly_mode"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1345:strict_stateless_connections_keep_readonly_on_every_request",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_strict_stateless_connections_keep_readonly_on_every_request"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1392:stateless_connections_require_readonly_and_only_relax_driver_result_settings",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_stateless_connections_require_readonly_and_only_relax_driver_result_settings"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1427:incompatible_stateless_options_are_rejected_before_connecting",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_incompatible_stateless_options_are_rejected_before_connecting"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1463:readonly_probe_does_not_disable_settings_on_a_writable_session",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_readonly_probe_does_not_disable_settings_on_a_writable_session"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1480:readonly_probe_matches_only_the_driver_settings",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_readonly_probe_matches_only_the_driver_settings"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1496:server_errors_keep_details_and_hide_passwords",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_server_errors_keep_details_and_hide_passwords"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1533:console_sessions_have_distinct_http_ids",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_console_sessions_have_distinct_http_ids"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1559:stateless_queries_do_not_wait_for_a_shared_session",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_stateless_queries_do_not_wait_for_a_shared_session"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1564:stateless_workspace_reads_do_not_block_queries",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_stateless_workspace_reads_do_not_block_queries"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1568:assert_stateless_requests_overlap",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "assert_stateless_requests_overlap"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1611:cancellation_sends_kill_outside_the_busy_session",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_cancellation_sends_kill_outside_the_busy_session"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1654:unsupported_settings_and_transactions_fail_before_connecting",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_unsupported_settings_and_transactions_fail_before_connecting"
+        }
+      ]
+    },
+    {
+      "rust_id": "L1682:clickhouse_cloud_transport",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "test_clickhouse_cloud_transport"
+        }
+      ],
+      "notes": "The source opt-in external-server test is translated as a deterministic transport-adapter scenario retaining its SQL/session/result contracts. It is not reported as a live ClickHouse Cloud or disposable-server validation."
+    }
+  ],
+  "declarations": [
+    {
+      "rust_id": "L13:ClickhousePool",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/types_d_ownership.v",
+          "symbol": "ClickhousePool"
+        }
+      ]
+    },
+    {
+      "rust_id": "L15:State",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/types_d_ownership.v",
+          "symbol": "State"
+        }
+      ]
+    },
+    {
+      "rust_id": "L31:SessionSlot",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/types_d_ownership.v",
+          "symbol": "SessionSlot"
+        }
+      ]
+    },
+    {
+      "rust_id": "L34:Session",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/types_d_ownership.v",
+          "symbol": "Session"
+        }
+      ]
+    },
+    {
+      "rust_id": "L42:FORMAT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/types_d_ownership.v",
+          "symbol": "format"
+        }
+      ]
+    },
+    {
+      "rust_id": "L43:DEFAULT_READ_TIMEOUT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/types_d_ownership.v",
+          "symbol": "default_read_timeout"
+        }
+      ]
+    },
+    {
+      "rust_id": "L44:SESSION_LOST",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/types_d_ownership.v",
+          "symbol": "session_lost"
+        }
+      ]
+    },
+    {
+      "rust_id": "L605:LIMIT",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/requests_d_ownership.v",
+          "symbol": "prefix_limit"
+        }
+      ]
+    },
+    {
+      "rust_id": "L615:DecodedResult",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/types_d_ownership.v",
+          "symbol": "DecodedResult"
+        }
+      ]
+    },
+    {
+      "rust_id": "L622:RowReader",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/rows_d_ownership.v",
+          "symbol": "RowReader"
+        }
+      ]
+    },
+    {
+      "rust_id": "L852:ONE",
+      "status": "translated",
+      "targets": [
+        {
+          "file": "dbclickhouse/runtime_test.v",
+          "symbol": "one"
+        }
+      ]
+    }
+  ],
+  "external_placeholders": [
+    {
+      "rust_symbol": "reqwest::{Client,RequestBuilder,Response,Url,Certificate,Identity}; ide_http::client::with_proxy; ide_core::proxy_settings::proxy",
+      "reason": "HTTP/TLS/proxy, URL normalization and certificate parsing belong to imported crates/services, not the selected ClickHouse implementation.",
+      "behavior": "Explicit Services retain TransportContext through Arc. Client and request identities have independent owned lifetimes and exactly-once close hooks. Poll emits connected/header/chunk/EOF or a structured URL-free error; native V owns all ClickHouse policy/timers. Unconfigured fallible callbacks return named unavailable errors. No actual HTTP/TLS/proxy adapter is installed by default.",
+      "targets": [
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "Dependencies"
+        },
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "Services"
+        },
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "TransportContext"
+        },
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "ClientConfig"
+        },
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "TransportEvent"
+        },
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "NativeClient"
+        },
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "NativeClient.drop"
+        },
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "Client"
+        },
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "Exchange"
+        },
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "Exchange.drop"
+        },
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "Exchange.next"
+        },
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "missing_endpoint"
+        },
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "missing_ca"
+        },
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "missing_identity"
+        },
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "missing_open"
+        },
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "missing_request"
+        },
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "missing_poll"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "ide_ssh::expand",
+      "reason": "Home/path expansion belongs to the imported SSH service.",
+      "behavior": "Services.expand_path returns an owned path; selected read_pem performs native file reading and source error wrapping. An unconfigured path adapter reports unavailable.",
+      "targets": [
+        {
+          "file": "dbclickhouse/dependencies_d_ownership.v",
+          "symbol": "missing_expand"
+        }
+      ]
+    },
+    {
+      "rust_symbol": "crate::split::clickhouse_keyword",
+      "reason": "Leading keyword parsing is implemented in the sibling split.rs outside the selected source.",
+      "behavior": "A native compatibility helper preserves Unicode whitespace/BOM handling, nested block comments, line comments and unquoted ASCII words. session_set_statement retains the selected SET DEFAULT ROLE exception.",
+      "targets": [
+        {
+          "file": "dbclickhouse/helpers_d_ownership.v",
+          "symbol": "clickhouse_keyword"
+        }
+      ]
+    }
+  ],
+  "comment_ledger": "dbclickhouse/source_comments.v"
+}

@@ -1,0 +1,9 @@
+module main
+import dbclickhouse
+import dbconn
+fn main() {
+	source := dbconn.DataSource{driver: .clickhouse}
+	setup := dbconn.Setup{statements: ['SET max_threads = 2'.to_owned()]}
+	_ := dbclickhouse.connect(&source, none, setup) or { panic(err) }
+	println(setup.statements)
+}

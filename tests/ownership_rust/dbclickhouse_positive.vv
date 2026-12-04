@@ -1,0 +1,15 @@
+module main
+import dbclickhouse
+fn main() {
+	mut reader := dbclickhouse.new_row_reader(1, 1)
+	data := '["n"]\n["UInt64"]\n[0]\n[18446744073709551615]\n[2]\n'.bytes()
+	reader.push(&data) or { panic(err) }
+	result := reader.finish() or { panic(err) }
+	copy := result.clone()
+	assert copy.rows[0][0].text == '18446744073709551615' && copy.has_more
+	setting := '/* outer /* nested */ end */ SET ROLE NONE'.to_owned()
+	assert dbclickhouse.session_set_statement(&setting)
+	persistent := 'SET DEFAULT ROLE NONE'.to_owned()
+	assert !dbclickhouse.session_set_statement(&persistent)
+	println('dbclickhouse ownership passed')
+}

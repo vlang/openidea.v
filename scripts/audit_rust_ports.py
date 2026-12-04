@@ -57,6 +57,7 @@ SOURCES = (
     ("pluginsdk", 39, "sdk/rust/openidea-plugin/src/lib.rs", "reference/openidea_plugin_lib.rs"),
     ("pluginuipoints", 40, "crates/ide-host/src/plugins/ui_points.rs", "reference/ide_host_plugins_ui_points.rs"),
     ("agentmemory", 41, "crates/ide-agent/src/memory.rs", "reference/ide_agent_memory.rs"),
+    ("dbclickhouse", 42, "crates/ide-db/src/clickhouse.rs", "reference/ide_db_clickhouse.rs"),
     ("lspconvert", 57, "crates/ide-lsp/src/convert.rs", "reference/ide_lsp_convert.rs"),
     ("gradlemodel", 60, "crates/ide-build/src/gradle.rs", "reference/ide_build_gradle.rs"),
     ("childprocess", 65, "crates/ide-core/src/process.rs", "reference/ide_core_process.rs"),

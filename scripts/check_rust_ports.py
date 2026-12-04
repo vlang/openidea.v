@@ -64,6 +64,7 @@ MODULES = (
     "workspacesettings",
     "pluginuipoints",
     "agentmemory",
+    "dbclickhouse",
 )
 OWNERSHIP_PREFIXES = {
     "agentmanager": "agent",
@@ -106,8 +107,11 @@ OWNERSHIP_PREFIXES = {
     "workspacesettings": "workspacesettings",
     "pluginuipoints": "pluginuipoints",
     "agentmemory": "agentmemory",
+    "dbclickhouse": "dbclickhouse",
 }
 NEGATIVE = {
+    "dbclickhouse_moved_spec": ('use of moved value', '`setup`'),
+    "dbclickhouse_without_ownership": ('dbclickhouse requires v -ownership',),
     "workspacesettings_moved_storage": ('use of moved value', '`storage`'),
     "agentmemory_moved_entries": ('use of moved value', '`entries`'),
     "pluginuipoints_moved_decl": ('use of moved value', '`decl.key`'),

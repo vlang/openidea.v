@@ -184211,6 +184211,1674 @@
           "sha256": "16fbcf9fbea2ed6c4764c75a208429a430ec4d97438654b95d5c7c3fc5be50f6"
         }
       ]
+    },
+    {
+      "module": "dbclickhouse",
+      "rank": 42,
+      "source": "crates/ide-db/src/clickhouse.rs",
+      "snapshot": "reference/ide_db_clickhouse.rs",
+      "bytes": 81004,
+      "lines": 1741,
+      "sha256": "07faa9b76232f6ec0c910c4b4261a9c940ad76553a7087ca962a8f0a04c3dedd",
+      "summary": {
+        "functions": 67,
+        "function_bodies": 67,
+        "abstract_functions": 0,
+        "test_functions": 36,
+        "production_functions": 31,
+        "nested_functions": 0,
+        "comments": 22,
+        "declarations": {
+          "const": 5,
+          "mod": 1,
+          "struct": 4,
+          "type": 2
+        }
+      },
+      "functions": [
+        {
+          "id": "L46:transaction_error",
+          "name": "transaction_error",
+          "line": 46,
+          "end_line": 48,
+          "has_body": true,
+          "signature": "pub(crate) fn transaction_error() -> IdeError",
+          "body_sha256": "fbd70a2176af6dac6e7be377fe705089dc98fcbf7653859aeb739969cb4d83a7",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "transaction_error",
+          "is_test": false
+        },
+        {
+          "id": "L51:connect",
+          "name": "connect",
+          "line": 51,
+          "end_line": 171,
+          "has_body": true,
+          "signature": "pub(crate) async fn connect(source: &DataSource, password: Option<&str>, setup: Setup) -> IdeResult<Self>",
+          "body_sha256": "4733fc0e2f6c64f039348fd4a997f645e74e013c64ff9ad386ea7b278d683ab6",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ClickhousePool",
+              "line": 50,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ClickhousePool::connect",
+          "is_test": false
+        },
+        {
+          "id": "L173:session",
+          "name": "session",
+          "line": 173,
+          "end_line": 203,
+          "has_body": true,
+          "signature": "async fn session<'a>(\n        &self,\n        slot: &'a SessionSlot,\n        cancel: &CancellationToken,\n    ) -> IdeResult<MutexGuard<'a, Option<Session>>>",
+          "body_sha256": "2438d18d35a01ea64b021951daacc34bc2544d75551c4a524591f5e8f1f9981f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ClickhousePool",
+              "line": 50,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ClickhousePool::session",
+          "is_test": false
+        },
+        {
+          "id": "L205:initialize",
+          "name": "initialize",
+          "line": 205,
+          "end_line": 249,
+          "has_body": true,
+          "signature": "async fn initialize(&self, session: &mut Session, cancel: &CancellationToken) -> IdeResult<()>",
+          "body_sha256": "2a2540bd40e89904959c98ac04e5f944d9efd45db69ae11b0ccf2ac8d5f193fb",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ClickhousePool",
+              "line": 50,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ClickhousePool::initialize",
+          "is_test": false
+        },
+        {
+          "id": "L251:ping",
+          "name": "ping",
+          "line": 251,
+          "end_line": 269,
+          "has_body": true,
+          "signature": "pub async fn ping(&self) -> IdeResult<()>",
+          "body_sha256": "9fe5453907cf038870fce91bb98faa7addd1f73d46267686a0cf8bb1a6999876",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ClickhousePool",
+              "line": 50,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ClickhousePool::ping",
+          "is_test": false
+        },
+        {
+          "id": "L271:release_console",
+          "name": "release_console",
+          "line": 271,
+          "end_line": 273,
+          "has_body": true,
+          "signature": "pub fn release_console(&self, console: ConsoleId<'_>)",
+          "body_sha256": "b83a0c0540f8cfa253a0ce9b51dd3092b67eadaeafca3329b048a3033bd58989",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ClickhousePool",
+              "line": 50,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ClickhousePool::release_console",
+          "is_test": false
+        },
+        {
+          "id": "L275:close",
+          "name": "close",
+          "line": 275,
+          "end_line": 279,
+          "has_body": true,
+          "signature": "pub fn close(&self)",
+          "body_sha256": "0344990f92f5085d1d34795182b39fd26b8816fc0522888b939d21c45d35bc7c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ClickhousePool",
+              "line": 50,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ClickhousePool::close",
+          "is_test": false
+        },
+        {
+          "id": "L281:is_closed",
+          "name": "is_closed",
+          "line": 281,
+          "end_line": 283,
+          "has_body": true,
+          "signature": "pub fn is_closed(&self) -> bool",
+          "body_sha256": "145b79b7101cddb98c8a0396b066402a66e8829f57bd174c37e17f5a7c9d9895",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ClickhousePool",
+              "line": 50,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ClickhousePool::is_closed",
+          "is_test": false
+        },
+        {
+          "id": "L285:client",
+          "name": "client",
+          "line": 285,
+          "end_line": 287,
+          "has_body": true,
+          "signature": "fn client(&self) -> IdeResult<Client>",
+          "body_sha256": "93fa07aef57d01f5e7c2792c5bdb5fccf0a29db135b71833f565237b4ede4d07",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ClickhousePool",
+              "line": 50,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ClickhousePool::client",
+          "is_test": false
+        },
+        {
+          "id": "L290:request",
+          "name": "request",
+          "line": 290,
+          "end_line": 354,
+          "has_body": true,
+          "signature": "fn request(\n        &self,\n        client: &Client,\n        query_id: &str,\n        max_rows: usize,\n        session: &Session,\n        workspace_bytes: Option<usize>,\n    ) -> RequestBuilder",
+          "body_sha256": "e7b580c1c6926d42ed7ca18f9938f2181f8b30d92b151afd7e83f020a0d6d118",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ClickhousePool",
+              "line": 50,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ClickhousePool::request",
+          "is_test": false
+        },
+        {
+          "id": "L356:execute",
+          "name": "execute",
+          "line": 356,
+          "end_line": 358,
+          "has_body": true,
+          "signature": "pub async fn execute(&self, sql: &str, max_rows: usize, cancel: &CancellationToken) -> IdeResult<QueryResult>",
+          "body_sha256": "af1d3e247f423c42acb9cff45023744523ae032a375ae71522215a358167f8d1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ClickhousePool",
+              "line": 50,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ClickhousePool::execute",
+          "is_test": false
+        },
+        {
+          "id": "L361:execute_from",
+          "name": "execute_from",
+          "line": 361,
+          "end_line": 369,
+          "has_body": true,
+          "signature": "pub async fn execute_from(\n        &self,\n        sql: &str,\n        skip: usize,\n        max_rows: usize,\n        cancel: &CancellationToken,\n    ) -> IdeResult<QueryResult>",
+          "body_sha256": "b903ddc0dad7a0b3cdffdaa93042a2175f864f61e44f2d167a3085ef85e6a6a0",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ClickhousePool",
+              "line": 50,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ClickhousePool::execute_from",
+          "is_test": false
+        },
+        {
+          "id": "L371:execute_in_console",
+          "name": "execute_in_console",
+          "line": 371,
+          "end_line": 396,
+          "has_body": true,
+          "signature": "pub async fn execute_in_console(\n        &self,\n        sql: &str,\n        skip: usize,\n        max_rows: usize,\n        cancel: &CancellationToken,\n        console: Option<ConsoleId<'_>>,\n    ) -> IdeResult<QueryResult>",
+          "body_sha256": "3b5e8fa748d895cd370ff93c0067d31107be18ac84764897c444f5fc2bd72ad0",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ClickhousePool",
+              "line": 50,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ClickhousePool::execute_in_console",
+          "is_test": false
+        },
+        {
+          "id": "L398:execute_request",
+          "name": "execute_request",
+          "line": 398,
+          "end_line": 497,
+          "has_body": true,
+          "signature": "async fn execute_request(\n        &self,\n        sql: &str,\n        skip: usize,\n        max_rows: usize,\n        cancel: &CancellationToken,\n        session: &mut Session,\n    ) -> IdeResult<QueryResult>",
+          "body_sha256": "086349388dddbd37c35d7fb439966ad6a54d8db77c543eea7366f5719577d6ad",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ClickhousePool",
+              "line": 50,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ClickhousePool::execute_request",
+          "is_test": false
+        },
+        {
+          "id": "L500:workspace_rows",
+          "name": "workspace_rows",
+          "line": 500,
+          "end_line": 557,
+          "has_body": true,
+          "signature": "pub(crate) async fn workspace_rows(\n        &self,\n        sql: &str,\n        max_rows: usize,\n        max_bytes: usize,\n        cancel: &CancellationToken,\n        mut consume: impl FnMut(&[u8]) -> IdeResult<()>,\n    ) -> IdeResult<()>",
+          "body_sha256": "1ed79a366f8e87f26d67e960941da122fed381b2c7d476dad41bb31ef1f8eaee",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ClickhousePool",
+              "line": 50,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ClickhousePool::workspace_rows",
+          "is_test": false
+        },
+        {
+          "id": "L559:kill",
+          "name": "kill",
+          "line": 559,
+          "end_line": 581,
+          "has_body": true,
+          "signature": "async fn kill(&self, client: &Client, query_id: &str, session: &Session) -> IdeResult<()>",
+          "body_sha256": "45c16bdd3f321787db5de413595f60206af4f22ddcf5fc413221606ed7b8a7d2",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ClickhousePool",
+              "line": 50,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ClickhousePool::kill",
+          "is_test": false
+        },
+        {
+          "id": "L583:redact_error",
+          "name": "redact_error",
+          "line": 583,
+          "end_line": 588,
+          "has_body": true,
+          "signature": "fn redact_error(&self, mut error: IdeError) -> IdeError",
+          "body_sha256": "a01f80fb385a81d0daddb2d994f5fabb05d5ef928396ef0cb51d41f4244aba14",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ClickhousePool",
+              "line": 50,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ClickhousePool::redact_error",
+          "is_test": false
+        },
+        {
+          "id": "L590:server_error",
+          "name": "server_error",
+          "line": 590,
+          "end_line": 601,
+          "has_body": true,
+          "signature": "fn server_error(&self, status: StatusCode, code: Option<&str>, body: &[u8]) -> IdeError",
+          "body_sha256": "19d1cf65f889d4bf4f230caea8fe7d749b5ddf15050f2c9c7c4b4464d1149c1c",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "ClickhousePool",
+              "line": 50,
+              "trait": null
+            }
+          ],
+          "qualified_name": "ClickhousePool::server_error",
+          "is_test": false
+        },
+        {
+          "id": "L604:response_prefix",
+          "name": "response_prefix",
+          "line": 604,
+          "end_line": 613,
+          "has_body": true,
+          "signature": "async fn response_prefix(mut response: reqwest::Response) -> Result<Vec<u8>, reqwest::Error>",
+          "body_sha256": "4f1517db92f54ba6daf2c0969c8024abc37ce8c818fe6cca8422b33e8d8d15f9",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "response_prefix",
+          "is_test": false
+        },
+        {
+          "id": "L634:new",
+          "name": "new",
+          "line": 634,
+          "end_line": 645,
+          "has_body": true,
+          "signature": "fn new(skip: usize, max_rows: usize) -> Self",
+          "body_sha256": "a704ea7f37cb0590b5fb9ea85acaf442b7376ebabc2065bc88ae3a84af2afe75",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "RowReader",
+              "line": 633,
+              "trait": null
+            }
+          ],
+          "qualified_name": "RowReader::new",
+          "is_test": false
+        },
+        {
+          "id": "L647:push",
+          "name": "push",
+          "line": 647,
+          "end_line": 657,
+          "has_body": true,
+          "signature": "fn push(&mut self, chunk: &[u8]) -> IdeResult<()>",
+          "body_sha256": "6f528bf131c0869e2e610a8a9dba2ce3e07ac8c4879dfaccf3a0c46f50b8eca1",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "RowReader",
+              "line": 633,
+              "trait": null
+            }
+          ],
+          "qualified_name": "RowReader::push",
+          "is_test": false
+        },
+        {
+          "id": "L659:line",
+          "name": "line",
+          "line": 659,
+          "end_line": 723,
+          "has_body": true,
+          "signature": "fn line(&mut self, line: &[u8]) -> IdeResult<()>",
+          "body_sha256": "6dfbd6c08f7367d32749df0076b10279d2cf7443a8a9e1cf1b15316512ad9694",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "RowReader",
+              "line": 633,
+              "trait": null
+            }
+          ],
+          "qualified_name": "RowReader::line",
+          "is_test": false
+        },
+        {
+          "id": "L725:finish",
+          "name": "finish",
+          "line": 725,
+          "end_line": 742,
+          "has_body": true,
+          "signature": "fn finish(mut self) -> IdeResult<DecodedResult>",
+          "body_sha256": "4153c43c711e23e932d96dfd2678007a83e41838c1c5c4f05c16bbf8e4ea583f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "impl",
+              "name": "RowReader",
+              "line": 633,
+              "trait": null
+            }
+          ],
+          "qualified_name": "RowReader::finish",
+          "is_test": false
+        },
+        {
+          "id": "L746:session_not_found",
+          "name": "session_not_found",
+          "line": 746,
+          "end_line": 750,
+          "has_body": true,
+          "signature": "fn session_not_found(detail: &str) -> bool",
+          "body_sha256": "bbda2559a38d00d6b4d63f50407c263acc03eba4c9aa5339442f95108bb7d793",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "session_not_found",
+          "is_test": false
+        },
+        {
+          "id": "L754:exception_text",
+          "name": "exception_text",
+          "line": 754,
+          "end_line": 762,
+          "has_body": true,
+          "signature": "fn exception_text(body: &str) -> &str",
+          "body_sha256": "a5024eeddcf9d45c14744563ae741c46a8092525656b058bcad5a85eede1b050",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "exception_text",
+          "is_test": false
+        },
+        {
+          "id": "L764:http_error",
+          "name": "http_error",
+          "line": 764,
+          "end_line": 779,
+          "has_body": true,
+          "signature": "fn http_error(error: reqwest::Error) -> IdeError",
+          "body_sha256": "ea28dadfac7c317703c7814c1325d6f95536b7e90c76048b6d82be441cadcb63",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "http_error",
+          "is_test": false
+        },
+        {
+          "id": "L781:read_pem",
+          "name": "read_pem",
+          "line": 781,
+          "end_line": 784,
+          "has_body": true,
+          "signature": "fn read_pem(path: &str, label: &str) -> IdeResult<Vec<u8>>",
+          "body_sha256": "1b385b9673f6dc52bc742d759f363731f376bf0a368b1bd93b60e38ab7e323ed",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "read_pem",
+          "is_test": false
+        },
+        {
+          "id": "L786:rejected_driver_setting",
+          "name": "rejected_driver_setting",
+          "line": 786,
+          "end_line": 799,
+          "has_body": true,
+          "signature": "fn rejected_driver_setting(error: &IdeError) -> Option<&str>",
+          "body_sha256": "797c7657af88e22878f28ce8f562d8dc441e56cd258a5e5569124fa861a7678a",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "rejected_driver_setting",
+          "is_test": false
+        },
+        {
+          "id": "L801:reserved_setting",
+          "name": "reserved_setting",
+          "line": 801,
+          "end_line": 819,
+          "has_body": true,
+          "signature": "fn reserved_setting(name: &str) -> bool",
+          "body_sha256": "57a69d51feba2621905fc7d7d1144ba5b74dab8c788222998185742468dcef71",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "reserved_setting",
+          "is_test": false
+        },
+        {
+          "id": "L821:session_set_statement",
+          "name": "session_set_statement",
+          "line": 821,
+          "end_line": 826,
+          "has_body": true,
+          "signature": "fn session_set_statement(mut sql: &str) -> bool",
+          "body_sha256": "ca0469e2a10bedc9f5491ef56acdf3192a49ca9505901a386a8eeb037a45decb",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "session_set_statement",
+          "is_test": false
+        },
+        {
+          "id": "L828:transaction_statement",
+          "name": "transaction_statement",
+          "line": 828,
+          "end_line": 843,
+          "has_body": true,
+          "signature": "fn transaction_statement(sql: &str) -> bool",
+          "body_sha256": "4121f7deeda760ae32ea1f64d2a09428d8b14ccdec86342ca69fcd0cbb86372e",
+          "attributes": [],
+          "scope": [],
+          "qualified_name": "transaction_statement",
+          "is_test": false
+        },
+        {
+          "id": "L854:read_request",
+          "name": "read_request",
+          "line": 854,
+          "end_line": 874,
+          "has_body": true,
+          "signature": "async fn read_request(stream: &mut tokio::net::TcpStream) -> String",
+          "body_sha256": "c53b108bd8b0debd2bf0b571cc250a193a597cd98c4eb74904f2f6cde3671515",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::read_request",
+          "is_test": true
+        },
+        {
+          "id": "L876:reply",
+          "name": "reply",
+          "line": 876,
+          "end_line": 880,
+          "has_body": true,
+          "signature": "async fn reply(stream: &mut tokio::net::TcpStream, status: &str, headers: &str, body: &str)",
+          "body_sha256": "86728c2a019740ed073ada32d9aa48ea2c4cdccbe0e422744ceb111d34c32d2f",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::reply",
+          "is_test": true
+        },
+        {
+          "id": "L882:server",
+          "name": "server",
+          "line": 882,
+          "end_line": 898,
+          "has_body": true,
+          "signature": "async fn server(\n        responses: Vec<(&'static str, &'static str, &'static str)>,\n    ) -> (u16, tokio::task::JoinHandle<Vec<String>>)",
+          "body_sha256": "f5a9257c9001f6d514bda982057dd2dad9ddaadc3b5c3debce13787e69579af7",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::server",
+          "is_test": true
+        },
+        {
+          "id": "L900:source",
+          "name": "source",
+          "line": 900,
+          "end_line": 902,
+          "has_body": true,
+          "signature": "fn source(port: u16) -> DataSource",
+          "body_sha256": "5c2910595f401efa2e34158e65536de0653409f9630050d60d27f0b923fb11e5",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::source",
+          "is_test": true
+        },
+        {
+          "id": "L904:property",
+          "name": "property",
+          "line": 904,
+          "end_line": 906,
+          "has_body": true,
+          "signature": "fn property(name: &str, value: &str) -> DbProperty",
+          "body_sha256": "312360082b90ea5c2e47e6239a519349a1b9c9794c005ce5a25bec3be141d443",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::property",
+          "is_test": true
+        },
+        {
+          "id": "L908:request_url",
+          "name": "request_url",
+          "line": 908,
+          "end_line": 911,
+          "has_body": true,
+          "signature": "fn request_url(request: &str) -> Url",
+          "body_sha256": "53a90053aa863e45de025d3c86da3626aa52a61ab425b1168c11fb809d6b3e3b",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::request_url",
+          "is_test": true
+        },
+        {
+          "id": "L913:query_value",
+          "name": "query_value",
+          "line": 913,
+          "end_line": 915,
+          "has_body": true,
+          "signature": "fn query_value(url: &Url, key: &str) -> Option<String>",
+          "body_sha256": "21842d15f7bac2e128032725daf9c9909fe51a7f2bbb09c63acde61bb2c12d3d",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::query_value",
+          "is_test": true
+        },
+        {
+          "id": "L917:decode",
+          "name": "decode",
+          "line": 917,
+          "end_line": 919,
+          "has_body": true,
+          "signature": "fn decode(body: &[u8], max_rows: usize, chunk: usize) -> IdeResult<DecodedResult>",
+          "body_sha256": "0340ebb94bf436cf9958f2789576ef5deb568bddef02cbd5d63e508b3ce49cce",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::decode",
+          "is_test": true
+        },
+        {
+          "id": "L921:decode_from",
+          "name": "decode_from",
+          "line": 921,
+          "end_line": 927,
+          "has_body": true,
+          "signature": "fn decode_from(body: &[u8], skip: usize, max_rows: usize, chunk: usize) -> IdeResult<DecodedResult>",
+          "body_sha256": "a620e3cb803beac8855e6c50441eef843366643575c291fa466b06596eac62f2",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::decode_from",
+          "is_test": true
+        },
+        {
+          "id": "L930:rows_preserve_precision_nulls_and_strings_across_chunks",
+          "name": "rows_preserve_precision_nulls_and_strings_across_chunks",
+          "line": 930,
+          "end_line": 959,
+          "has_body": true,
+          "signature": "#[test]\n    fn rows_preserve_precision_nulls_and_strings_across_chunks()",
+          "body_sha256": "1ac3dc507526578f1af2f6280cba6debfcc55858bf52f9d45dce8919d740f65e",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::rows_preserve_precision_nulls_and_strings_across_chunks",
+          "is_test": true
+        },
+        {
+          "id": "L962:a_later_page_skips_rows_without_keeping_them",
+          "name": "a_later_page_skips_rows_without_keeping_them",
+          "line": 962,
+          "end_line": 971,
+          "has_body": true,
+          "signature": "#[test]\n    fn a_later_page_skips_rows_without_keeping_them()",
+          "body_sha256": "9cde3b80fd6320d21d05a523b5a40acbd4b92581818f5857089529c61c3ef6b7",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::a_later_page_skips_rows_without_keeping_them",
+          "is_test": true
+        },
+        {
+          "id": "L974:rows_past_the_limit_are_skipped_but_a_later_exception_still_fails",
+          "name": "rows_past_the_limit_are_skipped_but_a_later_exception_still_fails",
+          "line": 974,
+          "end_line": 988,
+          "has_body": true,
+          "signature": "#[test]\n    fn rows_past_the_limit_are_skipped_but_a_later_exception_still_fails()",
+          "body_sha256": "65e7d2c075050b513965e10f59df16963781a4f220aa6d812014730adafbddc0",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::rows_past_the_limit_are_skipped_but_a_later_exception_still_fails",
+          "is_test": true
+        },
+        {
+          "id": "L991:http_requests_use_auth_settings_limits_and_a_shared_session",
+          "name": "http_requests_use_auth_settings_limits_and_a_shared_session",
+          "line": 991,
+          "end_line": 1049,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn http_requests_use_auth_settings_limits_and_a_shared_session()",
+          "body_sha256": "10d72eca5eba9832e1785da6625bac46814bca67a039c7e9dbbc733f1c37968d",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::http_requests_use_auth_settings_limits_and_a_shared_session",
+          "is_test": true
+        },
+        {
+          "id": "L1052:an_unset_database_uses_the_accounts_default_in_both_modes",
+          "name": "an_unset_database_uses_the_accounts_default_in_both_modes",
+          "line": 1052,
+          "end_line": 1062,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn an_unset_database_uses_the_accounts_default_in_both_modes()",
+          "body_sha256": "bfd5a1ab0412396e8d7a5ee35c2b453cc013310b445f1754112eb305bff0f3a2",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::an_unset_database_uses_the_accounts_default_in_both_modes",
+          "is_test": true
+        },
+        {
+          "id": "L1065:stateless_session_settings_are_refused_before_sending",
+          "name": "stateless_session_settings_are_refused_before_sending",
+          "line": 1065,
+          "end_line": 1099,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn stateless_session_settings_are_refused_before_sending()",
+          "body_sha256": "e9c98dd551ee1b65b6bec20da18d32f78fe7321994017f35a31bf98a2ecd71e7",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::stateless_session_settings_are_refused_before_sending",
+          "is_test": true
+        },
+        {
+          "id": "L1103:clickhouse_live_http_session_settings",
+          "name": "clickhouse_live_http_session_settings",
+          "line": 1103,
+          "end_line": 1127,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    #[ignore = \"requires the disposable ClickHouse fixture on loopback\"]\n    async fn clickhouse_live_http_session_settings() -> IdeResult<()>",
+          "body_sha256": "1f68d795947fea6fba4dbdf4d6b2a8c33b611df52555208747e01f76f6cdfcb7",
+          "attributes": [
+            "[tokio::test]",
+            "[ignore=\"requires the disposable ClickHouse fixture on loopback\"]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::clickhouse_live_http_session_settings",
+          "is_test": true
+        },
+        {
+          "id": "L1130:stateless_requests_keep_database_settings_readonly_and_limits",
+          "name": "stateless_requests_keep_database_settings_readonly_and_limits",
+          "line": 1130,
+          "end_line": 1161,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn stateless_requests_keep_database_settings_readonly_and_limits()",
+          "body_sha256": "198bc9af073a69268465a8ff449de63339faf27668265f0ad13ff8b8c57aca7f",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::stateless_requests_keep_database_settings_readonly_and_limits",
+          "is_test": true
+        },
+        {
+          "id": "L1164:default_session_expiry_never_recreates_the_session_or_replays_sql",
+          "name": "default_session_expiry_never_recreates_the_session_or_replays_sql",
+          "line": 1164,
+          "end_line": 1193,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn default_session_expiry_never_recreates_the_session_or_replays_sql()",
+          "body_sha256": "88e9f705a5ed551dc784f938daeaa502405cdd669641102aaf58f0d4bc03fb03",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::default_session_expiry_never_recreates_the_session_or_replays_sql",
+          "is_test": true
+        },
+        {
+          "id": "L1196:stalled_http_response_reports_unknown_outcome_with_query_id",
+          "name": "stalled_http_response_reports_unknown_outcome_with_query_id",
+          "line": 1196,
+          "end_line": 1235,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn stalled_http_response_reports_unknown_outcome_with_query_id()",
+          "body_sha256": "4f5d08586c2121649e7f7aa7d12616b8245877d8fefa7377b6c5f082c685c029",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::stalled_http_response_reports_unknown_outcome_with_query_id",
+          "is_test": true
+        },
+        {
+          "id": "L1238:read_timeout_resets_while_response_keeps_arriving",
+          "name": "read_timeout_resets_while_response_keeps_arriving",
+          "line": 1238,
+          "end_line": 1262,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn read_timeout_resets_while_response_keeps_arriving()",
+          "body_sha256": "bfdf6f0a0eaeb01b05885c94fd1c2d27e3b949cd17bea67104dd2cfc902dad83",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::read_timeout_resets_while_response_keeps_arriving",
+          "is_test": true
+        },
+        {
+          "id": "L1265:http_read_timeout_rejects_invalid_or_duplicate_values",
+          "name": "http_read_timeout_rejects_invalid_or_duplicate_values",
+          "line": 1265,
+          "end_line": 1277,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn http_read_timeout_rejects_invalid_or_duplicate_values()",
+          "body_sha256": "f342249d8766eaf850e6a518a7e5fa69672e71e2144e9004a0bb0fc88cedefdf",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::http_read_timeout_rejects_invalid_or_duplicate_values",
+          "is_test": true
+        },
+        {
+          "id": "L1280:sequential_queries_reuse_the_http_connection",
+          "name": "sequential_queries_reuse_the_http_connection",
+          "line": 1280,
+          "end_line": 1297,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn sequential_queries_reuse_the_http_connection()",
+          "body_sha256": "62036215443cd589e946912c62789fd4abbc7b81af3b1dbafffb4f47dcd6a3f7",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::sequential_queries_reuse_the_http_connection",
+          "is_test": true
+        },
+        {
+          "id": "L1300:connects_when_server_forbids_settings_in_readonly_mode",
+          "name": "connects_when_server_forbids_settings_in_readonly_mode",
+          "line": 1300,
+          "end_line": 1342,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn connects_when_server_forbids_settings_in_readonly_mode()",
+          "body_sha256": "8cb2841b827eeb45769d39f2d029679c2f5eac65413381f2bd0aa9792576ff83",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::connects_when_server_forbids_settings_in_readonly_mode",
+          "is_test": true
+        },
+        {
+          "id": "L1345:strict_stateless_connections_keep_readonly_on_every_request",
+          "name": "strict_stateless_connections_keep_readonly_on_every_request",
+          "line": 1345,
+          "end_line": 1389,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn strict_stateless_connections_keep_readonly_on_every_request()",
+          "body_sha256": "7675edfda3b14db56d9f66eecb1a33ce66b17bdd4b79c6b1687b2809c44e4a21",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::strict_stateless_connections_keep_readonly_on_every_request",
+          "is_test": true
+        },
+        {
+          "id": "L1392:stateless_connections_require_readonly_and_only_relax_driver_result_settings",
+          "name": "stateless_connections_require_readonly_and_only_relax_driver_result_settings",
+          "line": 1392,
+          "end_line": 1424,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn stateless_connections_require_readonly_and_only_relax_driver_result_settings()",
+          "body_sha256": "bb09782957da25adc651f8f1aa9b54fa4bbdf32ca36032155e9c15946f30a887",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::stateless_connections_require_readonly_and_only_relax_driver_result_settings",
+          "is_test": true
+        },
+        {
+          "id": "L1427:incompatible_stateless_options_are_rejected_before_connecting",
+          "name": "incompatible_stateless_options_are_rejected_before_connecting",
+          "line": 1427,
+          "end_line": 1460,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn incompatible_stateless_options_are_rejected_before_connecting()",
+          "body_sha256": "ea829ddc96fd5b1fc36266b02c32f0ef6b60f51dc7567cd4e608b465a07b2a03",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::incompatible_stateless_options_are_rejected_before_connecting",
+          "is_test": true
+        },
+        {
+          "id": "L1463:readonly_probe_does_not_disable_settings_on_a_writable_session",
+          "name": "readonly_probe_does_not_disable_settings_on_a_writable_session",
+          "line": 1463,
+          "end_line": 1477,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn readonly_probe_does_not_disable_settings_on_a_writable_session()",
+          "body_sha256": "c494803ec14ee2e68b582fcde173086b544b6cd3211dd32e6eb116cba05cba4e",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::readonly_probe_does_not_disable_settings_on_a_writable_session",
+          "is_test": true
+        },
+        {
+          "id": "L1480:readonly_probe_matches_only_the_driver_settings",
+          "name": "readonly_probe_matches_only_the_driver_settings",
+          "line": 1480,
+          "end_line": 1493,
+          "has_body": true,
+          "signature": "#[test]\n    fn readonly_probe_matches_only_the_driver_settings()",
+          "body_sha256": "611aadb6695348d6b7c72cf8cc53259faef4b9b3586dcf558b3cd585b93c2292",
+          "attributes": [
+            "[test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::readonly_probe_matches_only_the_driver_settings",
+          "is_test": true
+        },
+        {
+          "id": "L1496:server_errors_keep_details_and_hide_passwords",
+          "name": "server_errors_keep_details_and_hide_passwords",
+          "line": 1496,
+          "end_line": 1530,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn server_errors_keep_details_and_hide_passwords()",
+          "body_sha256": "f79c17e10d24c74de555a42f88c10451fb4b1c4036d1232fafd6f9e616e974eb",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::server_errors_keep_details_and_hide_passwords",
+          "is_test": true
+        },
+        {
+          "id": "L1533:console_sessions_have_distinct_http_ids",
+          "name": "console_sessions_have_distinct_http_ids",
+          "line": 1533,
+          "end_line": 1556,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn console_sessions_have_distinct_http_ids()",
+          "body_sha256": "551cb046c48421635d7018962b02b7df357e51974a046d99bd3ae4d943876dc8",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::console_sessions_have_distinct_http_ids",
+          "is_test": true
+        },
+        {
+          "id": "L1559:stateless_queries_do_not_wait_for_a_shared_session",
+          "name": "stateless_queries_do_not_wait_for_a_shared_session",
+          "line": 1559,
+          "end_line": 1561,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn stateless_queries_do_not_wait_for_a_shared_session()",
+          "body_sha256": "7564f5fd6a84d26f27d686f5c4745baef8f0388efd5305928d53c3d2642cf4af",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::stateless_queries_do_not_wait_for_a_shared_session",
+          "is_test": true
+        },
+        {
+          "id": "L1564:stateless_workspace_reads_do_not_block_queries",
+          "name": "stateless_workspace_reads_do_not_block_queries",
+          "line": 1564,
+          "end_line": 1566,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn stateless_workspace_reads_do_not_block_queries()",
+          "body_sha256": "2f75d716d153b5c4cbbf0554df64746f0eda226097c45dd3cb4cea0797634cdc",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::stateless_workspace_reads_do_not_block_queries",
+          "is_test": true
+        },
+        {
+          "id": "L1568:assert_stateless_requests_overlap",
+          "name": "assert_stateless_requests_overlap",
+          "line": 1568,
+          "end_line": 1608,
+          "has_body": true,
+          "signature": "async fn assert_stateless_requests_overlap(workspace: bool)",
+          "body_sha256": "9962569b39023ad3d8733eb2dd70d7406eee99c7819dee45638e05d9801cb583",
+          "attributes": [],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::assert_stateless_requests_overlap",
+          "is_test": true
+        },
+        {
+          "id": "L1611:cancellation_sends_kill_outside_the_busy_session",
+          "name": "cancellation_sends_kill_outside_the_busy_session",
+          "line": 1611,
+          "end_line": 1651,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn cancellation_sends_kill_outside_the_busy_session()",
+          "body_sha256": "7f95072da706d2e29752d90885e6200440ea3419a1cf70658f20cc4cf314ef09",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::cancellation_sends_kill_outside_the_busy_session",
+          "is_test": true
+        },
+        {
+          "id": "L1654:unsupported_settings_and_transactions_fail_before_connecting",
+          "name": "unsupported_settings_and_transactions_fail_before_connecting",
+          "line": 1654,
+          "end_line": 1678,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    async fn unsupported_settings_and_transactions_fail_before_connecting()",
+          "body_sha256": "fc7d95bc346dc1848522ed31258c82ce4c41c99c69304dcbf72a3135ff07f43e",
+          "attributes": [
+            "[tokio::test]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::unsupported_settings_and_transactions_fail_before_connecting",
+          "is_test": true
+        },
+        {
+          "id": "L1682:clickhouse_cloud_transport",
+          "name": "clickhouse_cloud_transport",
+          "line": 1682,
+          "end_line": 1740,
+          "has_body": true,
+          "signature": "#[tokio::test]\n    #[ignore = \"requires CLICKHOUSE_TEST_HOST, CLICKHOUSE_TEST_USER, and CLICKHOUSE_TEST_PASSWORD\"]\n    async fn clickhouse_cloud_transport()",
+          "body_sha256": "da3701a19a0ce74e81e516dbca8329b36c78dce8a7b83fe79590eee6d5387ce7",
+          "attributes": [
+            "[tokio::test]",
+            "[ignore=\"requires CLICKHOUSE_TEST_HOST, CLICKHOUSE_TEST_USER, and CLICKHOUSE_TEST_PASSWORD\"]"
+          ],
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::clickhouse_cloud_transport",
+          "is_test": true
+        }
+      ],
+      "declarations": [
+        {
+          "id": "L13:ClickhousePool",
+          "name": "ClickhousePool",
+          "kind": "struct",
+          "line": 13,
+          "end_line": 13,
+          "attributes": [
+            "[derive(Clone)]"
+          ],
+          "signature": "#[derive(Clone)]\npub struct ClickhousePool(Arc<State>)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "ClickhousePool",
+          "is_test": false
+        },
+        {
+          "id": "L15:State",
+          "name": "State",
+          "kind": "struct",
+          "line": 15,
+          "end_line": 29,
+          "attributes": [],
+          "signature": "struct State",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "State",
+          "is_test": false
+        },
+        {
+          "id": "L31:SessionSlot",
+          "name": "SessionSlot",
+          "kind": "type",
+          "line": 31,
+          "end_line": 31,
+          "attributes": [],
+          "signature": "type SessionSlot = Mutex<Option<Session>>",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "SessionSlot",
+          "is_test": false
+        },
+        {
+          "id": "L34:Session",
+          "name": "Session",
+          "kind": "struct",
+          "line": 34,
+          "end_line": 38,
+          "attributes": [
+            "[derive(Clone,Default)]"
+          ],
+          "signature": "#[derive(Clone, Default)]\nstruct Session",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "Session",
+          "is_test": false
+        },
+        {
+          "id": "L42:FORMAT",
+          "name": "FORMAT",
+          "kind": "const",
+          "line": 42,
+          "end_line": 42,
+          "attributes": [],
+          "signature": "const FORMAT: &str = \"JSONCompactEachRowWithNamesAndTypes\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "FORMAT",
+          "is_test": false
+        },
+        {
+          "id": "L43:DEFAULT_READ_TIMEOUT",
+          "name": "DEFAULT_READ_TIMEOUT",
+          "kind": "const",
+          "line": 43,
+          "end_line": 43,
+          "attributes": [],
+          "signature": "const DEFAULT_READ_TIMEOUT: Duration = Duration::from_secs(600)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "DEFAULT_READ_TIMEOUT",
+          "is_test": false
+        },
+        {
+          "id": "L44:SESSION_LOST",
+          "name": "SESSION_LOST",
+          "kind": "const",
+          "line": 44,
+          "end_line": 44,
+          "attributes": [],
+          "signature": "const SESSION_LOST: &str = \"ClickHouse HTTP session expired or is missing on this node (code 372). Reconnect to start a new session. Behind a load balancer, use one node or session affinity, or set use_http_session=false in Advanced for independent queries.\"",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "SESSION_LOST",
+          "is_test": false
+        },
+        {
+          "id": "L605:LIMIT",
+          "name": "LIMIT",
+          "kind": "const",
+          "line": 605,
+          "end_line": 605,
+          "attributes": [],
+          "signature": "const LIMIT: usize = 16_384",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "function",
+              "name": "response_prefix",
+              "line": 604
+            }
+          ],
+          "qualified_name": "response_prefix::LIMIT",
+          "is_test": false
+        },
+        {
+          "id": "L615:DecodedResult",
+          "name": "DecodedResult",
+          "kind": "type",
+          "line": 615,
+          "end_line": 615,
+          "attributes": [],
+          "signature": "type DecodedResult = (Vec<ResultColumn>, Vec<Vec<Option<String>>>, bool)",
+          "has_body": false,
+          "scope": [],
+          "qualified_name": "DecodedResult",
+          "is_test": false
+        },
+        {
+          "id": "L622:RowReader",
+          "name": "RowReader",
+          "kind": "struct",
+          "line": 622,
+          "end_line": 631,
+          "attributes": [],
+          "signature": "struct RowReader",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "RowReader",
+          "is_test": false
+        },
+        {
+          "id": "L846:tests",
+          "name": "tests",
+          "kind": "mod",
+          "line": 846,
+          "end_line": 1741,
+          "attributes": [
+            "[cfg(test)]"
+          ],
+          "signature": "#[cfg(test)]\nmod tests",
+          "has_body": true,
+          "scope": [],
+          "qualified_name": "tests",
+          "is_test": true
+        },
+        {
+          "id": "L852:ONE",
+          "name": "ONE",
+          "kind": "const",
+          "line": 852,
+          "end_line": 852,
+          "attributes": [],
+          "signature": "const ONE: &str = \"[\\\"1\\\"]\\n[\\\"UInt8\\\"]\\n[1]\\n\"",
+          "has_body": false,
+          "scope": [
+            {
+              "kind": "mod",
+              "name": "tests",
+              "line": 846
+            }
+          ],
+          "qualified_name": "tests::ONE",
+          "is_test": true
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "line": 40,
+          "end_line": 40,
+          "kind": "line",
+          "text": "/// The response format: a names line, a types line, then one JSON array per row, so rows past",
+          "sha256": "35bad1ae94c3782aadf2b3cec289d0edc1af2240f7d9d5472dfb5447f924b357"
+        },
+        {
+          "id": 2,
+          "line": 41,
+          "end_line": 41,
+          "kind": "line",
+          "text": "/// the grid's limit are skipped without being parsed.",
+          "sha256": "b1d4b708a199ac1258c6ae891f30c2155e2040bf76c83dd2af61fccc229b066a"
+        },
+        {
+          "id": 3,
+          "line": 223,
+          "end_line": 223,
+          "kind": "line",
+          "text": "// Every request still sends readonly=1, regardless of which node answers.",
+          "sha256": "0ee950b388875f1048c382f335763c5a0a23f1317c3269ca40435c0cfcaf2f05"
+        },
+        {
+          "id": 4,
+          "line": 227,
+          "end_line": 227,
+          "kind": "line",
+          "text": "// Only rely on the server's write protection after proving strict read-only",
+          "sha256": "aed02fef97745519e9c647496ab12d705f5ddc37a62b3dfe84906b8a3b45e526"
+        },
+        {
+          "id": 5,
+          "line": 228,
+          "end_line": 228,
+          "kind": "line",
+          "text": "// in this same named session. The rejected probe may have used a different node.",
+          "sha256": "c3ac91bdd915b9b6fcb4da6d3315acc1dadc8a242cc505ffa654509ece1e9f04"
+        },
+        {
+          "id": 6,
+          "line": 237,
+          "end_line": 237,
+          "kind": "line",
+          "text": "// A named session needs USE once so later queries inherit the database and may change it.",
+          "sha256": "d4d59d6ab326ba6f812bf23492c763f00d38e992b32aa204e14ba14919c90dd1"
+        },
+        {
+          "id": 7,
+          "line": 260,
+          "end_line": 260,
+          "kind": "line",
+          "text": "// A running query already keeps its session active.",
+          "sha256": "1ce40046d38199af9073cceece35433917f52e42bf78fa581be586ef866000fb"
+        },
+        {
+          "id": 8,
+          "line": 289,
+          "end_line": 289,
+          "kind": "line",
+          "text": "/// `max_rows`: the rows the server may send (the skipped ones included).",
+          "sha256": "4bde8251aea144ee5cc1083e0fc6377aab99f60803f8a8d0c5d2753b0d55c794"
+        },
+        {
+          "id": 9,
+          "line": 360,
+          "end_line": 360,
+          "kind": "line",
+          "text": "/// [`execute`](Self::execute), reading past the first `skip` rows without parsing or keeping them.",
+          "sha256": "736b46fae2c43e22151aeb938c35e4b2b5b69f11ab5d6ea9a8e3234e6eeff1d1"
+        },
+        {
+          "id": 10,
+          "line": 391,
+          "end_line": 391,
+          "kind": "line",
+          "text": "// Stateless requests use the setup's read-only flags, and have no server session to lock.",
+          "sha256": "0355754f6ce2641eefd08e8b4e9122642c60322aa439e59d0f753163db23da80"
+        },
+        {
+          "id": 11,
+          "line": 499,
+          "end_line": 499,
+          "kind": "line",
+          "text": "/// Dedicated workspace sessions consume the response before any grid truncation or formatting.",
+          "sha256": "badfbb2c3e0b16845a4a748a86be4bebb0fdb276a75015f61fb93b48a821c1ff"
+        },
+        {
+          "id": 12,
+          "line": 617,
+          "end_line": 617,
+          "kind": "line",
+          "text": "/// Decodes a streamed [`FORMAT`] body. Reads past the first `skip` rows unparsed (a later",
+          "sha256": "04a4daec39f2f1daf3b83a8a2a9400cda0cb8e9cb7726e57408c8b927fb3564b"
+        },
+        {
+          "id": 13,
+          "line": 618,
+          "end_line": 618,
+          "kind": "line",
+          "text": "/// page), then keeps `max_rows` rows; later rows only set `has_more` and are read past",
+          "sha256": "4d31e2254f343627c46669f74c5076b8a2051bc23da3fa94cbc772db59627f07"
+        },
+        {
+          "id": 14,
+          "line": 619,
+          "end_line": 619,
+          "kind": "line",
+          "text": "/// unparsed, so a grid limit bounds memory even if a strict read-only server does not allow",
+          "sha256": "ad119a71bd928e63d6166ea3c17c5b56c407f00867819e9cd26ff0803bdc663a"
+        },
+        {
+          "id": 15,
+          "line": 620,
+          "end_line": 620,
+          "kind": "line",
+          "text": "/// per-query result limits. A line that is not a JSON array starts the exception ClickHouse",
+          "sha256": "d2cf8245938cd5ee07d326d511441f1507cdc5a9170168b623d8e94d61e3534f"
+        },
+        {
+          "id": 16,
+          "line": 621,
+          "end_line": 621,
+          "kind": "line",
+          "text": "/// writes when a query fails mid-stream.",
+          "sha256": "baf2d1b13f5019500ed9d8cd2037e65be9ee0fe56836d392bfb06a3ba2b20fe0"
+        },
+        {
+          "id": 17,
+          "line": 745,
+          "end_line": 745,
+          "kind": "line",
+          "text": "/// Whether a server message reports a named HTTP session this node doesn't have.",
+          "sha256": "e4c1f6dd174d6ba7d4dc5937b0ae0f5197a22c19729e0fcc8884580aada99502"
+        },
+        {
+          "id": 18,
+          "line": 752,
+          "end_line": 752,
+          "kind": "line",
+          "text": "/// The server's message in a failed response: rows already streamed and the",
+          "sha256": "e3a8347b5bd0c74d78a8dfe87eff085adc1ad2da92683e713df7827dcf6de502"
+        },
+        {
+          "id": 19,
+          "line": 753,
+          "end_line": 753,
+          "kind": "line",
+          "text": "/// `__exception__` block markers ClickHouse wraps a mid-stream error in are dropped.",
+          "sha256": "384afd65822a25f3937180c738986cb925d44246854977e22bbc57f01b3b1491"
+        },
+        {
+          "id": 20,
+          "line": 758,
+          "end_line": 758,
+          "kind": "line",
+          "text": "// The line before the closing marker is `<length> <tag>`.",
+          "sha256": "1010d7689efefd4ec22128a9fe5569babf766ee1c53bd6742964dcfc7459cf37"
+        },
+        {
+          "id": 21,
+          "line": 824,
+          "end_line": 824,
+          "kind": "line",
+          "text": "// SET DEFAULT ROLE persists a user's default roles outside the current session.",
+          "sha256": "ccabac85559c3478588f55294d56bba14e0a375c81d523929bf0188f5a24ed25"
+        },
+        {
+          "id": 22,
+          "line": 1089,
+          "end_line": 1089,
+          "kind": "line",
+          "text": "// A query-level setting and a persistent role change both still reach the server.",
+          "sha256": "89ec677b15881bb6f0e934e494f53faad45a3a7e13a75357e5c077cec4d358ae"
+        }
+      ]
     }
   ]
 }
